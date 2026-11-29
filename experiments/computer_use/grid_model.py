@@ -135,6 +135,62 @@ class SpatialModel(ComputerUseModelV3):
         return loss
 
 
+class TextPatchHead(nn.Module):
+    """P2：**文本条件化**的 patch 打分 + token 内残差。
+
+    与 SpatialCoordHead 的关键差别：打分不再只看视觉 token，而是用
+    `ctx`（融合后的最后一个文本 token，含指令信息）与每个 patch 做点积。
+    没有这一步，空间头在结构上就无法使用指令（w30_spatial768 的换指令效应 = 0.0000）。
+    """
+
+    def __init__(self, d_model=768, hidden=256):
+        super().__init__()
+        self.q = nn.Linear(d_model, d_model)
+        self.k = nn.Linear(d_model, d_model)
+        self.res = nn.Sequential(nn.Linear(d_model, hidden), nn.GELU(),
+                                 nn.Linear(hidden, 2), nn.Tanh())
+
+    def forward(self, tokens, ctx):
+        q = self.q(ctx).unsqueeze(1)                       # B,1,D
+        k = self.k(tokens)                                 # B,N,D
+        logits = (q * k).sum(-1) / (tokens.size(-1) ** 0.5)  # B,N
+        p = F.softmax(logits, dim=-1)
+        centers, g = SpatialCoordHead.token_centers(tokens.size(1), tokens.device, tokens.dtype)
+        coarse = p @ centers
+        res = self.res(ctx) * (0.5 / g)                     # 半个 token 以内，[B,2]
+        return logits, coarse + res, p
+
+
+class PatchModel(SpatialModel):
+    """复用 v3 主干，坐标头改成"文本条件化 patch 热力图 + token 内残差"。"""
+
+    def __init__(self, num_actions=6, freeze_vit=True, freeze_gpt2=True):
+        super().__init__(num_actions=num_actions, freeze_vit=freeze_vit, freeze_gpt2=freeze_gpt2)
+        self.coord_head = TextPatchHead()
+
+    def forward(self, images, input_ids, attention_mask=None):
+        with torch.set_grad_enabled(self.training and any(p.requires_grad for p in self.parameters())):
+            visual_feat = self.vit(pixel_values=images, interpolate_pos_encoding=True).last_hidden_state
+        text_feat = self.gpt2(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state
+        fused = self.fusion(text_feat, visual_feat)
+
+        if attention_mask is not None:
+            seq_len = attention_mask.sum(dim=1) - 1
+            fused_last = torch.stack([fused[i, seq_len[i]] for i in range(fused.size(0))])
+        else:
+            fused_last = fused[:, -1, :]
+        fused_last = self.out_proj(fused_last)
+
+        coord_logits, coord_pred, attn = self.coord_head(visual_feat[:, 1:], fused_last)
+        return {
+            "action_logits": self.action_head(fused_last),
+            "coord_pred": coord_pred,
+            "coord_logits": coord_logits,
+            "coord_attn": attn,
+            "scroll_logits": self.scroll_head(fused_last),
+        }
+
+
 class GridModel(ComputerUseModelV3):
     """复用 v3 的 ViT/GPT-2/fusion/action/scroll，只把 coord 头换成网格分类。"""
 

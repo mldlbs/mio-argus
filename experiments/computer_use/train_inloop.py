@@ -307,8 +307,8 @@ def main():
     ap.add_argument("--splits", default="",
                     help="qgis_splits.json 路径：给出则按其中的 task 列表划分，不再随机切")
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--head", default="v3", choices=["v3", "grid", "spatial"],
-                    help="v3 = 原坐标回归；grid = 网格分类头（W30-A）")
+    ap.add_argument("--head", default="v3", choices=["v3", "grid", "spatial", "patch"],
+                    help="v3 = 原坐标回归；grid = 网格分类头（W30-A）；patch = 文本条件化 patch 头（P2）")
     ap.add_argument("--grid", type=int, default=128, help="grid 头每轴的 bin 数")
     ap.add_argument("--img-size", type=int, default=224,
                     help="输入分辨率（A'：224→768，每 token 覆盖 183px→53px）")
@@ -316,8 +316,8 @@ def main():
     ap.add_argument("--device", default="")
     args = ap.parse_args()
     apps = [a.strip() for a in args.apps.split(",") if a.strip()]
-    if args.img_size != 224 and args.head not in ("grid", "spatial"):
-        raise SystemExit("--img-size != 224 需要 --head grid/spatial（v3 的 forward 不做位置编码插值）")
+    if args.img_size != 224 and args.head not in ("grid", "spatial", "patch"):
+        raise SystemExit("--img-size != 224 需要 --head grid/spatial/patch（v3 的 forward 不做位置编码插值）")
     device = torch.device(args.device or ("cuda" if torch.cuda.is_available() else "cpu"))
     clip = float(args.clip)
 
@@ -373,6 +373,9 @@ def main():
     elif args.head == "spatial":
         from grid_model import SpatialModel
         model = SpatialModel(num_actions=len(ACTION_MAP), freeze_vit=True, freeze_gpt2=True)
+    elif args.head == "patch":
+        from grid_model import PatchModel
+        model = PatchModel(num_actions=len(ACTION_MAP), freeze_vit=True, freeze_gpt2=True)
     else:
         model = ComputerUseModelV3(num_actions=len(ACTION_MAP), freeze_vit=True, freeze_gpt2=True)
     base = Path(args.base_ckpt)
