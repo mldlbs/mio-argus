@@ -1,0 +1,3087 @@
+{
+  "ts": "2026-11-29T16:20:46",
+  "apps": [
+    "qgis",
+    "notepad"
+  ],
+  "base_ckpt": "artifacts\\checkpoints\\inloop_p2_patch448_e30.pth",
+  "out": "artifacts\\checkpoints\\inloop_p3_patch768.pth",
+  "n_total": 2892,
+  "n_train": 2144,
+  "n_val": 748,
+  "val_tasks": [
+    "np_0001",
+    "np_0005",
+    "np_0006",
+    "np_0010",
+    "qgis-v00-00000",
+    "qgis-v00-00002",
+    "qgis-v00-00008",
+    "qgis-v00-00012",
+    "qgis-v00-00020",
+    "qgis-v00-00021",
+    "qgis-v00-00023",
+    "qgis-v00-00025",
+    "w25_chain_t00",
+    "w25_chain_t04",
+    "w26_v1_r01",
+    "w26_v2_r02",
+    "w26_v3_r02",
+    "w27_r01"
+  ],
+  "epochs": 5,
+  "lr": 0.0001,
+  "seed": 42,
+  "best_epoch": 5,
+  "best_val_action_acc": 0.9986631016042781,
+  "train_action_counts": {
+    "click": 759,
+    "type": 312,
+    "scroll": 0,
+    "move": 0,
+    "hotkey": 145,
+    "press": 928
+  },
+  "val_action_counts": {
+    "click": 267,
+    "type": 116,
+    "scroll": 0,
+    "move": 0,
+    "hotkey": 47,
+    "press": 318
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 3.4340313031779357,
+      "train_acc": 0.9925373134328358,
+      "val_action_acc": 0.9986631016042781,
+      "val_coord_mae": 0.14427353845113952,
+      "val_n": 748
+    },
+    {
+      "epoch": 2,
+      "loss": 2.097705617064506,
+      "train_acc": 0.9934701492537313,
+      "val_action_acc": 1.0,
+      "val_coord_mae": 0.0923929995920837,
+      "val_n": 748
+    },
+    {
+      "epoch": 3,
+      "loss": 1.425454337632201,
+      "train_acc": 0.9939365671641791,
+      "val_action_acc": 1.0,
+      "val_coord_mae": 0.06252570392708695,
+      "val_n": 748
+    },
+    {
+      "epoch": 4,
+      "loss": 1.4295082148287266,
+      "train_acc": 0.9939365671641791,
+      "val_action_acc": 1.0,
+      "val_coord_mae": 0.04921217899715479,
+      "val_n": 748
+    },
+    {
+      "epoch": 5,
+      "loss": 1.2584571277551817,
+      "train_acc": 0.9972014925373134,
+      "val_action_acc": 0.9986631016042781,
+      "val_coord_mae": 0.045055959487729794,
+      "val_n": 748
+    }
+  ],
+  "val_metrics": {
+    "n": 748,
+    "action_acc": 0.9986631016042781,
+    "per_class": {
+      "click": {
+        "n": 267,
+        "correct": 267
+      },
+      "type": {
+        "n": 116,
+        "correct": 116
+      },
+      "scroll": {
+        "n": 0,
+        "correct": 0
+      },
+      "move": {
+        "n": 0,
+        "correct": 0
+      },
+      "hotkey": {
+        "n": 47,
+        "correct": 47
+      },
+      "press": {
+        "n": 318,
+        "correct": 317
+      }
+    },
+    "coord_n": 267,
+    "coord_mae_norm": 0.045055959487729794,
+    "coord_med_norm": 0.006422986276447773,
+    "coord_med_px": 16.4428448677063,
+    "hit_n": 236,
+    "hit_rate": 0.6822033898305084,
+    "scroll_n": 0,
+    "scroll_acc": null,
+    "samples": [
+      {
+        "id": "np_0001:0",
+        "instruction": "click in the text editor",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          473.7,
+          534.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0005:0",
+        "instruction": "click in the text editor",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          916.9,
+          606.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0005:1",
+        "instruction": "Type 'qgis is a free and open source geographic information system'",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          808.4,
+          525.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0005:2",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          432.8,
+          775.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0005:3",
+        "instruction": "Type 'qgis is a free and open source geographic information system'",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          591.0,
+          407.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0005:4",
+        "instruction": "Type 'qgis is a free and open source geographic information system'",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          462.6,
+          355.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0005:5",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          614.6,
+          794.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0005:6",
+        "instruction": "Type 'qgis is a free and open source geographic information system'",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          761.5,
+          751.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0006:0",
+        "instruction": "click in the text editor",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          919.8,
+          615.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0006:1",
+        "instruction": "Type 'notepad teacher chain writes and saves this text'",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          855.6,
+          561.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0006:2",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          531.2,
+          816.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0006:3",
+        "instruction": "Type 'the quick brown fox jumps over the lazy dog'",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          565.4,
+          274.5
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0006:4",
+        "instruction": "Type 'notepad teacher chain writes and saves this text'",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          821.4,
+          674.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0006:5",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          477.6,
+          803.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0006:6",
+        "instruction": "Type 'the quick brown fox jumps over the lazy dog'",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          745.8,
+          532.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0010:0",
+        "instruction": "click in the text editor",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1033.2,
+          661.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0010:1",
+        "instruction": "Type 'the quick brown fox jumps over the lazy dog'",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          566.3,
+          455.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0010:2",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1070.1,
+          722.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0010:3",
+        "instruction": "Type 'cross software transfer experiment sample note'",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          367.1,
+          351.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0010:4",
+        "instruction": "Press ctrl+f",
+        "action_true": "hotkey",
+        "action_pred": "hotkey",
+        "action_ok": true,
+        "xy_pred_px": [
+          604.1,
+          140.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0010:5",
+        "instruction": "Close the stray Find bar with Escape",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          654.9,
+          142.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "np_0010:6",
+        "instruction": "Click the '文件' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          619.9,
+          119.8
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          192,
+          224,
+          240,
+          256
+        ],
+        "dist_center_px": 421.4
+      },
+      {
+        "id": "np_0010:7",
+        "instruction": "Click the '另存为' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          266.7,
+          99.9
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          197,
+          458,
+          419,
+          487
+        ],
+        "dist_center_px": 374.9
+      },
+      {
+        "id": "np_0010:8",
+        "instruction": "Click the '文件名:' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1175.1,
+          674.3
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          324,
+          749,
+          1355,
+          768
+        ],
+        "dist_center_px": 346.0
+      },
+      {
+        "id": "w25_chain_t00:0",
+        "instruction": "Double-click the 'roads' treeitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          149.2,
+          798.5
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          21,
+          798,
+          293,
+          817
+        ],
+        "dist_center_px": 11.9
+      },
+      {
+        "id": "w25_chain_t00:1",
+        "instruction": "Click the combobox",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          542.6,
+          109.7
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          218,
+          34,
+          910,
+          58
+        ],
+        "dist_center_px": 67.2
+      },
+      {
+        "id": "w25_chain_t00:2",
+        "instruction": "Press ctrl+a",
+        "action_true": "hotkey",
+        "action_pred": "hotkey",
+        "action_ok": true,
+        "xy_pred_px": [
+          603.5,
+          795.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:3",
+        "instruction": "Type 'categ'",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1032.0,
+          493.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:4",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          604.1,
+          792.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:5",
+        "instruction": "Click the combobox",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          542.4,
+          110.0
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          284,
+          64,
+          880,
+          88
+        ],
+        "dist_center_px": 52.2
+      },
+      {
+        "id": "w25_chain_t00:6",
+        "instruction": "Press ctrl+a",
+        "action_true": "hotkey",
+        "action_pred": "hotkey",
+        "action_ok": true,
+        "xy_pred_px": [
+          605.1,
+          795.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:7",
+        "instruction": "Type 'type'",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1106.8,
+          494.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:8",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          237.9,
+          734.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:9",
+        "instruction": "Click the 'Classify' button",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          244.8,
+          725.5
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          218,
+          721,
+          298,
+          741
+        ],
+        "dist_center_px": 14.3
+      },
+      {
+        "id": "w25_chain_t00:10",
+        "instruction": "Click the '确定' button",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          623.0,
+          789.5
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          572,
+          773,
+          652,
+          793
+        ],
+        "dist_center_px": 12.8
+      },
+      {
+        "id": "w25_chain_t00:11",
+        "instruction": "Click the 'Project' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          50.4,
+          33.4
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          6,
+          23,
+          54,
+          45
+        ],
+        "dist_center_px": 20.4
+      },
+      {
+        "id": "w25_chain_t00:12",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          570.5,
+          564.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:13",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          232.9,
+          183.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:14",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          525.5,
+          243.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:15",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          507.1,
+          162.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:16",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          534.4,
+          281.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:17",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          597.4,
+          689.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:18",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          507.0,
+          200.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:19",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          588.0,
+          688.8
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:20",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          248.4,
+          223.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:21",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          560.6,
+          447.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:22",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          513.8,
+          167.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:23",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          603.3,
+          716.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:24",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          524.5,
+          317.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:25",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          621.2,
+          711.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:26",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1266.6,
+          702.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:27",
+        "instruction": "Click the 'Zoom Full' button",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          139.0,
+          98.2
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          112,
+          88,
+          144,
+          119
+        ],
+        "dist_center_px": 12.2
+      },
+      {
+        "id": "w25_chain_t00:28",
+        "instruction": "Click the 'Add Item' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          209.5,
+          33.1
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          181,
+          23,
+          243,
+          45
+        ],
+        "dist_center_px": 2.6
+      },
+      {
+        "id": "w25_chain_t00:29",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          142.7,
+          104.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:30",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          247.7,
+          75.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:31",
+        "instruction": "click the target control at (800, 500)",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          800.5,
+          509.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:32",
+        "instruction": "Click the '87.753' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1179.1,
+          671.2
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          638,
+          1265,
+          654
+        ],
+        "dist_center_px": 28.0
+      },
+      {
+        "id": "w25_chain_t00:33",
+        "instruction": "Type '8' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          2017.5,
+          913.8
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          638,
+          1265,
+          654
+        ],
+        "dist_center_px": 868.3
+      },
+      {
+        "id": "w25_chain_t00:34",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1316.2,
+          826.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:35",
+        "instruction": "Click the '55.753' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1178.5,
+          673.0
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          666,
+          1265,
+          682
+        ],
+        "dist_center_px": 13.0
+      },
+      {
+        "id": "w25_chain_t00:36",
+        "instruction": "Type '26' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1854.3,
+          858.7
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          666,
+          1265,
+          682
+        ],
+        "dist_center_px": 688.1
+      },
+      {
+        "id": "w25_chain_t00:37",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1316.1,
+          826.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:38",
+        "instruction": "Click the '57.000' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1179.8,
+          677.8
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          694,
+          1233,
+          710
+        ],
+        "dist_center_px": 24.6
+      },
+      {
+        "id": "w25_chain_t00:39",
+        "instruction": "Type '195' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1818.9,
+          849.2
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          694,
+          1233,
+          710
+        ],
+        "dist_center_px": 660.0
+      },
+      {
+        "id": "w25_chain_t00:40",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1226.4,
+          725.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:41",
+        "instruction": "Click the '90.000' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1179.4,
+          733.5
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          722,
+          1233,
+          738
+        ],
+        "dist_center_px": 5.3
+      },
+      {
+        "id": "w25_chain_t00:42",
+        "instruction": "Type '176' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1311.6,
+          762.9
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          722,
+          1233,
+          738
+        ],
+        "dist_center_px": 140.0
+      },
+      {
+        "id": "w25_chain_t00:43",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1316.1,
+          826.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:44",
+        "instruction": "Click the '确定' button",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1315.6,
+          820.4
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1280,
+          815,
+          1360,
+          835
+        ],
+        "dist_center_px": 6.4
+      },
+      {
+        "id": "w25_chain_t00:45",
+        "instruction": "Click the 'Set to Map Canvas Extent' button",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          2221.3,
+          817.1
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          2206,
+          805,
+          2230,
+          828
+        ],
+        "dist_center_px": 3.4
+      },
+      {
+        "id": "w25_chain_t00:46",
+        "instruction": "Click the 'Add Item' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          210.3,
+          33.1
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          181,
+          23,
+          243,
+          45
+        ],
+        "dist_center_px": 1.9
+      },
+      {
+        "id": "w25_chain_t00:47",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          2072.3,
+          802.8
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:48",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          260.9,
+          69.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:49",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1783.0,
+          663.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:50",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          2122.3,
+          810.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:51",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          235.7,
+          133.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:52",
+        "instruction": "click the target control at (700, 250)",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          691.8,
+          270.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:53",
+        "instruction": "Click the '68.121' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1184.8,
+          647.7
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          638,
+          1265,
+          654
+        ],
+        "dist_center_px": 6.9
+      },
+      {
+        "id": "w25_chain_t00:54",
+        "instruction": "Type '8' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          2064.4,
+          748.0
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          638,
+          1265,
+          654
+        ],
+        "dist_center_px": 878.9
+      },
+      {
+        "id": "w25_chain_t00:55",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1317.1,
+          825.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:56",
+        "instruction": "Click the '6.675' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1179.2,
+          672.8
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          666,
+          1265,
+          682
+        ],
+        "dist_center_px": 12.4
+      },
+      {
+        "id": "w25_chain_t00:57",
+        "instruction": "Type '6' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1996.2,
+          733.3
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          666,
+          1265,
+          682
+        ],
+        "dist_center_px": 806.9
+      },
+      {
+        "id": "w25_chain_t00:58",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1300.9,
+          809.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:59",
+        "instruction": "Click the '195.000' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1193.1,
+          650.2
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          694,
+          1233,
+          710
+        ],
+        "dist_center_px": 54.7
+      },
+      {
+        "id": "w25_chain_t00:60",
+        "instruction": "Type '150' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1962.5,
+          732.2
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          694,
+          1233,
+          710
+        ],
+        "dist_center_px": 787.6
+      },
+      {
+        "id": "w25_chain_t00:61",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1210.5,
+          705.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:62",
+        "instruction": "Click the '176.000' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1179.2,
+          733.3
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          722,
+          1233,
+          738
+        ],
+        "dist_center_px": 4.9
+      },
+      {
+        "id": "w25_chain_t00:63",
+        "instruction": "Type '14' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1215.5,
+          737.2
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          722,
+          1233,
+          738
+        ],
+        "dist_center_px": 40.7
+      },
+      {
+        "id": "w25_chain_t00:64",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1316.7,
+          825.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:65",
+        "instruction": "Click the '确定' button",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1317.2,
+          821.0
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1280,
+          815,
+          1360,
+          835
+        ],
+        "dist_center_px": 4.9
+      },
+      {
+        "id": "w25_chain_t00:66",
+        "instruction": "Click the 'Lorem ipsum' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          2267.8,
+          855.4
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          2196,
+          842,
+          2520,
+          992
+        ],
+        "dist_center_px": 109.2
+      },
+      {
+        "id": "w25_chain_t00:67",
+        "instruction": "Press ctrl+a",
+        "action_true": "hotkey",
+        "action_pred": "hotkey",
+        "action_ok": true,
+        "xy_pred_px": [
+          751.4,
+          289.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:68",
+        "instruction": "Type '中国公路等级专题图' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1489.5,
+          734.7
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          2196,
+          842,
+          2520,
+          992
+        ],
+        "dist_center_px": 887.4
+      },
+      {
+        "id": "w25_chain_t00:69",
+        "instruction": "Click the 'Add Item' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          210.5,
+          32.8
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          181,
+          23,
+          243,
+          45
+        ],
+        "dist_center_px": 1.9
+      },
+      {
+        "id": "w25_chain_t00:70",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          2038.5,
+          833.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:71",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          255.0,
+          73.5
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:72",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1066.3,
+          462.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:73",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1901.3,
+          874.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:74",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          245.2,
+          133.5
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:75",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          2118.8,
+          848.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:76",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          495.8,
+          255.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:77",
+        "instruction": "click the target control at (1300, 320)",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1289.5,
+          310.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:78",
+        "instruction": "Click the '185.910' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1178.7,
+          643.9
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          638,
+          1265,
+          654
+        ],
+        "dist_center_px": 13.0
+      },
+      {
+        "id": "w25_chain_t00:79",
+        "instruction": "Type '232' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1443.5,
+          955.0
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          638,
+          1265,
+          654
+        ],
+        "dist_center_px": 398.7
+      },
+      {
+        "id": "w25_chain_t00:80",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1316.7,
+          825.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:81",
+        "instruction": "Click the '20.000' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1179.8,
+          672.8
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          666,
+          1265,
+          682
+        ],
+        "dist_center_px": 11.8
+      },
+      {
+        "id": "w25_chain_t00:82",
+        "instruction": "Type '26' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1426.3,
+          924.5
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          666,
+          1265,
+          682
+        ],
+        "dist_center_px": 343.4
+      },
+      {
+        "id": "w25_chain_t00:83",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1300.0,
+          802.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:84",
+        "instruction": "Click the '150.000' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1179.2,
+          643.6
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          694,
+          1233,
+          710
+        ],
+        "dist_center_px": 58.5
+      },
+      {
+        "id": "w25_chain_t00:85",
+        "instruction": "Type '57' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1354.7,
+          900.7
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          694,
+          1233,
+          710
+        ],
+        "dist_center_px": 267.6
+      },
+      {
+        "id": "w25_chain_t00:86",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1209.4,
+          705.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:87",
+        "instruction": "Click the '14.000' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1179.2,
+          733.6
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          722,
+          1233,
+          738
+        ],
+        "dist_center_px": 5.1
+      },
+      {
+        "id": "w25_chain_t00:88",
+        "instruction": "Type '90' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.5,
+          743.3
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          722,
+          1233,
+          738
+        ],
+        "dist_center_px": 19.3
+      },
+      {
+        "id": "w25_chain_t00:89",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1302.9,
+          814.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:90",
+        "instruction": "Click the '确定' button",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1317.5,
+          821.1
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1280,
+          815,
+          1360,
+          835
+        ],
+        "dist_center_px": 4.6
+      },
+      {
+        "id": "w25_chain_t00:91",
+        "instruction": "Click the 'Export as Image…' button",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          302.4,
+          67.7
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          298,
+          49,
+          330,
+          80
+        ],
+        "dist_center_px": 12.1
+      },
+      {
+        "id": "w25_chain_t00:92",
+        "instruction": "click the target control at (651, 599)",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          640.7,
+          600.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:93",
+        "instruction": "Press ctrl+a",
+        "action_true": "hotkey",
+        "action_pred": "hotkey",
+        "action_ok": true,
+        "xy_pred_px": [
+          642.1,
+          591.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:94",
+        "instruction": "Press ctrl+v",
+        "action_true": "hotkey",
+        "action_pred": "hotkey",
+        "action_ok": true,
+        "xy_pred_px": [
+          639.0,
+          593.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t00:95",
+        "instruction": "Click the '保存(S)' button",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1049.9,
+          701.5
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          987,
+          692,
+          1075,
+          718
+        ],
+        "dist_center_px": 19.2
+      },
+      {
+        "id": "w25_chain_t00:96",
+        "instruction": "Click the '保存' button",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1423.7,
+          940.8
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1386,
+          938,
+          1466,
+          958
+        ],
+        "dist_center_px": 7.6
+      },
+      {
+        "id": "w25_chain_t00:97",
+        "instruction": "Click the '关闭' button",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          2545.2,
+          11.8
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          2512,
+          0,
+          2560,
+          22
+        ],
+        "dist_center_px": 9.2
+      },
+      {
+        "id": "w25_chain_t04:0",
+        "instruction": "Double-click the 'roads' treeitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          148.3,
+          798.4
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          21,
+          798,
+          293,
+          817
+        ],
+        "dist_center_px": 12.6
+      },
+      {
+        "id": "w25_chain_t04:1",
+        "instruction": "Click the combobox",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          542.5,
+          109.8
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          218,
+          34,
+          910,
+          58
+        ],
+        "dist_center_px": 67.3
+      },
+      {
+        "id": "w25_chain_t04:2",
+        "instruction": "Press ctrl+a",
+        "action_true": "hotkey",
+        "action_pred": "hotkey",
+        "action_ok": true,
+        "xy_pred_px": [
+          603.5,
+          795.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:3",
+        "instruction": "Type 'categ'",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1032.0,
+          493.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:4",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          604.1,
+          792.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:5",
+        "instruction": "Click the combobox",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          542.4,
+          110.0
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          284,
+          64,
+          880,
+          88
+        ],
+        "dist_center_px": 52.2
+      },
+      {
+        "id": "w25_chain_t04:6",
+        "instruction": "Press ctrl+a",
+        "action_true": "hotkey",
+        "action_pred": "hotkey",
+        "action_ok": true,
+        "xy_pred_px": [
+          605.1,
+          795.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:7",
+        "instruction": "Type 'type'",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1106.8,
+          494.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:8",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          237.9,
+          734.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:9",
+        "instruction": "Click the 'Classify' button",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          244.8,
+          725.5
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          218,
+          721,
+          298,
+          741
+        ],
+        "dist_center_px": 14.3
+      },
+      {
+        "id": "w25_chain_t04:10",
+        "instruction": "Click the '确定' button",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          623.0,
+          789.5
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          572,
+          773,
+          652,
+          793
+        ],
+        "dist_center_px": 12.8
+      },
+      {
+        "id": "w25_chain_t04:11",
+        "instruction": "Click the 'Project' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          50.4,
+          33.4
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          6,
+          23,
+          54,
+          45
+        ],
+        "dist_center_px": 20.4
+      },
+      {
+        "id": "w25_chain_t04:12",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          570.5,
+          564.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:13",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          233.0,
+          183.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:14",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          525.5,
+          243.8
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:15",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          507.0,
+          161.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:16",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          534.4,
+          281.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:17",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          597.4,
+          689.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:18",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          507.0,
+          199.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:19",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          588.0,
+          688.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:20",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          248.4,
+          223.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:21",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          560.5,
+          447.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:22",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          513.8,
+          167.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:23",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          603.3,
+          716.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:24",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          524.5,
+          317.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:25",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          621.2,
+          711.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:26",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1267.2,
+          702.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:27",
+        "instruction": "Click the 'Zoom Full' button",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          139.0,
+          98.2
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          112,
+          88,
+          144,
+          119
+        ],
+        "dist_center_px": 12.2
+      },
+      {
+        "id": "w25_chain_t04:28",
+        "instruction": "Click the 'Add Item' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          209.5,
+          33.1
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          181,
+          23,
+          243,
+          45
+        ],
+        "dist_center_px": 2.6
+      },
+      {
+        "id": "w25_chain_t04:29",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          142.7,
+          104.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:30",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          247.7,
+          75.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:31",
+        "instruction": "click the target control at (800, 500)",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          800.5,
+          509.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:32",
+        "instruction": "Click the '87.753' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1179.1,
+          671.2
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          638,
+          1265,
+          654
+        ],
+        "dist_center_px": 28.1
+      },
+      {
+        "id": "w25_chain_t04:33",
+        "instruction": "Type '8' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          2017.5,
+          913.8
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          638,
+          1265,
+          654
+        ],
+        "dist_center_px": 868.3
+      },
+      {
+        "id": "w25_chain_t04:34",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1316.2,
+          826.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:35",
+        "instruction": "Click the '55.753' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1178.5,
+          673.0
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          666,
+          1265,
+          682
+        ],
+        "dist_center_px": 13.0
+      },
+      {
+        "id": "w25_chain_t04:36",
+        "instruction": "Type '26' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1854.4,
+          858.7
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          666,
+          1265,
+          682
+        ],
+        "dist_center_px": 688.1
+      },
+      {
+        "id": "w25_chain_t04:37",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1316.1,
+          826.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:38",
+        "instruction": "Click the '57.000' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1179.8,
+          677.8
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          694,
+          1233,
+          710
+        ],
+        "dist_center_px": 24.6
+      },
+      {
+        "id": "w25_chain_t04:39",
+        "instruction": "Type '195' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1835.6,
+          848.8
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          694,
+          1233,
+          710
+        ],
+        "dist_center_px": 676.3
+      },
+      {
+        "id": "w25_chain_t04:40",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1226.3,
+          725.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:41",
+        "instruction": "Click the '90.000' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1179.4,
+          733.5
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          722,
+          1233,
+          738
+        ],
+        "dist_center_px": 5.3
+      },
+      {
+        "id": "w25_chain_t04:42",
+        "instruction": "Type '176' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1311.7,
+          762.9
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          722,
+          1233,
+          738
+        ],
+        "dist_center_px": 140.2
+      },
+      {
+        "id": "w25_chain_t04:43",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1316.1,
+          826.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:44",
+        "instruction": "Click the '确定' button",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1315.6,
+          820.4
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1280,
+          815,
+          1360,
+          835
+        ],
+        "dist_center_px": 6.4
+      },
+      {
+        "id": "w25_chain_t04:45",
+        "instruction": "Click the 'Set to Map Canvas Extent' button",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          2221.3,
+          817.1
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          2206,
+          805,
+          2230,
+          828
+        ],
+        "dist_center_px": 3.4
+      },
+      {
+        "id": "w25_chain_t04:46",
+        "instruction": "Click the 'Add Item' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          210.3,
+          33.1
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          181,
+          23,
+          243,
+          45
+        ],
+        "dist_center_px": 1.9
+      },
+      {
+        "id": "w25_chain_t04:47",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          2072.2,
+          802.8
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:48",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          260.8,
+          69.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:49",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1783.2,
+          664.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:50",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          2122.2,
+          810.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:51",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          235.7,
+          133.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:52",
+        "instruction": "click the target control at (700, 250)",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          691.8,
+          270.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:53",
+        "instruction": "Click the '68.121' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1184.8,
+          647.7
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          638,
+          1265,
+          654
+        ],
+        "dist_center_px": 6.9
+      },
+      {
+        "id": "w25_chain_t04:54",
+        "instruction": "Type '8' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          2064.4,
+          748.0
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          638,
+          1265,
+          654
+        ],
+        "dist_center_px": 878.8
+      },
+      {
+        "id": "w25_chain_t04:55",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1317.1,
+          825.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:56",
+        "instruction": "Click the '6.675' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1179.2,
+          672.8
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          666,
+          1265,
+          682
+        ],
+        "dist_center_px": 12.4
+      },
+      {
+        "id": "w25_chain_t04:57",
+        "instruction": "Type '6' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1996.2,
+          733.3
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          666,
+          1265,
+          682
+        ],
+        "dist_center_px": 806.9
+      },
+      {
+        "id": "w25_chain_t04:58",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1300.8,
+          809.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:59",
+        "instruction": "Click the '195.000' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1193.1,
+          650.2
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          694,
+          1233,
+          710
+        ],
+        "dist_center_px": 54.7
+      },
+      {
+        "id": "w25_chain_t04:60",
+        "instruction": "Type '150' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1962.5,
+          732.2
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          694,
+          1233,
+          710
+        ],
+        "dist_center_px": 787.5
+      },
+      {
+        "id": "w25_chain_t04:61",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1210.5,
+          705.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:62",
+        "instruction": "Click the '176.000' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1179.2,
+          733.3
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          722,
+          1233,
+          738
+        ],
+        "dist_center_px": 4.9
+      },
+      {
+        "id": "w25_chain_t04:63",
+        "instruction": "Type '14' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1215.2,
+          737.2
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1118,
+          722,
+          1233,
+          738
+        ],
+        "dist_center_px": 40.4
+      },
+      {
+        "id": "w25_chain_t04:64",
+        "instruction": "Press tab",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1316.7,
+          825.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:65",
+        "instruction": "Click the '确定' button",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1317.2,
+          821.0
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          1280,
+          815,
+          1360,
+          835
+        ],
+        "dist_center_px": 4.9
+      },
+      {
+        "id": "w25_chain_t04:66",
+        "instruction": "Click the 'Lorem ipsum' edit",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          2267.8,
+          855.4
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          2196,
+          842,
+          2520,
+          992
+        ],
+        "dist_center_px": 109.2
+      },
+      {
+        "id": "w25_chain_t04:67",
+        "instruction": "Press ctrl+a",
+        "action_true": "hotkey",
+        "action_pred": "hotkey",
+        "action_ok": true,
+        "xy_pred_px": [
+          751.5,
+          289.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:68",
+        "instruction": "Type '中国公路等级专题图' into the edit",
+        "action_true": "type",
+        "action_pred": "type",
+        "action_ok": true,
+        "xy_pred_px": [
+          1489.6,
+          734.7
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          2196,
+          842,
+          2520,
+          992
+        ],
+        "dist_center_px": 887.4
+      },
+      {
+        "id": "w25_chain_t04:69",
+        "instruction": "Click the 'Add Item' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          210.5,
+          32.8
+        ],
+        "scroll_pred": 2,
+        "target_rect": [
+          181,
+          23,
+          243,
+          45
+        ],
+        "dist_center_px": 1.9
+      },
+      {
+        "id": "w25_chain_t04:70",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          2038.7,
+          833.8
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:71",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          255.0,
+          73.5
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:72",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1067.8,
+          463.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:73",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          1901.5,
+          874.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:74",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          245.2,
+          133.5
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:75",
+        "instruction": "Press down",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          2119.0,
+          848.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:76",
+        "instruction": "Press enter",
+        "action_true": "press",
+        "action_pred": "press",
+        "action_ok": true,
+        "xy_pred_px": [
+          496.8,
+          255.8
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "w25_chain_t04:77",
+        "instruction": "click the target control at (1300, 320)",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1289.5,
+          310.7
+        ],
+        "scroll_pred": 2
+      }
+    ],
+    "majority_baseline": {
+      "action": "press",
+      "acc": 0.42513368983957217
+    }
+  },
+  "skipped": [],
+  "skipped_n": 0
+}
