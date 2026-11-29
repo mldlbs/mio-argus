@@ -41,29 +41,42 @@ def main():
     else:
         cx, cy = float(np.median(gx)), float(np.median(gy))
 
+    if preds:                      # 只在有预测的行上比（其余行无定义）
+        rows = [r for r in rows if r["id"] in preds]
+        gx = np.array([r["point_norm"][0] for r in rows])
+        gy = np.array([r["point_norm"][1] for r in rows])
+        cx, cy = float(np.median(gx)), float(np.median(gy))
+
     def err_of(r):
         W, H = r["image_size"]
         if preds:
-            px, py = preds[r["id"]]
+            px, py = preds.get(r["id"], (None, None))
+            if px is None or py is None:
+                return float("inf")
             return ((px / W - r["point_norm"][0]) ** 2 +
                     (py / H - r["point_norm"][1]) ** 2) ** 0.5
         return ((cx - r["point_norm"][0]) ** 2 + (cy - r["point_norm"][1]) ** 2) ** 0.5
 
     errs = np.array([err_of(r) for r in rows])
     split = np.array([r["split"] for r in rows])
+    errs_const = np.array([((cx - r["point_norm"][0]) ** 2 +
+                            (cy - r["point_norm"][1]) ** 2) ** 0.5 for r in rows])
 
     tag = Path(args.pred).name if args.pred else f"constant({cx:.3f},{cy:.3f})"
     print(f"清单: {len(rows)} 个唯一目标（seen {int((split=='seen').sum())} / "
           f"held-out {int((split=='held-out').sum())}）")
     print(f"预测: {tag}")
-    print(f"中位误差: {np.median(errs):.4f}（归一化）≈ {np.median(errs)*2560:.0f}px")
+    finite = errs[np.isfinite(errs)]
+    if finite.size:
+        print(f"中位误差: {np.median(finite):.4f}（归一化）≈ {np.median(finite)*2560:.0f}px")
     print()
-    print(f"{'容差':>6} {'≈屏幕px':>8} {'全部':>8} {'seen':>8} {'held-out':>9}")
+    print(f"{'容差':>6} {'≈屏幕px':>8} {'常数点':>8} {'本臂':>8} {'seen':>7} {'held':>7}")
     for t in TOLS:
+        c = (errs_const < t).mean()
         a = (errs < t).mean()
-        s = (errs[split == "seen"] < t).mean()
-        h = (errs[split == "held-out"] < t).mean()
-        print(f"{t:>6.3f} {t*2560:>8.0f} {a:>8.3f} {s:>8.3f} {h:>9.3f}")
+        s = (errs[split == "seen"] < t).mean() if (split == "seen").any() else float("nan")
+        h = (errs[split == "held-out"] < t).mean() if (split == "held-out").any() else float("nan")
+        print(f"{t:>6.3f} {t*2560:>8.0f} {c:>8.3f} {a:>8.3f} {s:>7.3f} {h:>7.3f}")
     return 0
 
 
