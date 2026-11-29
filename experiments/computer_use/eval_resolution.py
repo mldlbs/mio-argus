@@ -65,8 +65,8 @@ def predict(model, tok, img_tensor, instruction, device):
     return coord, action
 
 
-def run_real(model, tok, proc, res, device, limit=0):
-    man = json.loads(MANIFEST.read_text(encoding="utf-8"))
+def run_real(model, tok, proc, res, device, limit=0, manifest=MANIFEST):
+    man = json.loads(manifest.read_text(encoding="utf-8"))
     rows = man["rows"][:limit] if limit else man["rows"]
     model.interpolate_pos = res != 224
     hits, actions, lat = 0, {}, []
@@ -78,9 +78,13 @@ def run_real(model, tok, proc, res, device, limit=0):
         coord, act = predict(model, tok, prep(img, res, proc), r["instruction"], device)
         lat.append((time.time() - t0) * 1000)
         px, py = coord[0] * W, coord[1] * H
-        x1, y1, x2, y2 = r["rect_img"]
-        ok = x1 <= px <= x2 and y1 <= py <= y2
-        hits += int(ok)
+        rect = r.get("rect_img")
+        if rect:
+            x1, y1, x2, y2 = rect
+            ok = x1 <= px <= x2 and y1 <= py <= y2
+        else:                       # 无框清单（unique_bench）：命中交给距离评分器
+            ok = None
+        hits += int(bool(ok))
         actions[ACTION_MAP[act]] = actions.get(ACTION_MAP[act], 0) + 1
         detail.append({"id": r["id"], "hit": bool(ok), "px": round(float(px), 1),
                        "py": round(float(py), 1), "action": ACTION_MAP[act]})
@@ -120,6 +124,7 @@ def main():
     ap.add_argument("--ckpt", default=str(MODEL_PATH), help="要评测的 checkpoint")
     ap.add_argument("--head", default="v3", choices=["v3", "grid", "spatial"])
     ap.add_argument("--grid", type=int, default=128)
+    ap.add_argument("--manifest", default=str(MANIFEST), help="清单路径（默认 216 条冻结清单）")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--n", type=int, default=200)
     ap.add_argument("--out", default="")
@@ -135,7 +140,8 @@ def main():
     out = []
     for res in res_list:
         t0 = time.time()
-        r = (run_real(model, tok, proc, res, device, args.limit) if args.env == "real"
+        r = (run_real(model, tok, proc, res, device, args.limit,
+                      manifest=Path(args.manifest)) if args.env == "real"
              else run_synthetic(model, tok, proc, res, device, args.n))
         r["peak_vram_mb"] = round(torch.cuda.max_memory_allocated() / 2**20, 0) if torch.cuda.is_available() else None
         r["seconds"] = round(time.time() - t0, 1)
