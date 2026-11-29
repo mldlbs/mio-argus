@@ -32,10 +32,19 @@ MODEL_PATH = ROOT / "artifacts/checkpoints/computer_use_model_v3_real.pth"
 MANIFEST = ROOT / "artifacts/computer_use_inloop/audit_manifest.json"
 
 
-def load_model(device, ckpt=MODEL_PATH):
-    m = ComputerUseModelV3(num_actions=6, freeze_vit=True, freeze_gpt2=True).to(device)
+def load_model(device, ckpt=MODEL_PATH, head="v3", grid=128):
+    if head == "grid":
+        from grid_model import GridModel
+        m = GridModel(num_actions=6, freeze_vit=True, freeze_gpt2=True, grid=grid).to(device)
+    elif head == "spatial":
+        from grid_model import SpatialModel
+        m = SpatialModel(num_actions=6, freeze_vit=True, freeze_gpt2=True).to(device)
+    else:
+        m = ComputerUseModelV3(num_actions=6, freeze_vit=True, freeze_gpt2=True).to(device)
     state = torch.load(ckpt, map_location=device)
-    m.load_state_dict(state.get("model", state))
+    missing, unexpected = m.load_state_dict(state.get("model", state), strict=False)
+    if missing or unexpected:
+        print(f"[ckpt] missing={len(missing)} unexpected={len(unexpected)}")
     m.eval()
     return m
 
@@ -109,6 +118,8 @@ def main():
     ap.add_argument("--env", choices=("real", "synthetic"), required=True)
     ap.add_argument("--res", default="224,1024")
     ap.add_argument("--ckpt", default=str(MODEL_PATH), help="要评测的 checkpoint")
+    ap.add_argument("--head", default="v3", choices=["v3", "grid", "spatial"])
+    ap.add_argument("--grid", type=int, default=128)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--n", type=int, default=200)
     ap.add_argument("--out", default="")
@@ -116,8 +127,10 @@ def main():
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     res_list = [int(v) for v in args.res.split(",")]
-    model, tok, proc = load_model(device, args.ckpt), get_tokenizer(), get_image_processor()
-    print(f"[setup] device={device} ckpt={Path(args.ckpt).name} res={res_list}", flush=True)
+    model = load_model(device, args.ckpt, head=args.head, grid=args.grid)
+    tok, proc = get_tokenizer(), get_image_processor()
+    print(f"[setup] device={device} ckpt={Path(args.ckpt).name} head={args.head} res={res_list}",
+          flush=True)
 
     out = []
     for res in res_list:
