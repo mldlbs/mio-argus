@@ -39,6 +39,9 @@ def load(ckpt, device, head="v3", grid=128):
     elif head == "spatial":
         from grid_model import SpatialModel
         m = SpatialModel(num_actions=6, freeze_vit=True, freeze_gpt2=True).to(device)
+    elif head == "patch":
+        from grid_model import PatchModel
+        m = PatchModel(num_actions=6, freeze_vit=True, freeze_gpt2=True).to(device)
     else:
         m = ComputerUseModelV3(num_actions=6, freeze_vit=True, freeze_gpt2=True).to(device)
     state = torch.load(ckpt, map_location=device)
@@ -125,7 +128,7 @@ if __name__ == "__main__":
     ap.add_argument("--n", type=int, default=84)
     ap.add_argument("--res", type=int, default=224)
     ap.add_argument("--out", default="results/computer_use/modality_ablation.json")
-    ap.add_argument("--head", default="v3", choices=["v3", "grid", "spatial"])
+    ap.add_argument("--head", default="v3", choices=["v3", "grid", "spatial", "patch"])
     ap.add_argument("--grid", type=int, default=128)
     a = ap.parse_args()
     run(a.ckpt, a.n, a.res, a.out, head=a.head, grid=a.grid)
