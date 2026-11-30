@@ -314,6 +314,10 @@ def main():
                     help="输入分辨率（A'：224→768，每 token 覆盖 183px→53px）")
     ap.add_argument("--batch-size", type=int, default=BATCH_SIZE)
     ap.add_argument("--device", default="")
+    ap.add_argument("--neg-weight", type=float, default=0.0,
+                    help="D2：负指令间隔损失权重（>0 才启用，需要 --head patch）")
+    ap.add_argument("--neg-margin", type=float, default=0.15,
+                    help="D2：错指令预测与真实目标的最小 L1 距离（归一化）")
     args = ap.parse_args()
     apps = [a.strip() for a in args.apps.split(",") if a.strip()]
     if args.img_size != 224 and args.head not in ("grid", "spatial", "patch"):
@@ -407,6 +411,17 @@ def main():
             images = batch["image"].to(device)
             outputs = model(images, batch["input_ids"].to(device), batch["attention_mask"].to(device))
             loss = model.compute_loss(outputs, batch, action_weights=action_weights)
+
+            # D2：负指令间隔——同图配错指令，预测必须离真实目标至少 margin 远
+            if args.neg_weight > 0:
+                perm = torch.randperm(images.size(0))
+                out_neg = model(images, batch["input_ids"][perm].to(device),
+                                batch["attention_mask"][perm].to(device))
+                m_ = batch["coord_mask"].bool().to(device)
+                if bool(m_.any()):
+                    d = (out_neg["coord_pred"][m_] -
+                         batch["coords"].to(device)[m_]).abs().sum(dim=1)
+                    loss = loss + args.neg_weight * torch.relu(args.neg_margin - d).mean()
 
             optimizer.zero_grad()
             loss.backward()
