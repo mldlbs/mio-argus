@@ -1,0 +1,2568 @@
+{
+  "ts": "2026-12-02T07:47:02",
+  "apps": [
+    "qgis",
+    "notepad"
+  ],
+  "base_ckpt": "artifacts\\checkpoints\\inloop_p2_patch448_e30.pth",
+  "out": "artifacts\\checkpoints\\inloop_d1b2_mix.pth",
+  "n_total": 3720,
+  "n_train": 2897,
+  "n_val": 823,
+  "val_tasks": [
+    "menu_00",
+    "menu_04",
+    "menu_10",
+    "menu_11",
+    "menu_12",
+    "np_0005",
+    "np_0009",
+    "qgis-v00-00009",
+    "qgis-v00-00011",
+    "qgis-v00-00016",
+    "qgis-v00-00018",
+    "qgis-v00-00023",
+    "qgis-v00-00025",
+    "qgis-v00-00030",
+    "qgis-v00-00031",
+    "rp_0003",
+    "w25_r01",
+    "w26_v2_r00",
+    "w26_v2_r03",
+    "w26_v3_r02",
+    "w27_r01"
+  ],
+  "epochs": 8,
+  "lr": 0.0001,
+  "seed": 42,
+  "best_epoch": 8,
+  "best_val_action_acc": 1.0,
+  "train_action_counts": {
+    "click": 1383,
+    "type": 345,
+    "scroll": 0,
+    "move": 0,
+    "hotkey": 153,
+    "press": 1016
+  },
+  "val_action_counts": {
+    "click": 471,
+    "type": 83,
+    "scroll": 0,
+    "move": 0,
+    "hotkey": 39,
+    "press": 230
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.701534143394392,
+      "train_acc": 0.9955125992405938,
+      "val_action_acc": 1.0,
+      "val_coord_mae": 0.09975833022515161,
+      "val_n": 823
+    },
+    {
+      "epoch": 2,
+      "loss": 1.2220323158035864,
+      "train_acc": 0.9979288919571971,
+      "val_action_acc": 1.0,
+      "val_coord_mae": 0.07632557907578735,
+      "val_n": 823
+    },
+    {
+      "epoch": 3,
+      "loss": 1.2392155004071717,
+      "train_acc": 0.9962029685881947,
+      "val_action_acc": 1.0,
+      "val_coord_mae": 0.08931015169909402,
+      "val_n": 823
+    },
+    {
+      "epoch": 4,
+      "loss": 1.0419927850010038,
+      "train_acc": 0.9986192613047981,
+      "val_action_acc": 1.0,
+      "val_coord_mae": 0.08888588309910389,
+      "val_n": 823
+    },
+    {
+      "epoch": 5,
+      "loss": 1.0630291345829268,
+      "train_acc": 0.9975837072833966,
+      "val_action_acc": 1.0,
+      "val_coord_mae": 0.088266831347269,
+      "val_n": 823
+    },
+    {
+      "epoch": 6,
+      "loss": 1.1168035064124253,
+      "train_acc": 0.9979288919571971,
+      "val_action_acc": 0.9987849331713244,
+      "val_coord_mae": 0.08260256667263537,
+      "val_n": 823
+    },
+    {
+      "epoch": 7,
+      "loss": 1.0609450982072848,
+      "train_acc": 0.9944770452191922,
+      "val_action_acc": 1.0,
+      "val_coord_mae": 0.08421056939515378,
+      "val_n": 823
+    },
+    {
+      "epoch": 8,
+      "loss": 1.0692175641535455,
+      "train_acc": 0.9979288919571971,
+      "val_action_acc": 1.0,
+      "val_coord_mae": 0.06527565279036301,
+      "val_n": 823
+    }
+  ],
+  "val_metrics": {
+    "n": 823,
+    "action_acc": 1.0,
+    "per_class": {
+      "click": {
+        "n": 471,
+        "correct": 471
+      },
+      "type": {
+        "n": 83,
+        "correct": 83
+      },
+      "scroll": {
+        "n": 0,
+        "correct": 0
+      },
+      "move": {
+        "n": 0,
+        "correct": 0
+      },
+      "hotkey": {
+        "n": 39,
+        "correct": 39
+      },
+      "press": {
+        "n": 230,
+        "correct": 230
+      }
+    },
+    "coord_n": 471,
+    "coord_mae_norm": 0.06527565279036301,
+    "coord_med_norm": 0.05445389077067375,
+    "coord_med_px": 139.4019603729248,
+    "hit_n": 176,
+    "hit_rate": 0.30113636363636365,
+    "scroll_n": 0,
+    "scroll_acc": null,
+    "samples": [
+      {
+        "id": "menu_00:0",
+        "instruction": "Click the 'New' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          214.9,
+          107.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:1",
+        "instruction": "Click the 'New from Template' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          225.8,
+          103.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:2",
+        "instruction": "Click the 'Open…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          241.9,
+          103.8
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:3",
+        "instruction": "Click the 'Open From' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          221.6,
+          108.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:4",
+        "instruction": "Click the 'Open Recent' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          242.6,
+          107.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:5",
+        "instruction": "Click the 'Close' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          268.6,
+          98.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:6",
+        "instruction": "Click the 'Save' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          246.3,
+          107.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:7",
+        "instruction": "Click the 'Save As…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          234.5,
+          105.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:0",
+        "instruction": "Click the 'User Profiles' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          299.5,
+          103.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:1",
+        "instruction": "Click the 'Style Manager…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          298.8,
+          82.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:2",
+        "instruction": "Click the 'Custom Projections…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          302.9,
+          98.8
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:3",
+        "instruction": "Click the 'Keyboard Shortcuts…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          293.5,
+          79.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:4",
+        "instruction": "Click the 'Interface Customization…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          299.8,
+          86.5
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:5",
+        "instruction": "Click the 'Options…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          297.0,
+          93.8
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:0",
+        "instruction": "Click the 'Toolbox' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          708.2,
+          58.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:1",
+        "instruction": "Click the 'Model Designer…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          765.0,
+          57.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:2",
+        "instruction": "Click the 'History…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          763.6,
+          57.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:3",
+        "instruction": "Click the 'Results Viewer' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          777.6,
+          58.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:4",
+        "instruction": "Click the 'Edit Features In-Place' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          755.8,
+          58.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:0",
+        "instruction": "Click the 'Help Contents' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          514.9,
+          186.5
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:1",
+        "instruction": "Click the 'C++ API Documentation' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          526.6,
+          187.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:2",
+        "instruction": "Click the 'PyQGIS API Documentation' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          531.2,
+          188.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:3",
+        "instruction": "Click the 'Plugins' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          508.6,
+          185.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:4",
+        "instruction": "Click the 'Report an Issue' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          459.6,
+          180.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:5",
+        "instruction": "Click the 'Donate to QGIS' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          526.2,
+          176.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:6",
+        "instruction": "Click the 'Get Involved' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          506.3,
+          180.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:7",
+        "instruction": "Click the 'Need Commercial Support?' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          513.8,
+          182.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:0",
+        "instruction": "Click the 'New' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.8,
+          171.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:1",
+        "instruction": "Click the 'New from Template' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1190.0,
+          168.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:2",
+        "instruction": "Click the 'Open…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1190.0,
+          171.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:3",
+        "instruction": "Click the 'Open From' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1187.6,
+          171.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:4",
+        "instruction": "Click the 'Open Recent' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.8,
+          171.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:5",
+        "instruction": "Click the 'Close' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1191.5,
+          171.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:6",
+        "instruction": "Click the 'Save' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1192.9,
+          171.5
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:7",
+        "instruction": "Click the 'Save As…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1192.0,
+          170.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:0",
+        "instruction": "Click the 'User Profiles' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1230.0,
+          112.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:1",
+        "instruction": "Click the 'Style Manager…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1231.8,
+          114.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:2",
+        "instruction": "Click the 'Custom Projections…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1230.2,
+          113.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:3",
+        "instruction": "Click the 'Keyboard Shortcuts…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1232.2,
+          113.8
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:4",
+        "instruction": "Click the 'Interface Customization…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1231.8,
+          113.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:5",
+        "instruction": "Click the 'Options…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1231.9,
+          112.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_10:0",
+        "instruction": "Click the 'Mesh Calculator…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1344.5,
+          136.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_10:1",
+        "instruction": "Click the 'Reindex Faces and Vertices' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1339.8,
+          133.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:0",
+        "instruction": "Click the 'Toolbox' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1376.7,
+          130.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:1",
+        "instruction": "Click the 'Model Designer…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1362.6,
+          142.5
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:2",
+        "instruction": "Click the 'History…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1368.6,
+          139.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:3",
+        "instruction": "Click the 'Results Viewer' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1349.0,
+          150.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:4",
+        "instruction": "Click the 'Edit Features In-Place' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1359.7,
+          141.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:0",
+        "instruction": "Click the 'Help Contents' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1475.4,
+          136.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:1",
+        "instruction": "Click the 'C++ API Documentation' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1473.8,
+          136.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:2",
+        "instruction": "Click the 'PyQGIS API Documentation' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1468.0,
+          139.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:3",
+        "instruction": "Click the 'Plugins' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1471.0,
+          135.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:4",
+        "instruction": "Click the 'Report an Issue' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1457.2,
+          130.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:5",
+        "instruction": "Click the 'Donate to QGIS' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1476.6,
+          133.5
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:6",
+        "instruction": "Click the 'Get Involved' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1474.7,
+          134.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:7",
+        "instruction": "Click the 'Need Commercial Support?' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1471.9,
+          135.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:0",
+        "instruction": "Click the 'New' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1188.9,
+          171.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:1",
+        "instruction": "Click the 'New from Template' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.4,
+          168.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:2",
+        "instruction": "Click the 'Open…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.2,
+          171.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:0~0",
+        "instruction": "Click the 'New' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1188.9,
+          171.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:1~0",
+        "instruction": "Click the 'New from Template' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.4,
+          168.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:2~0",
+        "instruction": "Click the 'Open…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.2,
+          171.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:3~0",
+        "instruction": "Click the 'Open From' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1186.7,
+          171.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:4~0",
+        "instruction": "Click the 'Open Recent' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.1,
+          171.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:5~0",
+        "instruction": "Click the 'Close' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1190.8,
+          172.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:6~0",
+        "instruction": "Click the 'Save' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1192.3,
+          171.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:7~0",
+        "instruction": "Click the 'Save As…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1191.3,
+          170.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:0~0",
+        "instruction": "Click the 'User Profiles' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1230.4,
+          112.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:1~0",
+        "instruction": "Click the 'Style Manager…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1232.1,
+          114.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:2~0",
+        "instruction": "Click the 'Custom Projections…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1230.5,
+          113.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:3~0",
+        "instruction": "Click the 'Keyboard Shortcuts…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1232.4,
+          113.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:4~0",
+        "instruction": "Click the 'Interface Customization…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1231.9,
+          113.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:5~0",
+        "instruction": "Click the 'Options…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1232.1,
+          112.8
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:0~0",
+        "instruction": "Click the 'Toolbox' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1376.5,
+          131.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:1~0",
+        "instruction": "Click the 'Model Designer…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1361.5,
+          142.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:2~0",
+        "instruction": "Click the 'History…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1367.7,
+          139.5
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:3~0",
+        "instruction": "Click the 'Results Viewer' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1347.3,
+          150.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:4~0",
+        "instruction": "Click the 'Edit Features In-Place' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1358.7,
+          142.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:0~0",
+        "instruction": "Click the 'Help Contents' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1475.4,
+          136.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:1~0",
+        "instruction": "Click the 'C++ API Documentation' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1473.8,
+          136.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:2~0",
+        "instruction": "Click the 'PyQGIS API Documentation' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1468.0,
+          139.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:3~0",
+        "instruction": "Click the 'Plugins' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1471.0,
+          135.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:4~0",
+        "instruction": "Click the 'Report an Issue' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1457.2,
+          130.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:5~0",
+        "instruction": "Click the 'Donate to QGIS' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1476.6,
+          133.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:6~0",
+        "instruction": "Click the 'Get Involved' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1474.7,
+          134.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:7~0",
+        "instruction": "Click the 'Need Commercial Support?' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1471.9,
+          135.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:0~1",
+        "instruction": "Click the 'New' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1188.9,
+          171.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:1~1",
+        "instruction": "Click the 'New from Template' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.4,
+          168.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:2~1",
+        "instruction": "Click the 'Open…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.2,
+          171.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:3~1",
+        "instruction": "Click the 'Open From' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1186.7,
+          171.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:4~1",
+        "instruction": "Click the 'Open Recent' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.1,
+          171.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:5~1",
+        "instruction": "Click the 'Close' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1190.8,
+          172.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:6~1",
+        "instruction": "Click the 'Save' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1192.3,
+          171.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:7~1",
+        "instruction": "Click the 'Save As…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1191.3,
+          170.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:0~1",
+        "instruction": "Click the 'User Profiles' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1230.4,
+          112.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:1~1",
+        "instruction": "Click the 'Style Manager…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1232.1,
+          114.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:2~1",
+        "instruction": "Click the 'Custom Projections…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1230.5,
+          113.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:3~1",
+        "instruction": "Click the 'Keyboard Shortcuts…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1232.4,
+          113.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:4~1",
+        "instruction": "Click the 'Interface Customization…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1231.9,
+          113.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:5~1",
+        "instruction": "Click the 'Options…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1232.1,
+          112.8
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:0~1",
+        "instruction": "Click the 'Toolbox' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1376.5,
+          131.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:1~1",
+        "instruction": "Click the 'Model Designer…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1361.5,
+          142.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:2~1",
+        "instruction": "Click the 'History…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1367.7,
+          139.5
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:3~1",
+        "instruction": "Click the 'Results Viewer' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1347.3,
+          150.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:4~1",
+        "instruction": "Click the 'Edit Features In-Place' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1358.7,
+          142.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:0~1",
+        "instruction": "Click the 'Help Contents' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1475.4,
+          136.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:1~1",
+        "instruction": "Click the 'C++ API Documentation' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1473.8,
+          136.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:2~1",
+        "instruction": "Click the 'PyQGIS API Documentation' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1468.0,
+          139.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:3~1",
+        "instruction": "Click the 'Plugins' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1471.0,
+          135.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:4~1",
+        "instruction": "Click the 'Report an Issue' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1457.2,
+          130.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:5~1",
+        "instruction": "Click the 'Donate to QGIS' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1476.6,
+          133.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:6~1",
+        "instruction": "Click the 'Get Involved' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1474.7,
+          134.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:7~1",
+        "instruction": "Click the 'Need Commercial Support?' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1471.9,
+          135.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:0~2",
+        "instruction": "Click the 'New' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1188.9,
+          171.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:1~2",
+        "instruction": "Click the 'New from Template' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.4,
+          168.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:2~2",
+        "instruction": "Click the 'Open…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.2,
+          171.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:3~2",
+        "instruction": "Click the 'Open From' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1186.7,
+          171.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:4~2",
+        "instruction": "Click the 'Open Recent' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.1,
+          171.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:5~2",
+        "instruction": "Click the 'Close' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1190.8,
+          172.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:6~2",
+        "instruction": "Click the 'Save' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1192.3,
+          171.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:7~2",
+        "instruction": "Click the 'Save As…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1191.3,
+          170.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:0~2",
+        "instruction": "Click the 'User Profiles' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1230.4,
+          112.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:1~2",
+        "instruction": "Click the 'Style Manager…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1232.1,
+          114.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:2~2",
+        "instruction": "Click the 'Custom Projections…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1230.5,
+          113.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:3~2",
+        "instruction": "Click the 'Keyboard Shortcuts…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1232.4,
+          113.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:4~2",
+        "instruction": "Click the 'Interface Customization…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1231.9,
+          113.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:5~2",
+        "instruction": "Click the 'Options…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1232.1,
+          112.8
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:0~2",
+        "instruction": "Click the 'Toolbox' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1376.5,
+          131.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:1~2",
+        "instruction": "Click the 'Model Designer…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1361.5,
+          142.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:2~2",
+        "instruction": "Click the 'History…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1367.7,
+          139.5
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:3~2",
+        "instruction": "Click the 'Results Viewer' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1347.3,
+          150.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:4~2",
+        "instruction": "Click the 'Edit Features In-Place' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1358.7,
+          142.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:0~2",
+        "instruction": "Click the 'Help Contents' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1475.4,
+          136.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:1~2",
+        "instruction": "Click the 'C++ API Documentation' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1473.8,
+          136.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:2~2",
+        "instruction": "Click the 'PyQGIS API Documentation' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1468.0,
+          139.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:3~2",
+        "instruction": "Click the 'Plugins' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1471.0,
+          135.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:4~2",
+        "instruction": "Click the 'Report an Issue' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1457.2,
+          130.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:5~2",
+        "instruction": "Click the 'Donate to QGIS' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1476.6,
+          133.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:6~2",
+        "instruction": "Click the 'Get Involved' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1474.7,
+          134.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:7~2",
+        "instruction": "Click the 'Need Commercial Support?' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1471.9,
+          135.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:0~3",
+        "instruction": "Click the 'New' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1188.9,
+          171.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:1~3",
+        "instruction": "Click the 'New from Template' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.4,
+          168.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:2~3",
+        "instruction": "Click the 'Open…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.2,
+          171.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:3~3",
+        "instruction": "Click the 'Open From' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1186.7,
+          171.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:4~3",
+        "instruction": "Click the 'Open Recent' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.1,
+          171.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:5~3",
+        "instruction": "Click the 'Close' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1190.8,
+          172.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:6~3",
+        "instruction": "Click the 'Save' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1192.3,
+          171.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:7~3",
+        "instruction": "Click the 'Save As…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1191.3,
+          170.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:0~3",
+        "instruction": "Click the 'User Profiles' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1230.4,
+          112.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:1~3",
+        "instruction": "Click the 'Style Manager…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1232.1,
+          114.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:2~3",
+        "instruction": "Click the 'Custom Projections…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1230.5,
+          113.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:3~3",
+        "instruction": "Click the 'Keyboard Shortcuts…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1232.4,
+          113.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:4~3",
+        "instruction": "Click the 'Interface Customization…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1231.9,
+          113.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:5~3",
+        "instruction": "Click the 'Options…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1232.1,
+          112.8
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:0~3",
+        "instruction": "Click the 'Toolbox' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1376.5,
+          131.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:1~3",
+        "instruction": "Click the 'Model Designer…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1361.5,
+          142.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:2~3",
+        "instruction": "Click the 'History…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1367.7,
+          139.5
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:3~3",
+        "instruction": "Click the 'Results Viewer' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1347.3,
+          150.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:4~3",
+        "instruction": "Click the 'Edit Features In-Place' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1358.7,
+          142.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:0~3",
+        "instruction": "Click the 'Help Contents' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1475.4,
+          136.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:1~3",
+        "instruction": "Click the 'C++ API Documentation' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1473.8,
+          136.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:2~3",
+        "instruction": "Click the 'PyQGIS API Documentation' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1468.0,
+          139.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:3~3",
+        "instruction": "Click the 'Plugins' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1471.0,
+          135.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:4~3",
+        "instruction": "Click the 'Report an Issue' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1457.2,
+          130.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:5~3",
+        "instruction": "Click the 'Donate to QGIS' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1476.6,
+          133.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:6~3",
+        "instruction": "Click the 'Get Involved' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1474.7,
+          134.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:7~3",
+        "instruction": "Click the 'Need Commercial Support?' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1471.9,
+          135.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:0~4",
+        "instruction": "Click the 'New' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1188.9,
+          171.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:1~4",
+        "instruction": "Click the 'New from Template' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.4,
+          168.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:2~4",
+        "instruction": "Click the 'Open…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.2,
+          171.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:3~4",
+        "instruction": "Click the 'Open From' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1186.7,
+          171.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:4~4",
+        "instruction": "Click the 'Open Recent' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.1,
+          171.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:5~4",
+        "instruction": "Click the 'Close' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1190.8,
+          172.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:6~4",
+        "instruction": "Click the 'Save' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1192.3,
+          171.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:7~4",
+        "instruction": "Click the 'Save As…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1191.3,
+          170.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:0~4",
+        "instruction": "Click the 'User Profiles' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1230.4,
+          112.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:1~4",
+        "instruction": "Click the 'Style Manager…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1232.1,
+          114.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:2~4",
+        "instruction": "Click the 'Custom Projections…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1230.5,
+          113.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:3~4",
+        "instruction": "Click the 'Keyboard Shortcuts…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1232.4,
+          113.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:4~4",
+        "instruction": "Click the 'Interface Customization…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1231.9,
+          113.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_04:5~4",
+        "instruction": "Click the 'Options…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1232.1,
+          112.8
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:0~4",
+        "instruction": "Click the 'Toolbox' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1376.5,
+          131.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:1~4",
+        "instruction": "Click the 'Model Designer…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1361.5,
+          142.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:2~4",
+        "instruction": "Click the 'History…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1367.7,
+          139.5
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:3~4",
+        "instruction": "Click the 'Results Viewer' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1347.3,
+          150.7
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_11:4~4",
+        "instruction": "Click the 'Edit Features In-Place' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1358.7,
+          142.1
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:0~4",
+        "instruction": "Click the 'Help Contents' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1475.4,
+          136.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:1~4",
+        "instruction": "Click the 'C++ API Documentation' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1473.8,
+          136.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:2~4",
+        "instruction": "Click the 'PyQGIS API Documentation' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1468.0,
+          139.6
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:3~4",
+        "instruction": "Click the 'Plugins' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1471.0,
+          135.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:4~4",
+        "instruction": "Click the 'Report an Issue' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1457.2,
+          130.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:5~4",
+        "instruction": "Click the 'Donate to QGIS' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1476.6,
+          133.4
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:6~4",
+        "instruction": "Click the 'Get Involved' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1474.7,
+          134.0
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_12:7~4",
+        "instruction": "Click the 'Need Commercial Support?' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1471.9,
+          135.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:0~5",
+        "instruction": "Click the 'New' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1188.9,
+          171.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:1~5",
+        "instruction": "Click the 'New from Template' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.4,
+          168.9
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:2~5",
+        "instruction": "Click the 'Open…' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.2,
+          171.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:3~5",
+        "instruction": "Click the 'Open From' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1186.7,
+          171.2
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:4~5",
+        "instruction": "Click the 'Open Recent' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1189.1,
+          171.3
+        ],
+        "scroll_pred": 2
+      },
+      {
+        "id": "menu_00:5~5",
+        "instruction": "Click the 'Close' menuitem",
+        "action_true": "click",
+        "action_pred": "click",
+        "action_ok": true,
+        "xy_pred_px": [
+          1190.8,
+          172.0
+        ],
+        "scroll_pred": 2
+      }
+    ],
+    "majority_baseline": {
+      "action": "click",
+      "acc": 0.5722964763061968
+    }
+  },
+  "skipped": [],
+  "skipped_n": 0
+}

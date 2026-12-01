@@ -30,9 +30,12 @@ OUT_ROOT = ROOT / "artifacts/computer_use_inloop/fanout"
 pyautogui.FAILSAFE = True      # 鼠标移到左上角可中断
 
 
-def shot(win, path):
-    """只截 QGIS 窗口（不把桌面上其它窗口拍进来）。"""
-    img = win.capture_as_image()
+def shot(win, path, fullscreen=False):
+    """fullscreen=True 时截全屏（窗口已最大化）；否则只截窗口。"""
+    if fullscreen:
+        img = ImageGrab.grab(all_screens=False)
+    else:
+        img = win.capture_as_image()
     img.save(path)
     return list(img.size)
 
@@ -62,6 +65,8 @@ def main():
     ap.add_argument("--max-items", type=int, default=12, help="每个菜单最多记多少个条目")
     ap.add_argument("--dry-run", action="store_true", help="只枚举菜单栏，不点击")
     ap.add_argument("--exe", default=QGis)
+    ap.add_argument("--fullscreen", action="store_true",
+                    help="最大化窗口并截全屏，与历史训练数据同框（推荐）")
     args = ap.parse_args()
 
     ts = time.strftime("%Y%m%d_%H%M%S")
@@ -81,6 +86,14 @@ def main():
     try:
         win.maximize()
         time.sleep(1.5)
+        try:                       # QGIS 常忽略 UIA 的 maximize，直接铺满屏幕
+            win.set_window_rect(x=0, y=0, width=2560, height=1440)
+            time.sleep(1.2)
+        except Exception:                                    # noqa: BLE001
+            pass
+        if args.fullscreen:
+            win.set_focus()
+            time.sleep(0.8)
     except Exception as e:                                   # noqa: BLE001
         print(f"[warn] 最大化失败: {e}")
 
@@ -106,8 +119,8 @@ def main():
     rows = []
     # ---- 屏幕 1：菜单栏本身（同一屏、N 个目标） ----
     p1 = out / "shots" / "menubar.png"
-    size = shot(win, p1)
-    left, top = rect.left, rect.top
+    size = shot(win, p1, args.fullscreen)
+    ox, oy = (0, 0) if args.fullscreen else (rect.left, rect.top)
     g1 = "menubar"
     for m in menus:
         r = m.rectangle()
@@ -116,8 +129,8 @@ def main():
             continue
         rows.append({"id": f"{g1}:{len(rows)}", "screenshot": str(p1),
                      "instruction": f"Click the '{name}' menu", "action": "click",
-                     "params": {"x": (r.left + r.right) // 2 - left,
-                                "y": (r.top + r.bottom) // 2 - top},
+                     "params": {"x": (r.left + r.right) // 2 - ox,
+                                "y": (r.top + r.bottom) // 2 - oy},
                      "screen": size, "meta": {"app": "qgis", "group": g1,
                                               "rect": [r.left, r.top, r.right, r.bottom]}})
     print(f"[shot] menubar 图 {size}，目标 {sum(1 for x in rows if x['meta']['group']==g1)} 个")
@@ -125,7 +138,7 @@ def main():
     # ---- 同一屏：工具栏/面板上的具名控件（更大的同屏扇出） ----
     if not args.dry_run:
         p0 = out / "shots" / "main.png"
-        size0 = shot(win, p0)
+        size0 = shot(win, p0, args.fullscreen)
         g0 = "main_controls"
         n0 = 0
         seen0 = set()
@@ -152,8 +165,8 @@ def main():
                     seen0.add(k)
                     rows.append({"id": f"{g0}:{n0}", "screenshot": str(p0),
                                  "instruction": f"Click the '{t}' {ct.lower()}", "action": "click",
-                                 "params": {"x": (r.left + r.right) // 2 - left,
-                                            "y": (r.top + r.bottom) // 2 - top},
+                                 "params": {"x": (r.left + r.right) // 2 - ox,
+                                            "y": (r.top + r.bottom) // 2 - oy},
                                  "screen": size0, "meta": {"app": "qgis", "group": g0,
                                                            "rect": [r.left, r.top, r.right, r.bottom]}})
                     n0 += 1
@@ -176,7 +189,7 @@ def main():
             continue
         time.sleep(0.8)
         p = out / "shots" / f"menu_{mi:02d}.png"
-        size = shot(win, p)
+        size = shot(win, p, args.fullscreen)
         g = f"menu_{mi:02d}"
         n = 0
         try:
@@ -202,8 +215,8 @@ def main():
             seen.add(k)
             rows.append({"id": f"{g}:{n}", "screenshot": str(p),
                          "instruction": f"Click the '{t}' menuitem", "action": "click",
-                         "params": {"x": (r.left + r.right) // 2 - left,
-                                    "y": (r.top + r.bottom) // 2 - top},
+                         "params": {"x": (r.left + r.right) // 2 - ox,
+                                    "y": (r.top + r.bottom) // 2 - oy},
                          "screen": size, "meta": {"app": "qgis", "group": g,
                                                   "rect": [r.left, r.top, r.right, r.bottom]}})
             n += 1
