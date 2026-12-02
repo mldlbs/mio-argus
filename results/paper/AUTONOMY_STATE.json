@@ -1,27 +1,60 @@
 {
- "version": 4,
- "updated": "2026-12-03T02:26:00",
- "last_run": "2026-12-03T02:26:00",
+ "version": 5,
+ "updated": "2026-12-03T03:25:00",
+ "last_run": "2026-12-03T03:25:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M1",
  "milestone_status": "achieved_on_visible_label_subset",
- "milestone_note": "模板对齐后，可见标签（QPushButton）子集 follow=45.9%；全量仍 0%（候选 80% 是图标按钮，标签不在像素里）",
+ "milestone_note": "可见标签子集 follow：全量 45.9%，留出 task(w27_r01) 47.1% —— 模板对齐后成立，且跨 task 泛化",
  "next_action": {
   "id": "M1-d",
-  "what": "把训练数据从 QPushButton 扩到 menuitem / treeitem（同样文本可见），目标 ≥1000 对；并用可见标签子集作为官方口径",
-  "why": "45.9% 证明机制成立；现在要覆盖更多控件类型，才能把『可见标签子集』从 231 条扩到可用的规模",
-  "criteria": "扩量后可见标签子集 follow ≥45%（不退）且覆盖 ≥3 类控件",
-  "cost": "1 次训练（≤60min，明日预算）",
+  "what": "把可见标签数据从 314 对扩到 ≥600 对（QPushButton 314 + fanout menuitem 133 + QComboBox 106），训练后复测留出 follow",
+  "why": "47.1% 证明机制成立，现在要覆盖更多控件类型；当日训练预算已满",
+  "criteria": "留出 follow ≥45% 且覆盖 ≥3 类控件",
+  "cost": "1 次训练（≤60min，2026-12-04 预算）",
   "prereg": "results/computer_use/M1C_RESULTS.md"
  },
  "attempts": [
-  {"date": "2026-11-29", "action": "P5 同屏多指令", "result": "0/648"},
-  {"date": "2026-12-01", "action": "D2 负指令损失", "result": "0%，精度腰斩"},
-  {"date": "2026-12-02", "action": "D1-b 81 对混训", "result": "0/74，旧能力 -7pp"},
-  {"date": "2026-12-02", "action": "D1-x 扩采", "result": "218 对；对话框自动化不可靠"},
-  {"date": "2026-12-03", "action": "M1-a 784 对（10ep）", "result": "欠训；训练屏 7.45%"},
-  {"date": "2026-12-03", "action": "M1-b 314 对（120ep）", "result": "留出 27.1%"},
-  {"date": "2026-12-03", "action": "M1-c 模板对齐重测", "result": "可见标签子集 45.9%（全量 0%）"}
+  {
+   "date": "2026-11-29",
+   "action": "P5 同屏多指令",
+   "result": "0/648"
+  },
+  {
+   "date": "2026-12-01",
+   "action": "D2 负指令损失",
+   "result": "0%，精度腰斩"
+  },
+  {
+   "date": "2026-12-02",
+   "action": "D1-b 81 对混训",
+   "result": "0/74，旧能力 -7pp"
+  },
+  {
+   "date": "2026-12-02",
+   "action": "D1-x 扩采",
+   "result": "218 对；对话框自动化不可靠"
+  },
+  {
+   "date": "2026-12-03",
+   "action": "M1-a 784 对（10ep）",
+   "result": "欠训；训练屏 7.45%"
+  },
+  {
+   "date": "2026-12-03",
+   "action": "M1-b 314 对（120ep）",
+   "result": "留出 27.1%"
+  },
+  {
+   "date": "2026-12-03",
+   "action": "M1-c 模板对齐重测",
+   "result": "可见标签子集 45.9%（全量 0%）"
+  },
+  {
+   "date": "2026-12-03",
+   "action": "M1-c 留出验证",
+   "result": "held-out task follow 47.1%（n=87）"
+  }
  ],
  "blockers": [
   "图标按钮（QToolButton）标签不可见，占清单候选 80%——不是模型问题，是任务定义问题",

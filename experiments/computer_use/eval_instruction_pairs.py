@@ -71,6 +71,7 @@ def main():
     ap.add_argument("--only-classes", default="", help="逗号分隔的 cls 白名单，如 QPushButton")
     ap.add_argument("--with-role", action="store_true",
                     help="指令里加角色词（与训练模板一致）")
+    ap.add_argument("--tasks", default="", help="逗号分隔的 task 白名单（留出集验证用）")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--out", default="results/computer_use/instruction_pairs.json")
     args = ap.parse_args()
@@ -79,6 +80,9 @@ def main():
     model = load_model(args.ckpt, args.head, device)
     tok, proc = get_tokenizer(), get_image_processor()
     rows = json.load(open(MAN, encoding="utf-8"))["rows"]
+    if args.tasks:
+        keep = {t.strip() for t in args.tasks.split(",") if t.strip()}
+        rows = [r for r in rows if r.get("task") in keep]
     if args.limit:
         rows = rows[:args.limit]
 
