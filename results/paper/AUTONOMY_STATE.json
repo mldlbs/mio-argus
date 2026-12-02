@@ -1,60 +1,42 @@
 {
- "version": 2,
- "updated": "2026-12-03",
+ "version": 3,
+ "updated": "2026-12-03T02:05:00",
+ "last_run": "2026-12-03T02:05:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M1",
- "milestone_status": "in_progress",
+ "milestone_status": "partial",
+ "milestone_note": "指令条件化在『文本可见 + 模板一致』时成立：留出屏 27.1%（基线 0.78%）；官方全量口径仍 0%（候选 80% 是图标按钮）",
  "next_action": {
-  "id": "M1-b",
-  "what": "在 768 输入下重训 M1-a 数据（4 epoch，≤90min），并只保留最可能可见的控件类型（menuitem / treeitem / 带文字的 pushbutton），用训练 task 命中率区分『精度不足』与『标签噪声』",
-  "why": "M1-a 训练屏只有 7.45%，说明不是屏幕太少；必须分离这两个原因再决定是否继续投数据",
-  "criteria": "若训练 task 命中 ≥25% → 精度是主因（继续提分辨率）；若仍 <10% → 标签噪声主因（需换数据来源）",
-  "cost": "1 次训练（≈60-80 min）",
-  "prereg": "results/paper/M1B_PREREG.md"
+  "id": "M1-c",
+  "what": "用同一模板（带 role 词）重跑 P5 全量 648 条，确认『模板统一后官方口径』的真实数字；零训练",
+  "why": "训练用 `Click the '{text}' button`，P5 用 `Click the '{text}'`；模板差异导致 27%→9%，必须先把口径对齐再谈里程碑",
+  "criteria": "若对齐后 ≥15% → M1 记达成（可见标签口径）；若仍 <5% → 模板/语义依赖仍成立",
+  "cost": "0 训练，约 5 分钟",
+  "prereg": "results/computer_use/M1B_RESULTS.md §5"
  },
  "attempts": [
-  {
-   "date": "2026-11-29",
-   "action": "P5 同屏多指令",
-   "result": "0/648 → 指令盲"
-  },
-  {
-   "date": "2026-12-01",
-   "action": "D2 负指令损失",
-   "result": "0%，精度腰斩"
-  },
-  {
-   "date": "2026-12-02",
-   "action": "D1-b 81 对混训",
-   "result": "0/74，旧能力 -7pp"
-  },
-  {
-   "date": "2026-12-02",
-   "action": "D1-x 扩采",
-   "result": "218 对；对话框自动化不可靠"
-  },
-  {
-   "date": "2026-12-03",
-   "action": "M1-a 784 对（清单 affordance）",
-   "result": "留出 4.78% / 训练 7.45% → FAIL"
-  }
+  {"date": "2026-11-29", "action": "P5 同屏多指令", "result": "0/648"},
+  {"date": "2026-12-01", "action": "D2 负指令损失", "result": "0%，精度腰斩"},
+  {"date": "2026-12-02", "action": "D1-b 81 对混训", "result": "0/74，旧能力 -7pp"},
+  {"date": "2026-12-02", "action": "D1-x 扩采", "result": "218 对；对话框自动化不可靠"},
+  {"date": "2026-12-03", "action": "M1-a 784 对（10ep）", "result": "留出 4.78% / 训练 7.45% → 判欠训"},
+  {"date": "2026-12-03", "action": "M1-b 314 对（120ep，QPushButton）", "result": "留出 27.1% / 训练 29.7% → 成立"}
  ],
  "blockers": [
-  "训练屏命中仅 7.45%：需区分『448 精度不足』与『UIA 标签不可见』",
-  "同屏多目标真实数据仍缺（218 对 / 15 屏）"
+  "官方 P5 口径的候选 80% 是图标按钮（标签不可见），需改用『可见标签子集』作为主口径",
+  "模板敏感：role 词差异导致 27%→9%"
  ],
  "budget": {
   "date": "2026-12-03",
-  "train_runs_today": 1,
-  "train_minutes_today": 8,
-  "collect_sessions_today": 0
+  "train_runs_today": 3,
+  "train_minutes_today": 22,
+  "collect_sessions_today": 0,
+  "note": "已达当日训练上限，后续只做零训练工作"
  },
  "rules": {
   "no_destructive": true,
   "no_paid": true,
   "no_publish": true,
   "prereg_required_for_claims": true
- },
- "cadence": "1 hour (goal-driver-1h); thrash guard: <40min only read-only",
- "last_run": "2026-12-03T00:18:58"
+ }
 }

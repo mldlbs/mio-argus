@@ -60,6 +60,7 @@ def main():
     ap.add_argument("--head", default="patch", choices=["patch", "v3"])
     ap.add_argument("--res", type=int, default=768)
     ap.add_argument("--per-row", type=int, default=3)
+    ap.add_argument("--only-classes", default="", help="逗号分隔的 cls 白名单，如 QPushButton")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--out", default="results/computer_use/instruction_pairs.json")
     args = ap.parse_args()
@@ -80,6 +81,9 @@ def main():
         px = proc(images=img, return_tensors="pt", do_resize=False)["pixel_values"].to(device)
 
         cands = [a for a in (r.get("affordances") or []) if usable(a) and not overlap(a, r)]
+        if args.only_classes:
+            allowed = {c.strip() for c in args.only_classes.split(",") if c.strip()}
+            cands = [a for a in cands if (a.get("cls") or "") in allowed]
         cands.sort(key=lambda a: (box(a)[1], box(a)[0]))
         for a in cands[:args.per_row]:
             ins = f"Click the '{a['text'].strip()}'"

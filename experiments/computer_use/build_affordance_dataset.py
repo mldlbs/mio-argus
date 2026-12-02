@@ -54,9 +54,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--texty-only", action="store_true", default=True)
     ap.add_argument("--holdout-task", default="w27_r01")
+    ap.add_argument("--only-classes", default="",
+                    help="逗号分隔的 cls 白名单（例如 QPushButton），空表示不限制")
+    ap.add_argument("--out-dir", default=str(OUT))
     args = ap.parse_args()
 
     man = json.loads(MAN.read_text(encoding="utf-8"))
+    allowed = {c.strip() for c in args.only_classes.split(",") if c.strip()}
     rows = man["rows"]
     tasks = sorted({r["task"] for r in rows})
     print(f"清单 {len(rows)} 行，tasks={tasks}")
@@ -66,6 +70,8 @@ def main():
         task = r["task"]
         W, H = r["screen"]
         for a in (r.get("affordances") or []):
+            if allowed and (a.get("cls") or "") not in allowed:
+                continue
             if not usable(a, args.texty_only):
                 continue
             t = a["text"].strip()
@@ -83,8 +89,9 @@ def main():
             })
             per_task[task] += 1
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "demo.json").write_text(json.dumps(out_rows, ensure_ascii=False), encoding="utf-8")
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "demo.json").write_text(json.dumps(out_rows, ensure_ascii=False), encoding="utf-8")
 
     split = {"holdout_task": args.holdout_task, "tasks": tasks,
              "pairs_per_task": dict(per_task), "total": len(out_rows),
@@ -92,7 +99,7 @@ def main():
     sp = ROOT / "results/computer_use/m1a_split.json"
     sp.write_text(json.dumps(split, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    print(f"[out] {OUT / 'demo.json'}  pairs={len(out_rows)}")
+    print(f"[out] {out_dir / 'demo.json'}  pairs={len(out_rows)}")
     print("每 task 对数:", dict(per_task))
     print(f"[out] {sp}")
     return 0
