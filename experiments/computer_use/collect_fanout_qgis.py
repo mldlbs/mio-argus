@@ -187,40 +187,53 @@ def main():
         except Exception as e:                               # noqa: BLE001
             print(f"  [{name}] 点击失败: {e}")
             continue
-        time.sleep(0.8)
-        p = out / "shots" / f"menu_{mi:02d}.png"
-        size = shot(win, p, args.fullscreen)
-        g = f"menu_{mi:02d}"
-        n = 0
-        try:
-            items = win.descendants(control_type="MenuItem")
-        except Exception:                                    # noqa: BLE001
-            items = []
         mbar_bottom = menubar.rectangle().bottom
-        seen = set()
-        for it in items:
-            t = (it.window_text() or "").strip()
-            if not t:
-                continue
+        # 采集最多两次：第一次若为 0（菜单没打开/被 Esc 打断），重试一次
+        for attempt in range(2):
+            p = out / "shots" / f"menu_{mi:02d}.png"
+            size = shot(win, p, args.fullscreen)
+            g = f"menu_{mi:02d}"
+            n = 0
             try:
-                r = it.rectangle()
+                items = win.descendants(control_type="MenuItem")
             except Exception:                                # noqa: BLE001
-                continue
-            # 只看下拉区（菜单栏下方），并去掉菜单栏自身
-            if r.top < mbar_bottom or r.width() < 8 or r.height() < 4:
-                continue
-            k = (t, r.left, r.top, r.right, r.bottom)
-            if k in seen:
-                continue
-            seen.add(k)
-            rows.append({"id": f"{g}:{n}", "screenshot": str(p),
-                         "instruction": f"Click the '{t}' menuitem", "action": "click",
-                         "params": {"x": (r.left + r.right) // 2 - ox,
-                                    "y": (r.top + r.bottom) // 2 - oy},
-                         "screen": size, "meta": {"app": "qgis", "group": g,
-                                                  "rect": [r.left, r.top, r.right, r.bottom]}})
-            n += 1
-            if n >= args.max_items:
+                items = []
+            seen = set()
+            new_rows = []
+            for it in items:
+                t = (it.window_text() or "").strip()
+                if not t:
+                    continue
+                try:
+                    r = it.rectangle()
+                except Exception:                            # noqa: BLE001
+                    continue
+                # 只看下拉区（菜单栏下方），并去掉菜单栏自身
+                if r.top < mbar_bottom or r.width() < 8 or r.height() < 4:
+                    continue
+                k = (t, r.left, r.top, r.right, r.bottom)
+                if k in seen:
+                    continue
+                seen.add(k)
+                new_rows.append({"id": f"{g}:{len(new_rows)}", "screenshot": str(p),
+                                 "instruction": f"Click the '{t}' menuitem", "action": "click",
+                                 "params": {"x": (r.left + r.right) // 2 - ox,
+                                            "y": (r.top + r.bottom) // 2 - oy},
+                                 "screen": size, "meta": {"app": "qgis", "group": g,
+                                                          "rect": [r.left, r.top, r.right, r.bottom]}})
+                if len(new_rows) >= args.max_items:
+                    break
+            n = len(new_rows)
+            if n > 0:
+                rows.extend(new_rows)
+                break
+            # 没抓到 → 重新点开再试
+            try:
+                pyautogui.press("esc")
+                time.sleep(0.3)
+                m.click_input()
+                time.sleep(1.6)
+            except Exception:                                # noqa: BLE001
                 break
         pyautogui.press("esc")
         time.sleep(0.4)
