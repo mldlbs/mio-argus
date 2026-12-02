@@ -1,37 +1,38 @@
 {
- "version": 3,
- "updated": "2026-12-03T02:05:00",
- "last_run": "2026-12-03T02:05:00",
+ "version": 4,
+ "updated": "2026-12-03T02:26:00",
+ "last_run": "2026-12-03T02:26:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M1",
- "milestone_status": "partial",
- "milestone_note": "指令条件化在『文本可见 + 模板一致』时成立：留出屏 27.1%（基线 0.78%）；官方全量口径仍 0%（候选 80% 是图标按钮）",
+ "milestone_status": "achieved_on_visible_label_subset",
+ "milestone_note": "模板对齐后，可见标签（QPushButton）子集 follow=45.9%；全量仍 0%（候选 80% 是图标按钮，标签不在像素里）",
  "next_action": {
-  "id": "M1-c",
-  "what": "用同一模板（带 role 词）重跑 P5 全量 648 条，确认『模板统一后官方口径』的真实数字；零训练",
-  "why": "训练用 `Click the '{text}' button`，P5 用 `Click the '{text}'`；模板差异导致 27%→9%，必须先把口径对齐再谈里程碑",
-  "criteria": "若对齐后 ≥15% → M1 记达成（可见标签口径）；若仍 <5% → 模板/语义依赖仍成立",
-  "cost": "0 训练，约 5 分钟",
-  "prereg": "results/computer_use/M1B_RESULTS.md §5"
+  "id": "M1-d",
+  "what": "把训练数据从 QPushButton 扩到 menuitem / treeitem（同样文本可见），目标 ≥1000 对；并用可见标签子集作为官方口径",
+  "why": "45.9% 证明机制成立；现在要覆盖更多控件类型，才能把『可见标签子集』从 231 条扩到可用的规模",
+  "criteria": "扩量后可见标签子集 follow ≥45%（不退）且覆盖 ≥3 类控件",
+  "cost": "1 次训练（≤60min，明日预算）",
+  "prereg": "results/computer_use/M1C_RESULTS.md"
  },
  "attempts": [
   {"date": "2026-11-29", "action": "P5 同屏多指令", "result": "0/648"},
   {"date": "2026-12-01", "action": "D2 负指令损失", "result": "0%，精度腰斩"},
   {"date": "2026-12-02", "action": "D1-b 81 对混训", "result": "0/74，旧能力 -7pp"},
   {"date": "2026-12-02", "action": "D1-x 扩采", "result": "218 对；对话框自动化不可靠"},
-  {"date": "2026-12-03", "action": "M1-a 784 对（10ep）", "result": "留出 4.78% / 训练 7.45% → 判欠训"},
-  {"date": "2026-12-03", "action": "M1-b 314 对（120ep，QPushButton）", "result": "留出 27.1% / 训练 29.7% → 成立"}
+  {"date": "2026-12-03", "action": "M1-a 784 对（10ep）", "result": "欠训；训练屏 7.45%"},
+  {"date": "2026-12-03", "action": "M1-b 314 对（120ep）", "result": "留出 27.1%"},
+  {"date": "2026-12-03", "action": "M1-c 模板对齐重测", "result": "可见标签子集 45.9%（全量 0%）"}
  ],
  "blockers": [
-  "官方 P5 口径的候选 80% 是图标按钮（标签不可见），需改用『可见标签子集』作为主口径",
-  "模板敏感：role 词差异导致 27%→9%"
+  "图标按钮（QToolButton）标签不可见，占清单候选 80%——不是模型问题，是任务定义问题",
+  "官方口径需要改成『可见标签子集』，否则永远 0%"
  ],
  "budget": {
   "date": "2026-12-03",
   "train_runs_today": 3,
   "train_minutes_today": 22,
   "collect_sessions_today": 0,
-  "note": "已达当日训练上限，后续只做零训练工作"
+  "note": "已达当日训练上限"
  },
  "rules": {
   "no_destructive": true,

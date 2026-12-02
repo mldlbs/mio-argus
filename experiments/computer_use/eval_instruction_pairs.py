@@ -42,6 +42,14 @@ def overlap(a, r, pad=2):
     return not (ax2 < x1 - pad or ax1 > x2 + pad or ay2 < y1 - pad or ay1 > y2 + pad)
 
 
+ROLE = {
+    "QMenu": "menuitem", "QAction": "menuitem", "QToolButton": "button",
+    "QPushButton": "button", "QComboBox": "combobox", "QTreeWidget": "treeitem",
+    "QTreeView": "treeitem", "QLineEdit": "edit", "QCheckBox": "checkbox",
+    "QRadioButton": "radio", "QgsSpinBox": "spinbox", "QgsDoubleSpinBox": "spinbox",
+}
+
+
 def load_model(ckpt, head, device):
     if head == "patch":
         from grid_model import PatchModel
@@ -61,6 +69,8 @@ def main():
     ap.add_argument("--res", type=int, default=768)
     ap.add_argument("--per-row", type=int, default=3)
     ap.add_argument("--only-classes", default="", help="逗号分隔的 cls 白名单，如 QPushButton")
+    ap.add_argument("--with-role", action="store_true",
+                    help="指令里加角色词（与训练模板一致）")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--out", default="results/computer_use/instruction_pairs.json")
     args = ap.parse_args()
@@ -86,7 +96,9 @@ def main():
             cands = [a for a in cands if (a.get("cls") or "") in allowed]
         cands.sort(key=lambda a: (box(a)[1], box(a)[0]))
         for a in cands[:args.per_row]:
-            ins = f"Click the '{a['text'].strip()}'"
+            role = ROLE.get(a.get("cls") or "", "control")
+            txt = a["text"].strip()
+            ins = f"Click the '{txt}' {role}" if args.with_role else f"Click the '{txt}'"
             enc = tok(ins, return_tensors="pt", truncation=True, max_length=64, padding="max_length")
             with torch.no_grad():
                 out = model(px, enc["input_ids"].to(device), enc["attention_mask"].to(device))
