@@ -104,6 +104,26 @@ M2-b/M2-c 都需要**新采集**，按章程 §3/§4 走采集预算（今日 0/
 
 **M2 用当前 220M 臂不可行**——不是 harness 的问题，是臂的能力不够。
 
+## 5.3 复核三（同日）：换成 UGround 也不行——是任务族的问题
+
+把 UGround-2B 接进 w31_loop（`--head uground`），1 trial × 1 attempt：
+
+```
+zoom_full   a1: out_of_window pred=(2363,1413)
+zoom_last   a1: out_of_window pred=(2355,1413)
+zoom_native a1: out_of_window pred=(2391,1413)
+success 0/3
+```
+
+三次都落在**屏幕右下角 (0.92, 0.98)**——UGround 的"找不到"行为，37s/次。
+
+⇒ **不是"小模型不行"，是这批任务本身不可做**：
+目标是**图标工具栏按钮**（`Zoom to Native Resolution` 这种），名字不在像素里，
+连 2B 专用 grounder 也定位不到。
+
+**结论：M2 必须换任务族**，换成"目标带可见文字 + 终局可机械判定"的任务。
+候选：Notepad 的"输入文本 → 保存到临时文件 → 读回校验"（全链路文字可见、验证器就是文件内容）。
+
 ## 6. 变更记录
 | 日期 | 版本 | 变更 |
 |---|---|---|

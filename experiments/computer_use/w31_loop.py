@@ -45,6 +45,36 @@ OUT = ROOT / "results" / "computer_use" / "w31_results.json"
 
 
 def make_brain(ckpt, head="v3", res=224):
+    if head == "uground":
+        from transformers import AutoProcessor, Qwen2VLForConditionalGeneration
+        from audit_eval import UGROUND_PROMPT, _parse_xy
+
+        class UGBrain:
+            def __init__(self):
+                import torch as _torch
+                self.device = _torch.device("cuda" if _torch.cuda.is_available() else "cpu")
+                self.proc = AutoProcessor.from_pretrained(ckpt)
+                self.model = Qwen2VLForConditionalGeneration.from_pretrained(
+                    ckpt, torch_dtype=_torch.bfloat16, device_map=str(self.device)).eval()
+
+            def predict(self, img, instruction):
+                import torch as _torch
+                t0 = time.time()
+                msgs = [{"role": "user", "content": [
+                    {"type": "image"},
+                    {"type": "text", "text": UGROUND_PROMPT.format(desc=instruction)}]}]
+                text = self.proc.apply_chat_template(msgs, tokenize=False,
+                                                     add_generation_prompt=True)
+                inputs = self.proc(text=[text], images=[img], return_tensors="pt").to(self.device)
+                with _torch.no_grad():
+                    gen = self.model.generate(**inputs, max_new_tokens=32, do_sample=False)
+                ans = self.proc.batch_decode(gen[:, inputs["input_ids"].shape[1]:],
+                                             skip_special_tokens=True)[0]
+                pt = _parse_xy(ans)
+                return {"action": "click", "coord": pt or [0.5, 0.5], "scroll": "none",
+                        "ms": round((time.time() - t0) * 1000, 1)}
+
+        return UGBrain()
     """W31 用微调后的 checkpoint（W30），不是 W28 的基线模型。"""
     import torch
     from mio_argus import (ACTION_MAP, ComputerUseModelV3, get_image_processor,
@@ -234,7 +264,7 @@ def main():
                          "「验证 + 随机搜索」能否偶然命中")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--ckpt", default=str(ROOT / "artifacts" / "checkpoints" / "w30_full.pth"))
-    ap.add_argument("--head", default="v3", choices=["v3", "patch", "patchmlp"])
+    ap.add_argument("--head", default="v3", choices=["v3", "patch", "patchmlp", "uground"])
     ap.add_argument("--res", type=int, default=224)
     ap.add_argument("--out", default=str(OUT))
     args = ap.parse_args()
