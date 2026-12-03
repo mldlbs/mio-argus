@@ -219,7 +219,25 @@ def main():
     ap.add_argument("--out", default=str(OUT))
     args = ap.parse_args()
 
-    call({"op": "win", "maximize": True})
+    # bridge 可能还没起来：先探活，失败则拉 QGIS（ensure_qgis 会带起 bridge）
+    for _ in range(3):
+        try:
+            call({"op": "win", "maximize": True}, timeout=5)
+            break
+        except Exception:                                    # noqa: BLE001
+            log("[env] bridge 未就绪，尝试启动 QGIS（bridge 约 20-40s）")
+            try:
+                import collect_inloop as CI
+                CI.ensure_qgis()
+            except Exception as e:                           # noqa: BLE001
+                log(f"[warn] ensure_qgis 失败: {type(e).__name__}")
+            for _ in range(30):
+                time.sleep(3)
+                try:
+                    call({"op": "win", "maximize": True}, timeout=3)
+                    break
+                except Exception:                            # noqa: BLE001
+                    continue
     qg = qgis_window()
     if qg is None:
         import collect_inloop as CI
