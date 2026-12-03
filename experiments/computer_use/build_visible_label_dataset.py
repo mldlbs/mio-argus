@@ -68,9 +68,10 @@ def main():
             d["screen"] = r.get("screen") or [2560, 1440]
             rows.append(d)
 
-    # 统一 id
+    # 统一 id：task 放在冒号前（train_inloop 用 id.split(':')[0] 当 task）
     for i, r in enumerate(rows):
-        r["id"] = f"vis{i:05d}:{r.get('meta', {}).get('task', 'x')}"
+        task = (r.get("meta") or {}).get("task", "x")
+        r["id"] = f"{task}:{i:05d}"
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "demo.json").write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
