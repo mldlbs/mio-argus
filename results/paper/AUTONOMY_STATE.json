@@ -1,7 +1,7 @@
 {
- "version": 17,
- "updated": "2026-12-03T15:25:00",
- "last_run": "2026-12-03T15:25:00",
+ "version": 18,
+ "updated": "2026-12-03T16:25:00",
+ "last_run": "2026-12-03T16:25:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M1",
  "milestone_status": "achieved_on_visible_label_subset",
@@ -114,11 +114,17 @@
    "date": "2026-12-03",
    "action": "两个零训练推理修法",
    "result": "平滑无效、锐化命中不变 → 排除"
+  },
+  {
+   "date": "2026-12-03",
+   "action": "诊断仪器合并",
+   "result": "eval_patch_head.py 复现 0.297 / cell 0.676 / 饱和 0.119"
   }
  ],
  "blockers": [
   "图标按钮（QToolButton）标签不可见，占清单候选 80%——不是模型问题，是任务定义问题",
-  "官方口径需要改成『可见标签子集』，否则永远 0%"
+  "官方口径需要改成『可见标签子集』，否则永远 0%",
+  "M3: 本机无 10^9-10^10 grounding 臂（只有 UGround-2B / GUI-Actor-2B）；websearch 返回 402，暂时无法规划获取"
  ],
  "budget": {
   "date": "2026-12-03",
@@ -144,6 +150,7 @@
   "m1d_rationale": "邻居混淆假设被否证（最近邻中位 225px）；真实约束是残差钳制 ±0.5 patch：448→±45px，实测 38px 已顶格；768→±27px",
   "cell_accuracy": "M1-b argmax cell 命中仅 68%；残差只贡献 6px → 改分辨率无用，需改选择质量",
   "text_drives_cell": "真/错指令预测一致率仅 20%；错指令误差是 10 倍 → 文本确实驱动 cell 选择",
-  "inference_tricks": "attention 平滑无效（0.297→0.297）；温度锐化略降中位但命中不变（0.297）→ 只能靠训练"
+  "inference_tricks": "attention 平滑无效（0.297→0.297）；温度锐化略降中位但命中不变（0.297）→ 只能靠训练",
+  "instrument": "eval_patch_head.py：一次给出命中/cell 准确率/残差饱和/coarse 误差"
  }
 }
