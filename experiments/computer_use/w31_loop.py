@@ -44,7 +44,7 @@ except Exception:
 OUT = ROOT / "results" / "computer_use" / "w31_results.json"
 
 
-def make_brain(ckpt):
+def make_brain(ckpt, head="v3", res=224):
     """W31 用微调后的 checkpoint（W30），不是 W28 的基线模型。"""
     import torch
     from mio_argus import (ACTION_MAP, ComputerUseModelV3, get_image_processor,
@@ -56,8 +56,16 @@ def make_brain(ckpt):
             self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
             self.tok = get_tokenizer()
             self.imp = get_image_processor()
-            self.model = ComputerUseModelV3(num_actions=6, freeze_vit=True,
-                                            freeze_gpt2=True).to(self.device)
+            if head == "patch":
+                from grid_model import PatchModel
+                self.model = PatchModel(num_actions=6, freeze_vit=True, freeze_gpt2=True)
+            elif head == "patchmlp":
+                from grid_model import PatchModelMLP
+                self.model = PatchModelMLP(num_actions=6, freeze_vit=True, freeze_gpt2=True)
+            else:
+                self.model = ComputerUseModelV3(num_actions=6, freeze_vit=True,
+                                                freeze_gpt2=True)
+            self.model = self.model.to(self.device)
             state = torch.load(str(ckpt), map_location=self.device)
             self.model.load_state_dict(state["model"] if "model" in state else state,
                                        strict=False)
@@ -65,7 +73,10 @@ def make_brain(ckpt):
 
         def predict(self, img, instruction):
             t0 = time.time()
-            px = self.imp(images=img, return_tensors="pt")["pixel_values"].to(self.device)
+            if res and res != 224:
+                img = img.resize((res, res))
+            px = self.imp(images=img, return_tensors="pt",
+                          do_resize=False)["pixel_values"].to(self.device)
             enc = self.tok(instruction, max_length=MAX_LEN, padding="max_length",
                            truncation=True, return_tensors="pt")
             with torch.no_grad():
@@ -223,6 +234,8 @@ def main():
                          "「验证 + 随机搜索」能否偶然命中")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--ckpt", default=str(ROOT / "artifacts" / "checkpoints" / "w30_full.pth"))
+    ap.add_argument("--head", default="v3", choices=["v3", "patch", "patchmlp"])
+    ap.add_argument("--res", type=int, default=224)
     ap.add_argument("--out", default=str(OUT))
     args = ap.parse_args()
 
@@ -286,7 +299,7 @@ def main():
     if not args.dry:
         import random
         rng = random.Random(args.seed)
-        brain = make_brain(args.ckpt)
+        brain = make_brain(args.ckpt, args.head, args.res)
         log(f"[model] v3 on {brain.device}")
         for task, instr in TASKS.items():
             for t in range(1, args.trials + 1):
