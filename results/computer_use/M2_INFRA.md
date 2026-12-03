@@ -40,6 +40,28 @@ select_expr/zoom_to_selection/export/set_extent/canvas/layouts/windows/win）。
 
 预计 30–40 分钟，不占训练预算。
 
+## 3.1 已修复（2026-12-03 22:21）
+
+| 改动 | 落点 |
+|---|---|
+| `_startup.py` 支持 `MIO_SEED_SHP`：启动时把指定 shp 以 `provinces` 名字加入工程 | `qgis_bridge/_startup.py` |
+| `calibrate()` 退化：没有 provinces/roads 时用**任意有 extent 的图层** | `w31_loop.py` |
+
+**跑通结果（`--dry --trials 1`，seed = sjs_admin_20261105.shp）：**
+
+```
+[calib] native scale=222641.44        ← 标定成功
+[oracle] zoom_full: truth_fail
+[oracle] zoom_last: PASS
+[oracle] zoom_native: PASS
+[out] results/computer_use/w31_results.json
+```
+
+⇒ **oracle 基线 2/3 通过**，闭环机制（动作 → 真值判定）可用。
+
+**剩余**：`zoom_full` 的校验返回 `truth_fail`（"Zoom Full" 在这份图上可能不改变 extent）。
+处理：M2 先只用 `zoom_last` / `zoom_native` 两个任务；`zoom_full` 单独立项排查。
+
 ## 4. 变更记录
 
 | 日期 | 版本 | 变更 |

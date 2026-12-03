@@ -38,6 +38,19 @@ try:
             log("bridge loaded")
         except Exception:
             log("bridge FAILED:\n" + traceback.format_exc())
+        # 可选：按环境变量加载一个矢量图层（M2 闭环需要图层来标定 extent）
+        shp = os.environ.get("MIO_SEED_SHP", "")
+        if shp:
+            try:
+                from qgis.core import QgsProject, QgsVectorLayer
+                lyr = QgsVectorLayer(shp, "provinces", "ogr")
+                if lyr.isValid():
+                    QgsProject.instance().addMapLayer(lyr)
+                    log(f"seeded layer: {shp}")
+                else:
+                    log(f"seed layer invalid: {shp}")
+            except Exception:
+                log("seed layer FAILED:\n" + traceback.format_exc())
 
     QTimer.singleShot(4000, _load)
     log("boot ok: timer scheduled")

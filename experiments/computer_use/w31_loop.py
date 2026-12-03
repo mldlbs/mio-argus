@@ -89,7 +89,14 @@ def calibrate():
     tr0 = truth()
     base = layer_extent(tr0, "provinces") or layer_extent(tr0, "roads")
     if base is None:
-        raise RuntimeError("找不到 provinces/roads 图层 extent")
+        # 退化：任意一个有 extent 的矢量图层都可用于标定（M2 在无 provinces/roads 工程时）
+        for l in tr0.get("layers", []):
+            if l.get("extent"):
+                base = l["extent"]
+                log(f"[calib] 使用图层 {l.get('name')!r} 的 extent 标定")
+                break
+    if base is None:
+        raise RuntimeError("找不到任何带 extent 的图层（QGIS 工程为空？）")
     call({"op": "set_extent", "box": sub_extent(base, 0.4)})
     time.sleep(0.5)
     call({"op": "act", "kind": "action", "text": "Zoom Full"})

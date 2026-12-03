@@ -1,7 +1,7 @@
 {
- "version": 23,
- "updated": "2026-12-03T21:30:00",
- "last_run": "2026-12-03T21:30:00",
+ "version": 24,
+ "updated": "2026-12-03T22:25:00",
+ "last_run": "2026-12-03T22:25:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M3",
  "milestone_status": "partial (10^9 done, 10^10 missing)",
@@ -144,13 +144,18 @@
    "date": "2026-12-03",
    "action": "M2 基础设施核验",
    "result": "bridge 可用；calibrate 缺图层 → 记录并给出修复方案"
+  },
+  {
+   "date": "2026-12-03",
+   "action": "M2 harness 修复",
+   "result": "seed 图层 + 放宽标定 → oracle zoom_last/native PASS"
   }
  ],
  "blockers": [
   "图标按钮（QToolButton）标签不可见，占清单候选 80%——不是模型问题，是任务定义问题",
   "官方口径需要改成『可见标签子集』，否则永远 0%",
   "M3(部分可做): 10^9 臂可用（UGround-2B=2x10^9，与 220M 差 9×）；10^10 臂仍缺，websearch 402",
-  "M2: w31 calibration 需要 provinces/roads 图层，仓库无 .qgz 且 bridge 无 add_layer；方案：--code 加载 sjs_admin + 放宽 calibrate"
+  "M2: harness 可用（oracle 2/3）；zoom_full 校验 truth_fail，先用 zoom_last/zoom_native"
  ],
  "budget": {
   "date": "2026-12-03",
@@ -182,6 +187,7 @@
   "m3a": "220M 27.1% vs UGround-2B 18.6%（+8.5pp），中位 122 vs 455px",
   "label_audit": "m1b/m1d/m3a 全部 0 越界标签 → 帮助 0/31 是能力缺口不是标签错",
   "m1d_gate": "220 唯一指令（M1-b 只有 10）；val 53 种、48 种训练见过 → 测「新界面/已见按钮名」",
-  "m2_infra": "bridge ✅（需 ensure_qgis，已修 w31_loop）；卡在缺图层"
+  "m2_infra": "bridge ✅（需 ensure_qgis，已修 w31_loop）；卡在缺图层",
+  "m2_ready": "MIO_SEED_SHP + 放宽 calibrate 后 oracle 2/3 PASS"
  }
 }
