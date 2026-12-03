@@ -1,18 +1,18 @@
 {
- "version": 29,
- "updated": "2026-12-04T02:10:00",
- "last_run": "2026-12-04T02:10:00",
+ "version": 30,
+ "updated": "2026-12-04T03:20:00",
+ "last_run": "2026-12-04T03:20:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
- "milestone": "M3",
- "milestone_status": "partial (11-instr 47.1% / 53-instr 19.3%)",
+ "milestone": "M2",
+ "milestone_status": "in_progress",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M1-e",
-  "what": "改读出结构：多候选打分（top-k patches + NMS/重打分），在同一 53 指令集上重测",
-  "why": "M1-d 证明加数据导致 hedge（cell 68%→45%、残差 0%）；瓶颈在 head 选择能力",
-  "criteria": "53 指令集 hit ≥30%，且 cell ≥60%；unique_bench 26px ≥35%",
-  "cost": "1 次训练（≤60min）",
-  "prereg": "results/paper/M1E_PREREG.md"
+  "id": "M2-a",
+  "what": "用 M1-e 模型跑 w31_loop（zoom_last / zoom_native，trials 3，attempts 5），看闭环重试能否把单步 23% 补到可用",
+  "why": "单步 head 已连续两次未达标（cell 45-50%），改走「验证+重试」路线",
+  "criteria": "任一任务成功率 >0（A）；至少一次真值 PASS；记录步数/重试/延迟",
+  "cost": "1 次闭环实验（GUI，≤30min），不占训练预算",
+  "prereg": "results/computer_use/M2_DESIGN.md"
  },
  "attempts": [
   {
@@ -154,6 +154,11 @@
    "date": "2026-12-04",
    "action": "M1-d 结果",
    "result": "留出 19.3%（基线 18.2%）；unique_bench 40.2→19.3；判 FAIL 并记录"
+  },
+  {
+   "date": "2026-12-04",
+   "action": "M1-e 结果",
+   "result": "A/B/C 全 FAIL；改走 M2 闭环"
   }
  ],
  "blockers": [
@@ -195,6 +200,7 @@
   "m2_ready": "MIO_SEED_SHP + 放宽 calibrate 后 oracle 2/3 PASS",
   "m1d_baselines": "P4 10.4% / M1-b 18.2% on the 192-row eval set",
   "m1d_progress": "ep24/40，val_coord 0.078-0.096（基线 M1-b 0.115）",
-  "m1d_verdict": "19.3%（A/D 未达）；cell 68→45、残差 0% → hedge；不采用"
+  "m1d_verdict": "19.3%（A/D 未达）；cell 68→45、残差 0% → hedge；不采用",
+  "m1e_verdict": "cell 49.5%/hit 22.9%/ub 20.7% 全部未达；patch 打分到头"
  }
 }

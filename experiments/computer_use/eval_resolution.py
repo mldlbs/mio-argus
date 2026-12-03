@@ -42,6 +42,9 @@ def load_model(device, ckpt=MODEL_PATH, head="v3", grid=128):
     elif head == "patch":
         from grid_model import PatchModel
         m = PatchModel(num_actions=6, freeze_vit=True, freeze_gpt2=True).to(device)
+    elif head == "patchmlp":
+        from grid_model import PatchModelMLP
+        m = PatchModelMLP(num_actions=6, freeze_vit=True, freeze_gpt2=True).to(device)
     else:
         m = ComputerUseModelV3(num_actions=6, freeze_vit=True, freeze_gpt2=True).to(device)
     state = torch.load(ckpt, map_location=device)
@@ -125,7 +128,7 @@ def main():
     ap.add_argument("--env", choices=("real", "synthetic"), required=True)
     ap.add_argument("--res", default="224,1024")
     ap.add_argument("--ckpt", default=str(MODEL_PATH), help="要评测的 checkpoint")
-    ap.add_argument("--head", default="v3", choices=["v3", "grid", "spatial", "patch"])
+    ap.add_argument("--head", default="v3", choices=["v3", "grid", "spatial", "patch", "patchmlp"])
     ap.add_argument("--grid", type=int, default=128)
     ap.add_argument("--manifest", default=str(MANIFEST), help="清单路径（默认 216 条冻结清单）")
     ap.add_argument("--limit", type=int, default=0)

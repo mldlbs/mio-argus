@@ -22,6 +22,9 @@ def load_model(ckpt, head, device):
     if head == "patch":
         from grid_model import PatchModel
         m = PatchModel(num_actions=6, freeze_vit=True, freeze_gpt2=True).to(device)
+    elif head == "patchmlp":
+        from grid_model import PatchModelMLP
+        m = PatchModelMLP(num_actions=6, freeze_vit=True, freeze_gpt2=True).to(device)
     elif head == "grid":
         from grid_model import GridModel
         m = GridModel(num_actions=6, freeze_vit=True, freeze_gpt2=True).to(device)

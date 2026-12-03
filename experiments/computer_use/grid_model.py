@@ -191,6 +191,38 @@ class PatchModel(SpatialModel):
         }
 
 
+class PatchModelMLP(PatchModel):
+    """M1-e：把打分从点积换成 MLP（patch、ctx、patch∘ctx 拼接）。"""
+
+    def __init__(self, num_actions=6, freeze_vit=True, freeze_gpt2=True, hidden=256):
+        super().__init__(num_actions=num_actions, freeze_vit=freeze_vit, freeze_gpt2=freeze_gpt2)
+        d = 768
+        self.coord_head = _MLPScoreHead(d_model=d, hidden=hidden)
+
+
+class _MLPScoreHead(nn.Module):
+    def __init__(self, d_model=768, hidden=256):
+        super().__init__()
+        self.score = nn.Sequential(
+            nn.Linear(d_model * 3, hidden), nn.GELU(),
+            nn.Linear(hidden, hidden), nn.GELU(),
+            nn.Linear(hidden, 1),
+        )
+        self.ctx_proj = nn.Linear(d_model, d_model)
+        self.res = nn.Sequential(nn.Linear(d_model, hidden), nn.GELU(),
+                                 nn.Linear(hidden, 2), nn.Tanh())
+
+    def forward(self, tokens, ctx):
+        c = self.ctx_proj(ctx).unsqueeze(1).expand_as(tokens)      # B,N,D
+        feats = torch.cat([tokens, c, tokens * c], dim=-1)         # B,N,3D
+        logits = self.score(feats).squeeze(-1)                     # B,N
+        p = F.softmax(logits, dim=-1)
+        centers, g = SpatialCoordHead.token_centers(tokens.size(1), tokens.device, tokens.dtype)
+        coarse = p @ centers
+        res = self.res(ctx) * (0.5 / g)
+        return logits, coarse + res, p
+
+
 class GridModel(ComputerUseModelV3):
     """复用 v3 的 ViT/GPT-2/fusion/action/scroll，只把 coord 头换成网格分类。"""
 

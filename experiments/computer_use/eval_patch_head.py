@@ -26,13 +26,18 @@ def main():
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--data", required=True)
     ap.add_argument("--res", type=int, default=448)
+    ap.add_argument("--head", default="patch", choices=["patch", "patchmlp"])
     ap.add_argument("--tol", type=float, default=0.01)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--out", default="")
     args = ap.parse_args()
 
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    m = PatchModel(num_actions=6, freeze_vit=True, freeze_gpt2=True).to(dev)
+    if args.head == "patchmlp":
+        from grid_model import PatchModelMLP
+        m = PatchModelMLP(num_actions=6, freeze_vit=True, freeze_gpt2=True).to(dev)
+    else:
+        m = PatchModel(num_actions=6, freeze_vit=True, freeze_gpt2=True).to(dev)
     m.load_state_dict(torch.load(args.ckpt, map_location=dev), strict=False)
     m.eval()
     tok, proc = get_tokenizer(), get_image_processor()
@@ -57,8 +62,8 @@ def main():
             txt = m.gpt2(input_ids=enc["input_ids"].to(dev),
                          attention_mask=enc["attention_mask"].to(dev)).last_hidden_state
             fused = m.fusion(txt, vis)
-            seq = enc["attention_mask"].sum(dim=1) - 1
-            ctx = m.out_proj(fused[0, seq])[None]
+            seq = int(enc["attention_mask"].sum().item()) - 1
+            ctx = m.out_proj(fused[0, seq]).unsqueeze(0)
             _, coord, attn = m.coord_head(vis[:, 1:], ctx)
         centers, g = SpatialCoordHead.token_centers(vis.size(1) - 1, dev, torch.float32)
         a = attn.reshape(-1)
