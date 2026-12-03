@@ -1,7 +1,7 @@
 {
- "version": 15,
- "updated": "2026-12-03T13:30:00",
- "last_run": "2026-12-03T13:30:00",
+ "version": 16,
+ "updated": "2026-12-03T14:25:00",
+ "last_run": "2026-12-03T14:25:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M1",
  "milestone_status": "achieved_on_visible_label_subset",
@@ -104,6 +104,11 @@
    "date": "2026-12-03",
    "action": "残差/cell 实测",
    "result": "残差未顶格(12%)；cell 命中 68%；否证 768 的理由，M1-d 改回 448+40ep"
+  },
+  {
+   "date": "2026-12-03",
+   "action": "M1-d 机制确认",
+   "result": "换指令一致率 20%、误差 ×10 → 多训是合理杠杆"
   }
  ],
  "blockers": [
@@ -132,6 +137,7 @@
   "claims": "results/paper/CLAIMS_v1.md（C1–C5，含不能主张的四条）",
   "m1b_error_cause": "M1-b 中位误差 38px，落在按钮内但常指到相邻按钮（确定↔取消）；448 patch 91px > 按钮间距 80px",
   "m1d_rationale": "邻居混淆假设被否证（最近邻中位 225px）；真实约束是残差钳制 ±0.5 patch：448→±45px，实测 38px 已顶格；768→±27px",
-  "cell_accuracy": "M1-b argmax cell 命中仅 68%；残差只贡献 6px → 改分辨率无用，需改选择质量"
+  "cell_accuracy": "M1-b argmax cell 命中仅 68%；残差只贡献 6px → 改分辨率无用，需改选择质量",
+  "text_drives_cell": "真/错指令预测一致率仅 20%；错指令误差是 10 倍 → 文本确实驱动 cell 选择"
  }
 }
