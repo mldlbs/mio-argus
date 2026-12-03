@@ -1,7 +1,7 @@
 {
- "version": 13,
- "updated": "2026-12-03T11:25:00",
- "last_run": "2026-12-03T11:25:00",
+ "version": 14,
+ "updated": "2026-12-03T12:25:00",
+ "last_run": "2026-12-03T12:25:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M1",
  "milestone_status": "achieved_on_visible_label_subset",
@@ -94,6 +94,11 @@
    "date": "2026-12-03",
    "action": "M1-b 误差归因",
    "result": "185 条只有 10 种文本；38px 误差常为相邻按钮混淆；448 patch 结构上不足"
+  },
+  {
+   "date": "2026-12-03",
+   "action": "核对 768 依据",
+   "result": "邻居间距 225px，否证原解释；改为残差窗口 ±45px 顶格"
   }
  ],
  "blockers": [
@@ -120,6 +125,7 @@
   "m2_harness": "w31_loop.py 已具备验证器在环（bridge 真值）+ 3 个可判任务，M2 不需要新建 runner",
   "m2_prereq": "m1d 含 31 条 zoom 指令，3 个 W31 任务入口均在分布内（菜单项；工具栏按钮可能不同控件）",
   "claims": "results/paper/CLAIMS_v1.md（C1–C5，含不能主张的四条）",
-  "m1b_error_cause": "M1-b 中位误差 38px，落在按钮内但常指到相邻按钮（确定↔取消）；448 patch 91px > 按钮间距 80px"
+  "m1b_error_cause": "M1-b 中位误差 38px，落在按钮内但常指到相邻按钮（确定↔取消）；448 patch 91px > 按钮间距 80px",
+  "m1d_rationale": "邻居混淆假设被否证（最近邻中位 225px）；真实约束是残差钳制 ±0.5 patch：448→±45px，实测 38px 已顶格；768→±27px"
  }
 }
