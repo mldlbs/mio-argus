@@ -74,10 +74,13 @@ def main():
     ap.add_argument("--res", type=int, default=448)
     ap.add_argument("--ckpt", default=str(ROOT / "artifacts/checkpoints/inloop_m1e_mlp.pth"))
     ap.add_argument("--out", default="results/computer_use/m2_tk_results.json")
+    ap.add_argument("--labels", default="", help="只跑这些标签（逗号分隔），用于留出评测")
+    ap.add_argument("--collect", default="", help="采集模式：把 6 个按钮的示范写到该 json")
+    ap.add_argument("--seed", type=int, default=0, help="传给测试应用的布局种子")
     args = ap.parse_args()
 
     STATE.parent.mkdir(parents=True, exist_ok=True)
-    proc = subprocess.Popen([sys.executable, str(APP), str(STATE)])
+    proc = subprocess.Popen([sys.executable, str(APP), str(STATE), "--seed", str(args.seed)])
     h = find_win()
     if h is None:
         proc.terminate()
@@ -91,6 +94,28 @@ def main():
     print(f"[app] 按钮 {len(btns)} 个: {list(btns)}")
     if len(btns) != len(LABELS):
         print("[warn] 按钮坐标未就绪（Tk 的 UIA 不可用，改用应用自报坐标）")
+
+    if args.collect:
+        shots = Path(r"C:\Users\gf191\AppData\Local\Temp\opencode\m2_shots")
+        shots.mkdir(parents=True, exist_ok=True)
+        png = shots / (time.strftime("tk_%H%M%S") + ".png")
+        pyautogui.screenshot(str(png))
+        rows = []
+        for i, (lab, (x, y)) in enumerate(btns.items()):
+            rows.append({"id": f"tkapp:{i:02d}", "screenshot": str(png),
+                         "instruction": f"Click the '{lab}' button", "action": "click",
+                         "params": {"x": x, "y": y}, "screen": [2560, 1440],
+                         "meta": {"app": "tk", "task": "tkapp", "group": "main",
+                                  "rect": [x - 60, y - 24, 120, 48]}})
+        Path(args.collect).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.collect).write_text(json.dumps(rows, ensure_ascii=False, indent=1),
+                                      encoding="utf-8")
+        print(f"[collect] {args.collect} rows={len(rows)} shot={png.name}")
+        try:
+            win.close()
+        except Exception:
+            proc.terminate()
+        return 0
 
     brain = None
     if args.arm == "model":
@@ -116,8 +141,10 @@ def main():
             return float(c[0]) * 2560, float(c[1]) * 1440
 
     rows, ok = [], 0
+    targets = ([s.strip() for s in args.labels.split(",") if s.strip()]
+               if args.labels else LABELS)
     for t in range(1, args.trials + 1):
-        target = LABELS[(t - 1) % len(LABELS)]
+        target = targets[(t - 1) % len(targets)]
         STATE.write_text(json.dumps({"clicked": None}), encoding="utf-8")
         time.sleep(0.3)
         hit = False

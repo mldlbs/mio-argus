@@ -39,7 +39,7 @@ def load_model(ckpt, head, device):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
-    ap.add_argument("--head", default="patch", choices=["patch", "grid", "v3"])
+    ap.add_argument("--head", default="patch", choices=["patch", "patchmlp", "grid", "v3"])
     ap.add_argument("--res", type=int, default=448)
     ap.add_argument("--data", required=True)
     ap.add_argument("--val-ratio", type=float, default=0.25)

@@ -1,21 +1,22 @@
-"""M2 测试应用：带文字按钮，点击后把状态写入 JSON（终局可机械判定）。
+"""M2 测试应用（随机布局版）：同一按钮在不同 seed 下出现在不同位置。
 
-满足 docs/M2_TASK_SPEC.md：
-  T1 按钮文字可见；T2 状态写文件可校验；T3 独立进程；T4 每次可 reset；T5 每个按钮唯一。
+满足 docs/M2_TASK_SPEC.md T1–T5；额外支持 --seed 让布局变化，
+用于检验"文本→元素"是否真的学到（而不是记住固定坐标）。
 
-额外：启动后把**每个按钮的中心坐标**写进同一个 JSON 的 `buttons` 字段，
-供脚本臂（oracle）使用；模型臂不使用该字段（只吃像素）。
-
-用法：python m2_app.py <state.json>
+用法：python m2_app.py <state.json> [--seed 3]
 """
 import json
+import random
 import sys
 import tkinter as tk
 from pathlib import Path
 
 STATE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("m2_state.json")
-LABELS = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot"]
+SEED = 0
+if "--seed" in sys.argv:
+    SEED = int(sys.argv[sys.argv.index("--seed") + 1])
 
+LABELS = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot"]
 BUTTONS = {}
 
 
@@ -26,29 +27,38 @@ def write(clicked=None):
 
 def main():
     global BUTTONS
+    rng = random.Random(SEED)
+
     root = tk.Tk()
     root.title("M2 Task App")
-    root.geometry("900x420+140+140")
+    root.geometry("1000x520+120+120")
     root.attributes("-topmost", True)
     write(None)
 
-    tk.Label(root, text="Click the button named in the instruction",
-             font=("Segoe UI", 16)).pack(pady=10)
-    frame = tk.Frame(root)
-    frame.pack(expand=True)
+    tk.Label(root, text=f"Click the button named in the instruction (layout #{SEED})",
+             font=("Segoe UI", 15)).pack(pady=8)
+
+    canvas = tk.Canvas(root, width=980, height=440, highlightthickness=0)
+    canvas.pack()
+
+    cells = [(c * 320, r * 200) for r in range(2) for c in range(3)]
+    rng.shuffle(cells)
 
     widgets = []
 
-    def mk(label, r, c):
+    def mk(label, x0, y0):
         def on_click():
             write(label)
-        w = tk.Button(frame, text=label, width=14, height=3, font=("Segoe UI", 14),
+        w = tk.Button(canvas, text=label, width=13, height=2, font=("Segoe UI", 14),
                       command=on_click)
-        w.grid(row=r, column=c, padx=14, pady=12)
+        jx = rng.randint(0, 90)
+        jy = rng.randint(0, 60)
+        w.place(x=x0 + 30 + jx, y=y0 + 40 + jy)
         widgets.append((label, w))
 
     for i, lab in enumerate(LABELS):
-        mk(lab, i // 3, i % 3)
+        x0, y0 = cells[i]
+        mk(lab, x0, y0)
 
     def publish():
         global BUTTONS
@@ -60,7 +70,7 @@ def main():
             BUTTONS[lab] = [x, y]
         write(None)
 
-    root.after(600, publish)
+    root.after(700, publish)
     root.mainloop()
 
 
