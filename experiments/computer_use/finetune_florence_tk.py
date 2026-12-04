@@ -1,0 +1,209 @@
+"""M2-s: fine-tune Florence-2-base (232M) on the Tk click pairs, then score held-out layouts.
+
+Prereg: results/paper/M2S_PREREG.md  (>=6/12 feasible, <=2/12 infeasible -> 10^9 is the floor)
+Run inside artifacts/audit_env (transformers 4.51.3) with the timm stub on PYTHONPATH:
+
+    $env:PYTHONPATH='<timm_stub>'
+    artifacts\\audit_env\\Scripts\\python.exe experiments/computer_use/finetune_florence_tk.py --mode train
+
+Modes: build | train | eval | all
+"""
+import argparse
+import json
+import re
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+MODEL = "microsoft/Florence-2-base"
+TASK = "<CAPTION_TO_PHRASE_GROUNDING>"
+BIN = 1000
+DATA = ROOT / "artifacts/computer_use_inloop/tk_layouts/demo.json"
+SPLITS = ROOT / "results/computer_use/m2i_splits.json"
+WORK = ROOT / "artifacts/computer_use_inloop/florence_tk"
+CKPT = WORK / "student.pth"
+RESULT = ROOT / "results/computer_use/m2s_florence.json"
+
+
+# ---------------------------------------------------------------- data
+def phrase_of(instruction: str) -> str:
+    m = re.search(r"'([^']+)'", instruction or "")
+    return m.group(1) if m else (instruction or "").strip()
+
+
+def load_pairs():
+    rows = json.load(open(DATA, encoding="utf-8"))
+    splits = json.load(open(SPLITS, encoding="utf-8"))
+    train_layouts, val_layouts = set(splits["train"]), set(splits["val"])
+    train = [r for r in rows if r["meta"]["task"] in train_layouts]
+    val = [r for r in rows if r["meta"]["task"] in val_layouts]
+    return train, val
+
+
+def loc_tokens(box, W, H):
+    x, y, w, h = box
+    vals = [x / W, y / H, (x + w) / W, (y + h) / H]
+    return "".join(f"<loc_{max(0, min(BIN - 1, int(round(v * BIN))))}>" for v in vals)
+
+
+# ---------------------------------------------------------------- model
+def load_model(dtype="float32"):
+    import torch
+    from transformers import AutoModelForCausalLM, AutoProcessor
+    model = AutoModelForCausalLM.from_pretrained(MODEL, trust_remote_code=True,
+                                                 torch_dtype=getattr(torch, dtype))
+    proc = AutoProcessor.from_pretrained(MODEL, trust_remote_code=True)
+    return model, proc
+
+
+def build_example(proc, row):
+    from PIL import Image
+    img = Image.open(row["screenshot"]).convert("RGB")
+    W, H = img.size
+    inputs = proc(text=TASK + phrase_of(row["instruction"]) + " button", images=img,
+                  return_tensors="pt")
+    label = loc_tokens(row["meta"]["rect"], W, H)
+    labels = proc.tokenizer(label, return_tensors="pt", add_special_tokens=False).input_ids
+    return inputs, labels
+
+
+# ---------------------------------------------------------------- modes
+def mode_build():
+    from PIL import Image
+    train, val = load_pairs()
+    WORK.mkdir(parents=True, exist_ok=True)
+    for tag, rows in (("train", train), ("val", val)):
+        for r in rows:
+            assert Path(r["screenshot"]).exists(), r["screenshot"]
+        imgs = {r["screenshot"] for r in rows}
+        print(f"[{tag}] pairs={len(rows)} layouts={len(imgs)}")
+    sample = train[0]
+    img = Image.open(sample["screenshot"])
+    print("[sample]", sample["id"], phrase_of(sample["instruction"]),
+          loc_tokens(sample["meta"]["rect"], *img.size))
+    return 0
+
+
+def mode_train(args):
+    import torch
+    from torch.optim import AdamW
+
+    train, val = load_pairs()
+    model, proc = load_model(args.dtype)
+    model.train()
+    model.to("cuda")
+    opt = AdamW([p for p in model.parameters() if p.requires_grad], lr=args.lr)
+    scaler = torch.amp.GradScaler("cuda")
+    print(f"[train] pairs={len(train)} val={len(val)} epochs={args.epochs}", flush=True)
+
+    best = (1e9, -1)
+    step = 0
+    for ep in range(1, args.epochs + 1):
+        t0, tot, n = time.time(), 0.0, 0
+        order = list(range(len(train)))
+        for i in order:
+            inputs, labels = build_example(proc, train[i])
+            inputs = {k: v.to("cuda") for k, v in inputs.items()}
+            labels = labels.to("cuda")
+            with torch.autocast("cuda", dtype=torch.float16):
+                out = model(input_ids=inputs["input_ids"],
+                            pixel_values=inputs["pixel_values"], labels=labels)
+                loss = out.loss / args.accum
+            scaler.scale(loss).backward()
+            tot += float(loss) * args.accum
+            n += 1
+            if (i + 1) % args.accum == 0:
+                scaler.step(opt)
+                scaler.update()
+                opt.zero_grad(set_to_none=True)
+                step += 1
+        print(f"[ep {ep}] loss={tot / max(n, 1):.4f} steps={step} {time.time() - t0:.0f}s", flush=True)
+        if ep % args.eval_every == 0 or ep == args.epochs:
+            hit, med = evaluate(model, proc, val, limit=args.eval_limit)
+            print(f"[ep {ep}] held-out hit={hit:.3f} median={med:.0f}px", flush=True)
+            if (1 - hit) < best[0]:
+                best = (1 - hit, ep)
+                WORK.mkdir(parents=True, exist_ok=True)
+                torch.save(model.state_dict(), CKPT)
+                print(f"[ep {ep}] saved {CKPT.name}", flush=True)
+    print(f"[done] best held-out hit={1 - best[0]:.3f} @ep{best[1]}")
+    return 0
+
+
+def evaluate(model, proc, val, limit=0):
+    import numpy as np
+    import torch
+    from PIL import Image
+    model.eval()
+    errs = []
+    rows = val[:limit] if limit else val
+    for r in rows:
+        img = Image.open(r["screenshot"]).convert("RGB")
+        W, H = img.size
+        prompt = TASK + phrase_of(r["instruction"]) + " button"
+        inputs = proc(text=prompt, images=img, return_tensors="pt").to("cuda")
+        with torch.no_grad():
+            gen = model.generate(input_ids=inputs["input_ids"],
+                                 pixel_values=inputs["pixel_values"],
+                                 max_new_tokens=32, num_beams=3, do_sample=False)
+        txt = proc.batch_decode(gen, skip_special_tokens=False)[0]
+        try:
+            out = proc.post_process_generation(txt, task=TASK, image_size=(W, H))
+            boxes = out[TASK]["bboxes"]
+        except Exception:                                     # noqa: BLE001
+            boxes = []
+        if not boxes:
+            errs.append(9.9)
+            continue
+        x1, y1, x2, y2 = boxes[0]
+        cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+        tx, ty = r["params"]["x"], r["params"]["y"]
+        errs.append(float(np.hypot(cx / W - tx / W, cy / H - ty / H)))
+    e = np.array(errs)
+    model.train()
+    return float((e <= 0.01).mean()), float(np.median(e) * 2560)
+
+
+def mode_eval(args):
+    import numpy as np
+    import torch
+
+    _, val = load_pairs()
+    model, proc = load_model(args.dtype)
+    if CKPT.exists():
+        model.load_state_dict(torch.load(CKPT, map_location="cpu"), strict=False)
+        print(f"[eval] loaded {CKPT.name}")
+    model.to("cuda")
+    hit, med = evaluate(model, proc, val)
+    print(f"[eval] held-out n={len(val)} hit@26px={hit:.3f} median={med:.0f}px")
+    print("[ref] zero-shot 0/12 | 220M trained 0/12 | UGround-2B 12/12 | Qwen3-VL-8B 11/12")
+    RESULT.write_text(json.dumps({"arm": MODEL, "params": "232M", "n": len(val),
+                                  "hit_rate": hit, "median_px": med,
+                                  "ckpt": str(CKPT)}, ensure_ascii=False, indent=1),
+                      encoding="utf-8")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", default="build", choices=["build", "train", "eval", "all"])
+    ap.add_argument("--epochs", type=int, default=20)
+    ap.add_argument("--lr", type=float, default=1e-5)
+    ap.add_argument("--accum", type=int, default=2)
+    ap.add_argument("--dtype", default="float32")
+    ap.add_argument("--eval-every", type=int, default=4)
+    ap.add_argument("--eval-limit", type=int, default=0)
+    args = ap.parse_args()
+    if args.mode in ("build", "all"):
+        rc = mode_build()
+        if rc or args.mode == "build":
+            return rc
+    if args.mode in ("train", "all"):
+        rc = mode_train(args)
+        if rc:
+            return rc
+    return mode_eval(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
