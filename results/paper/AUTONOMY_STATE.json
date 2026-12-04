@@ -1,18 +1,17 @@
 {
- "version": 44,
- "updated": "2026-12-04T17:30:00",
- "last_run": "2026-12-04T17:30:00",
+ "version": 45,
+ "updated": "2026-12-04T18:30:00",
+ "last_run": "2026-12-04T18:30:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
- "milestone_status": "M2 mechanics OK / policy 0-of-12; blocked on backbone (C6)",
+ "milestone_status": "M2: UI-grounding training is the discriminator (Florence 232M 0/12, UGround 12/12)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M2-n",
-  "what": "用 Florence-2-base（232M，预训练含 OCR/grounding）在同一个 Tk 任务上复测 12 条留出；若能 ≥6/12 则 10^8 文字感知主干存在",
-  "why": "自主选择路径 A：只在 10^8-10^9 区间找文字感知主干；Florence-2-base 是公开的 232M 候选，下载仅 ~0.5GB（hf-mirror 可达）",
-  "criteria": "≥6/12 视为有接地能力；<3/12 视为不可用",
-  "cost": "~0.5GB 下载 + 推理（12 条）",
-  "prereg": "results/paper/CLAIMS_v2.md 路径 A"
+  "id": "M2-o",
+  "what": "微调 Florence-2-base（232M、会读字）在 Tk 数据上，看 10^8 档能否学到 UI 接地（留出 ≥6/12）",
+  "why": "四臂同题显示决定因素是 UI 接地训练；Florence 有文字能力但没 UI 训练",
+  "criteria": "留出 ≥6/12 视为 10^8 可行；<3/12 视为不可行",
+  "cost": "1 次微调（≤60min，audit_env + timm 桩）"
  },
  "attempts": [
   {
@@ -229,6 +228,11 @@
    "date": "2026-12-04",
    "action": "决策 A",
    "result": "选路径 A；开始下载 Florence-2-base（232M）"
+  },
+  {
+   "date": "2026-12-04",
+   "action": "M2-n Florence-2 评测",
+   "result": "0/12（三变体）；确认 UI 接地训练 > 规模/文字能力"
   }
  ],
  "blockers": [
@@ -286,6 +290,7 @@
   "m2k": "220M 0/12、UGround 12/12、7B 0/12（8 条吐中心）→ 接地训练 > 规模",
   "m2l": "fused: 指令 14.7% vs 图像 0.24%；瓶颈=主干无文字外观对齐；蒸馏取消",
   "claims_v2": "C5 接地训练>规模；C6 主干缺文字对齐；C7 主张无法检验",
-  "decision": "自主选 A（换文字感知小主干）；候选 Florence-2-base 232M，hf-mirror 可用"
+  "decision": "自主选 A（换文字感知小主干）；候选 Florence-2-base 232M，hf-mirror 可用",
+  "m2n": "Florence-2-base 0/12（三变体）；UI 接地训练才是决定因素"
  }
 }
