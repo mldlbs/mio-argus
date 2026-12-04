@@ -84,13 +84,24 @@ def load_model(dtype="float32"):
     return model, proc
 
 
+def box_of(row):
+    """rect from meta when present, else a fixed 120x24 box centred on the click point."""
+    rect = row["meta"].get("rect")
+    if rect:
+        return rect
+    p = row["params"]
+    return [p["x"] - 60, p["y"] - 12, 120, 24]
+
+
 def build_example(proc, row):
     from PIL import Image
     img = Image.open(row["screenshot"]).convert("RGB")
-    W, H = img.size
+    # rect/params are in SCREEN coordinates; screenshots may be downscaled (QGIS: 1536x864 vs 2560x1440),
+    # so labels must be normalised by the screen size, not by the image size.
+    sw, sh = row["screen"]
     inputs = proc(text=TASK + phrase_of(row["instruction"]) + " button", images=img,
                   return_tensors="pt")
-    label = loc_tokens(row["meta"]["rect"], W, H)
+    label = loc_tokens(box_of(row), sw, sh)
     labels = proc.tokenizer(label, return_tensors="pt", add_special_tokens=False).input_ids
     return inputs, labels
 
@@ -183,18 +194,15 @@ def evaluate(model, proc, val, limit=0, verbose=False):
         txt = proc.batch_decode(gen, skip_special_tokens=False)[0]
         if verbose and len(errs) < 3:
             print(f"    raw[{r['id']}]: {txt[:90]!r}", flush=True)
-        try:
-            out = proc.post_process_generation(txt, task=TASK, image_size=(W, H))
-            boxes = out[TASK]["bboxes"]
-        except Exception:                                     # noqa: BLE001
-            boxes = []
-        if not boxes:
+        b = first_box(txt)       # 取前 4 个 loc token（重复生成会被 post_process 误判为多边形）
+        if b is None:
             errs.append(9.9)
             continue
-        x1, y1, x2, y2 = boxes[0]
-        cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+        sw, sh = r["screen"]
+        cx = (b[0] + b[2]) / 2 / BIN * sw
+        cy = (b[1] + b[3]) / 2 / BIN * sh
         tx, ty = r["params"]["x"], r["params"]["y"]
-        errs.append(float(np.hypot(cx / W - tx / W, cy / H - ty / H)))
+        errs.append(float(np.hypot(cx / sw - tx / sw, cy / sh - ty / sh)))
     e = np.array(errs)
     model.train()
     return float((e <= 0.01).mean()), float(np.median(e) * 2560)
