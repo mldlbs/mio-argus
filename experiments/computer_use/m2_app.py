@@ -3,7 +3,10 @@
 满足 docs/M2_TASK_SPEC.md T1–T5；额外支持 --seed 让布局变化，
 用于检验"文本→元素"是否真的学到（而不是记住固定坐标）。
 
-用法：python m2_app.py <state.json> [--seed 3]
+--seq N：多步任务模式。启动时随机抽 N 个不同标签作为目标序列并显示在窗口里，
+按序点击才算成功；点错立即重置该次尝试。
+
+用法：python m2_app.py <state.json> [--seed 3] [--seq 3]
 """
 import json
 import random
@@ -15,28 +18,44 @@ STATE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("m2_state.json")
 SEED = 0
 if "--seed" in sys.argv:
     SEED = int(sys.argv[sys.argv.index("--seed") + 1])
+SEQ = 0
+if "--seq" in sys.argv:
+    SEQ = int(sys.argv[sys.argv.index("--seq") + 1])
 
 LABELS = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot"]
 BUTTONS = {}
+TARGET = []
+CLICKS = []
 
 
-def write(clicked=None):
-    STATE.write_text(json.dumps({"buttons": BUTTONS, "clicked": clicked},
-                                ensure_ascii=False), encoding="utf-8")
+def write(clicked=None, ok=None):
+    payload = {"buttons": BUTTONS, "clicked": clicked}
+    if SEQ:
+        payload.update({"seq": TARGET, "clicks": CLICKS, "success": bool(ok)})
+    STATE.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+
+def reset_clicks():
+    global CLICKS
+    CLICKS = []
+    write(None, False)
 
 
 def main():
-    global BUTTONS
+    global BUTTONS, TARGET, CLICKS
     rng = random.Random(SEED)
 
     root = tk.Tk()
     root.title("M2 Task App")
     root.geometry("1000x520+120+120")
     root.attributes("-topmost", True)
+    if SEQ:
+        TARGET = rng.sample(LABELS, min(SEQ, len(LABELS)))
     write(None)
 
-    tk.Label(root, text=f"Click the button named in the instruction (layout #{SEED})",
-             font=("Segoe UI", 15)).pack(pady=8)
+    header = ("Task: click " + " → ".join(TARGET)) if SEQ else \
+             f"Click the button named in the instruction (layout #{SEED})"
+    tk.Label(root, text=header, font=("Segoe UI", 15)).pack(pady=8)
 
     canvas = tk.Canvas(root, width=980, height=440, highlightthickness=0)
     canvas.pack()
@@ -48,7 +67,19 @@ def main():
 
     def mk(label, x0, y0):
         def on_click():
-            write(label)
+            global CLICKS
+            if not SEQ:
+                write(label)
+                return
+            CLICKS.append(label)
+            ok = CLICKS == TARGET[:len(CLICKS)]
+            if not ok:
+                CLICKS = []
+            elif len(CLICKS) == len(TARGET):
+                pass          # 完成：保留 clicks 以便判定
+            write(label, ok and len(CLICKS) == len(TARGET))
+            if len(CLICKS) == len(TARGET):
+                root.after(2500, reset_clicks)
         w = tk.Button(canvas, text=label, width=13, height=2, font=("Segoe UI", 14),
                       command=on_click)
         jx = rng.randint(0, 90)
