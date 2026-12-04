@@ -1,17 +1,18 @@
 {
- "version": 36,
- "updated": "2026-12-04T09:25:00",
- "last_run": "2026-12-04T09:25:00",
+ "version": 37,
+ "updated": "2026-12-04T10:30:00",
+ "last_run": "2026-12-04T10:30:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
- "milestone_status": "M2 blocked on task family (3 candidates rejected)",
+ "milestone_status": "M2 mechanics OK (script 3/3); policy 0/6 zero-shot",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M2-g",
-  "what": "按 docs/M2_TASK_SPEC.md 评估「自建 Tkinter 测试应用」是否满足 T1-T5，若满足则实现最小 loop（导出 JSON 作为验证器）",
-  "why": "三族已否；需要一个可控、可验证、可隔离的任务族先把 loop 机制跑通",
-  "criteria": "五条准入全过；脚本臂端到端 PASS",
-  "cost": "实现 ≤1h + 一次运行 ≤10min"
+  "id": "M2-h",
+  "what": "给 Tk 应用采 20-30 条示范，微调后复测 6 trial；若仍 0，则换成 UGround 臂对照",
+  "why": "机制已成立；零样本 0/6 说明需要数据覆盖，先测最少数据量",
+  "criteria": "微调后 ≥4/6；UGround 对照作为上界",
+  "cost": "1 次采集（脚本自动，≤5min）+ 1 次训练（≤10min）",
+  "prereg": "results/computer_use/M2_TK_RESULTS.md §5"
  },
  "attempts": [
   {
@@ -188,6 +189,11 @@
    "date": "2026-12-04",
    "action": "M2-f 规范写作",
    "result": "docs/M2_TASK_SPEC.md（T1-T5）；CLAIMS 更新 v1.1"
+  },
+  {
+   "date": "2026-12-04",
+   "action": "M2-Tk 任务族",
+   "result": "T1-T5 全过；脚本 3/3、模型 0/6 → 机制成立、策略不足"
   }
  ],
  "blockers": [
@@ -236,6 +242,7 @@
   "m2b_premise": "oracle 点的是工具栏图标按钮（名字不可见）→ 采集同目标无用；改为两步菜单流",
   "m2c": "模型在关闭态菜单栏 0/13 → 两步流不可行；改用 UGround 验证 loop",
   "m2d": "UGround 也 0/3（右下角 out_of_window）→ 是任务族问题，不是臂问题",
-  "m2e": "Notepad 任务因 Win11 标签页不可隔离被否（安全边界）"
+  "m2e": "Notepad 任务因 Win11 标签页不可隔离被否（安全边界）",
+  "m2tk": "任务族过 T1-T5；脚本 3/3；模型零样本 0/6"
  }
 }
