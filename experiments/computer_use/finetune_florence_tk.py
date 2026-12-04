@@ -126,11 +126,17 @@ def mode_train(args):
                 WORK.mkdir(parents=True, exist_ok=True)
                 torch.save(model.state_dict(), CKPT)
                 print(f"[ep {ep}] saved {CKPT.name}", flush=True)
+    WORK.mkdir(parents=True, exist_ok=True)
+    torch.save(model.state_dict(), WORK / "final.pth")
+    print(f"[save] final.pth", flush=True)
+    hit_tr, med_tr = evaluate(model, proc, train, limit=args.train_eval_limit, verbose=True)
+    print(f"[train-fit] n<= {args.train_eval_limit or len(train)} hit={hit_tr:.3f} median={med_tr:.0f}px",
+          flush=True)
     print(f"[done] best held-out hit={1 - best[0]:.3f} @ep{best[1]}")
     return 0
 
 
-def evaluate(model, proc, val, limit=0):
+def evaluate(model, proc, val, limit=0, verbose=False):
     import numpy as np
     import torch
     from PIL import Image
@@ -147,6 +153,8 @@ def evaluate(model, proc, val, limit=0):
                                  pixel_values=inputs["pixel_values"],
                                  max_new_tokens=32, num_beams=3, do_sample=False)
         txt = proc.batch_decode(gen, skip_special_tokens=False)[0]
+        if verbose and len(errs) < 3:
+            print(f"    raw[{r['id']}]: {txt[:90]!r}", flush=True)
         try:
             out = proc.post_process_generation(txt, task=TASK, image_size=(W, H))
             boxes = out[TASK]["bboxes"]
@@ -193,6 +201,7 @@ def main():
     ap.add_argument("--dtype", default="float32")
     ap.add_argument("--eval-every", type=int, default=4)
     ap.add_argument("--eval-limit", type=int, default=0)
+    ap.add_argument("--train-eval-limit", type=int, default=24)
     args = ap.parse_args()
     if args.mode in ("build", "all"):
         rc = mode_build()

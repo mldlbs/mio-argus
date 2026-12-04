@@ -1,19 +1,18 @@
 {
- "version": 53,
- "updated": "2026-12-05T01:25:00",
- "last_run": "2026-12-05T01:25:00",
+ "version": 54,
+ "updated": "2026-12-05T02:55:00",
+ "last_run": "2026-12-05T02:55:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
- "milestone_status": "M2: on real GUI 8B 46.7%/28px/2.8s vs UGround-2B 40.0%/53px/21.1s -> 10^9 ~ 10^10 holds; only the 10^8 question is open",
+ "milestone_status": "M2 breakthrough: 232M Florence-2 fine-tuned on 108 Tk pairs (12 min) gets 12/12 at 2px on unseen layouts -> 10^8 is feasible; earlier 0/12 was a repeated-loc-token parsing artifact",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M2-s",
-  "what": "Train: run experiments/computer_use/finetune_florence_tk.py --mode train (Florence-2-base 232M, 108 Tk pairs, 20 epochs) and score the 12 held-out pairs",
-  "why": "harness is ready and verified: data build 108/12 pairs, zero-shot eval reproduces 0/12; this is the only remaining question for H(a) - is 10^8 'no model' or 'no training'",
-  "criteria": ">=6/12 feasible | 3-5/12 borderline | <=2/12 infeasible -> 10^9 is the floor",
-  "cost": "1 training run (<=60 min, today 0/3 used)",
-  "prereg": "results/paper/M2S_PREREG.md",
-  "ready": "script + data verified; blocked only by the 40-min anti-jitter window this cycle"
+  "id": "M2-t",
+  "what": "Wire the fine-tuned 232M student into the Tk closed loop (add a florence arm to m2_loop_tk.py or a small adapter) and run 6 multi-step tasks",
+  "why": "the first 10^8 arm with usable accuracy now exists; the loop gives the first end-to-end success rate and is the prerequisite for H(c) 'ratio grows with horizon'",
+  "criteria": ">=4/6 task success with ground-truth verification; report steps and per-step latency",
+  "cost": "0 training, ~10 min inference",
+  "prereg": "results/paper/M2T_PREREG.md (to be written before running)"
  },
  "attempts": [
   {
@@ -275,6 +274,11 @@
    "date": "2026-12-05",
    "action": "M2-s prep (prereg + fine-tune harness + smoke)",
    "result": "prereg locked; harness runs in audit_env+timm-stub; data 108/12 OK; zero-shot 0/12 reproduced; training deferred to next cycle"
+  },
+  {
+   "date": "2026-12-05",
+   "action": "M2-s Florence-2 fine-tune + corrected parsing",
+   "result": "12/12 at 2px held-out (0/12 before parsing fix); 10^8 feasible; next = close the loop"
   }
  ],
  "blockers": [
@@ -287,8 +291,8 @@
  ],
  "budget": {
   "date": "2026-12-05",
-  "train_runs_today": 0,
-  "train_minutes_today": 0,
+  "train_runs_today": 2,
+  "train_minutes_today": 25,
   "collect_sessions_today": 0
  },
  "rules": {
@@ -340,6 +344,6 @@
   "m2p": "Qwen3-VL-8B 4bit runs locally; literal 0/12, as 0-1000 normalized 1/12 at 58px, r=0.996 -> 8B finds the right widget but lacks pixel precision; M2-k's '7B cannot ground' corrected",
   "m2q": "M2-p's 0/12 was a measurement artifact (0-1000 frame + box-corner instead of box-center); same model 11/12 at 7.2px with explicit 0-1000 center prompt; cascade gives no gain; C5 partly retracted: 2B ~= 8B, 10^8 empty",
   "m2r": "Real GUI 45 rows: 8B 46.7% @26px / 28px median / 2.8s vs UGround-2B 40.0% / 53px / 21.1s; 8B errors concentrate on instructions without unique visible text and edge targets",
-  "m2s": "Florence-2 fine-tune harness ready (experiments/computer_use/finetune_florence_tk.py); build mode: 108 train / 12 val pairs; zero-shot eval reproduces 0/12 at 1025px"
+  "m2s": "232M Florence-2 fine-tune: 108 pairs / 20 ep / 12 min -> 12/12 at 2px on unseen layouts (train fit 1px). Old 0/12 was an artifact: the model repeats <loc_..> tokens and post_process_generation misreads >4 points as a polygon. Also: 10^9 ~ 10^10 still holds on real GUI (8B 46.7% vs 2B 40.0%)"
  }
 }
