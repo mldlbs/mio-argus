@@ -1,17 +1,17 @@
 {
- "version": 46,
- "updated": "2026-12-04T19:30:00",
- "last_run": "2026-12-04T19:30:00",
+ "version": 47,
+ "updated": "2026-12-04T20:30:00",
+ "last_run": "2026-12-04T20:30:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "path A closed: no off-the-shelf 10^8 UI grounder (4 candidates, all 0/12)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "E1",
-  "what": "写最终评估：把 C1-C7 与 M2 系列收敛成一份「能主张/不能主张 + 复现命令 + 下一步前置」的交付物，并决定 10^8 是否需要自建 UI 接地数据",
-  "why": "路径 A 无现成候选；继续试验无法推进主张，先收口",
-  "criteria": "文档落盘并更新 ROADMAP/NEXT_EXPERIMENT",
-  "cost": "0 训练，1 次写作"
+  "id": "C1-eng",
+  "what": "路径 C：把已成立的 C1（固定布局 220M 定位）做成可交付的自动化产物（脚本 + 用法 + 失败判据），不碰研究线",
+  "why": "E1 建议 C→B→A；C 成本最低且已成立",
+  "criteria": "一个端到端可跑的脚本：给定固定布局截图 + 指令，输出点击坐标并在测试应用上验证 ≥5/6",
+  "cost": "0 训练"
  },
  "attempts": [
   {
@@ -238,6 +238,11 @@
    "date": "2026-12-04",
    "action": "M2-o 裁剪复测",
    "result": "裁剪 0/12（中位 349px）→ 路径 A 无现成候选，转写结论"
+  },
+  {
+   "date": "2026-12-04",
+   "action": "E1 收口",
+   "result": "E1_FINAL_ASSESSMENT.md 落盘；NEXT_EXPERIMENT 同步；下一步转路径 C"
   }
  ],
  "blockers": [
