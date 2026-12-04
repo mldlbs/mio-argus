@@ -24,6 +24,24 @@ WORK = ROOT / "artifacts/computer_use_inloop/florence_tk"
 CKPT = WORK / "student.pth"
 RESULT = ROOT / "results/computer_use/m2s_florence.json"
 
+DATASETS = {
+    # name: (train json, val json, val split key, work dir, result json)
+    "tk": (DATA, None, None, WORK, RESULT),
+    "qgis": (ROOT / "results/computer_use/m1d_train.json",
+             ROOT / "results/computer_use/m1d_val.json",
+             None,
+             ROOT / "artifacts/computer_use_inloop/florence_qgis",
+             ROOT / "results/computer_use/m2v_florence.json"),
+}
+
+
+def set_dataset(name):
+    global DATA, SPLITS, WORK, CKPT, RESULT
+    tr, va, _, work, res = DATASETS[name]
+    DATA, WORK, RESULT = tr, work, res
+    SPLITS = va
+    CKPT = WORK / "student.pth"
+
 
 # ---------------------------------------------------------------- data
 def phrase_of(instruction: str) -> str:
@@ -39,11 +57,15 @@ def first_box(txt):
 
 def load_pairs():
     rows = json.load(open(DATA, encoding="utf-8"))
-    splits = json.load(open(SPLITS, encoding="utf-8"))
-    train_layouts, val_layouts = set(splits["train"]), set(splits["val"])
-    train = [r for r in rows if r["meta"]["task"] in train_layouts]
-    val = [r for r in rows if r["meta"]["task"] in val_layouts]
-    return train, val
+    if SPLITS and SPLITS.name.startswith("m2i_splits"):
+        splits = json.load(open(SPLITS, encoding="utf-8"))
+        train_layouts, val_layouts = set(splits["train"]), set(splits["val"])
+        train = [r for r in rows if r["meta"]["task"] in train_layouts]
+        val = [r for r in rows if r["meta"]["task"] in val_layouts]
+        return train, val
+    # 数据集已拆好：DATA = 训练 json，SPLITS = 留出 json
+    val = json.load(open(SPLITS, encoding="utf-8")) if SPLITS else []
+    return rows, val
 
 
 def loc_tokens(box, W, H):
@@ -201,6 +223,7 @@ def mode_eval(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", default="build", choices=["build", "train", "eval", "all"])
+    ap.add_argument("--dataset", default="tk", choices=sorted(DATASETS))
     ap.add_argument("--epochs", type=int, default=20)
     ap.add_argument("--lr", type=float, default=1e-5)
     ap.add_argument("--accum", type=int, default=2)
@@ -209,6 +232,7 @@ def main():
     ap.add_argument("--eval-limit", type=int, default=0)
     ap.add_argument("--train-eval-limit", type=int, default=24)
     args = ap.parse_args()
+    set_dataset(args.dataset)
     if args.mode in ("build", "all"):
         rc = mode_build()
         if rc or args.mode == "build":
