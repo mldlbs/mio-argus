@@ -67,7 +67,7 @@ def buttons(win):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", choices=["script", "model"], default="script")
+    ap.add_argument("--arm", choices=["script", "model", "florence"], default="script")
     ap.add_argument("--trials", type=int, default=3)
     ap.add_argument("--attempts", type=int, default=3)
     ap.add_argument("--head", default="patchmlp")
@@ -139,6 +139,34 @@ def main():
                 o = m(px, enc["input_ids"].to(dev), enc["attention_mask"].to(dev))
             c = o["coord_pred"][0].float().cpu().numpy()
             return float(c[0]) * 2560, float(c[1]) * 1440
+
+    elif args.arm == "florence":
+        sys.path[:0] = [str(ROOT), str(ROOT / "experiments" / "computer_use")]
+        import torch
+        from PIL import Image
+        from transformers import AutoModelForCausalLM, AutoProcessor
+        from finetune_florence_tk import MODEL as F_MODEL, TASK, first_box, phrase_of
+        dev = torch.device("cuda")
+        f_model = AutoModelForCausalLM.from_pretrained(F_MODEL, trust_remote_code=True,
+                                                       torch_dtype=torch.float32)
+        f_ck = ROOT / "artifacts/computer_use_inloop/florence_tk/final.pth"
+        f_model.load_state_dict(torch.load(f_ck, map_location="cpu"), strict=False)
+        f_model.to(dev).eval()
+        f_proc = AutoProcessor.from_pretrained(F_MODEL, trust_remote_code=True)
+        print(f"[florence] loaded {f_ck.name}")
+
+        def brain(img, instr):
+            W, H = img.size
+            inputs = f_proc(text=TASK + phrase_of(instr) + " button", images=img,
+                            return_tensors="pt").to(dev)
+            with torch.no_grad():
+                gen = f_model.generate(input_ids=inputs["input_ids"],
+                                       pixel_values=inputs["pixel_values"],
+                                       max_new_tokens=32, num_beams=3, do_sample=False)
+            b = first_box(f_proc.batch_decode(gen, skip_special_tokens=False)[0])
+            if b is None:
+                return W // 2, H // 2
+            return (b[0] + b[2]) / 2 / 1000 * W, (b[1] + b[3]) / 2 / 1000 * H
 
     rows, ok = [], 0
     targets = ([s.strip() for s in args.labels.split(",") if s.strip()]

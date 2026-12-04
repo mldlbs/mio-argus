@@ -31,6 +31,12 @@ def phrase_of(instruction: str) -> str:
     return m.group(1) if m else (instruction or "").strip()
 
 
+def first_box(txt):
+    """Florence sometimes repeats the same 4 loc tokens; take the first four."""
+    locs = [int(v) for v in re.findall(r"<loc_(\d+)>", txt or "")]
+    return locs[:4] if len(locs) >= 4 else None
+
+
 def load_pairs():
     rows = json.load(open(DATA, encoding="utf-8"))
     splits = json.load(open(SPLITS, encoding="utf-8"))
