@@ -156,6 +156,7 @@ def main():
         t0 = time.time()
         step_log, hit = [], False
         for step, target in enumerate(seq, 1):
+            ts = time.time()
             if args.arm == "script":
                 x, y = buttons[target]
             else:
@@ -166,7 +167,8 @@ def main():
             cur = json.loads(STATE.read_text(encoding="utf-8"))
             clicks = cur.get("clicks", [])
             good = clicks == seq[:step]
-            step_log.append({"target": target, "xy": [round(x), round(y)], "ok": good})
+            step_log.append({"target": target, "xy": [round(x), round(y)], "ok": good,
+                             "step_s": round(time.time() - ts, 2)})
             if not good:
                 break
             if step == len(seq):
