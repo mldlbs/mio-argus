@@ -26,7 +26,8 @@ from finetune_florence_tk import TASK, first_box, phrase_of  # noqa: E402
 MODEL = "microsoft/Florence-2-base"
 BIN = 1000
 TRAIN_JSON = ROOT / "results/computer_use/m1d_train.json"
-VAL_JSON = ROOT / "results/computer_use/m1d_val.json"
+VAL_JSON = ROOT / "results/computer_use/m1d_val_frozen.json"   # pinned: the working copy gets re-IDed
+VAL_FALLBACK = ROOT / "results/computer_use/m1d_val.json"
 WORK = ROOT / "artifacts/computer_use_inloop/florence_qgis_tiles"
 RESULT = ROOT / "results/computer_use/m2v2_tiles.json"
 
@@ -158,7 +159,9 @@ def main():
     from transformers import AutoModelForCausalLM, AutoProcessor
 
     train = json.load(open(TRAIN_JSON, encoding="utf-8"))
-    val = json.load(open(VAL_JSON, encoding="utf-8"))
+    val_path = VAL_JSON if VAL_JSON.exists() else VAL_FALLBACK
+    val = json.load(open(val_path, encoding="utf-8"))
+    print(f"[val] {val_path.name}", flush=True)
     if args.limit:
         train, val = train[:args.limit], val[:args.limit]
     print(f"[data] train={len(train)} val={len(val)} tiles={args.tiles}x{args.tiles}", flush=True)
