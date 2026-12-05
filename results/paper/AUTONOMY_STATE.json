@@ -1,7 +1,7 @@
 {
- "version": 75,
- "updated": "2026-12-05T23:25:00",
- "last_run": "2026-12-05T23:25:00",
+ "version": 77,
+ "updated": "2026-12-06T00:55:00",
+ "last_run": "2026-12-06T00:55:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "10^8 works on the Tk task (12/12 offline, 12/12 live, H=1..6) but NOT on QGIS (0/192); two causes found: labels normalised by image (1536) instead of screen (2560), and 768 input makes QGIS button text ~6px",
@@ -385,6 +385,11 @@
    "date": "2026-12-05",
    "action": "M2-v2 3x3 dry run",
    "result": "labels and frozen val verified; ready to train at the next budget reset"
+  },
+  {
+   "date": "2026-12-06",
+   "action": "M2-v2 run 1 (3x3 tiles, 3 epochs)",
+   "result": "0/192 val, 0/24 train-fit, loss 0.80 -> optimisation not converged; verdict deferred to run 2"
   }
  ],
  "blockers": [
@@ -397,9 +402,9 @@
   "GUI click injection stopped working (foreground lock: SetForegroundWindow fails; old app code also gets clicked=None) - offline experiments unaffected"
  ],
  "budget": {
-  "date": "2026-12-05",
-  "train_runs_today": 3,
-  "train_minutes_today": 51,
+  "date": "2026-12-06",
+  "train_runs_today": 1,
+  "train_minutes_today": 34,
   "collect_sessions_today": 0
  },
  "rules": {
@@ -474,6 +479,8 @@
   "m2v2_tree": "decision tree pre-registered (>=30% all -> QGIS H-curve; visible>=50% -> visible as primary + one 3x3 run; 20-30% -> one 3x3 run then stop; <20% -> negative result, stop)",
   "visible_ids": "m1d_val_visible_ids.json frozen: 158 visible / 34 blank, so the visible-only read is reproducible",
   "tile_preflight": "boundary clipping: 2x2 crosses tile edge for 32.7% of train boxes vs 20.5% at 3x3; text height 12px vs 18px -> switched the run to 3x3 (eval cost ~1700 generations)",
-  "m2v2_ready": "3x3 dry run verified: val loads from m1d_val_frozen.json, tile-space labels checked by hand (e.g. 926->tile col1 offset 43.6 -> loc_85); training can start at the next budget window"
+  "m2v2_ready": "3x3 dry run verified: val loads from m1d_val_frozen.json, tile-space labels checked by hand (e.g. 926->tile col1 offset 43.6 -> loc_85); training can start at the next budget window",
+  "m2v2_run": "training started 2026-12-06 00:20 (3x3 tiles, 3 epochs)",
+  "m2v2_run1": "3x3 tiles, 3 ep: 0/192 val AND 0/24 train-fit, loss 0.80 -> undertrained, not a generalisation failure; one more run with epochs 3->8 only"
  }
 }
