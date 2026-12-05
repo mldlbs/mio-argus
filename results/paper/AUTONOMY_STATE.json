@@ -1,20 +1,19 @@
 {
- "version": 61,
- "updated": "2026-12-05T09:35:00",
- "last_run": "2026-12-05T09:35:00",
+ "version": 62,
+ "updated": "2026-12-05T10:40:00",
+ "last_run": "2026-12-05T10:40:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "10^8 works on the Tk task (12/12 offline, 12/12 live, H=1..6) but NOT on QGIS (0/192); two causes found: labels normalised by image (1536) instead of screen (2560), and 768 input makes QGIS button text ~6px",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
   "id": "M2-v2",
-  "what": "Train florence_tiles_qgis.py --tiles 2 --epochs 3 (1102 QGIS pairs, screen-space labels, 2x2 tiles) and evaluate on the 192 held-out rows; compare against the 29.2% 8B reference",
-  "why": "10^8 on QGIS failed 0/192 with two confounds; tiles double the text height and labels are fixed. The 8B reference on the same interface is 29.2%, so >=30% would mean 10^8 matches 10^10",
-  "criteria": ">=30% @26px usable (matches the 10^10 arm) | 20-30% weak | <20% negative result, stop",
+  "what": "Train florence_tiles_qgis.py --tiles 2 --epochs 3 (screen-space labels) and evaluate on 192 held-out rows, reporting both all-rows and visible-only (158) numbers; compare to 8B 29.2% / 34.1%",
+  "why": "two diagnostics changed the picture: 17.7% of held-out targets are absent from the pre-action screenshot (unlearnable), and an oracle tile only lifts 8B 29.2%->33.3%, so resolution is not the main bottleneck. The label fix still deserves one clean run, now with visible-only reporting",
+  "criteria": ">=30% on all rows or >=50% on visible-only = usable | <20% all rows = negative result, stop",
   "cost": "1 training run + ~15 min eval; budget today 3/3 -> next natural day",
-  "prereg": "results/paper/M2V2_PREREG.md",
-  "ready": "tile trainer verified; 8B reference measured on the same 48-row subset",
-  "blocked_by": "daily training budget (3/3 used), not technical"
+  "prereg": "results/paper/M2V2_PREREG.md (addendum: report visible-only too)",
+  "blocked_by": "daily training budget (3/3 used)"
  },
  "attempts": [
   {
@@ -316,6 +315,11 @@
    "date": "2026-12-05",
    "action": "10^10 reference on the M2-v2 evaluation subset",
    "result": "8B 29.2% @26px on 48 QGIS rows (403px median); sets the bar for the 10^8 student"
+  },
+  {
+   "date": "2026-12-05",
+   "action": "QGIS diagnostics (target visibility + oracle-tile resolution test)",
+   "result": "17.7% unlearnable rows; oracle tile 8B 29.2->33.3% -> resolution not the main constraint"
   }
  ],
  "blockers": [
@@ -388,6 +392,7 @@
   "m2v_prep": "qgis dataset wired into the same Florence fine-tune script: 1102 train / 192 val (w27_r01, zero image overlap); unique_bench held-out leaks 150/266 images into m1d train so m1d_val is the eval set",
   "m2v": "QGIS 0/192: labels were normalised by image size (1536) while rects are screen space (2560) -> 1.67x error; post-hoc x0.6 fixes median 1051->630px but still 0. Plus QGIS text is ~6px after the 768 resize. Fix both (screen-space labels + crop-to-window) and retrain next day",
   "m2v2_prep": "tile trainer ready: 2x2 tiles double effective text height; dry run shows correct tile-space labels; eval picks the tile with best mean token logprob; QGIS window bbox is not recorded in meta so tiles replace window cropping",
-  "qgis_10e10_ref": "8B on m1d_val[::4] (48 rows, the same rows the student will face): 29.2% @26px, median 403px, 2.8 s - this interface is hard for the big arm too (46.7% was on unique_bench 45)"
+  "qgis_10e10_ref": "8B on m1d_val[::4] (48 rows, the same rows the student will face): 29.2% @26px, median 403px, 2.8 s - this interface is hard for the big arm too (46.7% was on unique_bench 45)",
+  "qgis_diagnostics": "17.7% of the 192 held-out QGIS targets are blank in the pre-action screenshot (std=0) -> unlearnable; 8B 29.2% all / 34.1% visible-only; oracle 2x2 tile lifts 8B only to 33.3%, so resolution is not the main bottleneck for the big arm"
  }
 }
