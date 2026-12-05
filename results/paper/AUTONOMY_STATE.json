@@ -1,19 +1,20 @@
 {
- "version": 59,
- "updated": "2026-12-05T07:40:00",
- "last_run": "2026-12-05T07:40:00",
+ "version": 60,
+ "updated": "2026-12-05T08:45:00",
+ "last_run": "2026-12-05T08:45:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "10^8 works on the Tk task (12/12 offline, 12/12 live, H=1..6) but NOT on QGIS (0/192); two causes found: labels normalised by image (1536) instead of screen (2560), and 768 input makes QGIS button text ~6px",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
   "id": "M2-v2",
-  "what": "Retrain the 232M student on QGIS with (a) labels normalised by screen size and (b) input cropped to the QGIS window, then score the same 192 held-out rows",
-  "why": "M2-v's 0/192 is confounded by a label-space bug and by text unreadable at 768; the 10^8-on-real-GUI question deserves one clean run",
-  "criteria": ">=30% @26px usable | 20-30% weak | <20% not usable on real GUI",
-  "cost": "1 training run (today 3/3 used -> next natural day), <=60 min",
-  "prereg": "results/paper/M2V_PREREG.md (+ addendum for crop)",
-  "blocked_by": "daily training budget (3/3); not a technical blocker"
+  "what": "Train florence_tiles_qgis.py --tiles 2 --epochs 3 (1102 QGIS pairs, screen-space labels, 2x2 tiles) and evaluate on the 192 held-out rows",
+  "why": "M2-v's 0/192 was confounded: labels normalised by image size (1536) instead of screen (2560), and text is ~6px after the 768 resize; tiles double the effective text height",
+  "criteria": ">=30% @26px usable | 20-30% weak | <20% not usable -> write the negative result, no more tuning",
+  "cost": "1 training run + ~15 min eval; training budget today 3/3 -> run on the next natural day",
+  "prereg": "results/paper/M2V2_PREREG.md",
+  "ready": "tile trainer written and dry-run verified (labels correct in tile space, loss computed)",
+  "blocked_by": "daily training budget (3/3 used), not technical"
  },
  "attempts": [
   {
@@ -305,6 +306,11 @@
    "date": "2026-12-05",
    "action": "M2-v QGIS fine-tune (1102 pairs, 4 ep, 26 min) + 192-row eval",
    "result": "0/192 (1051px); causes: label space 1536 vs 2560 (1.67x) and 6px text at 768; fixes ready"
+  },
+  {
+   "date": "2026-12-05",
+   "action": "M2-v2 prep (tile trainer + dry run)",
+   "result": "florence_tiles_qgis.py dry run OK (labels verified in tile space); training queued for next day"
   }
  ],
  "blockers": [
@@ -375,6 +381,7 @@
   "m2u_prep": "multi-step harness ready: m2_app.py --seq H shows the target sequence and verifies order; m2_loop_seq.py runs script/florence/qwen3vl arms; script arm 3/3 at H=2",
   "m2u": "H=1..6: 232M 3/3 at every horizon, 8B 3/3 (H=6: 2/2) -> ceiling, (c) undetermined by prereg. Per-step latency on 2560x1440: 232M 1.0 s vs 8B 11.2 s typical (up to 84 s)",
   "m2v_prep": "qgis dataset wired into the same Florence fine-tune script: 1102 train / 192 val (w27_r01, zero image overlap); unique_bench held-out leaks 150/266 images into m1d train so m1d_val is the eval set",
-  "m2v": "QGIS 0/192: labels were normalised by image size (1536) while rects are screen space (2560) -> 1.67x error; post-hoc x0.6 fixes median 1051->630px but still 0. Plus QGIS text is ~6px after the 768 resize. Fix both (screen-space labels + crop-to-window) and retrain next day"
+  "m2v": "QGIS 0/192: labels were normalised by image size (1536) while rects are screen space (2560) -> 1.67x error; post-hoc x0.6 fixes median 1051->630px but still 0. Plus QGIS text is ~6px after the 768 resize. Fix both (screen-space labels + crop-to-window) and retrain next day",
+  "m2v2_prep": "tile trainer ready: 2x2 tiles double effective text height; dry run shows correct tile-space labels; eval picks the tile with best mean token logprob; QGIS window bbox is not recorded in meta so tiles replace window cropping"
  }
 }
