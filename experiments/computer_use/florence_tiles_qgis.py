@@ -123,6 +123,25 @@ def eval_row(model, proc, row, g):
     return cx * sx / W, cy * sy / H
 
 
+def target_visible(row):
+    """False when the target rect is flat in the pre-action screenshot (17.7% of m1d_val)."""
+    from PIL import Image
+    import numpy as np
+    img = Image.open(row["screenshot"]).convert("RGB")
+    W, H = img.size
+    rect = row["meta"].get("rect")
+    if not rect:
+        p = row["params"]
+        rect = [p["x"] - 60, p["y"] - 12, 120, 24]
+    kx, ky = W / 2560, H / 1440
+    x1, y1 = max(0, int(rect[0] * kx)), max(0, int(rect[1] * ky))
+    x2, y2 = min(W, int((rect[0] + rect[2]) * kx) + 1), min(H, int((rect[1] + rect[3]) * ky) + 1)
+    if x2 - x1 < 3 or y2 - y1 < 3:
+        return False
+    a = np.asarray(img.crop((x1, y1, x2, y2))).astype(np.float32)
+    return float(a.std()) > 12
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", default="train", choices=["train", "eval", "dry"])
@@ -203,26 +222,32 @@ def main():
     for i, row in enumerate(val):
         p = eval_row(model, proc, row, args.tiles)
         tx, ty = row["params"]["x"], row["params"]["y"]
+        vis = target_visible(row)
         if p is None:
             errs.append(9.9)
-            rows.append({"id": row["id"], "pred": None})
+            rows.append({"id": row["id"], "pred": None, "visible": vis})
         else:
             e = math.hypot(p[0] / 2560 - tx / 2560, p[1] / 1440 - ty / 1440)
             errs.append(e)
             rows.append({"id": row["id"], "pred": [round(p[0]), round(p[1])],
-                         "target": [tx, ty], "err_px": round(e * 2560, 1)})
+                         "target": [tx, ty], "err_px": round(e * 2560, 1), "visible": vis})
         if (i + 1) % 24 == 0:
             e = np.array(errs)
             print(f"  {i+1}/{len(val)} hit={np.mean(e <= 0.01):.3f} "
                   f"median={np.median(e) * 2560:.0f}px {time.time() - t0:.0f}s", flush=True)
 
     e = np.array(errs)
+    vis = np.array([r["visible"] for r in rows])
     hit = float(np.mean(e <= 0.01))
+    hit_vis = float(np.mean(e[vis] <= 0.01)) if vis.any() else float("nan")
     print(f"\nM2-v2 tiles={args.tiles}: n={len(e)} hit@26px={hit:.3f} "
           f"median={np.median(e) * 2560:.0f}px <=51px={(e <= 0.02).mean():.3f}")
-    print("refs: 220M 18.2/19.3% on the same 192 rows | 8B 46.7% on unique_bench 45")
+    print(f"  visible-only: n={int(vis.sum())} hit={hit_vis:.3f} "
+          f"(invisible targets: {int((~vis).sum())})")
+    print("refs: 8B 29.2% all / 34.1% visible-only on the 48-row subset | 220M 18.2/19.3% on 192")
     RESULT.write_text(json.dumps({"arm": MODEL, "tiles": args.tiles, "mode": args.mode,
                                   "n": len(e), "hit_rate": hit,
+                                  "hit_rate_visible": hit_vis,
                                   "median_px": float(np.median(e) * 2560),
                                   "rows": rows}, ensure_ascii=False, indent=1),
                       encoding="utf-8")
