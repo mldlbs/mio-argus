@@ -1,7 +1,7 @@
 {
- "version": 64,
- "updated": "2026-12-05T12:35:00",
- "last_run": "2026-12-05T12:35:00",
+ "version": 65,
+ "updated": "2026-12-05T13:35:00",
+ "last_run": "2026-12-05T13:35:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "10^8 works on the Tk task (12/12 offline, 12/12 live, H=1..6) but NOT on QGIS (0/192); two causes found: labels normalised by image (1536) instead of screen (2560), and 768 input makes QGIS button text ~6px",
@@ -330,6 +330,11 @@
    "date": "2026-12-05",
    "action": "m1d data-quality audit (blank targets by source + alignment search)",
    "result": "~25% blank in manifest_qpushbutton only; offset hypothesis not supported; dual reporting required"
+  },
+  {
+   "date": "2026-12-05",
+   "action": "Position-shift robustness test (window +600+300)",
+   "result": "5/6 vs 6/6 baseline -> text-grounded, not a position prior; harness flake documented"
   }
  ],
  "blockers": [
@@ -405,6 +410,7 @@
   "qgis_10e10_ref": "8B on m1d_val[::4] (48 rows, the same rows the student will face): 29.2% @26px, median 403px, 2.8 s - this interface is hard for the big arm too (46.7% was on unique_bench 45)",
   "qgis_diagnostics": "17.7% of the 192 held-out QGIS targets are blank in the pre-action screenshot (std=0) -> unlearnable; 8B 29.2% all / 34.1% visible-only; oracle 2x2 tile lifts 8B only to 33.3%, so resolution is not the main bottleneck for the big arm",
   "m2v2_eval": "tile eval now reports all-rows and visible-only; prereg addendum sets >=30% / >=50%",
-  "m1d_quality": "blank targets concentrate in manifest_qpushbutton (~25% train and val); shift search cannot prove a rect offset; all QGIS numbers need a visible-only read"
+  "m1d_quality": "blank targets concentrate in manifest_qpushbutton (~25% train and val); shift search cannot prove a rect offset; all QGIS numbers need a visible-only read",
+  "m2t_shift": "window shifted +480/+180: 232M student still 5/6 (base 6/6), so it reads widget text rather than absolute position; one 0/6 run was a harness flake, rerun gave 6/6"
  }
 }

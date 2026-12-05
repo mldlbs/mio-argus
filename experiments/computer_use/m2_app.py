@@ -21,6 +21,9 @@ if "--seed" in sys.argv:
 SEQ = 0
 if "--seq" in sys.argv:
     SEQ = int(sys.argv[sys.argv.index("--seq") + 1])
+POS = "120,120"
+if "--pos" in sys.argv:
+    POS = sys.argv[sys.argv.index("--pos") + 1]
 
 LABELS = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot"]
 BUTTONS = {}
@@ -47,7 +50,8 @@ def main():
 
     root = tk.Tk()
     root.title("M2 Task App")
-    root.geometry("1000x520+120+120")
+    px, py = (int(v) for v in POS.split(","))
+    root.geometry(f"1000x520+{px}+{py}")
     root.attributes("-topmost", True)
     if SEQ:
         TARGET = rng.sample(LABELS, min(SEQ, len(LABELS)))
