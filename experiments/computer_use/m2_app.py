@@ -24,11 +24,16 @@ if "--seq" in sys.argv:
 POS = "120,120"
 if "--pos" in sys.argv:
     POS = sys.argv[sys.argv.index("--pos") + 1]
+FONT = 14
+if "--font" in sys.argv:
+    FONT = int(sys.argv[sys.argv.index("--font") + 1])
 
 LABELS = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot"]
 BUTTONS = {}
 TARGET = []
 CLICKS = []
+LAST = [None]
+OK = [False]
 
 
 def write(clicked=None, ok=None):
@@ -72,6 +77,7 @@ def main():
     def mk(label, x0, y0):
         def on_click():
             global CLICKS
+            LAST[0] = label
             if not SEQ:
                 write(label)
                 return
@@ -82,9 +88,10 @@ def main():
             elif len(CLICKS) == len(TARGET):
                 pass          # 完成：保留 clicks 以便判定
             write(label, ok and len(CLICKS) == len(TARGET))
+            OK[0] = bool(ok and len(CLICKS) == len(TARGET))
             if len(CLICKS) == len(TARGET):
                 root.after(2500, reset_clicks)
-        w = tk.Button(canvas, text=label, width=13, height=2, font=("Segoe UI", 14),
+        w = tk.Button(canvas, text=label, width=13, height=2, font=("Segoe UI", FONT),
                       command=on_click)
         jx = rng.randint(0, 90)
         jy = rng.randint(0, 60)
@@ -103,9 +110,13 @@ def main():
             x = w.winfo_rootx() + w.winfo_width() // 2
             y = w.winfo_rooty() + w.winfo_height() // 2
             BUTTONS[lab] = [x, y]
-        write(None)
+        write(LAST[0], OK[0])
 
-    root.after(700, publish)
+    def tick():
+        publish()
+        root.after(1200, tick)
+
+    root.after(700, tick)
     root.mainloop()
 
 

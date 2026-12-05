@@ -1,7 +1,7 @@
 {
- "version": 68,
- "updated": "2026-12-05T16:35:00",
- "last_run": "2026-12-05T16:35:00",
+ "version": 69,
+ "updated": "2026-12-05T17:50:00",
+ "last_run": "2026-12-05T17:50:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "10^8 works on the Tk task (12/12 offline, 12/12 live, H=1..6) but NOT on QGIS (0/192); two causes found: labels normalised by image (1536) instead of screen (2560), and 768 input makes QGIS button text ~6px",
@@ -350,6 +350,11 @@
    "date": "2026-12-05",
    "action": "M2-v2 eval wiring test + flat-row ordering check",
    "result": "tile eval plumbing verified (throwaway ckpt deleted); blank targets cluster in the first rows, so first-N subsets are biased"
+  },
+  {
+   "date": "2026-12-05",
+   "action": "Font-size robustness test + harness debug",
+   "result": "clicks stopped registering (env-level foreground lock); font experiment invalid and discarded; offline path unaffected"
   }
  ],
  "blockers": [
@@ -358,7 +363,8 @@
   "M3(部分可做): 10^9 臂可用（UGround-2B=2x10^9，与 220M 差 9×）；10^10 臂仍缺，websearch 402",
   "M2: harness 可用（oracle 2/3）；zoom_full 校验 truth_fail，先用 zoom_last/zoom_native",
   "M2: 缺「文字可见 + 终局可判 + 窗口可隔离」的任务族（QGIS zoom / 两步菜单 / Notepad 均已否）",
-  "主干缺文本接地：冻结 ImageNet ViT + GPT2 在随机布局上 0/12（UGround 12/12）"
+  "主干缺文本接地：冻结 ImageNet ViT + GPT2 在随机布局上 0/12（UGround 12/12）",
+  "GUI click injection stopped working (foreground lock: SetForegroundWindow fails; old app code also gets clicked=None) - offline experiments unaffected"
  ],
  "budget": {
   "date": "2026-12-05",
@@ -429,6 +435,7 @@
   "m2t_shift": "window shifts: base 12/12 (seeds 23,24) vs shifted 9/12 (5/6 at +600+300, 4/6 at +300+600) -> text-grounded but a ~25pt distribution-shift penalty",
   "paper_draft": "M2_PAPER_DRAFT.md v0.1 consolidates ladder, real-GUI, H-curve, three parsing-artifact lessons, claims and threats",
   "tile_eval_wiring": "florence_tiles_qgis eval path verified end-to-end on 8 rows with a throwaway checkpoint (script runs, scores tiles, maps back); test artifacts deleted",
-  "flat_clustering": "m1d_val blank targets cluster at the start of the file (20 of the first 32); never use first-N subsets"
+  "flat_clustering": "m1d_val blank targets cluster at the start of the file (20 of the first 32); never use first-N subsets",
+  "gui_blocker": "script arm 0/3 and clicked=None even with the pre-change app; SetForegroundWindow refused -> environment-level, not code; font experiment discarded as invalid"
  }
 }
