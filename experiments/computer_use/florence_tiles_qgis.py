@@ -146,7 +146,7 @@ def target_visible(row):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", default="train", choices=["train", "eval", "dry"])
-    ap.add_argument("--tiles", type=int, default=2)
+    ap.add_argument("--tiles", type=int, default=3)
     ap.add_argument("--epochs", type=int, default=3)
     ap.add_argument("--lr", type=float, default=1e-5)
     ap.add_argument("--accum", type=int, default=2)
