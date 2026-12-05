@@ -1,18 +1,17 @@
 {
- "version": 82,
- "updated": "2026-12-06T05:25:00",
- "last_run": "2026-12-06T05:25:00",
+ "version": 83,
+ "updated": "2026-12-06T06:35:00",
+ "last_run": "2026-12-06T06:35:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
- "milestone_status": "10^8 works on Tk (12/12 offline+live, H=1..6) but fails QGIS (0/192, route closed); H(c) is blocked by a task-family gap: no task where both arms work and err (8B is 24/24 even on 12 confusable labels)",
+ "milestone_status": "H(a) holds on Tk (10^8: 12/12 offline+live, H=1..6); H(b) holds (1.0s vs 11.2s per step, 12-min training); H(c) is UNMEASURABLE with current assets - no task family where both arms work and err (8B is 24/24 even at font 7; QGIS kills the 10^8)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M2-x",
-  "what": "Measure difficulty vs font size WITHOUT training: render the same seeds at font 14/11/9/7, score 8B on each, find where it drops below 80%",
-  "why": "guessing harder tasks failed once already (12 confusable labels still 100%); a calibration curve tells us whether a usable hard task exists at all",
-  "criteria": "if any readable font gives 8B <80%, train the 10^8 student there and compare offline; if none does, (c) is unreachable with this task family -> write it up",
-  "cost": "1 collection session + ~15 min inference (no training)",
-  "prereg": "results/paper/M2X_PREREG.md (to be written before collecting)"
+  "id": "M2-y",
+  "what": "Write the closed-out H report: (a)(b) evidence with reproduction commands, (c) as unmeasurable and exactly why, and the three options (A make 10^8 work on real GUI, B degrade the 8B to the same band, C ship what holds)",
+  "why": "the (c) question needs new assets, not another run; an explicit write-up prevents drifting into more task tweaks",
+  "criteria": "document states per-condition status, evidence files, what cannot be claimed, and the prerequisite for each option",
+  "cost": "0 compute"
  },
  "attempts": [
   {
@@ -409,6 +408,11 @@
    "date": "2026-12-06",
    "action": "M2-x collection + font-curve inference",
    "result": "6 shots collected (fonts 14/9/7 at seeds 49/50); 8B curve running in background, font14 = 24/24 at 7px so far"
+  },
+  {
+   "date": "2026-12-06",
+   "action": "M2-x font-difficulty calibration (14/11/9/7)",
+   "result": "8B 100% at all sizes -> synthetic Tk cannot produce difficulty; (c) declared unmeasurable, write-up next"
   }
  ],
  "blockers": [
@@ -504,6 +508,7 @@
   "m2v2_final": "8 epochs: loss 0.079, val 0/192, train-fit 0/24 (teacher-forcing vs free generation mismatch). Oracle tile still 0/48 at 284px median -> in-tile localisation is itself poor. QGIS route closed.",
   "m2w_prep": "harder Tk variant implemented: --labelset confusable (12 confusable names, font 11, 4x3 grid); smoke shows 12 buttons with sane coords; collection deferred by the 40-min window",
   "m2w_gate": "8B 24/24 at 8px on 12 confusable labels (font 11) -> gate fails; synthetic Tk is simply easy for the 8B; do not train on it",
-  "m2x_running": "font curve job still running (PID 29896): font14 done 24/24 at 7px; ~2.5 min/row on 2560x1440, so 3 fonts left ~3h; inference only, no budget impact"
+  "m2x_running": "font curve job still running (PID 29896): font14 done 24/24 at 7px; ~2.5 min/row on 2560x1440, so 3 fonts left ~3h; inference only, no budget impact",
+  "m2x": "font 14/11/9/7: 8B is 24/24 at every size (7-8px); Qwen3-VL uses native dynamic resolution while our student is stuck at a 768 square, so shrinking text hurts only the small model. H(c) is unreachable with current assets."
  }
 }
