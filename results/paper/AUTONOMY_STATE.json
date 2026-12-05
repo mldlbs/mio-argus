@@ -1,7 +1,7 @@
 {
- "version": 72,
- "updated": "2026-12-05T20:40:00",
- "last_run": "2026-12-05T20:40:00",
+ "version": 73,
+ "updated": "2026-12-05T21:30:00",
+ "last_run": "2026-12-05T21:30:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "10^8 works on the Tk task (12/12 offline, 12/12 live, H=1..6) but NOT on QGIS (0/192); two causes found: labels normalised by image (1536) instead of screen (2560), and 768 input makes QGIS button text ~6px",
@@ -370,6 +370,11 @@
    "date": "2026-12-05",
    "action": "G6 modality ablation for m1d_vis and m1e_mlp (added patchmlp to ablate_modalities)",
    "result": "IMAGE_USED both (3.57 / 2.21); coverage entries moved from skipped to tested"
+  },
+  {
+   "date": "2026-12-05",
+   "action": "Freeze visible-only ids + pre-register decision tree",
+   "result": "158/34 split pinned; branch table locked for tomorrow run"
   }
  ],
  "blockers": [
@@ -455,6 +460,8 @@
   "frozen_val": "m1d_val.json is being re-IDed by a parallel process (67 uncommitted files are not ours); content verified identical; pinned m1d_val_frozen.json and the tile trainer defaults to it",
   "nightly_audit": "nightly-audit-L0-6h last outcome failed: g6_coverage 19 tested / 9 skipped / 4 missing (pre-existing check), other 4 checks pass",
   "audit_green": "nightly audit now 0 FAIL: added 4 checkpoint exemptions to G6_COVERAGE (m1d_vis, m1e_mlp, m2i_tk, tk_finetune); 19 tested / 13 skipped / 0 missing",
-  "m1de_ablation": "G6 on inloop_m1d_vis (image 0.339 vs text 0.095, ratio 3.57) and inloop_m1e_mlp (0.343 vs 0.155, 2.21) -> both IMAGE_USED; the old no-vision finding was the balanced dataset, not the models"
+  "m1de_ablation": "G6 on inloop_m1d_vis (image 0.339 vs text 0.095, ratio 3.57) and inloop_m1e_mlp (0.343 vs 0.155, 2.21) -> both IMAGE_USED; the old no-vision finding was the balanced dataset, not the models",
+  "m2v2_tree": "decision tree pre-registered (>=30% all -> QGIS H-curve; visible>=50% -> visible as primary + one 3x3 run; 20-30% -> one 3x3 run then stop; <20% -> negative result, stop)",
+  "visible_ids": "m1d_val_visible_ids.json frozen: 158 visible / 34 blank, so the visible-only read is reproducible"
  }
 }
