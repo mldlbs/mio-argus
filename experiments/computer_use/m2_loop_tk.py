@@ -79,11 +79,13 @@ def main():
     ap.add_argument("--seed", type=int, default=0, help="传给测试应用的布局种子")
     ap.add_argument("--pos", default="120,120", help="应用窗口位置 x,y（默认与训练截图一致）")
     ap.add_argument("--font", type=int, default=14, help="按钮字体号（训练时是 14）")
+    ap.add_argument("--labelset", default="basic", choices=["basic", "confusable"])
     args = ap.parse_args()
 
     STATE.parent.mkdir(parents=True, exist_ok=True)
     proc = subprocess.Popen([sys.executable, str(APP), str(STATE), "--seed", str(args.seed),
-                             "--pos", args.pos, "--font", str(args.font)])
+                             "--pos", args.pos, "--font", str(args.font),
+                             "--labelset", args.labelset])
     h = find_win()
     if h is None:
         proc.terminate()

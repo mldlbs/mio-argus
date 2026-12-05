@@ -24,11 +24,18 @@ if "--seq" in sys.argv:
 POS = "120,120"
 if "--pos" in sys.argv:
     POS = sys.argv[sys.argv.index("--pos") + 1]
-FONT = 14
-if "--font" in sys.argv:
-    FONT = int(sys.argv[sys.argv.index("--font") + 1])
 
 LABELS = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot"]
+LABELSET = "basic"
+if "--labelset" in sys.argv:
+    LABELSET = sys.argv[sys.argv.index("--labelset") + 1]
+if LABELSET == "confusable":
+    LABELS = ["Copy", "Copy All", "Copy Path", "Paste", "Paste Special", "Paste Link",
+              "Save", "Save As", "Save All", "Open", "Open Recent", "Open Folder"]
+
+FONT = 11 if LABELSET == "confusable" else 14
+if "--font" in sys.argv:
+    FONT = int(sys.argv[sys.argv.index("--font") + 1])
 BUTTONS = {}
 TARGET = []
 CLICKS = []
@@ -69,7 +76,10 @@ def main():
     canvas = tk.Canvas(root, width=980, height=440, highlightthickness=0)
     canvas.pack()
 
-    cells = [(c * 320, r * 200) for r in range(2) for c in range(3)]
+    cols = 4 if len(LABELS) > 6 else 3
+    rows = 3 if len(LABELS) > 6 else 2
+    cw, ch = 980 // cols, 440 // rows
+    cells = [(c * cw, r * ch) for r in range(rows) for c in range(cols)]
     rng.shuffle(cells)
 
     widgets = []

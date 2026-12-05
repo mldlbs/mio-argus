@@ -1,7 +1,7 @@
 {
- "version": 79,
- "updated": "2026-12-06T01:45:00",
- "last_run": "2026-12-06T01:40:00",
+ "version": 80,
+ "updated": "2026-12-06T02:35:00",
+ "last_run": "2026-12-06T02:35:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "10^8 works on the Tk task (12/12 offline and live, H=1..6) but NOT on QGIS even after fixing labels and tiling: 0/192 (8 epochs, loss 0.079); with the oracle tile still only 284px median. QGIS route closed per the stall rule.",
@@ -394,6 +394,11 @@
    "date": "2026-12-06",
    "action": "M2-v2 run 2 (8 epochs) + oracle-tile diagnosis",
    "result": "0/192 val, 0/24 train-fit, oracle-tile 284px -> 10^8 not usable on QGIS with this recipe; route closed"
+  },
+  {
+   "date": "2026-12-06",
+   "action": "M2-w prep (prereg + confusable app variant)",
+   "result": "12-label variant runs and publishes 12 button centres; 8B<80% gate pre-registered; collection next cycle"
   }
  ],
  "blockers": [
@@ -486,6 +491,7 @@
   "m2v2_ready": "3x3 dry run verified: val loads from m1d_val_frozen.json, tile-space labels checked by hand (e.g. 926->tile col1 offset 43.6 -> loc_85); training can start at the next budget window",
   "m2v2_run": "training started 2026-12-06 00:20 (3x3 tiles, 3 epochs)",
   "m2v2_run1": "3x3 tiles, 3 ep: 0/192 val AND 0/24 train-fit, loss 0.80 -> undertrained, not a generalisation failure; one more run with epochs 3->8 only",
-  "m2v2_final": "8 epochs: loss 0.079, val 0/192, train-fit 0/24 (teacher-forcing vs free generation mismatch). Oracle tile still 0/48 at 284px median -> in-tile localisation is itself poor. QGIS route closed."
+  "m2v2_final": "8 epochs: loss 0.079, val 0/192, train-fit 0/24 (teacher-forcing vs free generation mismatch). Oracle tile still 0/48 at 284px median -> in-tile localisation is itself poor. QGIS route closed.",
+  "m2w_prep": "harder Tk variant implemented: --labelset confusable (12 confusable names, font 11, 4x3 grid); smoke shows 12 buttons with sane coords; collection deferred by the 40-min window"
  }
 }
