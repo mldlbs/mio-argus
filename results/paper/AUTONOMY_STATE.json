@@ -1,7 +1,7 @@
 {
- "version": 67,
- "updated": "2026-12-05T15:30:00",
- "last_run": "2026-12-05T15:30:00",
+ "version": 68,
+ "updated": "2026-12-05T16:35:00",
+ "last_run": "2026-12-05T16:35:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "10^8 works on the Tk task (12/12 offline, 12/12 live, H=1..6) but NOT on QGIS (0/192); two causes found: labels normalised by image (1536) instead of screen (2560), and 768 input makes QGIS button text ~6px",
@@ -345,6 +345,11 @@
    "date": "2026-12-05",
    "action": "Consolidated M2 draft",
    "result": "results/paper/M2_PAPER_DRAFT.md v0.1 written (no compute)"
+  },
+  {
+   "date": "2026-12-05",
+   "action": "M2-v2 eval wiring test + flat-row ordering check",
+   "result": "tile eval plumbing verified (throwaway ckpt deleted); blank targets cluster in the first rows, so first-N subsets are biased"
   }
  ],
  "blockers": [
@@ -422,6 +427,8 @@
   "m2v2_eval": "tile eval now reports all-rows and visible-only; prereg addendum sets >=30% / >=50%",
   "m1d_quality": "blank targets concentrate in manifest_qpushbutton (~25% train and val); shift search cannot prove a rect offset; all QGIS numbers need a visible-only read",
   "m2t_shift": "window shifts: base 12/12 (seeds 23,24) vs shifted 9/12 (5/6 at +600+300, 4/6 at +300+600) -> text-grounded but a ~25pt distribution-shift penalty",
-  "paper_draft": "M2_PAPER_DRAFT.md v0.1 consolidates ladder, real-GUI, H-curve, three parsing-artifact lessons, claims and threats"
+  "paper_draft": "M2_PAPER_DRAFT.md v0.1 consolidates ladder, real-GUI, H-curve, three parsing-artifact lessons, claims and threats",
+  "tile_eval_wiring": "florence_tiles_qgis eval path verified end-to-end on 8 rows with a throwaway checkpoint (script runs, scores tiles, maps back); test artifacts deleted",
+  "flat_clustering": "m1d_val blank targets cluster at the start of the file (20 of the first 32); never use first-N subsets"
  }
 }
