@@ -64,7 +64,42 @@ artifacts\audit_env\Scripts\python.exe experiments\computer_use\mio_click.py `
 
 再加参数在本机也不可行：≥0.78B 全量微调 90 分钟跑不完一个 epoch（>4.9 s/步）。
 
-## 5. 变更记录
+## 5. 复现附录
+
+### 5.1 环境
+
+| 项 | 值 |
+|---|---|
+| 主环境 | Python 3.12，`transformers 5.15.1`（用于 8B / Qwen2.5-VL 推理、`mio_click` 臂 A） |
+| **Florence 环境** | `artifacts/audit_env`（`transformers 4.51.3` + `bitsandbytes 0.50.2`） |
+| timm 桩 | **仓库内** `experiments/computer_use/timm_stub`（Florence 远程代码需要 `timm.layers`，pypi 装不上） |
+| 权重 | `artifacts/computer_use_inloop/florence_tk/final.pth`（232M，Tk 108 对 / 20 ep / 12 min） |
+
+### 5.2 臂 B 的最小复现（自检 2px）
+
+```powershell
+$env:PYTHONPATH='experiments\computer_use\timm_stub'
+$env:TRANSFORMERS_OFFLINE='1'
+artifacts\audit_env\Scripts\python.exe experiments/computer_use/mio_click.py `
+  --arm florence `
+  --image "C:\Users\gf191\AppData\Local\Temp\opencode\m2_shots\tk_122049.png" `
+  --instruction "Click the 'Alpha' button" --screen 2560x1440 `
+  --out results/computer_use/mio_click_smoke2.json
+```
+
+预期：`point_px ≈ (907.5, 333.4)`，真值 `(909, 335)` ⇒ **2px**，延迟约 0.8s。
+
+### 5.3 重新训练臂 B（可选）
+
+```powershell
+$env:PYTHONPATH='experiments\computer_use\timm_stub'; $env:TRANSFORMERS_OFFLINE='1'
+artifacts\audit_env\Scripts\python.exe experiments/computer_use/finetune_florence_tk.py `
+  --dataset tk --mode train --epochs 20
+```
+
+数据：`artifacts/computer_use_inloop/tk_layouts/demo.json`（120 对，20 布局）+ `results/computer_use/m2i_splits.json`（18 训练 / 2 留出）。
+
+## 6. 变更记录
 
 | 日期 | 版本 | 变更 |
 |---|---|---|
