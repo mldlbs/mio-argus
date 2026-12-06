@@ -1,7 +1,7 @@
 {
- "version": 95,
- "updated": "2026-12-06T17:30:00",
- "last_run": "2026-12-06T17:30:00",
+ "version": 96,
+ "updated": "2026-12-06T18:25:00",
+ "last_run": "2026-12-06T18:25:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "H(a) and H(b) hold on controlled UI. H(c) is unresolvable at the current effect size: a power analysis shows delta = ratio(H=4)-ratio(H=1) has a 95% interval spanning 0 even with 40 screens, and the unbiased point estimates lean negative (small 37.5% < large 45.8%).",
@@ -475,6 +475,11 @@
    "date": "2026-12-06",
    "action": "Doc sync (milestones + draft status)",
    "result": "GOAL_MILESTONES v1.1 and the superseded banner; no stale claims left in the top-level docs"
+  },
+  {
+   "date": "2026-12-06",
+   "action": "M4-a decision tree + fallback sizing",
+   "result": "branch table written; Qwen2.5-VL-3B measured at 7.00 GB on the mirror for the <20% branch"
   }
  ],
  "blockers": [
@@ -583,6 +588,7 @@
   "m4a_prep": "Florence-2-large (0.77B) chosen: same code path and same 768 input, so success/failure separates capacity from resolution; mirror tree 2.90 GB; --model/--work flags added and verified",
   "m4a_verified": "Florence-2-large loads under transformers 4.51.3 + timm stub and forwards on QGIS pairs; watch VRAM under Adam (~9-10 GB)",
   "m4a_zeroshot": "Florence-2-large zero-shot on the 192 frozen QGIS rows: 0/192, median 694px (base zero-shot on Tk was 1025px) - the fine-tune has to move it below 26px",
-  "docs_synced": "GOAL_MILESTONES v1.1: M2 achieved (live loop 24/24, H=1..6), M3 partial with (c) leaning negative, M4 points at the 0.77B rung; M2_PAPER_DRAFT marked superseded by H_STATUS_REPORT"
+  "docs_synced": "GOAL_MILESTONES v1.1: M2 achieved (live loop 24/24, H=1..6), M3 partial with (c) leaning negative, M4 points at the 0.77B rung; M2_PAPER_DRAFT marked superseded by H_STATUS_REPORT",
+  "m4a_tree": "decision tree pre-registered: >=30% -> 0.77B as the M4 candidate; 20-30% -> one combined run with 2x2 tiles; <20% -> 768 input is the constraint, pivot to Qwen2.5-VL-3B (7.00 GB on the mirror)"
  }
 }
