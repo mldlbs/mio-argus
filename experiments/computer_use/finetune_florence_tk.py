@@ -25,8 +25,13 @@ CKPT = WORK / "student.pth"
 RESULT = ROOT / "results/computer_use/m2s_florence.json"
 
 DATASETS = {
-    # name: (train json, val json, val split key, work dir, result json)
-    "tk": (DATA, None, None, WORK, RESULT),
+    # name: (train json, split/val json, unused, work dir, result json)
+    "tk": (DATA, ROOT / "results/computer_use/m2i_splits.json", None, WORK, RESULT),
+    "tk_hard": (ROOT / "artifacts/computer_use_inloop/tk_hard/demo.json",
+                ROOT / "results/computer_use/m2w_splits.json",
+                None,
+                ROOT / "artifacts/computer_use_inloop/florence_tk_hard",
+                ROOT / "results/computer_use/m3c_florence_hard.json"),
     "qgis": (ROOT / "results/computer_use/m1d_train.json",
              ROOT / "results/computer_use/m1d_val.json",
              None,
@@ -57,15 +62,18 @@ def first_box(txt):
 
 def load_pairs():
     rows = json.load(open(DATA, encoding="utf-8"))
-    if SPLITS and SPLITS.name.startswith("m2i_splits"):
-        splits = json.load(open(SPLITS, encoding="utf-8"))
-        train_layouts, val_layouts = set(splits["train"]), set(splits["val"])
-        train = [r for r in rows if r["meta"]["task"] in train_layouts]
-        val = [r for r in rows if r["meta"]["task"] in val_layouts]
-        return train, val
-    # 数据集已拆好：DATA = 训练 json，SPLITS = 留出 json
-    val = json.load(open(SPLITS, encoding="utf-8")) if SPLITS else []
-    return rows, val
+    if SPLITS:
+        split_doc = json.load(open(SPLITS, encoding="utf-8"))
+        if isinstance(split_doc, dict) and isinstance(split_doc.get("train"), list) \
+                and isinstance(split_doc.get("val"), list) \
+                and all(isinstance(v, str) for v in split_doc["train"] + split_doc["val"]):
+            train_layouts, val_layouts = set(split_doc["train"]), set(split_doc["val"])
+            train = [r for r in rows if r["meta"]["task"] in train_layouts]
+            val = [r for r in rows if r["meta"]["task"] in val_layouts]
+            return train, val
+        # 数据集已拆好：DATA = 训练 json，SPLITS = 留出 json
+        return rows, split_doc
+    return rows, []
 
 
 def loc_tokens(box, W, H):
