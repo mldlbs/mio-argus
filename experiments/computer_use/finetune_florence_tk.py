@@ -137,9 +137,24 @@ def mode_train(args):
 
     train, val = load_pairs()
     model, proc = load_model(args.dtype)
+    if args.freeze_vision:
+        frozen = 0
+        for name, prm in model.named_parameters():
+            if "vision" in name.lower():
+                prm.requires_grad = False
+                frozen += prm.numel()
+        print(f"[train] vision frozen: {frozen/1e6:.0f}M params", flush=True)
     model.train()
     model.to("cuda")
-    opt = AdamW([p for p in model.parameters() if p.requires_grad], lr=args.lr)
+    params = [p for p in model.parameters() if p.requires_grad]
+    if args.optim == "adamw8bit":
+        import bitsandbytes as bnb
+        opt = bnb.optim.AdamW8bit(params, lr=args.lr)
+        print("[train] optimizer = AdamW8bit", flush=True)
+    else:
+        opt = AdamW(params, lr=args.lr)
+        print(f"[train] optimizer = AdamW (fp32 states ~{sum(p.numel() for p in params)*8/2**30:.1f} GB)",
+              flush=True)
     scaler = torch.amp.GradScaler("cuda")
     print(f"[train] pairs={len(train)} val={len(val)} epochs={args.epochs}", flush=True)
 
@@ -248,6 +263,10 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-5)
     ap.add_argument("--accum", type=int, default=2)
     ap.add_argument("--dtype", default="float32")
+    ap.add_argument("--optim", default="adamw", choices=["adamw", "adamw8bit"],
+                    help="0.77B 全量微调在 fp32 AdamW 下需 14.3GB，必须用 8-bit 状态")
+    ap.add_argument("--freeze-vision", action="store_true",
+                    help="只训语言侧（显存不够时的预注册降级项）")
     ap.add_argument("--eval-every", type=int, default=4)
     ap.add_argument("--eval-limit", type=int, default=0)
     ap.add_argument("--train-eval-limit", type=int, default=24)
