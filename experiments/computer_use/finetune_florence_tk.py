@@ -240,6 +240,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", default="build", choices=["build", "train", "eval", "all"])
     ap.add_argument("--dataset", default="tk", choices=sorted(DATASETS))
+    ap.add_argument("--model", default="", help="覆盖默认 Florence 权重（ladder 实验用）")
+    ap.add_argument("--work", default="", help="覆盖工作目录（避免覆盖已有的学生权重）")
     ap.add_argument("--epochs", type=int, default=20)
     ap.add_argument("--lr", type=float, default=1e-5)
     ap.add_argument("--accum", type=int, default=2)
@@ -248,7 +250,15 @@ def main():
     ap.add_argument("--eval-limit", type=int, default=0)
     ap.add_argument("--train-eval-limit", type=int, default=24)
     args = ap.parse_args()
+    global MODEL
     set_dataset(args.dataset)
+    if args.model:
+        MODEL = args.model
+    if args.work:
+        global WORK, CKPT
+        WORK = Path(args.work)
+        CKPT = WORK / "student.pth"
+    print(f"[cfg] model={MODEL} work={WORK}")
     if args.mode in ("build", "all"):
         rc = mode_build()
         if rc or args.mode == "build":
