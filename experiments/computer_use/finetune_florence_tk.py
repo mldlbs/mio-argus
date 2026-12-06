@@ -238,7 +238,7 @@ def mode_eval(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", default="build", choices=["build", "train", "eval", "all"])
+    ap.add_argument("--mode", default="build", choices=["build", "train", "eval", "dry", "all"])
     ap.add_argument("--dataset", default="tk", choices=sorted(DATASETS))
     ap.add_argument("--model", default="", help="覆盖默认 Florence 权重（ladder 实验用）")
     ap.add_argument("--work", default="", help="覆盖工作目录（避免覆盖已有的学生权重）")
@@ -259,6 +259,20 @@ def main():
         WORK = Path(args.work)
         CKPT = WORK / "student.pth"
     print(f"[cfg] model={MODEL} work={WORK}")
+    if args.mode == "dry":
+        import torch as _torch
+        train, _ = load_pairs()
+        model, proc = load_model(args.dtype)
+        model.to("cuda").eval()
+        for row in train[:2]:
+            inputs, labels = build_example(proc, row)
+            with _torch.no_grad():
+                out = model(input_ids=inputs["input_ids"].to("cuda"),
+                            pixel_values=inputs["pixel_values"].to("cuda"),
+                            labels=labels.to("cuda"))
+            print(f"[dry] {row['id']} loss={float(out.loss):.3f}")
+        print("[dry] ok")
+        return 0
     if args.mode in ("build", "all"):
         rc = mode_build()
         if rc or args.mode == "build":
