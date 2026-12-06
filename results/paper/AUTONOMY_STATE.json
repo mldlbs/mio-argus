@@ -1,14 +1,14 @@
 {
- "version": 97,
- "updated": "2026-12-06T19:30:00",
- "last_run": "2026-12-06T19:30:00",
+ "version": 98,
+ "updated": "2026-12-06T20:35:00",
+ "last_run": "2026-12-06T20:35:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "H(a) and H(b) hold on controlled UI. H(c) is unresolvable at the current effect size: a power analysis shows delta = ratio(H=4)-ratio(H=1) has a 95% interval spanning 0 even with 40 screens, and the unbiased point estimates lean negative (small 37.5% < large 45.8%).",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
   "id": "M4-a",
-  "what": "Train Florence-2-large (0.77B, same 768 input) on the 1102 QGIS pairs for 8 epochs (--model microsoft/Florence-2-large --work .../florence_qgis_large) and score the 192 frozen rows",
+  "what": "Train Florence-2-large on 1102 QGIS pairs: 6 epochs, --optim adamw8bit (75 min est) and score the 192 frozen rows",
   "why": "232M fails QGIS 0/192 while 2B UGround runs 40%: the 0.77B rung separates 'capacity' from 'resolution' without changing the pipeline",
   "criteria": ">=30% all rows = capacity is the bottleneck | <20% = 768 input is the hard constraint",
   "cost": "1 training run (tomorrow), <=60 min; weights 2.90 GB downloading now",
@@ -485,6 +485,11 @@
    "date": "2026-12-06",
    "action": "M4-a VRAM arithmetic + optimizer options",
    "result": "fp32 AdamW would need 14.3 GB; added AdamW8bit and --freeze-vision with a pre-registered fallback ladder"
+  },
+  {
+   "date": "2026-12-06",
+   "action": "M4-a timing/VRAM pre-flight (forward-only measurements + AdamW8bit smoke)",
+   "result": "0.23s/sample with autocast -> 6 epochs 75 min; bnb AdamW8bit works in audit_env; epoch count revised 8->6"
   }
  ],
  "blockers": [
@@ -595,6 +600,7 @@
   "m4a_zeroshot": "Florence-2-large zero-shot on the 192 frozen QGIS rows: 0/192, median 694px (base zero-shot on Tk was 1025px) - the fine-tune has to move it below 26px",
   "docs_synced": "GOAL_MILESTONES v1.1: M2 achieved (live loop 24/24, H=1..6), M3 partial with (c) leaning negative, M4 points at the 0.77B rung; M2_PAPER_DRAFT marked superseded by H_STATUS_REPORT",
   "m4a_tree": "decision tree pre-registered: >=30% -> 0.77B as the M4 candidate; 20-30% -> one combined run with 2x2 tiles; <20% -> 768 input is the constraint, pivot to Qwen2.5-VL-3B (7.00 GB on the mirror)",
-  "m4a_vram": "arithmetic: 0.77B full fine-tune with fp32 AdamW needs 14.3 GB > 12 GB (weights 2.87 + grads 2.87 + states 5.74) -> must use 8-bit Adam (10.0 GB) or freeze the vision tower; --optim/--freeze-vision added"
+  "m4a_vram": "arithmetic: 0.77B full fine-tune with fp32 AdamW needs 14.3 GB > 12 GB (weights 2.87 + grads 2.87 + states 5.74) -> must use 8-bit Adam (10.0 GB) or freeze the vision tower; --optim/--freeze-vision added",
+  "m4a_timing": "measured: 0.465s/sample fp32, 0.228s autocast-fp16 -> epoch 12.6 min, 6 epochs 75 min (fits the 90-min cap); 8 epochs would be 154 min, so epochs revised 8->6 with AdamW8bit"
  }
 }
