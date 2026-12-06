@@ -229,10 +229,12 @@ def mode_eval(args):
     hit, med = evaluate(model, proc, val)
     print(f"[eval] held-out n={len(val)} hit@26px={hit:.3f} median={med:.0f}px")
     print("[ref] zero-shot 0/12 | 220M trained 0/12 | UGround-2B 12/12 | Qwen3-VL-8B 11/12")
-    RESULT.write_text(json.dumps({"arm": MODEL, "params": "232M", "n": len(val),
-                                  "hit_rate": hit, "median_px": med,
-                                  "ckpt": str(CKPT)}, ensure_ascii=False, indent=1),
-                      encoding="utf-8")
+    out = Path(args.out) if args.out else RESULT
+    out.write_text(json.dumps({"arm": MODEL, "n": len(val),
+                               "hit_rate": hit, "median_px": med,
+                               "ckpt": str(CKPT) if CKPT.exists() else None},
+                              ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[out] {out}")
     return 0
 
 
@@ -249,6 +251,7 @@ def main():
     ap.add_argument("--eval-every", type=int, default=4)
     ap.add_argument("--eval-limit", type=int, default=0)
     ap.add_argument("--train-eval-limit", type=int, default=24)
+    ap.add_argument("--out", default="", help="覆盖结果 json 路径")
     args = ap.parse_args()
     global MODEL
     set_dataset(args.dataset)
