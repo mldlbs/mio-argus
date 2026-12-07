@@ -1,7 +1,7 @@
 {
- "version": 121,
- "updated": "2026-12-07T19:30:00",
- "last_run": "2026-12-07T19:30:00",
+ "version": 122,
+ "updated": "2026-12-07T20:30:00",
+ "last_run": "2026-12-07T20:30:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "FROZEN: claims verified and reproducible; 10^8 works on controlled UI (12/12, 2px, 1.0s) and cannot reach real GUI (768 architecturally fixed); hardware forbids fine-tuning >=0.78B; H(c) leans negative. Reopen only per PROJECT_STATUS.md section 4.",
@@ -598,6 +598,11 @@
    "date": "2026-12-07",
    "action": "Maintenance health check #1",
    "result": "audit green; fixed a non-path citation in CLAIMS_v2; no experiments started"
+  },
+  {
+   "date": "2026-12-07",
+   "action": "Maintenance check #2 (number/citation drift)",
+   "result": "committed a drift checker; it caught two imprecise citations, both fixed; run is green"
   }
  ],
  "blockers": [
@@ -732,6 +737,7 @@
   "e10": "provenance audit: only C1 lacks evidence - the UGround 42.1% (19/45) has no results file; 45-unique-target subset prepared (e10_unique45.json) for re-measurement",
   "e10b": "UGround re-measured on the 45 unique targets: 19/45 = 42.2% inside rect (historical 42.1% confirmed); the gap was missing evidence, not a cross-dataset mix",
   "e11": "results/paper/PROJECT_STATUS.md freezes the state: what holds, what was disproved, what the hardware forbids, and the three conditions that would justify reopening",
-  "maint1": "health check: nightly audit 0 FAIL (42 tests), evidence refs all present after fixing one shorthand in CLAIMS_v2; ledger has not gained facts in 3 days (audit still fresh by its 7-day rule)"
+  "maint1": "health check: nightly audit 0 FAIL (42 tests), evidence refs all present after fixing one shorthand in CLAIMS_v2; ledger has not gained facts in 3 days (audit still fresh by its 7-day rule)",
+  "maint2": "added experiments/paper/check_status_numbers.py: 13 headline numbers + all cited files verified (exit 0); fixed two imprecise citations in PROJECT_STATUS (1.0s -> M2U, 14.3 -> M4A_PREREG)"
  }
 }
