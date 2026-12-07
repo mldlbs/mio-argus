@@ -1,17 +1,17 @@
 {
- "version": 115,
- "updated": "2026-12-07T13:35:00",
- "last_run": "2026-12-07T13:35:00",
+ "version": 116,
+ "updated": "2026-12-07T14:30:00",
+ "last_run": "2026-12-07T14:30:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "Hybrid measured end-to-end: router false-refusal 0% (132/132 Tk accepted) and false-accept 5.7% (11/192 real GUI); estimated hybrid accuracy on real GUI 37.7% vs UGround 40.0%, while controlled UIs stay at 12/12 and 1.0 s/step",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "E8",
-  "what": "Write the one-page operating guide for the hybrid: when the fast arm is safe, the two error rates, how to move the threshold for the opposite trade-off, and the exact commands",
-  "why": "the numbers now exist; what a user needs is a decision rule rather than the lab notes",
-  "criteria": "one page with: acceptance rule, measured error rates, threshold trade-off table, commands",
-  "cost": "0 compute"
+  "id": "E9",
+  "what": "Measure the slow-arm alternative on the same 192 rows: Qwen3-VL-8B at 512 input (fast, ~1 s/row) vs UGround-2B (21 s/row), to pick the better fallback",
+  "why": "the hybrid accuracy is bounded by the fallback; if the 8B at 512 beats UGround 40% at 1/20 the latency, the fallback should switch",
+  "criteria": "report @26px and latency for both on all 192 rows and recommend the fallback",
+  "cost": "0 training; ~5 min inference"
  },
  "attempts": [
   {
@@ -568,6 +568,11 @@
    "date": "2026-12-07",
    "action": "E7 router error rates over the full sets",
    "result": "0% false refusal, 5.7% false accept, hybrid estimate 37.7% on real GUI"
+  },
+  {
+   "date": "2026-12-07",
+   "action": "E8 hybrid operating guide",
+   "result": "docs/HYBRID_GUIDE.md written and linked; no compute"
   }
  ],
  "blockers": [
@@ -696,6 +701,7 @@
   "e4b": "mio_click --route works: Tk accepted at lp -0.215 (2px), QGIS refused at lp -0.941 and names the UGround fallback",
   "e5": "CLAIMS_v2 gains C11 (hybrid routing, AUROC 1.00) and the path-status table; GOAL_MILESTONES v1.2 marks M4 as the hybrid configuration",
   "e6": "batch check: Tk 12/12 accepted (lp -0.391..-0.215), QGIS 0/12 (lp -1.423..-0.601), gap 0.210; threshold moved -0.42 -> -0.50 for balanced margins",
-  "e7": "threshold -0.50: false refusal 0% (min Tk lp -0.391), false accept 5.7% (11/192 QGIS); hybrid estimate 37.7% on real GUI for ~2.3pt cost"
+  "e7": "threshold -0.50: false refusal 0% (min Tk lp -0.391), false accept 5.7% (11/192 QGIS); hybrid estimate 37.7% on real GUI for ~2.3pt cost",
+  "e8": "docs/HYBRID_GUIDE.md: one page with the rule, both error rates, threshold trade-off table, commands, limits; linked from STRUCTURE.md"
  }
 }
