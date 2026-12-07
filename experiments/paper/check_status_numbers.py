@@ -19,6 +19,7 @@ CHECKS = [
     ("5.7%", RU + "E7_ROUTER_ERRORS.md"),
     ("29.2%", RU + "E9_SLOW_ARM.md"),
     ("1.16", RU + "M3C_RESULTS.md"),
+    ("0.09", RU + "M3E_RESULTS.md"),
     ("4.9", RU + "M4A_RESULTS.md"),
     ("14.3", "results/paper/M4A_PREREG.md"),
     ("CUDA", RU + "M4C_RESOLUTION_CEILING.md"),
