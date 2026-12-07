@@ -1,17 +1,17 @@
 {
- "version": 118,
- "updated": "2026-12-07T16:35:00",
- "last_run": "2026-12-07T16:35:00",
+ "version": 119,
+ "updated": "2026-12-07T17:40:00",
+ "last_run": "2026-12-07T17:40:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "CORRECTION: the earlier 2B-vs-8B comparison mixed two datasets. On the same 48 real-GUI rows: UGround-2B 0.0% @26px (35.4% @51px), 8B native 29.2% @26px, 8B@512 8.3%. So 10^8-on-real-GUI stays closed, and the hybrid fallback should be 8B native (29.2%), not UGround",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "E10b",
-  "what": "Re-measure UGround-2B on the 45 unique targets of the 216 manifest (e10_unique45.json) and score by target, so C1 has a reproducible opponent number",
-  "why": "C1 is the headline M0 claim and its opponent number currently has no stored evidence",
-  "criteria": "produce a per-row json plus a by-target hit rate; if it differs from 42.1%, update C1 and the milestone",
-  "cost": "45 x ~21 s = ~16 min inference; 0 training"
+  "id": "E11",
+  "what": "Write the final project status one-pager (what holds, what was disproved, what the hardware forbids) and freeze the results tree: no new experiments unless a new capability appears",
+  "why": "the claim layer is now internally consistent and reproducible; the remaining risk is drift from further small experiments that cannot change the conclusions",
+  "criteria": "one page, each claim with its evidence file, and a short list of conditions that would justify reopening",
+  "cost": "0 compute"
  },
  "attempts": [
   {
@@ -583,6 +583,11 @@
    "date": "2026-12-07",
    "action": "E10 claim provenance audit",
    "result": "only C1 is missing evidence (UGround 42.1% has no file); prepared the 45-target subset, re-measure queued"
+  },
+  {
+   "date": "2026-12-07",
+   "action": "E10b UGround re-measurement on the 45 unique targets",
+   "result": "19/45 = 42.2% confirms the historical 42.1%; C1 now has a stored evidence file"
   }
  ],
  "blockers": [
@@ -714,6 +719,7 @@
   "e7": "threshold -0.50: false refusal 0% (min Tk lp -0.391), false accept 5.7% (11/192 QGIS); hybrid estimate 37.7% on real GUI for ~2.3pt cost",
   "e8": "docs/HYBRID_GUIDE.md: one page with the rule, both error rates, threshold trade-off table, commands, limits; linked from STRUCTURE.md",
   "e9": "same-48-row comparison: UGround 0.0%/35.4% (26/51px), 8B native 29.2%/33.3%, 8B@512 8.3%/18.8%; C10 retracted (cross-dataset error), C11 and HYBRID_GUIDE corrected",
-  "e10": "provenance audit: only C1 lacks evidence - the UGround 42.1% (19/45) has no results file; 45-unique-target subset prepared (e10_unique45.json) for re-measurement"
+  "e10": "provenance audit: only C1 lacks evidence - the UGround 42.1% (19/45) has no results file; 45-unique-target subset prepared (e10_unique45.json) for re-measurement",
+  "e10b": "UGround re-measured on the 45 unique targets: 19/45 = 42.2% inside rect (historical 42.1% confirmed); the gap was missing evidence, not a cross-dataset mix"
  }
 }
