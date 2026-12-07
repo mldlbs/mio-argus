@@ -34,7 +34,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "mio"), str(ROOT / "experiments" / "comput
 DEFAULT_CKPT = ROOT / "artifacts/checkpoints/inloop_p3_patch768.pth"
 FLORENCE_CKPT = ROOT / "artifacts/computer_use_inloop/florence_tk/final.pth"
 FLORENCE_MODEL = "microsoft/Florence-2-base"
-ROUTE_THRESHOLD = -0.42      # E4: Tk lp ~ -0.28, real GUI ~ -0.97, no overlap
+ROUTE_THRESHOLD = -0.50      # E6: Tk lp >= -0.391, real GUI <= -0.601 (balanced margins)
 DOMAIN_NOTE = ("单步定位，不做指令语义理解。"
                "真实 GUI 的小控件不可用；换应用/图标按钮请勿使用"
                "（见 results/computer_use/M4C_RESOLUTION_CEILING.md）。")
