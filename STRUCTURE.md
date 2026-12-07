@@ -18,6 +18,7 @@
 | 主张与逐条证据（能/不能主张） | `results/paper/H_STATUS_REPORT.md`、`results/paper/CLAIMS_v2.md` |
 | 里程碑现状 | `results/paper/GOAL_MILESTONES.md` |
 | 可交付工具（两臂点击定位） | `docs/MIO_CLICK.md` + `experiments/computer_use/mio_click.py` |
+| 混合配置操作指南（一页） | `docs/HYBRID_GUIDE.md` |
 | 自主运行状态（每轮先读后写） | `results/paper/AUTONOMY_STATE.json`、`docs/AUTONOMY.md` |
 
 ## 1. 当前布局（阶段 2 完成态）
