@@ -1,7 +1,7 @@
 {
- "version": 128,
- "updated": "2026-12-08T01:50:00",
- "last_run": "2026-12-08T01:50:00",
+ "version": 129,
+ "updated": "2026-12-08T02:30:00",
+ "last_run": "2026-12-08T02:30:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "UNFROZEN: reopening condition #3 met - GUI click injection works again (script arm 2/2 at 00:20). M3-e preregistered: online state-changing H-curve with 12 confusable labels, 232M(768) vs 8B(512), H=1/2/4",
@@ -11,7 +11,8 @@
   "what": "Fix the trial design (restart the app with a new seed per trial) and rerun H=1/2/4 with >=6 trials per cell for both arms",
   "why": "the current loop repeats one label per cell, so the numbers do not estimate per-step accuracy",
   "criteria": "same as M3E_PREREG: ratio rising with H = (c) holds; also report per-label breakdown",
-  "cost": "0 training; ~10 min online"
+  "cost": "0 training; ~10 min online",
+  "ready": "experiments/computer_use/m3e_online.py: restarts the app per trial (new seed), logs target/truth/xy per step; florence and qwen3vl(--side) arms"
  },
  "attempts": [
   {
@@ -628,6 +629,11 @@
    "date": "2026-12-08",
    "action": "M3-e round 1 (online, 12 labels)",
    "result": "header shift fixed; design flaw found (H=1 repeats one label); 232M H=2 fails at step 2 due to a real misclick; rerun queued with per-trial restart"
+  },
+  {
+   "date": "2026-12-08",
+   "action": "M3-e2 runner (per-trial restart)",
+   "result": "m3e_online.py written and compiled; execution queued for the next window"
   }
  ],
  "blockers": [
@@ -769,6 +775,7 @@
   "maint4": "checks: numbers OK, deliverable OK; audit red only on git_sync because 1 commit cannot be pushed (network). tests 42 passed",
   "maint5": "push recovered; audit back to 0 FAIL (git_sync PASS, 42 tests); numbers checker OK",
   "reopen": "click check passed (script 2/2 at seed 60); m2_loop_seq now supports --labelset/--font; script arm 2/2 at H=2 with 12 labels",
-  "m3e_r1": "first online round exposed two issues: (a) the --seq header differs from training (fixed with --quiet-header), (b) the loop cycles targets from seq so H=1 repeats ONE label - 5/5 meant one label works, not per-step 100%. Example: seed70 H=2 step2 clicked (529,322) while Paste Special is at (260,438)"
+  "m3e_r1": "first online round exposed two issues: (a) the --seq header differs from training (fixed with --quiet-header), (b) the loop cycles targets from seq so H=1 repeats ONE label - 5/5 meant one label works, not per-step 100%. Example: seed70 H=2 step2 clicked (529,322) while Paste Special is at (260,438)",
+  "m3e2_ready": "new runner written to avoid the one-label-repeat flaw; each trial uses a fresh seed so cells cover different labels and layouts"
  }
 }

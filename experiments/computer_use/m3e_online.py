@@ -1,0 +1,175 @@
+"""M3-e2: online state-changing H-curve with a NEW app instance per trial.
+
+Fixes the round-1 design flaw (the old loop cycled targets from the sequence, so H=1 always
+tested the same label). Here every trial restarts the app with a new seed, so each cell covers
+different labels and layouts.
+
+Arms: florence (232M, 768, run under artifacts/audit_env) / qwen3vl (8B, optional --side).
+Prereg: results/paper/M3E_PREREG.md
+"""
+import argparse
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+APP = ROOT / "experiments/computer_use/m2_app.py"
+STATE = ROOT / "artifacts/computer_use_inloop/m3e_state.json"
+
+
+def wait_state(path, timeout=25):
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        try:
+            d = json.loads(path.read_text(encoding="utf-8"))
+            if d.get("buttons") and d.get("seq"):
+                return d
+        except Exception:                                      # noqa: BLE001
+            pass
+        time.sleep(0.2)
+    return None
+
+
+def start_app(seed, horizon, labelset):
+    STATE.write_text("{}", encoding="utf-8")
+    proc = subprocess.Popen([sys.executable, str(APP), str(STATE), "--seed", str(seed),
+                             "--seq", str(horizon), "--labelset", labelset, "--quiet-header"])
+    st = wait_state(STATE)
+    if st is None:
+        proc.terminate()
+        return None, None
+    import ctypes
+    from pywinauto import Desktop
+    wins = Desktop(backend="uia").windows(title="M2 Task App")
+    if wins:
+        ctypes.windll.user32.SetForegroundWindow(wins[0].handle)
+    time.sleep(0.6)
+    return proc, st
+
+
+def make_brain(arm, ckpt, side):
+    import torch
+    if arm == "florence":
+        from transformers import AutoModelForCausalLM, AutoProcessor
+        sys.path.insert(0, str(ROOT / "experiments" / "computer_use"))
+        from finetune_florence_tk import MODEL as F_MODEL, TASK, first_box, phrase_of
+        model = AutoModelForCausalLM.from_pretrained(F_MODEL, trust_remote_code=True,
+                                                     torch_dtype=torch.float32)
+        model.load_state_dict(torch.load(ckpt, map_location="cpu"), strict=False)
+        model.to("cuda").eval()
+        proc = AutoProcessor.from_pretrained(F_MODEL, trust_remote_code=True)
+
+        def brain(img, instr):
+            W, H = img.size
+            inputs = proc(text=TASK + phrase_of(instr) + " button", images=img,
+                          return_tensors="pt").to("cuda")
+            with torch.no_grad():
+                gen = model.generate(input_ids=inputs["input_ids"],
+                                     pixel_values=inputs["pixel_values"],
+                                     max_new_tokens=24, num_beams=3, do_sample=False)
+            b = first_box(proc.batch_decode(gen, skip_special_tokens=False)[0])
+            if b is None:
+                return W // 2, H // 2
+            return (b[0] + b[2]) / 2 / 1000 * W, (b[1] + b[3]) / 2 / 1000 * H
+        return brain
+
+    if arm == "qwen3vl":
+        import re
+        from PIL import Image
+        from transformers import AutoProcessor, Qwen3VLForConditionalGeneration, BitsAndBytesConfig
+        bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                                 bnb_4bit_compute_dtype=torch.float16, bnb_4bit_use_double_quant=True)
+        model = Qwen3VLForConditionalGeneration.from_pretrained(
+            "Qwen/Qwen3-VL-8B-Instruct", quantization_config=bnb, device_map={"": 0},
+            torch_dtype=torch.float16, attn_implementation="sdpa").eval()
+        proc = AutoProcessor.from_pretrained("Qwen/Qwen3-VL-8B-Instruct")
+        prompt = ("This is a screenshot of a desktop application. Instruction: {ins}\n"
+                  "Locate where to click. Answer with the target position as two numbers "
+                  "normalized to 0-1000 (x,y).")
+
+        def brain(img, instr):
+            W, H = img.size
+            im = img.resize((side, side), Image.LANCZOS) if side else img
+            msgs = [{"role": "user", "content": [
+                {"type": "image", "image": im},
+                {"type": "text", "text": prompt.format(ins=instr)}]}]
+            text = proc.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+            inputs = proc(text=[text], images=[im], return_tensors="pt").to("cuda")
+            with torch.no_grad():
+                gen = model.generate(**inputs, max_new_tokens=48, do_sample=False)
+            raw = proc.batch_decode(gen[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0]
+            nums = [float(v) for v in re.findall(r"-?\d+(?:\.\d+)?", raw)]
+            if len(nums) < 2:
+                return W // 2, H // 2
+            return nums[0] / 1000 * W, nums[1] / 1000 * H
+        return brain
+
+    raise SystemExit(f"unknown arm {arm}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--arm", choices=["florence", "qwen3vl"], required=True)
+    ap.add_argument("--horizon", type=int, required=True)
+    ap.add_argument("--trials", type=int, default=6)
+    ap.add_argument("--seed", type=int, default=100, help="base seed; trial i uses seed+i")
+    ap.add_argument("--labelset", default="confusable")
+    ap.add_argument("--side", type=int, default=0)
+    ap.add_argument("--ckpt", default=str(ROOT / "artifacts/computer_use_inloop/florence_tk_hard/final.pth"))
+    ap.add_argument("--out", default="results/computer_use/m3e2_online.json")
+    args = ap.parse_args()
+
+    import pyautogui
+    brain = make_brain(args.arm, args.ckpt, args.side)
+
+    rows, ok = [], 0
+    for t in range(args.trials):
+        seed = args.seed + t
+        proc, st = start_app(seed, args.horizon, args.labelset)
+        if st is None:
+            print(f"  trial {t+1}: app failed to start (seed {seed})", flush=True)
+            continue
+        seq = st["seq"]
+        buttons = st["buttons"]
+        steps, hit = [], False
+        for step, target in enumerate(seq, 1):
+            img = pyautogui.screenshot()
+            x, y = brain(img, f"Click the '{target}' button")
+            pyautogui.click(x, y)
+            time.sleep(0.45)
+            cur = json.loads(STATE.read_text(encoding="utf-8"))
+            good = cur.get("clicks", []) == seq[:step]
+            truth = buttons.get(target)
+            steps.append({"target": target, "xy": [round(x), round(y)], "truth": truth,
+                          "ok": good})
+            if not good:
+                break
+            if step == len(seq):
+                hit = True
+        ok += int(hit)
+        rows.append({"trial": t + 1, "seed": seed, "seq": seq, "hit": hit, "steps": steps})
+        print(f"  [{args.arm} H={args.horizon}] seed {seed}: {'PASS' if hit else 'FAIL'} "
+              f"{sum(s['ok'] for s in steps)}/{len(seq)}", flush=True)
+        try:
+            proc.terminate()
+        except Exception:                                      # noqa: BLE001
+            pass
+        time.sleep(0.3)
+
+    payload = {"arm": args.arm, "horizon": args.horizon, "trials": args.trials,
+               "side": args.side, "success": ok, "rate": ok / max(args.trials, 1), "rows": rows}
+    out = ROOT / args.out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    existing = []
+    if out.exists():
+        existing = json.loads(out.read_text(encoding="utf-8")).get("runs", [])
+    out.write_text(json.dumps({"runs": existing + [payload]}, ensure_ascii=False, indent=1),
+                   encoding="utf-8")
+    print(f"[summary] {args.arm} H={args.horizon}: {ok}/{args.trials}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
