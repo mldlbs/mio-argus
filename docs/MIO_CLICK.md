@@ -50,10 +50,11 @@ artifacts\audit_env\Scripts\python.exe experiments/computer_use/mio_click.py `
 
 | 域 | `confidence_lp` | `accepted` |
 |---|---|---|
-| 受控界面（Tk 留出） | ≈ **−0.22 … −0.28** | **true** |
-| 真实 GUI（QGIS） | ≈ **−0.94 … −0.97** | **false**（并给出 `fallback`） |
+| 受控界面（Tk 留出） | **−0.391 … −0.215** | **true** |
+| 真实 GUI（QGIS） | **−1.423 … −0.601** | **false**（并给出 `fallback`） |
 
-阈值 `−0.42`（来自 `results/computer_use/E4_RESULTS.md`：两域 lp 分布**零重叠**，AUROC 1.00）。
+阈值 **−0.50**（`results/computer_use/E6_ROUTE_BATCH.md`：Tk 侧最小 −0.391、真实 GUI 侧最大 −0.601，
+两侧余量各约 0.1；E4 的 AUROC 仍为 1.00）。
 被拒时输出 `fallback: UGround-V1-2B (21 s, real GUI 40%)`，即把请求交给慢臂。
 
 实测（本机）：Tk 截图 `accepted=true, lp=-0.215, (908,333) vs 真值 (909,335)`；
