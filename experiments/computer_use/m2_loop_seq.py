@@ -44,7 +44,7 @@ def make_brain(arm, ckpt):
     if arm == "script":
         return None
     import torch
-    from PIL import Image  # noqa: F401
+    from PIL import Image
     if arm == "florence":
         from transformers import AutoModelForCausalLM, AutoProcessor
         sys.path[:0] = [str(ROOT / "experiments" / "computer_use")]
@@ -86,6 +86,8 @@ def make_brain(arm, ckpt):
         def brain(img, instr):
             import re
             W, H = img.size
+            if args.side:
+                img = img.resize((args.side, args.side), Image.LANCZOS)
             msgs = [{"role": "user", "content": [
                 {"type": "image", "image": img},
                 {"type": "text", "text": prompt.format(ins=instr)}]}]
@@ -113,6 +115,8 @@ def main():
     ap.add_argument("--ckpt", default=str(ROOT / "artifacts/computer_use_inloop/florence_tk/final.pth"))
     ap.add_argument("--out", default="results/computer_use/m2u_seq.json")
     ap.add_argument("--labelset", default="basic", choices=["basic", "confusable"])
+    ap.add_argument("--side", type=int, default=0,
+                    help=">0 时把截图缩到该边长再喂（用于把大模型压到同量级预算）")
     ap.add_argument("--font", type=int, default=0, help="0 = 让应用按 labelset 选默认字号")
     args = ap.parse_args()
 
@@ -122,7 +126,7 @@ def main():
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text("{}", encoding="utf-8")
     app_args = [sys.executable, str(APP), str(STATE), "--seed", str(args.seed),
-                "--seq", str(args.horizon), "--labelset", args.labelset]
+                "--seq", str(args.horizon), "--labelset", args.labelset, "--quiet-header"]
     if args.font:
         app_args += ["--font", str(args.font)]
     proc = subprocess.Popen(app_args)

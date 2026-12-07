@@ -1,17 +1,17 @@
 {
- "version": 127,
- "updated": "2026-12-08T00:30:00",
- "last_run": "2026-12-08T00:30:00",
+ "version": 128,
+ "updated": "2026-12-08T01:50:00",
+ "last_run": "2026-12-08T01:50:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "UNFROZEN: reopening condition #3 met - GUI click injection works again (script arm 2/2 at 00:20). M3-e preregistered: online state-changing H-curve with 12 confusable labels, 232M(768) vs 8B(512), H=1/2/4",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M3-e",
-  "what": "Run the online H-curve: 232M(768) and 8B(512) on m2_app --labelset confusable --seq H for H=1/2/4, 3 trials each, script-arm health check first",
-  "why": "the state-changing multi-step test is now possible; it is the only way to test whether the small-model advantage grows with horizon rather than being arithmetic",
-  "criteria": "ratio S_232M/S_8B rising with H = (c) holds; flat/falling = negative; both >=90% at H=4 = ceiling",
-  "cost": "0 training; ~8 min online"
+  "id": "M3-e2",
+  "what": "Fix the trial design (restart the app with a new seed per trial) and rerun H=1/2/4 with >=6 trials per cell for both arms",
+  "why": "the current loop repeats one label per cell, so the numbers do not estimate per-step accuracy",
+  "criteria": "same as M3E_PREREG: ratio rising with H = (c) holds; also report per-label breakdown",
+  "cost": "0 training; ~10 min online"
  },
  "attempts": [
   {
@@ -623,6 +623,11 @@
    "date": "2026-12-08",
    "action": "Reopening check + M3-e prep",
    "result": "clicks work again (script 2/2); prereg locked; seq runner supports confusable labels; arms queued"
+  },
+  {
+   "date": "2026-12-08",
+   "action": "M3-e round 1 (online, 12 labels)",
+   "result": "header shift fixed; design flaw found (H=1 repeats one label); 232M H=2 fails at step 2 due to a real misclick; rerun queued with per-trial restart"
   }
  ],
  "blockers": [
@@ -763,6 +768,7 @@
   "maint3": "added experiments/paper/check_deliverable.py (both arms on a repo-stable QGIS screenshot: armA point OK, armB refuses with fallback) and documented the 3-command maintenance checklist in AUTONOMY.md section 8.1",
   "maint4": "checks: numbers OK, deliverable OK; audit red only on git_sync because 1 commit cannot be pushed (network). tests 42 passed",
   "maint5": "push recovered; audit back to 0 FAIL (git_sync PASS, 42 tests); numbers checker OK",
-  "reopen": "click check passed (script 2/2 at seed 60); m2_loop_seq now supports --labelset/--font; script arm 2/2 at H=2 with 12 labels"
+  "reopen": "click check passed (script 2/2 at seed 60); m2_loop_seq now supports --labelset/--font; script arm 2/2 at H=2 with 12 labels",
+  "m3e_r1": "first online round exposed two issues: (a) the --seq header differs from training (fixed with --quiet-header), (b) the loop cycles targets from seq so H=1 repeats ONE label - 5/5 meant one label works, not per-step 100%. Example: seed70 H=2 step2 clicked (529,322) while Paste Special is at (260,438)"
  }
 }

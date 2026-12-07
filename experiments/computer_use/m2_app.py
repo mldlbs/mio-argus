@@ -33,6 +33,8 @@ if LABELSET == "confusable":
     LABELS = ["Copy", "Copy All", "Copy Path", "Paste", "Paste Special", "Paste Link",
               "Save", "Save As", "Save All", "Open", "Open Recent", "Open Folder"]
 
+QUIET_HEADER = "--quiet-header" in sys.argv   # seq 模式也显示训练时的表头（避免分布位移）
+
 FONT = 11 if LABELSET == "confusable" else 14
 if "--font" in sys.argv:
     FONT = int(sys.argv[sys.argv.index("--font") + 1])
@@ -69,7 +71,7 @@ def main():
         TARGET = rng.sample(LABELS, min(SEQ, len(LABELS)))
     write(None)
 
-    header = ("Task: click " + " → ".join(TARGET)) if SEQ else \
+    header = ("Task: click " + " → ".join(TARGET)) if (SEQ and not QUIET_HEADER) else \
              f"Click the button named in the instruction (layout #{SEED})"
     tk.Label(root, text=header, font=("Segoe UI", 15)).pack(pady=8)
 
