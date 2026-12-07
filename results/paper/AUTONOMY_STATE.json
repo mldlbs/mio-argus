@@ -1,16 +1,16 @@
 {
- "version": 132,
- "updated": "2026-12-08T05:30:00",
- "last_run": "2026-12-08T05:30:00",
+ "version": 133,
+ "updated": "2026-12-08T06:40:00",
+ "last_run": "2026-12-08T06:40:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
- "milestone_status": "H(c) now tested ONLINE with state changes and per-trial restarts: 232M 33/17/17% vs 8B(512) 67/67/83% at H=1/2/4, ratio 0.50->0.25->0.20 - the ratio FALLS with horizon, so (c) does not hold",
+ "milestone_status": "H(c) firmly negative with two batches (18 trials/cell): 232M 7/18,4/18,1/18 vs 8B(512) 15/18,11/18,11/18 at H=1/2/4; ratio 0.47->0.36->0.09",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
   "id": "MAINT",
-  "what": "Back to maintenance: run the three checks each cycle; the only open item is the unexplained gap between online (67-83%) and offline (45.8%) performance of the 8B at 512",
-  "why": "claims are consistent again; that gap is a measurement question, not a claim",
-  "criteria": "three checks green; if the gap can be explained cheaply, record it",
+  "what": "Maintenance: three checks per cycle; C12 now rests on 18 trials/cell and needs no more runs",
+  "why": "the horizon question is answered with two independent batches; further trials would not change the direction",
+  "criteria": "checks green; C12 numbers consistent across docs",
   "cost": "0 compute"
  },
  "attempts": [
@@ -648,6 +648,11 @@
    "date": "2026-12-08",
    "action": "Maintenance check #6",
    "result": "audit 0 FAIL, numbers OK, deliverable OK; the online/offline gap is sampling, not established"
+  },
+  {
+   "date": "2026-12-08",
+   "action": "M3-e second batch (12 trials/cell) + merge",
+   "result": "232M 5/12,3/12,0/12; 8B 11/12,7/12,6/12; combined ratio 0.47->0.09; C12 updated"
   }
  ],
  "blockers": [
@@ -794,6 +799,7 @@
   "m3e": "online H-curve: 232M 2/6,1/6,1/6 vs 8B 4/6,4/6,5/6; ratio declining; 232M online (33%) matches its offline 37.5%, 8B online (67-83%) exceeds its offline 45.8% (unexplained)",
   "e12": "CLAIMS_v2 gains C12 (online (c) fails, ratio 0.50->0.20) and retires the M2U ceiling explanation; PROJECT_STATUS v1.1 updated; number checker green",
   "maint6": "all three checks green after the push landed (audit 0 FAIL / 43 tests, numbers OK, deliverable OK)",
-  "online_offline_gap": "8B@512 online 67-83% vs offline 45.8% is NOT established as a real gap: 6 online clicks (seeds 100-105) vs 24 offline rows (seeds 49/50); different layouts, tiny n. Not worth a collection session to chase"
+  "online_offline_gap": "8B@512 online 67-83% vs offline 45.8% is NOT established as a real gap: 6 online clicks (seeds 100-105) vs 24 offline rows (seeds 49/50); different layouts, tiny n. Not worth a collection session to chase",
+  "m3e_b2": "second batch 12 trials/cell confirms: 232M 5/12,3/12,0/12; 8B 11/12,7/12,6/12; combined ratios 0.47/0.36/0.09; 8B online (83% at H=1) still exceeds its offline 45.8%, so the offline subset is probably harder and should not be quoted as representative"
  }
 }
