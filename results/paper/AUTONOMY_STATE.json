@@ -1,7 +1,7 @@
 {
- "version": 131,
- "updated": "2026-12-08T04:30:00",
- "last_run": "2026-12-08T04:30:00",
+ "version": 132,
+ "updated": "2026-12-08T05:30:00",
+ "last_run": "2026-12-08T05:30:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "H(c) now tested ONLINE with state changes and per-trial restarts: 232M 33/17/17% vs 8B(512) 67/67/83% at H=1/2/4, ratio 0.50->0.25->0.20 - the ratio FALLS with horizon, so (c) does not hold",
@@ -643,6 +643,11 @@
    "date": "2026-12-08",
    "action": "E12 fold M3-e into claims/status",
    "result": "C12 added; M2U ceiling claim retired; PROJECT_STATUS v1.1; checker green"
+  },
+  {
+   "date": "2026-12-08",
+   "action": "Maintenance check #6",
+   "result": "audit 0 FAIL, numbers OK, deliverable OK; the online/offline gap is sampling, not established"
   }
  ],
  "blockers": [
@@ -787,6 +792,8 @@
   "m3e_r1": "first online round exposed two issues: (a) the --seq header differs from training (fixed with --quiet-header), (b) the loop cycles targets from seq so H=1 repeats ONE label - 5/5 meant one label works, not per-step 100%. Example: seed70 H=2 step2 clicked (529,322) while Paste Special is at (260,438)",
   "m3e2_ready": "new runner written to avoid the one-label-repeat flaw; each trial uses a fresh seed so cells cover different labels and layouts",
   "m3e": "online H-curve: 232M 2/6,1/6,1/6 vs 8B 4/6,4/6,5/6; ratio declining; 232M online (33%) matches its offline 37.5%, 8B online (67-83%) exceeds its offline 45.8% (unexplained)",
-  "e12": "CLAIMS_v2 gains C12 (online (c) fails, ratio 0.50->0.20) and retires the M2U ceiling explanation; PROJECT_STATUS v1.1 updated; number checker green"
+  "e12": "CLAIMS_v2 gains C12 (online (c) fails, ratio 0.50->0.20) and retires the M2U ceiling explanation; PROJECT_STATUS v1.1 updated; number checker green",
+  "maint6": "all three checks green after the push landed (audit 0 FAIL / 43 tests, numbers OK, deliverable OK)",
+  "online_offline_gap": "8B@512 online 67-83% vs offline 45.8% is NOT established as a real gap: 6 online clicks (seeds 100-105) vs 24 offline rows (seeds 49/50); different layouts, tiny n. Not worth a collection session to chase"
  }
 }
