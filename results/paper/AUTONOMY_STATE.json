@@ -1,7 +1,7 @@
 {
- "version": 124,
- "updated": "2026-12-07T22:30:00",
- "last_run": "2026-12-07T22:30:00",
+ "version": 125,
+ "updated": "2026-12-07T23:25:00",
+ "last_run": "2026-12-07T23:25:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "FROZEN: claims verified and reproducible; 10^8 works on controlled UI (12/12, 2px, 1.0s) and cannot reach real GUI (768 architecturally fixed); hardware forbids fine-tuning >=0.78B; H(c) leans negative. Reopen only per PROJECT_STATUS.md section 4.",
@@ -613,6 +613,11 @@
    "date": "2026-12-07",
    "action": "Maintenance check #4",
    "result": "numbers and deliverable green; audit red only on git_sync (unpushed commit, network); push retried 5x"
+  },
+  {
+   "date": "2026-12-07",
+   "action": "Maintenance check #5",
+   "result": "push recovered, audit 0 FAIL, numbers OK - all three checks green"
   }
  ],
  "blockers": [
@@ -623,7 +628,7 @@
   "M2: 缺「文字可见 + 终局可判 + 窗口可隔离」的任务族（QGIS zoom / 两步菜单 / Notepad 均已否）",
   "主干缺文本接地：冻结 ImageNet ViT + GPT2 在随机布局上 0/12（UGround 12/12）",
   "GUI click injection stopped working (foreground lock: SetForegroundWindow fails; old app code also gets clicked=None) - offline experiments unaffected",
-  "git push failing (network) - audits report git_sync FAIL until it lands"
+  "git push intermittent (recovered 2026-12-07 23:18; audits go red on git_sync while it fails)"
  ],
  "budget": {
   "date": "2026-12-07",
@@ -751,6 +756,7 @@
   "maint1": "health check: nightly audit 0 FAIL (42 tests), evidence refs all present after fixing one shorthand in CLAIMS_v2; ledger has not gained facts in 3 days (audit still fresh by its 7-day rule)",
   "maint2": "added experiments/paper/check_status_numbers.py: 13 headline numbers + all cited files verified (exit 0); fixed two imprecise citations in PROJECT_STATUS (1.0s -> M2U, 14.3 -> M4A_PREREG)",
   "maint3": "added experiments/paper/check_deliverable.py (both arms on a repo-stable QGIS screenshot: armA point OK, armB refuses with fallback) and documented the 3-command maintenance checklist in AUTONOMY.md section 8.1",
-  "maint4": "checks: numbers OK, deliverable OK; audit red only on git_sync because 1 commit cannot be pushed (network). tests 42 passed"
+  "maint4": "checks: numbers OK, deliverable OK; audit red only on git_sync because 1 commit cannot be pushed (network). tests 42 passed",
+  "maint5": "push recovered; audit back to 0 FAIL (git_sync PASS, 42 tests); numbers checker OK"
  }
 }
