@@ -11,6 +11,15 @@
 | 阶段 2 | 实验脚本按线迁入 `experiments/`、部署迁入 `infra/`、mio 归组；根 `conftest.py` + 8 处 CLI 路径引导修跨线 import；winsim 结果改指 `results/winsim/` | ✅ 已完成 |
 | 阶段 3 | 收尾：`W1_RESULTS.md` 归位 `results/qgis/`、qgis_bridge 启动引导旧绝对路径改 HERE 优先、桥内草稿不入库、本文件树同步 | ✅ 已完成 |
 
+**当前主线入口（computer_use）**：
+
+| 想找什么 | 文件 |
+|---|---|
+| 主张与逐条证据（能/不能主张） | `results/paper/H_STATUS_REPORT.md`、`results/paper/CLAIMS_v2.md` |
+| 里程碑现状 | `results/paper/GOAL_MILESTONES.md` |
+| 可交付工具（两臂点击定位） | `docs/MIO_CLICK.md` + `experiments/computer_use/mio_click.py` |
+| 自主运行状态（每轮先读后写） | `results/paper/AUTONOMY_STATE.json`、`docs/AUTONOMY.md` |
+
 ## 1. 当前布局（阶段 2 完成态）
 
 ```
@@ -45,6 +54,9 @@ nanoGPT/
 │   │                   # train_computer_use* / eval_model / gen_report / vlm_adapter / test_*
 │   │                   # ui_icons.py（图标模板匹配）+ duck_icons/（模板素材）
 │   │                   # duck_task.py（任务页里程碑爱心识别）
+│   │                   # finetune_florence_tk.py / florence_tiles_qgis.py（Florence 微调）
+│   │                   # mio_click.py（单步点击交付脚本，两臂）
+│   │                   # timm_stub/（Florence 远程代码所需的最小 timm 桩）
 │   ├── winsim/         # winsim_w0..w12.py + winsim/index.html（结果写 results/winsim/）
 │   ├── web/            # web_*.py  site_holdout.py  real_site_*.py  SITES.json
 │   └── qgis/           # qgis_bridge/（自包含：脚本 + 数据 + 运行产物就地）
@@ -68,11 +80,14 @@ nanoGPT/
 | nanoGPT 核心模型/训练/采样 | 根目录 | 只有核心五件套（model/train/sample/bench/configurator）可留根 |
 | 新实验脚本 | `experiments/<line>/` | 先确认所属线；线内模块扁平 import，跨线依赖必须加路径引导并在本表登记 |
 | 实验线内小型素材（图标模板等） | `experiments/<line>/<name>/` | 与脚本同线、单文件 <100KB；新增子目录先在本表登记 |
+| 第三方依赖的最小桩（如 Florence 需要的 `timm.layers`） | `experiments/<line>/timm_stub/` | 只实现被引用的符号；必须提交进仓库（不能只放临时目录），用法写进对应 `docs/*.md` |
+| 回归用例（改完代码跑一遍，防修 A 坏 B） | `experiments/computer_use/duck_regress.py` | 默认离线（事件回放 + 纯函数），`--live` 才做只读现场检查；不点击、不喂食 |
 | 经验闭环模块（原始观测采集 / 归因 / 规则库 / 回放验证） | `experiments/computer_use/exp_loop/` | 只存代码与 schema；**原始观测帧与经验产物写 `results/computer_use/exp_loop/`**（不在代码目录堆积） |
 | 实验结果 json | `results/<line>/` | 脚本写出路径必须指向此处，勿写根目录 |
 | 实验结果/发现文档（`*_RESULTS.md`、`*_FINDINGS.md`） | `results/<line>/` | 与其 json 同目录 |
 | 规范/架构/路线/总报告类手写文档 | `docs/` | 禁止放根目录 |
 | 执行基准/评测协议（`*_EXEC_BENCH.md`、`DUCK_BENCH.md`） | `docs/` | 先预注册指标、注入矩阵、reset 协议，再写 runner；结果落 `results/<line>/` |
+| 实验实现审计 / 改动清单（`*_IMPL_AUDIT.md`） | `docs/` | 只读审计产出：改动项、验收断言、风险；确认后才动代码 |
 | taskhub 任务文档链（requirement/architecture/spec/data-model/api/test/runbook/plan） | `docs/taskhub/<task_id>/` | 由 taskhub scaffold 生成骨架后填充；与任务 doc_paths 保持一致 |
 | 数据集、checkpoint、缓存 | `artifacts/` | 不入 git；`.gitignore` 以 `artifacts/` 整体登记 |
 | 部署文件（Docker、api、依赖清单、bat/sh） | `infra/` | compose 相对路径以 `infra/` 为基准，build context 指回仓库根 |
