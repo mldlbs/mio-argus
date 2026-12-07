@@ -112,6 +112,8 @@ def main():
     ap.add_argument("--seed", type=int, default=31)
     ap.add_argument("--ckpt", default=str(ROOT / "artifacts/computer_use_inloop/florence_tk/final.pth"))
     ap.add_argument("--out", default="results/computer_use/m2u_seq.json")
+    ap.add_argument("--labelset", default="basic", choices=["basic", "confusable"])
+    ap.add_argument("--font", type=int, default=0, help="0 = 让应用按 labelset 选默认字号")
     args = ap.parse_args()
 
     import pyautogui
@@ -119,8 +121,11 @@ def main():
 
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text("{}", encoding="utf-8")
-    proc = subprocess.Popen([sys.executable, str(APP), str(STATE), "--seed", str(args.seed),
-                             "--seq", str(args.horizon)])
+    app_args = [sys.executable, str(APP), str(STATE), "--seed", str(args.seed),
+                "--seq", str(args.horizon), "--labelset", args.labelset]
+    if args.font:
+        app_args += ["--font", str(args.font)]
+    proc = subprocess.Popen(app_args)
     st = wait_state(STATE, timeout=25)
     if st is None:
         proc.terminate()
