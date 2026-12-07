@@ -165,7 +165,7 @@
 
 | 路径 | 状态 |
 |---|---|
-| A. 换文字感知的小主干 | **已执行并关闭**：Florence-2-base（0.23B）微调在 Tk 上 12/12、2px；真实 GUI 0/192；0.77B 同架构也是 0/192（`M2S/M2N/M4A_RESULTS.md`） |
+| A. 换文字感知的小主干 | **已执行并关闭**：Florence-2-base（0.23B）微调在 Tk 上 12/12、2px；真实 GUI 0/192；0.77B 同架构也是 0/192（`results/computer_use/M2S_RESULTS.md`、`M2N_RESULTS.md`、`M4A_RESULTS.md`） |
 | B. 关闭 crossing 线、转工程交付 | **部分采纳**：`mio_click` 已交付（两臂 + 置信度路由，`docs/MIO_CLICK.md`） |
 | **C. 混合配置（新）** | **已落地为可用开关**：10⁸ 高置信采纳、低置信拒答并转 UGround-2B（C11、`E4_RESULTS.md`） |
 
