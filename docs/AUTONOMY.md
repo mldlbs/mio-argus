@@ -90,6 +90,19 @@
 
 除以上三条，**不得自行停止**；也不得用"跑了个实验"代替"推进了一格"。
 
+## 8.1 维护模式检查清单（结论冻结后每轮只跑这三条）
+
+```powershell
+python experiments/paper/nightly_audit.py          # 期望 exit 0、0 FAIL
+python experiments/paper/check_status_numbers.py   # 期望 "OK: 13 numbers..."
+python experiments/paper/check_deliverable.py      # 期望 "DELIVERABLE: OK"（两臂功能自检）
+```
+
+- 三条全绿 ⇒ 本轮只更新 `AUTONOMY_STATE.json` 的 `last_run` 与 `attention`，**不开新实验**；
+- 任一条红 ⇒ 先修它，再谈别的；
+- 只有 `results/paper/PROJECT_STATUS.md` §4 的条件出现（显存 ≥24GB / ≤0.5B 动态分辨率主干 /
+  GUI 点击恢复）才解除冻结。
+
 ## 9. 变更记录
 
 | 日期 | 版本 | 变更 |
