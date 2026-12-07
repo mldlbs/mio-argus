@@ -39,8 +39,27 @@ artifacts\audit_env\Scripts\python.exe experiments\computer_use\mio_click.py `
 
 对照：UGround-2B 在 Tk 上 12/12（7px）；Qwen3-VL-8B 11/12（7px）。
 
-## 3. 适用边界（硬性）
+## 2.1 置信度路由（`--route`，仅臂 B）
 
+臂 B 会用**同一次推理**产生的平均 token 对数概率判断"这单我有没有把握"：
+
+```powershell
+artifacts\audit_env\Scripts\python.exe experiments/computer_use/mio_click.py `
+  --arm florence --route --image shot.png --instruction "..." --out out.json
+```
+
+| 域 | `confidence_lp` | `accepted` |
+|---|---|---|
+| 受控界面（Tk 留出） | ≈ **−0.22 … −0.28** | **true** |
+| 真实 GUI（QGIS） | ≈ **−0.94 … −0.97** | **false**（并给出 `fallback`） |
+
+阈值 `−0.42`（来自 `results/computer_use/E4_RESULTS.md`：两域 lp 分布**零重叠**，AUROC 1.00）。
+被拒时输出 `fallback: UGround-V1-2B (21 s, real GUI 40%)`，即把请求交给慢臂。
+
+实测（本机）：Tk 截图 `accepted=true, lp=-0.215, (908,333) vs 真值 (909,335)`；
+QGIS 截图 `accepted=false, lp=-0.941`。
+
+## 3. 适用边界（硬性）
 **能用**
 
 - 固定布局 + 可见文字（臂 A）；

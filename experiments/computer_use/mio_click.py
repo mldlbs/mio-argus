@@ -34,6 +34,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "mio"), str(ROOT / "experiments" / "comput
 DEFAULT_CKPT = ROOT / "artifacts/checkpoints/inloop_p3_patch768.pth"
 FLORENCE_CKPT = ROOT / "artifacts/computer_use_inloop/florence_tk/final.pth"
 FLORENCE_MODEL = "microsoft/Florence-2-base"
+ROUTE_THRESHOLD = -0.42      # E4: Tk lp ~ -0.28, real GUI ~ -0.97, no overlap
 DOMAIN_NOTE = ("单步定位，不做指令语义理解。"
                "真实 GUI 的小控件不可用；换应用/图标按钮请勿使用"
                "（见 results/computer_use/M4C_RESOLUTION_CEILING.md）。")
@@ -82,6 +83,8 @@ def main():
     ap.add_argument("--screen", default="", help="屏幕尺寸 WxH（默认取图片尺寸）")
     ap.add_argument("--arm", default="patch", choices=["patch", "florence"])
     ap.add_argument("--out", default="", help="把 JSON 写到该文件（避免控制台编码问题）")
+    ap.add_argument("--route", action="store_true",
+                    help="用生成对数概率判断域：lp >= -0.42 采纳，否则提示回退 UGround-2B")
     args = ap.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -99,13 +102,28 @@ def main():
         t0 = time.time()
         inputs = proc(text=text, images=img, return_tensors="pt").to(device)
         with torch.no_grad():
-            gen = model.generate(input_ids=inputs["input_ids"],
+            out = model.generate(input_ids=inputs["input_ids"],
                                  pixel_values=inputs["pixel_values"],
-                                 max_new_tokens=24, num_beams=3, do_sample=False)
-        b = first_box(proc.batch_decode(gen, skip_special_tokens=False)[0])
+                                 max_new_tokens=24,
+                                 num_beams=1 if args.route else 3,
+                                 do_sample=False,
+                                 output_scores=bool(args.route),
+                                 return_dict_in_generate=bool(args.route))
+        if args.route:
+            txt = proc.batch_decode(out.sequences, skip_special_tokens=False)[0]
+            scores = torch.stack(out.scores).float()
+            ids = out.sequences[0, -len(out.scores):]
+            logp = torch.log_softmax(scores[:, 0, :], dim=-1)
+            lp = float(logp[torch.arange(len(ids)), ids].mean())
+            accepted = lp >= ROUTE_THRESHOLD
+        else:
+            txt = proc.batch_decode(out, skip_special_tokens=False)[0]
+            lp, accepted = None, None
+        b = first_box(txt)
         ms = (time.time() - t0) * 1000
         if b is None:
-            print(json.dumps({"error": "no box", "domain_note": DOMAIN_NOTE}, ensure_ascii=False))
+            emit({"error": "no box", "domain_note": DOMAIN_NOTE,
+                  "confidence_lp": lp, "accepted": accepted}, args.out)
             return 2
         x = (b[0] + b[2]) / 2 / 1000
         y = (b[1] + b[3]) / 2 / 1000
@@ -117,6 +135,13 @@ def main():
             "ckpt": ck.name,
             "domain_note": DOMAIN_NOTE,
         }
+        if args.route:
+            result.update({
+                "confidence_lp": round(lp, 4),
+                "route_threshold": ROUTE_THRESHOLD,
+                "accepted": bool(accepted),
+                "fallback": None if accepted else "UGround-V1-2B (21 s, real GUI 40%)",
+            })
         emit(result, args.out)
         return 0
 

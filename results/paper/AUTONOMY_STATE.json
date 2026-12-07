@@ -1,17 +1,17 @@
 {
- "version": 111,
- "updated": "2026-12-07T09:30:00",
- "last_run": "2026-12-07T09:30:00",
+ "version": 112,
+ "updated": "2026-12-07T10:35:00",
+ "last_run": "2026-12-07T10:35:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "Hybrid is viable: the 10^8 student's own mean token log-prob separates its domain (Tk, lp~-0.28) from real GUI (lp~-0.97) with AUROC 1.00 and zero overlap, so a confidence router can send only out-of-domain requests to UGround-2B. Per-domain best: 12/12 at 1.0s (Tk), 40% at 21.1s (real GUI).",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "E4b",
-  "what": "Wire the router into mio_click (--route): accept the 10^8 prediction when lp >= -0.42, otherwise report out-of-domain and ask for the slow arm",
-  "why": "E4 shows the confidence signal is perfectly separating on these two domains; the remaining step is to expose it in the delivered tool",
-  "criteria": "on the Tk smoke screenshot the tool accepts (lp high); on a QGIS screenshot it refuses and names the fallback",
-  "cost": "0 training; ~15 min of engineering"
+  "id": "E5",
+  "what": "Record the hybrid as a claim with its measured cost/accuracy table and the routing caveat, then re-check GOAL_MILESTONES so the top-level status reflects the hybrid option",
+  "why": "the router is now a shipped feature; the claim layer must say what it does and does not guarantee",
+  "criteria": "claims include the hybrid entry (accuracy per domain, latency, AUROC) and the caveat that separation was measured on two very different domains",
+  "cost": "0 compute"
  },
  "attempts": [
   {
@@ -548,6 +548,11 @@
    "date": "2026-12-07",
    "action": "E4 confidence-routing test (mean token log-prob)",
    "result": "AUROC 1.00, zero overlap, threshold -0.42 -> router feasible; next is wiring it into mio_click"
+  },
+  {
+   "date": "2026-12-07",
+   "action": "E4b router in mio_click (--route)",
+   "result": "Tk accepted (lp -0.215, 2px), QGIS refused (lp -0.941) with fallback named; doc updated"
   }
  ],
  "blockers": [
@@ -672,6 +677,7 @@
   "e3": "mio_click now has --arm florence (232M) and --out; smoke on a Tk screenshot gives 2px at 776ms; docs/MIO_CLICK.md rewritten with both arms and the structural limits",
   "e3b": "timm stub committed to experiments/computer_use/timm_stub (was only in Temp); reproduction appendix added; verified 2px with the repo-local stub",
   "e3c": "STRUCTURE.md now lists the Florence/mio_click scripts and timm_stub, adds a rule for dependency stubs, and has a current-entry-point table",
-  "e4": "AUROC 1.00 between Tk (lp -0.283) and QGIS (lp -0.970); no overlap, threshold ~-0.42; hybrid = per-domain best, routing costs one extra 1s inference on fallback"
+  "e4": "AUROC 1.00 between Tk (lp -0.283) and QGIS (lp -0.970); no overlap, threshold ~-0.42; hybrid = per-domain best, routing costs one extra 1s inference on fallback",
+  "e4b": "mio_click --route works: Tk accepted at lp -0.215 (2px), QGIS refused at lp -0.941 and names the UGround fallback"
  }
 }
