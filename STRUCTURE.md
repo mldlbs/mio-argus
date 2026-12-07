@@ -15,6 +15,7 @@
 
 | 想找什么 | 文件 |
 |---|---|
+| **一页状态（成立/证伪/硬件禁止）** | `results/paper/PROJECT_STATUS.md` |
 | 主张与逐条证据（能/不能主张） | `results/paper/H_STATUS_REPORT.md`、`results/paper/CLAIMS_v2.md` |
 | 里程碑现状 | `results/paper/GOAL_MILESTONES.md` |
 | 可交付工具（两臂点击定位） | `docs/MIO_CLICK.md` + `experiments/computer_use/mio_click.py` |
