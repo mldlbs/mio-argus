@@ -28,7 +28,8 @@ def load(seed, suffix=""):
 
 def main():
     rows, counts = [], {}
-    for suffix, tag in (("", "nominal"), ("_p240", "p240"), ("_p600", "p600")):
+    for suffix, tag in (("", "nominal"), ("_p240", "p240"), ("_p360", "p360"),
+                        ("_p480", "p480"), ("_p600", "p600")):
         n = 0
         for s in TRAIN_SEEDS:
             part = load(s, suffix)
