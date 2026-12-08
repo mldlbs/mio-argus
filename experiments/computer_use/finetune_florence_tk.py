@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MODEL = "microsoft/Florence-2-base"
 TASK = "<CAPTION_TO_PHRASE_GROUNDING>"
 BIN = 1000
+CROP = None          # (x, y, w, h) in SCREEN coords; set by --crop "120,120,1000,520"
 DATA = ROOT / "artifacts/computer_use_inloop/tk_layouts/demo.json"
 SPLITS = ROOT / "results/computer_use/m2i_splits.json"
 WORK = ROOT / "artifacts/computer_use_inloop/florence_tk"
@@ -101,15 +102,31 @@ def box_of(row):
     return [p["x"] - 60, p["y"] - 12, 120, 24]
 
 
-def build_example(proc, row):
+def crop_image(row):
     from PIL import Image
     img = Image.open(row["screenshot"]).convert("RGB")
+    if CROP is None:
+        return img, 0, 0
+    x, y, w, h = CROP
+    kx = img.size[0] / row["screen"][0]
+    ky = img.size[1] / row["screen"][1]
+    box = (int(x * kx), int(y * ky), int((x + w) * kx), int((y + h) * ky))
+    return img.crop(box), x, y
+
+
+def build_example(proc, row):
+    from PIL import Image
+    img, off_x, off_y = crop_image(row)
     # rect/params are in SCREEN coordinates; screenshots may be downscaled (QGIS: 1536x864 vs 2560x1440),
     # so labels must be normalised by the screen size, not by the image size.
     sw, sh = row["screen"]
     inputs = proc(text=TASK + phrase_of(row["instruction"]) + " button", images=img,
                   return_tensors="pt")
-    label = loc_tokens(box_of(row), sw, sh)
+    bx, by, bw, bh = box_of(row)
+    if CROP is not None:
+        bx, by = bx - off_x, by - off_y
+        sw, sh = CROP[2], CROP[3]
+    label = loc_tokens([bx, by, bw, bh], sw, sh)
     labels = proc.tokenizer(label, return_tensors="pt", add_special_tokens=False).input_ids
     return inputs, labels
 
@@ -206,7 +223,7 @@ def evaluate(model, proc, val, limit=0, verbose=False):
     errs = []
     rows = val[:limit] if limit else val
     for r in rows:
-        img = Image.open(r["screenshot"]).convert("RGB")
+        img, off_x, off_y = crop_image(r)
         W, H = img.size
         prompt = TASK + phrase_of(r["instruction"]) + " button"
         inputs = proc(text=prompt, images=img, return_tensors="pt").to("cuda")
@@ -222,8 +239,12 @@ def evaluate(model, proc, val, limit=0, verbose=False):
             errs.append(9.9)
             continue
         sw, sh = r["screen"]
-        cx = (b[0] + b[2]) / 2 / BIN * sw
-        cy = (b[1] + b[3]) / 2 / BIN * sh
+        if CROP is not None:
+            cx = off_x + (b[0] + b[2]) / 2 / BIN * CROP[2]
+            cy = off_y + (b[1] + b[3]) / 2 / BIN * CROP[3]
+        else:
+            cx = (b[0] + b[2]) / 2 / BIN * sw
+            cy = (b[1] + b[3]) / 2 / BIN * sh
         tx, ty = r["params"]["x"], r["params"]["y"]
         errs.append(float(np.hypot(cx / sw - tx / sw, cy / sh - ty / sh)))
     e = np.array(errs)
@@ -271,6 +292,7 @@ def main():
     ap.add_argument("--eval-limit", type=int, default=0)
     ap.add_argument("--train-eval-limit", type=int, default=24)
     ap.add_argument("--out", default="", help="覆盖结果 json 路径")
+    ap.add_argument("--crop", default="", help="窗口裁剪 x,y,w,h（屏幕坐标）")
     args = ap.parse_args()
     global MODEL
     set_dataset(args.dataset)
@@ -280,7 +302,10 @@ def main():
         global WORK, CKPT
         WORK = Path(args.work)
         CKPT = WORK / "student.pth"
-    print(f"[cfg] model={MODEL} work={WORK}")
+    if args.crop:
+        global CROP
+        CROP = tuple(int(v) for v in args.crop.split(","))
+    print(f"[cfg] model={MODEL} work={WORK} crop={CROP}")
     if args.mode == "dry":
         import torch as _torch
         train, _ = load_pairs()

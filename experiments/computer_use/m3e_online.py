@@ -49,7 +49,7 @@ def start_app(seed, horizon, labelset):
     return proc, st
 
 
-def make_brain(arm, ckpt, side):
+def make_brain(arm, ckpt, side, crop=None):
     import torch
     if arm == "florence":
         from transformers import AutoModelForCausalLM, AutoProcessor
@@ -62,8 +62,13 @@ def make_brain(arm, ckpt, side):
         proc = AutoProcessor.from_pretrained(F_MODEL, trust_remote_code=True)
 
         def brain(img, instr):
-            W, H = img.size
-            inputs = proc(text=TASK + phrase_of(instr) + " button", images=img,
+            if crop:
+                cx0, cy0, cw, ch = crop
+                feed = img.crop((cx0, cy0, cx0 + cw, cy0 + ch))
+            else:
+                feed = img
+            W, H = feed.size
+            inputs = proc(text=TASK + phrase_of(instr) + " button", images=feed,
                           return_tensors="pt").to("cuda")
             with torch.no_grad():
                 gen = model.generate(input_ids=inputs["input_ids"],
@@ -71,8 +76,12 @@ def make_brain(arm, ckpt, side):
                                      max_new_tokens=24, num_beams=3, do_sample=False)
             b = first_box(proc.batch_decode(gen, skip_special_tokens=False)[0])
             if b is None:
-                return W // 2, H // 2
-            return (b[0] + b[2]) / 2 / 1000 * W, (b[1] + b[3]) / 2 / 1000 * H
+                return img.size[0] // 2, img.size[1] // 2
+            dx = (b[0] + b[2]) / 2 / 1000 * W
+            dy = (b[1] + b[3]) / 2 / 1000 * H
+            if crop:
+                return crop[0] + dx, crop[1] + dy
+            return dx, dy
         return brain
 
     if arm == "qwen3vl":
@@ -117,12 +126,14 @@ def main():
     ap.add_argument("--seed", type=int, default=100, help="base seed; trial i uses seed+i")
     ap.add_argument("--labelset", default="confusable")
     ap.add_argument("--side", type=int, default=0)
+    ap.add_argument("--crop", default="", help="窗口裁剪 x,y,w,h（屏幕坐标，florence 臂）")
     ap.add_argument("--ckpt", default=str(ROOT / "artifacts/computer_use_inloop/florence_tk_hard/final.pth"))
     ap.add_argument("--out", default="results/computer_use/m3e2_online.json")
     args = ap.parse_args()
 
     import pyautogui
-    brain = make_brain(args.arm, args.ckpt, args.side)
+    crop = tuple(int(v) for v in args.crop.split(",")) if args.crop else None
+    brain = make_brain(args.arm, args.ckpt, args.side, crop)
 
     rows, ok = [], 0
     for t in range(args.trials):
