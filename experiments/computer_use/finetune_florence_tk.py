@@ -20,6 +20,7 @@ TASK = "<CAPTION_TO_PHRASE_GROUNDING>"
 BIN = 1000
 CROP = None          # (x, y, w, h) in SCREEN coords; set by --crop "120,120,1000,520"
 TASK_CROP = {}       # task -> (x, y, w, h) in SCREEN coords; set by --crop-per-task
+CROP_JITTER = 0      # pixels of random crop-origin jitter during TRAINING (0 = off)
 DATA = ROOT / "artifacts/computer_use_inloop/tk_layouts/demo.json"
 SPLITS = ROOT / "results/computer_use/m2i_splits.json"
 WORK = ROOT / "artifacts/computer_use_inloop/florence_tk"
@@ -103,6 +104,19 @@ def box_of(row):
     return [p["x"] - 60, p["y"] - 12, 120, 24]
 
 
+def jitter_box(row, box):
+    """Deterministic per-row jitter of the crop origin, clamped to the screen."""
+    if not CROP_JITTER:
+        return box
+    import zlib
+    seed = zlib.crc32(str(row["id"]).encode())
+    dx = (seed % (2 * CROP_JITTER + 1)) - CROP_JITTER
+    dy = ((seed // 7919) % (2 * CROP_JITTER + 1)) - CROP_JITTER
+    x, y, w, h = box
+    sw, sh = row["screen"]
+    return (max(0, min(x + dx, sw - w)), max(0, min(y + dy, sh - h)), w, h)
+
+
 def crop_image(row):
     from PIL import Image
     img = Image.open(row["screenshot"]).convert("RGB")
@@ -111,6 +125,8 @@ def crop_image(row):
         box = TASK_CROP.get(row["meta"]["task"])
     if box is None:
         return img, 0, 0
+    if CROP_JITTER:
+        box = jitter_box(row, box)
     x, y, w, h = box
     kx = img.size[0] / row["screen"][0]
     ky = img.size[1] / row["screen"][1]
@@ -221,6 +237,9 @@ def mode_train(args):
 
 
 def evaluate(model, proc, val, limit=0, verbose=False):
+    global CROP_JITTER
+    saved_jitter = CROP_JITTER
+    CROP_JITTER = 0            # 评测不抖动
     import numpy as np
     import torch
     from PIL import Image
@@ -254,6 +273,7 @@ def evaluate(model, proc, val, limit=0, verbose=False):
         tx, ty = r["params"]["x"], r["params"]["y"]
         errs.append(float(np.hypot(cx / sw - tx / sw, cy / sh - ty / sh)))
     e = np.array(errs)
+    CROP_JITTER = saved_jitter
     model.train()
     return float((e <= 0.01).mean()), float(np.median(e) * 2560)
 
@@ -302,6 +322,8 @@ def main():
     ap.add_argument("--crop-per-task", action="store_true",
                     help="每个录制裁剪到其自身目标并集 + 20px（上界实验，用到目标位置）")
     ap.add_argument("--crop-margin", type=int, default=20)
+    ap.add_argument("--crop-jitter", type=int, default=0,
+                    help="训练时裁剪原点随机抖动幅度（px，0=关闭）")
     args = ap.parse_args()
     global MODEL
     set_dataset(args.dataset)
@@ -314,6 +336,10 @@ def main():
     if args.crop:
         global CROP
         CROP = tuple(int(v) for v in args.crop.split(","))
+    if args.crop_jitter:
+        global CROP_JITTER
+        CROP_JITTER = args.crop_jitter
+        print(f"[cfg] crop jitter +/-{CROP_JITTER}px (training only)")
     if args.crop_per_task:
         global TASK_CROP
         all_rows = list(load_pairs()[0]) + list(load_pairs()[1])

@@ -32,10 +32,11 @@ def wait_state(path, timeout=25):
     return None
 
 
-def start_app(seed, horizon, labelset):
+def start_app(seed, horizon, labelset, pos="120,120"):
     STATE.write_text("{}", encoding="utf-8")
     proc = subprocess.Popen([sys.executable, str(APP), str(STATE), "--seed", str(seed),
-                             "--seq", str(horizon), "--labelset", labelset, "--quiet-header"])
+                             "--seq", str(horizon), "--labelset", labelset, "--quiet-header",
+                             "--pos", pos])
     st = wait_state(STATE)
     if st is None:
         proc.terminate()
@@ -127,6 +128,7 @@ def main():
     ap.add_argument("--labelset", default="confusable")
     ap.add_argument("--side", type=int, default=0)
     ap.add_argument("--crop", default="", help="窗口裁剪 x,y,w,h（屏幕坐标，florence 臂）")
+    ap.add_argument("--pos", default="120,120", help="应用窗口位置（须与 --crop 对应）")
     ap.add_argument("--ckpt", default=str(ROOT / "artifacts/computer_use_inloop/florence_tk_hard/final.pth"))
     ap.add_argument("--out", default="results/computer_use/m3e2_online.json")
     args = ap.parse_args()
@@ -138,7 +140,7 @@ def main():
     rows, ok = [], 0
     for t in range(args.trials):
         seed = args.seed + t
-        proc, st = start_app(seed, args.horizon, args.labelset)
+        proc, st = start_app(seed, args.horizon, args.labelset, args.pos)
         if st is None:
             print(f"  trial {t+1}: app failed to start (seed {seed})", flush=True)
             continue
