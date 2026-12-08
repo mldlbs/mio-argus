@@ -35,11 +35,18 @@ DATASETS = {
                 None,
                 ROOT / "artifacts/computer_use_inloop/florence_tk_hard",
                 ROOT / "results/computer_use/m3c_florence_hard.json"),
-    "tk_wide": (ROOT / "artifacts/computer_use_inloop/tk_wide/demo.json",
-                ROOT / "results/computer_use/m3j_splits.json",
-                None,
-                ROOT / "artifacts/computer_use_inloop/florence_tk_wide",
-                ROOT / "results/computer_use/m3j_florence.json"),
+    "tk_wide": (
+        ROOT / "artifacts/computer_use_inloop/tk_wide/demo_merged.json"
+        if (ROOT / "artifacts/computer_use_inloop/tk_wide/demo_merged.json").exists()
+        else ROOT / "artifacts/computer_use_inloop/tk_wide/demo.json",
+        ROOT / "results/computer_use/m3k_splits.json"
+        if (ROOT / "results/computer_use/m3k_splits.json").exists()
+        else ROOT / "results/computer_use/m3j_splits.json",
+        None,
+        ROOT / "artifacts/computer_use_inloop/florence_tk_wide_m"
+        if (ROOT / "artifacts/computer_use_inloop/tk_wide/demo_merged.json").exists()
+        else ROOT / "artifacts/computer_use_inloop/florence_tk_wide",
+        ROOT / "results/computer_use/m3k_florence.json"),
     "qgis": (ROOT / "results/computer_use/m1d_train.json",
              ROOT / "results/computer_use/m1d_val.json",
              None,
