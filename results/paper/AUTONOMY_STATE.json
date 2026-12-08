@@ -1,16 +1,16 @@
 {
- "version": 135,
- "updated": "2026-12-08T08:30:00",
- "last_run": "2026-12-08T08:30:00",
+ "version": 136,
+ "updated": "2026-12-08T09:30:00",
+ "last_run": "2026-12-08T09:30:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "H(c) firmly negative with two batches (18 trials/cell): 232M 7/18,4/18,1/18 vs 8B(512) 15/18,11/18,11/18 at H=1/2/4; ratio 0.47->0.36->0.09",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
   "id": "MAINT",
-  "what": "Maintenance with one documentation rule: every reported accuracy must name its seed/layout set (C12 already does)",
-  "why": "the 45.8 vs 83 discrepancy is layout difficulty, not measurement error - reproduced exactly",
-  "criteria": "checks green; new numbers cite their layout set",
+  "what": "Maintenance; C12 now has a per-label breakdown that explains the aggregate",
+  "why": "the horizon question and its mechanism are both documented; no further online runs would add signal",
+  "criteria": "checks green",
   "cost": "0 compute"
  },
  "attempts": [
@@ -663,6 +663,11 @@
    "date": "2026-12-08",
    "action": "Re-run the offline 8B@512 eval to explain the online/offline gap",
    "result": "45.8% and 12.5% reproduced exactly -> the gap is layout difficulty (2 vs 12 layouts), not noise"
+  },
+  {
+   "date": "2026-12-08",
+   "action": "Per-label analysis of the online runs",
+   "result": "232M 40.2% overall but 0/6, 0/4, 0/2 on multi-word labels; 8B 84.8% everywhere -> the gap is label-length dependent"
   }
  ],
  "blockers": [
@@ -812,6 +817,7 @@
   "online_offline_gap": "8B@512 online 67-83% vs offline 45.8% is NOT established as a real gap: 6 online clicks (seeds 100-105) vs 24 offline rows (seeds 49/50); different layouts, tiny n. Not worth a collection session to chase",
   "m3e_b2": "second batch 12 trials/cell confirms: 232M 5/12,3/12,0/12; 8B 11/12,7/12,6/12; combined ratios 0.47/0.36/0.09; 8B online (83% at H=1) still exceeds its offline 45.8%, so the offline subset is probably harder and should not be quoted as representative",
   "maint7": "all green; PROJECT_STATUS H(c) row updated to the 18-trial numbers and the checker now guards 0.09 (14 numbers)",
-  "layout_dependence": "offline 45.8% (seeds 49/50) reproduced exactly; online 83% (seeds 100-211) - so single-arm accuracy depends strongly on the layout set; always report the seed batch with the number"
+  "layout_dependence": "offline 45.8% (seeds 49/50) reproduced exactly; online 83% (seeds 100-211) - so single-arm accuracy depends strongly on the layout set; always report the seed batch with the number",
+  "label_breakdown": "per-label online: 232M 37/92 (Copy Path 0/6, Open Folder 0/4, Save As 0/2) vs 8B 95/112; the student is fine on short labels and near-zero on multi-word ones - consistent with the 768 text-resolution limit"
  }
 }
