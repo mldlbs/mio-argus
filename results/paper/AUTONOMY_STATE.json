@@ -1,7 +1,7 @@
 {
- "version": 146,
- "updated": "2026-12-08T18:30:00",
- "last_run": "2026-12-08T18:30:00",
+ "version": 147,
+ "updated": "2026-12-08T19:30:00",
+ "last_run": "2026-12-08T19:30:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "Capability band mapped on controlled UI: <=12 confusable labels -> 92-94% online (crop+jitter); 30 labels (6x5, font 9, 270 pairs) -> 42% (8B@512: 0%). Boundary lies between 12 and 30 labels, with an under-training confound",
@@ -13,7 +13,7 @@
   "criteria": "if online H=1 rises above 60% with 3x data, the earlier 42% was under-training; otherwise the 12-30 boundary is real",
   "cost": "2 collections + 1 training (tomorrow)",
   "prereg": "results/paper/M3K_PREREG.md",
-  "ready": "collect 2 more offsets (+240+240, +600+300) tomorrow, merge to 810 pairs, train 20 ep, online H=1"
+  "ready": "1 of 2 collection offsets done (+240+240, 270 pairs); +600+300 + merge + training queued for tomorrow (training budget exhausted today)"
  },
  "attempts": [
   {
@@ -720,6 +720,11 @@
    "date": "2026-12-08",
    "action": "M3-k prep (prereg only)",
    "result": "criteria locked (H=1 >=60% => under-training); collection/training queued for tomorrow"
+  },
+  {
+   "date": "2026-12-08",
+   "action": "M3-k collection #1 (+240+240)",
+   "result": "270 pairs collected; remaining offset and training deferred"
   }
  ],
  "blockers": [
@@ -736,7 +741,7 @@
   "date": "2026-12-08",
   "train_runs_today": 3,
   "train_minutes_today": 58,
-  "collect_sessions_today": 1
+  "collect_sessions_today": 2
  },
  "rules": {
   "no_destructive": true,
@@ -880,6 +885,7 @@
   "m3i": "third batch: student 11/12,12/12,12/12; 8B 7/12,0/12,2/12; combined ratio 1.43/3.09/3.78; magnitude inflated by 8B variance (H=2: 7/4/0), direction stable",
   "m3j_prep": "wide labelset (30 labels, 6x5, font 9) implemented and smoke-tested (30 buttons reported); runners accept --labelset wide; prereg locked",
   "m3j": "30 labels: offline 71.7%@ep8/58.3%@ep20, train-fit 58.3%; online H=1 student 5/12=42%, 8B@512 0/12; boundary between 12 and 30, confounded by 9 pairs/label",
-  "m3k_prep": "prereg locked: same 9 layouts at 3 window offsets (810 pairs) to separate under-training from capability at 30 labels"
+  "m3k_prep": "prereg locked: same 9 layouts at 3 window offsets (810 pairs) to separate under-training from capability at 30 labels",
+  "m3k_c1": "collected 270 pairs at +240+240 (9 layouts x 30); the +600+300 offset is queued for tomorrow, then merge to 810 and train"
  }
 }
