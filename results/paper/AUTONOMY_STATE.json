@@ -1,7 +1,7 @@
 {
- "version": 156,
- "updated": "2026-12-09T06:30:00",
- "last_run": "2026-12-09T06:30:00",
+ "version": 157,
+ "updated": "2026-12-09T07:30:00",
+ "last_run": "2026-12-09T07:30:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "Data scale, not label count, sets the band: 30 confusable labels with 810 pairs (3 window offsets) reach 75/75/33% online at H=1/2/4 vs 42% with 270 pairs - the earlier 12-30 boundary was under-training",
@@ -12,7 +12,8 @@
   "why": "the 1080-pair run landed in the pre-registered ambiguous band (H=4 = 58%), so the prereg requires the 1350 run as the tiebreak",
   "criteria": "H=4 >=60% = data-limited; 40-60% again = data helps but does not remove the horizon drop (stop adding data)",
   "cost": "1 collection + 1 training (tomorrow)",
-  "prereg": "results/paper/M3L_PREREG.md"
+  "prereg": "results/paper/M3L_PREREG.md",
+  "ready": "second online batch in flight (seeds 700-711); the 1350-pair tiebreak still needs one collection + one training"
  },
  "attempts": [
   {
@@ -764,6 +765,11 @@
    "date": "2026-12-09",
    "action": "M3-l 1080-pair run (interrupted at ep14)",
    "result": "online 83/50/58%; H=4 partial improvement, tiebreak run queued"
+  },
+  {
+   "date": "2026-12-09",
+   "action": "M3-l second online batch (seeds 700-711)",
+   "result": "started; combining with the first batch will give n=24 per cell"
   }
  ],
  "blockers": [
@@ -933,6 +939,7 @@
   "m3k": "810 pairs, 74 min: offline 73-75%; online 9/12, 9/12, 4/12 (75/75/33%) at 30 labels; 8B@512 is 0/12 (blind at this grid). The 42% was under-training",
   "m3l_prep": "prereg locked: 2 more offsets -> 1350 pairs at 12 epochs (same compute as 810x20), criterion H=4 >=60% means the horizon drop is data-limited too",
   "m3l_c1": "collected 270 pairs at +360+420; one more offset (+480+180) and the 12-epoch training remain for tomorrow",
-  "m3l": "1080 pairs (4 offsets), training killed at ep14, used ep12 ckpt: online 10/12, 6/12, 7/12 = 83/50/58%; H=4 +25pt vs 810 pairs but under the 60% line -> partial; H=2 drop is noise (n=12)"
+  "m3l": "1080 pairs (4 offsets), training killed at ep14, used ep12 ckpt: online 10/12, 6/12, 7/12 = 83/50/58%; H=4 +25pt vs 810 pairs but under the 60% line -> partial; H=2 drop is noise (n=12)",
+  "m3l_b2": "second online batch (seeds 700-711) running for the 1080-pair ep12 ckpt to halve the CI before deciding the H=4 band; no training spent"
  }
 }
