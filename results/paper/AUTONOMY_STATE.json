@@ -1,17 +1,18 @@
 {
- "version": 138,
- "updated": "2026-12-08T11:45:00",
- "last_run": "2026-12-08T11:45:00",
+ "version": 139,
+ "updated": "2026-12-08T12:30:00",
+ "last_run": "2026-12-08T12:30:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "10^8 real-GUI route CLOSED with a structural reason: QGIS targets span the full screen (median per-recording crop 2193px of 2560 -> only 1.17x), while Tk works because its window is 14% of the screen (2.56x). No training spent on M3-g",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "E13",
-  "what": "Fold M3-g into the claims: add the task-geometry limit (target share of screen) as the explanation for why cropping rescued Tk but cannot rescue QGIS; update PROJECT_STATUS and C10/C12",
-  "why": "this closes the last open route with a quantitative reason and explains the earlier 47.8% fixed-layout result",
-  "criteria": "claims state the geometry rule with numbers; status page reflects the closed route",
-  "cost": "0 compute"
+  "id": "M3-h",
+  "what": "Exploit the finding: train the 232M with random window offsets (data augmentation) so the crop-based student is not tied to +120+120, then re-run the online H-curve",
+  "why": "the crop student reaches 75% but only when the window sits where training expected; robustness to position is the remaining weakness measured earlier (9/12 under shift)",
+  "criteria": "online H=1 accuracy >=60% under a shifted window; report H=1/2/4",
+  "cost": "1 collection (screens at shifted positions) or 1 training with synthetic shifts",
+  "prereg": "results/paper/M3H_PREREG.md"
  },
  "attempts": [
   {
@@ -678,6 +679,11 @@
    "date": "2026-12-08",
    "action": "M3-g pre-flight (per-recording crop sizing)",
    "result": "median 1.17x magnification vs the >=1.4x needed; route closed without training"
+  },
+  {
+   "date": "2026-12-08",
+   "action": "E13 fold M3-g into claims/status",
+   "result": "C13 added (geometry rule), path D row added, PROJECT_STATUS v1.2, checker green"
   }
  ],
  "blockers": [
@@ -830,6 +836,7 @@
   "layout_dependence": "offline 45.8% (seeds 49/50) reproduced exactly; online 83% (seeds 100-211) - so single-arm accuracy depends strongly on the layout set; always report the seed batch with the number",
   "label_breakdown": "per-label online: 232M 37/92 (Copy Path 0/6, Open Folder 0/4, Save As 0/2) vs 8B 95/112; the student is fine on short labels and near-zero on multi-word ones - consistent with the 768 text-resolution limit",
   "m3f": "window crop: offline 100%@ep16, 91.7%@ep20; online 9/12,9/12,3/12 vs full-frame 5/12,3/12,0/12 and 8B 11/12,7/12,6/12; ratios 0.82/1.29/0.50",
-  "m3g": "pre-flight denial: median per-task crop width 2193/2560 = 1.17x; only 8/45 recordings can crop to <=1200 (2.1x). Tk worked at 2.56x (8.4px text); 1.17x leaves ~7px. Route closed without spending a training run"
+  "m3g": "pre-flight denial: median per-task crop width 2193/2560 = 1.17x; only 8/45 recordings can crop to <=1200 (2.1x). Tk worked at 2.56x (8.4px text); 1.17x leaves ~7px. Route closed without spending a training run",
+  "e13": "CLAIMS gains C13 (task-geometry rule: usable if crop magnification >=1.4x, i.e. text >=8px at 768) and a path-D row; PROJECT_STATUS v1.2; checker green"
  }
 }
