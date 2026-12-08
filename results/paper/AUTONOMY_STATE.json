@@ -1,19 +1,18 @@
 {
- "version": 144,
- "updated": "2026-12-08T16:35:00",
- "last_run": "2026-12-08T16:35:00",
+ "version": 145,
+ "updated": "2026-12-08T18:10:00",
+ "last_run": "2026-12-08T18:10:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
- "milestone_status": "H(c) stable across three seed batches (n=36/cell): 232M 33/36,34/36,34/36 vs 8B@512 23/36,11/36,9/36 at H=1/2/4, ratio 1.43->3.09->3.78; H=1 at three window offsets: 92/100/92%",
+ "milestone_status": "Capability band mapped on controlled UI: <=12 confusable labels -> 92-94% online (crop+jitter); 30 labels (6x5, font 9, 270 pairs) -> 42% (8B@512: 0%). Boundary lies between 12 and 30 labels, with an under-training confound",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M3-j",
-  "what": "Stress the label set: build a 30-label Tk variant and test where the crop+jitter student breaks (1 collection + 1 training)",
-  "why": "the 12-label task now saturates at 94%; the remaining question is where the capability ends, which is the actual goal",
-  "criteria": "find the label count where online H=1 drops below 60%",
-  "cost": "1 collection + 1 training (tomorrow)",
-  "prereg": "results/paper/M3J_PREREG.md",
-  "ready": "collect 11 layouts x 30 pairs (seeds 500-510), train 20 ep with crop+jitter, then online H=1/2/4 for both arms"
+  "id": "M3-k",
+  "what": "Separate under-training from capability: recollect the same 9 layouts with 3 different window offsets (810 pairs) and retrain, then re-test online H=1 at 30 labels",
+  "why": "30-label accuracy may be data-limited (9 pairs/label, train-fit 58%) rather than capacity-limited; this is the cheapest way to tell",
+  "criteria": "if online H=1 rises above 60% with 3x data, the earlier 42% was under-training; otherwise the 12-30 boundary is real",
+  "cost": "2 collections + 1 training (tomorrow)",
+  "prereg": "results/paper/M3K_PREREG.md"
  },
  "attempts": [
   {
@@ -710,6 +709,11 @@
    "date": "2026-12-08",
    "action": "M3-j prep (30-label variant + prereg)",
    "result": "app reports 30 buttons; runners updated; collection/training queued"
+  },
+  {
+   "date": "2026-12-08",
+   "action": "M3-j 30-label variant (collect 330, train, online)",
+   "result": "student 42% vs 8B 0% at H=1; boundary between 12 and 30, confounded by under-training"
   }
  ],
  "blockers": [
@@ -724,9 +728,9 @@
  ],
  "budget": {
   "date": "2026-12-08",
-  "train_runs_today": 2,
-  "train_minutes_today": 25,
-  "collect_sessions_today": 0
+  "train_runs_today": 3,
+  "train_minutes_today": 58,
+  "collect_sessions_today": 1
  },
  "rules": {
   "no_destructive": true,
@@ -868,6 +872,7 @@
   "roadmap": "results/paper/ROADMAP.md v1.0: 13 stages, 3 discovery lines, current (a)(b)(c) status, 4 remaining paths, 6 methodology lessons; linked from STRUCTURE",
   "e14": "C12 rewritten (C12.1 history, C12.2 crop+jitter, C12.3 corrected statement+conditions); PROJECT_STATUS v1.3 with (c) under holds; checker now 16 numbers",
   "m3i": "third batch: student 11/12,12/12,12/12; 8B 7/12,0/12,2/12; combined ratio 1.43/3.09/3.78; magnitude inflated by 8B variance (H=2: 7/4/0), direction stable",
-  "m3j_prep": "wide labelset (30 labels, 6x5, font 9) implemented and smoke-tested (30 buttons reported); runners accept --labelset wide; prereg locked"
+  "m3j_prep": "wide labelset (30 labels, 6x5, font 9) implemented and smoke-tested (30 buttons reported); runners accept --labelset wide; prereg locked",
+  "m3j": "30 labels: offline 71.7%@ep8/58.3%@ep20, train-fit 58.3%; online H=1 student 5/12=42%, 8B@512 0/12; boundary between 12 and 30, confounded by 9 pairs/label"
  }
 }
