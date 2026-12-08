@@ -1,19 +1,18 @@
 {
- "version": 151,
- "updated": "2026-12-08T23:30:00",
- "last_run": "2026-12-08T23:30:00",
+ "version": 153,
+ "updated": "2026-12-09T01:50:00",
+ "last_run": "2026-12-09T01:50:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
- "milestone_status": "Capability band mapped on controlled UI: <=12 confusable labels -> 92-94% online (crop+jitter); 30 labels (6x5, font 9, 270 pairs) -> 42% (8B@512: 0%). Boundary lies between 12 and 30 labels, with an under-training confound",
+ "milestone_status": "Data scale, not label count, sets the band: 30 confusable labels with 810 pairs (3 window offsets) reach 75/75/33% online at H=1/2/4 vs 42% with 270 pairs - the earlier 12-30 boundary was under-training",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M3-k",
-  "what": "Separate under-training from capability: recollect the same 9 layouts with 3 different window offsets (810 pairs) and retrain, then re-test online H=1 at 30 labels",
-  "why": "30-label accuracy may be data-limited (9 pairs/label, train-fit 58%) rather than capacity-limited; this is the cheapest way to tell",
-  "criteria": "if online H=1 rises above 60% with 3x data, the earlier 42% was under-training; otherwise the 12-30 boundary is real",
+  "id": "M3-l",
+  "what": "Push data scale further on the 30-label task: 5 offsets (~1350 pairs) and see whether H=4 recovers from 33%",
+  "why": "H=4 is the remaining weakness; if data fixes it, the band is purely data-driven, which is a cleaner claim than a label-count limit",
+  "criteria": "H=4 >=60% would show the long-horizon drop is also data-limited; otherwise it is a genuine horizon effect",
   "cost": "2 collections + 1 training (tomorrow)",
-  "prereg": "results/paper/M3K_PREREG.md",
-  "ready": "merge script committed; tk_wide auto-uses the merged file; only the p600 collection + training remain (tomorrow)"
+  "prereg": "results/paper/M3L_PREREG.md"
  },
  "attempts": [
   {
@@ -745,6 +744,11 @@
    "date": "2026-12-08",
    "action": "ROADMAP v1.1",
    "result": "added P14/P15 and the capability band; (c) numbers refreshed to n=36"
+  },
+  {
+   "date": "2026-12-09",
+   "action": "M3-k 810-pair 30-label run",
+   "result": "offline 73-75%, online 75/75/33%; 42% was under-training; 12-30 boundary void"
   }
  ],
  "blockers": [
@@ -758,10 +762,10 @@
   "git push intermittent (recovered 2026-12-07 23:18; audits go red on git_sync while it fails)"
  ],
  "budget": {
-  "date": "2026-12-08",
-  "train_runs_today": 3,
-  "train_minutes_today": 58,
-  "collect_sessions_today": 2
+  "date": "2026-12-09",
+  "train_runs_today": 1,
+  "train_minutes_today": 74,
+  "collect_sessions_today": 1
  },
  "rules": {
   "no_destructive": true,
@@ -910,6 +914,7 @@
   "m3k_merge": "merge_tk_wide.py merges offsets and the tk_wide dataset now auto-selects demo_merged.json (540 train / 60 val today, 810 after the p600 collection)",
   "maint8": "three checks green (audit 0 FAIL/43 tests, 17 numbers, deliverable OK); GOAL_MILESTONES v1.3 now records (c) holds and the 12->30 label capability drop",
   "m3j_labels": "30-label failures are scattered (Paste 0/2, New 0/1) while some long labels succeed (Copy Path 1/1) -> looks near-random rather than long-word-specific; contrasts with the 12-label case where failures clustered on multi-word labels",
-  "roadmap_v11": "ROADMAP updated: P14 (n=36 confirmation), P15 (30-label boundary), capability-band row, (c) numbers refreshed"
+  "roadmap_v11": "ROADMAP updated: P14 (n=36 confirmation), P15 (30-label boundary), capability-band row, (c) numbers refreshed",
+  "m3k": "810 pairs, 74 min: offline 73-75%; online 9/12, 9/12, 4/12 (75/75/33%) at 30 labels; 8B@512 is 0/12 (blind at this grid). The 42% was under-training"
  }
 }
