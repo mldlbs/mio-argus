@@ -32,10 +32,18 @@ if "--labelset" in sys.argv:
 if LABELSET == "confusable":
     LABELS = ["Copy", "Copy All", "Copy Path", "Paste", "Paste Special", "Paste Link",
               "Save", "Save As", "Save All", "Open", "Open Recent", "Open Folder"]
+if LABELSET == "wide":
+    LABELS = ["Copy", "Copy All", "Copy Path", "Copy Link", "Copy As",
+              "Paste", "Paste Special", "Paste Link", "Paste As",
+              "Save", "Save As", "Save All", "Save Copy",
+              "Open", "Open Recent", "Open Folder", "Open File",
+              "Close", "Close All", "Close Tab",
+              "New", "New File", "New Window", "New Tab",
+              "Find", "Find Next", "Find All", "Replace", "Replace All", "Replace Next"]
 
 QUIET_HEADER = "--quiet-header" in sys.argv   # seq 模式也显示训练时的表头（避免分布位移）
 
-FONT = 11 if LABELSET == "confusable" else 14
+FONT = {"confusable": 11, "wide": 9}.get(LABELSET, 14)
 if "--font" in sys.argv:
     FONT = int(sys.argv[sys.argv.index("--font") + 1])
 BUTTONS = {}
@@ -78,8 +86,12 @@ def main():
     canvas = tk.Canvas(root, width=980, height=440, highlightthickness=0)
     canvas.pack()
 
-    cols = 4 if len(LABELS) > 6 else 3
-    rows = 3 if len(LABELS) > 6 else 2
+    if len(LABELS) > 12:
+        cols, rows = 6, 5
+    elif len(LABELS) > 6:
+        cols, rows = 4, 3
+    else:
+        cols, rows = 3, 2
     cw, ch = 980 // cols, 440 // rows
     cells = [(c * cw, r * ch) for r in range(rows) for c in range(cols)]
     rng.shuffle(cells)

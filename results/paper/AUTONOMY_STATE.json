@@ -1,7 +1,7 @@
 {
- "version": 143,
- "updated": "2026-12-08T15:40:00",
- "last_run": "2026-12-08T15:40:00",
+ "version": 144,
+ "updated": "2026-12-08T16:35:00",
+ "last_run": "2026-12-08T16:35:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "H(c) stable across three seed batches (n=36/cell): 232M 33/36,34/36,34/36 vs 8B@512 23/36,11/36,9/36 at H=1/2/4, ratio 1.43->3.09->3.78; H=1 at three window offsets: 92/100/92%",
@@ -12,7 +12,8 @@
   "why": "the 12-label task now saturates at 94%; the remaining question is where the capability ends, which is the actual goal",
   "criteria": "find the label count where online H=1 drops below 60%",
   "cost": "1 collection + 1 training (tomorrow)",
-  "prereg": "results/paper/M3J_PREREG.md"
+  "prereg": "results/paper/M3J_PREREG.md",
+  "ready": "collect 11 layouts x 30 pairs (seeds 500-510), train 20 ep with crop+jitter, then online H=1/2/4 for both arms"
  },
  "attempts": [
   {
@@ -704,6 +705,11 @@
    "date": "2026-12-08",
    "action": "M3-i third batch + second shift",
    "result": "n=36 ratio 1.43/3.09/3.78; shifts 92/100/92%; C12.2/status updated"
+  },
+  {
+   "date": "2026-12-08",
+   "action": "M3-j prep (30-label variant + prereg)",
+   "result": "app reports 30 buttons; runners updated; collection/training queued"
   }
  ],
  "blockers": [
@@ -861,6 +867,7 @@
   "m3h": "crop+jitter student: offline 100%; online 92/92/92 (n=24) vs 8B 67/46/29; ratio 1.38/2.00/3.17; shifted window H=1 92%. Earlier (c) negative was a handicapped arm (full-screen, no jitter)",
   "roadmap": "results/paper/ROADMAP.md v1.0: 13 stages, 3 discovery lines, current (a)(b)(c) status, 4 remaining paths, 6 methodology lessons; linked from STRUCTURE",
   "e14": "C12 rewritten (C12.1 history, C12.2 crop+jitter, C12.3 corrected statement+conditions); PROJECT_STATUS v1.3 with (c) under holds; checker now 16 numbers",
-  "m3i": "third batch: student 11/12,12/12,12/12; 8B 7/12,0/12,2/12; combined ratio 1.43/3.09/3.78; magnitude inflated by 8B variance (H=2: 7/4/0), direction stable"
+  "m3i": "third batch: student 11/12,12/12,12/12; 8B 7/12,0/12,2/12; combined ratio 1.43/3.09/3.78; magnitude inflated by 8B variance (H=2: 7/4/0), direction stable",
+  "m3j_prep": "wide labelset (30 labels, 6x5, font 9) implemented and smoke-tested (30 buttons reported); runners accept --labelset wide; prereg locked"
  }
 }
