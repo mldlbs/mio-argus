@@ -20,6 +20,8 @@ CHECKS = [
     ("29.2%", RU + "E9_SLOW_ARM.md"),
     ("1.16", RU + "M3C_RESULTS.md"),
     ("0.09", RU + "M3E_RESULTS.md"),
+    ("3.17", RU + "M3H_RESULTS.md"),
+    ("1.38", RU + "M3H_RESULTS.md"),
     ("4.9", RU + "M4A_RESULTS.md"),
     ("14.3", "results/paper/M4A_PREREG.md"),
     ("CUDA", RU + "M4C_RESOLUTION_CEILING.md"),

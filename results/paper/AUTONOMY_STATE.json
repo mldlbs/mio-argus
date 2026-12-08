@@ -1,17 +1,17 @@
 {
- "version": 141,
- "updated": "2026-12-08T14:10:00",
- "last_run": "2026-12-08T14:10:00",
+ "version": 142,
+ "updated": "2026-12-08T14:30:00",
+ "last_run": "2026-12-08T14:30:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "H(c) NOW HOLDS on controlled UI: crop-to-window (2.56x) + crop jitter (+-120px) gives the same 232M 92/92/92% online at H=1/2/4 vs 8B@512 67/46/29% - ratio 1.38 -> 2.00 -> 3.17, and a shifted window still gets 92% at H=1",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "E14",
-  "what": "Rewrite C12/C13 and the status page: (c) holds under crop+jitter on controlled UI; state the conditions, the seed-batch variance and the real-GUI closure together",
-  "why": "this is the first version of the H claim that survives the strongest available test; the docs must change with it",
-  "criteria": "C12 revised (not deleted), status page updated, checker extended with the new ratios",
-  "cost": "0 compute"
+  "id": "M3-i",
+  "what": "Consolidate (c): third seed batch (seeds 400-411) for both arms plus a second shift (+240px) to test whether the monotone ratio survives",
+  "why": "the current claim rests on n=24 and two batches, with large 8B batch variance; one more batch cheaply either confirms or weakens it",
+  "criteria": "ratio remains monotone and shifted H=1 >=80% => claim stable; otherwise record the instability",
+  "cost": "0 training; ~6 min inference"
  },
  "attempts": [
   {
@@ -693,6 +693,11 @@
    "date": "2026-12-08",
    "action": "Write the iteration roadmap",
    "result": "ROADMAP.md v1.0 written and linked"
+  },
+  {
+   "date": "2026-12-08",
+   "action": "E14 revise C12 + status v1.3",
+   "result": "(c) is now stated as holding under crop+jitter with explicit conditions; checker extended to 16 numbers"
   }
  ],
  "blockers": [
@@ -848,6 +853,7 @@
   "m3g": "pre-flight denial: median per-task crop width 2193/2560 = 1.17x; only 8/45 recordings can crop to <=1200 (2.1x). Tk worked at 2.56x (8.4px text); 1.17x leaves ~7px. Route closed without spending a training run",
   "e13": "CLAIMS gains C13 (task-geometry rule: usable if crop magnification >=1.4x, i.e. text >=8px at 768) and a path-D row; PROJECT_STATUS v1.2; checker green",
   "m3h": "crop+jitter student: offline 100%; online 92/92/92 (n=24) vs 8B 67/46/29; ratio 1.38/2.00/3.17; shifted window H=1 92%. Earlier (c) negative was a handicapped arm (full-screen, no jitter)",
-  "roadmap": "results/paper/ROADMAP.md v1.0: 13 stages, 3 discovery lines, current (a)(b)(c) status, 4 remaining paths, 6 methodology lessons; linked from STRUCTURE"
+  "roadmap": "results/paper/ROADMAP.md v1.0: 13 stages, 3 discovery lines, current (a)(b)(c) status, 4 remaining paths, 6 methodology lessons; linked from STRUCTURE",
+  "e14": "C12 rewritten (C12.1 history, C12.2 crop+jitter, C12.3 corrected statement+conditions); PROJECT_STATUS v1.3 with (c) under holds; checker now 16 numbers"
  }
 }
