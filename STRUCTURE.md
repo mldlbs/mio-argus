@@ -15,6 +15,7 @@
 
 | 想找什么 | 文件 |
 |---|---|
+| **路线图（迭代全景 + 剩余路径）** | `results/paper/ROADMAP.md` |
 | **一页状态（成立/证伪/硬件禁止）** | `results/paper/PROJECT_STATUS.md` |
 | 主张与逐条证据（能/不能主张） | `results/paper/H_STATUS_REPORT.md`、`results/paper/CLAIMS_v2.md` |
 | 里程碑现状 | `results/paper/GOAL_MILESTONES.md` |
