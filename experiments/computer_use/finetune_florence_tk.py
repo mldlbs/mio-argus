@@ -19,6 +19,7 @@ MODEL = "microsoft/Florence-2-base"
 TASK = "<CAPTION_TO_PHRASE_GROUNDING>"
 BIN = 1000
 CROP = None          # (x, y, w, h) in SCREEN coords; set by --crop "120,120,1000,520"
+TASK_CROP = {}       # task -> (x, y, w, h) in SCREEN coords; set by --crop-per-task
 DATA = ROOT / "artifacts/computer_use_inloop/tk_layouts/demo.json"
 SPLITS = ROOT / "results/computer_use/m2i_splits.json"
 WORK = ROOT / "artifacts/computer_use_inloop/florence_tk"
@@ -105,9 +106,12 @@ def box_of(row):
 def crop_image(row):
     from PIL import Image
     img = Image.open(row["screenshot"]).convert("RGB")
-    if CROP is None:
+    box = CROP
+    if box is None and TASK_CROP:
+        box = TASK_CROP.get(row["meta"]["task"])
+    if box is None:
         return img, 0, 0
-    x, y, w, h = CROP
+    x, y, w, h = box
     kx = img.size[0] / row["screen"][0]
     ky = img.size[1] / row["screen"][1]
     box = (int(x * kx), int(y * ky), int((x + w) * kx), int((y + h) * ky))
@@ -123,9 +127,10 @@ def build_example(proc, row):
     inputs = proc(text=TASK + phrase_of(row["instruction"]) + " button", images=img,
                   return_tensors="pt")
     bx, by, bw, bh = box_of(row)
-    if CROP is not None:
+    active = CROP if CROP is not None else TASK_CROP.get(row["meta"]["task"])
+    if active is not None:
         bx, by = bx - off_x, by - off_y
-        sw, sh = CROP[2], CROP[3]
+        sw, sh = active[2], active[3]
     label = loc_tokens([bx, by, bw, bh], sw, sh)
     labels = proc.tokenizer(label, return_tensors="pt", add_special_tokens=False).input_ids
     return inputs, labels
@@ -239,9 +244,10 @@ def evaluate(model, proc, val, limit=0, verbose=False):
             errs.append(9.9)
             continue
         sw, sh = r["screen"]
-        if CROP is not None:
-            cx = off_x + (b[0] + b[2]) / 2 / BIN * CROP[2]
-            cy = off_y + (b[1] + b[3]) / 2 / BIN * CROP[3]
+        active = CROP if CROP is not None else TASK_CROP.get(r["meta"]["task"])
+        if active is not None:
+            cx = off_x + (b[0] + b[2]) / 2 / BIN * active[2]
+            cy = off_y + (b[1] + b[3]) / 2 / BIN * active[3]
         else:
             cx = (b[0] + b[2]) / 2 / BIN * sw
             cy = (b[1] + b[3]) / 2 / BIN * sh
@@ -293,6 +299,9 @@ def main():
     ap.add_argument("--train-eval-limit", type=int, default=24)
     ap.add_argument("--out", default="", help="覆盖结果 json 路径")
     ap.add_argument("--crop", default="", help="窗口裁剪 x,y,w,h（屏幕坐标）")
+    ap.add_argument("--crop-per-task", action="store_true",
+                    help="每个录制裁剪到其自身目标并集 + 20px（上界实验，用到目标位置）")
+    ap.add_argument("--crop-margin", type=int, default=20)
     args = ap.parse_args()
     global MODEL
     set_dataset(args.dataset)
@@ -305,6 +314,24 @@ def main():
     if args.crop:
         global CROP
         CROP = tuple(int(v) for v in args.crop.split(","))
+    if args.crop_per_task:
+        global TASK_CROP
+        all_rows = list(load_pairs()[0]) + list(load_pairs()[1])
+        agg = {}
+        for r in all_rows:
+            x, y, w, h = box_of(r)
+            t = r["meta"]["task"]
+            if t not in agg:
+                agg[t] = [x, y, x + w, y + h]
+            else:
+                a = agg[t]
+                a[0] = min(a[0], x); a[1] = min(a[1], y)
+                a[2] = max(a[2], x + w); a[3] = max(a[3], y + h)
+        m = args.crop_margin
+        TASK_CROP = {t: (a[0] - m, a[1] - m, (a[2] - a[0]) + 2 * m, (a[3] - a[1]) + 2 * m)
+                     for t, a in agg.items()}
+        print(f"[cfg] per-task crop for {len(TASK_CROP)} recordings, e.g. "
+              f"{list(TASK_CROP.items())[0]}")
     print(f"[cfg] model={MODEL} work={WORK} crop={CROP}")
     if args.mode == "dry":
         import torch as _torch
