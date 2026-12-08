@@ -1,7 +1,7 @@
 {
- "version": 148,
- "updated": "2026-12-08T20:30:00",
- "last_run": "2026-12-08T20:30:00",
+ "version": 149,
+ "updated": "2026-12-08T21:30:00",
+ "last_run": "2026-12-08T21:30:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "Capability band mapped on controlled UI: <=12 confusable labels -> 92-94% online (crop+jitter); 30 labels (6x5, font 9, 270 pairs) -> 42% (8B@512: 0%). Boundary lies between 12 and 30 labels, with an under-training confound",
@@ -730,6 +730,11 @@
    "date": "2026-12-08",
    "action": "M3-k merge tooling",
    "result": "merge_tk_wide.py + dataset auto-switch verified (540/60 now, 810 after p600)"
+  },
+  {
+   "date": "2026-12-08",
+   "action": "Maintenance check #8 + milestone sync",
+   "result": "checks green; M3 row and changelog updated to the new (c) status and the label-capability band"
   }
  ],
  "blockers": [
@@ -892,6 +897,7 @@
   "m3j": "30 labels: offline 71.7%@ep8/58.3%@ep20, train-fit 58.3%; online H=1 student 5/12=42%, 8B@512 0/12; boundary between 12 and 30, confounded by 9 pairs/label",
   "m3k_prep": "prereg locked: same 9 layouts at 3 window offsets (810 pairs) to separate under-training from capability at 30 labels",
   "m3k_c1": "collected 270 pairs at +240+240 (9 layouts x 30); the +600+300 offset is queued for tomorrow, then merge to 810 and train",
-  "m3k_merge": "merge_tk_wide.py merges offsets and the tk_wide dataset now auto-selects demo_merged.json (540 train / 60 val today, 810 after the p600 collection)"
+  "m3k_merge": "merge_tk_wide.py merges offsets and the tk_wide dataset now auto-selects demo_merged.json (540 train / 60 val today, 810 after the p600 collection)",
+  "maint8": "three checks green (audit 0 FAIL/43 tests, 17 numbers, deliverable OK); GOAL_MILESTONES v1.3 now records (c) holds and the 12->30 label capability drop"
  }
 }
