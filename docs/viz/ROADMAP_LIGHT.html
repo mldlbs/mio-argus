@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>MioArgus · 训练路线图（光轨流）</title>
+<title>MioArgus · 项目路线图（光轨流）</title>
 <style>
   :root{
     --ink:#04060b;
@@ -110,6 +110,8 @@
   .card.hot::before{opacity:1}
   .card h3{margin:0 0 6px;font-size:19px;letter-spacing:-.01em;color:#e8f3ff;font-weight:700}
   .card .sub{color:#8fa6c0;font-size:14px;margin:0 0 14px}
+  .card .note{color:#a4b9d0;font-size:13.4px;line-height:1.68;margin:0 0 14px}
+  .card .note b{color:#dfeefc;font-weight:600}
   .kv{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 12px}
   .kv span{
     font:12px/1 ui-monospace,Menlo,monospace;color:#9fb4cc;border:1px solid rgba(140,180,230,.16);
@@ -203,6 +205,16 @@
     .grid3{grid-template-columns:1fr}
     .wrap{padding:0 18px}
   }
+  @media (max-width:620px){
+    h1{font-size:clamp(26px,7.8vw,40px);line-height:1.02}
+    .lede{font-size:14.5px}
+    .sec-head{display:block;margin:34px 0 14px}
+    .sec-head .rule{display:none}
+    .sec-head .range{display:block;margin-top:7px;line-height:1.5}
+    .card h3{font-size:17.5px}
+    .card .note{font-size:13px}
+    .kv span{font-size:11px}
+  }
   @media (prefers-reduced-motion:reduce){
     canvas#flow{display:none}
   }
@@ -217,75 +229,103 @@
 <div class="wrap">
   <header class="hero">
     <div class="kicker">MioArgus · 2026-11-19 → 2026-12-09</div>
-    <h1>训练<em>路线图</em><br/>光轨流</h1>
+    <h1>21 天，<em>18 个决定</em><br/>两次触底，一次转折</h1>
     <p class="lede">
-      18 个阶段、3 条发现线。目标只有一个：让「10⁸ 专用策略 + 环境反馈」替代「10¹⁰ 通用模型」这件事
-      <b>可测、可证伪</b>——包括它被证伪的部分。
+      从「小模型能不能替代大模型」开始，到只敢说三句话结束。下面是这个项目的完整路线：
+      <b>每个决定背后的判断</b>、每次放弃的代价，以及四扇被算术关上的门。
     </p>
     <div class="chips">
-      <div class="chip"><b>18</b> 阶段</div>
-      <div class="chip ok">(a) 精度 <b>成立</b></div>
-      <div class="chip ok">(b) 成本 <b>1/11</b></div>
-      <div class="chip ok">(c) 步长 <b>1.43→3.78</b></div>
-      <div class="chip bad">真实 GUI <b>结构性关闭</b></div>
-      <div class="chip"><b>7</b> 条支路（5 熄 / 2 通）</div>
+      <div class="chip"><b>21</b> 天</div>
+      <div class="chip"><b>18</b> 个里程碑</div>
+      <div class="chip"><b>7</b> 个押注（5 弃 / 2 通）</div>
+      <div class="chip ok">(a)(b)(c) <b>成立（有条件）</b></div>
+      <div class="chip bad">真实 GUI <b>关闭</b></div>
+      <div class="chip"><b>1</b> 个可用交付物</div>
     </div>
     <p class="xlink"><a href="/argus/">← 先读项目介绍：一次训练到底跑了什么</a></p>
   </header>
 
   <section id="timeline">
-    <div class="sec-head"><h2>时间轴</h2><span class="rule"></span><span class="range">主线 P0 — P17 · 点左侧虚线支路，看它为什么被关掉</span></div>
+    <div class="sec-head"><h2>时间轴</h2><span class="rule"></span><span class="range">六个阶段 · 左侧虚线是当时押的注，点开看为什么放弃</span></div>
 
-    <div class="sec-head"><h2>起点</h2><span class="rule"></span><span class="range">11-19 → 12-04</span></div>
+    <div class="sec-head"><h2>一 · 立项</h2><span class="rule"></span><span class="range">11-19 → 12-04 · 把「能不能」变成一个当天能打分的题</span></div>
     <div id="g1"></div>
 
-    <div class="sec-head"><h2>转向真读字</h2><span class="rule"></span><span class="range">12-04 → 12-07</span></div>
+    <div class="sec-head"><h2>二 · 触底</h2><span class="rule"></span><span class="range">12-04 · 换一个题，之前的高分立刻归零</span></div>
     <div id="g2"></div>
 
-    <div class="sec-head"><h2>长任务与边界</h2><span class="rule"></span><span class="range">12-07 → 12-09</span></div>
+    <div class="sec-head"><h2>三 · 兑现，然后撞墙</h2><span class="rule"></span><span class="range">12-05 → 12-07 · 12 分钟拿到全对，又在真实软件上全线归零</span></div>
     <div id="g3"></div>
+
+    <div class="sec-head"><h2>四 · 先交付</h2><span class="rule"></span><span class="range">12-07 · 研究还没收敛，先把能用的东西交出去</span></div>
+    <div id="g4"></div>
+
+    <div class="sec-head"><h2>五 · 转折</h2><span class="rule"></span><span class="range">12-08 · 承认命题不成立，再把原因查到输入上</span></div>
+    <div id="g5"></div>
+
+    <div class="sec-head"><h2>六 · 收口</h2><span class="rule"></span><span class="range">12-09 · 量清能力带，决定哪些话能说</span></div>
+    <div id="g6"></div>
   </section>
 
-  <div class="sec-head"><h2>三条发现线</h2><span class="rule"></span></div>
+  <div class="sec-head"><h2>项目学到的三件事</h2><span class="rule"></span><span class="range">不是技术细节，是三次判断失误换来的</span></div>
   <div class="grid3">
     <div class="panel">
-      <h4>读数能力</h4>
-      <p>位置先验能过固定布局；只有<span style="color:#e6f2ff">预训练见过文字</span>的主干才能接地。</p>
+      <h4>一 · 高分可能来自错误的题</h4>
+      <p>固定布局上 47.8%，领先 2B 接地模型——但那是<span style="color:#e6f2ff">位置记忆</span>。布局一随机，同一个模型 0/12。</p>
     </div>
     <div class="panel">
-      <h4>分辨率</h4>
-      <p>768 够 6 个大按钮；多词标签需要 <span style="color:#e6f2ff">≈8px 文字</span> ⇒ 裁剪 ≥1.4×。</p>
+      <h4>二 · 先归因到输入</h4>
+      <p>长任务掉到 6%，不是参数不够，是文字在 768 输入里只剩 <span style="color:#e6f2ff">3.3px</span>。改视野，不改模型。</p>
     </div>
     <div class="panel">
-      <h4>分布</h4>
-      <p>窗口平移曾掉到 9/12；裁剪 + 抖动后 <span style="color:#e6f2ff">≥92%</span>。</p>
+      <h4>三 · 边界要写成算术</h4>
+      <p>「真实 GUI 不行」不是感觉：按录制裁剪中位 <span style="color:#e6f2ff">1.17×</span>，而需要 ≥1.4×。算清，就不用试第四次。</p>
     </div>
   </div>
 
-  <div class="sec-head"><h2>现在</h2><span class="rule"></span></div>
+  <div class="sec-head"><h2>现在能说什么</h2><span class="rule"></span><span class="range">每一句都带着它的边界</span></div>
   <div class="grid3">
     <div class="panel">
+      <h4>可以说</h4>
       <div class="big" style="color:var(--ok)">92–94%</div>
-      <p>12 个易混标签 · 在线 H=1..4 · n=36</p>
+      <p>受控应用窗口、12 个易混标签、H=1..4（n=36）。训练 12 分钟，单步 1.0s。</p>
     </div>
     <div class="panel">
-      <div class="big">1.0s <span style="color:#5d708a;font-size:14px">vs</span> 11.2s</div>
-      <p>单步决策 / 8B 同图同机 ⇒ 1/11 成本</p>
+      <h4>不能说</h4>
+      <div class="big" style="color:var(--bad)">任意 GUI</div>
+      <p>真实软件（QGIS）0/192；30 标签的长序列只到 67%；目标铺满整屏时方法失效。</p>
     </div>
     <div class="panel">
-      <div class="big" style="color:var(--bad)">1.17×</div>
-      <p>真实 GUI 可裁出的最大放大 ⇒ 路线关闭</p>
+      <h4>接下来</h4>
+      <div class="big">M3-p</div>
+      <p>把「标签数」与「字号」解耦：12 标签用字体 9，或 30 标签用字体 11，看能力带到底由谁决定。</p>
     </div>
   </div>
 
-  <div class="sec-head"><h2>方法学 · 报数前先查</h2><span class="rule"></span><span class="range">6 次"结论"其实是测量问题</span></div>
+  <div class="sec-head"><h2>项目的三条纪律</h2><span class="rule"></span><span class="range">不是方法论口号，是事故换来的</span></div>
+  <div class="grid3">
+    <div class="panel">
+      <h4>一</h4>
+      <p><b style="color:#e6f2ff">先写判据，再跑实验。</b> 成功线与失败线在跑之前定好，跑完只对照，不改判据。</p>
+    </div>
+    <div class="panel">
+      <h4>二</h4>
+      <p><b style="color:#e6f2ff">同一动作失败三次就换路。</b> 不把「再调调参」当成一条路线。</p>
+    </div>
+    <div class="panel">
+      <h4>三</h4>
+      <p><b style="color:#e6f2ff">结论不越过证据。</b> 只在受控界面成立的事，不写成「任意 GUI 都行」。</p>
+    </div>
+  </div>
+
+  <div class="sec-head"><h2>支撑这三条的 6 次事故</h2><span class="rule"></span><span class="range">每一次都差点变成一条错误结论</span></div>
   <ol class="lessons">
     <li><b>解析器</b>：Qwen3-VL 按 0–1000 回答、给的是框 ⇒ 先验解析再判能力。</li>
     <li><b>输出格式</b>：Florence 重复 loc token，被当成多边形 ⇒ 只取前 4 个。</li>
     <li><b>坐标系</b>：QGIS 标签按图像(1536)而非屏幕(2560)归一化，错了 1.67×。</li>
     <li><b>数据集批次</b>：C10 的「2B &gt; 8B」混用了 unique_bench 与 m1d_val ⇒ 已撤回。</li>
     <li><b>ckpt 选择</b>：用同一批留出挑 checkpoint，把 37.5% 夸成 54.2%。</li>
-    <li><b>标签抽样</b>：循环里 H=1 一直测同一个标签 ⇒ “两臂全对”不成立。</li>
+    <li><b>标签抽样</b>：循环里 H=1 一直测同一个标签 ⇒「两臂全对」不成立。</li>
   </ol>
 
   <footer>
@@ -299,78 +339,137 @@
   "use strict";
 
   var STAGES = [
-    {g:1,id:"P0",t:"单步定位",s:"216 清单，220M vs UGround-2B",kv:[["按目标","47.8% vs 42.1%"],["延迟","0.21s vs 21.1s"]],tag:"ok",ev:"CLAIMS_v2 C1 · e10_uground45.json"},
-    {g:1,id:"P1",t:"指令条件化",s:"数据 784→1102、负指令损失、patch/MLP 头",kv:[["少词表","47.1%"],["宽词表","19.3–22.9%"],["hedge","cell 45%"]],tag:"warn",ev:"M1B / M1D / M1E_RESULTS.md"},
-    {g:1,id:"P2",t:"真·读字",s:"自建 Tk，6 个文字按钮、随机布局",kv:[["220M","0/12"],["cell","16.7% = 瞎猜"],["UGround","12/12"]],tag:"bad",ev:"M2I_RESULTS.md"},
-    {g:1,id:"P3",t:"找主干",s:"Florence / 7B 通用 VLM / fused 探针",kv:[["fused 指令","14.7%"],["fused 图像","0.24%"]],tag:"warn",ev:"M2N / M2K / M2L_PROBE.md"},
-    {g:1,id:"P4",t:"10⁸ 可行",s:"Florence-232M，108 对 / 20 ep / 12 分钟",kv:[["留出","12/12"],["中位","2px"],["闭环","24/24"]],tag:"ok",ev:"M2S / M2T_RESULTS.md"},
+    // ---------------------------------------------------------------- 幕一 立项
+    {g:1,id:"P0",t:"先挑一个当天就能打分的题",s:"216 条固定布局清单，220M 与 2B 接地模型同场。",
+     note:"项目的第一件事不是训练，是<b>找一个一天内能出结论的题</b>。固定布局正好：目标位置可枚举，对错一目了然。",
+     kv:[["按目标","47.8% vs 42.1%"],["延迟","0.21s vs 21.1s"]],tag:"ok",ev:"CLAIMS_v2 C1 · e10_uground45.json"},
 
-    {g:2,id:"P5",t:"长任务①",s:"H=1..6，6 个标签",kv:[["结论","天花板"],["后记","同标签重复，已撤回"]],tag:"warn",ev:"M2U_RESULTS.md"},
-    {g:2,id:"P6",t:"真实 GUI",s:"QGIS 1102 对：0.23B / 0.77B / 3×3 分块",kv:[["全量","0/192"],["给对块","284px 中位"]],tag:"bad",ev:"M2V / M2V2 / M4A_RESULTS.md"},
-    {g:2,id:"P7",t:"能力边界",s:"0.78B 全量、1024 输入、3B 零样本",kv:[["0.78B",">4.9s/步"],["1024 输入","CUDA 崩"],["3B","0/48"]],tag:"bad",ev:"M4A / M4C / M4B_RESULTS.md"},
-    {g:2,id:"P8",t:"工程化",s:"两臂点击器 + 置信度路由",kv:[["AUROC","1.00"],["误拒","0%"],["误收","5.7%"]],tag:"ok",ev:"E4 / E6 / E7_RESULTS.md"},
-    {g:2,id:"P9",t:"自查",s:"跨集对比与取证审计",kv:[["撤回 C10","混了两个数据集"],["C1 复测","19/45 = 42.2%"]],tag:"warn",ev:"E9 / E10_CLAIM_PROVENANCE.md"},
+    {g:1,id:"P1",t:"把「点一下」升级成「听懂话再点」",s:"数据 784 → 1102 对，加负指令与更强的预测头。",
+     note:"只有小词表能看（47.1%），词表一宽就掉到 19–23%，模型开始「对冲」——把 cell 也一起猜上。<b>这是项目第一次意识到：分数高不代表会读字。</b>",
+     kv:[["小词表","47.1%"],["宽词表","19.3–22.9%"],["对冲","cell 45%"]],tag:"warn",ev:"M1B / M1D / M1E_RESULTS.md"},
 
-    {g:3,id:"P10",t:"在线长任务",s:"每 trial 换 seed，状态会变化",kv:[["232M","39/22/6%"],["8B@512","67/46/29%"],["(c)","不成立"]],tag:"bad",ev:"M3E_RESULTS.md · C12.1"},
-    {g:3,id:"P11",t:"输入视野",s:"裁到应用窗口（2.56× 文字）",kv:[["在线","75/75/25%"],["对照","42/25/0%"]],tag:"warn",ev:"M3F_RESULTS.md"},
-    {g:3,id:"P12",t:"几何限制",s:"QGIS 按录制裁剪只有 1.17×",kv:[["需要","≥1.4×"],["真实 GUI","彻底关闭"]],tag:"bad",ev:"M3G_RESULTS.md · C13"},
-    {g:3,id:"P13",t:"位置不变性",s:"裁剪 + 抖动 ±120px",kv:[["在线","92/92/92%"],["8B@512","67/46/29%"],["比值","1.38→3.17"]],tag:"ok",ev:"M3H_RESULTS.md · C12.2"},
-    {g:3,id:"P14",t:"巩固",s:"第三批种子 + 第二个平移量（n=36）",kv:[["学生","92/94/94%"],["比值","1.43→3.78"]],tag:"ok",ev:"M3I_RESULTS.md"},
-    {g:3,id:"P15",t:"能力边界",s:"30 个易混标签、字体 9、270 对",kv:[["在线","42%"],["8B@512","0/12"]],tag:"warn",ev:"M3J_RESULTS.md"},
-    {g:3,id:"P16",t:"数据量",s:"同 30 标签补到 1080 对（4 个窗口位置）",kv:[["在线","75/54/67%（n=24）"],["结论","42% 是欠训"]],tag:"ok",ev:"M3K / M3L_RESULTS.md"}
+    // ---------------------------------------------------------------- 幕二 触底
+    {g:2,id:"P2",t:"把布局打乱，分数立刻归零",s:"自建 Tk 界面：6 个文字按钮，位置每次随机。",
+     note:"220M <b>0/12</b>，正好等于瞎猜；同一批图，UGround-2B 12/12。结论很难看但很清楚：<b>之前的 47.8% 靠的是位置记忆，不是读字</b>。方向就此纠正。",
+     kv:[["220M","0/12"],["瞎猜基线","16.7%"],["UGround","12/12"]],tag:"bad",ev:"M2I_RESULTS.md"},
+
+    {g:2,id:"P3",t:"决定不自己造视觉能力，只找「已经认得字」的主干",s:"试 Florence-2、7B 通用 VLM、fused 探针。",
+     note:"探针显示：看得见文字 ≠ 能点中它（指令侧 14.7%，图像侧 0.24%）。于是定下策略——<b>挑一个预训练见过文字的主干，只教它「接地」这一件事</b>。后面所有实验都长这个样子。",
+     kv:[["fused 指令","14.7%"],["fused 图像","0.24%"]],tag:"warn",ev:"M2N / M2K / M2L_PROBE.md"},
+
+    // ---------------------------------------------------------------- 幕三 兑现与撞墙
+    {g:3,id:"P4",t:"承诺兑现：12 分钟，留出全对",s:"Florence-232M，108 对数据，20 轮，单卡 3060。",
+     note:"留出布局 12/12、中位 2px；真闭环 24/24。<b>(a) 精度与 (b) 成本同时成立</b>——这是项目第一次可以说出口的一句话。",
+     kv:[["留出","12/12"],["中位","2px"],["闭环","24/24"]],tag:"ok",ev:"M2S / M2T_RESULTS.md"},
+
+    {g:3,id:"P5",t:"第一次长任务：好得不像真的",s:"H=1..6，6 个标签，看起来两臂全对。",
+     note:"复查发现循环里 H=1 一直在测同一个标签。<b>结论撤回</b>，并留下一条纪律：标签抽样必须先查。项目从此不再相信「太顺的结果」。",
+     kv:[["当时结论","两臂全对"],["复查","同标签重复"]],tag:"warn",ev:"M2U_RESULTS.md"},
+
+    {g:3,id:"P6",t:"真实软件上，全线归零",s:"QGIS 1102 对训练，0.23B / 0.77B 两档，外加 3×3 分块。",
+     note:"0/192。连「把正确的那一块直接指给它」都还差 284px。<b>这是项目第一次遇到不是调参能解决的问题。</b>",
+     kv:[["全量","0/192"],["给对块","284px 中位"]],tag:"bad",ev:"M2V / M2V2 / M4A_RESULTS.md"},
+
+    {g:3,id:"P7",t:"把「换更大模型」这条路算死",s:"0.78B 全量、1024 输入、3B 零样本。",
+     note:"0.78B 单步 &gt;4.9s，跑不完一个 epoch；1024 输入直接崩（768 是架构固定）。<b>能力边界第一次以算术出现，而不是以感觉出现。</b>",
+     kv:[["0.78B",">4.9s/步"],["1024","CUDA 崩"],["3B","0/48"]],tag:"bad",ev:"M4A / M4C / M4B_RESULTS.md"},
+
+    // ---------------------------------------------------------------- 幕四 先交付
+    {g:4,id:"P8",t:"研究没收敛，先交一个能用的东西",s:"两臂点击器 + 置信度路由。",
+     note:"让 10⁸ 只管它擅长的域，拿不准就交给慢臂。AUROC 1.00、误拒 0%、误收 5.7%。<b>项目从「实验」变成「可用交付物」，同时把研究风险关进可控范围。</b>",
+     kv:[["AUROC","1.00"],["误拒","0%"],["误收","5.7%"]],tag:"ok",ev:"E4 / E6 / E7_RESULTS.md"},
+
+    {g:4,id:"P9",t:"把已经说出口的结论收回来",s:"跨数据集对比审计。",
+     note:"「2B 接地 &gt; 8B 通用」是跨集比较，撤回；同批重测 C1 为 19/45 = 42.2%，成立。<b>项目开始主动删自己的结论</b>——这比多做十个实验更能决定它能走多远。",
+     kv:[["撤回","C10 跨集对比"],["复测","19/45 = 42.2%"]],tag:"warn",ev:"E9 / E10_CLAIM_PROVENANCE.md"},
+
+    // ---------------------------------------------------------------- 幕五 转折
+    {g:5,id:"P10",t:"在线一测，(c) 当场不成立",s:"每个 trial 重启应用、换种子，状态会变化。",
+     note:"232M 39/22/6% vs 8B 67/46/29%。如果停在这里，项目的核心命题就死了。<b>决定不辩解，先把原因查出来。</b>",
+     kv:[["232M","39/22/6%"],["8B@512","67/46/29%"],["(c)","不成立"]],tag:"bad",ev:"M3E_RESULTS.md · C12.1"},
+
+    {g:5,id:"P11",t:"归因第一步：它看到的字只有 3.3px",s:"同一份权重，只把输入裁到应用窗口。",
+     note:"数据、轮数、模型全不变，只换视野 → 75/75/25%。<b>问题不在参数，在输入。</b>这是整个项目的转折点。",
+     kv:[["在线","75/75/25%"],["对照","42/25/0%"]],tag:"warn",ev:"M3F_RESULTS.md"},
+
+    {g:5,id:"P12",t:"顺手否掉「真实 GUI 也能这么救」",s:"统计 QGIS 按录制裁剪到底能放大多少。",
+     note:"中位 1.17×，而 Tk 能裁出 2.56×。<b>同一条方法，在两种任务几何上一个成立、一个不成立</b>——这条边界后来变成了通用规则，也省掉了第四次无效训练。",
+     kv:[["中位","1.17×"],["需要","≥1.4×"]],tag:"bad",ev:"M3G_RESULTS.md · C13"},
+
+    {g:5,id:"P13",t:"归因第二步：它把「窗口在哪」背下来了",s:"训练时让裁剪框随机偏 ±120px。",
+     note:"把位置记忆打散之后：92/92/92% vs 67/46/29%，比值 1.38→3.17。<b>同一批种子、同一个模型，(c) 成立。</b>",
+     kv:[["在线","92/92/92%"],["比值","1.38→3.17"]],tag:"ok",ev:"M3H_RESULTS.md · C12.2"},
+
+    {g:5,id:"P14",t:"换第二批种子，再验一次",s:"第三批种子 + 第二个平移量，n=36。",
+     note:"92/94/94% vs 64/31/25%，比值 1.43→3.78；窗口整体移开 480/180px 仍然 11/12。<b>结论从「一次结果」变成「可重复」。</b>",
+     kv:[["学生","92/94/94%"],["比值","1.43→3.78"]],tag:"ok",ev:"M3I_RESULTS.md"},
+
+    // ---------------------------------------------------------------- 幕六 收口
+    {g:6,id:"P15",t:"把边界往外推一格，看它在哪断",s:"30 个易混标签、字号 9、270 对。",
+     note:"在线 42%，失败散开像随机。第一判断是「12–30 标签之间有硬边界」——<b>这个判断后来被自己的下一个实验推翻了。</b>",
+     kv:[["在线","42%"],["8B@512","0/12"]],tag:"warn",ev:"M3J_RESULTS.md"},
+
+    {g:6,id:"P16",t:"把数据加到 4 倍，边界自己往后退",s:"同 30 标签补到 810 / 1080 对。",
+     note:"75/54/67%（n=24）。<b>42% 是欠训，不是能力到顶</b>；30 标签在 H≤2 可用。能力描述从「标签数」改成「每标签多少对数据」。",
+     kv:[["在线","75/54/67%"],["结论","42% 是欠训"]],tag:"ok",ev:"M3K / M3L_RESULTS.md"},
+
+    {g:6,id:"P17",t:"最后一步：确认不是抽样运气",s:"同一个 seed 同时喂给 12 标签与 30 标签两档模型。",
+     note:"同布局 24/24 vs 18/24，30 标签侧算力还是 7.5×。<b>落差既不是数据也不是抽样，是任务本身的难度</b>。到这一步，能力带才算量清楚。",
+     kv:[["12 标签","24/24"],["30 标签","18/24"]],tag:"ok",ev:"M3O_DATA_PER_LABEL.md"}
   ];
 
   // 支路：从主轨分出去、然后熄掉的路线（dead）与仍然通着的支路（live）
   var BRANCHES = [
-    {from:3, dx:-150, dy:-30, label:"Florence 零样本 · 0/12", short:"0/12", tone:"dead",
-     title:"Florence-2-base 零样本",
-     verdict:"会读字，但没做过 UI 接地",
-     kv:[["留出","0/12"],["中位","1025px"],["对照","UGround 12/12"]],
-     why:"它的接地是在自然图像上学的（\"a dog\"、\"the red car\"），对界面里的文字按钮没有对应能力。裁剪到应用窗口也只到 349px。",
+    {from:3, dx:-160, dy:-40, label:"押注 · 零样本就够", short:"零样本 0/12", tone:"dead",
+     title:"押注「通用 VLM 零样本就够」",
+     verdict:"一天之内否掉：会读字 ≠ 会点它",
+     kv:[["押注","不训练，直接用"],["留出","0/12"],["代价","1 天"]],
+     why:"它的接地是在自然图像上学的（「a dog」「the red car」），界面里的文字按钮不在那套语言里。裁到窗口也只回到 349px。",
      ev:"M2N_RESULTS.md · M2O 裁剪复测"},
 
-    {from:5, dx:-196, dy: 36, label:"3×3 分块 · 0/192", short:"分块 0/192", tone:"dead",
-     title:"3×3 分块 + 选块",
-     verdict:"有效分辨率翻 3 倍，仍然 0",
-     kv:[["全量","0/192"],["给对块","284px 中位"],["block 选中率","未达标"]],
-     why:"两件事同时坏：选块靠生成分数的平均对数概率，不稳；块内定位本身也差。给正确答案的那一块，仍差 284px。",
+    {from:6, dx:-196, dy: 40, label:"押注 · 切块补分辨率", short:"分块 0/192", tone:"dead",
+     title:"押注「把图切 3×3，靠选块补分辨率」",
+     verdict:"有效分辨率翻了 3 倍，还是 0",
+     kv:[["全量","0/192"],["给对块","284px 中位"],["代价","3 天"]],
+     why:"两件事同时坏：选块靠生成分数的平均对数概率，不稳；块内定位本身也差。直接告诉它正确答案在哪一块，仍然差 284px。",
      ev:"M2V2_RESULTS.md"},
 
-    {from:6, dx:-196, dy:-44, label:"0.78B 全量 · 不可训", short:"不可训", tone:"dead",
-     title:"Florence-2-large（0.78B）全量微调",
-     verdict:"本机跑不完一个 epoch",
-     kv:[["单步",">4.9s"],["红线","90 分钟/次"],["冻结视觉塔","0.33s/步"]],
-     why:"全参数 + AdamW8bit 在 3060 12GB 上太慢；冻结视觉塔能跑完 6 epoch，但结果仍是 0/192，训练集都拟合不了。",
+    {from:7, dx:-196, dy:-46, label:"押注 · 换更大的 0.78B", short:"0.78B 不可训", tone:"dead",
+     title:"押注「换个更大的 0.78B 就能救」",
+     verdict:"本机跑不完一轮，跑完了也不对",
+     kv:[["全量单步",">4.9s"],["冻结视觉塔","0.33s/步"],["结果","0/192"]],
+     why:"12GB 装不下（fp32 AdamW 需 14.3GB），8-bit 优化器勉强装下但太慢；冻结视觉塔能跑完 6 轮，训练集都拟合不了。",
      ev:"M4A_RESULTS.md"},
 
-    {from:6, dx:-150, dy: 56, label:"1024 输入 · CUDA 崩", short:"CUDA 崩", tone:"dead",
-     title:"把输入放大到 1024",
-     verdict:"架构不允许",
+    {from:7, dx:-150, dy: 58, label:"押注 · 提高输入分辨率", short:"1024 崩", tone:"dead",
+     title:"押注「把输入放大到 1024」",
+     verdict:"架构不允许，不是训练选项",
      kv:[["默认","768×768"],["1024","device-side assert"]],
-     why:"Florence 的视觉塔是 DaViT + 固定的 48×48 可学习位置编码；1024 会产生 64×64 个位置，越界。⇒ 768 是结构，不是训练时的选择。",
+     why:"视觉塔是 DaViT + 固定 48×48 可学习位置编码，1024 会产生 64×64 个位置，越界。⇒ 想要更高有效分辨率，只能改「输入什么」（裁剪），不能改「输入多大」。",
      ev:"M4C_RESOLUTION_CEILING.md"},
 
-    {from:8, dx:-150, dy:-38, label:"混合路由 · AUROC 1.00", short:"AUROC 1.00", tone:"live",
-     title:"混合配置：快臂 + 拒答 + 慢臂",
-     verdict:"仍然通（已交付为 --route）",
+    {from:9, dx:-160, dy:-40, label:"押注 · 自动分域", short:"AUROC 1.00", tone:"live",
+     title:"押注「快慢两臂能自动分域」",
+     verdict:"仍然通，已交付为 --route",
      kv:[["AUROC","1.00"],["误拒","0%"],["误收","5.7%"]],
-     why:"10⁸ 学生自报的平均 token 对数概率在两个域上零重叠（Tk ≈ −0.28 / 真实 GUI ≈ −0.97），所以不需要人工指定应用。",
-     ev:"E4 / E6 / E7_RESULTS.md · CLAIMS C11"},
+     why:"10⁸ 学生自报的平均 token 对数概率在两个域上零重叠，所以不需要人工指定「这是哪个应用」。这是项目唯一直接变成产品的一项。",
+     ev:"E4 / E6 / E7_RESULTS.md · C11"},
 
-    {from:11, dx:-176, dy: 44, label:"QGIS 整区裁剪 · 1.17×", short:"1.17×", tone:"dead",
-     title:"真实 GUI 的整区裁剪",
-     verdict:"目标铺满整屏，裁不出分辨率",
-     kv:[["中位裁剪宽","2193 / 2560"],["放大","1.17×"],["需要","≥1.4×"]],
-     why:"Tk 能救，是因为窗口只占屏幕 14%（裁出 2.56×）；QGIS 的工具栏、面板、菜单分散在四边，按录制裁剪只能放大 1.17×。",
-     ev:"M3G_RESULTS.md · CLAIMS C13"},
+    {from:12, dx:-176, dy: 46, label:"押注 · 真实 GUI 靠裁剪救", short:"1.17×", tone:"dead",
+     title:"押注「真实 GUI 也能靠裁剪救」",
+     verdict:"结构性关闭：中位只能放大 1.17×",
+     kv:[["裁剪宽","2193 / 2560"],["需要","≥1.4×"],["代价","0 次训练"]],
+     why:"Tk 能救，是因为窗口只占屏幕 14%；QGIS 的工具栏、面板、菜单分散在四边，按录制裁剪几乎没有可裁的空白。这条押注没花训练预算就被算术否掉。",
+     ev:"M3G_RESULTS.md · C13"},
 
-    {from:13, dx:-168, dy: 48, label:"1080 对 · 75/54/67%", short:"75/54/67%", tone:"live",
-     title:"把 30 标签的数据加 4 倍",
+    {from:16, dx:-172, dy: 48, label:"押注 · 加数据扩标签", short:"75/54/67%", tone:"live",
+     title:"押注「加数据就能扩到 30 标签」",
      verdict:"仍然通：42% 是欠训",
-     kv:[["每标签","9 → 36 对"],["在线","75/54/67%"],["n","24/格"]],
-     why:"270 对时 42%，1080 对时 75%（H=1）。说明标签数不是硬边界，数据量才是——但标签数与字号仍混在一起，未解耦。",
+     kv:[["每标签","9 → 36 对"],["在线","75/54/67%"]],
+     why:"270 对时 42%，1080 对时 75/54/67%（n=24）。能力受每标签数据量支配，不是标签数有硬边界——这条修正直接改写了项目的「能力带」描述。",
      ev:"M3K / M3L_RESULTS.md · M3O_DATA_PER_LABEL.md"}
   ];
+
   var BR_GEO = [];
   var BR_HOT = -1;
   var FLOWS = [];          // animated dash trains (driven by rAF, not CSS, so they always move)
@@ -402,6 +501,7 @@
           '<span class="tag ' + st.tag + '">' + ({ok:"成立",warn:"部分",bad:"关闭"}[st.tag]) + '</span>' +
           '<h3>' + st.t + '</h3>' +
           '<p class="sub">' + st.s + '</p>' +
+          (st.note ? '<p class="note">' + st.note + '</p>' : '') +
           '<div class="kv">' + st.kv.map(function(pair,i){
               var cls = /(\+|≥|成立|12\/12|24\/24|1\.00|92|94|47\.8)/.test(pair[1]) ? "g" :
                         /(0\/|崩|关闭|不成立|瞎猜|9\/12|1\.17|4\.9)/.test(pair[1]) ? "r" :
