@@ -1,7 +1,7 @@
 {
- "version": 166,
- "updated": "2026-12-09T16:05:00",
- "last_run": "2026-12-09T16:05:00",
+ "version": 167,
+ "updated": "2026-12-09T17:05:00",
+ "last_run": "2026-12-09T17:05:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "30-label band is data-limited, not horizon-limited: with n=24 the 1080-pair student is 18/24, 13/24, 16/24 (75/54/67%) at H=1/2/4 - no systematic decay; earlier H=4=33% (810 pairs) and 58% (n=12) were small-sample noise",
@@ -829,6 +829,11 @@
    "date": "2026-12-09",
    "action": "Build and deploy the project intro page (training process)",
    "result": "live at /argus/ (200, md5 matched), roadmap cross-link + 18-stage fix deployed, no console errors"
+  },
+  {
+   "date": "2026-12-09",
+   "action": "Put an entry button to the intro page on the crlkcloud.cyou apex",
+   "result": "hero button + nav item + footer link added; backup kept; live 200, styles applied, click navigates to /argus/"
   }
  ],
  "blockers": [
@@ -1010,6 +1015,7 @@
   "maint9": "ROADMAP P17 added (layout-controlled control); state timestamps re-synced to real clock",
   "viz_effect": "the effect itself moved into SVG: gaussian bloom + 4 animated dash trains + node halos + branch pulse; canvas is now optional (dialed back), reduced-motion slows instead of removing; redeployed and verified with canvas force-hidden",
   "viz_flow": "CSS stroke-dashoffset animation did not animate on the other machine; flow is now driven by rAF: 4 dash trains advance stroke-dashoffset + 3 comet heads move via getPointAtLength (measurable: 291/177/424 px per second with canvas force-hidden)",
-  "viz_intro": "intro page deployed at https://crlkcloud.cyou/argus/ (single file, no CDN): 7 sections, rAF-driven hero rail + 20-epoch ring, loss chart, parser-bug story, crop/jitter results, 4 closed routes; cross-linked with /roadmap-light/ (stage count corrected 17 -> 18, P0-P17)"
+  "viz_intro": "intro page deployed at https://crlkcloud.cyou/argus/ (single file, no CDN): 7 sections, rAF-driven hero rail + 20-epoch ring, loss chart, parser-bug story, crop/jitter results, 4 closed routes; cross-linked with /roadmap-light/ (stage count corrected 17 -> 18, P0-P17)",
+  "apex_button": "crlkcloud.cyou apex (Mio-TaskHub landing) now links to /argus/: nav item 'MioArgus', blue-tinted hero button 'MioArgus 训练笔记 →' (.btn-r), footer link. Server backup: /data/wwwroot/landing/index.html.bak-20261209 (28479B). Live md5 4142ab2e..., no horizontal overflow at 390/768/1000."
  }
 }
