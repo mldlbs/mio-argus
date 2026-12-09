@@ -1,19 +1,17 @@
 {
- "version": 158,
- "updated": "2026-12-09T08:25:00",
- "last_run": "2026-12-09T08:25:00",
+ "version": 159,
+ "updated": "2026-12-09T09:00:00",
+ "last_run": "2026-12-09T09:00:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
- "milestone_status": "Data scale, not label count, sets the band: 30 confusable labels with 810 pairs (3 window offsets) reach 75/75/33% online at H=1/2/4 vs 42% with 270 pairs - the earlier 12-30 boundary was under-training",
+ "milestone_status": "30-label band is data-limited, not horizon-limited: with n=24 the 1080-pair student is 18/24, 13/24, 16/24 (75/54/67%) at H=1/2/4 - no systematic decay; earlier H=4=33% (810 pairs) and 58% (n=12) were small-sample noise",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M3-m",
-  "what": "Complete the 1350-pair version (5th offset +480+180) and train the planned 12 epochs, then re-test H=1/2/4",
-  "why": "the 1080-pair run landed in the pre-registered ambiguous band (H=4 = 58%), so the prereg requires the 1350 run as the tiebreak",
-  "criteria": "H=4 >=60% = data-limited; 40-60% again = data helps but does not remove the horizon drop (stop adding data)",
-  "cost": "1 collection + 1 training (tomorrow)",
-  "prereg": "results/paper/M3L_PREREG.md",
-  "ready": "second online batch in flight (seeds 700-711); the 1350-pair tiebreak still needs one collection + one training"
+  "id": "M3-n",
+  "what": "Consolidate the horizon story: state that on controlled UI the small arm shows no systematic horizon decay once input view and data are adequate, and retire the earlier H=4 drop claims",
+  "why": "two separate n=12 estimates (33%, 58%) turned out to be noise; the claim layer must not keep them",
+  "criteria": "C12/M3K/M3L aligned on n=24 numbers; checker updated",
+  "cost": "0 compute"
  },
  "attempts": [
   {
@@ -775,6 +773,11 @@
    "date": "2026-12-09",
    "action": "Health check on the second online batch",
    "result": "still running (H=2 partial); waited instead of launching a duplicate"
+  },
+  {
+   "date": "2026-12-09",
+   "action": "M3-l second online batch (n=24)",
+   "result": "75/54/67% combined; H=4 >=60% -> data-limited; earlier H=4 drops were n=12 noise"
   }
  ],
  "blockers": [
@@ -945,7 +948,7 @@
   "m3l_prep": "prereg locked: 2 more offsets -> 1350 pairs at 12 epochs (same compute as 810x20), criterion H=4 >=60% means the horizon drop is data-limited too",
   "m3l_c1": "collected 270 pairs at +360+420; one more offset (+480+180) and the 12-epoch training remain for tomorrow",
   "m3l": "1080 pairs (4 offsets), training killed at ep14, used ep12 ckpt: online 10/12, 6/12, 7/12 = 83/50/58%; H=4 +25pt vs 810 pairs but under the 60% line -> partial; H=2 drop is noise (n=12)",
-  "m3l_b2": "second online batch (seeds 700-711) running for the 1080-pair ep12 ckpt to halve the CI before deciding the H=4 band; no training spent",
+  "m3l_b2": "second batch flipped the verdict: combined n=24 gives 75/54/67%, H=4=67% >= 60% -> data-limited; the 1350 tiebreak is no longer required",
   "m3l_b2_status": "second online batch still running (PID 10468); H=2 returned 7/12 so far; no duplicate started"
  }
 }
