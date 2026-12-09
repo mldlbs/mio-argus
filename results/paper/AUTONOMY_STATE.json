@@ -1,7 +1,7 @@
 {
- "version": 182,
- "updated": "2026-12-10T06:19:25",
- "last_run": "2026-12-10T06:19:25",
+ "version": 183,
+ "updated": "2026-12-10T07:20:11",
+ "last_run": "2026-12-10T07:20:11",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "30-label band quantified with 3 fixed seeds: H=1 64% (range 8pt), H=2/H=4 31% (16pt). Unseeded runs swing H=4 between 8% and 58%, so only seeded means are quotable. Contrast with 12 labels: 92-100% stable -> the label-count gap is real and stable",
@@ -903,6 +903,11 @@
    "date": "2026-12-10",
    "action": "E15 fold the variance result into claims/status",
    "result": "C13 + status row 7 + roadmap row updated; single-run numbers marked superseded"
+  },
+  {
+   "date": "2026-12-10",
+   "action": "Per-label + misclick-destination analysis of the 3-seed runs",
+   "result": "prefix-split pattern visible (Paste vs Paste As); failures are mixed confusion/precision/jumps"
   }
  ],
  "blockers": [
@@ -1098,6 +1103,7 @@
   "m3q_s1": "seed 1 done: offline ep15 71.7%, online 58/25/25% (H=1/2/4); with the two earlier unseeded runs the H=4 range is already 8-67% (>30pt threshold)",
   "m3q_s2": "seed 2 done: offline 71.7%@ep15, online 67/42/25%; with seed 1 and two unseeded runs, H=1 range 58-83 (25pt), H=4 range 8-67 (59pt)",
   "m3q": "3 seeds: H=1 7/8/8, H=2 3/5/3, H=4 3/3/5 -> mean 64/31/31 with ranges 8/16/16pt; unseeded history had H=4 at 8% and 58%",
-  "e15": "CLAIMS C13 now carries the 3-seed numbers (64/31/31, ranges 8/16/16pt) and marks the single-run 75/54/67 as void; PROJECT_STATUS row 7 and ROADMAP band row updated; checker guards 64%"
+  "e15": "CLAIMS C13 now carries the 3-seed numbers (64/31/31, ranges 8/16/16pt) and marks the single-run 75/54/67 as void; PROJECT_STATUS row 7 and ROADMAP band row updated; checker guards 64%",
+  "m3q_labels": "per-label over 3 seeds (36 clicks, 64%): Paste 6/6 and Copy Path 3/3 succeed while Paste As/Paste Special/New are 0/3 -> prefix-split failure pattern; 9 misses map to a mix of prefix-siblings, near-misses and far jumps (n too small for ratios)"
  }
 }

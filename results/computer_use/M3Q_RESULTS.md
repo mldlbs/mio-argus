@@ -49,8 +49,29 @@ H=2/H=4 落在 15–30pt 档，报均值 ± 极差。
 2. 只有 9 个布局（×4 个窗口位置），布局多样性没变；
 3. `--seed` 固定了 torch/numpy/random；数据顺序仍由 Python 迭代决定，未用 DataLoader 的 worker 种子。
 
-## 5. 这条给项目的方法学
+## 4.1 追加：36 次点击按标签拆开（三颗种子的 H=1）
 
+| 标签 | 命中 | 标签 | 命中 |
+|---|---|---|---|
+| Paste | **6/6** | Copy Path | 3/3 |
+| New Tab / New Window / Close | 3/3 | Save Copy / Copy As | 2/3 |
+| Open Recent | 1/3 | **Paste As / Paste Special / New** | **0/3** |
+
+命中呈现"**同前缀分裂**"的迹象：`Paste` 全中，但 `Paste As`、`Paste Special` 全灭；
+`New Tab`、`New Window` 全中，但 `New` 全灭。
+
+把 9 次失败点击映射回该 seed 的按钮布局（重建布局，不截图）：
+
+| 目标 → 最近按钮 | 次数 |
+|---|---|
+| Paste As → Paste / Paste Link | 2 |
+| Paste As → **Paste As 自己附近** | 1（落点对但没进框 ⇒ 精度失败） |
+| Save All → Find；Paste → Find Next；New File → Replace All | 3（完全跑偏） |
+
+⇒ **失败是混合的**：一部分是同前缀混淆（Paste As 打到 Paste），一部分是精度不够（落点在目标附近但不进框），
+还有一部分直接跑到别的区域。n=9，**不足以给出比例**，只作为失败形态的记录。
+
+## 5. 这条给项目的方法学
 > 在这类小数据微调里，**"单次训练结果"不是证据**：同一配置的 H=4 可以从 8% 到 58%。
 > 报数必须写"n 个训练种子 + 均值 + 极差"，否则任何单点数字都会被下一个种子推翻。
 
