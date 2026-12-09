@@ -132,6 +132,16 @@ def append_facts(ledger, checks):
                                 "date": time.strftime("%Y-%m-%d %H:%M")})
         known.add(sig)
         added += 1
+    if added == 0:
+        # 健康的一天也要留痕，否则"没有问题"会把账本拖到过期而误报 FAIL
+        day = time.strftime("%Y-%m-%d")
+        fact = f"audit clean {day}"
+        sig = hashlib.sha1(fact.encode("utf-8")).hexdigest()[:16]
+        if sig not in known:
+            ledger["facts"].append({"id": f"f{len(ledger['facts'])+1:04d}", "sig": sig,
+                                    "check": "audit_clean", "fact": fact, "ts": time.time(),
+                                    "date": time.strftime("%Y-%m-%d %H:%M")})
+            added = 1
     return added
 
 
