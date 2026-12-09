@@ -1,7 +1,7 @@
 {
- "version": 161,
- "updated": "2026-12-09T10:30:00",
- "last_run": "2026-12-09T10:30:00",
+ "version": 162,
+ "updated": "2026-12-09T11:30:00",
+ "last_run": "2026-12-09T11:30:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "30-label band is data-limited, not horizon-limited: with n=24 the 1080-pair student is 18/24, 13/24, 16/24 (75/54/67%) at H=1/2/4 - no systematic decay; earlier H=4=33% (810 pairs) and 58% (n=12) were small-sample noise",
@@ -12,7 +12,8 @@
   "why": "the band statement currently mixes two factors; one decoupling run makes it a single-variable claim",
   "criteria": "which factor drives the drop: if 12 labels at font 9 stays >=85%, count drives it; if it drops to ~70%, font does",
   "cost": "1 collection + 1 training (tomorrow)",
-  "prereg": "results/paper/M3P_PREREG.md"
+  "prereg": "results/paper/M3P_PREREG.md",
+  "ready": "collect 9 layouts x 12 at font 9, train 20 ep with crop+jitter, online H=1 (seeds 800-811)"
  },
  "attempts": [
   {
@@ -789,6 +790,11 @@
    "date": "2026-12-09",
    "action": "M3-o data-per-label analysis (no new inference)",
    "result": "30 labels with 4x pairs/label still 17-27pt lower; count and font size remain confounded"
+  },
+  {
+   "date": "2026-12-09",
+   "action": "M3-p prep (prereg + font-9 layout smoke)",
+   "result": "12 buttons fit at font 9; collection/training queued for tomorrow"
   }
  ],
  "blockers": [
@@ -962,6 +968,7 @@
   "m3l_b2": "second batch flipped the verdict: combined n=24 gives 75/54/67%, H=4=67% >= 60% -> data-limited; the 1350 tiebreak is no longer required",
   "m3l_b2_status": "second online batch still running (PID 10468); H=2 returned 7/12 so far; no duplicate started",
   "m3n": "C12.3 gains the n=24 30-label result (75/54/67, no systematic decay); M3K gets a correction note that its 33% was n=12 noise; ROADMAP capability row updated",
-  "m3o": "data-per-label does not explain the band: 30 labels had 4x the pairs per label yet trails 12 labels by 17-27pt; label count and font size (11 vs 9) are confounded and not yet separated"
+  "m3o": "data-per-label does not explain the band: 30 labels had 4x the pairs per label yet trails 12 labels by 17-27pt; label count and font size (11 vs 9) are confounded and not yet separated",
+  "m3p_prep": "prereg locked; no code change needed (app already supports --labelset confusable --font 9); smoke shows 12 buttons inside the window at font 9"
  }
 }
