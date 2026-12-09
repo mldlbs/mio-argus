@@ -25,7 +25,7 @@
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  canvas#flow{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  canvas#flow{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0}
   .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px}
 
   /* ---------- hero ---------- */
@@ -131,6 +131,44 @@
   }
   .lessons b{color:#e2f0ff}
 
+  .bscrim{position:fixed;inset:0;z-index:8;background:rgba(3,5,9,.55);backdrop-filter:blur(1.5px);
+    opacity:0;visibility:hidden;transition:opacity .18s ease}
+  .bscrim.on{opacity:1;visibility:visible}
+
+  .bcard{
+    position:fixed;z-index:9;width:330px;visibility:hidden;
+    border:1px solid rgba(255,140,130,.28);border-radius:13px;padding:16px 18px 14px;
+    background:linear-gradient(180deg,rgba(26,14,16,.97),rgba(14,10,14,.98));
+    box-shadow:0 24px 70px -20px rgba(255,80,70,.35),0 0 0 1px rgba(255,150,140,.08);
+    backdrop-filter:blur(8px);
+  }
+  .bcard.live{
+    border-color:rgba(120,190,255,.34);
+    background:linear-gradient(180deg,rgba(10,20,34,.97),rgba(8,13,22,.98));
+    box-shadow:0 24px 70px -20px rgba(60,140,255,.45),0 0 0 1px rgba(120,190,255,.10);
+  }
+  .bhead{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+  .bdot{width:7px;height:7px;border-radius:50%;background:#b4514b;box-shadow:0 0 10px rgba(220,90,80,.8)}
+  .bdot.on{background:#7fd1ff;box-shadow:0 0 12px rgba(110,190,255,.9)}
+  .bstate{font:10px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#c08a86}
+  .bcard.live .bstate{color:#8fc2e6}
+  .bx{margin-left:auto;background:none;border:0;color:#8d7a7a;font-size:17px;line-height:1;cursor:pointer;padding:0 2px}
+  .bx:hover{color:#fff}
+  .bcard h4{margin:0 0 6px;font-size:16px;color:#ffe9e6;letter-spacing:-.01em}
+  .bcard.live h4{color:#e6f3ff}
+  .bverdict{margin:0 0 11px;font-size:13.5px;color:#d3a9a5}
+  .bcard.live .bverdict{color:#a9c6de}
+  .bkv{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+  .bkv span{font:11px/1 ui-monospace,Menlo,monospace;color:#b09a97;border:1px solid rgba(255,150,140,.16);
+    border-radius:6px;padding:5px 7px;background:rgba(30,16,18,.7)}
+  .bkv b{color:#ffd9d3;font-weight:700}
+  .bcard.live .bkv span{color:#9fb4cc;border-color:rgba(140,180,230,.18);background:rgba(12,22,36,.7)}
+  .bcard.live .bkv b{color:#eaf5ff}
+  .bwhy{margin:0 0 10px;font-size:13px;line-height:1.6;color:#c6b3b0}
+  .bcard.live .bwhy{color:#a8bdd4}
+  .bev{font:10.5px/1.5 ui-monospace,Menlo,monospace;color:#7d6a68}
+  .bcard.live .bev{color:#63758c}
+
   .grain{
     position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' /></filter><rect width='160' height='160' filter='url(%23n)' opacity='.55'/></svg>");
@@ -178,7 +216,7 @@
   </header>
 
   <section id="timeline">
-    <div class="sec-head"><h2>时间轴</h2><span class="rule"></span><span class="range">主线 P0 — P16 · 左侧虚线为被关闭/仍通的支路</span></div>
+    <div class="sec-head"><h2>时间轴</h2><span class="rule"></span><span class="range">主线 P0 — P16 · 点左侧虚线支路，看它为什么被关掉</span></div>
 
     <div class="sec-head"><h2>起点</h2><span class="rule"></span><span class="range">11-19 → 12-04</span></div>
     <div id="g1"></div>
@@ -264,16 +302,59 @@
     {g:3,id:"P16",t:"数据量",s:"同 30 标签补到 1080 对（4 个窗口位置）",kv:[["在线","75/54/67%（n=24）"],["结论","42% 是欠训"]],tag:"ok",ev:"M3K / M3L_RESULTS.md"}
   ];
 
-  // 支路：从主轨分出去、然后熄掉的路线（dead）与一条仍然通着的支路（live）
+  // 支路：从主轨分出去、然后熄掉的路线（dead）与仍然通着的支路（live）
   var BRANCHES = [
-    {from:3,  dx:-150, dy:-30, label:"Florence 零样本 · 0/12", short:"0/12",     tone:"dead"},
-    {from:5,  dx:-196, dy: 36, label:"3×3 分块 · 0/192",       short:"分块 0/192", tone:"dead"},
-    {from:6,  dx:-196, dy:-44, label:"0.78B 全量 · 不可训",     short:"不可训",    tone:"dead"},
-    {from:6,  dx:-150, dy: 56, label:"1024 输入 · CUDA 崩",     short:"CUDA 崩",   tone:"dead"},
-    {from:8,  dx:-150, dy:-38, label:"混合路由 · AUROC 1.00",   short:"AUROC 1.00", tone:"live"},
-    {from:11, dx:-176, dy: 44, label:"QGIS 整区裁剪 · 1.17×",   short:"1.17×",     tone:"dead"},
-    {from:13, dx:-168, dy: 48, label:"1080 对 · 75/54/67%",     short:"75/54/67%", tone:"live"}
+    {from:3, dx:-150, dy:-30, label:"Florence 零样本 · 0/12", short:"0/12", tone:"dead",
+     title:"Florence-2-base 零样本",
+     verdict:"会读字，但没做过 UI 接地",
+     kv:[["留出","0/12"],["中位","1025px"],["对照","UGround 12/12"]],
+     why:"它的接地是在自然图像上学的（\"a dog\"、\"the red car\"），对界面里的文字按钮没有对应能力。裁剪到应用窗口也只到 349px。",
+     ev:"M2N_RESULTS.md · M2O 裁剪复测"},
+
+    {from:5, dx:-196, dy: 36, label:"3×3 分块 · 0/192", short:"分块 0/192", tone:"dead",
+     title:"3×3 分块 + 选块",
+     verdict:"有效分辨率翻 3 倍，仍然 0",
+     kv:[["全量","0/192"],["给对块","284px 中位"],["block 选中率","未达标"]],
+     why:"两件事同时坏：选块靠生成分数的平均对数概率，不稳；块内定位本身也差。给正确答案的那一块，仍差 284px。",
+     ev:"M2V2_RESULTS.md"},
+
+    {from:6, dx:-196, dy:-44, label:"0.78B 全量 · 不可训", short:"不可训", tone:"dead",
+     title:"Florence-2-large（0.78B）全量微调",
+     verdict:"本机跑不完一个 epoch",
+     kv:[["单步",">4.9s"],["红线","90 分钟/次"],["冻结视觉塔","0.33s/步"]],
+     why:"全参数 + AdamW8bit 在 3060 12GB 上太慢；冻结视觉塔能跑完 6 epoch，但结果仍是 0/192，训练集都拟合不了。",
+     ev:"M4A_RESULTS.md"},
+
+    {from:6, dx:-150, dy: 56, label:"1024 输入 · CUDA 崩", short:"CUDA 崩", tone:"dead",
+     title:"把输入放大到 1024",
+     verdict:"架构不允许",
+     kv:[["默认","768×768"],["1024","device-side assert"]],
+     why:"Florence 的视觉塔是 DaViT + 固定的 48×48 可学习位置编码；1024 会产生 64×64 个位置，越界。⇒ 768 是结构，不是训练时的选择。",
+     ev:"M4C_RESOLUTION_CEILING.md"},
+
+    {from:8, dx:-150, dy:-38, label:"混合路由 · AUROC 1.00", short:"AUROC 1.00", tone:"live",
+     title:"混合配置：快臂 + 拒答 + 慢臂",
+     verdict:"仍然通（已交付为 --route）",
+     kv:[["AUROC","1.00"],["误拒","0%"],["误收","5.7%"]],
+     why:"10⁸ 学生自报的平均 token 对数概率在两个域上零重叠（Tk ≈ −0.28 / 真实 GUI ≈ −0.97），所以不需要人工指定应用。",
+     ev:"E4 / E6 / E7_RESULTS.md · CLAIMS C11"},
+
+    {from:11, dx:-176, dy: 44, label:"QGIS 整区裁剪 · 1.17×", short:"1.17×", tone:"dead",
+     title:"真实 GUI 的整区裁剪",
+     verdict:"目标铺满整屏，裁不出分辨率",
+     kv:[["中位裁剪宽","2193 / 2560"],["放大","1.17×"],["需要","≥1.4×"]],
+     why:"Tk 能救，是因为窗口只占屏幕 14%（裁出 2.56×）；QGIS 的工具栏、面板、菜单分散在四边，按录制裁剪只能放大 1.17×。",
+     ev:"M3G_RESULTS.md · CLAIMS C13"},
+
+    {from:13, dx:-168, dy: 48, label:"1080 对 · 75/54/67%", short:"75/54/67%", tone:"live",
+     title:"把 30 标签的数据加 4 倍",
+     verdict:"仍然通：42% 是欠训",
+     kv:[["每标签","9 → 36 对"],["在线","75/54/67%"],["n","24/格"]],
+     why:"270 对时 42%，1080 对时 75%（H=1）。说明标签数不是硬边界，数据量才是——但标签数与字号仍混在一起，未解耦。",
+     ev:"M3K / M3L_RESULTS.md · M3O_DATA_PER_LABEL.md"}
   ];
+  var BR_GEO = [];
+  var BR_HOT = -1;
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var canvas = document.getElementById("flow");
@@ -576,14 +657,18 @@
       var x1 = x0 + b.dx * shrink;
       var y1 = y0 + b.dy * shrink;
       var live = b.tone === "live";
+      var hotB = (BR_HOT === i);
+      BR_GEO[i] = { x0:x0, y0:y0, x1:x1, y1:y1 };
 
       // the stem: dashes fading toward the dead end
       var segs = 22;
       ctx.setLineDash([5, 5]);
       ctx.lineDashOffset = live ? (now/26 % 10) : 0;
       ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1);
-      ctx.strokeStyle = live ? "rgba(120,200,255,.45)" : "rgba(190,90,90,.30)";
-      ctx.lineWidth = 1.1;
+      ctx.strokeStyle = hotB
+        ? (live ? "rgba(190,235,255,.95)" : "rgba(255,160,150,.92)")
+        : (live ? "rgba(120,200,255,.45)" : "rgba(190,90,90,.30)");
+      ctx.lineWidth = hotB ? 1.9 : 1.1;
       ctx.stroke();
       ctx.setLineDash([]);
 
@@ -614,8 +699,10 @@
 
       ctx.font = "10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = live ? "rgba(140,190,235,.62)" : "rgba(170,110,110,.55)";
-      var txt = (n.x > 260 || !b.short) ? b.label : b.short;
+      ctx.fillStyle = hotB
+        ? (live ? "rgba(210,240,255,.95)" : "rgba(255,190,180,.92)")
+        : (live ? "rgba(140,190,235,.62)" : "rgba(170,110,110,.55)");
+      var txt = hotB ? b.label : ((n.x > 260 || !b.short) ? b.label : b.short);
       var tw = ctx.measureText(txt).width;
       if (x1 + 8 + tw < n.x - 8){
         ctx.textAlign = "left";
@@ -691,6 +778,75 @@
     requestAnimationFrame(tick);
   }
 
+  function distToSeg(px,py,x0,y0,x1,y1){
+    var dx = x1-x0, dy = y1-y0;
+    var L2 = dx*dx + dy*dy || 1;
+    var t = Math.max(0, Math.min(1, ((px-x0)*dx + (py-y0)*dy)/L2));
+    var qx = x0 + dx*t, qy = y0 + dy*t;
+    return Math.hypot(px-qx, py-qy);
+  }
+
+  function pickBranch(mx,my){
+    var best = -1, bestD = 12;
+    for (var i=0;i<BR_GEO.length;i++){
+      var g = BR_GEO[i]; if (!g) continue;
+      var d = distToSeg(mx,my,g.x0,g.y0,g.x1,g.y1);
+      if (d < bestD){ bestD = d; best = i; }
+    }
+    return best;
+  }
+
+  function scrim(){
+    var el = document.getElementById("bscrim");
+    if (!el){
+      el = document.createElement("div");
+      el.id = "bscrim";
+      el.className = "bscrim";
+      el.addEventListener("click", function(){ closeBranchCard(); });
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+
+  function branchCard(index, clientX, clientY){
+    var b = BRANCHES[index];
+    var el = document.getElementById("bcard");
+    if (!el){
+      el = document.createElement("div");
+      el.id = "bcard";
+      document.body.appendChild(el);
+    }
+    var live = b.tone === "live";
+    el.className = "bcard" + (live ? " live" : "");
+    el.innerHTML =
+      '<div class="bhead"><span class="bdot' + (live ? " on" : "") + '"></span>' +
+      '<span class="bstate">' + (live ? "支路 · 仍通" : "支路 · 已熄灭") + '</span>' +
+      '<button class="bx" aria-label="关闭">×</button></div>' +
+      '<h4>' + b.title + '</h4>' +
+      '<p class="bverdict">' + b.verdict + '</p>' +
+      '<div class="bkv">' + b.kv.map(function(p){ return '<span>' + p[0] + ' <b>' + p[1] + '</b></span>'; }).join('') + '</div>' +
+      '<p class="bwhy">' + b.why + '</p>' +
+      '<div class="bev">' + b.ev + '</div>';
+    el.style.visibility = "hidden";
+    el.style.left = "0px"; el.style.top = "0px";
+    var w = el.offsetWidth, h = el.offsetHeight;
+    var x = clientX + 16, y = clientY - h*0.62;
+    if (x + w > window.innerWidth - 12) x = clientX - w - 16;
+    if (x < 12) x = 12;
+    y = Math.max(12, Math.min(window.innerHeight - h - 12, y));
+    el.style.left = x + "px"; el.style.top = y + "px";
+    el.style.visibility = "visible";
+    el.querySelector(".bx").onclick = function(e){ e.stopPropagation(); closeBranchCard(); };
+    scrim().classList.add("on");
+  }
+
+  function closeBranchCard(){
+    var el = document.getElementById("bcard");
+    if (el) el.style.visibility = "hidden";
+    var sc = document.getElementById("bscrim");
+    if (sc) sc.classList.remove("on");
+  }
+
   function onScroll(){
     var pb = document.getElementById("pbar");
     if (pb){
@@ -718,6 +874,22 @@
     if (!reduced) requestAnimationFrame(function(t){ lastT = t; tick(t); });
     else tick(0);
     window.addEventListener("scroll", onScroll, { passive:true });
+
+    canvas.addEventListener("mousemove", function(e){
+      var mx = e.clientX + window.scrollX, my = e.clientY + window.scrollY;
+      var hit = pickBranch(mx,my);
+      if (hit !== BR_HOT){ BR_HOT = hit; canvas.style.cursor = hit >= 0 ? "pointer" : "default"; }
+    });
+    canvas.addEventListener("mouseleave", function(){ BR_HOT = -1; canvas.style.cursor = "default"; });
+    canvas.addEventListener("click", function(e){
+      var mx = e.clientX + window.scrollX, my = e.clientY + window.scrollY;
+      var hit = pickBranch(mx,my);
+      if (hit >= 0) branchCard(hit, e.clientX, e.clientY);
+      else closeBranchCard();
+    });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeBranchCard(); });
+    window.addEventListener("wheel", closeBranchCard, { passive:true });
+    window.addEventListener("touchmove", closeBranchCard, { passive:true });
     window.addEventListener("resize", function(){ clearTimeout(window.__rz); window.__rz = setTimeout(function(){ measure(); markHot(); }, 120); });
     setTimeout(function(){ measure(); onScroll(); }, 60);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ measure(); });
