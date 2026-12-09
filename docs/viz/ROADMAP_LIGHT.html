@@ -173,11 +173,12 @@
       <div class="chip ok">(b) 成本 <b>1/11</b></div>
       <div class="chip ok">(c) 步长 <b>1.43→3.78</b></div>
       <div class="chip bad">真实 GUI <b>结构性关闭</b></div>
+      <div class="chip"><b>7</b> 条支路（5 熄 / 2 通）</div>
     </div>
   </header>
 
   <section id="timeline">
-    <div class="sec-head"><h2>时间轴</h2><span class="rule"></span><span class="range">P0 — P16</span></div>
+    <div class="sec-head"><h2>时间轴</h2><span class="rule"></span><span class="range">主线 P0 — P16 · 左侧虚线为被关闭/仍通的支路</span></div>
 
     <div class="sec-head"><h2>起点</h2><span class="rule"></span><span class="range">11-19 → 12-04</span></div>
     <div id="g1"></div>
@@ -261,6 +262,17 @@
     {g:3,id:"P14",t:"巩固",s:"第三批种子 + 第二个平移量（n=36）",kv:[["学生","92/94/94%"],["比值","1.43→3.78"]],tag:"ok",ev:"M3I_RESULTS.md"},
     {g:3,id:"P15",t:"能力边界",s:"30 个易混标签、字体 9、270 对",kv:[["在线","42%"],["8B@512","0/12"]],tag:"warn",ev:"M3J_RESULTS.md"},
     {g:3,id:"P16",t:"数据量",s:"同 30 标签补到 1080 对（4 个窗口位置）",kv:[["在线","75/54/67%（n=24）"],["结论","42% 是欠训"]],tag:"ok",ev:"M3K / M3L_RESULTS.md"}
+  ];
+
+  // 支路：从主轨分出去、然后熄掉的路线（dead）与一条仍然通着的支路（live）
+  var BRANCHES = [
+    {from:3,  dx:-150, dy:-30, label:"Florence 零样本 · 0/12", short:"0/12",     tone:"dead"},
+    {from:5,  dx:-196, dy: 36, label:"3×3 分块 · 0/192",       short:"分块 0/192", tone:"dead"},
+    {from:6,  dx:-196, dy:-44, label:"0.78B 全量 · 不可训",     short:"不可训",    tone:"dead"},
+    {from:6,  dx:-150, dy: 56, label:"1024 输入 · CUDA 崩",     short:"CUDA 崩",   tone:"dead"},
+    {from:8,  dx:-150, dy:-38, label:"混合路由 · AUROC 1.00",   short:"AUROC 1.00", tone:"live"},
+    {from:11, dx:-176, dy: 44, label:"QGIS 整区裁剪 · 1.17×",   short:"1.17×",     tone:"dead"},
+    {from:13, dx:-168, dy: 48, label:"1080 对 · 75/54/67%",     short:"75/54/67%", tone:"live"}
   ];
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -548,6 +560,74 @@
     ctx.restore();
   }
 
+  function drawBranches(now){
+    if (!nodes.length) return;
+    ctx.save();
+    ctx.lineCap = "round";
+    for (var i=0;i<BRANCHES.length;i++){
+      var b = BRANCHES[i];
+      var n = nodes[b.from];
+      if (!n) continue;
+      var x0 = n.x - 12, y0 = n.y;
+      // keep the branch inside the viewport: shrink it when the gutter is narrow
+      var avail = Math.max(30, n.x - 26);
+      var want = Math.abs(b.dx);
+      var shrink = Math.min(1, (avail * 0.82) / want);
+      var x1 = x0 + b.dx * shrink;
+      var y1 = y0 + b.dy * shrink;
+      var live = b.tone === "live";
+
+      // the stem: dashes fading toward the dead end
+      var segs = 22;
+      ctx.setLineDash([5, 5]);
+      ctx.lineDashOffset = live ? (now/26 % 10) : 0;
+      ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1);
+      ctx.strokeStyle = live ? "rgba(120,200,255,.45)" : "rgba(190,90,90,.30)";
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // travelling pulse that dies at the end (dead) / reaches it (live)
+      var period = 3600;
+      var ph = ((now + i*520) % period) / period;
+      if (ph < 0.7){
+        var f = ph/0.7;
+        var px = x0 + (x1-x0)*f, py = y0 + (y1-y0)*f;
+        var r = live ? 7 : 5;
+        var g = ctx.createRadialGradient(px,py,0,px,py,r);
+        if (live){
+          g.addColorStop(0,"rgba(225,244,255,.9)");
+          g.addColorStop(1,"rgba(110,180,255,0)");
+        } else {
+          g.addColorStop(0,"rgba(255,180,170,"+(0.75*(1-f))+")");
+          g.addColorStop(1,"rgba(200,70,70,0)");
+        }
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(px,py,r,0,Math.PI*2); ctx.fill();
+      }
+
+      // terminal mark + label
+      ctx.beginPath();
+      ctx.arc(x1, y1, live ? 3.4 : 2.6, 0, Math.PI*2);
+      ctx.fillStyle = live ? "rgba(150,215,255,.85)" : "rgba(200,100,100,.55)";
+      ctx.fill();
+
+      ctx.font = "10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = live ? "rgba(140,190,235,.62)" : "rgba(170,110,110,.55)";
+      var txt = (n.x > 260 || !b.short) ? b.label : b.short;
+      var tw = ctx.measureText(txt).width;
+      if (x1 + 8 + tw < n.x - 8){
+        ctx.textAlign = "left";
+        ctx.fillText(txt, x1 + 8, y1);
+      } else if (x1 - 8 - tw > 4){
+        ctx.textAlign = "right";
+        ctx.fillText(txt, x1 - 8, y1);
+      }
+    }
+    ctx.restore();
+  }
+
   function drawFlashes(now){
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
@@ -590,6 +670,7 @@
     var dt = Math.min(0.05, (now - lastT)/1000 || 0.016);
     lastT = now;
     ctx.clearRect(0,0,W,H);
+    drawBranches(now);
     drawRail();
     if (!reduced){
       headS += (targetS - headS) * Math.min(1, dt*3.2);
