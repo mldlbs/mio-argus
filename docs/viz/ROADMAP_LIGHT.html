@@ -369,6 +369,9 @@
   ];
   var BR_GEO = [];
   var BR_HOT = -1;
+  var FLOWS = [];          // animated dash trains (driven by rAF, not CSS, so they always move)
+  var COMETS = [];         // bright heads travelling along the rail (SVG, driven by rAF)
+  var RAIL_METER = null, RAIL_LEN = 1;
 
   // 静态模式：系统「减少动态效果」或显式 ?static=1（排查用）
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
@@ -539,13 +542,14 @@
       }));
     }
 
-    // flowing light trains: dashes animated along the very same path (pure SVG/CSS, no canvas)
-    var total = d ? (path.total || 1) : 1;
+    // flowing light trains: dashes driven by rAF so they move even where CSS animation is off
+    FLOWS.length = 0;
+    var total = path.total || 1;
     var flows = [
-      { c: "#dff0ff", w: 2.0, o: 0.95, dash: "170 1200", dur: 7.5 },
-      { c: "#8fd0ff", w: 4.2, o: 0.55, dash: "90 1500",  dur: 11 },
-      { c: "#ffe0b0", w: 1.6, o: 0.75, dash: "36 1800",  dur: 16 },
-      { c: "#9ec9ff", w: 1.2, o: 0.5,  dash: "240 2600", dur: 22 }
+      { c: "#eaf7ff", w: 2.4, o: 1.00, dash: "160 420", speed: 190 },
+      { c: "#8fd0ff", w: 5.0, o: 0.55, dash: "95 300",  speed: 115 },
+      { c: "#ffd9a6", w: 1.9, o: 0.85, dash: "34 340",  speed: 300 },
+      { c: "#a8c8ff", w: 1.3, o: 0.50, dash: "260 760", speed: 62 }
     ];
     for (var f=0; f<flows.length; f++){
       var pf = el("path", {
@@ -553,10 +557,46 @@
         "stroke-opacity": flows[f].o, "stroke-width": flows[f].w,
         "stroke-dasharray": flows[f].dash, class: "flow"
       });
-      pf.style.setProperty("--len", total);
-      pf.style.animation = "railFlow " + flows[f].dur + "s linear infinite";
-      pf.style.animationDelay = (-flows[f].dur * (f / flows.length)).toFixed(2) + "s";
+      pf.setAttribute("stroke-dashoffset", 0);
       svg.appendChild(pf);
+      FLOWS.push({ el: pf, len: total, speed: flows[f].speed,
+                   phase: (f / flows.length) * total });
+    }
+
+    // ---- travelling heads: a bright core + halo that physically moves along the path
+    // (getPointAtLength + attribute writes every frame: works with no CSS animation at all)
+    var meter = el("path", { d: d, fill: "none", stroke: "none" });
+    svg.appendChild(meter);
+    RAIL_METER = meter;
+    RAIL_LEN = (meter.getTotalLength ? meter.getTotalLength() : 0) || 1;
+
+    var cg = el("radialGradient", { id: "cometHalo" });
+    cg.appendChild(el("stop", { offset: "0%",   "stop-color": "#ffffff", "stop-opacity": "0.98" }));
+    cg.appendChild(el("stop", { offset: "18%",  "stop-color": "#c8e8ff", "stop-opacity": "0.78" }));
+    cg.appendChild(el("stop", { offset: "48%",  "stop-color": "#5aa8ff", "stop-opacity": "0.30" }));
+    cg.appendChild(el("stop", { offset: "100%", "stop-color": "#2a6cff", "stop-opacity": "0" }));
+    svg.appendChild(cg);
+
+    COMETS.length = 0;
+    var specs = [
+      { speed: 0.085, start: 0.02, scale: 1.00 },
+      { speed: 0.052, start: 0.46, scale: 0.74 },
+      { speed: 0.125, start: 0.78, scale: 0.52 }
+    ];
+    for (var ci=0; ci<specs.length; ci++){
+      var sp = specs[ci];
+      var parts = [];
+      function mk(r, fill, op, back){
+        var c2 = el("circle", { cx: 0, cy: 0, r: r, fill: fill, "fill-opacity": op });
+        svg.appendChild(c2);
+        parts.push({ node: c2, back: back });
+      }
+      mk((22*sp.scale).toFixed(1), "url(#cometHalo)", 0.95, 0);      // bloom
+      mk((6.0*sp.scale).toFixed(1), "#8fd0ff", 0.50, 0.0016);        // inner glow
+      mk((2.5*sp.scale).toFixed(1), "#ffffff", 0.98, 0);             // core
+      mk((2.0*sp.scale).toFixed(1), "#cfe9ff", 0.40, 0.0075);        // trail 1
+      mk((1.3*sp.scale).toFixed(1), "#9ec9ff", 0.22, 0.0145);        // trail 2
+      COMETS.push({ speed: sp.speed, start: sp.start, parts: parts });
     }
 
     // branches (dead ends / live side paths)
@@ -906,9 +946,36 @@
     targetS = nodeS(best);
   }
 
+  function advanceFlows(now){
+    var k = reduced ? 0.45 : 1;
+    var tsec = now * 0.001;
+
+    for (var i=0;i<FLOWS.length;i++){
+      var F = FLOWS[i];
+      var off = (F.phase + tsec * F.speed * k) % F.len;
+      F.el.setAttribute("stroke-dashoffset", (-off).toFixed(1));
+    }
+
+    if (RAIL_METER && RAIL_LEN > 1){
+      for (var c=0;c<COMETS.length;c++){
+        var C = COMETS[c];
+        var base = (C.start + tsec * C.speed * k) % 1;
+        for (var j=0;j<C.parts.length;j++){
+          var part = C.parts[j];
+          var frac = base - part.back;
+          if (frac < 0) frac += 1;
+          var pt = RAIL_METER.getPointAtLength(frac * RAIL_LEN);
+          part.node.setAttribute("cx", pt.x.toFixed(1));
+          part.node.setAttribute("cy", pt.y.toFixed(1));
+        }
+      }
+    }
+  }
+
   function tick(now){
     var dt = Math.min(0.05, (now - lastT)/1000 || 0.016);
     lastT = now;
+    advanceFlows(now);
     ctx.clearRect(0,0,W,H);
     drawBranches(now);
     drawRail();
@@ -1024,18 +1091,8 @@
     buildCards();
     measure();
     spawnParticles();
-    if (reduced){
-      // 静态/弱机：保留 SVG 流光，但放慢一倍，且不跑 canvas 粒子
-      var flows = document.querySelectorAll("#rails .flow");
-      for (var i=0;i<flows.length;i++){
-        var cur = flows[i].style.animationDuration || "8s";
-        var sec = parseFloat(cur) || 8;
-        flows[i].style.animationDuration = (sec * 2.2) + "s";
-      }
-      tick(0);
-    } else {
-      requestAnimationFrame(function(t){ lastT = t; tick(t); });
-    }
+    // 始终跑 rAF：流光靠 JS 位移，弱机/减少动效也能看到"流动"，只是更慢
+    requestAnimationFrame(function(t){ lastT = t; tick(t); });
     window.addEventListener("scroll", onScroll, { passive:true });
 
     canvas.addEventListener("mousemove", function(e){
