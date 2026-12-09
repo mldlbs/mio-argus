@@ -1,17 +1,17 @@
 {
- "version": 159,
- "updated": "2026-12-09T09:00:00",
- "last_run": "2026-12-09T09:00:00",
+ "version": 160,
+ "updated": "2026-12-09T09:30:00",
+ "last_run": "2026-12-09T09:30:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "30-label band is data-limited, not horizon-limited: with n=24 the 1080-pair student is 18/24, 13/24, 16/24 (75/54/67%) at H=1/2/4 - no systematic decay; earlier H=4=33% (810 pairs) and 58% (n=12) were small-sample noise",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M3-n",
-  "what": "Consolidate the horizon story: state that on controlled UI the small arm shows no systematic horizon decay once input view and data are adequate, and retire the earlier H=4 drop claims",
-  "why": "two separate n=12 estimates (33%, 58%) turned out to be noise; the claim layer must not keep them",
-  "criteria": "C12/M3K/M3L aligned on n=24 numbers; checker updated",
-  "cost": "0 compute"
+  "id": "M3-o",
+  "what": "Test the label-count axis properly now that data scale is controlled: 30 labels with 1080 pairs vs 12 labels with 108 pairs, both at n=24, to state the band as a function of data per label",
+  "why": "the 12-label result used ~9 pairs/label while the 30-label result used ~36; without controlling that, the band statement is confounded",
+  "criteria": "report accuracy per label-count at matched pairs-per-label",
+  "cost": "0 training (both checkpoints exist); ~6 min inference"
  },
  "attempts": [
   {
@@ -778,6 +778,11 @@
    "date": "2026-12-09",
    "action": "M3-l second online batch (n=24)",
    "result": "75/54/67% combined; H=4 >=60% -> data-limited; earlier H=4 drops were n=12 noise"
+  },
+  {
+   "date": "2026-12-09",
+   "action": "M3-n consolidate the horizon story",
+   "result": "n=24 numbers folded into C12.3, M3K correction note, ROADMAP row; checker green"
   }
  ],
  "blockers": [
@@ -949,6 +954,7 @@
   "m3l_c1": "collected 270 pairs at +360+420; one more offset (+480+180) and the 12-epoch training remain for tomorrow",
   "m3l": "1080 pairs (4 offsets), training killed at ep14, used ep12 ckpt: online 10/12, 6/12, 7/12 = 83/50/58%; H=4 +25pt vs 810 pairs but under the 60% line -> partial; H=2 drop is noise (n=12)",
   "m3l_b2": "second batch flipped the verdict: combined n=24 gives 75/54/67%, H=4=67% >= 60% -> data-limited; the 1350 tiebreak is no longer required",
-  "m3l_b2_status": "second online batch still running (PID 10468); H=2 returned 7/12 so far; no duplicate started"
+  "m3l_b2_status": "second online batch still running (PID 10468); H=2 returned 7/12 so far; no duplicate started",
+  "m3n": "C12.3 gains the n=24 30-label result (75/54/67, no systematic decay); M3K gets a correction note that its 33% was n=12 noise; ROADMAP capability row updated"
  }
 }
