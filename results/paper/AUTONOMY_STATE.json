@@ -1,7 +1,7 @@
 {
- "version": 168,
- "updated": "2026-12-09T18:20:00",
- "last_run": "2026-12-09T18:20:00",
+ "version": 169,
+ "updated": "2026-12-09T14:20:19",
+ "last_run": "2026-12-09T14:20:19",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "30-label band is data-limited, not horizon-limited: with n=24 the 1080-pair student is 18/24, 13/24, 16/24 (75/54/67%) at H=1/2/4 - no systematic decay; earlier H=4=33% (810 pairs) and 58% (n=12) were small-sample noise",
@@ -839,6 +839,11 @@
    "date": "2026-12-09",
    "action": "Reframe the roadmap page from technology to project",
    "result": "6 acts + 18 milestone cards with decision/meaning notes, 7 bets with cost & verdict, status board; mobile tuned; deployed"
+  },
+  {
+   "date": "2026-12-09",
+   "action": "Maintenance check #10 (guarded state write)",
+   "result": "numbers OK, deliverable OK; detected a concurrent writer and wrote only after a version re-check"
   }
  ],
  "blockers": [
@@ -1022,6 +1027,7 @@
   "viz_flow": "CSS stroke-dashoffset animation did not animate on the other machine; flow is now driven by rAF: 4 dash trains advance stroke-dashoffset + 3 comet heads move via getPointAtLength (measurable: 291/177/424 px per second with canvas force-hidden)",
   "viz_intro": "intro page deployed at https://crlkcloud.cyou/argus/ (single file, no CDN): 7 sections, rAF-driven hero rail + 20-epoch ring, loss chart, parser-bug story, crop/jitter results, 4 closed routes; cross-linked with /roadmap-light/ (stage count corrected 17 -> 18, P0-P17)",
   "apex_button": "crlkcloud.cyou apex (Mio-TaskHub landing) now links to /argus/: nav item 'MioArgus', blue-tinted hero button 'MioArgus 训练笔记 →' (.btn-r), footer link. Server backup: /data/wwwroot/landing/index.html.bak-20261209 (28479B). Live md5 4142ab2e..., no horizontal overflow at 390/768/1000.",
-  "viz_roadmap_project": "roadmap page rewritten from a technical log to a project narrative: 6 acts (kickoff / bottom / promise+walls / ship first / turning point / wrap), 18 milestones with 'what we decided and what it meant', 7 bets instead of dead branches, plus panels for 'three things learned', 'what can we say now', 'three disciplines' and the 6 incidents behind them"
+  "viz_roadmap_project": "roadmap page rewritten from a technical log to a project narrative: 6 acts (kickoff / bottom / promise+walls / ship first / turning point / wrap), 18 milestones with 'what we decided and what it meant', 7 bets instead of dead branches, plus panels for 'three things learned', 'what can we say now', 'three disciplines' and the 6 incidents behind them",
+  "maint10": "health check: numbers OK, deliverable OK. NOTE: another writer is advancing this file (v168 added viz/deploy entries); this update is guarded by a version check so their work is not lost"
  }
 }
