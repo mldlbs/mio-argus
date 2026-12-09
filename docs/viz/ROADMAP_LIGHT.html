@@ -25,7 +25,9 @@
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  canvas#flow{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0}
+  canvas#flow{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1}
+  svg#rails{position:absolute;top:0;left:0;width:100%;z-index:0;pointer-events:none;overflow:visible}
+  svg#rails text{font:10.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
   .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px}
 
   /* ---------- hero ---------- */
@@ -194,6 +196,7 @@
 </head>
 <body>
 <canvas id="flow" aria-hidden="true"></canvas>
+<svg id="rails" aria-hidden="true"></svg>
 <div class="grain" aria-hidden="true"></div>
 <div class="pbar" id="pbar" aria-hidden="true"></div>
 
@@ -356,7 +359,9 @@
   var BR_GEO = [];
   var BR_HOT = -1;
 
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // 静态模式：系统「减少动态效果」或显式 ?static=1（排查用）
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+                /[?&]static=1\b/.test(window.location.search);
   var canvas = document.getElementById("flow");
   var ctx = canvas.getContext("2d");
   var DPR = Math.min(2, window.devicePixelRatio || 1);
@@ -407,6 +412,8 @@
     });
     buildPath();
     layoutCanvas();
+    updateBranchGeo();
+    buildRails();
     // keep particle distribution after a re-measure
     particles.forEach(function(p){ p.s = Math.min(p.s, path.total); });
   }
@@ -465,6 +472,85 @@
     path = { pts: pts, len: len, total: len[len.length-1] };
   }
 
+  // ---- vector rails: drawn with SVG so the line survives any canvas/compositing issue
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs){
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  function buildRails(){
+    var svg = document.getElementById("rails");
+    if (!svg) return;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    if (!path) return;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("width", W);
+    svg.setAttribute("height", H);
+
+    var d = "";
+    for (var i=0;i<path.pts.length;i++){
+      var q = path.pts[i];
+      d += (i===0 ? "M" : "L") + q.x.toFixed(1) + " " + q.y.toFixed(1);
+    }
+
+    // glow + mid + core: three stacked strokes, all plain opacities (no blend modes needed)
+    var layers = [
+      { w: 22, c: "#3f8dff", o: 0.14 },
+      { w: 10, c: "#5aa8ff", o: 0.22 },
+      { w: 3.6,c: "#a8d6ff", o: 0.55 },
+      { w: 1.3,c: "#f2fbff", o: 0.95 }
+    ];
+    for (var k=0;k<layers.length;k++){
+      svg.appendChild(el("path", {
+        d: d, fill: "none", stroke: layers[k].c, "stroke-opacity": layers[k].o,
+        "stroke-width": layers[k].w, "stroke-linecap": "round", "stroke-linejoin": "round"
+      }));
+    }
+
+    // branches (dead ends / live side paths)
+    for (var b2=0;b2<BRANCHES.length;b2++){
+      var b = BRANCHES[b2];
+      var g = BR_GEO[b2];
+      if (!g) continue;
+      var live = b.tone === "live";
+      svg.appendChild(el("line", {
+        x1: g.x0, y1: g.y0, x2: g.x1, y2: g.y1,
+        stroke: live ? "#78c8ff" : "#d06a63",
+        "stroke-opacity": live ? 0.55 : 0.42,
+        "stroke-width": 1.2, "stroke-dasharray": "5 5", "stroke-linecap": "round"
+      }));
+      svg.appendChild(el("circle", {
+        cx: g.x1, cy: g.y1, r: live ? 3.2 : 2.4,
+        fill: live ? "#8fd4ff" : "#c26a63", "fill-opacity": live ? 0.85 : 0.55
+      }));
+      var txt = (nodes[b.from] && nodes[b.from].x > 260) || !b.short ? b.label : b.short;
+      var t = el("text", {
+        x: g.x1 + 8, y: g.y1 + 3.5,
+        fill: live ? "#8fc2e6" : "#c08a86", "fill-opacity": 0.9
+      });
+      t.textContent = txt;
+      // keep the label inside the viewport: if it would overflow, put it left of the dot
+      var tw = txt.length * 6.2;
+      if (g.x1 + 8 + tw > nodes[b.from].x - 8){
+        t.setAttribute("x", g.x1 - 8);
+        t.setAttribute("text-anchor", "end");
+      }
+      svg.appendChild(t);
+    }
+
+    // light leads from each node into its card
+    for (var n2=0;n2<nodes.length;n2++){
+      var nn = nodes[n2];
+      var lg = el("line", {
+        x1: nn.x + 10, y1: nn.y, x2: nn.cx + 2, y2: nn.cy,
+        stroke: "#7db8ff", "stroke-opacity": 0.35, "stroke-width": 1.2
+      });
+      svg.appendChild(lg);
+    }
+  }
+
   function nodeS(i){
     if (!path || !NODE_SAMPLE.length) return 0;
     var idx = Math.min(NODE_SAMPLE.length-1, Math.max(0, i));
@@ -515,10 +601,10 @@
     ctx.lineJoin = "round"; ctx.lineCap = "round";
     ctx.globalCompositeOperation = "lighter";
     var layers = [
-      ["rgba(48,110,220,.10)", 16],
-      ["rgba(80,150,255,.10)", 7],
-      ["rgba(150,205,255,.20)", 2.4],
-      ["rgba(225,242,255,.34)", 0.9]
+      ["rgba(48,110,220,.10)", 22],
+      ["rgba(90,165,255,.14)", 9],
+      ["rgba(165,215,255,.26)", 3.2],
+      ["rgba(235,248,255,.42)", 1.0]
     ];
     for (var k=0;k<layers.length;k++){
       tracePath(2);
@@ -641,6 +727,19 @@
     ctx.restore();
   }
 
+  function updateBranchGeo(){
+    for (var i=0;i<BRANCHES.length;i++){
+      var b = BRANCHES[i];
+      var n = nodes[b.from];
+      if (!n) { BR_GEO[i] = null; continue; }
+      var x0 = n.x - 12, y0 = n.y;
+      var avail = Math.max(30, n.x - 26);
+      var want = Math.abs(b.dx);
+      var shrink = Math.min(1, (avail * 0.82) / want);
+      BR_GEO[i] = { x0:x0, y0:y0, x1:x0 + b.dx*shrink, y1:y0 + b.dy*shrink };
+    }
+  }
+
   function drawBranches(now){
     if (!nodes.length) return;
     ctx.save();
@@ -649,16 +748,11 @@
       var b = BRANCHES[i];
       var n = nodes[b.from];
       if (!n) continue;
-      var x0 = n.x - 12, y0 = n.y;
-      // keep the branch inside the viewport: shrink it when the gutter is narrow
-      var avail = Math.max(30, n.x - 26);
-      var want = Math.abs(b.dx);
-      var shrink = Math.min(1, (avail * 0.82) / want);
-      var x1 = x0 + b.dx * shrink;
-      var y1 = y0 + b.dy * shrink;
+      var g0 = BR_GEO[i];
+      if (!g0) continue;
+      var x0 = g0.x0, y0 = g0.y0, x1 = g0.x1, y1 = g0.y1;
       var live = b.tone === "live";
       var hotB = (BR_HOT === i);
-      BR_GEO[i] = { x0:x0, y0:y0, x1:x1, y1:y1 };
 
       // the stem: dashes fading toward the dead end
       var segs = 22;

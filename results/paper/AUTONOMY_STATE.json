@@ -1,7 +1,7 @@
 {
- "version": 162,
- "updated": "2026-12-09T13:20:00",
- "last_run": "2026-12-09T13:20:00",
+ "version": 163,
+ "updated": "2026-12-09T14:00:00",
+ "last_run": "2026-12-09T14:00:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "30-label band is data-limited, not horizon-limited: with n=24 the 1080-pair student is 18/24, 13/24, 16/24 (75/54/67%) at H=1/2/4 - no systematic decay; earlier H=4=33% (810 pairs) and 58% (n=12) were small-sample noise",
@@ -804,6 +804,11 @@
    "date": "2026-12-09",
    "action": "Deploy the roadmap page to crlkcloud.cyou",
    "result": "live at /roadmap-light/ (200), md5 matched, apex + /mio/ unaffected"
+  },
+  {
+   "date": "2026-12-09",
+   "action": "Fix invisible rail on other machines",
+   "result": "SVG vector rails + brighter core + static fallback; redeployed, md5 matched, public 200"
   }
  ],
  "blockers": [
@@ -980,6 +985,7 @@
   "m3o": "data-per-label does not explain the band: 30 labels had 4x the pairs per label yet trails 12 labels by 17-27pt; label count and font size (11 vs 9) are confounded and not yet separated",
   "m3p_prep": "prereg locked; no code change needed (app already supports --labelset confusable --font 9); smoke shows 12 buttons inside the window at font 9",
   "m3o_control": "layout-controlled: 12-label ckpt scores 24/24 on seeds 600/700 where the 30-label model gets 18/24; and the 30-label side had 7.5x the compute -> the drop is not data or layout sampling, it is task difficulty (count and/or font, still confounded)",
-  "viz_deploy": "roadmap page deployed to https://crlkcloud.cyou/roadmap-light/ (static file under /data/wwwroot/landing/roadmap-light/, md5 verified, HTTP 200, 17 markers render); apex and /mio/ regression OK"
+  "viz_deploy": "roadmap page deployed to https://crlkcloud.cyou/roadmap-light/ (static file under /data/wwwroot/landing/roadmap-light/, md5 verified, HTTP 200, 17 markers render); apex and /mio/ regression OK",
+  "viz_fix": "the rail was canvas-only with lighten blending; rebuilt as SVG (4 stacked strokes + branches + leads) so it renders even when canvas/blend is unavailable; added ?static=1; redeployed"
  }
 }
