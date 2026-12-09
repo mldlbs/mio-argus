@@ -1,7 +1,7 @@
 {
- "version": 171,
- "updated": "2026-12-09T17:41:17",
- "last_run": "2026-12-09T17:41:17",
+ "version": 172,
+ "updated": "2026-12-09T18:19:38",
+ "last_run": "2026-12-09T18:19:38",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "12-label band is solid (offline 100%, online 24/24, stable across batches). The 30-label band is NOT: the same 1080-pair config retrained gives 58/33/8% online versus 75/54/67% before - training variance dominates, so single-run 30-label numbers cannot define the band",
@@ -11,7 +11,8 @@
   "what": "Quantify training variance: run the 1080-pair config 3 times with different torch seeds and report mean/range of online H=1/2/4",
   "why": "a single retrain moved H=4 from 67% to 8%; until the variance is known the 30-label band cannot be stated",
   "criteria": "report per-run numbers and the range; if the range exceeds 30pt, the band is stated as a range only",
-  "cost": "3 training runs (tomorrow, ~78 min each)"
+  "cost": "3 training runs (tomorrow, ~78 min each)",
+  "ready": "trainer accepts --seed; prereg locked; 3 runs queued for tomorrow (about 4 hours total, each <90 min)"
  },
  "attempts": [
   {
@@ -853,6 +854,11 @@
    "date": "2026-12-09",
    "action": "M3-l2 retrain of the 1080-pair config",
    "result": "offline 61.7%@ep15, online 58/33/8% vs 75/54/67% -> training variance dominates at 30 labels"
+  },
+  {
+   "date": "2026-12-09",
+   "action": "M3-q prep (seeded training + prereg)",
+   "result": "--seed verified; 3-run variance experiment queued"
   }
  ],
  "blockers": [
@@ -1039,6 +1045,7 @@
   "viz_roadmap_project": "roadmap page rewritten from a technical log to a project narrative: 6 acts (kickoff / bottom / promise+walls / ship first / turning point / wrap), 18 milestones with 'what we decided and what it meant', 7 bets instead of dead branches, plus panels for 'three things learned', 'what can we say now', 'three disciplines' and the 6 incidents behind them",
   "maint10": "health check: numbers OK, deliverable OK. NOTE: another writer is advancing this file (v168 added viz/deploy entries); this update is guarded by a version check so their work is not lost",
   "maint11": "viz page (docs/viz/ROADMAP_LIGHT.html) has been reframed by the concurrent writer into 21 days / 18 decisions / 6 acts and renders correctly; left untouched",
-  "m3l2": "same config retrained: offline 36.7-65%, online 58/33/8% vs 75/54/67% -> training instability at 1080 pairs/9 layouts; 30-label claims must be ranges over multiple training seeds"
+  "m3l2": "same config retrained: offline 36.7-65%, online 58/33/8% vs 75/54/67% -> training instability at 1080 pairs/9 layouts; 30-label claims must be ranges over multiple training seeds",
+  "m3q_prep": "--seed added to the trainer (torch/numpy/random) and M3Q_PREREG locked: 3 training seeds at 1080 pairs, criterion on the H=1 range (<=15 stable, >30 unstable)"
  }
 }

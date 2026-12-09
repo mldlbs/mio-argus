@@ -334,9 +334,21 @@ def main():
     ap.add_argument("--crop-per-task", action="store_true",
                     help="每个录制裁剪到其自身目标并集 + 20px（上界实验，用到目标位置）")
     ap.add_argument("--crop-margin", type=int, default=20)
+    ap.add_argument("--seed", type=int, default=-1,
+                    help="固定 torch/numpy/random 种子；-1 = 不固定")
     ap.add_argument("--crop-jitter", type=int, default=0,
                     help="训练时裁剪原点随机抖动幅度（px，0=关闭）")
     args = ap.parse_args()
+    if args.seed >= 0:
+        import random
+        import numpy as _np
+        import torch as _torch
+        random.seed(args.seed)
+        _np.random.seed(args.seed)
+        _torch.manual_seed(args.seed)
+        if _torch.cuda.is_available():
+            _torch.cuda.manual_seed_all(args.seed)
+        print(f"[cfg] seed={args.seed}")
     global MODEL
     set_dataset(args.dataset)
     if args.model:
