@@ -89,6 +89,7 @@ nanoGPT/
 | 实验结果 json | `results/<line>/` | 脚本写出路径必须指向此处，勿写根目录 |
 | 实验结果/发现文档（`*_RESULTS.md`、`*_FINDINGS.md`） | `results/<line>/` | 与其 json 同目录 |
 | 规范/架构/路线/总报告类手写文档 | `docs/` | 禁止放根目录 |
+| 可视化网页（单文件 HTML，无外部依赖） | `docs/viz/` | 自包含、数据内联、不引用 CDN（离线可看） |
 | 执行基准/评测协议（`*_EXEC_BENCH.md`、`DUCK_BENCH.md`） | `docs/` | 先预注册指标、注入矩阵、reset 协议，再写 runner；结果落 `results/<line>/` |
 | 实验实现审计 / 改动清单（`*_IMPL_AUDIT.md`） | `docs/` | 只读审计产出：改动项、验收断言、风险；确认后才动代码 |
 | taskhub 任务文档链（requirement/architecture/spec/data-model/api/test/runbook/plan） | `docs/taskhub/<task_id>/` | 由 taskhub scaffold 生成骨架后填充；与任务 doc_paths 保持一致 |

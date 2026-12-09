@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MioArgus · 训练路线图（光轨流）</title>
+<style>
+  :root{
+    --ink:#04060b;
+    --ink2:#070b13;
+    --arc:#d6ecff;
+    --ion:#5fb0ff;
+    --ion2:#2a6cff;
+    --spark:#ffcb8a;
+    --ok:#6ef0b4;
+    --warn:#ffb457;
+    --bad:#ff7d7d;
+    --dim:#7f92ab;
+    --line:rgba(150,190,240,.14);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--ink);color:#cfe0f5}
+  body{
+    font:15px/1.65 -apple-system,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  canvas#flow{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* ---------- hero ---------- */
+  header.hero{position:relative;padding:78px 0 26px;min-height:44vh;display:flex;flex-direction:column;justify-content:center}
+  .kicker{
+    font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--ion);
+    display:flex;align-items:center;gap:10px;margin-bottom:22px
+  }
+  .kicker::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--ion))}
+  h1{
+    margin:0;font-size:clamp(38px,6.4vw,74px);line-height:.98;letter-spacing:-.03em;font-weight:800;
+    color:#eaf5ff;
+    text-shadow:0 0 60px rgba(90,170,255,.38),0 0 18px rgba(120,200,255,.22);
+  }
+  h1 em{font-style:normal;color:var(--ion);text-shadow:0 0 42px rgba(95,176,255,.75)}
+  .lede{max-width:640px;margin:22px 0 0;color:#94a9c2;font-size:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .chip{
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px;
+    font:12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#a8bcd4;
+    background:rgba(10,18,30,.55);backdrop-filter:blur(6px)
+  }
+  .chip b{color:#e6f2ff;font-weight:700}
+  .chip.ok b{color:var(--ok)} .chip.bad b{color:var(--bad)} .chip.warn b{color:var(--warn)}
+
+  /* ---------- sections ---------- */
+  section{padding:14px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin:44px 0 18px}
+  .sec-head h2{margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#8fa6c0;font-weight:700}
+  .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .sec-head .range{font:11px/1 ui-monospace,Menlo,monospace;color:#5d708a}
+
+  /* ---------- stage cards ---------- */
+  .stage{position:relative;display:grid;grid-template-columns:150px 1fr;gap:0 26px;margin:0 0 14px}
+  .rail{position:relative}
+  .marker{
+    position:absolute;right:18px;top:26px;width:13px;height:13px;border-radius:50%;
+    background:#0a1626;border:1px solid rgba(120,180,240,.45);
+    box-shadow:0 0 0 4px rgba(6,12,22,.9),0 0 18px rgba(80,150,255,.18);
+    transition:background .35s,box-shadow .35s,border-color .35s,transform .35s;
+  }
+  .marker.hot{
+    background:#dff0ff;border-color:#dff0ff;transform:scale(1.25);
+    box-shadow:0 0 0 4px rgba(6,12,22,.9),0 0 26px 6px rgba(120,200,255,.75),0 0 60px 16px rgba(60,130,255,.35);
+  }
+  .pid{
+    position:absolute;right:40px;top:22px;font:600 11px/1 ui-monospace,Menlo,monospace;
+    color:#5d708a;letter-spacing:.08em
+  }
+  .pid.hot{color:#d6ecff}
+
+  .card{
+    position:relative;max-width:900px;border:1px solid var(--line);border-radius:14px;
+    background:linear-gradient(180deg,rgba(12,20,33,.86),rgba(8,13,22,.9));
+    padding:20px 22px 18px;overflow:hidden;
+    transition:border-color .35s,transform .35s,box-shadow .35s;
+    box-shadow:0 1px 0 rgba(255,255,255,.03) inset;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:2px;
+    background:linear-gradient(90deg,transparent,rgba(120,190,255,.55),transparent);
+    opacity:.35;transition:opacity .35s
+  }
+  .card.hot{border-color:rgba(120,190,255,.4);box-shadow:0 0 0 1px rgba(120,190,255,.12),0 18px 60px -24px rgba(50,120,255,.55)}
+  .card.hot::before{opacity:1}
+  .card h3{margin:0 0 6px;font-size:19px;letter-spacing:-.01em;color:#e8f3ff;font-weight:700}
+  .card .sub{color:#8fa6c0;font-size:14px;margin:0 0 14px}
+  .kv{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 12px}
+  .kv span{
+    font:12px/1 ui-monospace,Menlo,monospace;color:#9fb4cc;border:1px solid rgba(140,180,230,.16);
+    border-radius:8px;padding:6px 9px;background:rgba(12,22,36,.7)
+  }
+  .kv b{color:#eaf5ff;font-weight:700}
+  .kv .g b{color:var(--ok)} .kv .r b{color:var(--bad)} .kv .y b{color:var(--warn)}
+  .ev{font:11.5px/1.5 ui-monospace,Menlo,monospace;color:#63758c}
+  .tag{
+    position:absolute;right:18px;top:18px;font:10px/1 ui-monospace,Menlo,monospace;
+    letter-spacing:.14em;text-transform:uppercase;padding:5px 8px;border-radius:6px;
+    border:1px solid rgba(140,180,230,.18);color:#93a8c0
+  }
+  .tag.ok{color:var(--ok);border-color:rgba(110,240,180,.35);background:rgba(110,240,180,.06)}
+  .tag.bad{color:var(--bad);border-color:rgba(255,125,125,.35);background:rgba(255,125,125,.06)}
+  .tag.warn{color:var(--warn);border-color:rgba(255,180,87,.35);background:rgba(255,180,87,.06)}
+
+  /* ---------- bottom panels ---------- */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 40px}
+  .panel{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:rgba(9,15,25,.72)}
+  .panel h4{margin:0 0 10px;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:#7f95ae}
+  .panel p{margin:0;font-size:14px;color:#a9bdd4}
+  .panel .big{font:700 24px/1.1 ui-monospace,Menlo,monospace;color:#eaf5ff;margin-bottom:6px}
+  .panel ul{margin:8px 0 0;padding-left:16px;color:#9fb3ca;font-size:13.5px}
+  .panel li{margin:4px 0}
+
+  .lessons{counter-reset:l;margin:0 0 90px;padding:0;list-style:none}
+  .lessons li{
+    counter-increment:l;position:relative;padding:12px 0 12px 44px;border-bottom:1px solid rgba(140,180,230,.08);
+    color:#a8bcd2;font-size:14px
+  }
+  .lessons li::before{
+    content:counter(l,decimal-leading-zero);position:absolute;left:0;top:12px;
+    font:600 11px/1 ui-monospace,Menlo,monospace;color:#4f6a86
+  }
+  .lessons b{color:#e2f0ff}
+
+  .grain{
+    position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' /></filter><rect width='160' height='160' filter='url(%23n)' opacity='.55'/></svg>");
+  }
+  .pbar{position:fixed;left:0;top:0;height:2px;z-index:3;width:0%;
+    background:linear-gradient(90deg,rgba(90,170,255,.0),rgba(150,205,255,.9),rgba(235,246,255,1));
+    box-shadow:0 0 14px rgba(120,190,255,.75),0 0 34px rgba(70,140,255,.35);pointer-events:none}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 60px;color:#5d708a;font:11.5px/1.7 ui-monospace,Menlo,monospace}
+  footer a{color:#7fa6d0;text-decoration:none;border-bottom:1px dotted rgba(127,166,208,.4)}
+
+  @media (max-width:820px){
+    .stage{grid-template-columns:64px 1fr;gap:0 14px}
+    .marker{right:6px}
+    .pid{display:none}
+    .grid3{grid-template-columns:1fr}
+    .wrap{padding:0 18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    canvas#flow{display:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="flow" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="pbar" id="pbar" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">MioArgus · 2026-11-19 → 2026-12-09</div>
+    <h1>训练<em>路线图</em><br/>光轨流</h1>
+    <p class="lede">
+      17 个阶段、3 条发现线。目标只有一个：让「10⁸ 专用策略 + 环境反馈」替代「10¹⁰ 通用模型」这件事
+      <b>可测、可证伪</b>——包括它被证伪的部分。
+    </p>
+    <div class="chips">
+      <div class="chip"><b>17</b> 阶段</div>
+      <div class="chip ok">(a) 精度 <b>成立</b></div>
+      <div class="chip ok">(b) 成本 <b>1/11</b></div>
+      <div class="chip ok">(c) 步长 <b>1.43→3.78</b></div>
+      <div class="chip bad">真实 GUI <b>结构性关闭</b></div>
+    </div>
+  </header>
+
+  <section id="timeline">
+    <div class="sec-head"><h2>时间轴</h2><span class="rule"></span><span class="range">P0 — P16</span></div>
+
+    <div class="sec-head"><h2>起点</h2><span class="rule"></span><span class="range">11-19 → 12-04</span></div>
+    <div id="g1"></div>
+
+    <div class="sec-head"><h2>转向真读字</h2><span class="rule"></span><span class="range">12-04 → 12-07</span></div>
+    <div id="g2"></div>
+
+    <div class="sec-head"><h2>长任务与边界</h2><span class="rule"></span><span class="range">12-07 → 12-09</span></div>
+    <div id="g3"></div>
+  </section>
+
+  <div class="sec-head"><h2>三条发现线</h2><span class="rule"></span></div>
+  <div class="grid3">
+    <div class="panel">
+      <h4>读数能力</h4>
+      <p>位置先验能过固定布局；只有<span style="color:#e6f2ff">预训练见过文字</span>的主干才能接地。</p>
+    </div>
+    <div class="panel">
+      <h4>分辨率</h4>
+      <p>768 够 6 个大按钮；多词标签需要 <span style="color:#e6f2ff">≈8px 文字</span> ⇒ 裁剪 ≥1.4×。</p>
+    </div>
+    <div class="panel">
+      <h4>分布</h4>
+      <p>窗口平移曾掉到 9/12；裁剪 + 抖动后 <span style="color:#e6f2ff">≥92%</span>。</p>
+    </div>
+  </div>
+
+  <div class="sec-head"><h2>现在</h2><span class="rule"></span></div>
+  <div class="grid3">
+    <div class="panel">
+      <div class="big" style="color:var(--ok)">92–94%</div>
+      <p>12 个易混标签 · 在线 H=1..4 · n=36</p>
+    </div>
+    <div class="panel">
+      <div class="big">1.0s <span style="color:#5d708a;font-size:14px">vs</span> 11.2s</div>
+      <p>单步决策 / 8B 同图同机 ⇒ 1/11 成本</p>
+    </div>
+    <div class="panel">
+      <div class="big" style="color:var(--bad)">1.17×</div>
+      <p>真实 GUI 可裁出的最大放大 ⇒ 路线关闭</p>
+    </div>
+  </div>
+
+  <div class="sec-head"><h2>方法学 · 报数前先查</h2><span class="rule"></span><span class="range">6 次"结论"其实是测量问题</span></div>
+  <ol class="lessons">
+    <li><b>解析器</b>：Qwen3-VL 按 0–1000 回答、给的是框 ⇒ 先验解析再判能力。</li>
+    <li><b>输出格式</b>：Florence 重复 loc token，被当成多边形 ⇒ 只取前 4 个。</li>
+    <li><b>坐标系</b>：QGIS 标签按图像(1536)而非屏幕(2560)归一化，错了 1.67×。</li>
+    <li><b>数据集批次</b>：C10 的「2B &gt; 8B」混用了 unique_bench 与 m1d_val ⇒ 已撤回。</li>
+    <li><b>ckpt 选择</b>：用同一批留出挑 checkpoint，把 37.5% 夸成 54.2%。</li>
+    <li><b>标签抽样</b>：循环里 H=1 一直测同一个标签 ⇒ “两臂全对”不成立。</li>
+  </ol>
+
+  <footer>
+    数据源：results/paper/ROADMAP.md · CLAIMS_v2.md（C1–C13）· PROJECT_STATUS.md（v1.3）<br/>
+    每个数字都指向 results/computer_use/ 下的逐行文件；本页不引入任何未记录的结论。
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STAGES = [
+    {g:1,id:"P0",t:"单步定位",s:"216 清单，220M vs UGround-2B",kv:[["按目标","47.8% vs 42.1%"],["延迟","0.21s vs 21.1s"]],tag:"ok",ev:"CLAIMS_v2 C1 · e10_uground45.json"},
+    {g:1,id:"P1",t:"指令条件化",s:"数据 784→1102、负指令损失、patch/MLP 头",kv:[["少词表","47.1%"],["宽词表","19.3–22.9%"],["hedge","cell 45%"]],tag:"warn",ev:"M1B / M1D / M1E_RESULTS.md"},
+    {g:1,id:"P2",t:"真·读字",s:"自建 Tk，6 个文字按钮、随机布局",kv:[["220M","0/12"],["cell","16.7% = 瞎猜"],["UGround","12/12"]],tag:"bad",ev:"M2I_RESULTS.md"},
+    {g:1,id:"P3",t:"找主干",s:"Florence / 7B 通用 VLM / fused 探针",kv:[["fused 指令","14.7%"],["fused 图像","0.24%"]],tag:"warn",ev:"M2N / M2K / M2L_PROBE.md"},
+    {g:1,id:"P4",t:"10⁸ 可行",s:"Florence-232M，108 对 / 20 ep / 12 分钟",kv:[["留出","12/12"],["中位","2px"],["闭环","24/24"]],tag:"ok",ev:"M2S / M2T_RESULTS.md"},
+
+    {g:2,id:"P5",t:"长任务①",s:"H=1..6，6 个标签",kv:[["结论","天花板"],["后记","同标签重复，已撤回"]],tag:"warn",ev:"M2U_RESULTS.md"},
+    {g:2,id:"P6",t:"真实 GUI",s:"QGIS 1102 对：0.23B / 0.77B / 3×3 分块",kv:[["全量","0/192"],["给对块","284px 中位"]],tag:"bad",ev:"M2V / M2V2 / M4A_RESULTS.md"},
+    {g:2,id:"P7",t:"能力边界",s:"0.78B 全量、1024 输入、3B 零样本",kv:[["0.78B",">4.9s/步"],["1024 输入","CUDA 崩"],["3B","0/48"]],tag:"bad",ev:"M4A / M4C / M4B_RESULTS.md"},
+    {g:2,id:"P8",t:"工程化",s:"两臂点击器 + 置信度路由",kv:[["AUROC","1.00"],["误拒","0%"],["误收","5.7%"]],tag:"ok",ev:"E4 / E6 / E7_RESULTS.md"},
+    {g:2,id:"P9",t:"自查",s:"跨集对比与取证审计",kv:[["撤回 C10","混了两个数据集"],["C1 复测","19/45 = 42.2%"]],tag:"warn",ev:"E9 / E10_CLAIM_PROVENANCE.md"},
+
+    {g:3,id:"P10",t:"在线长任务",s:"每 trial 换 seed，状态会变化",kv:[["232M","39/22/6%"],["8B@512","67/46/29%"],["(c)","不成立"]],tag:"bad",ev:"M3E_RESULTS.md · C12.1"},
+    {g:3,id:"P11",t:"输入视野",s:"裁到应用窗口（2.56× 文字）",kv:[["在线","75/75/25%"],["对照","42/25/0%"]],tag:"warn",ev:"M3F_RESULTS.md"},
+    {g:3,id:"P12",t:"几何限制",s:"QGIS 按录制裁剪只有 1.17×",kv:[["需要","≥1.4×"],["真实 GUI","彻底关闭"]],tag:"bad",ev:"M3G_RESULTS.md · C13"},
+    {g:3,id:"P13",t:"位置不变性",s:"裁剪 + 抖动 ±120px",kv:[["在线","92/92/92%"],["8B@512","67/46/29%"],["比值","1.38→3.17"]],tag:"ok",ev:"M3H_RESULTS.md · C12.2"},
+    {g:3,id:"P14",t:"巩固",s:"第三批种子 + 第二个平移量（n=36）",kv:[["学生","92/94/94%"],["比值","1.43→3.78"]],tag:"ok",ev:"M3I_RESULTS.md"},
+    {g:3,id:"P15",t:"能力边界",s:"30 个易混标签、字体 9、270 对",kv:[["在线","42%"],["8B@512","0/12"]],tag:"warn",ev:"M3J_RESULTS.md"},
+    {g:3,id:"P16",t:"数据量",s:"同 30 标签补到 1080 对（4 个窗口位置）",kv:[["在线","75/54/67%（n=24）"],["结论","42% 是欠训"]],tag:"ok",ev:"M3K / M3L_RESULTS.md"}
+  ];
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canvas = document.getElementById("flow");
+  var ctx = canvas.getContext("2d");
+  var DPR = Math.min(2, window.devicePixelRatio || 1);
+  var W = 0, H = 0;
+  var markers = [], cards = [], nodes = [];
+  var path = null;          // {pts:[{x,y}], len:[], total}
+  var particles = [];
+  var headS = 0, targetS = 0;
+  var lastT = 0;
+  var flashes = [];         // {x,y,until,strength}
+
+  function buildCards(){
+    STAGES.forEach(function(st){
+      var host = document.getElementById("g" + st.g);
+      var wrap = document.createElement("article");
+      wrap.className = "stage";
+      wrap.innerHTML =
+        '<div class="rail"><span class="pid">' + st.id + '</span><span class="marker"></span></div>' +
+        '<div class="card">' +
+          '<span class="tag ' + st.tag + '">' + ({ok:"成立",warn:"部分",bad:"关闭"}[st.tag]) + '</span>' +
+          '<h3>' + st.t + '</h3>' +
+          '<p class="sub">' + st.s + '</p>' +
+          '<div class="kv">' + st.kv.map(function(pair,i){
+              var cls = /(\+|≥|成立|12\/12|24\/24|1\.00|92|94|47\.8)/.test(pair[1]) ? "g" :
+                        /(0\/|崩|关闭|不成立|瞎猜|9\/12|1\.17|4\.9)/.test(pair[1]) ? "r" :
+                        /(42|19\.3|54|67)/.test(pair[1]) ? "y" : "";
+              return '<span class="' + cls + '">' + pair[0] + ' <b>' + pair[1] + '</b></span>';
+            }).join('') + '</div>' +
+          '<div class="ev">' + st.ev + '</div>' +
+        '</div>';
+      host.appendChild(wrap);
+    });
+  }
+
+  function measure(){
+    markers = Array.prototype.slice.call(document.querySelectorAll(".marker"));
+    cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+    var top = window.scrollY || document.documentElement.scrollTop;
+    nodes = markers.map(function(m, i){
+      var r = m.getBoundingClientRect();
+      var c = cards[i].getBoundingClientRect();
+      return {
+        x: r.left + r.width / 2 + window.scrollX,
+        y: r.top + top + r.height / 2,
+        cx: c.left + window.scrollX,
+        cy: c.top + top + 46
+      };
+    });
+    buildPath();
+    layoutCanvas();
+    // keep particle distribution after a re-measure
+    particles.forEach(function(p){ p.s = Math.min(p.s, path.total); });
+  }
+
+  function layoutCanvas(){
+    W = document.documentElement.clientWidth;
+    H = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+
+  // Catmull-Rom through node points, sampled by arc length.
+  // The rail undulates between nodes (a flowing ribbon) but passes exactly through each node.
+  var NODE_SAMPLE = [];
+  function buildPath(){
+    if (!nodes.length) { path = null; return; }
+    // virtual start above the first node so the light comes down out of the hero
+    var start = { x: nodes[0].x, y: Math.max(120, nodes[0].y - 300), virtual: true };
+    var P = [start].concat(nodes.map(function(n){ return { x: n.x, y: n.y }; }));
+    var pts = [];
+    var n = P.length;
+    var STEPS = 46;
+    NODE_SAMPLE = [];
+    function cr(p0,p1,p2,p3,t){
+      var t2=t*t, t3=t2*t;
+      return {
+        x: 0.5*((2*p1.x)+(-p0.x+p2.x)*t+(2*p0.x-5*p1.x+4*p2.x-p3.x)*t2+(-p0.x+3*p1.x-3*p2.x+p3.x)*t3),
+        y: 0.5*((2*p1.y)+(-p0.y+p2.y)*t+(2*p0.y-5*p1.y+4*p2.y-p3.y)*t2+(-p0.y+3*p1.y-3*p2.y+p3.y)*t3)
+      };
+    }
+    for (var i=0;i<n-1;i++){
+      if (i > 0) NODE_SAMPLE.push(pts.length);         // index of node i in pts
+      var p0 = P[Math.max(0,i-1)], p1 = P[i], p2 = P[i+1], p3 = P[Math.min(n-1,i+2)];
+      var dx = p2.x-p1.x, dy = p2.y-p1.y;
+      var L = Math.sqrt(dx*dx+dy*dy) || 1;
+      var nx = -dy/L, ny = dx/L;                        // normal
+      var amp = (i === 0) ? 0 : (i % 2 ? 13 : -13);     // alternate bowing
+      for (var sIdx=0;sIdx<STEPS;sIdx++){
+        var t = sIdx/STEPS;
+        var q = cr(p0,p1,p2,p3,t);
+        var bow = Math.sin(Math.PI * t) * amp;
+        pts.push({ x: q.x + nx*bow, y: q.y + ny*bow });
+      }
+    }
+    NODE_SAMPLE.push(pts.length);
+    pts.push({ x: P[n-1].x, y: P[n-1].y });
+
+    var len = [0];
+    for (var k=1;k<pts.length;k++){
+      var ax = pts[k].x-pts[k-1].x, ay = pts[k].y-pts[k-1].y;
+      len.push(len[k-1] + Math.sqrt(ax*ax+ay*ay));
+    }
+    path = { pts: pts, len: len, total: len[len.length-1] };
+  }
+
+  function nodeS(i){
+    if (!path || !NODE_SAMPLE.length) return 0;
+    var idx = Math.min(NODE_SAMPLE.length-1, Math.max(0, i));
+    return path.len[Math.min(path.len.length-1, NODE_SAMPLE[idx])];
+  }
+
+  function pointAt(s){
+    if (!path) return null;
+    s = Math.max(0, Math.min(path.total, s));
+    var lo=0, hi=path.len.length-1;
+    while (lo < hi-1){
+      var mid = (lo+hi)>>1;
+      if (path.len[mid] <= s) lo = mid; else hi = mid;
+    }
+    var t = (s - path.len[lo]) / Math.max(1e-6, path.len[hi]-path.len[lo]);
+    var a = path.pts[lo], b = path.pts[hi];
+    return { x: a.x + (b.x-a.x)*t, y: a.y + (b.y-a.y)*t };
+  }
+
+  function spawnParticles(){
+    particles = [];
+    var count = Math.max(30, Math.min(64, Math.round((path ? path.total : 3000) / 120)));
+    for (var i=0;i<count;i++){
+      particles.push({
+        s: Math.random()* (path ? path.total : 1),
+        v: 70 + Math.random()*190,
+        len: 140 + Math.random()*300,
+        w: 1.1 + Math.random()*2.0,
+        hue: Math.random() < 0.22 ? 1 : 0,   // 1 = 暖白火花
+        off: (Math.random()-0.5)*5
+      });
+    }
+  }
+
+  function tracePath(step){
+    ctx.beginPath();
+    for (var i=0;i<path.pts.length;i+=step){
+      var p = path.pts[i];
+      if (i===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y);
+    }
+    var last = path.pts[path.pts.length-1];
+    ctx.lineTo(last.x, last.y);
+  }
+
+  function drawRail(){
+    if (!path) return;
+    ctx.save();
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    ctx.globalCompositeOperation = "lighter";
+    var layers = [
+      ["rgba(48,110,220,.10)", 16],
+      ["rgba(80,150,255,.10)", 7],
+      ["rgba(150,205,255,.20)", 2.4],
+      ["rgba(225,242,255,.34)", 0.9]
+    ];
+    for (var k=0;k<layers.length;k++){
+      tracePath(2);
+      ctx.strokeStyle = layers[k][0];
+      ctx.lineWidth = layers[k][1];
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // a comet head that rides the rail at the scroll position
+  function drawHead(now){
+    if (!path) return;
+    var s0 = Math.max(0, headS - 320);
+    var steps = 26;
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    ctx.lineCap = "round";
+    for (var k=0;k<steps;k++){
+      var a = pointAt(s0 + (headS-s0)*(k/steps));
+      var b = pointAt(s0 + (headS-s0)*((k+1)/steps));
+      if (!a || !b) continue;
+      var f = (k+1)/steps;
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+      ctx.strokeStyle = "rgba(190,230,255," + (0.05 + 0.55*f*f) + ")";
+      ctx.lineWidth = 0.8 + 2.6*f;
+      ctx.stroke();
+    }
+    var h = pointAt(headS);
+    if (h){
+      var g = ctx.createRadialGradient(h.x,h.y,0,h.x,h.y,46);
+      g.addColorStop(0,"rgba(240,250,255,.55)");
+      g.addColorStop(.35,"rgba(130,195,255,.22)");
+      g.addColorStop(1,"rgba(60,120,255,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(h.x,h.y,46,0,Math.PI*2); ctx.fill();
+      // short cross flare
+      ctx.strokeStyle = "rgba(220,240,255,.35)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(h.x-34,h.y); ctx.lineTo(h.x+34,h.y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(h.x,h.y-20); ctx.lineTo(h.x,h.y+20); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawParticles(dt){
+    if (!path) return;
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    for (var i=0;i<particles.length;i++){
+      var p = particles[i];
+      p.s += p.v*dt;
+      if (p.s - p.len > path.total) { p.s = -Math.random()*120; p.len = 60+Math.random()*180; }
+      var steps = 14;
+      var x0 = null, y0 = null;
+      for (var k=steps;k>=0;k--){
+        var s = p.s - p.len*(k/steps);
+        var q = pointAt(s);
+        if (!q) continue;
+        var x = q.x + p.off, y = q.y;
+        if (x0 !== null){
+          var a = Math.pow(1 - k/steps, 1.5) * 0.95;
+          ctx.beginPath();
+          ctx.moveTo(x0,y0); ctx.lineTo(x,y);
+          ctx.strokeStyle = p.hue ? "rgba(255,214,160,"+a+")" : "rgba(150,210,255,"+a+")";
+          ctx.lineWidth = p.w * (1 - k/steps*0.55);
+          ctx.stroke();
+        }
+        x0 = x; y0 = y;
+      }
+      // bright head
+      var hq = pointAt(p.s);
+      if (hq){
+        var g = ctx.createRadialGradient(hq.x+p.off, hq.y, 0, hq.x+p.off, hq.y, 20);
+        g.addColorStop(0, p.hue ? "rgba(255,238,205,.95)" : "rgba(226,244,255,.95)");
+        g.addColorStop(.4, "rgba(130,195,255,.30)");
+        g.addColorStop(1, "rgba(120,190,255,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(hq.x+p.off, hq.y, 20, 0, Math.PI*2); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawLeads(now){
+    if (!path || !nodes.length) return;
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    ctx.lineCap = "round";
+    for (var i=0;i<nodes.length;i++){
+      var n = nodes[i];
+      var hot = markers[i] && markers[i].classList.contains("hot");
+      var x1 = n.x + 10, x2 = n.cx + 2, y1 = n.y, y2 = n.cy;
+      var grad = ctx.createLinearGradient(x1, y1, x2, y2);
+      var a = hot ? 0.85 : 0.30;
+      grad.addColorStop(0, "rgba(150,205,255," + a + ")");
+      grad.addColorStop(0.55, "rgba(120,180,255," + (a*0.55) + ")");
+      grad.addColorStop(1, "rgba(80,140,255,0)");
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = hot ? 2.2 : 1.3;
+      ctx.stroke();
+
+      // a bead of light travelling from the rail into the card
+      var period = 2600;
+      var phase = ((now + i*430) % period) / period;
+      if (phase < 0.55){
+        var f = phase / 0.55;
+        var bx = x1 + (x2-x1)*f, by = y1 + (y2-y1)*f;
+        var r = hot ? 12 : 8;
+        var g = ctx.createRadialGradient(bx, by, 0, bx, by, r);
+        g.addColorStop(0, "rgba(235,247,255," + (hot ? .95 : .5) + ")");
+        g.addColorStop(1, "rgba(110,180,255,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(bx, by, r, 0, Math.PI*2); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawFlashes(now){
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    for (var i=flashes.length-1;i>=0;i--){
+      var f = flashes[i];
+      var life = (f.until - now)/f.dur;
+      if (life <= 0){ flashes.splice(i,1); continue; }
+      var r = 26 * (1.4 - life*0.5);
+      var g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, r);
+      g.addColorStop(0, "rgba(220,245,255,"+(0.55*life)+")");
+      g.addColorStop(0.45, "rgba(110,180,255,"+(0.24*life)+")");
+      g.addColorStop(1, "rgba(60,120,255,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(f.x, f.y, r, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function markHot(){
+    markers.forEach(function(m,i){
+      var r = m.getBoundingClientRect();
+      var mid = window.innerHeight * 0.42;
+      var on = r.top + r.height/2 < mid + 30;
+      m.classList.toggle("hot", on);
+      var pid = m.parentNode.querySelector(".pid");
+      if (pid) pid.classList.toggle("hot", on);
+      cards[i] && cards[i].classList.toggle("hot", on && r.top + r.height/2 > mid - 120);
+    });
+  }
+
+  function updateHead(){
+    if (!path || !nodes.length) return;
+    var mid = window.scrollY + window.innerHeight*0.42;
+    var best = 0;
+    for (var i=0;i<nodes.length;i++) if (nodes[i].y <= mid) best = i;
+    targetS = nodeS(best);
+  }
+
+  function tick(now){
+    var dt = Math.min(0.05, (now - lastT)/1000 || 0.016);
+    lastT = now;
+    ctx.clearRect(0,0,W,H);
+    drawRail();
+    if (!reduced){
+      headS += (targetS - headS) * Math.min(1, dt*3.2);
+      drawParticles(dt);
+      drawHead(now);
+      drawLeads(now);
+      drawFlashes(now);
+    } else {
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      ctx.beginPath();
+      for (var i=0;i<path.pts.length;i+=2){
+        var p = path.pts[i]; if (i===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y);
+      }
+      ctx.strokeStyle = "rgba(140,200,255,.35)"; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.restore();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function onScroll(){
+    var pb = document.getElementById("pbar");
+    if (pb){
+      var max = Math.max(1, document.body.scrollHeight - window.innerHeight);
+      pb.style.width = Math.min(100, (window.scrollY / max) * 100) + "%";
+    }
+    updateHead();
+    markHot();
+    // light bursts as the head crosses a node
+    if (path && !reduced){
+      for (var i=0;i<nodes.length;i++){
+        var s = nodeS(i);
+        if (Math.abs(headS - s) < 26 && !(nodes[i]._litAt && performance.now() - nodes[i]._litAt < 900)){
+          nodes[i]._litAt = performance.now();
+          flashes.push({ x:nodes[i].x, y:nodes[i].y, dur: 900, until: performance.now()+900 });
+        }
+      }
+    }
+  }
+
+  function init(){
+    buildCards();
+    measure();
+    spawnParticles();
+    if (!reduced) requestAnimationFrame(function(t){ lastT = t; tick(t); });
+    else tick(0);
+    window.addEventListener("scroll", onScroll, { passive:true });
+    window.addEventListener("resize", function(){ clearTimeout(window.__rz); window.__rz = setTimeout(function(){ measure(); markHot(); }, 120); });
+    setTimeout(function(){ measure(); onScroll(); }, 60);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ measure(); });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
