@@ -1,5 +1,7 @@
 # 路线图：从"10⁸ 能不能替代 10¹⁰"到现在的答案
 
+> **项目介绍页（已上线）**：<https://crlkcloud.cyou/argus/> —— 讲清「一次训练到底跑了什么」
+> （单文件 `docs/viz/ARGUS_INTRO.html`：20 圈训练环、loss 曲线、解析器事故、裁剪+抖动、四条死路）。
 > **可视化版（已上线）**：<https://crlkcloud.cyou/roadmap-light/> —— 同一份内容的「光轨流」网页
 > （单文件 docs/viz/ROADMAP_LIGHT.html，无外部依赖；左侧虚线支路可点开看每一条为什么被关掉）。
 >
