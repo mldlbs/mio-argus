@@ -28,6 +28,17 @@
   canvas#flow{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1}
   svg#rails{position:absolute;top:0;left:0;width:100%;z-index:0;pointer-events:none;overflow:visible}
   svg#rails text{font:10.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  svg#rails .flow{stroke-linecap:round;fill:none}
+  @keyframes railFlow{from{stroke-dashoffset:0}to{stroke-dashoffset:calc(-1 * var(--len))}}
+  @keyframes railFlowRev{from{stroke-dashoffset:calc(-1 * var(--len))}to{stroke-dashoffset:0}}
+  @keyframes sparkPulse{0%,100%{opacity:.25}50%{opacity:.9}}
+  @keyframes markBreath{
+    0%,100%{box-shadow:0 0 0 4px rgba(6,12,22,.9),0 0 14px rgba(80,150,255,.25)}
+    50%{box-shadow:0 0 0 4px rgba(6,12,22,.9),0 0 24px 5px rgba(120,200,255,.65)}
+  }
+  .marker{animation:markBreath 4.2s ease-in-out infinite}
+  .marker:nth-of-type(2n){animation-delay:-1.3s}
+  .marker:nth-of-type(3n){animation-delay:-2.4s}
   .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px}
 
   /* ---------- hero ---------- */
@@ -495,12 +506,31 @@
       d += (i===0 ? "M" : "L") + q.x.toFixed(1) + " " + q.y.toFixed(1);
     }
 
-    // glow + mid + core: three stacked strokes, all plain opacities (no blend modes needed)
+    // <defs>: a real bloom (gaussian) + a node halo gradient
+    var defs = el("defs", {});
+    var filt = el("filter", { id: "railGlow", x: "-15%", y: "-10%", width: "130%", height: "120%" });
+    filt.appendChild(el("feGaussianBlur", { stdDeviation: "7" }));
+    defs.appendChild(filt);
+    var rg = el("radialGradient", { id: "nodeHalo" });
+    rg.appendChild(el("stop", { offset: "0%", "stop-color": "#bfe3ff", "stop-opacity": "0.55" }));
+    rg.appendChild(el("stop", { offset: "45%", "stop-color": "#5aa8ff", "stop-opacity": "0.18" }));
+    rg.appendChild(el("stop", { offset: "100%", "stop-color": "#2a6cff", "stop-opacity": "0" }));
+    defs.appendChild(rg);
+    svg.appendChild(defs);
+
+    // the bloom: one blurred copy under everything
+    svg.appendChild(el("path", {
+      d: d, fill: "none", stroke: "#4a9bff", "stroke-opacity": 0.55,
+      "stroke-width": 13, "stroke-linecap": "round", "stroke-linejoin": "round",
+      filter: "url(#railGlow)"
+    }));
+
+    // glow + mid + core: stacked strokes, plain opacities (no blend modes needed)
     var layers = [
-      { w: 22, c: "#3f8dff", o: 0.14 },
-      { w: 10, c: "#5aa8ff", o: 0.22 },
-      { w: 3.6,c: "#a8d6ff", o: 0.55 },
-      { w: 1.3,c: "#f2fbff", o: 0.95 }
+      { w: 26, c: "#3f8dff", o: 0.16 },
+      { w: 12, c: "#5aa8ff", o: 0.24 },
+      { w: 4.2,c: "#a8d6ff", o: 0.55 },
+      { w: 1.4,c: "#f2fbff", o: 0.95 }
     ];
     for (var k=0;k<layers.length;k++){
       svg.appendChild(el("path", {
@@ -509,18 +539,40 @@
       }));
     }
 
+    // flowing light trains: dashes animated along the very same path (pure SVG/CSS, no canvas)
+    var total = d ? (path.total || 1) : 1;
+    var flows = [
+      { c: "#dff0ff", w: 2.0, o: 0.95, dash: "170 1200", dur: 7.5 },
+      { c: "#8fd0ff", w: 4.2, o: 0.55, dash: "90 1500",  dur: 11 },
+      { c: "#ffe0b0", w: 1.6, o: 0.75, dash: "36 1800",  dur: 16 },
+      { c: "#9ec9ff", w: 1.2, o: 0.5,  dash: "240 2600", dur: 22 }
+    ];
+    for (var f=0; f<flows.length; f++){
+      var pf = el("path", {
+        d: d, fill: "none", stroke: flows[f].c,
+        "stroke-opacity": flows[f].o, "stroke-width": flows[f].w,
+        "stroke-dasharray": flows[f].dash, class: "flow"
+      });
+      pf.style.setProperty("--len", total);
+      pf.style.animation = "railFlow " + flows[f].dur + "s linear infinite";
+      pf.style.animationDelay = (-flows[f].dur * (f / flows.length)).toFixed(2) + "s";
+      svg.appendChild(pf);
+    }
+
     // branches (dead ends / live side paths)
     for (var b2=0;b2<BRANCHES.length;b2++){
       var b = BRANCHES[b2];
       var g = BR_GEO[b2];
       if (!g) continue;
       var live = b.tone === "live";
-      svg.appendChild(el("line", {
+      var bl = el("line", {
         x1: g.x0, y1: g.y0, x2: g.x1, y2: g.y1,
         stroke: live ? "#78c8ff" : "#d06a63",
-        "stroke-opacity": live ? 0.55 : 0.42,
-        "stroke-width": 1.2, "stroke-dasharray": "5 5", "stroke-linecap": "round"
-      }));
+        "stroke-opacity": live ? 0.62 : 0.5,
+        "stroke-width": live ? 1.5 : 1.3, "stroke-dasharray": "5 5", "stroke-linecap": "round"
+      });
+      bl.style.animation = "sparkPulse " + (live ? 2.6 : 5.2) + "s ease-in-out infinite";
+      svg.appendChild(bl);
       svg.appendChild(el("circle", {
         cx: g.x1, cy: g.y1, r: live ? 3.2 : 2.4,
         fill: live ? "#8fd4ff" : "#c26a63", "fill-opacity": live ? 0.85 : 0.55
@@ -538,6 +590,13 @@
         t.setAttribute("text-anchor", "end");
       }
       svg.appendChild(t);
+    }
+
+    // soft halo under each node (keeps the "lit" look without canvas)
+    for (var h2=0;h2<nodes.length;h2++){
+      svg.appendChild(el("circle", {
+        cx: nodes[h2].x, cy: nodes[h2].y, r: 26, fill: "url(#nodeHalo)"
+      }));
     }
 
     // light leads from each node into its card
@@ -572,7 +631,7 @@
 
   function spawnParticles(){
     particles = [];
-    var count = Math.max(30, Math.min(64, Math.round((path ? path.total : 3000) / 120)));
+    var count = Math.max(22, Math.min(46, Math.round((path ? path.total : 3000) / 160)));
     for (var i=0;i<count;i++){
       particles.push({
         s: Math.random()* (path ? path.total : 1),
@@ -601,10 +660,10 @@
     ctx.lineJoin = "round"; ctx.lineCap = "round";
     ctx.globalCompositeOperation = "lighter";
     var layers = [
-      ["rgba(48,110,220,.10)", 22],
-      ["rgba(90,165,255,.14)", 9],
-      ["rgba(165,215,255,.26)", 3.2],
-      ["rgba(235,248,255,.42)", 1.0]
+      ["rgba(48,110,220,.05)", 26],
+      ["rgba(90,165,255,.07)", 11],
+      ["rgba(165,215,255,.12)", 3.6],
+      ["rgba(235,248,255,.18)", 1.1]
     ];
     for (var k=0;k<layers.length;k++){
       tracePath(2);
@@ -965,8 +1024,18 @@
     buildCards();
     measure();
     spawnParticles();
-    if (!reduced) requestAnimationFrame(function(t){ lastT = t; tick(t); });
-    else tick(0);
+    if (reduced){
+      // 静态/弱机：保留 SVG 流光，但放慢一倍，且不跑 canvas 粒子
+      var flows = document.querySelectorAll("#rails .flow");
+      for (var i=0;i<flows.length;i++){
+        var cur = flows[i].style.animationDuration || "8s";
+        var sec = parseFloat(cur) || 8;
+        flows[i].style.animationDuration = (sec * 2.2) + "s";
+      }
+      tick(0);
+    } else {
+      requestAnimationFrame(function(t){ lastT = t; tick(t); });
+    }
     window.addEventListener("scroll", onScroll, { passive:true });
 
     canvas.addEventListener("mousemove", function(e){
