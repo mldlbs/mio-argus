@@ -20,6 +20,7 @@ TASK = "<CAPTION_TO_PHRASE_GROUNDING>"
 BIN = 1000
 CROP = None          # (x, y, w, h) in SCREEN coords; set by --crop "120,120,1000,520"
 TASK_CROP = {}       # task -> (x, y, w, h) in SCREEN coords; set by --crop-per-task
+SHOT_CROP = {}       # screenshot -> (x, y, w, h); set by --crop-follow (one crop per capture)
 CROP_JITTER = 0      # pixels of random crop-origin jitter during TRAINING (0 = off)
 DATA = ROOT / "artifacts/computer_use_inloop/tk_layouts/demo.json"
 SPLITS = ROOT / "results/computer_use/m2i_splits.json"
@@ -134,12 +135,21 @@ def jitter_box(row, box):
     return (max(0, min(x + dx, sw - w)), max(0, min(y + dy, sh - h)), w, h)
 
 
+def crop_box_for(row):
+    """The crop this row is trained/evaluated with (None = full screenshot)."""
+    if CROP is not None:
+        return CROP
+    if TASK_CROP:
+        return TASK_CROP.get(row["meta"]["task"])
+    if SHOT_CROP:
+        return SHOT_CROP.get(row["screenshot"])
+    return None
+
+
 def crop_image(row):
     from PIL import Image
     img = Image.open(row["screenshot"]).convert("RGB")
-    box = CROP
-    if box is None and TASK_CROP:
-        box = TASK_CROP.get(row["meta"]["task"])
+    box = crop_box_for(row)
     if box is None:
         return img, 0, 0
     if CROP_JITTER:
@@ -160,7 +170,7 @@ def build_example(proc, row):
     inputs = proc(text=TASK + phrase_of(row["instruction"]) + " button", images=img,
                   return_tensors="pt")
     bx, by, bw, bh = box_of(row)
-    active = CROP if CROP is not None else TASK_CROP.get(row["meta"]["task"])
+    active = crop_box_for(row)
     if active is not None:
         bx, by = bx - off_x, by - off_y
         sw, sh = active[2], active[3]
@@ -338,6 +348,9 @@ def main():
     ap.add_argument("--crop", default="", help="窗口裁剪 x,y,w,h（屏幕坐标）")
     ap.add_argument("--crop-per-task", action="store_true",
                     help="每个录制裁剪到其自身目标并集 + 20px（上界实验，用到目标位置）")
+    ap.add_argument("--crop-follow", action="store_true",
+                    help="每张截图按自身窗口居中裁剪（尺寸取 --crop 的 w,h），"
+                         "多窗口位置数据集必须用这个：单一固定框对每次采集都错位")
     ap.add_argument("--crop-margin", type=int, default=20)
     ap.add_argument("--seed", type=int, default=-1,
                     help="固定 torch/numpy/random 种子；-1 = 不固定")
@@ -387,6 +400,31 @@ def main():
                      for t, a in agg.items()}
         print(f"[cfg] per-task crop for {len(TASK_CROP)} recordings, e.g. "
               f"{list(TASK_CROP.items())[0]}")
+    if args.crop_follow:
+        global SHOT_CROP
+        if not CROP:
+            ap.error("--crop-follow 需要 --crop x,y,w,h 给出裁剪尺寸（x,y 会按每张截图重算）")
+        cw, ch = CROP[2], CROP[3]
+        tr_rows, va_rows = load_pairs()
+        per = {}
+        for r in list(tr_rows) + list(va_rows):
+            x, y, w, h = box_of(r)
+            a = per.setdefault(r["screenshot"], [x, y, x + w, y + h])
+            a[0] = min(a[0], x); a[1] = min(a[1], y)
+            a[2] = max(a[2], x + w); a[3] = max(a[3], y + h)
+        for shot, a in per.items():
+            cx, cy = (a[0] + a[2]) / 2.0, (a[1] + a[3]) / 2.0
+            sw, sh = next(r["screen"] for r in list(tr_rows) + list(va_rows)
+                          if r["screenshot"] == shot)
+            x = int(round(cx - cw / 2.0))
+            y = int(round(cy - ch / 2.0))
+            SHOT_CROP[shot] = (max(0, min(x, sw - cw)), max(0, min(y, sh - ch)), cw, ch)
+        CROP = None          # 走 crop_box_for 的 SHOT_CROP 分支
+        sizes = {(v[2], v[3]) for v in SHOT_CROP.values()}
+        origins = [(v[0], v[1]) for v in SHOT_CROP.values()]
+        print(f"[cfg] per-shot crop: {len(SHOT_CROP)} screenshots, size {sizes}, "
+              f"origins x {min(o[0] for o in origins)}-{max(o[0] for o in origins)} "
+              f"y {min(o[1] for o in origins)}-{max(o[1] for o in origins)}")
     print(f"[cfg] model={MODEL} work={WORK} crop={CROP}")
     if args.mode == "dry":
         import torch as _torch

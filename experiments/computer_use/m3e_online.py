@@ -50,7 +50,9 @@ def start_app(seed, horizon, labelset, pos="120,120"):
     return proc, st
 
 
-def make_brain(arm, ckpt, side, crop=None):
+def make_brain(arm, ckpt, side, crop=None, crop_box=None):
+    """crop_box: optional 1-element list; when set, the current crop is read from it per call
+    (used by --crop-follow, where each trial's window sits at a slightly different origin)."""
     import torch
     if arm == "florence":
         from transformers import AutoModelForCausalLM, AutoProcessor
@@ -63,8 +65,9 @@ def make_brain(arm, ckpt, side, crop=None):
         proc = AutoProcessor.from_pretrained(F_MODEL, trust_remote_code=True)
 
         def brain(img, instr):
-            if crop:
-                cx0, cy0, cw, ch = crop
+            c = crop_box[0] if crop_box is not None else crop
+            if c:
+                cx0, cy0, cw, ch = c
                 feed = img.crop((cx0, cy0, cx0 + cw, cy0 + ch))
             else:
                 feed = img
@@ -80,8 +83,8 @@ def make_brain(arm, ckpt, side, crop=None):
                 return img.size[0] // 2, img.size[1] // 2
             dx = (b[0] + b[2]) / 2 / 1000 * W
             dy = (b[1] + b[3]) / 2 / 1000 * H
-            if crop:
-                return crop[0] + dx, crop[1] + dy
+            if c:
+                return c[0] + dx, c[1] + dy
             return dx, dy
         return brain
 
@@ -128,6 +131,9 @@ def main():
     ap.add_argument("--labelset", default="confusable")
     ap.add_argument("--side", type=int, default=0)
     ap.add_argument("--crop", default="", help="窗口裁剪 x,y,w,h（屏幕坐标，florence 臂）")
+    ap.add_argument("--crop-follow", action="store_true",
+                    help="每个 trial 按该 trial 的窗口位置重新居中裁剪（尺寸取 --crop 的 w,h）；"
+                         "训练用 --crop-follow 时评测必须同样处理，否则几何对不上")
     ap.add_argument("--pos", default="120,120", help="应用窗口位置（须与 --crop 对应）")
     ap.add_argument("--ckpt", default=str(ROOT / "artifacts/computer_use_inloop/florence_tk_hard/final.pth"))
     ap.add_argument("--out", default="results/computer_use/m3e2_online.json")
@@ -135,7 +141,11 @@ def main():
 
     import pyautogui
     crop = tuple(int(v) for v in args.crop.split(",")) if args.crop else None
-    brain = make_brain(args.arm, args.ckpt, args.side, crop)
+    follow = [None] if args.crop_follow else None
+    if follow is not None and not crop:
+        ap.error("--crop-follow 需要 --crop x,y,w,h 给出裁剪尺寸")
+    brain = make_brain(args.arm, args.ckpt, args.side,
+                       None if follow is not None else crop, follow)
 
     rows, ok = [], 0
     for t in range(args.trials):
@@ -146,6 +156,12 @@ def main():
             continue
         seq = st["seq"]
         buttons = st["buttons"]
+        if follow is not None:
+            xs = [p[0] for p in buttons.values()]
+            ys = [p[1] for p in buttons.values()]
+            cw, ch = crop[2], crop[3]
+            cx, cy = (min(xs) + max(xs)) / 2.0, (min(ys) + max(ys)) / 2.0
+            follow[0] = (int(round(cx - cw / 2.0)), int(round(cy - ch / 2.0)), cw, ch)
         steps, hit = [], False
         for step, target in enumerate(seq, 1):
             img = pyautogui.screenshot()
@@ -162,7 +178,8 @@ def main():
             if step == len(seq):
                 hit = True
         ok += int(hit)
-        rows.append({"trial": t + 1, "seed": seed, "seq": seq, "hit": hit, "steps": steps})
+        rows.append({"trial": t + 1, "seed": seed, "seq": seq, "hit": hit, "steps": steps,
+                     "crop": list(follow[0]) if follow is not None else (list(crop) if crop else None)})
         print(f"  [{args.arm} H={args.horizon}] seed {seed}: {'PASS' if hit else 'FAIL'} "
               f"{sum(s['ok'] for s in steps)}/{len(seq)}", flush=True)
         try:
@@ -172,7 +189,9 @@ def main():
         time.sleep(0.3)
 
     payload = {"arm": args.arm, "horizon": args.horizon, "trials": args.trials,
-               "side": args.side, "success": ok, "rate": ok / max(args.trials, 1), "rows": rows}
+               "side": args.side, "success": ok, "rate": ok / max(args.trials, 1), "rows": rows,
+               "crop": list(crop) if crop else None, "crop_follow": bool(args.crop_follow),
+               "labelset": args.labelset, "ckpt": str(args.ckpt)}
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)
     existing = []

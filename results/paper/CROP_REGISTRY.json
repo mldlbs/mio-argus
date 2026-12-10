@@ -1,0 +1,14 @@
+{
+ "note": "每个数据集实际使用的裁剪方式。nightly_audit 的 crop_fit 检查会验证每个配置都装得下全部点击目标（M3S_CROP_AUDIT.md）。换框时改这里，不要只改命令行。mode=fixed 是单框，mode=per-shot 是每张截图按自身窗口居中（--crop-follow）。",
+ "pairs": [
+  {"data": "artifacts/computer_use_inloop/tk_hard/demo.json", "mode": "fixed",
+   "crop": "120,120,1000,520", "labels": 12,
+   "why": "12 标签网格 943x394，原框即装得下（92-100% 那条线）"},
+  {"data": "artifacts/computer_use_inloop/tk_wide/demo_merged.json", "mode": "per-shot",
+   "crop": "161,227,1072,508", "labels": 30,
+   "why": "M3-s 臂 A：单一固定框在 4 个窗口位置下只有 41% 的行落在框内，改用 --crop-follow"},
+  {"data": "artifacts/computer_use_inloop/tk_distinct/demo.json", "mode": "per-shot",
+   "crop": "161,227,1072,508", "labels": 30,
+   "why": "M3-s 臂 B：与臂 A 同配方，才能只比较标签词表"}
+ ]
+}

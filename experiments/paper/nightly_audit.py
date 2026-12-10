@@ -76,6 +76,33 @@ def check_g6():
             "detail": detail, "fact": fact, "missing": missing}
 
 
+def check_crop_fit():
+    """每个数据集在它被使用的裁剪框下，必须装得下全部点击目标。
+
+    存在的理由：30 标签全部实验都用 --crop 120,120,1000,520，而按钮并集是 1021x459，
+    最右列/最下行落在框外 —— 评测时那些按钮根本不在模型输入里（`M3S_CROP_AUDIT.md`）。
+    这类错误不会有报错，只会悄悄压低成绩，所以必须机检。
+    """
+    reg = ROOT / "results/paper/CROP_REGISTRY.json"
+    if not reg.exists():
+        return {"id": "crop_fit", "status": "SKIP", "detail": "无 CROP_REGISTRY.json", "fact": None}
+    pairs = json.loads(reg.read_text(encoding="utf-8")).get("pairs", [])
+    bad = []
+    for p in pairs:
+        cmd = [sys.executable, "experiments/computer_use/check_crop_fit.py",
+               "--data", p["data"], "--crop", p["crop"]]
+        if p.get("mode") == "per-shot":
+            cmd.append("--per-shot")
+        code, out = sh(cmd)
+        if code != 0:
+            m = re.search(r"(\d+) (?:targets outside|labels fall outside)", out)
+            bad.append(f"{Path(p['data']).parent.name}@{p['crop']}({m.group(1) if m else '?'})")
+    detail = f"{len(pairs)} 对数据集/裁剪框已核验" if not bad else f"装不下：{bad}"
+    return {"id": "crop_fit", "status": "PASS" if not bad else "FAIL",
+            "detail": detail,
+            "fact": f"crop excludes targets: {','.join(bad)}" if bad else None}
+
+
 def check_tests():
     code, out = sh([sys.executable, "-m", "pytest", "-q"], timeout=900)
     m = re.search(r"(\d+) passed(?:, (\d+) failed)?(?:, (\d+) error)?", out)
@@ -176,7 +203,7 @@ def main():
     args = ap.parse_args()
 
     ledger = load_ledger()
-    checks = [check_git(), check_leak(), check_g6(), check_ledger_age(ledger)]
+    checks = [check_git(), check_leak(), check_g6(), check_crop_fit(), check_ledger_age(ledger)]
     if not args.fast:
         checks.append(check_tests())
     checks = apply_acks(checks, load_acks())
