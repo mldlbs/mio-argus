@@ -9,6 +9,9 @@
    "why": "M3-s 臂 A：旧固定框只有 41% 训练行可用、标签误差 p90 326px；follow + 抖动 24 把误差压到 0"},
   {"dataset": "tk_distinct", "data": "artifacts/computer_use_inloop/tk_distinct/demo.json", "mode": "per-shot",
    "crop": "161,227,1072,508", "jitter": 24, "labels": 30,
-   "why": "M3-s 臂 B：与臂 A 同配方，才能只比较标签词表"}
+   "why": "M3-s 臂 B2：271 对、9 对/标签；与 B1 同量对照，只差词表有没有前缀"},
+  {"dataset": "tk_wide_nominal", "data": "artifacts/computer_use_inloop/tk_wide/demo_nominal.json", "mode": "per-shot",
+   "crop": "161,227,1072,508", "jitter": 24, "labels": 30,
+   "why": "M3-s 臂 B1：tk_wide 的 nominal 单窗口子集（270 对、9 对/标签），作 B2 的同数据量对照"}
  ]
 }
