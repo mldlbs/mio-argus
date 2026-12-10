@@ -26,9 +26,12 @@ if "--pos" in sys.argv:
     POS = sys.argv[sys.argv.index("--pos") + 1]
 
 LABELS = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot"]
+SPARSE = 0
 LABELSET = "basic"
 if "--labelset" in sys.argv:
     LABELSET = sys.argv[sys.argv.index("--labelset") + 1]
+if "--sparse" in sys.argv:
+    SPARSE = int(sys.argv[sys.argv.index("--sparse") + 1])
 if LABELSET == "confusable":
     LABELS = ["Copy", "Copy All", "Copy Path", "Paste", "Paste Special", "Paste Link",
               "Save", "Save As", "Save All", "Open", "Open Recent", "Open Folder"]
@@ -103,6 +106,17 @@ def main():
     cw, ch = 980 // cols, 440 // rows
     cells = [(c * cw, r * ch) for r in range(rows) for c in range(cols)]
     rng.shuffle(cells)
+    if SPARSE:
+        # 稀疏网格（M3-w）：网格/间距/裁剪都不变，只少画按钮。
+        # 保留四角，保证按钮并集仍然覆盖整幅网格（否则裁剪框会缩小，实验就不成立了）。
+        cols, rows = 6, 5
+        cw, ch = 980 // cols, 440 // rows
+        all_cells = [(c * cw, r * ch) for r in range(rows) for c in range(cols)]
+        corners = [0, cols - 1, (rows - 1) * cols, rows * cols - 1]
+        rest = [i for i in range(len(all_cells)) if i not in corners]
+        rng.shuffle(rest)
+        keep = sorted(corners + rest[:max(0, SPARSE - len(corners))])
+        cells = [all_cells[i] for i in keep]
 
     widgets = []
 
@@ -131,6 +145,8 @@ def main():
         widgets.append((label, w))
 
     for i, lab in enumerate(LABELS):
+        if SPARSE and i >= SPARSE:
+            break
         x0, y0 = cells[i]
         mk(lab, x0, y0)
 
