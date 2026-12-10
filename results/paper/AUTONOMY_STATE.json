@@ -1,7 +1,7 @@
 {
- "version": 173,
- "updated": "2026-12-10T14:26:31",
- "last_run": "2026-12-10T14:26:31",
+ "version": 170,
+ "updated": "2026-12-10T11:20:00",
+ "last_run": "2026-12-10T11:20:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "Label-error calibration (new --mode labels, same code path as training): the old 30-label recipe put the target a median 52px / p90 326px / max 595px away from the truth, while the 12-label line (jitter 120, C12.2) is only 0/14/76px - so C12.2 is intact and the 30-label band was the corrupted one. crop-follow + jitter 24 gives 0px error, 0 clamped, 1079 distinct labels. Jitter must fit the crop margin (24.5px), so arm A/B now use --crop-jitter 24",
@@ -952,6 +952,11 @@
    "date": "2026-12-10",
    "action": "Add --mode labels + label_health audit check; calibrate jitter",
    "result": "old 30-label labels were 52/326/595px off vs 12-label 0/14/76px (C12.2 intact); jitter 24 gives 0px error; both audit guards verified to FAIL on the old recipe"
+  },
+  {
+   "date": "2026-12-10",
+   "action": "Optimize rendering performance of both deployed pages",
+   "result": "per-frame work cut (viewport canvas, no filters, cached path lookup, fewer invalidations); deployed, md5 matched"
   }
  ],
  "blockers": [
@@ -1156,6 +1161,7 @@
   "crop_follow": "implemented --crop-follow in finetune_florence_tk.py (SHOT_CROP keyed by screenshot) and in m3e_online.py (per-trial crop from the window's own button bbox, and the crop is now recorded in the result json - earlier runs did not record it). check_crop_fit.py grew a --per-shot mode and nightly_audit grew a crop_fit check driven by results/paper/CROP_REGISTRY.json; the guard was tested both ways (FAILs on the old crop, PASSes on the new one)",
   "m3s_ready": "M3-s is run-ready: dry-mode smoke tests pass for both recipes (per-shot follow + jitter on tk_wide, fixed crop on tk_hard as a regression check), the build path prints crop=per-shot(38 shots, 1072x508), and M3S_RUNBOOK.md has the exact commands plus a pre-flight crop check. Old online jsons never recorded the crop, so M3Q_RESULTS now says so explicitly",
   "deficit_split": "eval side: 3/36, 3/56, 5/90 clicks were on targets outside the crop (8/5/6%) -> visible-target accuracy 64->70%, 31->58%, 31->74%. training side: 730/1080 rows have a coordinate clamped, 130/1080 (12%) are the single label (999,999,999,999) across 30 different instructions",
-  "label_error": "px error of the decoded label vs the true click: old tk_wide 52/326/595, follow+j120 0/13/55, follow+j24 0/0/1, tk_hard fixed+j120 0/14/76. Button is 120x48 so >24px vertical error misses. nightly_audit now has a label_health check (p90<=24px) next to crop_fit; both were tested by temporarily restoring the old recipe (both FAIL, exit 1) and then reverting"
+  "label_error": "px error of the decoded label vs the true click: old tk_wide 52/326/595, follow+j120 0/13/55, follow+j24 0/0/1, tk_hard fixed+j120 0/14/76. Button is 120x48 so >24px vertical error misses. nightly_audit now has a label_health check (p90<=24px) next to crop_fit; both were tested by temporarily restoring the old recipe (both FAIL, exit 1) and then reverting",
+  "viz_perf": "both pages optimized: roadmap canvas is viewport-sized (985x700 vs 985x6090, i.e. 8.7x less cleared per frame) and no longer redraws the rail; all SVG gaussian filters removed (stacked strokes instead); comets use a cached arc-length lookup instead of getPointAtLength; branch visuals are no longer drawn twice (SVG owns them, canvas only on hover); hot-state box-shadow/transform transitions removed; scroll handler rAF-throttled; rAF pauses when the tab is hidden. Intro: no scroll-reveal transitions, one animated layer (ring marker is static), 30fps cap, ?static=1 supported"
  }
 }

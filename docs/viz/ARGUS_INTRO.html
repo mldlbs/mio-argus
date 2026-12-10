@@ -182,9 +182,8 @@
   }
   ul.plain li b{color:#e9f6ff}
 
-  .js .reveal{transform:translateY(12px);transition:transform .5s ease}
-  .js .reveal.in{transform:none}
-  @media (prefers-reduced-motion: reduce){ .js .reveal{transform:none;transition:none} }
+  /* no scroll-reveal animation: transitioning large cards forces a repaint per frame */
+  .js .reveal{transform:none}
 
   footer{border-top:1px solid rgba(110,160,240,.10);padding:34px 0 46px;color:#66798f;font-size:12px}
   footer .fin{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
@@ -232,9 +231,6 @@
 <header>
   <svg id="heroRail" viewBox="0 0 1200 300" aria-hidden="true">
     <defs>
-      <filter id="hg" x="-20%" y="-40%" width="140%" height="180%">
-        <feGaussianBlur stdDeviation="9"/>
-      </filter>
       <radialGradient id="hcomet">
         <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
         <stop offset="22%" stop-color="#cfeaff" stop-opacity=".8"/>
@@ -636,7 +632,8 @@ python experiments\computer_use\m3e_online.py `
 <script>
 (function(){
   document.documentElement.className += " js";
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+                /[?&]static=1\b/.test(window.location.search);
 
   /* ================= hero rail + comets (SVG, rAF driven) ================= */
   function el(tag, attrs){
@@ -663,9 +660,11 @@ python experiments\computer_use\m3e_online.py `
     heroD += (i ? "L" : "M") + heroPts[i][0].toFixed(1) + " " + heroPts[i][1].toFixed(1);
   }
 
-  var heroPath = el("path", { d: heroD, fill:"none", stroke:"#4a9bff", "stroke-opacity":.30,
-                              "stroke-width":16, "stroke-linecap":"round", filter:"url(#hg)" });
-  heroG.appendChild(heroPath);
+  // bloom without a filter: wide faint strokes repaint far cheaper than a gaussian
+  heroG.appendChild(el("path", { d: heroD, fill:"none", stroke:"#3f8dff", "stroke-opacity":.09,
+                                 "stroke-width":36, "stroke-linecap":"round" }));
+  heroG.appendChild(el("path", { d: heroD, fill:"none", stroke:"#4a9bff", "stroke-opacity":.16,
+                                 "stroke-width":18, "stroke-linecap":"round" }));
 
   var heroLayers = [
     { w: 10, c: "#5aa8ff", o: .16 },
@@ -692,10 +691,31 @@ python experiments\computer_use\m3e_online.py `
     flows.push({ el:p, speed: heroFlows[f].speed, phase: f*260 });
   }
 
-  // travelling heads
-  var meter = el("path", { d: heroD, fill:"none", stroke:"none" });
-  heroG.appendChild(meter);
-  var heroLen = meter.getTotalLength ? meter.getTotalLength() : 1300;
+  // travelling heads: arc-length table over the sampled polyline (no getPointAtLength)
+  var heroLen = 0, heroCum = [0];
+  (function(){
+    for (var i=1;i<heroPts.length;i++){
+      var dx = heroPts[i][0]-heroPts[i-1][0], dy = heroPts[i][1]-heroPts[i-1][1];
+      heroLen += Math.sqrt(dx*dx + dy*dy);
+      heroCum.push(heroLen);
+    }
+  })();
+
+  function heroPointAt(dist){
+    if (!heroLen) return { x:0, y:0 };
+    var d = dist % heroLen; if (d < 0) d += heroLen;
+    var lo = 0, hi = heroCum.length - 1;
+    while (lo < hi - 1){
+      var mid = (lo + hi) >> 1;
+      if (heroCum[mid] <= d) lo = mid; else hi = mid;
+    }
+    var seg = (heroCum[hi] - heroCum[lo]) || 1;
+    var t = (d - heroCum[lo]) / seg;
+    return {
+      x: heroPts[lo][0] + (heroPts[hi][0] - heroPts[lo][0]) * t,
+      y: heroPts[lo][1] + (heroPts[hi][1] - heroPts[lo][1]) * t
+    };
+  }
 
   var comets = [];
   var specs = [
@@ -732,7 +752,7 @@ python experiments\computer_use\m3e_online.py `
         var pt = C.parts[q];
         var frac = base - pt.back;
         if (frac < 0) frac += 1;
-        var pos = meter.getPointAtLength(frac * heroLen);
+        var pos = heroPointAt(frac * heroLen);
         pt.node.setAttribute("cx", pos.x.toFixed(1));
         pt.node.setAttribute("cy", pos.y.toFixed(1));
       }
@@ -815,22 +835,14 @@ python experiments\computer_use\m3e_online.py `
     c3.textContent = "≈ 12 min";
     ring.appendChild(c3);
 
-    // the travelling head
+    // a fixed marker at the top of the loop (the ring is static on purpose)
     var g = el("g", {});
-    g.appendChild(el("circle", { r:14, fill:"#6fb8ff", "fill-opacity":.16 }));
-    g.appendChild(el("circle", { r:4.6, fill:"#8fd0ff", "fill-opacity":.55 }));
-    g.appendChild(el("circle", { r:2.3, fill:"#ffffff" }));
+    g.appendChild(el("circle", { r:12, fill:"#6fb8ff", "fill-opacity":.12 }));
+    g.appendChild(el("circle", { r:4.2, fill:"#8fd0ff", "fill-opacity":.5 }));
+    g.appendChild(el("circle", { r:2.1, fill:"#ffffff" }));
+    g.setAttribute("transform", "translate(" + CX + "," + (CY - R) + ")");
     ring.appendChild(g);
-    ring.__comet = g;
   })();
-
-  function moveRing(now){
-    var k = reduced ? 0.35 : 1;
-    var ang = (now * 0.001 * 22 * k) % 360;
-    var p = polar(R, ang);
-    ring.__comet.setAttribute("transform",
-      "translate(" + p[0].toFixed(1) + "," + p[1].toFixed(1) + ")");
-  }
 
   /* ================= loss chart ================= */
   (function drawLoss(){
@@ -868,9 +880,6 @@ python experiments\computer_use\m3e_online.py `
     var darea = dline + "L" + X(data[data.length-1][0]).toFixed(1) + " " + (H-PB) + "L" + X(data[0][0]).toFixed(1) + " " + (H-PB) + "Z";
 
     var defs = el("defs", {});
-    var lf = el("filter", { id:"lg2", x:"-20%", y:"-40%", width:"140%", height:"180%" });
-    lf.appendChild(el("feGaussianBlur", { stdDeviation:"5" }));
-    defs.appendChild(lf);
     var lg = el("linearGradient", { id:"la", x1:"0", y1:"0", x2:"0", y2:"1" });
     lg.appendChild(el("stop", { offset:"0%", "stop-color":"#5aa8ff", "stop-opacity":".16" }));
     lg.appendChild(el("stop", { offset:"55%", "stop-color":"#5aa8ff", "stop-opacity":".05" }));
@@ -881,7 +890,7 @@ python experiments\computer_use\m3e_online.py `
     svg.appendChild(el("path", { d:darea, fill:"url(#la)", stroke:"none" }));
     svg.appendChild(el("path", { d:dline, fill:"none", stroke:"#8fd0ff",
       "stroke-width":2.2, "stroke-linejoin":"round", "stroke-linecap":"round",
-      filter:"url(#lg2)" }));
+      }));
     svg.appendChild(el("path", { d:dline, fill:"none", stroke:"#dff0ff",
       "stroke-width":1.5, "stroke-linejoin":"round", "stroke-linecap":"round" }));
 
@@ -955,12 +964,28 @@ python experiments\computer_use\m3e_online.py `
   }, 1200);
 
   /* ================= rAF loop ================= */
+  var lastPaint = 0;
   function frame(now){
+    if (document.hidden){ running = false; return; }
+    if (!reduced && now - lastPaint < 32){
+      rafId = requestAnimationFrame(frame);
+      return;
+    }
+    lastPaint = now;
     moveHero(now);
-    moveRing(now);
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  var rafId = 0, running = false;
+  function start(){
+    if (running) return;
+    running = true;
+    rafId = requestAnimationFrame(frame);
+  }
+  start();
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden){ running = false; cancelAnimationFrame(rafId); }
+    else start();
+  });
 })();
 </script>
 </body>

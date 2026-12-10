@@ -25,8 +25,8 @@
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  canvas#flow{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1}
-  svg#rails{position:absolute;top:0;left:0;width:100%;z-index:0;pointer-events:none;overflow:visible}
+  canvas#flow{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none;contain:strict}
+  svg#rails{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
   svg#rails text{font:10.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
   svg#rails .flow{stroke-linecap:round;fill:none}
   @keyframes railFlow{from{stroke-dashoffset:0}to{stroke-dashoffset:calc(-1 * var(--len))}}
@@ -39,7 +39,7 @@
   .marker{animation:markBreath 4.2s ease-in-out infinite}
   .marker:nth-of-type(2n){animation-delay:-1.3s}
   .marker:nth-of-type(3n){animation-delay:-2.4s}
-  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px}
+  .wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 28px}
 
   /* ---------- hero ---------- */
   header.hero{position:relative;padding:78px 0 26px;min-height:44vh;display:flex;flex-direction:column;justify-content:center}
@@ -82,7 +82,7 @@
     position:absolute;right:18px;top:26px;width:13px;height:13px;border-radius:50%;
     background:#0a1626;border:1px solid rgba(120,180,240,.45);
     box-shadow:0 0 0 4px rgba(6,12,22,.9),0 0 18px rgba(80,150,255,.18);
-    transition:background .35s,box-shadow .35s,border-color .35s,transform .35s;
+    transition:background .18s,border-color .18s;
   }
   .marker.hot{
     background:#dff0ff;border-color:#dff0ff;transform:scale(1.25);
@@ -98,7 +98,7 @@
     position:relative;max-width:900px;border:1px solid var(--line);border-radius:14px;
     background:linear-gradient(180deg,rgba(12,20,33,.86),rgba(8,13,22,.9));
     padding:20px 22px 18px;overflow:hidden;
-    transition:border-color .35s,transform .35s,box-shadow .35s;
+    transition:border-color .18s;
     box-shadow:0 1px 0 rgba(255,255,255,.03) inset;
   }
   .card::before{
@@ -467,14 +467,15 @@
   var BR_HOT = -1;
   var FLOWS = [];          // animated dash trains (driven by rAF, not CSS, so they always move)
   var COMETS = [];         // bright heads travelling along the rail (SVG, driven by rAF)
-  var RAIL_METER = null, RAIL_LEN = 1;
+  var RAIL_LEN = 1;
+  var rafId = 0, running = false;
 
   // 静态模式：系统「减少动态效果」或显式 ?static=1（排查用）
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
                 /[?&]static=1\b/.test(window.location.search);
   var canvas = document.getElementById("flow");
   var ctx = canvas.getContext("2d");
-  var DPR = Math.min(2, window.devicePixelRatio || 1);
+  var DPR = Math.min(1.5, window.devicePixelRatio || 1);
   var W = 0, H = 0;
   var markers = [], cards = [], nodes = [];
   var path = null;          // {pts:[{x,y}], len:[], total}
@@ -530,13 +531,19 @@
   }
 
   function layoutCanvas(){
+    // draw only what is on screen: a viewport-sized canvas, translated by scroll each frame
     W = document.documentElement.clientWidth;
-    H = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+    H = window.innerHeight;
     canvas.width = Math.floor(W * DPR);
     canvas.height = Math.floor(H * DPR);
     canvas.style.width = W + "px";
     canvas.style.height = H + "px";
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+
+  // the SVG shows the same document coordinates, but only the current viewport slice
+  function syncView(){
+    var svg = document.getElementById("rails");
+    if (svg && W && H) svg.setAttribute("viewBox", "0 " + (window.scrollY || 0) + " " + W + " " + H);
   }
 
   // Catmull-Rom through node points, sampled by arc length.
@@ -596,7 +603,7 @@
     if (!svg) return;
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     if (!path) return;
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    syncView();
     svg.setAttribute("width", W);
     svg.setAttribute("height", H);
 
@@ -606,11 +613,9 @@
       d += (i===0 ? "M" : "L") + q.x.toFixed(1) + " " + q.y.toFixed(1);
     }
 
-    // <defs>: a real bloom (gaussian) + a node halo gradient
+    // <defs>: node halo gradient only — a gaussian bloom over a 4000px path is repainted
+    // every frame while the dashes move, so the glow is done with stacked strokes instead
     var defs = el("defs", {});
-    var filt = el("filter", { id: "railGlow", x: "-15%", y: "-10%", width: "130%", height: "120%" });
-    filt.appendChild(el("feGaussianBlur", { stdDeviation: "7" }));
-    defs.appendChild(filt);
     var rg = el("radialGradient", { id: "nodeHalo" });
     rg.appendChild(el("stop", { offset: "0%", "stop-color": "#bfe3ff", "stop-opacity": "0.55" }));
     rg.appendChild(el("stop", { offset: "45%", "stop-color": "#5aa8ff", "stop-opacity": "0.18" }));
@@ -618,11 +623,14 @@
     defs.appendChild(rg);
     svg.appendChild(defs);
 
-    // the bloom: one blurred copy under everything
+    // bloom without a filter: two wide, faint strokes
     svg.appendChild(el("path", {
-      d: d, fill: "none", stroke: "#4a9bff", "stroke-opacity": 0.55,
-      "stroke-width": 13, "stroke-linecap": "round", "stroke-linejoin": "round",
-      filter: "url(#railGlow)"
+      d: d, fill: "none", stroke: "#3f8dff", "stroke-opacity": 0.10,
+      "stroke-width": 34, "stroke-linecap": "round", "stroke-linejoin": "round"
+    }));
+    svg.appendChild(el("path", {
+      d: d, fill: "none", stroke: "#4a9bff", "stroke-opacity": 0.16,
+      "stroke-width": 16, "stroke-linecap": "round", "stroke-linejoin": "round"
     }));
 
     // glow + mid + core: stacked strokes, plain opacities (no blend modes needed)
@@ -662,10 +670,7 @@
 
     // ---- travelling heads: a bright core + halo that physically moves along the path
     // (getPointAtLength + attribute writes every frame: works with no CSS animation at all)
-    var meter = el("path", { d: d, fill: "none", stroke: "none" });
-    svg.appendChild(meter);
-    RAIL_METER = meter;
-    RAIL_LEN = (meter.getTotalLength ? meter.getTotalLength() : 0) || 1;
+    RAIL_LEN = path.total || 1;
 
     var cg = el("radialGradient", { id: "cometHalo" });
     cg.appendChild(el("stop", { offset: "0%",   "stop-color": "#ffffff", "stop-opacity": "0.98" }));
@@ -768,7 +773,7 @@
 
   function spawnParticles(){
     particles = [];
-    var count = Math.max(22, Math.min(46, Math.round((path ? path.total : 3000) / 160)));
+    var count = Math.max(14, Math.min(28, Math.round((path ? path.total : 3000) / 240)));
     for (var i=0;i<count;i++){
       particles.push({
         s: Math.random()* (path ? path.total : 1),
@@ -950,17 +955,17 @@
       var live = b.tone === "live";
       var hotB = (BR_HOT === i);
 
-      // the stem: dashes fading toward the dead end
-      var segs = 22;
-      ctx.setLineDash([5, 5]);
-      ctx.lineDashOffset = live ? (now/26 % 10) : 0;
-      ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1);
-      ctx.strokeStyle = hotB
-        ? (live ? "rgba(190,235,255,.95)" : "rgba(255,160,150,.92)")
-        : (live ? "rgba(120,200,255,.45)" : "rgba(190,90,90,.30)");
-      ctx.lineWidth = hotB ? 1.9 : 1.1;
-      ctx.stroke();
-      ctx.setLineDash([]);
+      // the static stem / dot / label live in the SVG; the canvas only redraws them
+      // on hover (so nothing is painted twice at rest)
+      if (hotB){
+        ctx.setLineDash([5, 5]);
+        ctx.lineDashOffset = live ? (now/26 % 10) : 0;
+        ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1);
+        ctx.strokeStyle = live ? "rgba(190,235,255,.95)" : "rgba(255,160,150,.92)";
+        ctx.lineWidth = 1.9;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
 
       // travelling pulse that dies at the end (dead) / reaches it (live)
       var period = 3600;
@@ -981,18 +986,18 @@
         ctx.beginPath(); ctx.arc(px,py,r,0,Math.PI*2); ctx.fill();
       }
 
-      // terminal mark + label
+      if (!hotB) continue;
+
+      // hover state: terminal mark + full label
       ctx.beginPath();
       ctx.arc(x1, y1, live ? 3.4 : 2.6, 0, Math.PI*2);
-      ctx.fillStyle = live ? "rgba(150,215,255,.85)" : "rgba(200,100,100,.55)";
+      ctx.fillStyle = live ? "rgba(150,215,255,.95)" : "rgba(220,120,110,.85)";
       ctx.fill();
 
       ctx.font = "10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = hotB
-        ? (live ? "rgba(210,240,255,.95)" : "rgba(255,190,180,.92)")
-        : (live ? "rgba(140,190,235,.62)" : "rgba(170,110,110,.55)");
-      var txt = hotB ? b.label : ((n.x > 260 || !b.short) ? b.label : b.short);
+      ctx.fillStyle = live ? "rgba(210,240,255,.98)" : "rgba(255,190,180,.95)";
+      var txt = b.label;
       var tw = ctx.measureText(txt).width;
       if (x1 + 8 + tw < n.x - 8){
         ctx.textAlign = "left";
@@ -1053,7 +1058,7 @@
       F.el.setAttribute("stroke-dashoffset", (-off).toFixed(1));
     }
 
-    if (RAIL_METER && RAIL_LEN > 1){
+    if (path && RAIL_LEN > 1){
       for (var c=0;c<COMETS.length;c++){
         var C = COMETS[c];
         var base = (C.start + tsec * C.speed * k) % 1;
@@ -1061,7 +1066,8 @@
           var part = C.parts[j];
           var frac = base - part.back;
           if (frac < 0) frac += 1;
-          var pt = RAIL_METER.getPointAtLength(frac * RAIL_LEN);
+          var pt = pointAt(frac * RAIL_LEN);
+          if (!pt) continue;
           part.node.setAttribute("cx", pt.x.toFixed(1));
           part.node.setAttribute("cy", pt.y.toFixed(1));
         }
@@ -1073,9 +1079,12 @@
     var dt = Math.min(0.05, (now - lastT)/1000 || 0.016);
     lastT = now;
     advanceFlows(now);
-    ctx.clearRect(0,0,W,H);
+
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.setTransform(DPR,0,0,DPR,0,-(window.scrollY||0)*DPR);
+
     drawBranches(now);
-    drawRail();
     if (!reduced){
       headS += (targetS - headS) * Math.min(1, dt*3.2);
       drawParticles(dt);
@@ -1092,7 +1101,8 @@
       ctx.strokeStyle = "rgba(140,200,255,.35)"; ctx.lineWidth = 1.2; ctx.stroke();
       ctx.restore();
     }
-    requestAnimationFrame(tick);
+    if (document.hidden){ running = false; return; }
+    rafId = requestAnimationFrame(tick);
   }
 
   function distToSeg(px,py,x0,y0,x1,y1){
@@ -1164,7 +1174,15 @@
     if (sc) sc.classList.remove("on");
   }
 
+  var scrollPending = false;
   function onScroll(){
+    if (scrollPending) return;
+    scrollPending = true;
+    requestAnimationFrame(function(){ scrollPending = false; doScroll(); });
+  }
+
+  function doScroll(){
+    syncView();
     var pb = document.getElementById("pbar");
     if (pb){
       var max = Math.max(1, document.body.scrollHeight - window.innerHeight);
@@ -1184,25 +1202,40 @@
     }
   }
 
+  function start(){
+    if (running) return;
+    running = true;
+    rafId = requestAnimationFrame(function(t){ lastT = t; tick(t); });
+  }
+
   function init(){
     buildCards();
     measure();
     spawnParticles();
     // 始终跑 rAF：流光靠 JS 位移，弱机/减少动效也能看到"流动"，只是更慢
-    requestAnimationFrame(function(t){ lastT = t; tick(t); });
+    start();
     window.addEventListener("scroll", onScroll, { passive:true });
 
-    canvas.addEventListener("mousemove", function(e){
+    document.addEventListener("mousemove", function(e){
       var mx = e.clientX + window.scrollX, my = e.clientY + window.scrollY;
       var hit = pickBranch(mx,my);
-      if (hit !== BR_HOT){ BR_HOT = hit; canvas.style.cursor = hit >= 0 ? "pointer" : "default"; }
-    });
-    canvas.addEventListener("mouseleave", function(){ BR_HOT = -1; canvas.style.cursor = "default"; });
-    canvas.addEventListener("click", function(e){
+      if (hit !== BR_HOT){
+        BR_HOT = hit;
+        document.body.style.cursor = hit >= 0 ? "pointer" : "";
+      }
+    }, { passive:true });
+
+    document.addEventListener("click", function(e){
+      if (e.target.closest && e.target.closest("a,button,.card,.panel,.bcard,.bscrim,.chips")) return;
       var mx = e.clientX + window.scrollX, my = e.clientY + window.scrollY;
       var hit = pickBranch(mx,my);
       if (hit >= 0) branchCard(hit, e.clientX, e.clientY);
       else closeBranchCard();
+    });
+
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden){ running = false; cancelAnimationFrame(rafId); }
+      else if (!running) start();
     });
     document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeBranchCard(); });
     window.addEventListener("wheel", closeBranchCard, { passive:true });
