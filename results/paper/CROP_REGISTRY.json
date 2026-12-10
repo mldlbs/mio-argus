@@ -1,17 +1,45 @@
 {
- "note": "每个数据集实际使用的裁剪方式。nightly_audit 的两项检查会用它：(1) crop_fit 验证框装得下全部点击目标；(2) label_health 跑训练同款代码，验证标签解码回像素后仍指向正确按钮（p90 误差 <= 24px，即按钮垂直半高）。换框/换抖动时改这里，不要只改命令行。mode=fixed 是单框，mode=per-shot 是每张截图按自身窗口居中（--crop-follow）。",
+ "note": "每个数据集实际使用的裁剪方式。nightly_audit 的 crop_fit 与 label_health 会读这里。mode=fixed 是单框，mode=per-shot 是每张截图按自身窗口居中（--crop-follow）。font = 采集时实际使用的 --font；评测/诊断采集必须同字号（2026-12-10 的假警报就是 9 vs 14）。",
  "pairs": [
-  {"dataset": "tk_hard", "data": "artifacts/computer_use_inloop/tk_hard/demo.json", "mode": "fixed",
-   "crop": "120,120,1000,520", "jitter": 120, "labels": 12,
-   "why": "12 标签网格 943x394，原框即装得下；抖动 120 只削掉余量，标签误差 p90 14px，C12.2 不受影响"},
-  {"dataset": "tk_wide", "data": "artifacts/computer_use_inloop/tk_wide/demo_merged.json", "mode": "per-shot",
-   "crop": "161,227,1072,508", "jitter": 24, "labels": 30,
-   "why": "M3-s 臂 A：旧固定框只有 41% 训练行可用、标签误差 p90 326px；follow + 抖动 24 把误差压到 0"},
-  {"dataset": "tk_distinct", "data": "artifacts/computer_use_inloop/tk_distinct/demo.json", "mode": "per-shot",
-   "crop": "161,227,1072,508", "jitter": 24, "labels": 30,
-   "why": "M3-s 臂 B2：271 对、9 对/标签；与 B1 同量对照，只差词表有没有前缀"},
-  {"dataset": "tk_wide_nominal", "data": "artifacts/computer_use_inloop/tk_wide/demo_nominal.json", "mode": "per-shot",
-   "crop": "161,227,1072,508", "jitter": 24, "labels": 30,
-   "why": "M3-s 臂 B1：tk_wide 的 nominal 单窗口子集（270 对、9 对/标签），作 B2 的同数据量对照"}
+  {
+   "dataset": "tk_hard",
+   "data": "artifacts/computer_use_inloop/tk_hard/demo.json",
+   "mode": "fixed",
+   "crop": "120,120,1000,520",
+   "jitter": 120,
+   "labels": 12,
+   "why": "12 标签网格 943x394，原框即装得下；抖动 120 只削掉余量，标签误差 p90 14px，C12.2 不受影响",
+   "font": 11
+  },
+  {
+   "dataset": "tk_wide",
+   "data": "artifacts/computer_use_inloop/tk_wide/demo_merged.json",
+   "mode": "per-shot",
+   "crop": "161,227,1072,508",
+   "jitter": 24,
+   "labels": 30,
+   "why": "M3-s 臂 A：旧固定框只有 41% 训练行可用、标签误差 p90 326px；follow + 抖动 24 把误差压到 0",
+   "font": 14
+  },
+  {
+   "dataset": "tk_distinct",
+   "data": "artifacts/computer_use_inloop/tk_distinct/demo.json",
+   "mode": "per-shot",
+   "crop": "161,227,1072,508",
+   "jitter": 24,
+   "labels": 30,
+   "why": "M3-s 臂 B2：271 对、9 对/标签；与 B1 同量对照，只差词表有没有前缀",
+   "font": 14
+  },
+  {
+   "dataset": "tk_wide_nominal",
+   "data": "artifacts/computer_use_inloop/tk_wide/demo_nominal.json",
+   "mode": "per-shot",
+   "crop": "161,227,1072,508",
+   "jitter": 24,
+   "labels": 30,
+   "why": "M3-s 臂 B1：tk_wide 的 nominal 单窗口子集（270 对、9 对/标签），作 B2 的同数据量对照",
+   "font": 14
+  }
  ]
 }
