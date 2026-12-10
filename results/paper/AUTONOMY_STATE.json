@@ -1,7 +1,7 @@
 {
- "version": 175,
- "updated": "2026-12-10T18:21:40",
- "last_run": "2026-12-10T18:21:40",
+ "version": 176,
+ "updated": "2026-12-10T19:34:01",
+ "last_run": "2026-12-10T19:34:01",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "Arm A done: with the instrument fixed (per-shot crop, jitter 24, 0px label error, 100% usable rows) the 30-label model reaches held-out 71.7%@26px but online only 56/25/11% (n=36) - NOT better than the old 64/31/31%. So the crop/label corruption was not the cause; that hypothesis is refuted. The instrument fix made the number trustworthy and exposed the real gap: offline 71.7% vs online 56% (16pt). Next: arm B (prefix hypothesis) then the online gap",
@@ -979,6 +979,11 @@
    "date": "2026-12-10",
    "action": "Miss analysis for arm A + redesign arm B as a data-matched pair",
    "result": "23% of misses are same-prefix siblings; prefix removal caps H=1 at 72%, so the old 80% criterion was unreachable; built the 270-pair nominal control and rewrote the prereg v1.4"
+  },
+  {
+   "date": "2026-12-10",
+   "action": "Online harness diagnosis (click bias, registration loss, geometry reproducibility)",
+   "result": "no DPI/header issue; +25px click bias worth +3pt; registration loss fixed by polling+retry but H=1 stays 20/36; recorded the (-26,-14) geometry open issue"
   }
  ],
  "blockers": [
@@ -989,7 +994,8 @@
   "M2: 缺「文字可见 + 终局可判 + 窗口可隔离」的任务族（QGIS zoom / 两步菜单 / Notepad 均已否）",
   "主干缺文本接地：冻结 ImageNet ViT + GPT2 在随机布局上 0/12（UGround 12/12）",
   "GUI click injection stopped working (foreground lock: SetForegroundWindow fails; old app code also gets clicked=None) - offline experiments unaffected",
-  "git push blocked intermittently: github.com:443 is unreachable from this box (schannel close_notify, then connect timeout); no proxy configured. Commits are local and safe; retry each cycle"
+  "git push blocked intermittently: github.com:443 is unreachable from this box (schannel close_notify, then connect timeout); no proxy configured. Commits are local and safe; retry each cycle",
+  "app window geometry not reproducible across launches: same seed/flags now gives (-26,-14) offset vs the stored dataset; crop-relative work is fine, absolute-coordinate work must not proceed"
  ],
  "budget": {
   "date": "2026-12-10",
@@ -1192,6 +1198,8 @@
   "budget_amendment": "the old '<=3 runs/day' cap punished short runs and let long ones through; it was really about total compute. Amended in docs/AUTONOMY.md §4 to minutes on workdays (<=300 min/day, single run <=90 min) plus a hard pre-flight gate: crop_fit and label_health must both PASS, the experiment must have a prereg, and no other run may be active. Today: 222 min used, arm A (~75 min) fits under 300",
   "heldout_decode_bug": "evaluate() decoded predictions with CROP/TASK_CROP instead of crop_box_for(), so under --crop-follow it read crop coordinates as full-screen ones: arm A's ep4 'median=846px' is that bug, not a bad model. Same bug also invalidated best-checkpoint selection (student.pth). Fixed; mode=eval gained --eval-ckpt so the held-out number can be recomputed from final.pth. Training itself (labels, loss) was unaffected",
   "m3s_a": "held-out 71.7%@26px (median 2px), online H=1 20/36=56%, H=2 25%, H=4 11%; old broken-instrument numbers were 64/31/31% -> the fix did not help. Per prereg (<=64%) the instrument is not the cause. Loss went lower (0.0579 vs 0.0694) yet online got no better: better fit on the train distribution did not transfer",
-  "prefix_upper_bound": "arm A misses mapped back to each seed's layout: 17/75 (23%) land on a same-prefix sibling, 58 (77%) on unrelated buttons. If prefix confusion were fully removed the H=1 ceiling is 26/36 = 72% (H=2 47%, H=4 19%) - so the original '>=80% means prefix is the cause' criterion was unreachable. Arm B is therefore split into a data-matched pair: B1 = tk_wide nominal-only (270 prefixed pairs), B2 = distinct30 (270 pairs), judged on the B2-B1 difference (>=+16pt important / +6..16 partial / <=+6 not)"
+  "prefix_upper_bound": "arm A misses mapped back to each seed's layout: 17/75 (23%) land on a same-prefix sibling, 58 (77%) on unrelated buttons. If prefix confusion were fully removed the H=1 ceiling is 26/36 = 72% (H=2 47%, H=4 19%) - so the original '>=80% means prefix is the cause' criterion was unreachable. Arm B is therefore split into a data-matched pair: B1 = tk_wide nominal-only (270 prefixed pairs), B2 = distinct30 (270 pairs), judged on the B2-B1 difference (>=+16pt important / +6..16 partial / <=+6 not)",
+  "online_harness": "online-side instrument checked end to end: no DPI mismatch (2560x1440 everywhere), --quiet-header does not move the grid, clicks carry a +25/+2px systematic bias (correcting it is worth only +3pt), and click registration is flaky - 3/36 trial clicks landed within 26px of the target yet were not recorded. Fixed by polling the app state after a click (2 x 1.5s, one retry at the same point) and recording waited_s/retried; H=1 still 20/36 = 56%, so the harness noise is ~+-5pt and does not explain the 16pt offline gap",
+  "geometry_open_issue": "OPEN: re-collecting seed 500 with the same flags today gives button coordinates exactly (-26,-14) from what the stored 30-label dataset contains (pitch identical at 168.2px). Ruled out: DPI, --quiet-header, font. Crop-relative training/eval is unaffected, but absolute-coordinate work would be off by 26px - the same magnitude as the observed click bias. Before any absolute-coordinate experiment, make the app's window geometry reproducible"
  }
 }

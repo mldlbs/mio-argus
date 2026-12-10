@@ -167,12 +167,25 @@ def main():
             img = pyautogui.screenshot()
             x, y = brain(img, f"Click the '{target}' button")
             pyautogui.click(x, y)
-            time.sleep(0.45)
-            cur = json.loads(STATE.read_text(encoding="utf-8"))
-            good = cur.get("clicks", []) == seq[:step]
+            # 注册确认：点击后轮询应用状态，而非固定 sleep 0.45s。
+            # 2026-12-10 发现 3/36 个 trial 的点击落在按钮中心却没被记成点击（纯仪器损失）。
+            good, waited, retried = False, 0.0, False
+            for attempt in range(2):
+                for _ in range(6):
+                    time.sleep(0.25)
+                    waited += 0.25
+                    cur = json.loads(STATE.read_text(encoding="utf-8"))
+                    if cur.get("clicks", []) == seq[:step]:
+                        good = True
+                        break
+                if good:
+                    break
+                if attempt == 0:
+                    retried = True
+                    pyautogui.click(x, y)      # 同一点重试一次
             truth = buttons.get(target)
             steps.append({"target": target, "xy": [round(x), round(y)], "truth": truth,
-                          "ok": good})
+                          "ok": good, "waited_s": round(waited, 2), "retried": retried})
             if not good:
                 break
             if step == len(seq):
