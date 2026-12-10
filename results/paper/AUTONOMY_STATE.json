@@ -1,7 +1,7 @@
 {
- "version": 182,
- "updated": "2026-12-11T00:19:39",
- "last_run": "2026-12-11T00:19:39",
+ "version": 183,
+ "updated": "2026-12-11T00:42:29",
+ "last_run": "2026-12-11T00:42:29",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "Built the shared paired evaluation set for arm B: eval30 = 12 fresh layouts (seeds 600-611) x 30 = 360 clicks, font 14, never trained on. Arm A scores 67.8% @26px (median 1px) on it - the first high-n 30-label offline number (CI about 63-72%). The prereg is now v1.5: arm B is judged on this paired set (resolves ~7pt differences) with online n=36 as confirmation only, and the thresholds are +12/+5pt",
@@ -14,7 +14,7 @@
   "cost": "2 trainings (~87 min each)",
   "prereg": "results/paper/M3R_PREREG.md v1.4",
   "eval_protocol": "primary metric = offline eval30 hit@26px (n=360, paired across arms); secondary = online H=1 seeds 600/700/800 (n=36). B2-B1 >=+12pt => prefix matters; +5..12 partial; <=+5 not",
-  "running": "B1 training started 2026-12-11 00:20: tk_wide_nominal (270 prefixed pairs), crop-follow 1072x508, jitter 24, 15 ep, seed 1 -> florence_tk_wide_nominal_s. Gate passed (crop_fit + label_health). Expect ~25 min (270 pairs is a quarter of arm A's data)"
+  "running": "B2 training started (tk_distinct, 270 pairs, same recipe); after it: eval30 offline + online H=1 confirmation, then the B2-B1 verdict per prereg v1.5"
  },
  "attempts": [
   {
@@ -1016,6 +1016,11 @@
    "date": "2026-12-11",
    "action": "Start B1 (data-matched control: 270 prefixed pairs)",
    "result": "training in background; gate passed before start"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "B1 trained + eval30 scored; start B2",
+   "result": "B1: held-out 76.7%, eval30 70.6% (254/360); B2 training in background"
   }
  ],
  "blockers": [
@@ -1030,8 +1035,8 @@
  ],
  "budget": {
   "date": "2026-12-11",
-  "train_runs_today": 0,
-  "train_minutes_today": 0,
+  "train_runs_today": 2,
+  "train_minutes_today": 21.8,
   "train_minutes_cap": 300,
   "cap_basis": "workday minutes (amended 2026-12-10): <=300 min/day Mon-Fri, single run <=90 min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 0
@@ -1081,7 +1086,7 @@
   "m2n": "Florence-2-base 0/12（三变体）；UI 接地训练才是决定因素",
   "path_a_closed": "Florence 232M 全屏/裁剪/3 prompt 全 0/12；UI 接地训练才是关键",
   "c1eng": "mio_click.py + docs/MIO_CLICK.md；20 条 13/20（496ms）",
-  "b1": "qwen3-vl-8b 16.34GB；4-bit 估算 6.5-7.5GB 显存 → 可装；下载中",
+  "b1": "B1 (270 prefixed pairs, 9 layouts) trained in 20.3 min: own held-out 76.7%@26px (fixed decode this time), eval30 70.6%@26px (254/360, median 2px). Note it matches arm A's 67.8% (1080 pairs) within noise - so for this task 270 pairs are enough at the offline level",
   "m2p": "Qwen3-VL-8B 4bit runs locally; literal 0/12, as 0-1000 normalized 1/12 at 58px, r=0.996 -> 8B finds the right widget but lacks pixel precision; M2-k's '7B cannot ground' corrected",
   "m2q": "M2-p's 0/12 was a measurement artifact (0-1000 frame + box-corner instead of box-center); same model 11/12 at 7.2px with explicit 0-1000 center prompt; cascade gives no gain; C5 partly retracted: 2B ~= 8B, 10^8 empty",
   "m2r": "Real GUI 45 rows: 8B 46.7% @26px / 28px median / 2.8s vs UGround-2B 40.0% / 53px / 21.1s; 8B errors concentrate on instructions without unique visible text and edge targets",
