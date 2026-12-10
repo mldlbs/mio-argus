@@ -45,9 +45,22 @@ def start_app(seed, horizon, labelset, pos="120,120"):
     from pywinauto import Desktop
     wins = Desktop(backend="uia").windows(title="M2 Task App")
     if wins:
-        ctypes.windll.user32.SetForegroundWindow(wins[0].handle)
+        h = wins[0].handle
+        ctypes.windll.user32.SetForegroundWindow(h)
+        # 把窗口强制放到 pos：窗口管理器的摆放并不总是等于 --pos 的请求。
+        # 2026-12-10 发现同一 seed 重采时坐标整齐偏 (−26,−14)，而裁剪是相对窗口算的，
+        # 所以这里显式对齐，避免"数据几何 / 评测几何"不一致。
+        px, py = (int(v) for v in pos.split(","))
+        SWP_NOSIZE, SWP_NOZORDER = 0x0001, 0x0004
+        ctypes.windll.user32.SetWindowPos(h, 0, px, py, 0, 0, SWP_NOSIZE | SWP_NOZORDER)
+        time.sleep(0.4)
+        st = wait_state(STATE) or st        # 位置变了要重读按钮坐标
+        r = wins[0].rectangle()
+        origin = (r.left, r.top)
+    else:
+        origin = None
     time.sleep(0.6)
-    return proc, st
+    return proc, st, origin
 
 
 def make_brain(arm, ckpt, side, crop=None, crop_box=None):
@@ -150,7 +163,7 @@ def main():
     rows, ok = [], 0
     for t in range(args.trials):
         seed = args.seed + t
-        proc, st = start_app(seed, args.horizon, args.labelset, args.pos)
+        proc, st, origin = start_app(seed, args.horizon, args.labelset, args.pos)
         if st is None:
             print(f"  trial {t+1}: app failed to start (seed {seed})", flush=True)
             continue
@@ -192,6 +205,7 @@ def main():
                 hit = True
         ok += int(hit)
         rows.append({"trial": t + 1, "seed": seed, "seq": seq, "hit": hit, "steps": steps,
+                     "window_origin": list(origin) if origin else None,
                      "crop": list(follow[0]) if follow is not None else (list(crop) if crop else None)})
         print(f"  [{args.arm} H={args.horizon}] seed {seed}: {'PASS' if hit else 'FAIL'} "
               f"{sum(s['ok'] for s in steps)}/{len(seq)}", flush=True)
