@@ -32,6 +32,14 @@ if "--labelset" in sys.argv:
 if LABELSET == "confusable":
     LABELS = ["Copy", "Copy All", "Copy Path", "Paste", "Paste Special", "Paste Link",
               "Save", "Save As", "Save All", "Open", "Open Recent", "Open Folder"]
+if LABELSET == "distinct30":
+    # 30 个 UI 风格的标签，两两之间不存在"一个词是另一个的前缀"的关系
+    LABELS = ["Accept", "Browse", "Cancel", "Delete", "Export",
+              "Filter", "Group", "Hide", "Import", "Join",
+              "Keep", "Layer", "Merge", "New", "Open",
+              "Print", "Query", "Rename", "Save", "Trim",
+              "Undo", "Validate", "Zoom", "Add Field", "Build",
+              "Clip", "Dissolve", "Extract", "Flip", "Grid"]
 if LABELSET == "wide":
     LABELS = ["Copy", "Copy All", "Copy Path", "Copy Link", "Copy As",
               "Paste", "Paste Special", "Paste Link", "Paste As",
@@ -43,7 +51,7 @@ if LABELSET == "wide":
 
 QUIET_HEADER = "--quiet-header" in sys.argv   # seq 模式也显示训练时的表头（避免分布位移）
 
-FONT = {"confusable": 11, "wide": 9}.get(LABELSET, 14)
+FONT = {"confusable": 11, "wide": 9, "distinct30": 9}.get(LABELSET, 14)
 if "--font" in sys.argv:
     FONT = int(sys.argv[sys.argv.index("--font") + 1])
 BUTTONS = {}
