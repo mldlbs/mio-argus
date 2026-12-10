@@ -103,6 +103,38 @@ def check_crop_fit():
             "fact": f"crop excludes targets: {','.join(bad)}" if bad else None}
 
 
+def check_label_health():
+    """跑训练同款标签代码，验证"标签解码回像素"后仍指向正确的按钮。
+
+    存在的理由：裁剪框放错位置时不会有任何报错——标签只是被 clamp 到边界，
+    训练照常进行，成绩悄悄变低（`M3S_CROP_AUDIT.md`：旧 30 标签配方的标签误差
+    中位 52px / p90 326px）。判据用按钮垂直半高 24px 作阈值。
+    """
+    reg = ROOT / "results/paper/CROP_REGISTRY.json"
+    if not reg.exists():
+        return {"id": "label_health", "status": "SKIP", "detail": "无 CROP_REGISTRY.json", "fact": None}
+    pairs = json.loads(reg.read_text(encoding="utf-8")).get("pairs", [])
+    bad = []
+    for p in pairs:
+        cmd = [sys.executable, "experiments/computer_use/finetune_florence_tk.py",
+               "--dataset", p["dataset"], "--mode", "labels", "--crop", p["crop"],
+               "--crop-jitter", str(p.get("jitter", 0))]
+        if p.get("mode") == "per-shot":
+            cmd.append("--crop-follow")
+        code, out = sh(cmd)
+        m = re.search(r"labels:train\] label error px: median=(\d+) p90=(\d+) max=(\d+)", out)
+        if code != 0 or not m:
+            bad.append(f"{p['dataset']}(no-output)")
+            continue
+        p90 = int(m.group(2))
+        if p90 > 24:
+            bad.append(f"{p['dataset']}(p90={p90}px)")
+    detail = f"{len(pairs)} 个数据集的标签误差已核验（阈值 p90<=24px）" if not bad else f"标签错位：{bad}"
+    return {"id": "label_health", "status": "PASS" if not bad else "FAIL",
+            "detail": detail,
+            "fact": f"label error too large: {','.join(bad)}" if bad else None}
+
+
 def check_tests():
     code, out = sh([sys.executable, "-m", "pytest", "-q"], timeout=900)
     m = re.search(r"(\d+) passed(?:, (\d+) failed)?(?:, (\d+) error)?", out)
@@ -203,7 +235,8 @@ def main():
     args = ap.parse_args()
 
     ledger = load_ledger()
-    checks = [check_git(), check_leak(), check_g6(), check_crop_fit(), check_ledger_age(ledger)]
+    checks = [check_git(), check_leak(), check_g6(), check_crop_fit(), check_label_health(),
+              check_ledger_age(ledger)]
     if not args.fast:
         checks.append(check_tests())
     checks = apply_acks(checks, load_acks())

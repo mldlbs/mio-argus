@@ -3,6 +3,7 @@
 > 日期：2026-12-10　预注册：`M3R_PREREG.md` v1.2　仪器审计：`M3S_CROP_AUDIT.md`
 > 目的：把"裁剪仪器"从 **41% 训练行可用** 修到 **100%**，再看 30 标签的成绩有没有变。
 > 预算：2 次训练（各约 75 分钟，均 <90），0 采集。
+> **抖动是 24 不是 120**：follow 的框只有约 24.5px 余量，±120 会把边缘目标推出框（17% 标签误差、最大 55px > 按钮半高）。见 M3S_CROP_AUDIT.md §2.6。
 
 ---
 
@@ -27,7 +28,7 @@ python experiments/computer_use/check_crop_fit.py `
 $env:PYTHONPATH='experiments\computer_use\timm_stub'; $env:TRANSFORMERS_OFFLINE='1'
 & artifacts\audit_env\Scripts\python.exe experiments/computer_use/finetune_florence_tk.py `
   --dataset tk_wide --mode train --epochs 15 --seed 1 `
-  --crop "161,227,1072,508" --crop-follow --crop-jitter 120 `
+  --crop "161,227,1072,508" --crop-follow --crop-jitter 24 `
   --work artifacts/computer_use_inloop/florence_tk_wide_s `
   --out results/computer_use/m3s_a_florence.json
 ```
@@ -49,7 +50,7 @@ foreach ($h in 1,2,4) {
 ```powershell
 & artifacts\audit_env\Scripts\python.exe experiments/computer_use/finetune_florence_tk.py `
   --dataset tk_distinct --mode train --epochs 15 --seed 1 `
-  --crop "161,227,1072,508" --crop-follow --crop-jitter 120 `
+  --crop "161,227,1072,508" --crop-follow --crop-jitter 24 `
   --work artifacts/computer_use_inloop/florence_tk_distinct_s `
   --out results/computer_use/m3s_b_florence.json
 ```

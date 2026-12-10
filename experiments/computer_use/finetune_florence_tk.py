@@ -196,6 +196,53 @@ def mode_build():
     return 0
 
 
+def mode_labels(args):
+    """Report label health: how many distinct targets, how many clamped, any degenerate cluster.
+
+    This is the check that would have caught the old instrument: with a global crop, 12% of the
+    1080 training rows collapsed to the single label (999,999,999,999) (M3S_CROP_AUDIT.md).
+    """
+    train, val = load_pairs()
+    from collections import Counter
+    for tag, rows in (("train", train), ("val", val)):
+        per = Counter()
+        clamp = 0
+        errs = []
+        for r in rows:
+            active = crop_box_for(r)
+            bx, by, bw, bh = box_of(r)
+            if active is not None:
+                if CROP_JITTER:
+                    active = jitter_box(r, active)
+                bx, by = bx - active[0], by - active[1]
+                sw, sh = active[2], active[3]
+            else:
+                sw, sh = r["screen"]
+            lab = loc_tokens([bx, by, bw, bh], sw, sh)
+            per[lab] += 1
+            toks = [int(v) for v in re.findall(r"<loc_(\d+)>", lab)]
+            if any(v in (0, 999) for v in toks):
+                clamp += 1
+            # how far is the label from the truth, in screen pixels? clamping shows up here
+            ox, oy = (active[0], active[1]) if active is not None else (0, 0)
+            lx = ox + (toks[0] + toks[2]) / 2 / 1000.0 * sw
+            ly = oy + (toks[1] + toks[3]) / 2 / 1000.0 * sh
+            tx, ty = bx + ox + bw / 2.0, by + oy + bh / 2.0
+            errs.append(((lx - tx) ** 2 + (ly - ty) ** 2) ** 0.5)
+        n = len(rows)
+        top, topn = per.most_common(1)[0] if per else ("-", 0)
+        errs.sort()
+        med = errs[len(errs) // 2] if errs else 0.0
+        p90 = errs[int(len(errs) * 0.9)] if errs else 0.0
+        print(f"[labels:{tag}] rows={n} distinct={len(per)} "
+              f"top={topn} ({100.0 * topn / max(n, 1):.0f}%) clamped={clamp} "
+              f"({100.0 * clamp / max(n, 1):.0f}%)")
+        print(f"[labels:{tag}] label error px: median={med:.0f} p90={p90:.0f} max={errs[-1]:.0f}"
+              if errs else "")
+        print(f"[labels:{tag}] top label: {top}")
+    return 0
+
+
 def mode_train(args):
     import torch
     from torch.optim import AdamW
@@ -329,7 +376,8 @@ def mode_eval(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", default="build", choices=["build", "train", "eval", "dry", "all"])
+    ap.add_argument("--mode", default="build",
+                    choices=["build", "train", "eval", "dry", "all", "labels"])
     ap.add_argument("--dataset", default="tk", choices=sorted(DATASETS))
     ap.add_argument("--model", default="", help="覆盖默认 Florence 权重（ladder 实验用）")
     ap.add_argument("--work", default="", help="覆盖工作目录（避免覆盖已有的学生权重）")
@@ -431,6 +479,8 @@ def main():
     else:
         shown = CROP
     print(f"[cfg] model={MODEL} work={WORK} crop={shown}")
+    if args.mode == "labels":
+        return mode_labels(args)
     if args.mode == "dry":
         import torch as _torch
         train, _ = load_pairs()
