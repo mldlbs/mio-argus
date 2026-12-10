@@ -425,7 +425,12 @@ def main():
         print(f"[cfg] per-shot crop: {len(SHOT_CROP)} screenshots, size {sizes}, "
               f"origins x {min(o[0] for o in origins)}-{max(o[0] for o in origins)} "
               f"y {min(o[1] for o in origins)}-{max(o[1] for o in origins)}")
-    print(f"[cfg] model={MODEL} work={WORK} crop={CROP}")
+    if SHOT_CROP:
+        _b = next(iter(SHOT_CROP.values()))
+        shown = f"per-shot({len(SHOT_CROP)} shots, {_b[2]}x{_b[3]})"
+    else:
+        shown = CROP
+    print(f"[cfg] model={MODEL} work={WORK} crop={shown}")
     if args.mode == "dry":
         import torch as _torch
         train, _ = load_pairs()
