@@ -1,18 +1,18 @@
 {
- "version": 184,
- "updated": "2026-12-11T01:06:49",
- "last_run": "2026-12-11T01:06:49",
+ "version": 185,
+ "updated": "2026-12-11T01:23:10",
+ "last_run": "2026-12-11T01:23:10",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
- "milestone_status": "Arm B done and the prefix hypothesis is REFUTED: same recipe, same 270 pairs, 360 fresh clicks each - prefixed 70.6% (254/360) vs distinct30 63.6% (229/360), B2-B1 = -6.9pt (95%CI -13.8..-0.1). Removing prefix nesting does not help. Also: 270 pairs (70.6%) match 1080 pairs (67.8%) offline, so data volume is NOT the constraint once the instrument is fixed (the M3K '42->75 by adding data' story was measured with the broken instrument). Two hypotheses are now dead (label corruption, prefix confusion); the remaining signature is a 30-way discrimination limit: misses are 172px away (wrong cell), hits are 2-4px",
+ "milestone_status": "M3-u failure-mode analysis (0 compute): of 105 misses, 50% land in empty space, 34% on a button sharing a word, 15% on an unrelated one; error sd is 396px (not a constant offset). Within one layout the prediction tracks the instruction (corr 0.70/0.72, predicted span = 1.02x truth span), so the model does read the text - the limit is the fidelity of 30-way text-to-location grounding, not vocabulary, data quality, geometry or UI interference (all four refuted). Next: decouple the number of candidates with a 12-of-30 grid at identical font/crop",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M3-u",
-  "what": "Test the error-budget hypothesis at zero cost: stratify existing hit/miss clicks by distance to the target cell boundary, and check offline accuracy vs cell size using the B1/arm A checkpoints",
-  "why": "misses are 172px away (wrong cell), hits are 2-4px - if failures concentrate in narrow cells, the limit is geometric resolution of a 30-way choice, not vocabulary",
-  "criteria": "if miss rate is strongly predicted by cell width/height (or by margin to the boundary), the next real experiment is font/size; if not, it is a discrimination/reading limit",
-  "cost": "0 training (existing checkpoints + eval30 predictions)",
-  "prereg": "to be written as M3U_PREREG.md before running"
+  "id": "M3-v",
+  "what": "Decouple candidate count: sparse 6x5 grid with 12 filled cells (same font 14, same crop) vs the 30-filled grid, 270 pairs each",
+  "why": "four hypotheses are dead (label corruption, prefix confusion, constant offset, UI interference); the remaining signature is 30-way text-to-location fidelity, and candidate count is the only untested factor",
+  "criteria": "C1 (12 filled) - C2 (30 filled) at H=1 offline: >=+15pt => candidate count is the cause; +5..15 partial; <=+5 not",
+  "cost": "1 collection (needs a sparse-grid mode in m2_app) + 2 trainings (~20 min each)",
+  "prereg": "results/paper/M3V_PREREG.md (to write before starting)"
  },
  "attempts": [
   {
@@ -1024,6 +1024,11 @@
    "date": "2026-12-11",
    "action": "Arm B: B1 then B2 training + 360-click evaluations",
    "result": "prefixed 70.6% vs distinct30 63.6% (-6.9pt) => prefix hypothesis refuted; 270 pairs already at the offline plateau"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "M3-u failure-mode analysis of 360 predictions",
+   "result": "50% of misses hit empty space, 34% a same-word button; corr 0.70/0.72 with span ratio 1.02 -> text is used but the mapping is noisy; candidate count is the untested factor"
   }
  ],
  "blockers": [
@@ -1244,6 +1249,7 @@
   "font_pinning": "m2_loop_tk --font now defaults to -1 (= use the app's per-label-set default) instead of silently forcing 14; CROP_REGISTRY records the collection font per dataset (tk_hard 11, tk_wide 14, others 14)",
   "gap_retracted": "Wilson 95% CIs: online 56% (40-70), fresh-capture offline 63% (46-78) and 67% (49-81), stored val 72% (59-81). Overlapping -> no provable systematic gap; to settle it, evaluate the same layouts both offline and online at n>=100. Hover ruled out: 19/30 hit with the cursor parked away vs 19/30 hovering",
   "eval30": "artifacts/computer_use_inloop/eval30/demo.json (360 rows, 12 layouts, font 14, per-shot crop). It is evaluation-only data: no rows enter any train split. Arm A baseline: 244/360 = 67.8%@26px, median 1px. Registered in CROP_REGISTRY so crop_fit + label_health cover it",
-  "m3s_b": "B1 254/360 = 70.6% (prefixed, 270 pairs), B2 229/360 = 63.6% (distinct30, 270 pairs), diff -6.9pt (95%CI -13.8..-0.1). Design flaw caught in flight: eval30 is the wide vocabulary, so B2 needed its own 360-click set (eval30d); comparison is therefore unpaired with matched protocol and n"
+  "m3s_b": "B1 254/360 = 70.6% (prefixed, 270 pairs), B2 229/360 = 63.6% (distinct30, 270 pairs), diff -6.9pt (95%CI -13.8..-0.1). Design flaw caught in flight: eval30 is the wide vocabulary, so B2 needed its own 360-click set (eval30d); comparison is therefore unpaired with matched protocol and n",
+  "m3u": "misses: 53 empty space / 36 same-word button / 16 unrelated. corr(truth,pred) 0.70 (x), 0.72 (y); span ratio 1.02 => text is used. Per-label sd 14pt and edge-vs-inner 82 vs 70% are both inside binomial noise (n=12), so no 'hard labels' or geometry story. New tool: experiments/computer_use/dump_preds.py"
  }
 }
