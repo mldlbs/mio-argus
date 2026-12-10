@@ -337,7 +337,7 @@ def evaluate(model, proc, val, limit=0, verbose=False):
             errs.append(9.9)
             continue
         sw, sh = r["screen"]
-        active = CROP if CROP is not None else TASK_CROP.get(r["meta"]["task"])
+        active = crop_box_for(r)
         if active is not None:
             cx = off_x + (b[0] + b[2]) / 2 / BIN * active[2]
             cy = off_y + (b[1] + b[3]) / 2 / BIN * active[3]
@@ -358,9 +358,10 @@ def mode_eval(args):
 
     _, val = load_pairs()
     model, proc = load_model(args.dtype)
-    if CKPT.exists():
-        model.load_state_dict(torch.load(CKPT, map_location="cpu"), strict=False)
-        print(f"[eval] loaded {CKPT.name}")
+    ckpt = Path(args.eval_ckpt) if getattr(args, "eval_ckpt", "") else CKPT
+    if ckpt.exists():
+        model.load_state_dict(torch.load(ckpt, map_location="cpu"), strict=False)
+        print(f"[eval] loaded {ckpt.name}")
     model.to("cuda")
     hit, med = evaluate(model, proc, val)
     print(f"[eval] held-out n={len(val)} hit@26px={hit:.3f} median={med:.0f}px")
@@ -368,7 +369,7 @@ def mode_eval(args):
     out = Path(args.out) if args.out else RESULT
     out.write_text(json.dumps({"arm": MODEL, "n": len(val),
                                "hit_rate": hit, "median_px": med,
-                               "ckpt": str(CKPT) if CKPT.exists() else None},
+                               "ckpt": str(ckpt) if ckpt.exists() else None},
                               ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"[out] {out}")
     return 0
@@ -378,6 +379,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", default="build",
                     choices=["build", "train", "eval", "dry", "all", "labels"])
+    ap.add_argument("--eval-ckpt", default="",
+                    help="mode=eval 时指定权重（默认 work/student.pth；用 --crop-follow 时该文件是"
+                         "按旧的坏 held-out 指标挑的，应改用 final.pth）")
     ap.add_argument("--dataset", default="tk", choices=sorted(DATASETS))
     ap.add_argument("--model", default="", help="覆盖默认 Florence 权重（ladder 实验用）")
     ap.add_argument("--work", default="", help="覆盖工作目录（避免覆盖已有的学生权重）")

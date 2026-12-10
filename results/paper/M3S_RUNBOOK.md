@@ -96,6 +96,18 @@ foreach ($h in 1,2,4) {
 
 ## 5. 已知注意点
 
+- **训练日志里的 `held-out hit` 在 `--crop-follow` 下曾经是错的（2026-12-10 已修）**：
+  `evaluate()` 解码时用的是 `CROP`/`TASK_CROP`，没有走 `crop_box_for()`，而 follow 模式下两者都为空，
+  于是它把裁剪坐标当成整屏坐标解码——臂 A 的 ep4 打印 `median=846px` 就是这个 bug，不是模型差。
+  同一 bug 也让 `student.pth` 的挑选（按 held-out 最优）失效。
+  ⇒ **臂 A 一律用 `final.pth`**，训练结束后用修好的代码重算一次留出：
+  ```powershell
+  & artifacts\audit_env\Scripts\python.exe experiments/computer_use/finetune_florence_tk.py `
+    --dataset tk_wide --mode eval --crop "161,227,1072,508" --crop-follow `
+    --eval-ckpt artifacts/computer_use_inloop/florence_tk_wide_s/final.pth `
+    --out results/computer_use/m3s_a_heldout.json
+  ```
+
 - 臂 A 的 36 个布局仍来自 11 张截图 × 4 个窗口位置，**每标签 36 对**；臂 B 是 9 布局 × 30 = 270 对（每标签 9 对）——臂 B 欠训是设计内的，所以它的判据阈值才设在 80%；
 - `--crop-follow` 只决定"窗口在哪"，不改变框的尺寸（1072×508），所以放大倍率与 C13 的几何条件一致；
 - 评测侧用该 trial 的按钮并集中心来定框（只确定窗口位置，不参与预测），属"能看到整个应用窗口"的合理假设。
