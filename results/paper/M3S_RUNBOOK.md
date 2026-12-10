@@ -22,6 +22,17 @@ python experiments/computer_use/check_crop_fit.py `
 
 ---
 
+## 0.5 开跑前已验证过的东西（2026-12-10）
+
+| 项 | 状态 |
+|---|---|
+| 训练侧 `--crop-follow` 构建/前向 | ✅ `--mode build` 打印 `crop=per-shot(38 shots, 1072x508)`；`--mode dry` 前向 loss 15.275 / 16.044 |
+| 12 标签固定框路径（回归） | ✅ `--mode dry` loss 14.166 / 13.489，未被改动影响 |
+| 评测侧 `--crop-follow` | ✅ 用旧 checkpoint 跑 2 trial：正常出图、正常点击、`[summary] 1/2`；结果 json 每个 run 记录 `crop_follow: true`、每个 trial 记录自己的框（154,209 / 173,238） |
+| 资源 | ✅ D: 剩 1853 GB；RTX 3060 12 GB（空闲 11.2 GB）；两个目标 work 目录尚不存在（干净）；无残留 python 进程 |
+
+评测冒烟用的是**旧（坏框）checkpoint**，所以 1/2 这个数字没有意义——它只证明**管线通**，不代表修复后的水平。
+
 ## 1. 臂 A：有前缀的 30 标签（tk_wide，1080 对）
 
 ```powershell
