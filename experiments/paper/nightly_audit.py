@@ -123,6 +123,9 @@ def check_label_health():
             cmd.append("--crop-follow")
         code, out = sh(cmd)
         m = re.search(r"labels:train\] label error px: median=(\d+) p90=(\d+) max=(\d+)", out)
+        if not m:
+            # 纯评测集没有 train 行（train 为空），退回到 val 那一行
+            m = re.search(r"labels:val\] label error px: median=(\d+) p90=(\d+) max=(\d+)", out)
         if code != 0 or not m:
             bad.append(f"{p['dataset']}(no-output)")
             continue
