@@ -47,6 +47,11 @@ DATASETS = {
         if (ROOT / "artifacts/computer_use_inloop/tk_wide/demo_merged.json").exists()
         else ROOT / "artifacts/computer_use_inloop/florence_tk_wide",
         ROOT / "results/computer_use/m3k_florence.json"),
+    "tk_distinct": (ROOT / "artifacts/computer_use_inloop/tk_distinct/demo.json",
+                    ROOT / "results/computer_use/m3r_splits.json",
+                    None,
+                    ROOT / "artifacts/computer_use_inloop/florence_tk_distinct",
+                    ROOT / "results/computer_use/m3r_florence.json"),
     "qgis": (ROOT / "results/computer_use/m1d_train.json",
              ROOT / "results/computer_use/m1d_val.json",
              None,
