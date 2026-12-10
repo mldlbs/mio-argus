@@ -182,9 +182,9 @@
   }
   ul.plain li b{color:#e9f6ff}
 
-  .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
-  .js .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion: reduce){ .js .reveal{opacity:1;transform:none;transition:none} }
+  .js .reveal{transform:translateY(12px);transition:transform .5s ease}
+  .js .reveal.in{transform:none}
+  @media (prefers-reduced-motion: reduce){ .js .reveal{transform:none;transition:none} }
 
   footer{border-top:1px solid rgba(110,160,240,.10);padding:34px 0 46px;color:#66798f;font-size:12px}
   footer .fin{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
@@ -249,8 +249,8 @@
     <p class="kicker">MioArgus · 训练笔记</p>
     <h1>2.3 亿参数，12 分钟<br>学会点界面上的字</h1>
     <p class="lead">
-      不用更大的模型，不换视觉主干，只做两件事——<b>把输入裁到应用窗口</b>，<b>让裁剪框在训练时乱抖</b>。
-      同一个 232M 的 Florence-2，长任务命中从 42% 抬到 <b>92%</b>，而 8B 通用模型在同一批种子下降到 25%。
+      不改主干、不加参数，只改输入：<b>裁剪到应用窗口</b>，并在训练时<b>抖动裁剪框</b>。
+      同一个 232M 的 Florence-2，长任务命中 <b>42% → 92%</b>；同批种子上 8B 通用模型为 25%。
     </p>
     <div class="hero-cta">
       <a class="btn" href="#loop">看一次训练到底跑了什么</a>
@@ -273,8 +273,7 @@
         <div class="sec-no">01 / 目标</div>
         <h2>先把问题写成<span class="hl">可以被证伪的三句话</span></h2>
         <p class="sub">
-          整个项目的出发点不是"小模型能不能行"，而是一个更窄的命题：存在一个 10⁷–10⁸ 的接地策略，
-          在长任务上同时满足下面三条。任何一条不成立，这个说法就当场作废。
+          命题：存在 10⁷–10⁸ 的接地策略，在长任务上同时满足以下三条。任一条不成立，命题不成立。
         </p>
       </div>
 
@@ -291,11 +290,11 @@
           </div>
         </div>
         <div class="card reveal">
-          <h3>做法上的两条硬规矩</h3>
+          <h3>执行规则</h3>
           <ul class="plain" style="margin-top:10px">
-            <li><b>先写判据，再跑实验。</b> 每个实验都有预注册的成功/失败线，跑完只对照，不改判据。</li>
-            <li><b>同一动作失败 3 次就换路。</b> 不把"再调调参"当成路线。</li>
-            <li><b>结论不越过证据。</b> 只在受控界面上成立的事，不会写成"任意 GUI 都行"。</li>
+            <li><b>先写判据再跑实验</b>：成功线与失败线在跑之前定好，跑完只对照。</li>
+            <li><b>同一动作失败 3 次即换路</b>：不把调参当成路线。</li>
+            <li><b>结论不超出证据</b>：受控界面的结果不推广到任意 GUI。</li>
           </ul>
         </div>
       </div>
@@ -309,8 +308,8 @@
         <div class="sec-no">02 / 一次训练</div>
         <h2>训练就是<span class="hl">一个环，转 20 圈</span></h2>
         <p class="sub">
-          一圈 = 把 108 张截图逐张过一遍模型，每张 0.3 秒；一圈约 33 秒，20 圈 11 分钟出头。
-          没有蒸馏、没有多阶段、没有额外的辅助头——就是标准的自回归微调。
+          一圈 = 108 张截图逐张过一遍，每张约 0.3 秒；一圈约 33 秒，20 圈约 11 分钟。
+          标准自回归微调，无蒸馏、无多阶段、无辅助头。
         </p>
       </div>
 
@@ -346,8 +345,7 @@ target  <span class="g">&lt;loc_312&gt;&lt;loc_588&gt;&lt;loc_401&gt;&lt;loc_612
         <span class="c">└ x1/W   └ y1/H   └ x2/W   └ y2/H</span>
           </div>
           <p class="sub" style="margin-top:12px;font-size:13px">
-            坐标按<b style="color:#cfe4f8">屏幕</b>尺寸归一化，不是按图片尺寸——这个区别后来在 QGIS 上以
-            1.67× 的系统性错位暴露过一次。
+            坐标按<b style="color:#cfe4f8">屏幕</b>尺寸归一化，不按图片尺寸（QGIS 上曾因此产生 1.67× 系统性错位）。
           </p>
         </div>
       </div>
@@ -361,7 +359,7 @@ target  <span class="g">&lt;loc_312&gt;&lt;loc_588&gt;&lt;loc_401&gt;&lt;loc_612
         <div class="sec-no">03 / 曲线</div>
         <h2>loss 一直在降，评测却<span class="hl">连续 4 次都是 0/12</span></h2>
         <p class="sub">
-          这是整条路上最值得记住的一幕：训练正常，评测全灭；而真相是评测代码错了，不是模型不会。
+          训练正常，评测连续为 0；原因是评测代码，而非模型能力。
         </p>
       </div>
 
@@ -376,14 +374,14 @@ target  <span class="g">&lt;loc_312&gt;&lt;loc_588&gt;&lt;loc_401&gt;&lt;loc_612
             <span>ep20 <b>0.188</b></span>
           </div>
           <p style="margin-top:12px">
-            前 8 轮几乎不动，12 轮之后开始掉，16 轮之后才真正学会——所以"跑 4 轮看看"这种判断在这条线上会得出完全相反的结论。
+            前 8 轮基本不动，12 轮后开始下降，16 轮后趋于收敛；只跑 4 轮会得到相反的结论。
           </p>
         </div>
 
         <div class="card reveal">
-          <h3>模型其实早就会了，是解析器把它判成 0</h3>
+          <h3>0/12 来自解析器，不是模型</h3>
           <p style="margin-bottom:12px">
-            学生的原始输出把同一个框<b style="color:#e9f6ff">重复了多遍</b>，而且没有生成结束符：
+            学生输出把同一个框<b style="color:#e9f6ff">重复多遍</b>，且没有生成结束符：
           </p>
           <div class="code" style="font-size:11.6px">
 &lt;loc_217&gt;&lt;loc_353&gt;&lt;loc_264&gt;&lt;loc_387&gt;<span class="y">&lt;loc_216&gt;&lt;loc_353&gt;&lt;loc_263&gt;&lt;loc_387&gt;</span>&lt;loc_219&gt;&lt;l…
@@ -402,8 +400,7 @@ target  <span class="g">&lt;loc_312&gt;&lt;loc_588&gt;&lt;loc_401&gt;&lt;loc_612
       </div>
 
       <p class="sub reveal" style="margin-top:22px">
-        这条规则后来被写进流程：<b style="color:#cfe4f8">报数之前，先查解析器、坐标系、数据集批次、ckpt 选择、标签抽样</b>——
-        这五件事在这条线上总共骗过我们 6 次。
+        报数前固定核对五项：<b style="color:#cfe4f8">解析器、坐标系、数据集批次、ckpt 选择、标签抽样</b>。
       </p>
     </div>
   </section>
@@ -415,7 +412,7 @@ target  <span class="g">&lt;loc_312&gt;&lt;loc_588&gt;&lt;loc_401&gt;&lt;loc_612
         <div class="sec-no">04 / 关键一步</div>
         <h2>不改模型，只改<span class="hl">它看到什么</span></h2>
         <p class="sub">
-          同一份权重、同一批数据、同样 20 轮。唯一的区别是输入视野和裁剪框的抖动——命中率从 42% 到 92%。
+          同一权重、同一数据、同样 20 轮，仅改变输入视野与裁剪框抖动：命中率 42% → 92%。
         </p>
       </div>
 
@@ -448,17 +445,15 @@ target  <span class="g">&lt;loc_312&gt;&lt;loc_588&gt;&lt;loc_401&gt;&lt;loc_612
         <div class="card">
           <h3>为什么裁剪就有效</h3>
           <p>
-            Florence 的视觉塔把任何输入压成 768×768。整屏 2560 宽塞进 768，界面文字只剩 3.3px——
-            低于能读的阈值。应用窗口只占屏幕 14% 的面积，裁出来放大 2.56×，文字回到 8.4px。
-            <b style="color:#cfe4f8">不用换模型，也不用加分辨率。</b>
+            视觉塔把任何输入压成 768×768。整屏 2560 宽压进 768，界面文字只剩 3.3px；
+            应用窗口占屏幕 14% 的面积，裁出后放大 2.56×，文字为 8.4px。
           </p>
         </div>
         <div class="card">
           <h3>为什么还要抖动</h3>
           <p>
-            固定裁剪框会把模型绑死在"窗口永远在 +120+120"上，窗口一移动就崩。
-            训练时让裁剪原点每张图随机偏 ±120px（按样本 id 确定性抖动，可复现），
-            位置绑定就消失了：窗口整体移到 +600+300，H=1 仍然 <b style="color:#7fe0b0">11/12</b>。
+            固定裁剪框会让模型依赖"窗口固定在 +120+120"，窗口一移动即失效。训练时让裁剪原点按样本 id
+            确定性抖动 ±120px（可复现），位置依赖消失：窗口整体移到 +600+300，H=1 仍为 <b style="color:#7fe0b0">11/12</b>。
           </p>
         </div>
       </div>
@@ -472,8 +467,7 @@ target  <span class="g">&lt;loc_312&gt;&lt;loc_588&gt;&lt;loc_401&gt;&lt;loc_612
           <tr><td>4</td><td class="num">34 / 36 = 94%</td><td class="num">9 / 36 = 25%</td><td class="num" style="color:#7fe0b0">3.78×</td></tr>
         </table>
         <p style="margin-top:12px">
-          每个 trial 重启应用并换种子，n=36/格。不是"小模型天生更强"，而是给了它合适的视野与位置不变性之后，
-          它在长序列里掉得比 8B 慢。
+          每个 trial 重启应用并更换种子，n=36/格。差异来自输入视野与位置不变性，而非模型规模本身。
         </p>
       </div>
     </div>
@@ -484,9 +478,9 @@ target  <span class="g">&lt;loc_312&gt;&lt;loc_588&gt;&lt;loc_401&gt;&lt;loc_612
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-no">05 / 踩过的坑</div>
-        <h2>六个"模型不行"，<span class="hl">五个是自己写错了</span></h2>
+        <h2>六次<span class="hl">归因错误</span></h2>
         <p class="sub">
-          这条线最大的成本不是算力，是把工具的错误当成模型的错误。每一条都改成了流程里的一道检查。
+          其中多数是把工具错误当成模型错误；每一条已转为流程中的一项检查。
         </p>
       </div>
 
@@ -533,9 +527,9 @@ target  <span class="g">&lt;loc_312&gt;&lt;loc_588&gt;&lt;loc_401&gt;&lt;loc_612
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-no">06 / 边界</div>
-        <h2>同样诚实地写：<span class="hl">哪些路真的走不通</span></h2>
+        <h2>不可行的<span class="hl">四条路线</span></h2>
         <p class="sub">
-          这四条不是"还没调好"，是在当前硬件与架构下被算清了的死路。写下来，是为了不再重复投入。
+          以下四条在现有硬件与架构下已确认不可行，并给出量化理由。
         </p>
       </div>
 
@@ -561,7 +555,7 @@ target  <span class="g">&lt;loc_312&gt;&lt;loc_588&gt;&lt;loc_401&gt;&lt;loc_612
       </div>
 
       <div class="card reveal" style="margin-top:18px">
-        <h3>剩下的一条通用规则</h3>
+        <h3>由此得到的一般规则</h3>
         <p>
           10⁸ + 固定 768 输入的能力，取决于<b style="color:#cfe4f8">目标占屏幕的比例</b>：
           目标集中在小窗口（Tk 占 14%）→ 裁出来就能用；目标铺满整屏（QGIS）→ 无解，除非模型本身能吃更高分辨率。
@@ -578,7 +572,7 @@ target  <span class="g">&lt;loc_312&gt;&lt;loc_588&gt;&lt;loc_401&gt;&lt;loc_612
         <div class="sec-no">07 / 复现</div>
         <h2>一条命令，12 分钟，<span class="hl">把这次训练重跑一遍</span></h2>
         <p class="sub">
-          仓库里每次实验都有预注册文档、结果文件和可重跑的脚本；下面这条是"裁剪 + 抖动"那一次的配置。
+          每次实验都有预注册文档、结果文件与可重跑脚本。以下是"裁剪 + 抖动"那一次的配置。
         </p>
       </div>
 
@@ -606,7 +600,7 @@ python experiments\computer_use\m3e_online.py `
 
         <div class="reveal">
           <div class="card">
-            <h3>这篇里的每个数字，都能落到文件</h3>
+            <h3>数字与证据文件</h3>
             <table class="tbl" style="margin-top:10px">
               <tr><td class="mono">M2S_RESULTS.md</td><td>12/12、2px、12 分钟</td></tr>
               <tr><td class="mono">M3F_RESULTS.md</td><td>裁剪：42% → 75%</td></tr>
@@ -619,11 +613,11 @@ python experiments\computer_use\m3e_online.py `
           </div>
 
           <div class="card" style="margin-top:18px">
-            <h3>这份材料守的三条线</h3>
+            <h3>适用范围与限制</h3>
             <ul class="plain" style="margin-top:8px">
               <li>只在<b>受控 Tk 窗口</b>上成立；真实 GUI 已按几何理由关闭，不用它反推结论。</li>
               <li>8B 用 <b>512 输入</b>是主动降级；给它原生分辨率会强得多，但代价是 4–11 s/步。</li>
-              <li>相关性数字带 n 与种子批次；<b>n=12 的落差不当证据</b>，已更正过两次。</li>
+              <li>所有对比数字标注 n 与种子批次；<b>n=12 的差异不作证据</b>。</li>
             </ul>
           </div>
         </div>
@@ -634,7 +628,7 @@ python experiments\computer_use\m3e_online.py `
 
 <footer>
   <div class="wrap fin">
-    <span>MioArgus · 2026-12-09 · 单文件页面，无外部依赖，离线可用</span>
+    <span>MioArgus · 2026-12-10 · 单文件页面，无外部依赖，离线可用</span>
     <span><a href="/roadmap-light/">完整路线图</a> · 18 个阶段 / 13 条主张 / 4 条路线关闭</span>
   </div>
 </footer>
@@ -958,7 +952,7 @@ python experiments\computer_use\m3e_online.py `
     var all = document.querySelectorAll(".reveal");
     for (var i=0;i<all.length;i++) all[i].classList.add("in");
     fillBars();
-  }, 2600);
+  }, 1200);
 
   /* ================= rAF loop ================= */
   function frame(now){

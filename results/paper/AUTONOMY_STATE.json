@@ -1,7 +1,7 @@
 {
- "version": 186,
- "updated": "2026-12-10T10:24:01",
- "last_run": "2026-12-10T10:24:01",
+ "version": 169,
+ "updated": "2026-12-10T09:40:00",
+ "last_run": "2026-12-10T09:40:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "INSTRUMENT FINDING: the fixed eval crop (120,120,1000,520) does not contain the 30-label grid (1021x459 vs 1000x520 window) - ~20% of button centres fall outside, so those trials are unanswerable by construction and the 64% 30-label band is a LOWER BOUND. The 12-label grid (943x394) fits entirely, so the 12-vs-30 gap is real but its size was suppressed by the instrument. Next: retrain both 30-label arms with crop 161,227,1072,508 (arm A = prefixed baseline, arm B = distinct30 prefix test)",
@@ -924,6 +924,11 @@
    "date": "2026-12-10",
    "action": "M3-s preflight audit of the crop box (0 compute)",
    "result": "crop 120,120,1000,520 excludes ~20% of the 30-label grid but 0% of the 12-label grid -> 64% is a lower bound; new crop 161,227,1072,508 defined and M3-r split into arm A (instrument) / arm B (prefix)"
+  },
+  {
+   "date": "2026-12-10",
+   "action": "Tighten public copy on both deployed pages",
+   "result": "neutral wording, no editorializing; reveal animation is transform-only; deployed both, md5 matched"
   }
  ],
  "blockers": [
@@ -1123,6 +1128,7 @@
   "m3q_labels": "per-label over 3 seeds (36 clicks, 64%): Paste 6/6 and Copy Path 3/3 succeed while Paste As/Paste Special/New are 0/3 -> prefix-split failure pattern; 9 misses map to a mix of prefix-siblings, near-misses and far jumps (n too small for ratios)",
   "m3r_prep": "added labelset distinct30 (30 labels, no prefix nesting, 6x5, font 9) and verified: 30 buttons, zero prefix pairs; prereg locked (>=80% H=1 would mean prefix confusion is the main cause)",
   "m3r_data": "collected 330 rows for distinct30 (11 layouts x 30), merged to 270 train / 60 val; loop argparse now accepts distinct30; training queued (budget exhausted today)",
-  "m3s_crop": "preflight for M3-r caught it: tk_wide grid bbox (187,252)-(1208,711) vs crop 120,120,1000,520 -> 67/330 targets outside (20%); tk_hard 12-label grid 943x394 -> 0 outside. Eval crops the same box (m3e_online L66-68) so those buttons are invisible at inference. New crop 161,227,1072,508 covers both 30-label sets with 24px margin at nearly identical scale (1072x508)"
+  "m3s_crop": "preflight for M3-r caught it: tk_wide grid bbox (187,252)-(1208,711) vs crop 120,120,1000,520 -> 67/330 targets outside (20%); tk_hard 12-label grid 943x394 -> 0 outside. Eval crops the same box (m3e_online L66-68) so those buttons are invisible at inference. New crop 161,227,1072,508 covers both 30-label sets with 24px margin at nearly identical scale (1072x508)",
+  "viz_copy": "public-facing copy pass: removed diary-style commentary from both pages; roadmap now 6 neutral phases (kickoff/validation/extension/delivery/correction/wrap), card notes state decision+result only, lessons reframed as a 6-item pre-report checklist; intro reveal no longer fades content in (opacity always 1) so nothing is invisible without IO"
  }
 }
