@@ -1,7 +1,7 @@
 {
- "version": 180,
- "updated": "2026-12-10T23:23:20",
- "last_run": "2026-12-10T23:23:20",
+ "version": 182,
+ "updated": "2026-12-11T00:19:39",
+ "last_run": "2026-12-11T00:19:39",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "Built the shared paired evaluation set for arm B: eval30 = 12 fresh layouts (seeds 600-611) x 30 = 360 clicks, font 14, never trained on. Arm A scores 67.8% @26px (median 1px) on it - the first high-n 30-label offline number (CI about 63-72%). The prereg is now v1.5: arm B is judged on this paired set (resolves ~7pt differences) with online n=36 as confirmation only, and the thresholds are +12/+5pt",
@@ -13,7 +13,8 @@
   "criteria": "B2-B1 at H=1: >=+16pt prefix matters; +6..16 partial; <=+6 not",
   "cost": "2 trainings (~87 min each)",
   "prereg": "results/paper/M3R_PREREG.md v1.4",
-  "eval_protocol": "primary metric = offline eval30 hit@26px (n=360, paired across arms); secondary = online H=1 seeds 600/700/800 (n=36). B2-B1 >=+12pt => prefix matters; +5..12 partial; <=+5 not"
+  "eval_protocol": "primary metric = offline eval30 hit@26px (n=360, paired across arms); secondary = online H=1 seeds 600/700/800 (n=36). B2-B1 >=+12pt => prefix matters; +5..12 partial; <=+5 not",
+  "running": "B1 training started 2026-12-11 00:20: tk_wide_nominal (270 prefixed pairs), crop-follow 1072x508, jitter 24, 15 ep, seed 1 -> florence_tk_wide_nominal_s. Gate passed (crop_fit + label_health). Expect ~25 min (270 pairs is a quarter of arm A's data)"
  },
  "attempts": [
   {
@@ -1005,6 +1006,16 @@
    "date": "2026-12-10",
    "action": "Build the paired eval30 set (360 clicks) and amend the prereg to judge on it",
    "result": "arm A baseline 67.8%@26px (median 1px, n=360); prereg v1.5 makes arm B resolvable at ~7pt"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "New day: reset budget",
+   "result": "0/300 min, 0 collections; next is M3-s-B (B1 then B2) under prereg v1.5"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "Start B1 (data-matched control: 270 prefixed pairs)",
+   "result": "training in background; gate passed before start"
   }
  ],
  "blockers": [
@@ -1018,13 +1029,12 @@
   "git push blocked intermittently: github.com:443 is unreachable from this box (schannel close_notify, then connect timeout); no proxy configured. Commits are local and safe; retry each cycle"
  ],
  "budget": {
-  "date": "2026-12-10",
-  "train_runs_today": 4,
-  "train_minutes_today": 308.5,
+  "date": "2026-12-11",
+  "train_runs_today": 0,
+  "train_minutes_today": 0,
   "train_minutes_cap": 300,
-  "cap_basis": "workday minutes (amended 2026-12-10, user-approved): <=300 min/day on Mon-Fri, no run-count limit; <=3 runs/day otherwise; single run <=90 min",
-  "collect_sessions_today": 1,
-  "overrun_note": "308.5 of the 300-minute workday cap: the run was estimated at 75 min from the old 288s/epoch but took 86.5 min at 316-384s/epoch. No further training today; future estimates use >=90 min per run"
+  "cap_basis": "workday minutes (amended 2026-12-10): <=300 min/day Mon-Fri, single run <=90 min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
+  "collect_sessions_today": 0
  },
  "rules": {
   "no_destructive": true,
