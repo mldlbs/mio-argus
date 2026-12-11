@@ -32,6 +32,20 @@ def wait_state(path, timeout=25):
     return None
 
 
+def safe_screenshot(tries=5, pause=1.0):
+    """pyautogui raises OSError('screen grab failed') when the session is locked or the display sleeps."""
+    import pyautogui
+    last = None
+    for _ in range(tries):
+        try:
+            return pyautogui.screenshot()
+        except Exception as e:                                    # noqa: BLE001
+            last = e
+            time.sleep(pause)
+    raise SystemExit(f"[abort] screen grab failed {tries} times ({last}); "
+                     f"GUI evaluation needs an unlocked, awake desktop session")
+
+
 def start_app(seed, horizon, labelset, pos="120,120"):
     STATE.write_text("{}", encoding="utf-8")
     proc = subprocess.Popen([sys.executable, str(APP), str(STATE), "--seed", str(seed),
@@ -261,7 +275,14 @@ def main():
         steps, hit = [], False
         for step, target in enumerate(seq, 1):
             t_step = time.time()
-            img = pyautogui.screenshot()
+            try:
+                img = safe_screenshot()
+            except SystemExit:
+                try:
+                    proc.terminate()          # 不要留下孤儿窗口
+                except Exception:                                 # noqa: BLE001
+                    pass
+                raise
             instr = f"Click the '{target}' button"
             lp, used = None, "fast"
             if brain is not None:
