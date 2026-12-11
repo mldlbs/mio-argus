@@ -1,16 +1,16 @@
 {
- "version": 203,
- "updated": "2026-12-11T19:31:26",
- "last_run": "2026-12-11T19:31:26",
+ "version": 204,
+ "updated": "2026-12-11T20:19:46",
+ "last_run": "2026-12-11T20:19:46",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M9 done and it is a deliverable-level result: on the task family the 10^8 arm was trained on (12 confusable labels, same crop as training), it is 12/12 at H=1, 11/12 at H=2, 12/12 at H=4 and 12/12 at H=6 (72/72 individual steps) at 447 ms/step, fully local/offline. So the 'long task' claim now reaches 6 steps. Caught a checkpoint-provenance trap on the way: the no-jitter tk_hard checkpoint scores 3/12 at H=1, which would have looked like a capability collapse",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "E18-close-capability-line",
-  "what": "Close the 30-label capability line explicitly: record in CLAIMS/ROADMAP that 76.8% +- 1.0 is the measured band, that the candidate-count question is unmeasurable with this app/architecture, and that the deliverable claims rest on the 12-label family (H<=6, 12/12)",
-  "why": "the band has been probed with 6 hypotheses; leaving it open invites more experiments that cannot resolve it, while the deliverable evidence is now strong and needs a clean statement",
-  "criteria": "one paragraph in C13 that says 'closed, with the reason', plus the deliverable row pointing at M9",
+  "id": "E19-deliverable-package",
+  "what": "Package the deliverable: make sure docs/MIO_CLICK.md and docs/HYBRID_GUIDE.md state the validated scope (12-label family, H<=6, 447 ms, offline; 30-label family 76.8% +- 1.0), the routing rule, and the two blocking limits (real GUI, single-card latency)",
+  "why": "with the capability line closed, the remaining work is making the artifact's documentation match the evidence exactly",
+  "criteria": "both docs carry a 'validated scope' block with the numbers and the two limits; check_deliverable still passes",
   "cost": "0 compute"
  },
  "attempts": [
@@ -1093,6 +1093,11 @@
    "date": "2026-12-11",
    "action": "M9: extend the long-task evidence to H=6 on the 12-label family",
    "result": "H=6 12/12 (72/72 steps) at 447 ms/step with the jitter checkpoint; a wrong-checkpoint run was caught and discarded"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "E18: close the 30-label capability line in the docs",
+   "result": "C13 closing block + ROADMAP path 2 marked closed; checker green"
   }
  ],
  "blockers": [
@@ -1336,6 +1341,7 @@
   "m8_bestckpt": "final.pth: 70.6/76.7/73.3 (mean 73.5, range 6.1); student.pth (chosen on seeds 509/510, disjoint from eval30): 75.6/77.2/77.5 (mean 76.8, range 1.9). C13 now recommends the early-stopped number and notes that the old M3Q 59pt spread mixed label corruption + single-point checkpoints + small n",
   "m5c_data_fix": "caught data pollution: m5c_online.json also held two runs from the pre-fix --slow-crop mapping bug (0/12 at H=1, 9/12 at H=4, side=0). Removed them; the clean @512 step numbers are 8/14/14% (was reported as 4/14/14% because the buggy 0/12 run was pooled in). M5C_RESULTS corrected. The payload now records slow_crop/slow_side",
   "mio_click_rule": "deliverable now implements the validated rule: mio_click --advise-horizon H prints the arm to use (H<=2 fast, H>=3 slow) and --threshold overrides the router threshold (default -0.50 cross-domain, -0.60 recommended within a single domain). check_deliverable passes",
-  "m9_h6": "florence_tk_hard_jitter/final.pth with crop 120,120,1000,520: H=1 12/12 (12/12 steps), H=2 11/12 (23/24), H=4 12/12 (48/48), H=6 12/12 (72/72), 446-507 ms/step. The wrong checkpoint (florence_tk_hard, no crop, no jitter) gave 3/12 at H=1 -> deleted that run file and documented the trap"
+  "m9_h6": "florence_tk_hard_jitter/final.pth with crop 120,120,1000,520: H=1 12/12 (12/12 steps), H=2 11/12 (23/24), H=4 12/12 (48/48), H=6 12/12 (72/72), 446-507 ms/step. The wrong checkpoint (florence_tk_hard, no crop, no jitter) gave 3/12 at H=1 -> deleted that run file and documented the trap",
+  "e18_closed": "the 30-label capability line is closed in writing (C13 closing block + ROADMAP section 5): band 76.8% +- 1.0, six hypotheses tried (five refuted, candidate count unmeasurable with this app), reopening needs a new experimental apparatus rather than more runs, and the deliverable does not depend on it (12-label family H<=6 12/12 at 447 ms)"
  }
 }
