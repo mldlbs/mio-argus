@@ -220,6 +220,8 @@ def main():
                          "hybrid = fast1 + 低置信转慢臂；slow = 每步都问慢臂")
     ap.add_argument("--route-threshold", type=float, default=-0.50,
                     help="混合策略的接受阈值（快臂逐 token 平均 logprob）")
+    ap.add_argument("--slow-crop", action="store_true",
+                    help="送给慢臂的图也用同一个裁剪框（等输入预算对照）")
     ap.add_argument("--slow-python", default="python",
                     help="跑慢臂子进程的解释器（主环境，含 Qwen3-VL 需要的 transformers）")
     ap.add_argument("--out", default="results/computer_use/m3e2_online.json")
@@ -267,11 +269,20 @@ def main():
             if slow is not None and (brain is None or lp is None or lp < args.route_threshold):
                 shot = ROOT / "artifacts/computer_use_inloop" / "_route_shot.png"
                 shot.parent.mkdir(parents=True, exist_ok=True)
-                img.save(shot)
+                send = img
+                if args.slow_crop and follow is not None and follow[0]:
+                    b = follow[0]
+                    send = img.crop((b[0], b[1], b[0] + b[2], b[1] + b[3]))
+                send.save(shot)
                 sx, sy, sms = slow.ask(shot, instr)
                 if sx is not None:
-                    x = sx / 1000.0 * img.size[0]
-                    y = sy / 1000.0 * img.size[1]
+                    if args.slow_crop and follow is not None and follow[0]:
+                        b = follow[0]
+                        x = b[0] + sx / 1000.0 * b[2]
+                        y = b[1] + sy / 1000.0 * b[3]
+                    else:
+                        x = sx / 1000.0 * img.size[0]
+                        y = sy / 1000.0 * img.size[1]
                 used = "slow"
             step_ms = (time.time() - t_step) * 1000
             pyautogui.click(x, y)
