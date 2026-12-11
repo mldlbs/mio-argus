@@ -1,7 +1,7 @@
 {
- "version": 201,
- "updated": "2026-12-11T17:27:25",
- "last_run": "2026-12-11T17:27:25",
+ "version": 202,
+ "updated": "2026-12-11T18:25:27",
+ "last_run": "2026-12-11T18:25:27",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M8 (0 training): the 6.1pt seed range from M7 was mostly epoch selection, not seeds. Scoring each run's held-out-selected checkpoint on the same 360-click eval30 gives 75.6 / 77.2 / 77.5 % -> mean 76.8% with a 1.9pt range (final.pth gave 73.5% / 6.1pt). So the 30-label offline band is 76.8% +- 1.0 with early stopping, and the gap to the 12-label 92-100% band is 15-23pt. Training curves corroborate: the best epoch is ep4-ep8 and ep15 is already overfitting",
@@ -1084,6 +1084,11 @@
    "date": "2026-12-11",
    "action": "M8: re-score the three runs with their held-out-selected checkpoints",
    "result": "75.6/77.2/77.5% -> mean 76.8%, range 1.9pt (vs final 73.5%/6.1pt); variance was epoch selection"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "Audit the @512 file after a late background run arrived",
+   "result": "two pre-fix slow-crop runs removed; clean step numbers 8/14/14%; provenance fields added; mio_click gained --advise-horizon/--threshold"
   }
  ],
  "blockers": [
@@ -1324,6 +1329,8 @@
   "m7_running": "variance re-measured on the fixed instrument: seeds 2 and 3 training now (seed 1 = B1 already at 254/360 on eval30). Each is 270 pairs, crop-follow, jitter 24, 15 ep, then scored on the same 360 evals. Criterion: range <=5pt => stable, 5-10 => mean +- range, >10 => interval only",
   "m7": "254/276/264 of 360 -> mean 73.5%, range 6.1pt (5-10pt band => mean +- range). Three seeds, same 270 pairs, same recipe, only torch seed differs. C13/PROJECT_STATUS row 7/ROADMAP band row all now carry 73.5% +- 3.0",
   "e17": "GOAL_MILESTONES v1.4: dated reconciliation block listing the superseded numbers (64-71% band, the M3Q variance, 'degrades slower', confidence routing), what still holds, and the next three actions. M3 row updated to the compounding version and 73.5% +- 3.0",
-  "m8_bestckpt": "final.pth: 70.6/76.7/73.3 (mean 73.5, range 6.1); student.pth (chosen on seeds 509/510, disjoint from eval30): 75.6/77.2/77.5 (mean 76.8, range 1.9). C13 now recommends the early-stopped number and notes that the old M3Q 59pt spread mixed label corruption + single-point checkpoints + small n"
+  "m8_bestckpt": "final.pth: 70.6/76.7/73.3 (mean 73.5, range 6.1); student.pth (chosen on seeds 509/510, disjoint from eval30): 75.6/77.2/77.5 (mean 76.8, range 1.9). C13 now recommends the early-stopped number and notes that the old M3Q 59pt spread mixed label corruption + single-point checkpoints + small n",
+  "m5c_data_fix": "caught data pollution: m5c_online.json also held two runs from the pre-fix --slow-crop mapping bug (0/12 at H=1, 9/12 at H=4, side=0). Removed them; the clean @512 step numbers are 8/14/14% (was reported as 4/14/14% because the buggy 0/12 run was pooled in). M5C_RESULTS corrected. The payload now records slow_crop/slow_side",
+  "mio_click_rule": "deliverable now implements the validated rule: mio_click --advise-horizon H prints the arm to use (H<=2 fast, H>=3 slow) and --threshold overrides the router threshold (default -0.50 cross-domain, -0.60 recommended within a single domain). check_deliverable passes"
  }
 }
