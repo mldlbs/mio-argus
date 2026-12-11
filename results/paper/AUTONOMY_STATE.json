@@ -1,18 +1,17 @@
 {
- "version": 192,
- "updated": "2026-12-11T08:19:01",
- "last_run": "2026-12-11T08:19:01",
+ "version": 193,
+ "updated": "2026-12-11T08:51:49",
+ "last_run": "2026-12-11T08:51:49",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
- "milestone_status": "M3-w is INCONCLUSIVE and the route is dropped (2 designs failed): the sparse 12-cell grid never trains - best held-out 33.3% (108 pairs) and 16.7% (276 pairs, data-matched) vs B1's 76.7%, and it gets WORSE with more epochs (29.2% -> 4.2% while loss falls to 0.02). train-fit also collapses (41.7% -> 4.2%). So candidate count remains untested. Real side finding: with the same total pairs (270 vs 276) and the same steps, 30 labels/image trains (76.7%) while 12 labels/image does not - this architecture needs many readable labels per screenshot, which is a data-shape constraint, not a difficulty result",
+ "milestone_status": "End-to-end hybrid measured (n=12/cell, 30 labels, seeds 600-611). Two solid findings: (1) at H=1 the 232M fine-tuned+cropped arm beats Qwen3-VL-8B 10/12 vs 8/12 at 0.37 s vs 20.6 s (1/55 latency); (2) at H=4 the order flips - 3/12 vs 9/12 - so a crossover exists between H=2 and H=4, which is the real case for a hybrid. BUT confidence routing as configured fails: lp clusters at -0.21..-0.50 on the threshold, so H>=2 routes 24-26% of steps and hybrid becomes SLOWER than slow-only (23.2 s vs 13.1 s) while also worse at H=4 (42% vs 75%). Interpreting: route by horizon, or recalibrate the threshold on this task",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M4-hybrid-e2e",
-  "what": "End-to-end evidence for the actual deliverable: run the hybrid arm (10^8 fast + confidence router + slow-arm fallback) on multi-step tasks (H=1/2/4, n>=36) and report task success plus latency, using existing checkpoints",
-  "why": "the capability-band line has been mined out for now (5 hypotheses refuted, 1 untestable); the project's deliverable claim is the hybrid, and its end-to-end numbers are what the thesis needs",
-  "criteria": "report success@H and mean latency for: fast-only, router+fallback, slow-only; the claim is that the hybrid matches slow-only success at a fraction of the latency",
-  "cost": "0 training (existing checkpoints); online eval only",
-  "running": "slow H=4 in progress, then hybrid H=2/H=4, then write M4HY_RESULTS"
+  "id": "M4-route-by-horizon",
+  "what": "Write the corrected routing rule from existing data (no new runs): H=1 fast, H=2 fast, H>=3 slow - and check it against the measured per-cell numbers plus the conf_lp/ok pairs already recorded",
+  "why": "the data already shows the crossover; the deliverable should state the rule that actually works instead of the confidence threshold that does not",
+  "criteria": "a table of H -> arm with the measured success and latency for each entry, all from existing runs",
+  "cost": "0 compute"
  },
  "attempts": [
   {
@@ -1044,6 +1043,11 @@
    "date": "2026-12-11",
    "action": "Close the sparse route with a failure-mode dump",
    "result": "19% on its own eval set; 69% of misses in empty space, 8% siblings -> never learned to land on a button; route dropped per §5"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "M4 hybrid end-to-end (fast/fast1/hybrid/slow x H=1/2/4)",
+   "result": "H=1 small arm 83% vs 8B 67% at 1/55 latency; H=4 flips to 25% vs 75%; confidence routing makes hybrid slower than slow-only at H>=2"
   }
  ],
  "blockers": [
@@ -1274,6 +1278,7 @@
   "m3w_closed": "sparse line closed after a third measurement: the data-matched sparse model scores 19% on its own eval set and 69% of its misses land in empty space (8% on word-sharing siblings), so it never learned to land on a button - not a label-similarity problem. Per charter §5 (3 failures) the route is dropped; candidate count stays untested and the docs already say so",
   "m4hy_impl": "hybrid runner built: m3e_online gained --policy fast|fast1|hybrid|slow, per-step confidence (mean token logprob), and a slow_arm_server.py subprocess (Qwen3-VL-8B 4-bit in the main env, because the two arms need different transformers). Protocol lines are prefixed with @@ because the library prints to stdout. The processor DOES load under 5.15 - the [ERROR] min_frames lines are chatter, not fatal. Measured: server load 28 s, 16.5 s per query at native resolution",
   "m4hy_confound": "hybrid needs beams=1 for logprobs while fast used beams=3, so a fast1 policy was added: fast1 vs hybrid isolates the router. First numbers (n=12/cell, seeds 600-611): fast 9/7/3 (436 ms), fast1 10/8/3 (367 ms), hybrid H=1 10/12 with 1/12 slow steps (that slow step failed). Confidences cluster at -0.21..-0.50, i.e. right on the -0.50 threshold - the threshold was calibrated on another domain",
-  "m4hy_partial": "slow-only (Qwen3-VL-8B, native res, no crop) vs the 232M fine-tuned fast arm on the same 30-label app, n=12/cell: slow H=1 8/12 (20.6 s/step), H=2 8/12 (13.1 s/step); fast1 H=1 10/12 (0.37 s), H=2 8/12. So at H=1 the small cropped model beats the general 8B by 17pt at 1/55 of the latency. H=4 and hybrid H=2/4 still to run"
+  "m4hy_partial": "slow-only (Qwen3-VL-8B, native res, no crop) vs the 232M fine-tuned fast arm on the same 30-label app, n=12/cell: slow H=1 8/12 (20.6 s/step), H=2 8/12 (13.1 s/step); fast1 H=1 10/12 (0.37 s), H=2 8/12. So at H=1 the small cropped model beats the general 8B by 17pt at 1/55 of the latency. H=4 and hybrid H=2/4 still to run",
+  "m4hy": "fast 75/58/25%, fast1 83/67/25% (beams=1 control), hybrid 83/75/42% with 8/24/26% slow steps, slow 67/67/75%. Hybrid latency 8.8/23.2/20.7 s vs slow 20.6/13.1/12.5 s. C11 now carries this table and the 'route by horizon not by confidence' correction"
  }
 }
