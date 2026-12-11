@@ -336,6 +336,7 @@ def main():
                "crop": list(crop) if crop else None, "crop_follow": bool(args.crop_follow),
                "labelset": args.labelset, "ckpt": str(args.ckpt),
                "policy": args.policy, "route_threshold": args.route_threshold,
+               "slow_crop": bool(args.slow_crop), "slow_side": args.side,
                "steps": tot_steps, "slow_steps": tot_slow,
                "slow_rate": round(tot_slow / tot_steps, 3) if tot_steps else None,
                "mean_step_ms": round(mean_ms)}

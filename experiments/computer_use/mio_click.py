@@ -76,16 +76,31 @@ def emit(result, out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--image", required=True)
-    ap.add_argument("--instruction", required=True)
+    ap.add_argument("--image", default="", help="截图路径（--advise-horizon 时可省略）")
+    ap.add_argument("--instruction", default="", help="指令（--advise-horizon 时可省略）")
     ap.add_argument("--ckpt", default=str(DEFAULT_CKPT))
     ap.add_argument("--res", type=int, default=768)
     ap.add_argument("--screen", default="", help="屏幕尺寸 WxH（默认取图片尺寸）")
     ap.add_argument("--arm", default="patch", choices=["patch", "florence"])
     ap.add_argument("--out", default="", help="把 JSON 写到该文件（避免控制台编码问题）")
     ap.add_argument("--route", action="store_true",
-                    help="用生成对数概率判断域：lp >= -0.42 采纳，否则提示回退 UGround-2B")
+                    help="用生成对数概率判断域：lp >= 阈值 采纳，否则提示回退慢臂")
+    ap.add_argument("--threshold", type=float, default=ROUTE_THRESHOLD,
+                    help="路由阈值（默认 −0.50，跨域标定；在 Tk 这类单域任务上建议 −0.60，"
+                         "见 HYBRID_GUIDE §1.1 与 M4HY_RESULTS §3.1）")
+    ap.add_argument("--advise-horizon", type=int, default=0,
+                    help="只给建议、不推理：按已验证的规则打印该用哪个臂（H<=2 快臂，H>=3 慢臂）")
     args = ap.parse_args()
+    if not args.image or not args.instruction:
+        if not args.advise_horizon:
+            ap.error("--image and --instruction are required")
+
+    if args.advise_horizon:
+        h = args.advise_horizon
+        arm = "fast (10^8, 0.4 s/step)" if h <= 2 else "slow (Qwen3-VL-8B, ~12.5 s/step)"
+        print(f"[advise] H={h} -> {arm}")
+        print("[advise] 依据：M4HY_RESULTS / M5C_RESULTS；单域内不要按置信度路由，见 HYBRID_GUIDE §1.1")
+        return 0
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     img = Image.open(args.image).convert("RGB")
@@ -115,7 +130,7 @@ def main():
             ids = out.sequences[0, -len(out.scores):]
             logp = torch.log_softmax(scores[:, 0, :], dim=-1)
             lp = float(logp[torch.arange(len(ids)), ids].mean())
-            accepted = lp >= ROUTE_THRESHOLD
+            accepted = lp >= args.threshold
         else:
             txt = proc.batch_decode(out, skip_special_tokens=False)[0]
             lp, accepted = None, None
@@ -138,7 +153,7 @@ def main():
         if args.route:
             result.update({
                 "confidence_lp": round(lp, 4),
-                "route_threshold": ROUTE_THRESHOLD,
+                "route_threshold": args.threshold,
                 "accepted": bool(accepted),
                 "fallback": None if accepted else "UGround-V1-2B (21 s, real GUI 40%)",
             })
