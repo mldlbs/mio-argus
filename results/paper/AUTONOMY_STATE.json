@@ -1,7 +1,7 @@
 {
- "version": 197,
- "updated": "2026-12-11T14:20:00",
- "last_run": "2026-12-11T14:20:00",
+ "version": 198,
+ "updated": "2026-12-11T15:19:52",
+ "last_run": "2026-12-11T15:19:52",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M5-c resolved the conflict between C12.2 (12 labels: small model wins at every H) and M4HY (30 labels: 8B wins at H=4). The mechanism is compounding: task success ~= per-step accuracy ^ H. The 232M has 83/81/65% per step at H=1/2/4, so H=4 is 0.65^4 = 18-25% (measured 25%); the 8B has 67/81/93%, so 0.93^4 = 75% (measured 75%). At 12 labels the 232M sits at 92-94% per step, which is why it held 94% at H=4. So (c) is not 'degrades slower' but 'holds only if per-step accuracy stays >= ~90%'. Pixel budget is monotone for the 8B: 512 -> 4-14%, same crop -> 58-82%, native -> 67-93%",
@@ -12,7 +12,8 @@
   "why": "the old variance study (M3Q) was measured on the corrupted instrument and its conclusion is explicitly marked as not extrapolable; the capability band needs a variance number measured on the fixed pipeline",
   "criteria": "report per-seed eval30 hit rates and the range; if the range is <=5pt, single-seed numbers become quotable again",
   "cost": "3 trainings (~20 min each) - fits in the daily budget",
-  "prereg": "to write as M7_PREREG.md before running"
+  "prereg": "to write as M7_PREREG.md before running",
+  "running": "M7 seeds 2/3 training + eval30 in background (~45 min)"
  },
  "attempts": [
   {
@@ -1083,8 +1084,8 @@
  ],
  "budget": {
   "date": "2026-12-11",
-  "train_runs_today": 8,
-  "train_minutes_today": 86.4,
+  "train_runs_today": 10,
+  "train_minutes_today": 126.4,
   "train_minutes_cap": 300,
   "cap_basis": "workday minutes (amended 2026-12-10): <=300 min/day Mon-Fri, single run <=90 min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 3
@@ -1304,6 +1305,7 @@
   "route_rule": "deliverable docs now carry the horizon rule: H=1 pure fast arm (83%, 0.37 s), H=2 fast (67%), H>=3 slow (H=4 75% vs fast 25%). Confidence routing is a cross-domain signal (AUROC 1.00) with only 0.79 within a domain; if used, recalibrate to -0.60 (10% routing, +7pt). Latency comparisons need the two models not co-resident (slow call 70-106 s co-resident vs 12.5 s alone)",
   "m5": "additive decomposition: (1-r)*0.4 + r*12.5 s. r=10% at -0.60 -> 1.65 s, 81.6% step accuracy; r=22% at -0.50 -> 3.2 s, 86.6%. Slow-only 12.5 s / 85.5%. HYBRID_GUIDE §3.1 now carries this table and states plainly that it is a decomposition and that co-residency breaks it",
   "m5c": "four-arm comparison on 30 labels, n=12/cell: 232M 83/81/65 step, 10/8/3 trials; 8B same-crop 58/81/82 step, 7/8/6 trials; 8B@512 4/14/14 step, 1/0/0 trials; 8B native 67/81/93 step, 8/8/9 trials. Compounding explains all of it. Also fixed a mapping bug: with --slow-crop the returned normalised coords must be offset by the crop origin (0/12 was that bug, 7/12 after the fix)",
-  "m6_reframe": "compounding reframe propagated: C12.2 table now carries the mechanism note, C12.3's 'degrades slower' sentence is marked superseded with the per-step condition, PROJECT_STATUS row 6 and ROADMAP (c) row state the narrow-task condition, and ROADMAP gained P21 with the four-arm numbers. No doc still asserts the unconditional 'small model degrades slower'"
+  "m6_reframe": "compounding reframe propagated: C12.2 table now carries the mechanism note, C12.3's 'degrades slower' sentence is marked superseded with the per-step condition, PROJECT_STATUS row 6 and ROADMAP (c) row state the narrow-task condition, and ROADMAP gained P21 with the four-arm numbers. No doc still asserts the unconditional 'small model degrades slower'",
+  "m7_running": "variance re-measured on the fixed instrument: seeds 2 and 3 training now (seed 1 = B1 already at 254/360 on eval30). Each is 270 pairs, crop-follow, jitter 24, 15 ep, then scored on the same 360 evals. Criterion: range <=5pt => stable, 5-10 => mean +- range, >10 => interval only"
  }
 }
