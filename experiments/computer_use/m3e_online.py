@@ -63,9 +63,10 @@ def start_app(seed, horizon, labelset, pos="120,120"):
     return proc, st, origin
 
 
-def make_brain(arm, ckpt, side, crop=None, crop_box=None):
+def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False):
     """crop_box: optional 1-element list; when set, the current crop is read from it per call
-    (used by --crop-follow, where each trial's window sits at a slightly different origin)."""
+    (used by --crop-follow, where each trial's window sits at a slightly different origin).
+    route=True returns (x, y, mean_logprob) instead of (x, y, None)."""
     import torch
     if arm == "florence":
         from transformers import AutoModelForCausalLM, AutoProcessor
@@ -87,18 +88,31 @@ def make_brain(arm, ckpt, side, crop=None, crop_box=None):
             W, H = feed.size
             inputs = proc(text=TASK + phrase_of(instr) + " button", images=feed,
                           return_tensors="pt").to("cuda")
+            lp = None
             with torch.no_grad():
-                gen = model.generate(input_ids=inputs["input_ids"],
-                                     pixel_values=inputs["pixel_values"],
-                                     max_new_tokens=24, num_beams=3, do_sample=False)
-            b = first_box(proc.batch_decode(gen, skip_special_tokens=False)[0])
+                if route:
+                    out = model.generate(input_ids=inputs["input_ids"],
+                                         pixel_values=inputs["pixel_values"],
+                                         max_new_tokens=24, num_beams=1, do_sample=False,
+                                         output_scores=True, return_dict_in_generate=True)
+                    txt = proc.batch_decode(out.sequences, skip_special_tokens=False)[0]
+                    scores = torch.stack(out.scores).float()
+                    ids = out.sequences[0, -len(out.scores):]
+                    logp = torch.log_softmax(scores[:, 0, :], dim=-1)
+                    lp = float(logp[torch.arange(len(ids)), ids].mean())
+                else:
+                    gen = model.generate(input_ids=inputs["input_ids"],
+                                         pixel_values=inputs["pixel_values"],
+                                         max_new_tokens=24, num_beams=3, do_sample=False)
+                    txt = proc.batch_decode(gen, skip_special_tokens=False)[0]
+            b = first_box(txt)
             if b is None:
-                return img.size[0] // 2, img.size[1] // 2
+                return img.size[0] // 2, img.size[1] // 2, lp
             dx = (b[0] + b[2]) / 2 / 1000 * W
             dy = (b[1] + b[3]) / 2 / 1000 * H
             if c:
-                return c[0] + dx, c[1] + dy
-            return dx, dy
+                return c[0] + dx, c[1] + dy, lp
+            return dx, dy, lp
         return brain
 
     if arm == "qwen3vl":
@@ -128,11 +142,63 @@ def make_brain(arm, ckpt, side, crop=None, crop_box=None):
             raw = proc.batch_decode(gen[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0]
             nums = [float(v) for v in re.findall(r"-?\d+(?:\.\d+)?", raw)]
             if len(nums) < 2:
-                return W // 2, H // 2
-            return nums[0] / 1000 * W, nums[1] / 1000 * H
+                return W // 2, H // 2, None
+            return nums[0] / 1000 * W, nums[1] / 1000 * H, None
         return brain
 
     raise SystemExit(f"unknown arm {arm}")
+
+
+class SlowArm:
+    """Qwen3-VL behind a subprocess: the two arms need different transformers versions."""
+
+    def __init__(self, python_exe, side=0):
+        self.python = python_exe
+        self.side = side
+        self.p = None
+
+    def _read(self):
+        """Skip library chatter on stdout; protocol lines are prefixed with @@."""
+        while True:
+            line = self.p.stdout.readline()
+            if not line:
+                return None
+            if line.startswith("@@"):
+                try:
+                    return json.loads(line[2:])
+                except Exception:                                  # noqa: BLE001
+                    continue
+
+    def start(self):
+        if self.p is not None:
+            return
+        self.p = subprocess.Popen(
+            [self.python, str(ROOT / "experiments" / "computer_use" / "slow_arm_server.py")],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            text=True, encoding="utf-8", bufsize=1)
+        d = self._read()
+        if not d or not d.get("ready"):
+            raise SystemExit(f"slow arm failed to start: {d}")
+
+    def ask(self, image_path, instruction):
+        self.start()
+        self.p.stdin.write(json.dumps({"image": str(image_path), "instruction": instruction,
+                                       "side": self.side}) + "\n")
+        self.p.stdin.flush()
+        d = self._read()
+        if not d or "error" in d:
+            return None, None, (d or {}).get("ms", 0.0)
+        return d["x"], d["y"], d.get("ms", 0.0)
+
+    def stop(self):
+        if self.p is not None:
+            try:
+                self.p.stdin.write(json.dumps({"stop": True}) + "\n")
+                self.p.stdin.flush()
+            except Exception:
+                pass
+            self.p.terminate()
+            self.p = None
 
 
 def main():
@@ -149,6 +215,13 @@ def main():
                          "训练用 --crop-follow 时评测必须同样处理，否则几何对不上")
     ap.add_argument("--pos", default="120,120", help="应用窗口位置（须与 --crop 对应）")
     ap.add_argument("--ckpt", default=str(ROOT / "artifacts/computer_use_inloop/florence_tk_hard/final.pth"))
+    ap.add_argument("--policy", default="fast", choices=["fast", "fast1", "hybrid", "slow"],
+                    help="fast = 只跑快臂(beams=3)；fast1 = 快臂 beams=1（与 hybrid 同解码器，用于隔离路由）；"
+                         "hybrid = fast1 + 低置信转慢臂；slow = 每步都问慢臂")
+    ap.add_argument("--route-threshold", type=float, default=-0.50,
+                    help="混合策略的接受阈值（快臂逐 token 平均 logprob）")
+    ap.add_argument("--slow-python", default="python",
+                    help="跑慢臂子进程的解释器（主环境，含 Qwen3-VL 需要的 transformers）")
     ap.add_argument("--out", default="results/computer_use/m3e2_online.json")
     args = ap.parse_args()
 
@@ -157,8 +230,16 @@ def main():
     follow = [None] if args.crop_follow else None
     if follow is not None and not crop:
         ap.error("--crop-follow 需要 --crop x,y,w,h 给出裁剪尺寸")
-    brain = make_brain(args.arm, args.ckpt, args.side,
-                       None if follow is not None else crop, follow)
+    slow = None
+    if args.policy == "slow":
+        brain = None
+        slow = SlowArm(args.slow_python, args.side)
+    else:
+        brain = make_brain(args.arm, args.ckpt, args.side,
+                           None if follow is not None else crop, follow,
+                           route=(args.policy in ("hybrid", "fast1")))
+        if args.policy == "hybrid":
+            slow = SlowArm(args.slow_python, args.side)
 
     rows, ok = [], 0
     for t in range(args.trials):
@@ -177,8 +258,22 @@ def main():
             follow[0] = (int(round(cx - cw / 2.0)), int(round(cy - ch / 2.0)), cw, ch)
         steps, hit = [], False
         for step, target in enumerate(seq, 1):
+            t_step = time.time()
             img = pyautogui.screenshot()
-            x, y = brain(img, f"Click the '{target}' button")
+            instr = f"Click the '{target}' button"
+            lp, used = None, "fast"
+            if brain is not None:
+                x, y, lp = brain(img, instr)
+            if slow is not None and (brain is None or lp is None or lp < args.route_threshold):
+                shot = ROOT / "artifacts/computer_use_inloop" / "_route_shot.png"
+                shot.parent.mkdir(parents=True, exist_ok=True)
+                img.save(shot)
+                sx, sy, sms = slow.ask(shot, instr)
+                if sx is not None:
+                    x = sx / 1000.0 * img.size[0]
+                    y = sy / 1000.0 * img.size[1]
+                used = "slow"
+            step_ms = (time.time() - t_step) * 1000
             pyautogui.click(x, y)
             # 注册确认：点击后轮询应用状态，而非固定 sleep 0.45s。
             # 2026-12-10 发现 3/36 个 trial 的点击落在按钮中心却没被记成点击（纯仪器损失）。
@@ -198,27 +293,41 @@ def main():
                     pyautogui.click(x, y)      # 同一点重试一次
             truth = buttons.get(target)
             steps.append({"target": target, "xy": [round(x), round(y)], "truth": truth,
-                          "ok": good, "waited_s": round(waited, 2), "retried": retried})
+                          "ok": good, "waited_s": round(waited, 2), "retried": retried,
+                          "arm_used": used, "conf_lp": round(lp, 4) if lp is not None else None,
+                          "step_ms": round(step_ms)})
             if not good:
                 break
             if step == len(seq):
                 hit = True
         ok += int(hit)
+        n_slow = sum(1 for s in steps if s["arm_used"] == "slow")
         rows.append({"trial": t + 1, "seed": seed, "seq": seq, "hit": hit, "steps": steps,
+                     "slow_steps": n_slow, "steps_n": len(steps),
                      "window_origin": list(origin) if origin else None,
                      "crop": list(follow[0]) if follow is not None else (list(crop) if crop else None)})
-        print(f"  [{args.arm} H={args.horizon}] seed {seed}: {'PASS' if hit else 'FAIL'} "
-              f"{sum(s['ok'] for s in steps)}/{len(seq)}", flush=True)
+        print(f"  [{args.policy}:{args.arm} H={args.horizon}] seed {seed}: "
+              f"{'PASS' if hit else 'FAIL'} {sum(s['ok'] for s in steps)}/{len(seq)}"
+              f" (slow steps {n_slow})", flush=True)
         try:
             proc.terminate()
         except Exception:                                      # noqa: BLE001
             pass
         time.sleep(0.3)
 
+    if slow is not None:
+        slow.stop()
+    tot_steps = sum(r["steps_n"] for r in rows)
+    tot_slow = sum(r["slow_steps"] for r in rows)
+    mean_ms = (sum(s["step_ms"] for r in rows for s in r["steps"]) / tot_steps) if tot_steps else 0
     payload = {"arm": args.arm, "horizon": args.horizon, "trials": args.trials,
                "side": args.side, "success": ok, "rate": ok / max(args.trials, 1), "rows": rows,
                "crop": list(crop) if crop else None, "crop_follow": bool(args.crop_follow),
-               "labelset": args.labelset, "ckpt": str(args.ckpt)}
+               "labelset": args.labelset, "ckpt": str(args.ckpt),
+               "policy": args.policy, "route_threshold": args.route_threshold,
+               "steps": tot_steps, "slow_steps": tot_slow,
+               "slow_rate": round(tot_slow / tot_steps, 3) if tot_steps else None,
+               "mean_step_ms": round(mean_ms)}
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)
     existing = []
@@ -226,7 +335,8 @@ def main():
         existing = json.loads(out.read_text(encoding="utf-8")).get("runs", [])
     out.write_text(json.dumps({"runs": existing + [payload]}, ensure_ascii=False, indent=1),
                    encoding="utf-8")
-    print(f"[summary] {args.arm} H={args.horizon}: {ok}/{args.trials}")
+    print(f"[summary] {args.policy}:{args.arm} H={args.horizon}: {ok}/{args.trials} | "
+          f"slow steps {tot_slow}/{tot_steps} | mean {mean_ms:.0f} ms/step")
     return 0
 
 

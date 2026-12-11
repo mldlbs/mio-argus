@@ -1,7 +1,7 @@
 {
- "version": 190,
- "updated": "2026-12-11T05:21:07",
- "last_run": "2026-12-11T05:21:07",
+ "version": 191,
+ "updated": "2026-12-11T08:07:59",
+ "last_run": "2026-12-11T08:07:59",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M3-w is INCONCLUSIVE and the route is dropped (2 designs failed): the sparse 12-cell grid never trains - best held-out 33.3% (108 pairs) and 16.7% (276 pairs, data-matched) vs B1's 76.7%, and it gets WORSE with more epochs (29.2% -> 4.2% while loss falls to 0.02). train-fit also collapses (41.7% -> 4.2%). So candidate count remains untested. Real side finding: with the same total pairs (270 vs 276) and the same steps, 30 labels/image trains (76.7%) while 12 labels/image does not - this architecture needs many readable labels per screenshot, which is a data-shape constraint, not a difficulty result",
@@ -11,7 +11,8 @@
   "what": "End-to-end evidence for the actual deliverable: run the hybrid arm (10^8 fast + confidence router + slow-arm fallback) on multi-step tasks (H=1/2/4, n>=36) and report task success plus latency, using existing checkpoints",
   "why": "the capability-band line has been mined out for now (5 hypotheses refuted, 1 untestable); the project's deliverable claim is the hybrid, and its end-to-end numbers are what the thesis needs",
   "criteria": "report success@H and mean latency for: fast-only, router+fallback, slow-only; the claim is that the hybrid matches slow-only success at a fraction of the latency",
-  "cost": "0 training (existing checkpoints); online eval only"
+  "cost": "0 training (existing checkpoints); online eval only",
+  "running": "slow-only arm H=1/2/4 in background (16.5 s/step), then hybrid H=2/H=4"
  },
  "attempts": [
   {
@@ -1270,6 +1271,8 @@
   "m3w_running": "sparse-12: m2_app grew --sparse N (keeps the 6x5 cell grid and the four corners so the button union still spans the grid); collected 108 train / 24 val / 144 eval clicks at font 14; training started ~02:50",
   "m3w": "sparse-12 failed twice: 108 pairs/15ep best 33.3%, 108 pairs/37ep final 4.2% (loss 0.02), 276 pairs/15ep best 16.7% train-fit 4.2%. Diverging with more epochs = training pathology. Route dropped per charter §5 (2nd failure on this line). Consequence: the 12-vs-30 comparison still mixes 'labels per screenshot' with 'number of candidates'",
   "e16": "capability band consolidated: C13 now shows the co-variates (12 labels/image 4x3 font 11 vs 30 labels/image 6x5 font 14), states that the two numbers cannot be subtracted, and carries a 6-row table of tested hypotheses (five refuted with numbers, candidate count undecided). PROJECT_STATUS row 7 and ROADMAP P19/P20 updated to match",
-  "m3w_closed": "sparse line closed after a third measurement: the data-matched sparse model scores 19% on its own eval set and 69% of its misses land in empty space (8% on word-sharing siblings), so it never learned to land on a button - not a label-similarity problem. Per charter §5 (3 failures) the route is dropped; candidate count stays untested and the docs already say so"
+  "m3w_closed": "sparse line closed after a third measurement: the data-matched sparse model scores 19% on its own eval set and 69% of its misses land in empty space (8% on word-sharing siblings), so it never learned to land on a button - not a label-similarity problem. Per charter §5 (3 failures) the route is dropped; candidate count stays untested and the docs already say so",
+  "m4hy_impl": "hybrid runner built: m3e_online gained --policy fast|fast1|hybrid|slow, per-step confidence (mean token logprob), and a slow_arm_server.py subprocess (Qwen3-VL-8B 4-bit in the main env, because the two arms need different transformers). Protocol lines are prefixed with @@ because the library prints to stdout. The processor DOES load under 5.15 - the [ERROR] min_frames lines are chatter, not fatal. Measured: server load 28 s, 16.5 s per query at native resolution",
+  "m4hy_confound": "hybrid needs beams=1 for logprobs while fast used beams=3, so a fast1 policy was added: fast1 vs hybrid isolates the router. First numbers (n=12/cell, seeds 600-611): fast 9/7/3 (436 ms), fast1 10/8/3 (367 ms), hybrid H=1 10/12 with 1/12 slow steps (that slow step failed). Confidences cluster at -0.21..-0.50, i.e. right on the -0.50 threshold - the threshold was calibrated on another domain"
  }
 }
