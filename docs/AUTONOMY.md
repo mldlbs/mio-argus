@@ -93,6 +93,30 @@
 
 二者都是**可暂停**的（`automation.pause`），但默认保持运行。
 
+### 7.2 桌面会话依赖（2026-12-12 新增）
+
+在线 GUI 评测要**真的截图并点鼠标**，因此需要一台**已解锁、未息屏**的桌面。
+夜间无人时会锁屏，`pyautogui.screenshot()` 直接抛 `OSError: screen grab failed`；
+2026-12-12 凌晨为此白跑两次、各 30 分钟。
+
+| 类别 | 需要桌面？ | 例子 |
+|---|---|---|
+| **训练 / 离线评测 / 审计 / 写作** | ❌ 不需要 | `finetune_florence_tk.py`、`--mode eval`（读已存图片）、`nightly_audit.py` |
+| **在线评测 / 采集 / 交互式 app** | ✅ 需要 | `m3e_online.py`、`m2_loop_tk.py --collect`、任何 `pyautogui` 截图或点击 |
+
+规则：
+
+1. 启动任何"需要桌面"的动作前，先探一次会话是否可用：
+   ```powershell
+   python -c "import pyautogui; pyautogui.screenshot(); print('session OK')"
+   ```
+   失败就**只做不需要桌面的那一类**，并把该动作留在队列里等白天；
+2. `m3e_online.py` 已内置 `safe_screenshot()`：重试 5 次仍失败就 abort 并关掉应用窗口
+   （不再挂 30 分钟、不再留孤儿进程）；
+3. 状态文件里用 `needs_desktop: true` 标记排队的动作，避免夜里反复踩同一坑。
+
+
+
 ## 8. 中止条件（唯一允许主动停下的情形）
 
 1. 终极目标达成（M4 全绿）；
