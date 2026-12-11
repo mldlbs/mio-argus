@@ -1,17 +1,18 @@
 {
- "version": 199,
- "updated": "2026-12-11T16:15:05",
- "last_run": "2026-12-11T16:15:05",
+ "version": 200,
+ "updated": "2026-12-11T16:23:48",
+ "last_run": "2026-12-11T16:23:48",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M7 done: training variance on the FIXED instrument is 6.1pt range across three torch seeds, all scored on the same 360-click eval30 set (70.6 / 76.7 / 73.3 %, median 2px each). So the 30-label offline band is 73.5% +- 3.0 and single-seed numbers are quotable with that range attached. This also suggests the old M3Q high variance (H=4 range 59pt) was mostly label corruption, not training instability. Band contrast: 12 labels 92-100% vs 30 labels 73.5%, i.e. 19-26pt, both measured on verified instruments",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "E17-consolidate-milestones",
-  "what": "Reconcile GOAL_MILESTONES with the current state: mark which H-conditions still hold, which numbers are superseded (M3Q variance, 64-71% band, 'degrades slower'), and what the next 3 experiments are",
-  "why": "today changed the band, the mechanism and the hybrid rule; the milestone doc is the one place that still lists the old targets",
-  "criteria": "GOAL_MILESTONES has a dated status block naming the superseded numbers and the next three actions",
-  "cost": "0 compute"
+  "id": "M8-per-step-65",
+  "what": "Attack the 65% per-step accuracy on 30 labels with a design that keeps 30 candidates but changes what the model must learn (e.g. train with the label text rendered as a separate query crop, or add a per-cell text crop auxiliary task)",
+  "why": "everything else has been ruled out; per-step accuracy is the single variable that decides the long-horizon crossover, and M3W's sparse route failed on its own merits",
+  "criteria": "per-step accuracy on eval30 rises from 65% to >=80% at equal training pairs, measured the same way",
+  "cost": "1-2 trainings (20 min each)",
+  "prereg": "to write as M8_PREREG.md before running"
  },
  "attempts": [
   {
@@ -1073,6 +1074,11 @@
    "date": "2026-12-11",
    "action": "M7: variance on the fixed instrument (seeds 2/3)",
    "result": "70.6/76.7/73.3% of 360 -> mean 73.5%, range 6.1pt; the band is now quotable"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "E17: reconcile GOAL_MILESTONES with the current state",
+   "result": "v1.4 status block: superseded numbers named, M3 row updated to the compounding version, next three actions listed"
   }
  ],
  "blockers": [
@@ -1083,7 +1089,8 @@
   "M2: 缺「文字可见 + 终局可判 + 窗口可隔离」的任务族（QGIS zoom / 两步菜单 / Notepad 均已否）",
   "主干缺文本接地：冻结 ImageNet ViT + GPT2 在随机布局上 0/12（UGround 12/12）",
   "GUI click injection stopped working (foreground lock: SetForegroundWindow fails; old app code also gets clicked=None) - offline experiments unaffected",
-  "git push blocked intermittently: github.com:443 is unreachable from this box (schannel close_notify, then connect timeout); no proxy configured. Commits are local and safe; retry each cycle"
+  "git push blocked intermittently: github.com:443 is unreachable from this box (schannel close_notify, then connect timeout); no proxy configured. Commits are local and safe; retry each cycle",
+  "end-to-end hybrid latency is unmeasurable on this machine: one 12 GB card cannot hold both arms (slow calls cost 5x when co-resident), so the cost claim stays a decomposition until a second GPU or on-demand loading exists"
  ],
  "budget": {
   "date": "2026-12-11",
@@ -1310,6 +1317,7 @@
   "m5c": "four-arm comparison on 30 labels, n=12/cell: 232M 83/81/65 step, 10/8/3 trials; 8B same-crop 58/81/82 step, 7/8/6 trials; 8B@512 4/14/14 step, 1/0/0 trials; 8B native 67/81/93 step, 8/8/9 trials. Compounding explains all of it. Also fixed a mapping bug: with --slow-crop the returned normalised coords must be offset by the crop origin (0/12 was that bug, 7/12 after the fix)",
   "m6_reframe": "compounding reframe propagated: C12.2 table now carries the mechanism note, C12.3's 'degrades slower' sentence is marked superseded with the per-step condition, PROJECT_STATUS row 6 and ROADMAP (c) row state the narrow-task condition, and ROADMAP gained P21 with the four-arm numbers. No doc still asserts the unconditional 'small model degrades slower'",
   "m7_running": "variance re-measured on the fixed instrument: seeds 2 and 3 training now (seed 1 = B1 already at 254/360 on eval30). Each is 270 pairs, crop-follow, jitter 24, 15 ep, then scored on the same 360 evals. Criterion: range <=5pt => stable, 5-10 => mean +- range, >10 => interval only",
-  "m7": "254/276/264 of 360 -> mean 73.5%, range 6.1pt (5-10pt band => mean +- range). Three seeds, same 270 pairs, same recipe, only torch seed differs. C13/PROJECT_STATUS row 7/ROADMAP band row all now carry 73.5% +- 3.0"
+  "m7": "254/276/264 of 360 -> mean 73.5%, range 6.1pt (5-10pt band => mean +- range). Three seeds, same 270 pairs, same recipe, only torch seed differs. C13/PROJECT_STATUS row 7/ROADMAP band row all now carry 73.5% +- 3.0",
+  "e17": "GOAL_MILESTONES v1.4: dated reconciliation block listing the superseded numbers (64-71% band, the M3Q variance, 'degrades slower', confidence routing), what still holds, and the next three actions. M3 row updated to the compounding version and 73.5% +- 3.0"
  }
 }
