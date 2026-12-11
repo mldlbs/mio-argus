@@ -1,7 +1,7 @@
 {
- "version": 191,
- "updated": "2026-12-11T08:07:59",
- "last_run": "2026-12-11T08:07:59",
+ "version": 192,
+ "updated": "2026-12-11T08:19:01",
+ "last_run": "2026-12-11T08:19:01",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M3-w is INCONCLUSIVE and the route is dropped (2 designs failed): the sparse 12-cell grid never trains - best held-out 33.3% (108 pairs) and 16.7% (276 pairs, data-matched) vs B1's 76.7%, and it gets WORSE with more epochs (29.2% -> 4.2% while loss falls to 0.02). train-fit also collapses (41.7% -> 4.2%). So candidate count remains untested. Real side finding: with the same total pairs (270 vs 276) and the same steps, 30 labels/image trains (76.7%) while 12 labels/image does not - this architecture needs many readable labels per screenshot, which is a data-shape constraint, not a difficulty result",
@@ -12,7 +12,7 @@
   "why": "the capability-band line has been mined out for now (5 hypotheses refuted, 1 untestable); the project's deliverable claim is the hybrid, and its end-to-end numbers are what the thesis needs",
   "criteria": "report success@H and mean latency for: fast-only, router+fallback, slow-only; the claim is that the hybrid matches slow-only success at a fraction of the latency",
   "cost": "0 training (existing checkpoints); online eval only",
-  "running": "slow-only arm H=1/2/4 in background (16.5 s/step), then hybrid H=2/H=4"
+  "running": "slow H=4 in progress, then hybrid H=2/H=4, then write M4HY_RESULTS"
  },
  "attempts": [
   {
@@ -1273,6 +1273,7 @@
   "e16": "capability band consolidated: C13 now shows the co-variates (12 labels/image 4x3 font 11 vs 30 labels/image 6x5 font 14), states that the two numbers cannot be subtracted, and carries a 6-row table of tested hypotheses (five refuted with numbers, candidate count undecided). PROJECT_STATUS row 7 and ROADMAP P19/P20 updated to match",
   "m3w_closed": "sparse line closed after a third measurement: the data-matched sparse model scores 19% on its own eval set and 69% of its misses land in empty space (8% on word-sharing siblings), so it never learned to land on a button - not a label-similarity problem. Per charter §5 (3 failures) the route is dropped; candidate count stays untested and the docs already say so",
   "m4hy_impl": "hybrid runner built: m3e_online gained --policy fast|fast1|hybrid|slow, per-step confidence (mean token logprob), and a slow_arm_server.py subprocess (Qwen3-VL-8B 4-bit in the main env, because the two arms need different transformers). Protocol lines are prefixed with @@ because the library prints to stdout. The processor DOES load under 5.15 - the [ERROR] min_frames lines are chatter, not fatal. Measured: server load 28 s, 16.5 s per query at native resolution",
-  "m4hy_confound": "hybrid needs beams=1 for logprobs while fast used beams=3, so a fast1 policy was added: fast1 vs hybrid isolates the router. First numbers (n=12/cell, seeds 600-611): fast 9/7/3 (436 ms), fast1 10/8/3 (367 ms), hybrid H=1 10/12 with 1/12 slow steps (that slow step failed). Confidences cluster at -0.21..-0.50, i.e. right on the -0.50 threshold - the threshold was calibrated on another domain"
+  "m4hy_confound": "hybrid needs beams=1 for logprobs while fast used beams=3, so a fast1 policy was added: fast1 vs hybrid isolates the router. First numbers (n=12/cell, seeds 600-611): fast 9/7/3 (436 ms), fast1 10/8/3 (367 ms), hybrid H=1 10/12 with 1/12 slow steps (that slow step failed). Confidences cluster at -0.21..-0.50, i.e. right on the -0.50 threshold - the threshold was calibrated on another domain",
+  "m4hy_partial": "slow-only (Qwen3-VL-8B, native res, no crop) vs the 232M fine-tuned fast arm on the same 30-label app, n=12/cell: slow H=1 8/12 (20.6 s/step), H=2 8/12 (13.1 s/step); fast1 H=1 10/12 (0.37 s), H=2 8/12. So at H=1 the small cropped model beats the general 8B by 17pt at 1/55 of the latency. H=4 and hybrid H=2/4 still to run"
  }
 }
