@@ -1,17 +1,17 @@
 {
- "version": 204,
- "updated": "2026-12-11T20:19:46",
- "last_run": "2026-12-11T20:19:46",
+ "version": 205,
+ "updated": "2026-12-11T21:21:56",
+ "last_run": "2026-12-11T21:21:56",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M9 done and it is a deliverable-level result: on the task family the 10^8 arm was trained on (12 confusable labels, same crop as training), it is 12/12 at H=1, 11/12 at H=2, 12/12 at H=4 and 12/12 at H=6 (72/72 individual steps) at 447 ms/step, fully local/offline. So the 'long task' claim now reaches 6 steps. Caught a checkpoint-provenance trap on the way: the no-jitter tk_hard checkpoint scores 3/12 at H=1, which would have looked like a capability collapse",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "E19-deliverable-package",
-  "what": "Package the deliverable: make sure docs/MIO_CLICK.md and docs/HYBRID_GUIDE.md state the validated scope (12-label family, H<=6, 447 ms, offline; 30-label family 76.8% +- 1.0), the routing rule, and the two blocking limits (real GUI, single-card latency)",
-  "why": "with the capability line closed, the remaining work is making the artifact's documentation match the evidence exactly",
-  "criteria": "both docs carry a 'validated scope' block with the numbers and the two limits; check_deliverable still passes",
-  "cost": "0 compute"
+  "id": "M10-second-seed-batch",
+  "what": "Path 1 of the roadmap: consolidate (c) with a third seed batch and a third translation amount (the only remaining cheap item), on the 12-label family where the arm is strong",
+  "why": "it is the last unclosed item that needs no new hardware, and it hardens the claim that the 10^8 arm holds under window movement",
+  "criteria": "H=1 at the new translation >=80% and the same monotone pattern as before",
+  "cost": "0 training (online eval only)"
  },
  "attempts": [
   {
@@ -1098,6 +1098,11 @@
    "date": "2026-12-11",
    "action": "E18: close the 30-label capability line in the docs",
    "result": "C13 closing block + ROADMAP path 2 marked closed; checker green"
+  },
+  {
+   "date": "2026-12-11",
+   "action": "E19: package the deliverable with an explicit validated-scope block",
+   "result": "MIO_CLICK §0 and HYBRID_GUIDE updated with the H=6/447 ms and 76.8% numbers plus the two hard limits; both checks green"
   }
  ],
  "blockers": [
@@ -1342,6 +1347,7 @@
   "m5c_data_fix": "caught data pollution: m5c_online.json also held two runs from the pre-fix --slow-crop mapping bug (0/12 at H=1, 9/12 at H=4, side=0). Removed them; the clean @512 step numbers are 8/14/14% (was reported as 4/14/14% because the buggy 0/12 run was pooled in). M5C_RESULTS corrected. The payload now records slow_crop/slow_side",
   "mio_click_rule": "deliverable now implements the validated rule: mio_click --advise-horizon H prints the arm to use (H<=2 fast, H>=3 slow) and --threshold overrides the router threshold (default -0.50 cross-domain, -0.60 recommended within a single domain). check_deliverable passes",
   "m9_h6": "florence_tk_hard_jitter/final.pth with crop 120,120,1000,520: H=1 12/12 (12/12 steps), H=2 11/12 (23/24), H=4 12/12 (48/48), H=6 12/12 (72/72), 446-507 ms/step. The wrong checkpoint (florence_tk_hard, no crop, no jitter) gave 3/12 at H=1 -> deleted that run file and documented the trap",
-  "e18_closed": "the 30-label capability line is closed in writing (C13 closing block + ROADMAP section 5): band 76.8% +- 1.0, six hypotheses tried (five refuted, candidate count unmeasurable with this app), reopening needs a new experimental apparatus rather than more runs, and the deliverable does not depend on it (12-label family H<=6 12/12 at 447 ms)"
+  "e18_closed": "the 30-label capability line is closed in writing (C13 closing block + ROADMAP section 5): band 76.8% +- 1.0, six hypotheses tried (five refuted, candidate count unmeasurable with this app), reopening needs a new experimental apparatus rather than more runs, and the deliverable does not depend on it (12-label family H<=6 12/12 at 447 ms)",
+  "e19_package": "deliverable docs now open with a validated-scope block: 12-label family H<=6 all 12/12 at 447 ms offline; 30-label family 76.8% +- 1.0 offline / 56% online; routing rule H<=2 fast, H>=3 slow with --threshold; and the two hard limits (real GUI structurally closed, single-card hybrid latency unmeasurable). HYBRID_GUIDE's controlled-UI row updated to the H=6 numbers. check_deliverable and check_status_numbers both green"
  }
 }
