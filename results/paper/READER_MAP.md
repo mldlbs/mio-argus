@@ -34,6 +34,7 @@
 python experiments/paper/nightly_audit.py          # 期望 0 FAIL；含 crop_fit / label_health / 43 测试
 python experiments/paper/check_status_numbers.py   # 期望 "OK: 19 numbers..."
 python experiments/paper/check_deliverable.py      # 期望 "DELIVERABLE: OK"
+python experiments/paper/compound_check.py         # 重算「每步^H」预测：97 run 平均误差 1.2pt
 ```
 
 ## 4. 明确**不**主张（四条，都有证据支撑"不能"）
