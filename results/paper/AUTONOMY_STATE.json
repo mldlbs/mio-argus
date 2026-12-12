@@ -1,21 +1,20 @@
 {
- "version": 225,
- "updated": "2026-12-12T21:23:44",
- "last_run": "2026-12-12T21:23:44",
+ "version": 226,
+ "updated": "2026-12-12T21:48:09",
+ "last_run": "2026-12-12T21:48:09",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M17 closes the optimisation question: 45 epochs (3x) drives train loss to 0.0056, pins the held-out at 0.767-0.783, and eval30 lands at 74.7% versus 75.6% for 15 epochs - i.e. nothing. So the 30-label per-step ceiling (83-85%) is not training-limited, and with M16 the list of cheap variables is exhausted (eight now: label corruption, prefix, offset, hover, font, crop scale, data volume, optimisation). What remains is a bigger backbone, a different supervision scheme, or accepting the band as a task property",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M18-apps-2",
-  "what": "Add a SECOND application to the family (a second synthetic-but-distinct UI with its own label set and grid), collect 270 pairs, fine-tune, and measure H=1/2/4 with the same protocol as Tk",
-  "moves": "apps: 1 -> 2 (the only M4 cell that is still 0 progress and does not need new hardware)",
-  "expected_delta": "apps 1 -> 2; per-app H=1 within 10pt of Tk's 83%",
-  "stop_rule": "if the second app's H=1 < 60% after one 270-pair fine-tune, record it as a domain-boundary result and stop adding apps until the cause is known",
-  "why": "M4 needs 5 apps and we have 1; every recent cycle moved 0 cells because they were all measurements inside app #1",
-  "cost": "1 collection (allowed, desktop needed) + 1 training (~25 min)",
-  "needs_desktop": true,
-  "running": "M18 training on the column skin (108 pairs, 15 ep) then eval on 144 fresh clicks"
+  "id": "M19-grid-geometry-boundary",
+  "what": "Map the geometry boundary on the SAME label set: train 2x6 and 3x4 layouts (same 12 labels, same 108 pairs, same window size) and find where accuracy collapses between 4x3 (76.7%) and 1x12 (0.7%)",
+  "moves": "steps/ratio: it does not move an M4 cell directly, but it is the only way to make the 'apps' cell usable - without knowing the geometry limit, every new app is a coin flip",
+  "expected_delta": "locate the collapse between row-pitch 131px (works) and 54px (fails); expect a usable band >=110px pitch",
+  "stop_rule": "if 3x4 (pitch ~131 in a taller window) also fails, the cause is not pitch and the column route is closed for good",
+  "why": "the app count cannot grow until we know what makes a layout trainable; this is instrument work that directly gates a scoreboard cell",
+  "cost": "2 collections + 2 trainings (~10 min each)",
+  "needs_desktop": true
  },
  "attempts": [
   {
@@ -1192,6 +1191,11 @@
    "date": "2026-12-12",
    "action": "Fix the loop: goal gate + scoreboard",
    "result": "AUTONOMY 9.1 added, goal_metrics written to state (apps 1/5, steps 6/20, ratio 108%/86%, cost 1/44, offline yes), next_action rewritten as an apps-count move"
+  },
+  {
+   "date": "2026-12-12",
+   "action": "M18: second application (column skin)",
+   "result": "failed 0.7% with two crop shapes; stop rule fired; boundary blamed on row pitch (77 vs 165 loc units), apps stays 1"
   }
  ],
  "blockers": [
@@ -1208,11 +1212,11 @@
  ],
  "budget": {
   "date": "2026-12-12",
-  "train_runs_today": 2,
-  "train_minutes_today": 81.0,
+  "train_runs_today": 4,
+  "train_minutes_today": 101.0,
   "train_minutes_cap": 300,
   "cap_basis": "workday minutes (<=300/day Mon-Fri, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
-  "collect_sessions_today": 0
+  "collect_sessions_today": 1
  },
  "rules": {
   "no_destructive": true,
@@ -1460,7 +1464,7 @@
   "e26": "route decision written (E26_ROUTE_DECISION.md): accept the 30-label band as a task property for now, queue 'different supervision' (a cell-classification head + hard negatives) as the single candidate if someone needs 82%+, and explicitly do NOT enlarge the backbone (contradicts C8 10^9~10^10 and M4A's 0.77B 0/192). C13 closing table gained a 'route decision' row",
   "e27": "closing report written (results/paper/CLOSING_REPORT_1212.md) and linked from READER_MAP: what was built, the five quotable numbers, the eight refuted hypotheses, the three retractions plus one false alarm, the four non-claims, and the two hardware blockers",
   "goal_gate": "user called out the drift: 10 training runs in two days, zero with a capability target. Root cause is mechanical - the state file carried 'next_action' but not 'distance to M4', so every stateless execution re-derived a local frame. AUTONOMY.md now has 9.1: next_action must carry moves / expected_delta / stop_rule; pure measurement is banned unless it is blocking-instrument; the goal scoreboard is read first each cycle; 3 stale days triggers a target-level route change",
-  "m18": "second application built: m2_app gained --skin column (1x12 vertical list, 320x800 window, font 13, grid 160x642), collected 108 train / 24 val / 144 eval rows at seeds 500-508 / 509-510 / 600-611, and training the same recipe with follow-crop 400x700. This is the first cycle under the goal gate whose action moves the 'apps' cell (1 -> 2). One error along the way: the dataset names were not registered before the first launch, so the run died in 0 min - fixed and relaunched"
+  "m18": "second app (1x12 vertical column, 320x800, font 13) fails to train: 400x700 crop and 700x700 crop both give 0.7% (1/144) with loss 0.81-0.93, while the same 108 pairs on a 4x3 grid reach 76.7%. Ruled out: aspect squashing (square crop identical), data shape (same 108 pairs work on the grid), label set (identical). Structural difference: adjacent rows are 54px apart = 77 loc-token units vs 165 on the grid, and the grid is 1:4. Stop rule fired: apps stays 1, no more apps until the cause is understood"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -1483,7 +1487,7 @@
   "apps": {
    "target": 5,
    "now": 1,
-   "detail": "Tk only"
+   "detail": "Tk grid only; the column skin was built but does NOT train (0.7%), so it does not count"
   },
   "max_steps_at_80": {
    "target": 20,
@@ -1507,9 +1511,11 @@
   },
   "training_runs_with_capability_target": {
    "window_days": 2,
-   "runs": 10,
-   "with_target": 0
+   "runs": 13,
+   "with_target": 1,
+   "detail": "M18 was the first goal-gated run; it hit its stop rule"
   },
-  "stale_days": 0
- }
+  "stale_days": 1
+ },
+ "milestone_state_note": "apps cell attempted and refused by its own stop rule"
 }
