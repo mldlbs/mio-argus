@@ -111,6 +111,8 @@ def main():
         root.configure(bg="#E8EEF7")
     elif WIDGETS == "radio":
         root.configure(bg="#F4EFE6")
+    elif WIDGETS == "label":
+        root.configure(bg="#EDF3ED")
     root.title("M2 Task App")
     px, py = (int(v) for v in POS.split(","))
     if WIDGETS == "list":
@@ -187,7 +189,12 @@ def main():
     def mk(label, x0, y0):
         def on_click():
             on_click_for(label)
-        if WIDGETS == "radio":
+        if WIDGETS == "label":
+            w = tk.Label(canvas, text=label, font=("Segoe UI", FONT), bg="#EDF3ED",
+                         fg="#203020", width=13, anchor="center", relief="flat",
+                         bd=0, highlightthickness=0, padx=4, pady=6)
+            w.bind("<Button-1>", lambda _e: on_click())
+        elif WIDGETS == "radio":
             _v = tk.StringVar(value="")
             w = tk.Radiobutton(canvas, text=label, variable=_v, value=label,
                                font=("Segoe UI", FONT), bg="#F4EFE6",

@@ -1,20 +1,20 @@
 {
- "version": 244,
- "updated": "2026-12-13T07:09:56",
- "last_run": "2026-12-13T07:09:56",
+ "version": 245,
+ "updated": "2026-12-13T07:39:37",
+ "last_run": "2026-12-13T07:39:37",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M25-20-labels",
-  "what": "Build an app with 20 labels on a trainable geometry (e.g. 5x4 at 110px pitch) so the horizon cap rises to 20, then measure H=20 in 6-trial calls",
-  "moves": "max_steps_at_80: 12 -> 20 (the only way, given the permutation cap)",
-  "expected_delta": "20 labels at 5x4 keeps pitch ~110 and cell size ~196x110; if per-step stays >=90%, H=20 >= 80%",
-  "stop_rule": "if per-step accuracy on 20 labels drops below 90% (i.e. the band degrades like the 30-label case), record the label-count/horizon trade-off and stop",
-  "why": "the 20-step cell is blocked by a task-generator fact, not by the model; adding labels is the direct fix",
-  "cost": "code (label set + grid) now, capture + train next cycle",
-  "ready": "code + prereg done; capture waits for the 12-14 budget"
+  "id": "M25-then-M26",
+  "what": "On 12-14: (1) capture + train M25 (third20, 5x4 at 110px) and measure H=1 per-step, then H=20 if per-step >=90%; (2) capture + train M26 (frameless labels, 3x4) and measure H=1",
+  "moves": "steps 12 -> 20 (M25) and apps 3 -> 4 (M26)",
+  "expected_delta": "M25: per-step >=90% keeps 20 labels trainable; M26: H=1 >=83% if appearance does not matter",
+  "stop_rule": "M25 per-step <90% => record the label-count/horizon trade-off and skip H=20; M26 <60% => add 'target must have a visible boundary' to the access conditions",
+  "why": "both are code-ready and are the only two cells left that a capture can move",
+  "cost": "2 collections + 2 trainings (~20 min total)",
+  "needs_desktop": true
  },
  "attempts": [
   {
@@ -1286,6 +1286,11 @@
    "date": "2026-12-13",
    "action": "Make the compounding claim recomputable",
    "result": "compound_check.py: 97 runs, mean error 1.2pt; cited from CLAIMS and the reader map"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "Prepare the fifth app (frameless label) during the capture blockade",
+   "result": "12 clickable labels verified at 3x4; prereg M26 written; 12-14 queue = M25 + M26"
   }
  ],
  "blockers": [
@@ -1300,7 +1305,8 @@
   "end-to-end hybrid latency is unmeasurable on this machine: one 12 GB card cannot hold both arms (slow calls cost 5x when co-resident), so the cost claim stays a decomposition until a second GPU or on-demand loading exists",
   "GUI online evaluation needs an unlocked desktop session; at night the screen locks and screenshot capture fails, so any online eval must run while the session is awake",
   "GUI evaluation hangs intermittently after ~5-6 trials at night (runner and app both alive, no progress); cause unknown, so long runs are split into <=6-trial invocations",
-  "Both remaining scoreboard cells (apps 3->4/5, steps 12->20) need a capture, and the collection budget is 2/2 for 2026-12-13 by 05:00. The route is blocked until 2026-12-14 00:00; the only unblock is raising the cap (charter §4), which is the user's lever, not mine"
+  "Both remaining scoreboard cells (apps 3->4/5, steps 12->20) need a capture, and the collection budget is 2/2 for 2026-12-13 by 05:00. The route is blocked until 2026-12-14 00:00; the only unblock is raising the cap (charter §4), which is the user's lever, not mine",
+  "queue for 12-14 (after the collection budget resets): capture+train M25 (20 labels, 5x4) for the steps cell, and capture+train M26 (frameless labels) for the apps cell - both are code-ready"
  ],
  "budget": {
   "date": "2026-12-13",
@@ -1574,7 +1580,8 @@
   "blocked_until_1214": "both movable cells (apps, steps) need a capture and the 12-13 collection budget is 2/2 by 05:00. Until 2026-12-14 00:00 the loop can only do desktop-free work; the backlog is doc consolidation plus the cost finding below, and no further measurement is allowed by the gate",
   "backlog_apps": "capture still blocked (2/2). Desktop-free work done: the four new app datasets are in CROP_REGISTRY (18 pairs, crop_fit + label_health both PASS), READER_MAP's scoreboard now shows apps 3 / steps 12 / cost 1/52, and CLAIMS has a new C14 stating the app-transfer result with its access condition (row pitch >= ~110px, target inside 120x48, legible text) and its boundary (synthetic, single seed, vocabulary vs widget not decoupled)",
   "geometry_table": "GEOMETRY_BOUNDARY.md written: all M18-M24 geometry results normalised to loc-token units (pitch / crop height * 1000). 77 units fails (column, 0.7%), 173/212/281 all work (76.8-100%). So the threshold is between 77 and 173, not the 110px that M19 implied. Also recorded two independent failure modes: rows overlapping (pitch < button + jitter) and sparse fill (<3 candidates per row). C14 and M19 now point here",
-  "compound_script": "experiments/paper/compound_check.py recomputes 'per-step ^ actual horizon' from every recorded online json and compares it with the measured trial rate: 97 runs, mean |predicted - measured| = 1.2pt. CLAIMS C12.3 and the reader map's maintenance list now point at it"
+  "compound_script": "experiments/paper/compound_check.py recomputes 'per-step ^ actual horizon' from every recorded online json and compares it with the measured trial rate: 97 runs, mean |predicted - measured| = 1.2pt. CLAIMS C12.3 and the reader map's maintenance list now point at it",
+  "m26_code": "fifth-app code ready (no capture): --widgets label binds <Button-1> on a frameless tk.Label, so the next capture tests whether the model needs a visible affordance or just reads text. Same vocabulary (second12), same 3x4 pitch 110 and same crop as app 2, so only the appearance differs. Verified 12 clickable labels."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
