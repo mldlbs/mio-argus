@@ -1,16 +1,16 @@
 {
- "version": 221,
- "updated": "2026-12-12T18:24:24",
- "last_run": "2026-12-12T18:24:24",
+ "version": 222,
+ "updated": "2026-12-12T19:20:30",
+ "last_run": "2026-12-12T19:20:30",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M17 closes the optimisation question: 45 epochs (3x) drives train loss to 0.0056, pins the held-out at 0.767-0.783, and eval30 lands at 74.7% versus 75.6% for 15 epochs - i.e. nothing. So the 30-label per-step ceiling (83-85%) is not training-limited, and with M16 the list of cheap variables is exhausted (eight now: label corruption, prefix, offset, hover, font, crop scale, data volume, optimisation). What remains is a bigger backbone, a different supervision scheme, or accepting the band as a task property",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "E26-route-decision",
-  "what": "Write a decision memo for the 30-label line: of the three remaining levers (bigger backbone, different supervision, accept as task property), what each costs, what it would buy, and which one - if any - is worth spending on, given the deliverable already stands on the 12-label family",
-  "why": "eight cheap variables are exhausted; spending the next training budget without a written route decision is exactly the thrash the charter forbids",
-  "criteria": "a memo with per-lever cost, expected gain, and a single recommendation; if 'accept' wins, C13 gets a final boundary and the line is formally closed",
+  "id": "E27-final-report",
+  "what": "Write the closing report for this stretch of work: what was built (deliverable + harness), what was measured (12-label H<=6, 30-label band, crossover), what was refuted (8 variables + 3 retractions), and what is explicitly not claimed",
+  "why": "the project has accumulated ~30 result files over two days; a single closing report is what a reader needs before any further work",
+  "criteria": "one file that a new reader can finish in 5 minutes and then find any detail via READER_MAP",
   "cost": "0 compute"
  },
  "attempts": [
@@ -1173,6 +1173,11 @@
    "date": "2026-12-12",
    "action": "M17: 45-epoch probe on 270 pairs",
    "result": "train loss 0.0056 but held-out pinned at 0.767-0.783 and eval30 74.7% vs 75.6% -> optimisation is not the bottleneck"
+  },
+  {
+   "date": "2026-12-12",
+   "action": "E26: decide the 30-label route",
+   "result": "accept as task property (C), queue supervision change (B), reject bigger backbone (A); C13 gained the decision row"
   }
  ],
  "blockers": [
@@ -1437,7 +1442,8 @@
   "m16_running": "M16 tests the opposite of the failed font test: same 270 pairs, but crop 1200x600 instead of 1072x508, so the grid occupies less of the 768 input (0.64 vs 0.716 scale) and more desktop context is visible. Criterion: +-5pt against the 76.8% baseline. Training + two evals (final and best) in background",
   "m16": "crop 1200x600: final 272/360=75.6% (p=0.13), best 277/360=76.9% (p=0.66) vs 1072x508 best 272/360=75.6%. Neutral. Positive side effect: deployment tolerates ~10% crop mis-estimation. C13 hypothesis table gained row 7 (crop scale refuted)",
   "m17_running": "45 epochs (3x the usual 15) on the same 270 pairs at the baseline crop; held-out early stopping picks the checkpoint. This separates 'optimisation-limited' from 'capacity/supervision-limited' for the 30-label 83-85% per-step ceiling",
-  "m17": "45 ep / 60 min: held-out best 0.783 @ep16 but stuck at 0.767 from ep8; eval30 269/360 = 74.7% vs 272/360 = 75.6%. Per prereg (<=+2pt) optimisation is not the bottleneck. C13 hypothesis table gained row 8"
+  "m17": "45 ep / 60 min: held-out best 0.783 @ep16 but stuck at 0.767 from ep8; eval30 269/360 = 74.7% vs 272/360 = 75.6%. Per prereg (<=+2pt) optimisation is not the bottleneck. C13 hypothesis table gained row 8",
+  "e26": "route decision written (E26_ROUTE_DECISION.md): accept the 30-label band as a task property for now, queue 'different supervision' (a cell-classification head + hard negatives) as the single candidate if someone needs 82%+, and explicitly do NOT enlarge the backbone (contradicts C8 10^9~10^10 and M4A's 0.77B 0/192). C13 closing table gained a 'route decision' row"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
