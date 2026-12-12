@@ -246,6 +246,16 @@ def main():
     follow = [None] if args.crop_follow else None
     if follow is not None and not crop:
         ap.error("--crop-follow 需要 --crop x,y,w,h 给出裁剪尺寸")
+
+    # 开跑前自检：桌面是否可用。省得模型加载完、跑了几十分钟才发现抓不到屏。
+    try:
+        probe = safe_screenshot(tries=3, pause=2.0)
+        print(f"[probe] session OK {probe.size}", flush=True)
+    except SystemExit as e:
+        print(str(e) + "\n[probe] run the session check first: python -c \"import pyautogui; pyautogui.screenshot()\"",
+              flush=True)
+        return 3
+
     slow = None
     if args.policy == "slow":
         brain = None
@@ -258,11 +268,16 @@ def main():
             slow = SlowArm(args.slow_python, args.side)
 
     rows, ok = [], 0
+    start_fail = 0
     for t in range(args.trials):
         seed = args.seed + t
         proc, st, origin = start_app(seed, args.horizon, args.labelset, args.pos)
         if st is None:
-            print(f"  trial {t+1}: app failed to start (seed {seed})", flush=True)
+            start_fail += 1
+            print(f"  trial {t+1}: app failed to start (seed {seed}) [{start_fail}/3]", flush=True)
+            if start_fail >= 3:
+                raise SystemExit("[abort] 连续 3 个 trial 起不来：多半是桌面不可用或窗口被挡；"
+                                 "先跑会话自检，别让它空转")
             continue
         seq = st["seq"]
         buttons = st["buttons"]
