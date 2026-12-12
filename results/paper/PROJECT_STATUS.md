@@ -10,7 +10,7 @@
 | # | 结论 | 数字 | 证据 |
 |---|---|---|---|
 | 1 | 10⁸ 点击器在**受控界面**可用 | 留出 12/12、中位 **2px**（`M2S_RESULTS.md`）；单步 **1.0s**（`M2U_RESULTS.md`） |
-| 2 | 真闭环可用（不重试） | seeds 21/22 各 6/6（`M2T_RESULTS.md`）、seeds 23/24 各 6/6（`m2t_pos_base*.json`）；H=1/2/4/6 全对（`M2U_RESULTS.md`） |
+| 2 | 真闭环可用（不重试） | seeds 21/22 各 6/6（`M2T_RESULTS.md`）、seeds 23/24 各 6/6（`m2t_pos_base*.json`）；H=1/2/4/6 全对（seeds 21–24 这一批；另一批 seeds 900–911 在 H=6 是 9/12，见 `M15_DEMO.md`） |
 | 3 | 固定布局上 220M 按目标略胜 2B 接地模型 | **47.8% vs 42.2%**（45 唯一目标）；延迟 0.21s vs 21.1s | `CLAIMS_v2.md` C1、`e10_uground45.json` |
 | 4 | 置信度路由可零成本分域 | AUROC **1.00**；误拒 **0%**、误收 **5.7%** | `E4_RESULTS.md`、`E7_ROUTER_ERRORS.md` |
 | 5 | 真实 GUI 上 8B 通用模型有可用精度 | 48 条 **29.2%**（26px）、中位 426px | `E9_SLOW_ARM.md` |
