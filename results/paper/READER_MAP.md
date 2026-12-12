@@ -1,0 +1,59 @@
+# 读者地图：从哪看、怎么复现、什么**不**主张
+
+> 日期：2026-12-12　用途：一页入口。每条主张给"命令 / 结果文件"，每个"不主张"给原因。
+> 全量证据在 `CLAIMS_v2.md`（C1–C13）；状态三分在 `PROJECT_STATUS.md`；时间线在 `ROADMAP.md`。
+
+---
+
+## 1. 三条最硬的结论（先看这三条）
+
+| 结论 | 数字 | 怎么复现 |
+|---|---|---|
+| **12 标签受控界面：10⁸ 全离线、0.5 s/步** | H=6 两批合计 **21/24 = 88%**（步级 98%） | `m3e_online.py --ckpt artifacts/computer_use_inloop/florence_tk_hard_jitter/final.pth --crop 120,120,1000,520 --horizon 6 --labelset confusable` → `M15_DEMO.md` |
+| **30 标签：能力带可引用、均值稳** | 离线 **76.8% ± 1.0**（三种子 × n=360，极差 1.9pt） | `finetune_florence_tk.py --mode eval --dataset eval30 --crop 161,227,1072,508 --crop-follow --eval-ckpt <ckpt>` → `M8_RESULTS.md` |
+| **交叉点由"每步准确率"决定** | H=1 **+8pt 小模型** / H=2 平 / H=4 **−9pt**；整任务 ≈ 每步^H | `M13_RESULTS.md`、`M14_RESULTS.md`（n=36 与 n=24） |
+
+## 2. 其余主张（按编号）
+
+| 主张 | 一句话 | 结果文件 |
+|---|---|---|
+| C1–C2 | 固定布局上位置先验能赢 2B；指令条件化只在窄词表成立 | `M1B_RESULTS.md`、`M2I_RESULTS.md` |
+| C3–C5 | 数据捷径的三种形态；"接地训练 > 参数量" | `M2L_PROBE.md`、`M2S_RESULTS.md` |
+| C6–C8 | 墙在主干不在数据；10⁸ 是真空、10⁹≈10¹⁰ | `M2N_RESULTS.md`、`M4A_RESULTS.md` |
+| C9 | 232M + 108 对 + 12 分钟 → 留出 12/12（2px） | `M2S_RESULTS.md` |
+| C10 | 同批 48 行上 8B > 2B 接地（26px 口径） | `E9_SLOW_ARM.md` |
+| C11 | 混合配置：跨域路由 AUROC 1.00；**单域内应按步长切换** | `E4_RESULTS.md`、`M4HY_RESULTS.md`、`M5_LATENCY.md` |
+| C12 | 长任务取决于每步准确率（连乘），不是"小模型掉得慢" | `M5C_RESULTS.md`、`M13`、`M14` |
+| C13 | 任务几何决定裁剪是否有效（≥1.4×）；能力带 12 vs 30 标签 | `M3G_RESULTS.md`、`M8_RESULTS.md` |
+
+## 3. 维护检查（每轮先跑这三条）
+
+```powershell
+python experiments/paper/nightly_audit.py          # 期望 0 FAIL；含 crop_fit / label_health / 43 测试
+python experiments/paper/check_status_numbers.py   # 期望 "OK: 19 numbers..."
+python experiments/paper/check_deliverable.py      # 期望 "DELIVERABLE: OK"
+```
+
+## 4. 明确**不**主张（四条，都有证据支撑"不能"）
+
+| 不主张 | 原因 | 出处 |
+|---|---|---|
+| 真实 GUI 上 10⁸ 可用 | 目标铺满整屏，裁剪上限 **1.17× < 1.4×** 门槛；0/192 | `M3G_RESULTS.md`、`M4C_RESOLUTION_CEILING.md` |
+| 混合的端到端延迟 | 单张 12 GB 卡两臂共驻，慢臂调用慢 **5×**；只能给分解式 | `M5_LATENCY.md` |
+| "候选数是能力带的主因" | 稀疏网格两版都训不起来（最好 16.7% / train-fit 4.2%） | `M3W_RESULTS.md` |
+| 30 标签的长任务与 8B 平起平坐 | H=4 差 **9pt**；每步差 4pt 在连乘下放大 | `M14_RESULTS.md` |
+| 单次 n=12 的任何精确差值 | 在线 CI ±14–20pt，已两次因此误判（离线/在线差、交叉点 22→9pt） | `M11_RESULTS.md`、`M14_RESULTS.md` |
+
+## 5. 下一步（待办）
+
+| 项 | 需要什么 | 出处 |
+|---|---|---|
+| 端到端混合延迟 | 第二张卡，或慢臂按需加载 | `M5_LATENCY.md` §4 |
+| 候选数解耦 | 新实验装置（同画面切 12/30 候选） | `M3W_RESULTS.md` §4 |
+| 30 标签每步 → 90% | 待定方向（已排除错标/前缀/偏移/干扰/字号） | `M3U_RESULTS.md`、`M3V_RESULTS.md` |
+
+## 6. 变更记录
+
+| 日期 | 版本 | 变更 |
+|---|---|---|
+| 2026-12-12 | v1.0 | 首版：三条最硬结论、其余主张索引、维护三连、五条"不主张"、三项待办 |
