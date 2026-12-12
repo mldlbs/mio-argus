@@ -1,18 +1,17 @@
 {
- "version": 218,
- "updated": "2026-12-12T16:20:01",
- "last_run": "2026-12-12T16:20:01",
+ "version": 219,
+ "updated": "2026-12-12T16:46:46",
+ "last_run": "2026-12-12T16:46:46",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
- "milestone_status": "M15 gives the deliverable one checkable end-to-end record: 12-label family at H=6 over two seed batches - 600-611 is 12/12 (72/72 steps) and 900-911 is 9/12 (61/64 steps), so combined n=24 is 88% task success at 98% per-step, 0.45-0.56 s/step, fully offline. The two 'Copy All' misses are the only recurring failure, which fits the prefix-family long tail. PROJECT_STATUS row 9 and MIO_CLICK section 0 now quote the combined number instead of the single lucky batch",
+ "milestone_status": "M16 closed the last cheap variable for 30-label per-step accuracy: training the same 270 pairs at crop 1200x600 (smaller text, more context) is neutral - best checkpoint 277/360 = 76.9% vs 272/360 = 75.6% (+1.4pt, p=0.66). Combined with M3V (font 20 costs 21pt), the damage comes from changing the RENDER, not from scale. So the crop is tolerant to +-10% window-detection error in deployment, and the remaining explanations for 83-85% per step are model capacity / supervision / the 30-way task itself - all 'change route' level, not cheap experiments",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M16-30label-per-step-budget",
-  "what": "Spend the daily training budget on the one untested lever for 30-label per-step accuracy that needs no new app: train the same 270 pairs but with a larger crop margin (crop 1200x600 around the grid, follow) so the model sees context around the buttons",
-  "why": "everything else has been refuted; crop framing is the only remaining cheap variable, and a larger crop reduces the grid's share of the 768 input (the opposite direction of the failed font test), which tests whether the model needs more or less context",
-  "criteria": "eval30 hit rate vs 76.8% baseline; direction matters, one seed is enough for a 5pt+ move",
-  "cost": "1 collection-free training (~20 min, same 270 pairs) + eval",
-  "running": "M16 training + eval30 (1200x600 crop) in background (~25 min)"
+  "id": "M17-capacity-probe",
+  "what": "Probe whether the 30-label per-step ceiling is capacity: fine-tune the same 270 pairs but freeze nothing and train 3x longer (45 epochs) with early stopping, and compare eval30 against 76.9%",
+  "why": "if more optimisation does not move it, the ceiling is data/supervision; that decides whether to spend on a bigger backbone (expensive) or on supervision (cheap)",
+  "criteria": ">=5pt gain => optimisation-limited (cheap fix); flat => supervision/capacity, and a bigger backbone is the only lever left",
+  "cost": "1 training (~60 min, under the 90 min cap)"
  },
  "attempts": [
   {
@@ -1164,6 +1163,11 @@
    "date": "2026-12-12",
    "action": "E25: write the reader map and link it from PROJECT_STATUS",
    "result": "READER_MAP.md with command-level reproduction, C1-C13 index, five not-claimed items, three open items"
+  },
+  {
+   "date": "2026-12-12",
+   "action": "M16: larger crop (1200x600) with the same data",
+   "result": "neutral (+1.4pt on the best checkpoint, p=0.66); crop scale axis closed; M3V's -21pt is a render effect"
   }
  ],
  "blockers": [
@@ -1181,7 +1185,7 @@
  "budget": {
   "date": "2026-12-12",
   "train_runs_today": 1,
-  "train_minutes_today": 20,
+  "train_minutes_today": 21.2,
   "train_minutes_cap": 300,
   "cap_basis": "workday minutes (<=300/day Mon-Fri, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 0
@@ -1425,7 +1429,8 @@
   "m15": "H=6: seeds 600-611 12/12 (72/72), seeds 900-911 9/12 (61/64) -> combined 21/24 = 88%, steps 133/136 = 98%. Failures: seed 900 and 902 miss 'Copy All', seed 908 misses at step 1 ('Open Recent'). M15_DEMO.md has the commands, the per-trial transcript and the checkpoint warning",
   "e24": "H=6 is now stated the same way everywhere: 'H<=6, H=6 combined 21/24 = 88% (per-step 98%), 0.45-0.56 s' in ROADMAP (new b' row), GOAL_MILESTONES M2 row, CLAIMS C13 closing table, PROJECT_STATUS row 9, MIO_CLICK section 0 and HYBRID_GUIDE. PROJECT_STATUS row 2 keeps M2U's single-batch 'all correct' but now names the batch and points at M15 for the second batch",
   "e25": "results/paper/READER_MAP.md written and linked from PROJECT_STATUS: three headline results with their commands, a claim index C1-C13, the three maintenance checks, five explicit 'not claimed' items with reasons (real GUI, hybrid latency, candidate count, 30-label long horizon, any single n=12 difference) and three open items",
-  "m16_running": "M16 tests the opposite of the failed font test: same 270 pairs, but crop 1200x600 instead of 1072x508, so the grid occupies less of the 768 input (0.64 vs 0.716 scale) and more desktop context is visible. Criterion: +-5pt against the 76.8% baseline. Training + two evals (final and best) in background"
+  "m16_running": "M16 tests the opposite of the failed font test: same 270 pairs, but crop 1200x600 instead of 1072x508, so the grid occupies less of the 768 input (0.64 vs 0.716 scale) and more desktop context is visible. Criterion: +-5pt against the 76.8% baseline. Training + two evals (final and best) in background",
+  "m16": "crop 1200x600: final 272/360=75.6% (p=0.13), best 277/360=76.9% (p=0.66) vs 1072x508 best 272/360=75.6%. Neutral. Positive side effect: deployment tolerates ~10% crop mis-estimation. C13 hypothesis table gained row 7 (crop scale refuted)"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
