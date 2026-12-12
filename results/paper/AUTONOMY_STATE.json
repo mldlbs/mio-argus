@@ -1,7 +1,7 @@
 {
- "version": 242,
- "updated": "2026-12-13T06:09:29",
- "last_run": "2026-12-13T06:09:29",
+ "version": 243,
+ "updated": "2026-12-13T06:39:56",
+ "last_run": "2026-12-13T06:39:56",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
@@ -1276,6 +1276,11 @@
    "date": "2026-12-13",
    "action": "Backlog during the capture blockade: register app datasets + C14 + scoreboard",
    "result": "18 registry pairs pass; C14 records 3 apps / 3 widget types / 2 vocabularies with the access condition"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "Consolidate the geometry boundary table and correct the pitch claim",
+   "result": "loc-unit normalisation shows 77 fails / 173 works; C14 and M19 corrected"
   }
  ],
  "blockers": [
@@ -1562,7 +1567,8 @@
   "m24_cap": "the 'H=20' run actually produced 12-step sequences: m2_app samples a permutation without replacement, so the horizon is capped at the label count. Measured H=12 on app 3: 23/24 = 96% trials, 277/278 = 99.6% steps (single failure at step 2). So max_steps_at_80 becomes 12, and the M4 '20 steps' cell needs a >=20-label app with >=90%/step - which neither existing line provides (12 labels: fast but capped; 30 labels: long enough but 85%/step)",
   "m25_code": "20-label app code ready (no capture spent): m2_app has a third20 vocabulary (20 words) and renders it on a 5x4 grid at 110px row pitch with radio widgets - 20 buttons verified at x 251-1099, y 266-631. Prereg says: measure H=1 per-step first, and only test H=20 if per-step stays >=90%",
   "blocked_until_1214": "both movable cells (apps, steps) need a capture and the 12-13 collection budget is 2/2 by 05:00. Until 2026-12-14 00:00 the loop can only do desktop-free work; the backlog is doc consolidation plus the cost finding below, and no further measurement is allowed by the gate",
-  "backlog_apps": "capture still blocked (2/2). Desktop-free work done: the four new app datasets are in CROP_REGISTRY (18 pairs, crop_fit + label_health both PASS), READER_MAP's scoreboard now shows apps 3 / steps 12 / cost 1/52, and CLAIMS has a new C14 stating the app-transfer result with its access condition (row pitch >= ~110px, target inside 120x48, legible text) and its boundary (synthetic, single seed, vocabulary vs widget not decoupled)"
+  "backlog_apps": "capture still blocked (2/2). Desktop-free work done: the four new app datasets are in CROP_REGISTRY (18 pairs, crop_fit + label_health both PASS), READER_MAP's scoreboard now shows apps 3 / steps 12 / cost 1/52, and CLAIMS has a new C14 stating the app-transfer result with its access condition (row pitch >= ~110px, target inside 120x48, legible text) and its boundary (synthetic, single seed, vocabulary vs widget not decoupled)",
+  "geometry_table": "GEOMETRY_BOUNDARY.md written: all M18-M24 geometry results normalised to loc-token units (pitch / crop height * 1000). 77 units fails (column, 0.7%), 173/212/281 all work (76.8-100%). So the threshold is between 77 and 173, not the 110px that M19 implied. Also recorded two independent failure modes: rows overlapping (pitch < button + jitter) and sparse fill (<3 candidates per row). C14 and M19 now point here"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
