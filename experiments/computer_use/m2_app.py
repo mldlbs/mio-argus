@@ -36,8 +36,15 @@ SKIN = "grid"
 if "--skin" in sys.argv:
     SKIN = sys.argv[sys.argv.index("--skin") + 1]
 WIDGETS = "button"
+ROW_H = 44  # list row height (px)
 if "--widgets" in sys.argv:
     WIDGETS = sys.argv[sys.argv.index("--widgets") + 1]
+ROW_H = 44
+if "--row-h" in sys.argv:
+    ROW_H = int(sys.argv[sys.argv.index("--row-h") + 1])
+LIST_ROWS = 0
+if "--list-rows" in sys.argv:
+    LIST_ROWS = int(sys.argv[sys.argv.index("--list-rows") + 1])
 GRID = ""
 if "--grid" in sys.argv:
     GRID = sys.argv[sys.argv.index("--grid") + 1]
@@ -70,6 +77,7 @@ FONT = {"confusable": 11, "wide": 9, "distinct30": 9}.get(LABELSET, 14)
 if "--font" in sys.argv:
     FONT = int(sys.argv[sys.argv.index("--font") + 1])
 BUTTONS = {}
+LISTVIEW = [None]
 TARGET = []
 CLICKS = []
 LAST = [None]
@@ -100,7 +108,9 @@ def main():
         root.configure(bg="#F4EFE6")
     root.title("M2 Task App")
     px, py = (int(v) for v in POS.split(","))
-    if SKIN == "column":
+    if WIDGETS == "list":
+        root.geometry(f"520x640+{px}+{py}")
+    elif SKIN == "column":
         root.geometry(f"320x720+{px}+{py}")
     else:
         root.geometry(f"1000x520+{px}+{py}")
@@ -116,6 +126,8 @@ def main():
     canvas = tk.Canvas(root, width=980, height=440, highlightthickness=0)
     canvas.pack()
 
+    if WIDGETS == "list" and LIST_ROWS:
+        LABELS[:] = LABELS[:LIST_ROWS]
     if GRID:
         _c, _r = GRID.lower().split("x")
         cols, rows = int(_c), int(_r)
@@ -150,23 +162,26 @@ def main():
 
     widgets = []
 
+    def on_click_for(label):
+        global CLICKS
+        LAST[0] = label
+        if not SEQ:
+            write(label)
+            return
+        CLICKS.append(label)
+        ok = CLICKS == TARGET[:len(CLICKS)]
+        if not ok:
+            CLICKS = []
+        elif len(CLICKS) == len(TARGET):
+            pass          # 完成：保留 clicks 以便判定
+        write(label, ok and len(CLICKS) == len(TARGET))
+        OK[0] = bool(ok and len(CLICKS) == len(TARGET))
+        if len(CLICKS) == len(TARGET):
+            root.after(2500, reset_clicks)
+
     def mk(label, x0, y0):
         def on_click():
-            global CLICKS
-            LAST[0] = label
-            if not SEQ:
-                write(label)
-                return
-            CLICKS.append(label)
-            ok = CLICKS == TARGET[:len(CLICKS)]
-            if not ok:
-                CLICKS = []
-            elif len(CLICKS) == len(TARGET):
-                pass          # 完成：保留 clicks 以便判定
-            write(label, ok and len(CLICKS) == len(TARGET))
-            OK[0] = bool(ok and len(CLICKS) == len(TARGET))
-            if len(CLICKS) == len(TARGET):
-                root.after(2500, reset_clicks)
+            on_click_for(label)
         if WIDGETS == "radio":
             _v = tk.StringVar(value="")
             w = tk.Radiobutton(canvas, text=label, variable=_v, value=label,
@@ -190,16 +205,41 @@ def main():
         w.place(x=x0 + 30 + jx, y=y0 + 40 + jy)
         widgets.append((label, w))
 
-    for i, lab in enumerate(LABELS):
-        if SPARSE and i >= SPARSE:
-            break
-        x0, y0 = cells[i]
-        mk(lab, x0, y0)
+    if WIDGETS == "list":
+        from tkinter import ttk
+        style = ttk.Style()
+        style.configure("ListRow.Treeview", rowheight=ROW_H, font=("Segoe UI", FONT))
+        tv = ttk.Treeview(canvas, columns=(), show="tree", height=len(LABELS),
+                          style="ListRow.Treeview", selectmode="browse")
+        for lab in LABELS:
+            tv.insert("", "end", text=lab, iid=lab)
+        tv.place(x=40, y=40, width=420, height=ROW_H * len(LABELS) + 4)
+        LISTVIEW[0] = tv
+
+        def on_row(event):
+            iid = tv.identify_row(event.y)
+            if iid:
+                on_click_for(iid)
+        tv.bind("<Button-1>", on_row)
+    else:
+        for i, lab in enumerate(LABELS):
+            if SPARSE and i >= SPARSE:
+                break
+            x0, y0 = cells[i]
+            mk(lab, x0, y0)
 
     def publish():
         global BUTTONS
         root.update_idletasks()
         BUTTONS = {}
+        tv = LISTVIEW[0]
+        if tv is not None:
+            x = tv.winfo_rootx() + tv.winfo_width() // 2
+            y0 = tv.winfo_rooty()
+            for i, lab in enumerate(LABELS):
+                BUTTONS[lab] = [x, int(y0 + ROW_H * i + ROW_H // 2)]
+            write(LAST[0], OK[0])
+            return
         for lab, w in widgets:
             x = w.winfo_rootx() + w.winfo_width() // 2
             y = w.winfo_rooty() + w.winfo_height() // 2
