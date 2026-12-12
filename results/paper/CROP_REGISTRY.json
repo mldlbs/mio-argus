@@ -90,6 +90,56 @@
    "font": 14,
    "labels": 12,
    "why": "M3-w 评测集：12 个新布局 x 12 按钮 = 144 点击（评测数据，不参与训练）"
+  },
+  {
+   "dataset": "tk_column",
+   "data": "artifacts/computer_use_inloop/tk_column/demo.json",
+   "mode": "per-shot",
+   "crop": "120,200,400,700",
+   "jitter": 24,
+   "font": 13,
+   "labels": 12,
+   "why": "M18 第二应用（1x12 竖列，行距 54px）——训不起来（0.7%），保留作为几何下界"
+  },
+  {
+   "dataset": "eval_col",
+   "data": "artifacts/computer_use_inloop/eval_col/demo.json",
+   "mode": "per-shot",
+   "crop": "120,200,400,700",
+   "jitter": 0,
+   "font": 13,
+   "labels": 12,
+   "why": "M18 的评测集（12 布局 × 12 = 144 点击）"
+  },
+  {
+   "dataset": "tk_g34",
+   "data": "artifacts/computer_use_inloop/tk_g34/demo.json",
+   "mode": "per-shot",
+   "crop": "120,200,900,520",
+   "jitter": 24,
+   "font": 11,
+   "labels": 12,
+   "why": "M19 的 3x4 几何点（行距 110px）——12 标签线最好成绩 97.9%"
+  },
+  {
+   "dataset": "eval_g34",
+   "data": "artifacts/computer_use_inloop/eval_g34/demo.json",
+   "mode": "per-shot",
+   "crop": "120,200,900,520",
+   "jitter": 0,
+   "font": 11,
+   "labels": 12,
+   "why": "M19 的评测集（12 布局 × 12 = 144 点击）"
+  },
+  {
+   "dataset": "tk_g26",
+   "data": "artifacts/computer_use_inloop/tk_g26/demo.json",
+   "mode": "per-shot",
+   "crop": "120,200,900,520",
+   "jitter": 24,
+   "font": 11,
+   "labels": 12,
+   "why": "M19 作废的 2x6（行距 73 < 48+60，行内重叠）——仅作反例，不参与判定"
   }
  ]
 }

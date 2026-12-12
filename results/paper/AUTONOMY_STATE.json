@@ -1,7 +1,7 @@
 {
- "version": 228,
- "updated": "2026-12-12T23:03:07",
- "last_run": "2026-12-12T23:03:07",
+ "version": 229,
+ "updated": "2026-12-12T23:11:33",
+ "last_run": "2026-12-12T23:11:33",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M17 closes the optimisation question: 45 epochs (3x) drives train loss to 0.0056, pins the held-out at 0.767-0.783, and eval30 lands at 74.7% versus 75.6% for 15 epochs - i.e. nothing. So the 30-label per-step ceiling (83-85%) is not training-limited, and with M16 the list of cheap variables is exhausted (eight now: label corruption, prefix, offset, hover, font, crop scale, data volume, optimisation). What remains is a bigger backbone, a different supervision scheme, or accepting the band as a task property",
@@ -1206,6 +1206,11 @@
    "date": "2026-12-12",
    "action": "M19: geometry boundary via 3x4 (and 2x6 dropped)",
    "result": "3x4 pitch 110 -> 97.9% eval; column pitch 54 -> 0.7%; 2x6 ill-posed (rows overlap); boundary is 54-110px"
+  },
+  {
+   "date": "2026-12-12",
+   "action": "Register geometry datasets + record the boundary in C13 (read-only cycle)",
+   "result": "14 registry pairs pass crop_fit/label_health; C13 now states the row-pitch precondition"
   }
  ],
  "blockers": [
@@ -1476,7 +1481,8 @@
   "goal_gate": "user called out the drift: 10 training runs in two days, zero with a capability target. Root cause is mechanical - the state file carried 'next_action' but not 'distance to M4', so every stateless execution re-derived a local frame. AUTONOMY.md now has 9.1: next_action must carry moves / expected_delta / stop_rule; pure measurement is banned unless it is blocking-instrument; the goal scoreboard is read first each cycle; 3 stale days triggers a target-level route change",
   "m18": "second app (1x12 vertical column, 320x800, font 13) fails to train: 400x700 crop and 700x700 crop both give 0.7% (1/144) with loss 0.81-0.93, while the same 108 pairs on a 4x3 grid reach 76.7%. Ruled out: aspect squashing (square crop identical), data shape (same 108 pairs work on the grid), label set (identical). Structural difference: adjacent rows are 54px apart = 77 loc-token units vs 165 on the grid, and the grid is 1:4. Stop rule fired: apps stays 1, no more apps until the cause is understood",
   "cadence_30m": "user asked for 30-minute cadence. Created goal-driver-30m (every 30 minutes, Asia/Shanghai) whose prompt now also enforces the 9.1 goal gate, and paused the old hourly job instead of deleting it. Anti-jitter threshold lowered 40 -> 20 minutes in AUTONOMY.md 7.1, because a 40-minute guard would have blocked every second run",
-  "m19": "geometry boundary measured: same 12 labels, same 108 pairs - 3x4 (pitch 110, bbox 854x433) reaches held-out 95.8% and eval 141/144 = 97.9% (best 12-label result so far), while the 1x12 column (pitch 54) was 0.7%. 2x6 dropped as ill-posed: pitch 73 < 48+60 so rows physically overlap. Boundary is a range 54-110px"
+  "m19": "geometry boundary measured: same 12 labels, same 108 pairs - 3x4 (pitch 110, bbox 854x433) reaches held-out 95.8% and eval 141/144 = 97.9% (best 12-label result so far), while the 1x12 column (pitch 54) was 0.7%. 2x6 dropped as ill-posed: pitch 73 < 48+60 so rows physically overlap. Boundary is a range 54-110px",
+  "small_work_geo": "read-only cycle (last_run 5 min old): registered the five new geometry datasets in CROP_REGISTRY (now 14 pairs, crop_fit + label_health both PASS) and wrote the geometry boundary into C13 - the '92-100%' band had an unstated precondition: row pitch >= ~110px at crop height ~520"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
