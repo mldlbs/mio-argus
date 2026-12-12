@@ -46,11 +46,13 @@ def safe_screenshot(tries=5, pause=1.0):
                      f"GUI evaluation needs an unlocked, awake desktop session")
 
 
-def start_app(seed, horizon, labelset, pos="120,120"):
+def start_app(seed, horizon, labelset, pos="120,120", app_extra=None):
     STATE.write_text("{}", encoding="utf-8")
-    proc = subprocess.Popen([sys.executable, str(APP), str(STATE), "--seed", str(seed),
-                             "--seq", str(horizon), "--labelset", labelset, "--quiet-header",
-                             "--pos", pos])
+    cmd = [sys.executable, str(APP), str(STATE), "--seed", str(seed),
+           "--seq", str(horizon), "--labelset", labelset, "--quiet-header", "--pos", pos]
+    if app_extra:
+        cmd += list(app_extra)
+    proc = subprocess.Popen(cmd)
     st = wait_state(STATE)
     if st is None:
         proc.terminate()
@@ -228,6 +230,9 @@ def main():
                     help="每个 trial 按该 trial 的窗口位置重新居中裁剪（尺寸取 --crop 的 w,h）；"
                          "训练用 --crop-follow 时评测必须同样处理，否则几何对不上")
     ap.add_argument("--pos", default="120,120", help="应用窗口位置（须与 --crop 对应）")
+    ap.add_argument("--app-grid", default="", help="传给应用的 --grid CxR（应用 #2/几何实验用）")
+    ap.add_argument("--app-widgets", default="", help="传给应用的 --widgets button|check")
+    ap.add_argument("--app-skin", default="", help="传给应用的 --skin grid|column")
     ap.add_argument("--ckpt", default=str(ROOT / "artifacts/computer_use_inloop/florence_tk_hard/final.pth"))
     ap.add_argument("--policy", default="fast", choices=["fast", "fast1", "hybrid", "slow"],
                     help="fast = 只跑快臂(beams=3)；fast1 = 快臂 beams=1（与 hybrid 同解码器，用于隔离路由）；"
@@ -271,7 +276,14 @@ def main():
     start_fail = 0
     for t in range(args.trials):
         seed = args.seed + t
-        proc, st, origin = start_app(seed, args.horizon, args.labelset, args.pos)
+        app_extra = []
+        if args.app_grid:
+            app_extra += ["--grid", args.app_grid]
+        if args.app_widgets:
+            app_extra += ["--widgets", args.app_widgets]
+        if args.app_skin:
+            app_extra += ["--skin", args.app_skin]
+        proc, st, origin = start_app(seed, args.horizon, args.labelset, args.pos, app_extra)
         if st is None:
             start_fail += 1
             print(f"  trial {t+1}: app failed to start (seed {seed}) [{start_fail}/3]", flush=True)
@@ -371,6 +383,8 @@ def main():
                "side": args.side, "success": ok, "rate": ok / max(args.trials, 1), "rows": rows,
                "crop": list(crop) if crop else None, "crop_follow": bool(args.crop_follow),
                "labelset": args.labelset, "ckpt": str(args.ckpt),
+               "app_grid": args.app_grid, "app_widgets": args.app_widgets,
+               "app_skin": args.app_skin,
                "policy": args.policy, "route_threshold": args.route_threshold,
                "slow_crop": bool(args.slow_crop), "slow_side": args.side,
                "steps": tot_steps, "slow_steps": tot_slow,

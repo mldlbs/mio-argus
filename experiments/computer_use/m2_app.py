@@ -96,6 +96,8 @@ def main():
     root = tk.Tk()
     if WIDGETS == "check":
         root.configure(bg="#E8EEF7")
+    elif WIDGETS == "radio":
+        root.configure(bg="#F4EFE6")
     root.title("M2 Task App")
     px, py = (int(v) for v in POS.split(","))
     if SKIN == "column":
@@ -165,7 +167,13 @@ def main():
             OK[0] = bool(ok and len(CLICKS) == len(TARGET))
             if len(CLICKS) == len(TARGET):
                 root.after(2500, reset_clicks)
-        if WIDGETS == "check":
+        if WIDGETS == "radio":
+            _v = tk.StringVar(value="")
+            w = tk.Radiobutton(canvas, text=label, variable=_v, value=label,
+                               font=("Segoe UI", FONT), bg="#F4EFE6",
+                               activebackground="#E7DCC8", anchor="w", width=13,
+                               highlightthickness=0, command=on_click)
+        elif WIDGETS == "check":
             _v = tk.IntVar()
             w = tk.Checkbutton(canvas, text=label, variable=_v, font=("Segoe UI", FONT),
                                bg="#E8EEF7", activebackground="#D8E4F5",
