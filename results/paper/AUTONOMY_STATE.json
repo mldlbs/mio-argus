@@ -1,21 +1,20 @@
 {
- "version": 230,
- "updated": "2026-12-12T23:39:59",
- "last_run": "2026-12-12T23:39:59",
+ "version": 232,
+ "updated": "2026-12-13T00:29:26",
+ "last_run": "2026-12-13T00:29:26",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
- "milestone_status": "M17 closes the optimisation question: 45 epochs (3x) drives train loss to 0.0056, pins the held-out at 0.767-0.783, and eval30 lands at 74.7% versus 75.6% for 15 epochs - i.e. nothing. So the 30-label per-step ceiling (83-85%) is not training-limited, and with M16 the list of cheap variables is exhausted (eight now: label corruption, prefix, offset, hover, font, crop scale, data volume, optimisation). What remains is a bigger backbone, a different supervision scheme, or accepting the band as a task property",
+ "milestone_status": "M20 succeeds: the second application (tk.Checkbutton widgets, a new 12-word vocabulary, light-blue background, 3x4 geometry at 110px pitch) trains from 108 pairs in 10.8 min and scores 144/144 = 100% on 144 fresh clicks (median 1px). So apps goes 1 -> 2 with a genuinely different widget type, not a re-arrangement. Caveat: the new vocabulary may simply be easier to read, so the vocabulary contribution is not decoupled",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M20-real-second-app",
-  "what": "Build a genuinely different second application (different widget set: checkboxes/tabs instead of buttons, different background and label vocabulary, row pitch >= 110px) and measure H=1 with the same protocol",
-  "moves": "apps: 1 -> 2 (a real second app now that the geometry gate is known)",
-  "expected_delta": "apps 2; new app H=1 within 15pt of 97.9% (i.e. >= 83%)",
-  "stop_rule": "if H=1 < 60% with pitch >= 110 and no overlap, record as a widget-type boundary and stop the app-count route",
-  "why": "M19 turned 'can we add apps' from unknowable into a geometric criterion; the next app must actually differ in widgets, not just grid order",
-  "cost": "code (new widget types) + 1 collection + 1 training (~10 min)",
-  "needs_desktop": true,
-  "ready": "code and prereg done; collection + training wait for the 12-13 budget"
+  "id": "M21-long-horizon-app2",
+  "what": "Run app 2 (checkbox, ~100% per step) at H=8 and H=10 online, n=12 each, to move the max_steps_at_80 cell",
+  "moves": "max_steps_at_80: 6 -> 10 (app 2 is the strongest arm per step, so it is where long horizons are most likely to hold)",
+  "expected_delta": "steps 6 -> 8 or 10 if success stays >=80%; compounding predicts 0.99^8 = 92%, 0.99^10 = 90%",
+  "stop_rule": "if H=8 falls below 80%, record the horizon ceiling for app 2 and do not test H=10",
+  "why": "steps is the second-closest cell and this run needs no training or collection - only online evaluation",
+  "cost": "online eval only (~5 min); needs the desktop awake",
+  "needs_desktop": true
  },
  "attempts": [
   {
@@ -1217,6 +1216,16 @@
    "date": "2026-12-12",
    "action": "Prepare the second app (checkbox widgets + new vocabulary) without a capture",
    "result": "m2_app --widgets check + second12 verified (12 buttons at 3x4); collection deferred because collection budget was 3/2"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "New day: reset budget",
+   "result": "0/300 min, 0/2 collections, 0 runs; next is M20 (collect + train the checkbox app)"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "M20: second application (checkbox widgets + second12 + 3x4)",
+   "result": "eval 144/144 = 100% (best-ckpt 98.6%); apps 1 -> 2; vocabulary contribution not decoupled"
   }
  ],
  "blockers": [
@@ -1232,12 +1241,13 @@
   "GUI online evaluation needs an unlocked desktop session; at night the screen locks and screenshot capture fails, so any online eval must run while the session is awake"
  ],
  "budget": {
-  "date": "2026-12-12",
-  "train_runs_today": 5,
-  "train_minutes_today": 111.2,
+  "date": "2026-12-13",
+  "train_runs_today": 1,
+  "train_minutes_today": 10.8,
   "train_minutes_cap": 300,
-  "cap_basis": "workday minutes (<=300/day Mon-Fri, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
-  "collect_sessions_today": 3
+  "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
+  "collect_sessions_today": 1,
+  "collect_cap": 2
  },
  "rules": {
   "no_destructive": true,
@@ -1512,13 +1522,13 @@
   "as_of": "2026-12-12",
   "apps": {
    "target": 5,
-   "now": 1,
-   "detail": "Tk grid only. A 3x4 layout (pitch 110px) trains to 97.9%, a 1x12 column (pitch 54px) does not, so the geometry gate for new apps is now known: row pitch >= ~110px at crop height ~520"
+   "now": 2,
+   "detail": "Tk grid (app 1) + checkbox app with second12 vocabulary (app 2, eval 144/144)"
   },
   "max_steps_at_80": {
    "target": 20,
    "now": 6,
-   "detail": "12-label family, H=6 88% over n=24"
+   "detail": "12-label grid family at H=6 (88% over n=24); app 2 has ~100% per step but no long-horizon run yet"
   },
   "vs_big_model": {
    "target": ">=80%",
@@ -1536,10 +1546,10 @@
    "detail": "TRANSFORMERS_OFFLINE=1"
   },
   "training_runs_with_capability_target": {
-   "window_days": 2,
-   "runs": 13,
-   "with_target": 1,
-   "detail": "M18 was the first goal-gated run; it hit its stop rule"
+   "window_days": 3,
+   "runs": 14,
+   "with_target": 2,
+   "detail": "M18 (stopped by its stop rule) and M20 (succeeded, apps 1->2)"
   },
   "stale_days": 0
  },

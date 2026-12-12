@@ -81,11 +81,13 @@ def main():
     ap.add_argument("--font", type=int, default=-1,
                     help="按钮字体号；-1 = 用应用按标签集自己的默认（采集与评测必须一致，"
                          "2026-12-10 一次误判就是 font 9 vs 14）")
+    ap.add_argument("--widgets", default="", choices=["", "button", "check"],
+                    help="控件类型（M20 的第二应用用 check）")
     ap.add_argument("--grid", default="", help="CxR，覆盖由标签数推出的网格（M19 几何边界用）")
     ap.add_argument("--skin", default="grid", choices=["grid", "column"])
     ap.add_argument("--sparse", type=int, default=0,
                     help="只画 N 个按钮（M3-w 的候选数实验；0 = 全部）")
-    ap.add_argument("--labelset", default="basic", choices=["basic", "confusable", "wide", "distinct30"])
+    ap.add_argument("--labelset", default="basic", choices=["basic", "confusable", "wide", "distinct30", "second12"])
     args = ap.parse_args()
 
     STATE.parent.mkdir(parents=True, exist_ok=True)
@@ -93,6 +95,8 @@ def main():
                "--pos", args.pos, "--labelset", args.labelset]
     if args.grid:
         app_cmd += ["--grid", args.grid]
+    if args.widgets:
+        app_cmd += ["--widgets", args.widgets]
     if args.skin != "grid":
         app_cmd += ["--skin", args.skin]
     if args.sparse:
