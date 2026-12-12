@@ -35,6 +35,9 @@ if "--sparse" in sys.argv:
 SKIN = "grid"
 if "--skin" in sys.argv:
     SKIN = sys.argv[sys.argv.index("--skin") + 1]
+GRID = ""
+if "--grid" in sys.argv:
+    GRID = sys.argv[sys.argv.index("--grid") + 1]
 if LABELSET == "confusable":
     LABELS = ["Copy", "Copy All", "Copy Path", "Paste", "Paste Special", "Paste Link",
               "Save", "Save As", "Save All", "Open", "Open Recent", "Open Folder"]
@@ -103,7 +106,10 @@ def main():
     canvas = tk.Canvas(root, width=980, height=440, highlightthickness=0)
     canvas.pack()
 
-    if SKIN == "column":
+    if GRID:
+        _c, _r = GRID.lower().split("x")
+        cols, rows = int(_c), int(_r)
+    elif SKIN == "column":
         cols, rows = 1, len(LABELS)
         cw, ch = 260, 54
     elif len(LABELS) > 12:
@@ -112,7 +118,12 @@ def main():
         cols, rows = 4, 3
     else:
         cols, rows = 3, 2
-    cw, ch = (260, 54) if SKIN == "column" else (980 // cols, 440 // rows)
+    if GRID:
+        cw, ch = 980 // cols, 440 // rows
+    elif SKIN == "column":
+        cw, ch = 260, 54
+    else:
+        cw, ch = 980 // cols, 440 // rows
     cells = [(c * cw, r * ch) for r in range(rows) for c in range(cols)]
     rng.shuffle(cells)
     if SPARSE:
