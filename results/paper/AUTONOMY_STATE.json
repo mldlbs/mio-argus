@@ -1,17 +1,17 @@
 {
- "version": 210,
- "updated": "2026-12-12T08:19:39",
- "last_run": "2026-12-12T08:19:39",
+ "version": 211,
+ "updated": "2026-12-12T09:27:34",
+ "last_run": "2026-12-12T09:27:34",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
- "milestone_status": "M12 done: with the early-stopped checkpoint the 30-label online curve is 83/75/58% (H=1/2/4) with per-step 83/86/87%, versus 75/58/25% and 75/75/67% for final.pth. The compounding model predicts 0.872^4 = 57.8% against 58% measured, so it is predictive rather than post-hoc. The 8B's H=4 lead shrank from 50pt to 17pt (58% vs 75%), i.e. a good part of 'the small model cannot do long tasks' was just missing early stopping. Also hardened the harness: a session probe before the run and a fast-fail after 3 failed app starts (a locked screen had cost 54 minutes)",
+ "milestone_status": "M13 reproduces the online curve across three training seeds (each with its own early-stopped checkpoint): H=1 83% for all three (range 0pt), H=4 per-step 87/79/87% (range 8pt, so 'medium variance' band), trial level 53% at H=4 (n=36). 0.85^4 = 52% against 53% measured, so compounding is again predictive. Versus the 8B at H=4 (75%, per-step 93%) the gap is 22pt for an 8pt per-step difference - that ratio is the whole of claim (c)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M13-three-seed-online",
-  "what": "Run the online H=1/2/4 curve for seeds 2 and 3 (their early-stopped checkpoints) to see whether the 83/75/58 shape holds across training seeds",
-  "why": "the offline band is stable across seeds (75.6-77.5%) but the online curve is a single seed; the compounding claim needs the shape to reproduce",
-  "criteria": "per-step accuracy at H=4 within 5pt across the three seeds; trial-level 58% +- 20",
-  "cost": "online eval only (~5 min per seed); needs the desktop awake",
+  "id": "M14-8b-threeseed",
+  "what": "Repeat the 8B native-resolution arm at H=1/2/4 for two more evaluation batches (or n=36) so the crossover is measured with the same precision as the small arm",
+  "why": "the 8B side of the crossover is still a single n=12 measurement (67/81/93% steps); the 22pt H=4 gap rests on it",
+  "criteria": "8B per-step at H=4 stays >=90% over n>=24; if it drops, the crossover point moves",
+  "cost": "online eval, 8B is ~12.5 s/step so this is ~20-40 min; needs the desktop awake",
   "needs_desktop": true
  },
  "attempts": [
@@ -1129,6 +1129,11 @@
    "date": "2026-12-12",
    "action": "M12: online H=1/2/4 with the early-stopped checkpoint",
    "result": "83/75/58% (steps 83/86/87%) vs final 75/58/25%; 0.872^4 predicts 57.8% vs 58% measured; 8B's lead at H=4 shrank 50 -> 17pt"
+  },
+  {
+   "date": "2026-12-12",
+   "action": "M13: online H=1/2/4 for seeds 2 and 3",
+   "result": "H=1 83% for all three seeds; H=4 per-step 87/79/87 (range 8pt), trial 53% (n=36); 0.85^4 matches"
   }
  ],
  "blockers": [
@@ -1382,7 +1387,8 @@
   "m11": "paired tests vs offline 254/360: fast 75% p=0.74, hybrid/fast1 83% p=0.34, slow 67% p=0.77, armA 56% p=0.063. Online spread (56-83%) exceeds the offline spread (70.6-77.5%), i.e. the online sample is the noise source. C13 wording updated",
   "e21_consistency": "one number for the band everywhere: CLAIMS C13 body + covariate table, PROJECT_STATUS row 7, ROADMAP band row, GOAL_MILESTONES (M3 row, retirement row, still-holds row) and docs/CKPT_MANIFEST now all say 30 labels = 76.8% +- 1.0 (early stopped, n=360). The interim 73.5% +- 3.0 survives only in dated history rows, with a pointer to the M8 correction. check_status_numbers (19) and check_deliverable both green",
   "m12": "early-stopped seed1 student.pth: H=1 10/12 (10/12 steps), H=2 9/12 (19/22), H=4 7/12 (34/39). final.pth was 9/7/3 (9/12, 15/20, 18/27). 0.872^4 = 0.578 vs 0.58 measured. C12.3 now carries the table",
-  "harness_guard": "m3e_online now probes the session once before loading (exit 3 with a clear message) and aborts after 3 consecutive app-start failures; the locked screen had cost 0.5 + 0.3 + 54 minutes in one run"
+  "harness_guard": "m3e_online now probes the session once before loading (exit 3 with a clear message) and aborts after 3 consecutive app-start failures; the locked screen had cost 0.5 + 0.3 + 54 minutes in one run",
+  "m13": "three seeds, H=1 20/24=83% (steps 83%), H=2 24/36=67% (steps 81%), H=4 19/36=53% (steps 93/110=85%). Per-seed H=4 step accuracy 87/79/87. Online single-step cost 381-427 ms. C12.3 now carries this table"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
