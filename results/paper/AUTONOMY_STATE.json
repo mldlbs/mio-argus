@@ -1,7 +1,7 @@
 {
- "version": 239,
- "updated": "2026-12-13T04:44:59",
- "last_run": "2026-12-13T04:44:59",
+ "version": 240,
+ "updated": "2026-12-13T05:10:07",
+ "last_run": "2026-12-13T05:10:07",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
@@ -13,7 +13,8 @@
   "expected_delta": "20 labels at 5x4 keeps pitch ~110 and cell size ~196x110; if per-step stays >=90%, H=20 >= 80%",
   "stop_rule": "if per-step accuracy on 20 labels drops below 90% (i.e. the band degrades like the 30-label case), record the label-count/horizon trade-off and stop",
   "why": "the 20-step cell is blocked by a task-generator fact, not by the model; adding labels is the direct fix",
-  "cost": "code (label set + grid) now, capture + train next cycle"
+  "cost": "code (label set + grid) now, capture + train next cycle",
+  "ready": "code + prereg done; capture waits for the 12-14 budget"
  },
  "attempts": [
   {
@@ -1260,6 +1261,11 @@
    "date": "2026-12-13",
    "action": "Run requested H=20 on app 3 (four 6-trial calls)",
    "result": "generator caps at 12 steps (permutation); actual H=12 = 23/24 = 96%, steps 277/278 = 99.6%; steps cell becomes 12"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "Build the 20-label / 5x4 app (no capture)",
+   "result": "third20 vocabulary verified on 5x4 at 110px pitch; prereg gates H=20 behind per-step >=90%"
   }
  ],
  "blockers": [
@@ -1273,7 +1279,8 @@
   "git push blocked intermittently: github.com:443 is unreachable from this box (schannel close_notify, then connect timeout); no proxy configured. Commits are local and safe; retry each cycle",
   "end-to-end hybrid latency is unmeasurable on this machine: one 12 GB card cannot hold both arms (slow calls cost 5x when co-resident), so the cost claim stays a decomposition until a second GPU or on-demand loading exists",
   "GUI online evaluation needs an unlocked desktop session; at night the screen locks and screenshot capture fails, so any online eval must run while the session is awake",
-  "GUI evaluation hangs intermittently after ~5-6 trials at night (runner and app both alive, no progress); cause unknown, so long runs are split into <=6-trial invocations"
+  "GUI evaluation hangs intermittently after ~5-6 trials at night (runner and app both alive, no progress); cause unknown, so long runs are split into <=6-trial invocations",
+  "Both remaining scoreboard cells (apps 3->4/5, steps 12->20) need a capture, and the collection budget is 2/2 for 2026-12-13 by 05:00. The route is blocked until 2026-12-14 00:00; the only unblock is raising the cap (charter §4), which is the user's lever, not mine"
  ],
  "budget": {
   "date": "2026-12-13",
@@ -1542,7 +1549,8 @@
   "m23_code": "fourth app code ready (read-only cycle, collection budget 2/2): m2_app gained --widgets list, a single ttk.Treeview whose rows are the targets, with --list-rows and --row-h so the row pitch can be set explicitly. Verified: 12 rows at pitch 44 and 6 rows at pitch 100 both render and report per-row centres. The experiment will use 6x100 because pitch 44 sits inside the known failure band (54px failed in M18)",
   "m23_h8": "collection budget was full, so the cycle went to the steps cell instead: app 3 at H=8 scores 11/12 = 92% (90/91 steps) in two 6-trial invocations of 62 s each. 0.99^8 = 92% predicted -> 92% measured again. max_steps_at_80 6 -> 8. Splitting into <=6-trial invocations avoided the hang that killed the previous H=8 run",
   "m23_h10": "H=10 on app 3: 11/12 = 92% trials, 111/112 = 99% steps, two 6-trial calls of ~70 s. 0.99^10 = 90% vs 92% measured. H=8 and H=10 give the same trial score, so there is no visible decay between them; by the same slope H=20 would be ~82%, i.e. the M4 target of 20 steps is arithmetically reachable with a 99%/step arm, but n=12 cannot prove it. steps 8 -> 10",
-  "m24_cap": "the 'H=20' run actually produced 12-step sequences: m2_app samples a permutation without replacement, so the horizon is capped at the label count. Measured H=12 on app 3: 23/24 = 96% trials, 277/278 = 99.6% steps (single failure at step 2). So max_steps_at_80 becomes 12, and the M4 '20 steps' cell needs a >=20-label app with >=90%/step - which neither existing line provides (12 labels: fast but capped; 30 labels: long enough but 85%/step)"
+  "m24_cap": "the 'H=20' run actually produced 12-step sequences: m2_app samples a permutation without replacement, so the horizon is capped at the label count. Measured H=12 on app 3: 23/24 = 96% trials, 277/278 = 99.6% steps (single failure at step 2). So max_steps_at_80 becomes 12, and the M4 '20 steps' cell needs a >=20-label app with >=90%/step - which neither existing line provides (12 labels: fast but capped; 30 labels: long enough but 85%/step)",
+  "m25_code": "20-label app code ready (no capture spent): m2_app has a third20 vocabulary (20 words) and renders it on a 5x4 grid at 110px row pitch with radio widgets - 20 buttons verified at x 251-1099, y 266-631. Prereg says: measure H=1 per-step first, and only test H=20 if per-step stays >=90%"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",

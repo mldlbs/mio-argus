@@ -51,6 +51,11 @@ if "--grid" in sys.argv:
 if LABELSET == "confusable":
     LABELS = ["Copy", "Copy All", "Copy Path", "Paste", "Paste Special", "Paste Link",
               "Save", "Save As", "Save All", "Open", "Open Recent", "Open Folder"]
+if LABELSET == "third20":
+    LABELS = ["Attach", "Detach", "Lock", "Unlock", "Pin", "Unpin",
+              "Sort", "Reverse", "Expand", "Collapse", "Centre", "Rotate",
+              "Align", "Distribute", "Snap", "Offset", "Mirror", "Trim",
+              "Split", "Join"]
 if LABELSET == "second12":
     LABELS = ["Attach", "Detach", "Lock", "Unlock", "Pin", "Unpin",
               "Sort", "Reverse", "Expand", "Collapse", "Centre", "Rotate"]
