@@ -250,7 +250,7 @@
     </p>
     <div class="hero-cta">
       <a class="btn" href="#loop">看一次训练到底跑了什么</a>
-      <a class="btn ghost" href="/roadmap-light/">完整路线图（18 个阶段）</a>
+      <a class="btn ghost" href="/roadmap-light/">完整路线图（23 个阶段）</a>
     </div>
     <div class="stats">
       <div class="stat"><b>232<em>M</em></b><span>主干参数量（Florence-2-base）</span></div>
@@ -455,7 +455,7 @@ target  <span class="g">&lt;loc_312&gt;&lt;loc_588&gt;&lt;loc_401&gt;&lt;loc_612
       </div>
 
       <div class="card reveal" style="margin-top:18px">
-        <h3>于是 (c) 成立了：越到后面，差距越大</h3>
+        <h3>对 8B@512：差距随步长扩大</h3>
         <table class="tbl" style="margin-top:10px">
           <tr><th>步长 H</th><th>232M（裁剪+抖动）</th><th>8B@512</th><th>比值</th></tr>
           <tr><td>1</td><td class="num">33 / 36 = 92%</td><td class="num">23 / 36 = 64%</td><td class="num" style="color:#7fe0b0">1.43×</td></tr>
@@ -463,7 +463,10 @@ target  <span class="g">&lt;loc_312&gt;&lt;loc_588&gt;&lt;loc_401&gt;&lt;loc_612
           <tr><td>4</td><td class="num">34 / 36 = 94%</td><td class="num">9 / 36 = 25%</td><td class="num" style="color:#7fe0b0">3.78×</td></tr>
         </table>
         <p style="margin-top:12px">
-          每个 trial 重启应用并更换种子，n=36/格。差异来自输入视野与位置不变性，而非模型规模本身。
+          每个 trial 重启应用并更换种子，n=36/格。注意 8B 在这里被主动限制到 <b>512 输入</b>。
+          给它原生分辨率、并把样本补到 n≥24 之后，30 标签上的差距是：
+          H=1 小模型 <b style="color:#7fe0b0">+8pt</b>、H=2 <b>平</b>、H=4 <b style="color:#ffcf8a">−9pt</b>（53% vs 62%）。
+          两侧都符合「整任务 ≈ 每步准确率<sup>H</sup>」。
         </p>
       </div>
     </div>
@@ -474,7 +477,7 @@ target  <span class="g">&lt;loc_312&gt;&lt;loc_588&gt;&lt;loc_401&gt;&lt;loc_612
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-no">05 / 踩过的坑</div>
-        <h2>六次<span class="hl">归因错误</span></h2>
+        <h2>七次<span class="hl">归因错误</span></h2>
         <p class="sub">
           其中多数是把工具错误当成模型错误；每一条已转为流程中的一项检查。
         </p>
@@ -512,6 +515,11 @@ target  <span class="g">&lt;loc_312&gt;&lt;loc_588&gt;&lt;loc_401&gt;&lt;loc_612
             <td>"两臂在 H=1..6 全对"</td>
             <td>循环里 <code style="color:#ffcf8a">target=seq[t]</code>，H=1 一直测同一个标签</td>
             <td>按 trial 重新抽样</td>
+          </tr>
+          <tr>
+            <td>同配置重训，30 标签从 75/54/67% 掉到 58/33/8%</td>
+            <td>波动主要来自停在哪一轮，不是种子</td>
+            <td>改用留出早停：<b style="color:#7fe0b0">76.8% ± 1.0</b>（极差 1.9pt）</td>
           </tr>
         </table>
       </div>
@@ -625,7 +633,7 @@ python experiments\computer_use\m3e_online.py `
 <footer>
   <div class="wrap fin">
     <span>MioArgus · 2026-12-10</span>
-    <span><a href="/roadmap-light/">完整路线图</a> · 18 个阶段 / 13 条主张 / 4 条路线关闭</span>
+    <span><a href="/roadmap-light/">完整路线图</a> · 23 个阶段 / 13 条主张 / 4 条路线关闭</span>
   </div>
 </footer>
 

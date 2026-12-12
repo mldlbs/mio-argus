@@ -228,22 +228,22 @@
 
 <div class="wrap">
   <header class="hero">
-    <div class="kicker">MioArgus · 2026-11-19 → 2026-12-09</div>
-    <h1>项目<em>路线图</em><br/>21 天，18 个里程碑</h1>
+    <div class="kicker">MioArgus · 2026-11-19 → 2026-12-12</div>
+    <h1>项目<em>路线图</em><br/>24 天，23 个里程碑</h1>
     <p class="lede">
-      验证一个 10⁸ 参数的接地策略能否在长任务上替代通用大模型。以下是完整过程：
-      每个阶段的问题、决定与结果，以及 4 条被关闭的路线。
+      验证一个 10⁸ 参数的接地策略能否在长任务上替代通用大模型。结论是分条件的：
+      12 标签长任务 88%（6 步），30 标签与 8B 的交叉点落在 H=2 与 H=4 之间。
     </p>
     <div class="chips">
-      <div class="chip"><b>21</b> 天</div>
-      <div class="chip"><b>18</b> 个里程碑</div>
-      <div class="chip"><b>7</b> 个押注（5 弃 / 2 通）</div>
-      <div class="chip ok">(a)(b)(c) <b>成立（有条件）</b></div>
+      <div class="chip"><b>24</b> 天</div>
+      <div class="chip"><b>23</b> 个里程碑</div>
+      <div class="chip"><b>8</b> 个押注（6 弃 / 2 通）</div>
+      <div class="chip ok">(c) 成立 <b>条件已收窄</b></div>
+      <div class="chip">能力带 <b>30 标签 76.8%</b></div>
       <div class="chip bad">真实 GUI <b>关闭</b></div>
-      <div class="chip"><b>1</b> 个可用交付物</div>
     </div>
     <p class="xlink"><a href="/argus/">← 先读项目介绍：一次训练到底跑了什么</a></p>
-  </header>  </header>
+  </header>
 
   <section id="timeline">
     <div class="sec-head"><h2>时间轴</h2><span class="rule"></span><span class="range">六个阶段 · 左侧虚线为押注，可点开</span></div>
@@ -263,23 +263,23 @@
     <div class="sec-head"><h2>五 · 修正</h2><span class="rule"></span><span class="range">12-08 · 定位失败原因并重测</span></div>
     <div id="g5"></div>
 
-    <div class="sec-head"><h2>六 · 收口</h2><span class="rule"></span><span class="range">12-09 · 量清能力带</span></div>
+    <div class="sec-head"><h2>六 · 收口</h2><span class="rule"></span><span class="range">12-09 → 12-12 · 方差、仪器、假设清除、交叉点</span></div>
     <div id="g6"></div>
   </section>  </section>
 
   <div class="sec-head"><h2>项目结论</h2><span class="rule"></span><span class="range">三条，均附条件</span></div>
   <div class="grid3">
     <div class="panel">
-      <h4>受控窗口可用</h4>
-      <p>12 个易混标签、H=1..4：<span style="color:#e6f2ff">92–94%</span>（n=36）。训练 12 分钟，单步 1.0s。</p>
+      <h4>12 标签长任务可用</h4>
+      <p>H=1..4 <span style="color:#e6f2ff">92–94%</span>（n=36）；H=6 任务成功 <span style="color:#e6f2ff">88%</span>（n=24）、步级 98%、约 0.5 s/步。</p>
     </div>
     <div class="panel">
-      <h4>真实 GUI 不可用</h4>
-      <p>QGIS <span style="color:#e6f2ff">0/192</span>；按录制裁剪中位 1.17×，低于所需的 1.4×。路线关闭。</p>
+      <h4>30 标签有交叉点</h4>
+      <p>同布局、两侧 n≥24：H=1 小模型 <span style="color:#e6f2ff">+8pt</span>、H=2 平、H=4 <span style="color:#e6f2ff">−9pt</span>；单步延迟约 1/30。</p>
     </div>
     <div class="panel">
-      <h4>能力受数据量支配</h4>
-      <p>30 标签：270 对 42% → 1080 对 <span style="color:#e6f2ff">75/54/67%</span>。标签数不是硬边界。</p>
+      <h4>能力带已量化</h4>
+      <p>12 标签 <span style="color:#e6f2ff">92–100%</span> vs 30 标签 <span style="color:#e6f2ff">76.8% ± 1.0</span>（三种子 n=360、留出早停）。</p>
     </div>
   </div>
 
@@ -287,18 +287,18 @@
   <div class="grid3">
     <div class="panel">
       <h4>可以说</h4>
-      <div class="big" style="color:var(--ok)">92–94%</div>
-      <p>受控应用窗口、12 标签、H=1..4（n=36）；单步成本约为 8B 的 1/11。</p>
+      <div class="big" style="color:var(--ok)">88%</div>
+      <p>12 标签族 6 步任务成功率（n=24），步级 98%，0.45–0.56 s/步，全离线。</p>
     </div>
     <div class="panel">
       <h4>不能说</h4>
-      <div class="big" style="color:var(--bad)">任意 GUI</div>
-      <p>真实软件 0/192；30 标签长序列 67%；目标铺满整屏时方法失效。</p>
+      <div class="big" style="color:var(--bad)">全面胜出</div>
+      <p>30 标签 H=4 落后 9pt；真实 GUI 0/192；整屏输入下优势消失。</p>
     </div>
     <div class="panel">
       <h4>下一步</h4>
-      <div class="big">M3-p</div>
-      <p>解耦标签数与字号：12 标签用字体 9，或 30 标签用字体 11。</p>
+      <div class="big">路由</div>
+      <p>H≤2 用 10⁸，H≥3 交 8B；要救真实 GUI 需要新硬件或原生动态分辨率主干。</p>
     </div>
   </div>
 
@@ -318,7 +318,7 @@
     </div>
   </div>
 
-  <div class="sec-head"><h2>报数前的 6 项核对</h2><span class="rule"></span><span class="range">由 6 次测量错误归纳</span></div>
+  <div class="sec-head"><h2>报数前的 7 项核对</h2><span class="rule"></span><span class="range">由 6 次测量错误归纳</span></div>
   <ol class="lessons">
     <li><b>解析器</b>：先按模型自身格式解析（Qwen3-VL 为 0–1000 与框坐标）。</li>
     <li><b>输出格式</b>：Florence 会重复 loc token，只取前 4 个。</li>
@@ -326,6 +326,7 @@
     <li><b>数据集批次</b>：不同留出集不可直接比较（C10 已撤回）。</li>
     <li><b>ckpt 选择</b>：不用同一批留出挑 checkpoint（37.5% 曾被报成 54.2%）。</li>
     <li><b>标签抽样</b>：每个 trial 重新抽样（H=1 曾重复同一标签）。</li>
+    <li><b>轮次选择</b>：固定 epoch 会混入收敛波动（同配置重训 75% → 58%）；用留出早停并报极差。</li>
   </ol>
 
   <footer>
@@ -399,16 +400,37 @@
      kv:[["学生","92/94/94%"],["比值","1.43→3.78"]],tag:"ok",ev:"M3I_RESULTS.md"},
 
     {g:6,id:"P15",t:"30 标签：42%",s:"30 个易混标签，字号 9，270 对。",
-     note:"在线 42%，失败分布接近随机；8B@512 为 0/12。",
+     note:"在线 42%，失败分布接近随机；8B@512 为 0/12。后续审计发现固定裁剪框装不下 30 标签网格（P19）。",
      kv:[["在线","42%"],["8B@512","0/12"]],tag:"warn",ev:"M3J_RESULTS.md"},
 
     {g:6,id:"P16",t:"数据量 4×：75/54/67%",s:"同 30 标签补到 810 / 1080 对。",
-     note:"在线 75/54/67%（n=24）；42% 属欠训，标签数不是硬边界。",
+     note:"在线 75/54/67%（n=24）。这是第 15 轮的单点结果，重训即掉（P18）；带种子与早停的正确值是 76.8% ± 1.0。",
      kv:[["在线","75/54/67%"],["结论","42% 是欠训"]],tag:"ok",ev:"M3K / M3L_RESULTS.md"},
 
     {g:6,id:"P17",t:"混杂控制：24/24 vs 18/24",s:"同一 seed 同时评测 12 标签与 30 标签模型。",
      note:"同布局 24/24 vs 18/24，30 标签侧算力 7.5×；差异来自任务难度，不是数据或抽样。",
-     kv:[["12 标签","24/24"],["30 标签","18/24"]],tag:"ok",ev:"M3O_DATA_PER_LABEL.md"}
+     kv:[["12 标签","24/24"],["30 标签","18/24"]],tag:"ok",ev:"M3O_DATA_PER_LABEL.md"},
+
+    // ---------------------------------------------------------------- 幕六 收口（续）
+    {g:6,id:"P18",t:"同配置重训：75% 掉到 58%",s:"1080 对、15 轮、同一套裁剪与抖动，再训一次。",
+     note:"在线从 75/54/67% 掉到 58/33/8%。30 标签的单次结果不能当作能力描述。",
+     kv:[["第一次","75/54/67%"],["重训","58/33/8%"]],tag:"bad",ev:"M3L2_RESULTS.md"},
+
+    {g:6,id:"P19",t:"先查仪器：41% 的训练行不在框里",s:"审计裁剪框、多窗口单框、评测链路三层。",
+     note:"固定框 120,120,1000,520 只覆盖 30 标签网格的 80%；训练行仅 41% 可用，标签误差中位 52px。修好后在线仍 56%，仪器不是主因。",
+     kv:[["可用训练行","41%"],["标签误差","52px 中位"],["修好后在线","56%"]],tag:"warn",ev:"M3S_CROP_AUDIT · M3S_A_RESULTS"},
+
+    {g:6,id:"P20",t:"五个假设全部证伪",s:"依次测错标、前缀、常量偏移、界面干扰、字号。",
+     note:"前五个都带数字被否；第六个（候选数）因稀疏网格训不起来而未判定。顺带确认：每图标签数决定能否训起来。",
+     kv:[["证伪","5 / 6"],["未判定","候选数"]],tag:"warn",ev:"M3S_A/B/U/V/W_RESULTS"},
+
+    {g:6,id:"P21",t:"长任务 ≈ 每步准确率的 H 次方",s:"同任务四臂 × H=1/2/4。",
+     note:"232M 每步 83/81/65% ⇒ H=4 25%；8B 原生 67/81/93% ⇒ 75%；8B@512 只剩 4–14%。",
+     kv:[["232M 每步","83/81/65%"],["8B 原生","67/81/93%"]],tag:"warn",ev:"M5C_RESULTS.md"},
+
+    {g:6,id:"P22",t:"两侧补到 n≥24：差距从 22pt 缩到 9pt",s:"8B 原生新增 seeds 612–623，与 600–611 合并。",
+     note:"H=1 小模型 +8pt、H=2 平、H=4 −9pt（53% vs 62%）；每步 85% vs 89%，连乘对得上。此前 22pt 的交叉点作废。",
+     kv:[["H=1","+8pt"],["H=2","0"],["H=4","−9pt"]],tag:"ok",ev:"M14_RESULTS.md"}
   ];
 
   // 支路：从主轨分出去、然后熄掉的路线（dead）与仍然通着的支路（live）
@@ -455,12 +477,19 @@
      why:"QGIS 界面铺满屏幕，工具栏、面板、菜单分散在四边，按录制裁剪几乎没有可裁区域；Tk 窗口可裁出 2.56×。",
      ev:"M3G_RESULTS.md · C13"},
 
-    {from:16, dx:-172, dy: 48, label:"押注 · 加数据扩标签", short:"75/54/67%", tone:"live",
+    {from:16, dx:-172, dy: 48, label:"押注 · 加数据扩标签", short:"76.8% ± 1.0", tone:"live",
      title:"押注：加数据扩到 30 标签",
-     verdict:"成立：42% 属欠训",
-     kv:[["每标签","9 → 36 对"],["在线","75/54/67%"]],
-     why:"270 对 42%，1080 对 75/54/67%（n=24）；能力受每标签数据量支配，标签数不是硬边界。",
-     ev:"M3K / M3L_RESULTS.md · M3O_DATA_PER_LABEL.md"}
+     verdict:"成立：76.8% ± 1.0",
+     kv:[["每标签","9 → 36 对"],["三 seed 早停","76.8% ± 1.0"]],
+     why:"42% 主要来自仪器与单点 checkpoint；修好裁剪、改用留出早停后，三种子均值 76.8%、极差 1.9pt（n=360）。",
+     ev:"M3K / M3L2 / M8_RESULTS.md"},
+
+    {from:20, dx:-176, dy:-44, label:"押注 · 更硬的标签", short:"装置不支持", tone:"dead",
+     title:"押注：更硬的标签（40 个/屏）",
+     verdict:"关闭：实验装置不支持",
+     kv:[["假设","5/6 证伪"],["候选数","未判定"]],
+     why:"错标、前缀、偏移、界面干扰、字号五项全部带数字证伪；候选数因稀疏网格两版都训不起来而未判定。重启需要新装置（同一画面可切 12/30 候选）。",
+     ev:"M3S_A/B/U/V/W_RESULTS.md"}
   ];
 
   var BR_GEO = [];
