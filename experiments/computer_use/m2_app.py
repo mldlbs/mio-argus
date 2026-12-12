@@ -32,6 +32,9 @@ if "--labelset" in sys.argv:
     LABELSET = sys.argv[sys.argv.index("--labelset") + 1]
 if "--sparse" in sys.argv:
     SPARSE = int(sys.argv[sys.argv.index("--sparse") + 1])
+SKIN = "grid"
+if "--skin" in sys.argv:
+    SKIN = sys.argv[sys.argv.index("--skin") + 1]
 if LABELSET == "confusable":
     LABELS = ["Copy", "Copy All", "Copy Path", "Paste", "Paste Special", "Paste Link",
               "Save", "Save As", "Save All", "Open", "Open Recent", "Open Folder"]
@@ -84,7 +87,10 @@ def main():
     root = tk.Tk()
     root.title("M2 Task App")
     px, py = (int(v) for v in POS.split(","))
-    root.geometry(f"1000x520+{px}+{py}")
+    if SKIN == "column":
+        root.geometry(f"320x720+{px}+{py}")
+    else:
+        root.geometry(f"1000x520+{px}+{py}")
     root.attributes("-topmost", True)
     if SEQ:
         TARGET = rng.sample(LABELS, min(SEQ, len(LABELS)))
@@ -97,13 +103,16 @@ def main():
     canvas = tk.Canvas(root, width=980, height=440, highlightthickness=0)
     canvas.pack()
 
-    if len(LABELS) > 12:
+    if SKIN == "column":
+        cols, rows = 1, len(LABELS)
+        cw, ch = 260, 54
+    elif len(LABELS) > 12:
         cols, rows = 6, 5
     elif len(LABELS) > 6:
         cols, rows = 4, 3
     else:
         cols, rows = 3, 2
-    cw, ch = 980 // cols, 440 // rows
+    cw, ch = (260, 54) if SKIN == "column" else (980 // cols, 440 // rows)
     cells = [(c * cw, r * ch) for r in range(rows) for c in range(cols)]
     rng.shuffle(cells)
     if SPARSE:
@@ -139,8 +148,11 @@ def main():
                 root.after(2500, reset_clicks)
         w = tk.Button(canvas, text=label, width=13, height=2, font=("Segoe UI", FONT),
                       command=on_click)
-        jx = rng.randint(0, 90)
-        jy = rng.randint(0, 60)
+        if SKIN == "column":
+            jx, jy = rng.randint(0, 40), 0
+        else:
+            jx = rng.randint(0, 90)
+            jy = rng.randint(0, 60)
         w.place(x=x0 + 30 + jx, y=y0 + 40 + jy)
         widgets.append((label, w))
 

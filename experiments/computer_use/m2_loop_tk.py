@@ -81,6 +81,7 @@ def main():
     ap.add_argument("--font", type=int, default=-1,
                     help="按钮字体号；-1 = 用应用按标签集自己的默认（采集与评测必须一致，"
                          "2026-12-10 一次误判就是 font 9 vs 14）")
+    ap.add_argument("--skin", default="grid", choices=["grid", "column"])
     ap.add_argument("--sparse", type=int, default=0,
                     help="只画 N 个按钮（M3-w 的候选数实验；0 = 全部）")
     ap.add_argument("--labelset", default="basic", choices=["basic", "confusable", "wide", "distinct30"])
@@ -89,6 +90,8 @@ def main():
     STATE.parent.mkdir(parents=True, exist_ok=True)
     app_cmd = [sys.executable, str(APP), str(STATE), "--seed", str(args.seed),
                "--pos", args.pos, "--labelset", args.labelset]
+    if args.skin != "grid":
+        app_cmd += ["--skin", args.skin]
     if args.sparse:
         app_cmd += ["--sparse", str(args.sparse)]
     if args.font >= 0:
