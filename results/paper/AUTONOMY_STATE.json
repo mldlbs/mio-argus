@@ -1,16 +1,16 @@
 {
- "version": 212,
- "updated": "2026-12-12T10:57:01",
- "last_run": "2026-12-12T10:57:01",
+ "version": 213,
+ "updated": "2026-12-12T11:23:55",
+ "last_run": "2026-12-12T11:23:55",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M14 corrected the crossover: the 8B side had only n=12 and happened to draw a high per-step value. With 8B at n=24 (75/67/62% trials, 75/81/89% per step) against the small arm at n=36 (83/67/53%, 83/81/85%), the H=4 gap is 9pt, not 22pt (nor the 50pt quoted earlier). Both arms obey compounding (0.85^4=52% vs 53%, 0.89^4=62.7% vs 62%). So the crossover is real but mild: +8pt small at H=1, tie at H=2, -9pt at H=4, with a ~30x latency difference. Claims that the 8B is much stronger on long tasks are withdrawn",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "E22-crossover-table",
-  "what": "Put the final crossover table (both arms, both metrics, n and CI, latency) into PROJECT_STATUS/CLAIMS/ROADMAP as the single authoritative version, retiring the 50/22/17pt figures everywhere",
-  "why": "three different gaps have been quoted across docs; one table prevents a fourth",
-  "criteria": "grep for 50pt / 22pt / 17pt returns only retirement notes; the crossover table appears identically in claims and status",
+  "id": "E23-deliverable-refresh",
+  "what": "Refresh docs/MIO_CLICK.md's validated-scope block with the final numbers (30-label online 83/67/53% with early stopping; crossover 9pt) so the artifact's one-page summary matches the claims",
+  "why": "MIO_CLICK section 0 still quotes the online 56% figure from the final-checkpoint era",
+  "criteria": "section 0 carries 83/67/53% and the 9pt crossover; check_deliverable still passes",
   "cost": "0 compute"
  },
  "attempts": [
@@ -1138,6 +1138,11 @@
    "date": "2026-12-12",
    "action": "M14: 8B arm extended to n=24",
    "result": "8B 75/67/62% (steps 75/81/89%) vs small 83/67/53% (steps 83/81/85%) -> H=4 gap 9pt, not 22pt"
+  },
+  {
+   "date": "2026-12-12",
+   "action": "E22: single authoritative crossover table",
+   "result": "CLAIMS C12.3 table + PROJECT_STATUS row 10 + ROADMAP (c) row/P22; 50/22/17pt survive only as retirement notes"
   }
  ],
  "blockers": [
@@ -1393,7 +1398,8 @@
   "m12": "early-stopped seed1 student.pth: H=1 10/12 (10/12 steps), H=2 9/12 (19/22), H=4 7/12 (34/39). final.pth was 9/7/3 (9/12, 15/20, 18/27). 0.872^4 = 0.578 vs 0.58 measured. C12.3 now carries the table",
   "harness_guard": "m3e_online now probes the session once before loading (exit 3 with a clear message) and aborts after 3 consecutive app-start failures; the locked screen had cost 0.5 + 0.3 + 54 minutes in one run",
   "m13": "three seeds, H=1 20/24=83% (steps 83%), H=2 24/36=67% (steps 81%), H=4 19/36=53% (steps 93/110=85%). Per-seed H=4 step accuracy 87/79/87. Online single-step cost 381-427 ms. C12.3 now carries this table",
-  "m14": "8B n=24: H=1 18/24=75%, H=2 16/24=67%, H=4 15/24=62% (steps 75/81/89%). Small arm n=36: 83/67/53% (steps 83/81/85%). Crossover gap 22pt -> 9pt. M5C gained a 4.1 correction block and M4HY section 2.2 a note"
+  "m14": "8B n=24: H=1 18/24=75%, H=2 16/24=67%, H=4 15/24=62% (steps 75/81/89%). Small arm n=36: 83/67/53% (steps 83/81/85%). Crossover gap 22pt -> 9pt. M5C gained a 4.1 correction block and M4HY section 2.2 a note",
+  "e22": "the authoritative crossover table now appears in CLAIMS C12.3 and as PROJECT_STATUS row 10; the ROADMAP (c) row states the mechanism (per-step accuracy), P22 records the 9pt figure; the M12 paragraph no longer quotes 50/17pt as current. grep for 50pt/22pt/17pt now returns only retirement notes, prereg history and the unrelated hybrid-vs-slow latency table"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
