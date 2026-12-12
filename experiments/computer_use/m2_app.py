@@ -35,12 +35,18 @@ if "--sparse" in sys.argv:
 SKIN = "grid"
 if "--skin" in sys.argv:
     SKIN = sys.argv[sys.argv.index("--skin") + 1]
+WIDGETS = "button"
+if "--widgets" in sys.argv:
+    WIDGETS = sys.argv[sys.argv.index("--widgets") + 1]
 GRID = ""
 if "--grid" in sys.argv:
     GRID = sys.argv[sys.argv.index("--grid") + 1]
 if LABELSET == "confusable":
     LABELS = ["Copy", "Copy All", "Copy Path", "Paste", "Paste Special", "Paste Link",
               "Save", "Save As", "Save All", "Open", "Open Recent", "Open Folder"]
+if LABELSET == "second12":
+    LABELS = ["Attach", "Detach", "Lock", "Unlock", "Pin", "Unpin",
+              "Sort", "Reverse", "Expand", "Collapse", "Centre", "Rotate"]
 if LABELSET == "distinct30":
     # 30 个 UI 风格的标签，两两之间不存在"一个词是另一个的前缀"的关系
     LABELS = ["Accept", "Browse", "Cancel", "Delete", "Export",
@@ -88,6 +94,8 @@ def main():
     rng = random.Random(SEED)
 
     root = tk.Tk()
+    if WIDGETS == "check":
+        root.configure(bg="#E8EEF7")
     root.title("M2 Task App")
     px, py = (int(v) for v in POS.split(","))
     if SKIN == "column":
@@ -157,8 +165,15 @@ def main():
             OK[0] = bool(ok and len(CLICKS) == len(TARGET))
             if len(CLICKS) == len(TARGET):
                 root.after(2500, reset_clicks)
-        w = tk.Button(canvas, text=label, width=13, height=2, font=("Segoe UI", FONT),
-                      command=on_click)
+        if WIDGETS == "check":
+            _v = tk.IntVar()
+            w = tk.Checkbutton(canvas, text=label, variable=_v, font=("Segoe UI", FONT),
+                               bg="#E8EEF7", activebackground="#D8E4F5",
+                               anchor="w", width=13, highlightthickness=0,
+                               command=on_click)
+        else:
+            w = tk.Button(canvas, text=label, width=13, height=2, font=("Segoe UI", FONT),
+                          command=on_click)
         if SKIN == "column":
             jx, jy = rng.randint(0, 40), 0
         else:
