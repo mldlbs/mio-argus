@@ -1,20 +1,20 @@
 {
- "version": 236,
- "updated": "2026-12-13T03:11:14",
- "last_run": "2026-12-13T03:11:14",
+ "version": 237,
+ "updated": "2026-12-13T03:41:49",
+ "last_run": "2026-12-13T03:41:49",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M23-app4-listbox",
-  "what": "Build the fourth app around a non-widget target: a tk.Listbox whose rows are the labels, so the model must click a row inside a list instead of an isolated widget",
-  "moves": "apps: 3 -> 4 (and it tests a new target class: row inside a list, not a button-like widget)",
-  "expected_delta": "apps 4 if H=1 >= 83%; a failure here would be the first real boundary in the app-count route",
-  "stop_rule": "if H=1 < 60% with a listbox row height >= 40px, record 'list targets' as a boundary and stop the app-count route",
-  "why": "apps is 3/5 and the only untested difference that matters is target class; listbox rows are the cheapest way to test it",
-  "cost": "code now, capture + train next cycle (collection budget is 2/2 today)",
-  "ready": "code + prereg done; capture and training wait for the 12-14 collection budget"
+  "id": "M23b-app4-listbox",
+  "what": "Capture and train the fourth app (list rows, 6 x 100px pitch) once the collection budget resets, then evaluate H=1 on 72 fresh clicks",
+  "moves": "apps: 3 -> 4 (target class: a row inside a list instead of an isolated widget)",
+  "expected_delta": "apps 4 if H=1 >= 83%; a failure at pitch 143 loc-units would be the first real app-count boundary",
+  "stop_rule": "if H=1 < 60% at pitch 100px, record 'list targets' as a boundary and stop the app-count route",
+  "why": "the code and prereg exist; only the capture is missing, and it is the next cell in line",
+  "cost": "1 collection + 1 training (~8 min)",
+  "needs_desktop": true
  },
  "attempts": [
   {
@@ -1246,6 +1246,11 @@
    "date": "2026-12-13",
    "action": "Build the list-row app (ttk.Treeview) with explicit row pitch (read-only cycle)",
    "result": "12 rows @44px and 6 rows @100px verified; prereg picks 6x100 to stay out of the known failure band"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "H=8 on app 3 in two 6-trial invocations",
+   "result": "11/12 = 92% trials, 90/91 steps; steps 6 -> 8; the split avoided the hang"
   }
  ],
  "blockers": [
@@ -1525,7 +1530,8 @@
   "scoreboard_synced": "read-only cycle (last_run 9 min old): the M4 scoreboard now appears in three places with the same numbers - GOAL_MILESTONES M4 row, PROJECT_STATUS row 11 and READER_MAP section 7. apps 2/5, steps 6/20, ratio +8/0/-9, cost ~1/44, offline yes. That is what each new execution reads first under the gate",
   "m21_partial": "H=8 on app 2 ran 6 of 12 trials before hanging (58 min, killed): 4 PASS / 2 FAIL (fails at step 3 and step 6). Partial 4/6 = 67%, so the stop rule would fire (<80%) but n=6 is not the planned n=12 - record as partial, do not move the steps cell",
   "gui_hang_3": "third GUI hang at night: runner and app both alive, no progress for 30+ minutes, killed. Not the model; the harness blocks somewhere in the step loop. Until the cause is known, long GUI runs should be started only when the session is freshly awake and should be capped at ~6 trials per invocation",
-  "m23_code": "fourth app code ready (read-only cycle, collection budget 2/2): m2_app gained --widgets list, a single ttk.Treeview whose rows are the targets, with --list-rows and --row-h so the row pitch can be set explicitly. Verified: 12 rows at pitch 44 and 6 rows at pitch 100 both render and report per-row centres. The experiment will use 6x100 because pitch 44 sits inside the known failure band (54px failed in M18)"
+  "m23_code": "fourth app code ready (read-only cycle, collection budget 2/2): m2_app gained --widgets list, a single ttk.Treeview whose rows are the targets, with --list-rows and --row-h so the row pitch can be set explicitly. Verified: 12 rows at pitch 44 and 6 rows at pitch 100 both render and report per-row centres. The experiment will use 6x100 because pitch 44 sits inside the known failure band (54px failed in M18)",
+  "m23_h8": "collection budget was full, so the cycle went to the steps cell instead: app 3 at H=8 scores 11/12 = 92% (90/91 steps) in two 6-trial invocations of 62 s each. 0.99^8 = 92% predicted -> 92% measured again. max_steps_at_80 6 -> 8. Splitting into <=6-trial invocations avoided the hang that killed the previous H=8 run"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -1552,8 +1558,8 @@
   },
   "max_steps_at_80": {
    "target": 20,
-   "now": 6,
-   "detail": "12-label grid family at H=6 (88% over n=24); app 2 has ~100% per step but no long-horizon run yet"
+   "now": 8,
+   "detail": "app 3 (radio, ~99% per step) at H=8: 11/12 = 92% trials, 90/91 = 99% steps"
   },
   "vs_big_model": {
    "target": ">=80%",
