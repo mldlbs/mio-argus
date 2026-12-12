@@ -1,7 +1,7 @@
 {
- "version": 232,
- "updated": "2026-12-13T00:29:26",
- "last_run": "2026-12-13T00:29:26",
+ "version": 233,
+ "updated": "2026-12-13T00:46:19",
+ "last_run": "2026-12-13T00:46:19",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M20 succeeds: the second application (tk.Checkbutton widgets, a new 12-word vocabulary, light-blue background, 3x4 geometry at 110px pitch) trains from 108 pairs in 10.8 min and scores 144/144 = 100% on 144 fresh clicks (median 1px). So apps goes 1 -> 2 with a genuinely different widget type, not a re-arrangement. Caveat: the new vocabulary may simply be easier to read, so the vocabulary contribution is not decoupled",
@@ -1226,6 +1226,11 @@
    "date": "2026-12-13",
    "action": "M20: second application (checkbox widgets + second12 + 3x4)",
    "result": "eval 144/144 = 100% (best-ckpt 98.6%); apps 1 -> 2; vocabulary contribution not decoupled"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "Sync the M4 scoreboard across milestones/status/reader map (read-only cycle)",
+   "result": "apps 2/5, steps 6/20, ratio +8/0/-9pt, cost ~1/44, offline; 19 numbers still verify"
   }
  ],
  "blockers": [
@@ -1500,7 +1505,8 @@
   "m19": "geometry boundary measured: same 12 labels, same 108 pairs - 3x4 (pitch 110, bbox 854x433) reaches held-out 95.8% and eval 141/144 = 97.9% (best 12-label result so far), while the 1x12 column (pitch 54) was 0.7%. 2x6 dropped as ill-posed: pitch 73 < 48+60 so rows physically overlap. Boundary is a range 54-110px",
   "small_work_geo": "read-only cycle (last_run 5 min old): registered the five new geometry datasets in CROP_REGISTRY (now 14 pairs, crop_fit + label_health both PASS) and wrote the geometry boundary into C13 - the '92-100%' band had an unstated precondition: row pitch >= ~110px at crop height ~520",
   "collection_overrun": "BUDGET VIOLATION recorded: on 2026-12-12 I ran 3 collection sessions against a cap of 2 (column skin, 2x6, 3x4). The 2x6 one was wasted because its rows physically overlap. M20's collection is therefore deferred to 2026-12-13. Added a rule to follow: check collect_sessions_today against the cap BEFORE launching a capture, the same way the training budget is checked",
-  "m20_prep": "second app code is ready without spending a capture: m2_app gained --widgets check (tk.Checkbutton with an indicator, left aligned) and a second12 label set (Attach/Detach/Lock/Unlock/Pin/Unpin/Sort/Reverse/Expand/Collapse/Centre/Rotate) plus a light-blue background; verified 12 buttons render in a 3x4 grid at pitch 110"
+  "m20_prep": "second app code is ready without spending a capture: m2_app gained --widgets check (tk.Checkbutton with an indicator, left aligned) and a second12 label set (Attach/Detach/Lock/Unlock/Pin/Unpin/Sort/Reverse/Expand/Collapse/Centre/Rotate) plus a light-blue background; verified 12 buttons render in a 3x4 grid at pitch 110",
+  "scoreboard_synced": "read-only cycle (last_run 9 min old): the M4 scoreboard now appears in three places with the same numbers - GOAL_MILESTONES M4 row, PROJECT_STATUS row 11 and READER_MAP section 7. apps 2/5, steps 6/20, ratio +8/0/-9, cost ~1/44, offline yes. That is what each new execution reads first under the gate"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
