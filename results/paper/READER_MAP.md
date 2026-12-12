@@ -69,4 +69,3 @@ python experiments/paper/check_deliverable.py      # 期望 "DELIVERABLE: OK"
 | 相对大模型 | ≥80% | H=1 **108%**、H=2 100%、H=4 **86%** | M14_RESULTS.md |
 | 成本 | 1/100 | **≈1/44** | M5_LATENCY.md |
 | 离线 | 必须 | ✅ | M15_DEMO.md |
-
