@@ -87,7 +87,7 @@ def start_app(seed, horizon, labelset, pos="120,120", app_extra=None):
     return proc, st, origin
 
 
-def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False):
+def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False, res=0):
     """crop_box: optional 1-element list; when set, the current crop is read from it per call
     (used by --crop-follow, where each trial's window sits at a slightly different origin).
     route=True returns (x, y, mean_logprob) instead of (x, y, None)."""
@@ -101,6 +101,9 @@ def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False):
         model.load_state_dict(torch.load(ckpt, map_location="cpu"), strict=False)
         model.to("cuda").eval()
         proc = AutoProcessor.from_pretrained(F_MODEL, trust_remote_code=True)
+        if res:
+            proc.image_processor.size = {"height": int(res), "width": int(res)}
+            print(f"[res] processor input set to {res}x{res}", flush=True)
 
         def brain(img, instr):
             c = crop_box[0] if crop_box is not None else crop
@@ -242,6 +245,8 @@ def main():
     ap.add_argument("--trials", type=int, default=6)
     ap.add_argument("--seed", type=int, default=100, help="base seed; trial i uses seed+i")
     ap.add_argument("--labelset", default="confusable")
+    ap.add_argument("--res", type=int, default=0,
+                    help="florence arm: processor input square size (0 = model default 768)")
     ap.add_argument("--side", type=int, default=0)
     ap.add_argument("--crop", default="", help="窗口裁剪 x,y,w,h（屏幕坐标，florence 臂）")
     ap.add_argument("--crop-follow", action="store_true",
@@ -286,7 +291,7 @@ def main():
     else:
         brain = make_brain(args.arm, args.ckpt, args.side,
                            None if follow is not None else crop, follow,
-                           route=(args.policy in ("hybrid", "fast1")))
+                           route=(args.policy in ("hybrid", "fast1")), res=getattr(args, "res", 0))
         if args.policy == "hybrid":
             slow = SlowArm(args.slow_python, args.side)
 
