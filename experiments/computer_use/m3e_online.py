@@ -372,10 +372,11 @@ def main():
             # 注册确认：点击后轮询应用状态，而非固定 sleep 0.45s。
             # 2026-12-10 发现 3/36 个 trial 的点击落在按钮中心却没被记成点击（纯仪器损失）。
             good, waited, retried = False, 0.0, False
+            poll = 0.02                      # 轮询粒度：250 ms -> 20 ms（M35），语义不变
             for attempt in range(2):
-                for _ in range(6):
-                    time.sleep(0.25)
-                    waited += 0.25
+                for _ in range(int(1.5 / poll)):
+                    time.sleep(poll)
+                    waited += poll
                     cur = json.loads(STATE.read_text(encoding="utf-8"))
                     if cur.get("clicks", []) == seq[:step]:
                         good = True
