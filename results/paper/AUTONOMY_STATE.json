@@ -1,7 +1,7 @@
 {
- "version": 270,
- "updated": "2026-12-13T20:50:38",
- "last_run": "2026-12-13T20:50:38",
+ "version": 271,
+ "updated": "2026-12-13T21:09:59",
+ "last_run": "2026-12-13T21:09:59",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
@@ -13,7 +13,8 @@
   "expected_delta": "if the band reproduces near 76.8%, the claim stands; if it lands near 40%, the citation must be withdrawn",
   "stop_rule": "charter caps training at 300 min/day and 90 min/run: three 8-minute runs fit; if the first reproduces <50%, stop after one and withdraw the claim rather than retraining blindly",
   "why": "a number that cannot be recomputed is the one kind of debt this project does not allow to stay open",
-  "cost": "~25 min of training budget (3 runs)"
+  "cost": "~25 min of training budget (3 runs)",
+  "ready": "prereg + data check done; three training runs (~8 min each) next cycle"
  },
  "attempts": [
   {
@@ -1415,6 +1416,11 @@
    "date": "2026-12-13",
    "action": "Run the 30-label control and verify the 76.8% artifacts",
    "result": "control impossible (checkpoint missing); found that the 76.8% weights are absent from disk; band marked await re-train verification"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "Prepare the 30-label re-training (debounce cycle)",
+   "result": "data verified: 330 rows, 30 labels, 9+2 layouts; prereg written"
   }
  ],
  "blockers": [
@@ -1730,7 +1736,8 @@
   "m41_fp16": "fp16 needed a real fix (pixel_values stayed float32 and the vision tower rejected it), after which it is 1.46x faster in steady state: 174 vs 256 ms model time, 189 vs 276 ms per step, with H=20 accuracy at 221/222 steps (fp32 was 471/472, difference inside CI). The cost ratio moves 1/71 -> ~1/90, so the cell is still not met and the gap is 1.1x. Steady state is the only fair comparison - the first step is 0.66 s on fp32 and 2.06 s on fp16, so means are misleading. Remaining levers are all exhausted; the platform is ~1/90-1/96 on this backbone",
   "m42_closed_out": "C16 written (steps completed zero-shot on 20 distinct labels, cost 1/90 measured on the same program, and the three measurement errors this cell produced), the closing report now shows 4/5 with 1/90 and a traps section, and the reader map points at C1-C16. All 19 cited numbers still verify. State for tomorrow: the only outstanding cell is cost at 1.1x, and every parameter-level lever is exhausted (resolution fails, 8 tokens is the floor, fp16 is already in use), so closing it needs a smaller backbone or a faster runtime",
   "m43_label_count": "the 30-label question is answered: the checkpoint trained on only 12 labels scores 22/24 = 92% on a 30-word vocabulary in a 6x5 grid at 9pt, so label count is not a reading limit. That reframes the old 30-label band - the model trained on 30 labels gets 76.8%, i.e. worse than this zero-shot 92%, which points at that line's data/geometry recipe rather than at the task. Both misses were the same word 'Join' with huge offsets (-832 and +577 px), which is worth one control run with the 30-label checkpoint on the same layout",
-  "m44_missing_weights": "the 'Join' control could not be run because the checkpoint it needed does not exist, and chasing that exposed something bigger: the three student.pth files behind M8's 76.8% three-seed band are not on disk. florence_tk_distinct/ is empty; the only surviving variant is florence_tk_distinct_s, whose final scores 28.3% and student 38.9% on eval30 - not the 76.8% model. So the 30-label band is not reproducible from current artifacts and is marked 'await re-train verification' in M8's header. The M43 result is unaffected because it used the intact 12-label checkpoint"
+  "m44_missing_weights": "the 'Join' control could not be run because the checkpoint it needed does not exist, and chasing that exposed something bigger: the three student.pth files behind M8's 76.8% three-seed band are not on disk. florence_tk_distinct/ is empty; the only surviving variant is florence_tk_distinct_s, whose final scores 28.3% and student 38.9% on eval30 - not the 76.8% model. So the 30-label band is not reproducible from current artifacts and is marked 'await re-train verification' in M8's header. The M43 result is unaffected because it used the intact 12-label checkpoint",
+  "m45_ready": "debounce cycle (18 min since M44): M45_PREREG written and the data verified, so the re-training can start the moment the window opens. tk_distinct/demo.json has 330 rows over 30 distinct labels with train 9 / val 2 layouts, rects 120x48, so the only missing piece is the training artifact. Criterion: three seeds' student.pth averaging 74-78% restores the citation; if the first seed lands under 50% the claim gets withdrawn instead of retrained blindly"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
