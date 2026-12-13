@@ -407,7 +407,7 @@ def mode_train(args):
     return 0
 
 
-def evaluate(model, proc, val, limit=0, verbose=False):
+def evaluate(model, proc, val, limit=0, verbose=False, gen_tokens=32, beams=3):
     global CROP_JITTER
     saved_jitter = CROP_JITTER
     CROP_JITTER = 0            # 评测不抖动
@@ -427,7 +427,7 @@ def evaluate(model, proc, val, limit=0, verbose=False):
         with torch.no_grad():
             gen = model.generate(input_ids=inputs["input_ids"],
                                  pixel_values=inputs["pixel_values"],
-                                 max_new_tokens=32, num_beams=3, do_sample=False)
+                                 max_new_tokens=gen_tokens, num_beams=beams, do_sample=False)
         txt = proc.batch_decode(gen, skip_special_tokens=False)[0]
         if verbose and len(errs) < 3:
             print(f"    raw[{r['id']}]: {txt[:90]!r}", flush=True)
@@ -469,7 +469,9 @@ def mode_eval(args):
         model.load_state_dict(torch.load(ckpt, map_location="cpu"), strict=False)
         print(f"[eval] loaded {ckpt.name}")
     model.to("cuda")
-    hit, med = evaluate(model, proc, val, verbose=bool(getattr(args, "verbose", 0)))
+    hit, med = evaluate(model, proc, val, verbose=bool(getattr(args, "verbose", 0)),
+                        gen_tokens=int(getattr(args, "gen_tokens", 32)),
+                        beams=int(getattr(args, "beams", 3)))
     print(f"[eval] held-out n={len(val)} hit@26px={hit:.3f} median={med:.0f}px")
     _ps = getattr(evaluate, "last_per_shot", {})
     if _ps:
@@ -505,6 +507,8 @@ def main():
     ap.add_argument("--accum", type=int, default=2)
     ap.add_argument("--crop-shift", default="",
                     help="diagnostic: shift every per-shot crop origin by \"dx,dy\" px")
+    ap.add_argument("--gen-tokens", type=int, default=32)
+    ap.add_argument("--beams", type=int, default=3)
     ap.add_argument("--verbose", type=int, default=0)
     ap.add_argument("--dtype", default="float32")
     ap.add_argument("--optim", default="adamw", choices=["adamw", "adamw8bit"],
