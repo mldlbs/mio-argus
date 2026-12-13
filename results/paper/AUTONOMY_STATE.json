@@ -1,20 +1,19 @@
 {
- "version": 266,
- "updated": "2026-12-13T18:09:36",
- "last_run": "2026-12-13T18:09:36",
+ "version": 267,
+ "updated": "2026-12-13T19:14:13",
+ "last_run": "2026-12-13T19:14:13",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M41-fp16",
-  "what": "Load the Florence arm in fp16 instead of fp32 and re-measure latency and hits on the same program (third20/5x4, H=1 and a short H=20)",
-  "moves": "cost_ratio ~1/71 -> 1/100+ if inference halves",
-  "expected_delta": "fp16 roughly halves inference time: 217 ms of model time would fall toward 110-130 ms, total ~150 ms, i.e. 1/112",
-  "stop_rule": "if hits fall below 83% at H=1, fp16 breaks the checkpoint and gets reverted; if latency does not improve, record that the bottleneck is elsewhere",
-  "why": "it is the largest remaining factor (fp32 was a default, never a decision) and the gap to 1/100 is only 1.4x",
-  "cost": "code (~3 lines) + evaluation only (~4 min)",
-  "ready": "prereg + --dtype done; both arms to be run back to back in one session"
+  "id": "M42-close-out",
+  "what": "Close the day: fold M39-M41 into the claims and closing report (steps complete, cost 1/35 -> 1/90 with the platform explained, fp16 adopted), and record the two measurement traps found (warm-up vs steady state, and the unusable 1.8 s slow figure)",
+  "moves": "deliverable state (scoreboard is fixed at 4/5 with the fifth explained)",
+  "expected_delta": "every reader-visible number matches a results file and the cost claim states the plateau and its cause",
+  "stop_rule": "if a number cannot be recomputed, fix the report rather than the number",
+  "why": "two days of measurement changed the cost story three times; the summary must carry the final version and the traps",
+  "cost": "0 compute"
  },
  "attempts": [
   {
@@ -1396,6 +1395,11 @@
    "date": "2026-12-13",
    "action": "Prepare the fp16 arm (debounce cycle, no evaluation)",
    "result": "--dtype added and wired; --help shows fp32/fp16/bf16; compile clean"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "fp16 arm plus a deeper fp16 accuracy run",
+   "result": "1.46x faster steady state, H=20 221/222, cost 1/71 -> ~1/90, cell still 1.1x short"
   }
  ],
  "blockers": [
@@ -1706,7 +1710,8 @@
   "m39_distinct20": "the M25 capture turned out to be unnecessary: with the third20 vocabulary on a 5x4 grid (110px pitch, jitter 30) the existing 12-label checkpoint scores 12/12 at H=1 and 23/24 = 96% at H=20 over 20 DISTINCT labels (471/472 steps). Label count is not something the model had to learn - 8 of the 20 words were never in training. So the steps cell is complete in its strictest reading with zero capture, and tomorrow's collection budget should be spent on something else. Also noted: per-step was 217 ms here vs 254 ms on the clutter program, so the cost ratio is workload dependent and needs a same-program slow-arm measurement before any 1/100 claim",
   "m40_denominator": "the cost cell's denominator turned out to be unreliable: the same nominal slow-arm config gives 17,976 ms/step in m4hy_online.json and 1,779 ms/step in m5c_crop_online.json, a 10x spread. If 1.8 s is right then the ratio is ~1/8, not 1/100, so no cost claim survives until both arms are measured on the same programme. The 8B weights were lost with the cache wipe, so a 16 GB restore from hf-mirror is running in the background (7.1 GB in at 17:55). Slow-arm environment verified meanwhile: ambient python has transformers 5.15.1 with Qwen3VL and bitsandbytes 0.50.2, GPU 12 GB with 10.4 GB free, so a 4-bit 8B load fits",
   "m40_same_program_denominator": "cost denominator resolved on the same program: 8B is 16.9 s/step steady (49.8 s first step is warm-up, mean 22.2 s) against 237 ms for the 232M arm, i.e. ~1/71 steady and ~1/94 including warm-up. The cell is not met and the remaining gap is 1.4x. Also flagged that m5c_crop_online.json's slow arm at 1.8 s/step is not usable - 9.5x faster than today's clean run with identical nominal config. Next lever: Florence is loaded as fp32, and fp16 usually nearly halves inference, which would put the ratio near 1/112",
-  "m41_ready": "debounce cycle (3 min since M40): wrote M41_PREREG and added --dtype {fp32,fp16,bf16} to the florence arm. The fp32 load was a default, never a decision, and M40 left the cost gap at 1.4x - exactly the factor fp16 usually buys. Criterion: >=83% hits and <=169 ms per step means the last scoreboard cell is met; <83% means the checkpoint does not survive half precision and gets reverted. Evaluation deferred to the next cycle"
+  "m41_ready": "debounce cycle (3 min since M40): wrote M41_PREREG and added --dtype {fp32,fp16,bf16} to the florence arm. The fp32 load was a default, never a decision, and M40 left the cost gap at 1.4x - exactly the factor fp16 usually buys. Criterion: >=83% hits and <=169 ms per step means the last scoreboard cell is met; <83% means the checkpoint does not survive half precision and gets reverted. Evaluation deferred to the next cycle",
+  "m41_fp16": "fp16 needed a real fix (pixel_values stayed float32 and the vision tower rejected it), after which it is 1.46x faster in steady state: 174 vs 256 ms model time, 189 vs 276 ms per step, with H=20 accuracy at 221/222 steps (fp32 was 471/472, difference inside CI). The cost ratio moves 1/71 -> ~1/90, so the cell is still not met and the gap is 1.1x. Steady state is the only fair comparison - the first step is 0.66 s on fp32 and 2.06 s on fp16, so means are misleading. Remaining levers are all exhausted; the platform is ~1/90-1/96 on this backbone"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -1746,9 +1751,9 @@
   },
   "cost_ratio": {
    "target": "1/100",
-   "now": "~1/71 steady (1/94 with cold start)",
+   "now": "~1/90",
    "done": false,
-   "detail": "same program for both arms (third20, 5x4, jitter 30, crop 120,200,1000,520): 8B Qwen3-VL 4-bit is 16.9 s/step steady state (first step 49.8 s is model warm-up) and the 232M arm is 237 ms, so the ratio is 1/71 steady or 1/94 with warm-up. Not met; the gap is 1.4x. m5c_crop_online.json's 1.8 s slow figure is now marked unusable (9.5x faster than a clean same-config measurement)"
+   "detail": "fp16 works after casting pixel_values to the model dtype and is 1.46x faster in steady state (256 -> 174 ms model time); per-step total is 189 ms, so 16,921 / 189 = ~1/90. Accuracy at H=20 is 221/222 steps, i.e. no measurable loss against fp32's 471/472. The remaining 1.1x is the backbone: 189 = 169 model+grab + 20 polling, and every lever (tokens, resolution, precision) is exhausted"
   },
   "offline": {
    "target": true,

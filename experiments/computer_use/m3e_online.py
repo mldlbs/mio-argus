@@ -177,6 +177,9 @@ def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False, res=0, nt
             W, H = feed.size
             inputs = proc(text=TASK + phrase_of(instr) + " button", images=feed,
                           return_tensors="pt").to("cuda")
+            if dtype != "fp32":
+                _d = torch.float16 if dtype == "fp16" else torch.bfloat16
+                inputs["pixel_values"] = inputs["pixel_values"].to(_d)
             lp = None
             with torch.no_grad():
                 if route:
