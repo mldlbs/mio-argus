@@ -1,19 +1,19 @@
 {
- "version": 287,
- "updated": "2026-12-14T05:11:08",
- "last_run": "2026-12-14T05:11:08",
+ "version": 288,
+ "updated": "2026-12-14T05:39:58",
+ "last_run": "2026-12-14T05:39:58",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M57-bottom-margin-train",
-  "what": "On the next training budget: retrain the 30-label line on data captured with extra bottom margin (or 6x4=24 labels) so every row's ny band is tight, then check whether the bottom-row failure rate falls from 46-75% to the level of the other rows",
-  "moves": "would lift the 30-label line from 78% to near the 12-label line's level",
-  "expected_delta": "if the ny-band hypothesis holds, the bottom row stops being an outlier and the bimodality disappears",
-  "stop_rule": "if a tight-ny capture still shows bottom-row collapse, depth is real after all and the boundary gets written down instead",
-  "why": "it is the first testable causal story for a real capability gap, and it needs one capture plus one training run",
-  "cost": "1 capture + 1 training (~10 min) + eval"
+  "id": "M58-ny-spec-capture",
+  "what": "On 12-15 with capture budget: capture the 30-label set with a taller crop so every target sits at ny <= 0.75 (crop height ~620 or origin shifted down), train, and check whether the bottom-row failure drops from 67-89% to ~20%",
+  "moves": "would take the 30-label line from 78% to ~90% and remove the bimodality",
+  "expected_delta": "per the measured ny curve, moving the worst row from 0.88 to 0.70 should cut its failure from 83% to ~17-38%",
+  "stop_rule": "if a ny<=0.75 capture still shows >50% failure in its bottom row, the bottom-edge effect is worse than the curve suggests and the band stays as is",
+  "why": "it is the first causal, quantified fix for a real gap and the curve predicts the outcome",
+  "cost": "1 capture + 1 training (~12 min) + 2 evals"
  },
  "attempts": [
   {
@@ -1495,6 +1495,11 @@
    "date": "2026-12-14",
    "action": "Check whether the bottom-row collapse is depth or layout-prior",
    "result": "4x3 is 144/144 at 1px so depth is fine; the bottom row's training ny band is the widest (0.69-0.90) and carries the misses, and shifting content up makes it worse - a prior effect, fixable capture-side"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Split failures by ny across the three framings",
+   "result": "monotone in ny under all framings (0-8% below 0.6, 67-89% above 0.85); M56's prior story withdrawn; spec set as 'all targets ny <= 0.75'"
   }
  ],
  "blockers": [
@@ -1827,7 +1832,8 @@
   "m53_metric_not_layout": "the last loose end is closed and it was a metric artefact, not a property: the same checkpoint on the same two layouts (509/510) scores 76.7% offline at hit@26px and 12/12 = 100% online under region-hit. So 76.7% is a precision figure and 100% is the operational one; the earlier 92%/100% online numbers are the same kind of measurement on fresh layouts. Measured and written into MEASUREMENT_CONVENTIONS: every number must carry its metric name",
   "m54_bimodal": "the 30-label held-out error is bimodal, not a threshold artefact: median 3.2-3.6px but p90 321-353px, with 11 of 60 rows over 100px and 10 of those 11 sitting at normalised ny >= 0.64, i.e. in the lower rows of the 6x5 grid. Those rows also emit a near-constant degenerate coordinate around (1125,720). Dropping generation to 8 tokens and beam 1 leaves the same 11 rows, so it is not the decoding budget. That reframes the earlier 76.7% vs 100%: the online path frames the window differently and happens not to hit the degenerate zone, so the difference is mostly framing, plus the stricter 26px threshold",
   "m55_bottom_rows": "framing is ruled out as the cause of the 30-label misses: shifting the crop down makes it worse (+40 -> 73.3%, +80 -> 63.3%) and shifting up is neutral (-40 -> 76.7%, same 11 bad rows). Bucketing the held-out rows by vertical position gives a monotone gradient - 0%, 9%, 0%, 12%, 46%, 75% - so the 76.7% is really 'the top four rows are near-perfect and the bottom two collapse'. The failures are degenerate repeated coordinates around (1125,720), not small offsets. Per the stop rule this is recorded as a genuine model limit of vertical depth, and framing experiments stop. Actionable options: fewer rows or larger pitch, more bottom-margin samples in training, or accept it and write it into the boundary",
-  "m56_layout_prior": "the bottom-row collapse is a layout-prior effect, not depth: the 12-label model on its own 4x3 eval set is 144/144 with a 1px median, so Florence's loc tokens are fine with three rows. In the 30-label training data the bottom row's normalised y spans 0.69-0.90 (width 0.21) while the other rows span 0.09-0.18, and that bottom row is exactly where 46-75% of the misses sit. Shifting the crop so the content moves up made it worse (6 -> 8 bad rows in that row), which is the opposite of what an 'edge of frame' effect predicts and the signature of departing from a learned ny prior. Fix is capture-side: give the 30-label crop extra bottom margin or fewer rows, so all rows have a tight ny band"
+  "m56_layout_prior": "the bottom-row collapse is a layout-prior effect, not depth: the 12-label model on its own 4x3 eval set is 144/144 with a 1px median, so Florence's loc tokens are fine with three rows. In the 30-label training data the bottom row's normalised y spans 0.69-0.90 (width 0.21) while the other rows span 0.09-0.18, and that bottom row is exactly where 46-75% of the misses sit. Shifting the crop so the content moves up made it worse (6 -> 8 bad rows in that row), which is the opposite of what an 'edge of frame' effect predicts and the signature of departing from a learned ny prior. Fix is capture-side: give the 30-label crop extra bottom margin or fewer rows, so all rows have a tight ny band",
+  "m57_ny_curve": "the driver is ny - the target's normalised vertical position inside the crop - and it holds under all three framings: failure is 0-8% below 0.6, 11-38% at 0.6-0.75, and 67-89% above 0.85. That corrects M56's prior-spread story: the +40 framing was worse simply because it pushed more targets into the high-ny zone (rows above 0.75 went 6 -> 9), not because of a learned prior. Mechanically this fits the decoder collapsing to a repeated loc-token sequence near the frame bottom - the bad rows all predict around (1125,720), the crop's lower-right corner - and it explains why 4x3 is 144/144: it never reaches ny 0.8. Actionable spec: capture with all targets at ny <= 0.75 (taller crop or fewer rows), expected to move the line from 78% to about 90%"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
