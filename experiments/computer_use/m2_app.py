@@ -59,6 +59,9 @@ if LABELSET == "third20":
               "Sort", "Reverse", "Expand", "Collapse", "Centre", "Rotate",
               "Align", "Distribute", "Snap", "Offset", "Mirror", "Trim",
               "Split", "Join"]
+if LABELSET == "fresh12":
+    LABELS = ["Bracket", "Cascade", "Dither", "Ember", "Fathom", "Gauge",
+              "Hatch", "Ingot", "Jettison", "Kernel", "Lathe", "Mantle"]
 if LABELSET == "second12":
     LABELS = ["Attach", "Detach", "Lock", "Unlock", "Pin", "Unpin",
               "Sort", "Reverse", "Expand", "Collapse", "Centre", "Rotate"]

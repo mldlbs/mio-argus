@@ -224,6 +224,8 @@ class SlowArm:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", choices=["florence", "qwen3vl"], required=True)
+    ap.add_argument("--app-palette", default="", choices=["", "dark", "light"],
+                    help="m2b only: dark or light shell, to separate program from value range")
     ap.add_argument("--app-script", default="m2", choices=["m2", "m2b"],
                     help="which synthetic program to drive (m2b = second program, canvas-drawn targets)")
     ap.add_argument("--app-seq-repeat", type=int, default=0,
@@ -290,6 +292,8 @@ def main():
             app_extra += ["--seq-repeat"]
         if args.app_grid:
             app_extra += ["--grid", args.app_grid]
+        if getattr(args, "app_palette", ""):
+            app_extra += ["--palette", args.app_palette]
         if args.app_widgets:
             app_extra += ["--widgets", args.app_widgets]
         if args.app_skin:

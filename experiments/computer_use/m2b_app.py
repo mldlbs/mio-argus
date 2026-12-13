@@ -52,6 +52,9 @@ if "--labelset" in sys.argv:
 if LABELSET == "confusable":
     LABELS = ["Copy", "Copy All", "Copy Path", "Paste", "Paste Special", "Paste Link",
               "Save", "Save As", "Save All", "Open", "Open Recent", "Open Folder"]
+if LABELSET == "fresh12":
+    LABELS = ["Bracket", "Cascade", "Dither", "Ember", "Fathom", "Gauge",
+              "Hatch", "Ingot", "Jettison", "Kernel", "Lathe", "Mantle"]
 if LABELSET == "second12":
     LABELS = ["Attach", "Detach", "Lock", "Unlock", "Pin", "Unpin",
               "Sort", "Reverse", "Expand", "Collapse", "Centre", "Rotate"]
@@ -66,14 +69,30 @@ if "--font" in sys.argv:
     FONT = int(sys.argv[sys.argv.index("--font") + 1])
 QUIET_HEADER = "--quiet-header" in sys.argv
 
-# palette: dark slate shell, amber chips (deliberately nothing like m2_app's light backgrounds)
-BG = "#1D2228"
-PANEL = "#262D35"
-CHIP = "#323B45"
-CHIP_SEL = "#C9962E"
-FG = "#E8DCC0"
-FG_SEL = "#1D2228"
-ACCENT = "#C9962E"
+# palette: dark slate shell, amber chips (deliberately nothing like m2_app's light backgrounds).
+# --palette light switches to a light shell so that "different program" and "different value range" can be
+# separated: the existing checkpoints only ever saw light UIs.
+PALETTE = "dark"
+if "--palette" in sys.argv:
+    PALETTE = sys.argv[sys.argv.index("--palette") + 1]
+if PALETTE == "light":
+    BG = "#F2F5F9"
+    PANEL = "#FFFFFF"
+    CHIP = "#DDE5EF"
+    CHIP_SEL = "#2F6FB3"
+    FG = "#1B2430"
+    FG_SEL = "#FFFFFF"
+    ACCENT = "#2F6FB3"
+    FRAME = "#B9C4D2"
+else:
+    BG = "#1D2228"
+    PANEL = "#262D35"
+    CHIP = "#323B45"
+    CHIP_SEL = "#C9962E"
+    FG = "#E8DCC0"
+    FG_SEL = "#1D2228"
+    ACCENT = "#C9962E"
+    FRAME = "#3C4650"
 
 BUTTONS = {}
 TARGET = []
@@ -121,7 +140,7 @@ def main():
     canvas.pack()
 
     # thin inner frame - part of the program's look, and a cue that the panel is the work area
-    canvas.create_rectangle(6, 6, 974, 434, outline="#3C4650", width=1)
+    canvas.create_rectangle(6, 6, 974, 434, outline=FRAME, width=1)
 
     if GRID:
         _c, _r = GRID.lower().split("x")
@@ -143,7 +162,7 @@ def main():
         for label, rect, text in items:
             sel = label in CLICKS or (not SEQ and LAST[0] == label)
             canvas.itemconfigure(rect, fill=CHIP_SEL if sel else CHIP,
-                                 outline=ACCENT if sel else "#3C4650")
+                                 outline=ACCENT if sel else FRAME)
             canvas.itemconfigure(text, fill=FG_SEL if sel else FG)
 
     def on_click_for(label):
@@ -176,7 +195,7 @@ def main():
         w, h = cw - 70, 44
         x = x0 + inset + 30 + rng.randint(0, 40)
         y = y0 + ch // 2 - h // 2 + rng.randint(-6, 6)
-        rect = canvas.create_rectangle(x, y, x + w, y + h, fill=CHIP, outline="#3C4650", width=1)
+        rect = canvas.create_rectangle(x, y, x + w, y + h, fill=CHIP, outline=FRAME, width=1)
         canvas.create_rectangle(x, y, x + 4, y + h, fill=ACCENT, outline=ACCENT)   # left accent bar
         text = canvas.create_text(x + w // 2 + 2, y + h // 2, text=lab, fill=FG,
                                   font=("Consolas", FONT))
