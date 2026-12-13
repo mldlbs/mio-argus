@@ -1,7 +1,7 @@
 # 读者地图：从哪看、怎么复现、什么**不**主张
 
 > 日期：2026-12-12　用途：一页入口。每条主张给"命令 / 结果文件"，每个"不主张"给原因。
-> 全量证据在 `CLAIMS_v2.md`（C1–C16）；状态三分在 `PROJECT_STATUS.md`；时间线在 `ROADMAP.md`。
+> 全量证据在 `CLAIMS_v2.md`（C1–C16（含 M45 的 30 标签更正））；状态三分在 `PROJECT_STATUS.md`；时间线在 `ROADMAP.md`。
 
 > **12-12 收尾**：`CLOSING_REPORT_1212.md`（建了什么 / 量到什么 / 证伪 8 条 / 撤回 3 条）
 > **12-13 收尾**：`CLOSING_REPORT_1213.md`（应用格 1→5、步数补全为 20 个不同目标、成本 1/35→1/90、三处仪器/口径修复）
@@ -13,7 +13,7 @@
 | 结论 | 数字 | 怎么复现 |
 |---|---|---|
 | **12 标签受控界面：10⁸ 全离线、0.5 s/步** | H=6 两批合计 **21/24 = 88%**（步级 98%） | `m3e_online.py --ckpt artifacts/computer_use_inloop/florence_tk_hard_jitter/final.pth --crop 120,120,1000,520 --horizon 6 --labelset confusable` → `M15_DEMO.md` |
-| **30 标签：能力带可引用、均值稳** | 离线 **76.8% ± 1.0**（三种子 × n=360，极差 1.9pt） | `finetune_florence_tk.py --mode eval --dataset eval30 --crop 161,227,1072,508 --crop-follow --eval-ckpt <ckpt>` → `M8_RESULTS.md` |
+| **30 标签：留出能过、eval30 不行** | 留出（2 布局，**n=60**）**76.7%**；**eval30（12 布局，n=360）只有 40.6%** | `finetune_florence_tk.py --mode eval --dataset eval30 --crop 161,227,1072,508 --crop-follow --eval-ckpt <ckpt>` → `M8_RESULTS.md` |
 | **交叉点由"每步准确率"决定** | H=1 **+8pt 小模型** / H=2 平 / H=4 **−9pt**；整任务 ≈ 每步^H | `M13_RESULTS.md`、`M14_RESULTS.md`（n=36 与 n=24） |
 | **零样本跨程序：同一 232M ckpt 用在四个从未训练的程序上** | **24/24、24/24、24/24、23/24** | `M28B_RESULTS.md`、`M29_RESULTS.md`、`M30_RESULTS.md`、`M32_RESULTS.md` |
 
