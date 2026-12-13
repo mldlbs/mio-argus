@@ -87,7 +87,7 @@ def start_app(seed, horizon, labelset, pos="120,120", app_extra=None):
     return proc, st, origin
 
 
-def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False, res=0):
+def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False, res=0, ntok=24):
     """crop_box: optional 1-element list; when set, the current crop is read from it per call
     (used by --crop-follow, where each trial's window sits at a slightly different origin).
     route=True returns (x, y, mean_logprob) instead of (x, y, None)."""
@@ -120,7 +120,7 @@ def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False, res=0):
                 if route:
                     out = model.generate(input_ids=inputs["input_ids"],
                                          pixel_values=inputs["pixel_values"],
-                                         max_new_tokens=24, num_beams=1, do_sample=False,
+                                         max_new_tokens=ntok, num_beams=1, do_sample=False,
                                          output_scores=True, return_dict_in_generate=True)
                     txt = proc.batch_decode(out.sequences, skip_special_tokens=False)[0]
                     scores = torch.stack(out.scores).float()
@@ -130,7 +130,7 @@ def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False, res=0):
                 else:
                     gen = model.generate(input_ids=inputs["input_ids"],
                                          pixel_values=inputs["pixel_values"],
-                                         max_new_tokens=24, num_beams=3, do_sample=False)
+                                         max_new_tokens=ntok, num_beams=3, do_sample=False)
                     txt = proc.batch_decode(gen, skip_special_tokens=False)[0]
             b = first_box(txt)
             if b is None:
@@ -245,6 +245,8 @@ def main():
     ap.add_argument("--trials", type=int, default=6)
     ap.add_argument("--seed", type=int, default=100, help="base seed; trial i uses seed+i")
     ap.add_argument("--labelset", default="confusable")
+    ap.add_argument("--max-new-tokens", type=int, default=24,
+                    help="florence arm: generation budget (a box needs ~8; 24 is the default)")
     ap.add_argument("--res", type=int, default=0,
                     help="florence arm: processor input square size (0 = model default 768)")
     ap.add_argument("--side", type=int, default=0)
@@ -291,7 +293,8 @@ def main():
     else:
         brain = make_brain(args.arm, args.ckpt, args.side,
                            None if follow is not None else crop, follow,
-                           route=(args.policy in ("hybrid", "fast1")), res=getattr(args, "res", 0))
+                           route=(args.policy in ("hybrid", "fast1")), res=getattr(args, "res", 0),
+                           ntok=getattr(args, "max_new_tokens", 24))
         if args.policy == "hybrid":
             slow = SlowArm(args.slow_python, args.side)
 
