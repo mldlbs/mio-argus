@@ -408,6 +408,7 @@ def evaluate(model, proc, val, limit=0, verbose=False):
     from PIL import Image
     model.eval()
     errs = []
+    per_shot = {}
     rows = val[:limit] if limit else val
     for r in rows:
         img, off_x, off_y = crop_image(r)
@@ -424,6 +425,7 @@ def evaluate(model, proc, val, limit=0, verbose=False):
         b = first_box(txt)       # 取前 4 个 loc token（重复生成会被 post_process 误判为多边形）
         if b is None:
             errs.append(9.9)
+            per_shot.setdefault(str(r.get("screenshot", "?")), []).append(9.9)
             continue
         sw, sh = r["screen"]
         active = crop_box_for(r)
@@ -434,10 +436,13 @@ def evaluate(model, proc, val, limit=0, verbose=False):
             cx = (b[0] + b[2]) / 2 / BIN * sw
             cy = (b[1] + b[3]) / 2 / BIN * sh
         tx, ty = r["params"]["x"], r["params"]["y"]
-        errs.append(float(np.hypot(cx / sw - tx / sw, cy / sh - ty / sh)))
+        _e = float(np.hypot(cx / sw - tx / sw, cy / sh - ty / sh))
+        errs.append(_e)
+        per_shot.setdefault(str(r.get("screenshot", "?")), []).append(_e)
     e = np.array(errs)
     CROP_JITTER = saved_jitter
     model.train()
+    evaluate.last_per_shot = per_shot
     return float((e <= 0.01).mean()), float(np.median(e) * 2560)
 
 
@@ -454,6 +459,12 @@ def mode_eval(args):
     model.to("cuda")
     hit, med = evaluate(model, proc, val)
     print(f"[eval] held-out n={len(val)} hit@26px={hit:.3f} median={med:.0f}px")
+    _ps = getattr(evaluate, "last_per_shot", {})
+    if _ps:
+        _per = {k: (sum(1 for e in v if e <= 0.01) / len(v), len(v)) for k, v in _ps.items()}
+        _hits = sorted(h for h, _ in _per.values())
+        print(f"[eval] per-shot layouts={len(_per)} best={max(_hits):.2f} worst={min(_hits):.2f} "
+              f"median={_hits[len(_hits)//2]:.2f}", flush=True)
     print("[ref] zero-shot 0/12 | 220M trained 0/12 | UGround-2B 12/12 | Qwen3-VL-8B 11/12")
     out = Path(args.out) if args.out else RESULT
     out.write_text(json.dumps({"arm": MODEL, "n": len(val),
