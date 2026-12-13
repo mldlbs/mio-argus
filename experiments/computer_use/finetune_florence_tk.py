@@ -114,6 +114,10 @@ DATASETS = {
                     ROOT / "results/computer_use/diag_live14_splits.json", None,
                     ROOT / "artifacts/computer_use_inloop/florence_diag_live14",
                     ROOT / "results/computer_use/diag_live14_eval.json"),
+    "eval_distinct_j60": (ROOT / "artifacts/computer_use_inloop/eval_distinct/demo_j60.json",
+                         ROOT / "results/computer_use/eval_distinct_splits.json", None,
+                         ROOT / "artifacts/computer_use_inloop/florence_eval_distinct_j60",
+                         ROOT / "results/computer_use/eval_distinct_j60_eval.json"),
     "eval_distinct": (ROOT / "artifacts/computer_use_inloop/eval_distinct/demo.json",
                      ROOT / "results/computer_use/eval_distinct_splits.json", None,
                      ROOT / "artifacts/computer_use_inloop/florence_eval_distinct",
@@ -413,6 +417,7 @@ def evaluate(model, proc, val, limit=0, verbose=False):
     model.eval()
     errs = []
     per_shot = {}
+    per_row = []
     rows = val[:limit] if limit else val
     for r in rows:
         img, off_x, off_y = crop_image(r)
@@ -430,6 +435,7 @@ def evaluate(model, proc, val, limit=0, verbose=False):
         if b is None:
             errs.append(9.9)
             per_shot.setdefault(str(r.get("screenshot", "?")), []).append(9.9)
+            per_row.append([r.get("id"), None, None, r["params"]["x"], r["params"]["y"]])
             continue
         sw, sh = r["screen"]
         active = crop_box_for(r)
@@ -443,10 +449,12 @@ def evaluate(model, proc, val, limit=0, verbose=False):
         _e = float(np.hypot(cx / sw - tx / sw, cy / sh - ty / sh))
         errs.append(_e)
         per_shot.setdefault(str(r.get("screenshot", "?")), []).append(_e)
+        per_row.append([r.get("id"), round(cx, 1), round(cy, 1), tx, ty])
     e = np.array(errs)
     CROP_JITTER = saved_jitter
     model.train()
     evaluate.last_per_shot = per_shot
+    evaluate.last_rows = per_row
     return float((e <= 0.01).mean()), float(np.median(e) * 2560)
 
 
@@ -461,7 +469,7 @@ def mode_eval(args):
         model.load_state_dict(torch.load(ckpt, map_location="cpu"), strict=False)
         print(f"[eval] loaded {ckpt.name}")
     model.to("cuda")
-    hit, med = evaluate(model, proc, val)
+    hit, med = evaluate(model, proc, val, verbose=bool(getattr(args, "verbose", 0)))
     print(f"[eval] held-out n={len(val)} hit@26px={hit:.3f} median={med:.0f}px")
     _ps = getattr(evaluate, "last_per_shot", {})
     if _ps:
@@ -473,6 +481,9 @@ def mode_eval(args):
     out = Path(args.out) if args.out else RESULT
     out.write_text(json.dumps({"arm": MODEL, "n": len(val),
                                "hit_rate": hit, "median_px": med,
+                               "per_shot": {k: [round(sum(1 for e in v if e <= 0.01) / len(v), 3), len(v)]
+                                            for k, v in getattr(evaluate, "last_per_shot", {}).items()},
+                               "rows": getattr(evaluate, "last_rows", []),
                                "ckpt": str(ckpt) if ckpt.exists() else None},
                               ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"[out] {out}")
@@ -492,6 +503,7 @@ def main():
     ap.add_argument("--epochs", type=int, default=20)
     ap.add_argument("--lr", type=float, default=1e-5)
     ap.add_argument("--accum", type=int, default=2)
+    ap.add_argument("--verbose", type=int, default=0)
     ap.add_argument("--dtype", default="float32")
     ap.add_argument("--optim", default="adamw", choices=["adamw", "adamw8bit"],
                     help="0.77B 全量微调在 fp32 AdamW 下需 14.3GB，必须用 8-bit 状态")

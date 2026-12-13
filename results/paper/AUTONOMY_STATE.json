@@ -1,20 +1,19 @@
 {
- "version": 275,
- "updated": "2026-12-13T23:40:28",
- "last_run": "2026-12-13T23:40:28",
+ "version": 277,
+ "updated": "2026-12-14T00:32:35",
+ "last_run": "2026-12-14T00:32:35",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M47-distinct30-eval-set",
-  "what": "Decide whether to spend one capture on 12 distinct30 eval layouts so the 30-label band gets a proper n=360 reading, or to leave it at n=60 and stop citing it as a band",
-  "moves": "restores or retires a capability band - the last piece of debt in the claims layer",
-  "expected_delta": "with 360 clicks the band gets a CI of about +/-4pt instead of +/-11pt, which is what makes it citable",
-  "stop_rule": "if the collection budget is better spent elsewhere, retire the band to 'n=60 only' and move on",
-  "why": "it is the only remaining metric whose sample size does not support its use in claims",
-  "cost": "1 collection (12 layouts x 30) + 1 eval; no training",
-  "ready": "prereg + dataset entry + collector rehearsal done; capture starts after 00:00"
+  "id": "M48-crop-origin",
+  "what": "Find why offline crop-follow puts predictions 31px left on the new captures: compare a tk_distinct training screenshot against an eval_distinct one, both with their rect-union origins, and check whether the collector reads buttons before the screenshot",
+  "moves": "unblocks the n=360 reading of the 30-label band (no capture needed)",
+  "expected_delta": "if the training images show ~0 offset and the new ones ~31px, the rect read and the screenshot are out of sync at capture time",
+  "stop_rule": "if two hypotheses are ruled out without finding it, record the convention as unexplained and keep the band at n=60",
+  "why": "it is the only thing standing between the claims layer and a properly sized 30-label band",
+  "cost": "analysis only, 0 capture"
  },
  "attempts": [
   {
@@ -1441,6 +1440,11 @@
    "date": "2026-12-13",
    "action": "Prepare the distinct30 eval set (registry entry + collector rehearsal)",
    "result": "eval_distinct registered; rehearsal wrote 30 rows in eval30 format"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Capture distinct30's 12-layout eval set and evaluate it",
+   "result": "360 rows built; offline 14.4% with a constant -31px bias while the same checkpoint hits 2/3 online, so the offline crop-origin convention is the problem and the band stays at n=60"
   }
  ],
  "blockers": [
@@ -1459,9 +1463,9 @@
   "Comparing two numbers now requires checking set, vocabulary, protocol and n first - today this chain produced three errors: missed poll overhead (M34), mean-vs-steady (M41), and cross-vocabulary mistaken for a capability band (M45)"
  ],
  "budget": {
-  "date": "2026-12-13",
-  "train_runs_today": 2,
-  "train_minutes_today": 19.7,
+  "date": "2026-12-14",
+  "train_runs_today": 0,
+  "train_minutes_today": 0,
   "train_minutes_cap": 300,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 2,
@@ -1761,7 +1765,8 @@
   "m45_band_corrected": "re-training the 30-label line settled it: the weights are rebuilt, and the 76.8% band turns out to be the trainer's internal held-out (2 layouts, n=60), not eval30 (12 layouts, n=360). Same recipe, same data: n=60 gives 76.7% (median 4px) while eval30 gives 40.6% (median 192px, student.pth) and 38.6% (final.pth). So the old claim is withdrawn and replaced by both numbers with their n. The 12-vs-30 gap is therefore ~50-60pt on eval30, not 15-23pt. M8's methodological point (epoch choice matters more than seed) is unaffected. Only one seed was run, per the stop rule",
   "m46_ready": "debounce cycle: M46_PREREG written and the per-layout reporting is implemented in evaluate() (each screenshot's hit rate is collected and mode_eval prints layouts/best/worst/median). The question it settles is whether M45's 36-point gap between n=60 (2 layouts) and n=360 (12 layouts) is layout overfitting (then more layouts is the fix and the 30-label route stays) or genuine label difficulty (then ~40% is that route's ceiling). Criterion: a best-worst spread >=0.5 with best >=0.6 means overfitting. The evaluation itself waits for the next cycle",
   "m46_vocab_mismatch": "M46 both answered and overturned M45. Per-layout spread was 0.30-0.43 across all 12 layouts (range 0.13), so layout overfitting is ruled out. But the decisive finding is that eval30 uses the WIDE vocabulary (Copy/Copy All/Copy Path) while tk_distinct trains on distinct30 (Accept/Browse/Cancel): they share only 3 words (New/Open/Save). So the 40.6% was cross-vocabulary transfer, not the 30-label band, and M45's withdrawal of 76.8% was itself wrong - 76.8% (n=60, same vocabulary) reproduces at 76.7% and is legitimate. Correct statement: 30-label same-vocabulary held-out is 76.7% (2 layouts, n=60); eval30 cannot serve as that line's eval set. An n=360 reading would need one capture of 12 distinct30 layouts",
-  "m47_ready": "M47 is ready for the 12-14 collection budget: a 360-row distinct30 eval set (12 layouts, seeds 600-611), which is the only way to turn the 30-label figure from n=60 (+/-11pt, 2 layouts) into a citable n=360 band. The collector rehearsal wrote 30 rows with rect 120x48 and screen 2560x1440 in the same format as eval30, and eval_distinct is registered in DATASETS so capture and eval are each one command. Criterion: 65-85% keeps the band, under 55% means the n=60 number was two easy layouts and the band gets retired"
+  "m47_ready": "M47 is ready for the 12-14 collection budget: a 360-row distinct30 eval set (12 layouts, seeds 600-611), which is the only way to turn the 30-label figure from n=60 (+/-11pt, 2 layouts) into a citable n=360 band. The collector rehearsal wrote 30 rows with rect 120x48 and screen 2560x1440 in the same format as eval30, and eval_distinct is registered in DATASETS so capture and eval are each one command. Criterion: 65-85% keeps the band, under 55% means the n=60 number was two easy layouts and the band gets retired",
+  "m47_inconclusive": "the distinct30 eval set is built (360 rows, 12 layouts, screenshots in-repo, meta.task tagged) but the offline reading is unusable: 14.4% with a constant dx of -31px (dy -1px) in both the --jitter 30 and default-jitter captures, spread over all 12 layouts. The decisive check is that the same checkpoint clicks correctly ONLINE on the same program (2/3 trials), so localisation is fine and the fault is in the offline screenshot-to-crop-origin convention. The band therefore stays at n=60 (76.7%) and nothing is downgraded or upgraded on this evidence. Collection budget is now 2/2 for 12-14"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
