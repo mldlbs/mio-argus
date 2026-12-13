@@ -220,6 +220,8 @@ class SlowArm:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", choices=["florence", "qwen3vl"], required=True)
+    ap.add_argument("--app-seq-repeat", type=int, default=0,
+                help="allow horizon > label count by sampling consecutive permutations")
     ap.add_argument("--horizon", type=int, required=True)
     ap.add_argument("--trials", type=int, default=6)
     ap.add_argument("--seed", type=int, default=100, help="base seed; trial i uses seed+i")
@@ -277,6 +279,8 @@ def main():
     for t in range(args.trials):
         seed = args.seed + t
         app_extra = []
+        if getattr(args, "app_seq_repeat", 0):
+            app_extra += ["--seq-repeat"]
         if args.app_grid:
             app_extra += ["--grid", args.app_grid]
         if args.app_widgets:

@@ -19,8 +19,11 @@ SEED = 0
 if "--seed" in sys.argv:
     SEED = int(sys.argv[sys.argv.index("--seed") + 1])
 SEQ = 0
+SEQ_REPEAT = 0
 if "--seq" in sys.argv:
     SEQ = int(sys.argv[sys.argv.index("--seq") + 1])
+if "--seq-repeat" in sys.argv:
+    SEQ_REPEAT = 1
 POS = "120,120"
 if "--pos" in sys.argv:
     POS = sys.argv[sys.argv.index("--pos") + 1]
@@ -123,7 +126,18 @@ def main():
         root.geometry(f"1000x520+{px}+{py}")
     root.attributes("-topmost", True)
     if SEQ:
-        TARGET = rng.sample(LABELS, min(SEQ, len(LABELS)))
+        if SEQ_REPEAT and SEQ > len(LABELS):
+            # consecutive permutations: every block of len(LABELS) steps uses each label once,
+            # so 20 steps over 12 labels = one full pass + 8 of the next pass
+            TARGET = []
+            while len(TARGET) < SEQ:
+                block = rng.sample(LABELS, len(LABELS))
+                if TARGET and block[0] == TARGET[-1]:
+                    block = block[1:] + block[:1]
+                TARGET.extend(block)
+            TARGET = TARGET[:SEQ]
+        else:
+            TARGET = rng.sample(LABELS, min(SEQ, len(LABELS)))
     write(None)
 
     header = ("Task: click " + " → ".join(TARGET)) if (SEQ and not QUIET_HEADER) else \
