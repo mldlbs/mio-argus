@@ -51,6 +51,12 @@
 修法：`place()` 前夹取抖动（`m2_app` 已改），验证跨度应为 **395–400 px**。
 **任何新布局都要先量"按钮跨度 vs 画布尺寸"。**
 
+```
+python experiments/computer_use/check_widget_span.py --grid 6x5 --labelset distinct30 --font 9 --jitter 30   # 期望 VERDICT: PASS
+```
+
+它同时检查**越界**与**重叠**：6×5 实测 span_y=400、重叠 0（PASS）；10×3 实测 span_x=999、重叠 154 对（FAIL）。采集前必须先跑它。
+
 ## 2. 延迟测量的三个坑
 
 | 坑 | 表现 | 正确做法 |

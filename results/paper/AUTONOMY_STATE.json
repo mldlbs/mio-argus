@@ -1,7 +1,7 @@
 {
- "version": 290,
- "updated": "2026-12-14T07:08:23",
- "last_run": "2026-12-14T07:08:23",
+ "version": 291,
+ "updated": "2026-12-14T07:09:40",
+ "last_run": "2026-12-14T07:09:40",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
@@ -13,7 +13,8 @@
   "expected_delta": "if clipping was the cause, the previously failing bottom row should behave like the others and the offline figure should move well above 78%",
   "stop_rule": "if the recapture still shows a bottom-row outlier, clipping was only part of it and the band is retired at whatever it measures",
   "why": "every 30-label number in the claims currently rests on data with a known defect",
-  "cost": "1 capture + 1 training (~30 min) + 2 evals"
+  "cost": "1 capture + 1 training (~30 min) + 2 evals",
+  "ready": "gate written and verified (6x5 PASS, 10x3 FAIL); capture waits for 12-15 budget"
  },
  "attempts": [
   {
@@ -1510,6 +1511,11 @@
    "date": "2026-12-14",
    "action": "Retrain with a larger crop to test the ny curve, then chase the residual bottom-row failures",
    "result": "78.3% and failures unchanged -> root cause is the last row being clipped by the 440px canvas; fixed by clamping jitter, verified 395-400px spans"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Write a pre-capture geometry gate (debounce cycle)",
+   "result": "check_widget_span.py: 6x5 PASS (span 400, 0 overlaps), 10x3 FAIL (span 999, 154 overlaps)"
   }
  ],
  "blockers": [
@@ -1845,7 +1851,8 @@
   "m56_layout_prior": "the bottom-row collapse is a layout-prior effect, not depth: the 12-label model on its own 4x3 eval set is 144/144 with a 1px median, so Florence's loc tokens are fine with three rows. In the 30-label training data the bottom row's normalised y spans 0.69-0.90 (width 0.21) while the other rows span 0.09-0.18, and that bottom row is exactly where 46-75% of the misses sit. Shifting the crop so the content moves up made it worse (6 -> 8 bad rows in that row), which is the opposite of what an 'edge of frame' effect predicts and the signature of departing from a learned ny prior. Fix is capture-side: give the 30-label crop extra bottom margin or fewer rows, so all rows have a tight ny band",
   "m57_ny_curve": "the driver is ny - the target's normalised vertical position inside the crop - and it holds under all three framings: failure is 0-8% below 0.6, 11-38% at 0.6-0.75, and 67-89% above 0.85. That corrects M56's prior-spread story: the +40 framing was worse simply because it pushed more targets into the high-ny zone (rows above 0.75 went 6 -> 9), not because of a learned prior. Mechanically this fits the decoder collapsing to a repeated loc-token sequence near the frame bottom - the bad rows all predict around (1125,720), the crop's lower-right corner - and it explains why 4x3 is 144/144: it never reaches ny 0.8. Actionable spec: capture with all targets at ny <= 0.75 (taller crop or fewer rows), expected to move the line from 78% to about 90%",
   "m58_10x3_invalid": "the 3-row shortcut does not work as hoped: 10x3 scores 83% but the geometry check shows adjacent buttons overlapping by up to 47px (min column gap 73-83px against a ~120px button), which is the same invalidity as the old 2x6 case, so that number is discarded per the prereg's own risk clause. The arithmetic then pins the crop: the 6x5 grid spans 424px vertically, so with a 508px crop it can never satisfy ny<=0.75; a 1400x680 crop (grid = 62% of height) shifted down ~46px gives ny 0.13-0.75. Tomorrow's capture therefore uses the larger crop rather than a squeezed layout",
-  "m59_root_cause_clipping": "retraining on the same rows with a 1072x620 crop and dy 62 (all targets at ny 0.069-0.731) gave 78.3% and left the failures at the highest-ny band, 11 of 11 - so the ny threshold does not extrapolate. Chasing that found the real defect: the canvas is 980x440, place() uses y = y0+40+jy with jy up to 60 and the last row at y0=352, so 452 > 440 and the last row is clipped. Measured rect spans in tk_distinct are 423-448px against a 440px canvas. A clipped widget is a different visual target, which is why that row failed at 46-100%. Fixed by clamping the jitter before place(); six seeds now span 395-400px. Both earlier explanations (M56 prior, M57 ny threshold) are withdrawn - they were chasing this artefact"
+  "m59_root_cause_clipping": "retraining on the same rows with a 1072x620 crop and dy 62 (all targets at ny 0.069-0.731) gave 78.3% and left the failures at the highest-ny band, 11 of 11 - so the ny threshold does not extrapolate. Chasing that found the real defect: the canvas is 980x440, place() uses y = y0+40+jy with jy up to 60 and the last row at y0=352, so 452 > 440 and the last row is clipped. Measured rect spans in tk_distinct are 423-448px against a 440px canvas. A clipped widget is a different visual target, which is why that row failed at 46-100%. Fixed by clamping the jitter before place(); six seeds now span 395-400px. Both earlier explanations (M56 prior, M57 ny threshold) are withdrawn - they were chasing this artefact",
+  "m60_gate": "debounce cycle: wrote experiments/computer_use/check_widget_span.py, a pre-capture gate that launches the app across seeds and fails if any widget leaves the 980x440 canvas or if two boxes overlap. It reproduces both defects we hit the hard way: 6x5 with jitter 30 passes (span_y 400, zero overlaps) while 10x3 fails (span_x 999, 154 overlapping pairs). It is now referenced from the conventions and should run before any capture, which makes tomorrow's re-capture safe from the two ways this week's data went wrong"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
