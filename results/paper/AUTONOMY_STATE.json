@@ -1,18 +1,18 @@
 {
- "version": 250,
- "updated": "2026-12-13T10:16:27",
- "last_run": "2026-12-13T10:16:27",
+ "version": 251,
+ "updated": "2026-12-13T10:45:06",
+ "last_run": "2026-12-13T10:45:06",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M30-app4-document",
-  "what": "Fourth program with a document-style layout where targets are inside flowing text (paragraph lines, a table row, a breadcrumb) rather than panel rows, then zero-shot test",
-  "moves": "apps 3 -> 4 (strict) if flowing-text targets also work",
-  "expected_delta": "if hits stay >=83% when targets are inline in text at varying x, the access condition loses 'row pitch' and keeps only 'legible + clickable'",
-  "stop_rule": "if inline targets drop below 60%, split the condition: panel rows vs flowing text",
-  "why": "every program so far puts targets in rows of a panel; inline text is the last structural difference that matters for real apps",
+  "id": "M31-clutter",
+  "what": "Fifth program whose targets sit among distractors: background icons, grid lines, and non-target words with the same shape, plus one block at 10pt - zero-shot test at n=24",
+  "moves": "apps 4 -> 5 (strict) only if it stays >=83% under interference",
+  "expected_delta": "if it holds, the condition keeps 'legible + non-overlapping' and gains 'no dense look-alike clutter'; if it drops to 60-83%, record clutter as the first real degradation",
+  "stop_rule": "if <60%, that is the boundary that matters for real UIs; record it and stop adding programs",
+  "why": "four clean programs are all at 100%, so the informative next step is interference, not another clean layout",
   "cost": "code this cycle, evaluation only (~3 min)"
  },
  "attempts": [
@@ -1315,6 +1315,11 @@
    "date": "2026-12-13",
    "action": "Zero-shot test on a non-grid third program (toolbar/tree/details/status) + fix the truth convention",
    "result": "24/24 = 100% overall and per region; apps 2 -> 3; truth now reports the text centre instead of the click-rect centre"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "Zero-shot test on a document-style fourth program (inline targets in sentences, breadcrumb, table)",
+   "result": "24/24 = 100%, all blocks perfect; apps 3 -> 4; flagged the ceiling effect"
   }
  ],
  "blockers": [
@@ -1609,7 +1614,8 @@
   "m27_steps20": "the M24 cap was a property of the task generator, not the model: rng.sample without replacement limited horizon to the label count. Added --seq-repeat (consecutive permutations, no adjacent repeats) and measured H=20 on the same checkpoint with zero capture/training: 23/24 = 96% trials, 463/464 = 99.8% steps. max_steps_at_80 12 -> 20. Caveat recorded: 12 distinct labels, so this is '20 steps' not '20 distinct targets'. Also recorded that per-step latency rose 361 -> 482 ms with the cause not yet isolated",
   "m28_second_program": "wrote the second program (m2b_app) because skins cannot raise the strict apps count: targets are drawn on one Canvas via create_rectangle/create_text with tag_bind hit testing (no widget classes), dark-slate visual language, alternating row insets; same 1000x520 window, same --grid geometry, same state-json protocol so a comparison isolates the program. Verified 12 targets at ~142-146px row pitch. Both runners now take --app-script m2|m2b. A 1-trial plumbing check passed (blocking-instrument, not a result). M28_PREREG written: >=83% at H=1 => apps 1->2 strict; <60% => record a cross-program boundary and stop stacking interfaces",
   "m28b_cross_program": "cross-program transfer holds with zero capture: the checkpoint trained only on m2_app scores 24/24 = 100% on m2b_app (canvas-drawn targets, no widget classes), and 12/12 = 100% on fresh12, a vocabulary that appears in no training set. Median click error 23-24 px. That excludes memorised words, memorised cell indices (mostly), dark/light domain mismatch (both arms 6/6) and widget appearance. apps 1 -> 2 strict. Prereg M28B written before the run; the earlier M28 capture plan is now demoted from 'required' to 'optional: does B-domain data push accuracy higher'",
-  "m29_non_grid": "third program (m2c) is deliberately not a lattice: toolbar strip, indented tree (110px pitch), key/value details panel, status bar (9pt). Zero-shot with the m2_app checkpoint: 24/24 = 100%, and 100% in each of the four regions, dy 0-1px. That removes 'uniform lattice' as an explanation. Also caught a measurement bug: the app reported the invisible click-rect centre as truth while text is left-anchored, so the model looked 60px off while being correct; publish() now reports the text bbox centre and the run was repeated (24/24, dx 3-23)"
+  "m29_non_grid": "third program (m2c) is deliberately not a lattice: toolbar strip, indented tree (110px pitch), key/value details panel, status bar (9pt). Zero-shot with the m2_app checkpoint: 24/24 = 100%, and 100% in each of the four regions, dy 0-1px. That removes 'uniform lattice' as an explanation. Also caught a measurement bug: the app reported the invisible click-rect centre as truth while text is left-anchored, so the model looked 60px off while being correct; publish() now reports the text bbox centre and the run was repeated (24/24, dx 3-23)",
+  "m30_inline_text": "fourth program puts the targets inline in flowing text - two in a sentence, a breadcrumb path, a three-column table row, four in a longer sentence - with no frame, no fill and the same 12pt as the body text. Zero-shot: 24/24 = 100%, all four blocks perfect, dx 5-17px, dy 1-2px. apps 3 -> 4. That drops 'structured row' from the access condition, leaving only legible + non-overlapping + clickable. Also recorded a ceiling warning: four clean programs all at 100% means another clean program is worth ~nothing; the 5th must add clutter, smaller type, adjacent targets or scrolling to be informative"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -1631,9 +1637,9 @@
   "as_of": "2026-12-12",
   "apps": {
    "target": 5,
-   "now": 3,
+   "now": 4,
    "strict": true,
-   "detail": "3 programs: m2_app (native widgets), m2b_app (canvas-drawn), m2c_app (non-grid: toolbar + indented tree + key/value details + status bar). The 2nd and 3rd were never trained: the m2_app checkpoint scores 24/24 = 100% on each, and m2c is 100% in all four visual roles. Still self-authored, so 'across programs' not 'across real software'"
+   "detail": "4 programs: native widgets (m2), canvas-drawn (m2b), non-grid panels (m2c), inline text in paragraphs/breadcrumb/table (m2d). The last three were never trained; each scores 24/24 = 100% zero-shot with the m2_app checkpoint. All self-authored and all clean (no clutter, no scrolling), so the scoreboard is at a ceiling that a 5th clean program cannot move - the next one must add interference"
   },
   "max_steps_at_80": {
    "target": 20,
@@ -1647,8 +1653,8 @@
   },
   "cost_ratio": {
    "target": "1/100",
-   "now": "~1/43-1/55",
-   "detail": "per-step median 361-510 ms vs 20-25 s for the 8B arm, recorded as a range"
+   "now": "~1/38-1/55",
+   "detail": "per-step median 361-545 ms depending on program vs 20-25 s for the 8B arm"
   },
   "offline": {
    "target": true,
