@@ -16,7 +16,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "experiments/computer_use/m2_app.py"
-APP_SCRIPTS = {"m2": APP, "m2b": ROOT / "experiments/computer_use/m2b_app.py"}
+APP_SCRIPTS = {"m2": APP,
+               "m2b": ROOT / "experiments/computer_use/m2b_app.py",
+               "m2c": ROOT / "experiments/computer_use/m2c_app.py"}
 STATE = ROOT / "artifacts/computer_use_inloop/m3e_state.json"
 
 
@@ -226,7 +228,7 @@ def main():
     ap.add_argument("--arm", choices=["florence", "qwen3vl"], required=True)
     ap.add_argument("--app-palette", default="", choices=["", "dark", "light"],
                     help="m2b only: dark or light shell, to separate program from value range")
-    ap.add_argument("--app-script", default="m2", choices=["m2", "m2b"],
+    ap.add_argument("--app-script", default="m2", choices=["m2", "m2b", "m2c"],
                     help="which synthetic program to drive (m2b = second program, canvas-drawn targets)")
     ap.add_argument("--app-seq-repeat", type=int, default=0,
                     help="allow horizon > label count by sampling consecutive permutations")
