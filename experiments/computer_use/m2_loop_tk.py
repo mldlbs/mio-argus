@@ -89,6 +89,8 @@ def main():
     ap.add_argument("--widgets", default="",
                     help="控件类型（M20 的第二应用用 check）")
     ap.add_argument("--grid", default="", help="CxR，覆盖由标签数推出的网格（M19 几何边界用）")
+    ap.add_argument("--jitter", type=int, default=-1,
+                    help="两轴抖动上限 px（-1 = 应用默认；5x4 必须用 30，否则行会重叠）")
     ap.add_argument("--skin", default="grid", help="grid|column（由应用校验）")
     ap.add_argument("--sparse", type=int, default=0,
                     help="只画 N 个按钮（M3-w 的候选数实验；0 = 全部）")
@@ -111,6 +113,8 @@ def main():
         app_cmd += ["--sparse", str(args.sparse)]
     if args.font >= 0:
         app_cmd += ["--font", str(args.font)]
+    if args.jitter >= 0:
+        app_cmd += ["--jitter", str(args.jitter)]
     proc = subprocess.Popen(app_cmd)
     h = find_win()
     if h is None:
