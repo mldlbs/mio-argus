@@ -1,19 +1,19 @@
 {
- "version": 280,
- "updated": "2026-12-14T01:41:35",
- "last_run": "2026-12-14T01:41:35",
+ "version": 281,
+ "updated": "2026-12-14T02:11:08",
+ "last_run": "2026-12-14T02:11:08",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M50-pos-and-order",
-  "what": "On 12-15: capture one layout at pos 120,120 twice (read-then-grab vs grab-then-read) and once at pos 200,200, comparing the resulting rect sets against the image",
+  "id": "M51-recapture-matched",
+  "what": "On 12-15: re-capture the 12 distinct30 layouts with exactly the training flags (including --quiet-header), first verifying via one probe that the rect union matches the probe magnitude, then evaluate",
   "moves": "unblocks the n=360 reading of the 30-label band",
-  "expected_delta": "if all three show the same ~31px offset it is a constant frame offset; if it tracks the window position it is a frame-relative error that can be modelled",
-  "stop_rule": "if three captures cannot settle it, freeze the band at n=60 and stop spending cycles on it",
-  "why": "one minute of measurement decides whether a 360-row band is reachable at all",
-  "cost": "3 single-layout temp captures (~1 min), no dataset rows"
+  "expected_delta": "if the header is the difference, the new capture's rect union will match the probe's and the 31px bias disappears",
+  "stop_rule": "if the recapture still shows a 30px bias, freeze the band at n=60 and stop working on it",
+  "why": "it is the one concrete difference found between a working capture and a broken one",
+  "cost": "1 collection (12 layouts) + 1 eval"
  },
  "attempts": [
   {
@@ -1460,6 +1460,11 @@
    "date": "2026-12-14",
    "action": "Compare training-capture and new-capture error, and shift-test the crop origin",
    "result": "4px vs 31px median error; union centres differ 33.5px; bias is recording-side and likely a constant frame offset tied to window placement"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Five instrument probes on the capture path (order, settle time, window position)",
+   "result": "coordinates stable and window-tracking; capture path differs from a controlled probe by 60px in x0, the only known difference being --quiet-header"
   }
  ],
  "blockers": [
@@ -1784,7 +1789,8 @@
   "m47_inconclusive": "the distinct30 eval set is built (360 rows, 12 layouts, screenshots in-repo, meta.task tagged) but the offline reading is unusable: 14.4% with a constant dx of -31px (dy -1px) in both the --jitter 30 and default-jitter captures, spread over all 12 layouts. The decisive check is that the same checkpoint clicks correctly ONLINE on the same program (2/3 trials), so localisation is fine and the fault is in the offline screenshot-to-crop-origin convention. The band therefore stays at n=60 (76.7%) and nothing is downgraded or upgraded on this evidence. Collection budget is now 2/2 for 12-14",
   "m48_ready": "debounce cycle spent narrowing the -31px question without spending capture budget. Ruled out by pure data checks: the union-centre origin maths is self-consistent (recomputed 110/112/108/116 matches the logged 108-119), params equal the rect centre in all 360 rows, and a second capture with the app's default jitter reproduces the same -31.3px. With online at 2/3 the remaining explanations are (A) screenshot and button coordinates out of sync at capture time, or (B) a learned offset convention. Added --crop-shift dx,dy and prereg'd the separating test: shifting the crop origin by +31px should lift 14% to >=60% if A holds",
   "m48_recording_side": "the separating test is conclusive about the side of the error: shifting the crop origin by +31px leaves the median error at 31.2px (hits 14.4% -> 18.1%), which is exactly what happens when the model keeps clicking the button it sees - so the mismatch is between image content and the recorded coordinates, not in the model. Mechanism still unresolved: a column-variance scan of the screenshot shows the only strong edge at rect.x+10, which does not explain 31px, and separating 'window moved between read and grab' from 'the app's reported coordinate carries a constant offset' needs one more instrument check. The band stays at n=60 (76.7%) and eval_distinct is marked 'data usable, reading convention broken'. Online results are unaffected",
-  "m49_window_position": "same checkpoint, same eval code, two datasets: the training capture (tk_distinct, 12-10) has a 4px median error and 76.7%, today's capture has 31px and 14.4%. A +31px crop-origin shift leaves the median error unchanged, so the model is faithful to the picture and the recorded coordinates are off. New quantitative clue: the two captures' rect-union centres differ by 33.5px (680 vs 646.5), the same magnitude as the bias - so the app's reported coordinates likely carry a frame/client constant that shows up when the window lands elsewhere. Two 10-second captures on 12-15 (same pos twice with swapped read/screenshot order, then pos 200,200) will separate timing from a constant offset"
+  "m49_window_position": "same checkpoint, same eval code, two datasets: the training capture (tk_distinct, 12-10) has a 4px median error and 76.7%, today's capture has 31px and 14.4%. A +31px crop-origin shift leaves the median error unchanged, so the model is faithful to the picture and the recorded coordinates are off. New quantitative clue: the two captures' rect-union centres differ by 33.5px (680 vs 646.5), the same magnitude as the bias - so the app's reported coordinates likely carry a frame/client constant that shows up when the window lands elsewhere. Two 10-second captures on 12-15 (same pos twice with swapped read/screenshot order, then pos 200,200) will separate timing from a constant offset",
+  "m50_capture_path": "five single-layout probes (no dataset rows) settle the mechanism hunt: read-vs-grab order makes no difference, 0.8/1.4/3.0 s settle make no difference, and pos 200,200 moves the rect set by exactly +80px, so the app's reported coordinates are stable and correct. What does differ is the capture path itself: today's eval_distinct has union x0=166 while a controlled probe with the same seed and flags gives x0=226, five times out of five. The only known flag difference is --quiet-header, which the probe passes and the collector does not, and which changes where pack() puts the canvas. Also corrected M48's reasoning: a crop-origin shift keeps a constant bias either way, so it never could separate model-side from recording-side; M49's 4px-vs-31px and this 166-vs-226 comparison are the real evidence"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
