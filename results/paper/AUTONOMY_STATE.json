@@ -1,20 +1,19 @@
 {
- "version": 271,
- "updated": "2026-12-13T21:09:59",
- "last_run": "2026-12-13T21:09:59",
+ "version": 272,
+ "updated": "2026-12-13T22:22:25",
+ "last_run": "2026-12-13T22:22:25",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M45-retrain-distinct30",
-  "what": "Re-train the 30-label line for three seeds (tk_distinct, crop 161,227,1072,508, held-out early stop) so the 76.8% band is reproducible again, then update or withdraw the citation",
-  "moves": "restores a cited capability band from 'historical' to 'reproducible'",
-  "expected_delta": "if the band reproduces near 76.8%, the claim stands; if it lands near 40%, the citation must be withdrawn",
-  "stop_rule": "charter caps training at 300 min/day and 90 min/run: three 8-minute runs fit; if the first reproduces <50%, stop after one and withdraw the claim rather than retraining blindly",
-  "why": "a number that cannot be recomputed is the one kind of debt this project does not allow to stay open",
-  "cost": "~25 min of training budget (3 runs)",
-  "ready": "prereg + data check done; three training runs (~8 min each) next cycle"
+  "id": "M46-revisit-30label-route",
+  "what": "Re-examine the 30-label route decision against the corrected number: on eval30 a model trained on 30 labels gets 40.6%, while the 12-label checkpoint scores 92% zero-shot on a 30-word vocabulary online, so the route's premise needs rewriting before anything is built on it",
+  "moves": "not a scoreboard cell - it repairs a decision argued from a mislabelled number",
+  "expected_delta": "either the 30-label line is genuinely weak (say so and stop funding it) or the eval30 protocol is the problem (crop/font mismatch), which one controlled run can separate",
+  "stop_rule": "if the two explanations cannot be separated from recorded data alone, run the single cheapest discriminating test and then stop",
+  "why": "E26 decides what happens next and it was argued from 76.8%",
+  "cost": "analysis first, at most one 3-minute eval"
  },
  "attempts": [
   {
@@ -1421,6 +1420,11 @@
    "date": "2026-12-13",
    "action": "Prepare the 30-label re-training (debounce cycle)",
    "result": "data verified: 330 rows, 30 labels, 9+2 layouts; prereg written"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "Re-train the 30-label line (seed 1) and measure both held-out and eval30",
+   "result": "n=60 76.7% vs eval30 40.6% => the cited band was the wrong set; withdrawn, both numbers recorded"
   }
  ],
  "blockers": [
@@ -1436,7 +1440,7 @@
   "GUI online evaluation needs an unlocked desktop session; at night the screen locks and screenshot capture fails, so any online eval must run while the session is awake",
   "GUI evaluation hangs intermittently after ~5-6 trials at night (runner and app both alive, no progress); cause unknown, so long runs are split into <=6-trial invocations",
   "Both remaining scoreboard cells (apps 3->4/5, steps 12->20) need a capture, and the collection budget is 2/2 for 2026-12-13 by 05:00. The route is blocked until 2026-12-14 00:00; the only unblock is raising the cap (charter §4), which is the user's lever, not mine",
-  "The 30-label band (76.8% +/- 1.0, cited in C8/C15/E26/closing reports) has no reproducible artifact: florence_tk_distinct/ is empty and the surviving _s variant scores 28.3/38.9% on eval30. Re-training three seeds (~3 x 8 min) is the first thing that should use the next training budget"
+  "Any capability band must now state n and layout count: the 76.8% error came from the trainer printing 'held-out' for both n=60 and n=360"
  ],
  "budget": {
   "date": "2026-12-13",
@@ -1737,7 +1741,8 @@
   "m42_closed_out": "C16 written (steps completed zero-shot on 20 distinct labels, cost 1/90 measured on the same program, and the three measurement errors this cell produced), the closing report now shows 4/5 with 1/90 and a traps section, and the reader map points at C1-C16. All 19 cited numbers still verify. State for tomorrow: the only outstanding cell is cost at 1.1x, and every parameter-level lever is exhausted (resolution fails, 8 tokens is the floor, fp16 is already in use), so closing it needs a smaller backbone or a faster runtime",
   "m43_label_count": "the 30-label question is answered: the checkpoint trained on only 12 labels scores 22/24 = 92% on a 30-word vocabulary in a 6x5 grid at 9pt, so label count is not a reading limit. That reframes the old 30-label band - the model trained on 30 labels gets 76.8%, i.e. worse than this zero-shot 92%, which points at that line's data/geometry recipe rather than at the task. Both misses were the same word 'Join' with huge offsets (-832 and +577 px), which is worth one control run with the 30-label checkpoint on the same layout",
   "m44_missing_weights": "the 'Join' control could not be run because the checkpoint it needed does not exist, and chasing that exposed something bigger: the three student.pth files behind M8's 76.8% three-seed band are not on disk. florence_tk_distinct/ is empty; the only surviving variant is florence_tk_distinct_s, whose final scores 28.3% and student 38.9% on eval30 - not the 76.8% model. So the 30-label band is not reproducible from current artifacts and is marked 'await re-train verification' in M8's header. The M43 result is unaffected because it used the intact 12-label checkpoint",
-  "m45_ready": "debounce cycle (18 min since M44): M45_PREREG written and the data verified, so the re-training can start the moment the window opens. tk_distinct/demo.json has 330 rows over 30 distinct labels with train 9 / val 2 layouts, rects 120x48, so the only missing piece is the training artifact. Criterion: three seeds' student.pth averaging 74-78% restores the citation; if the first seed lands under 50% the claim gets withdrawn instead of retrained blindly"
+  "m45_ready": "debounce cycle (18 min since M44): M45_PREREG written and the data verified, so the re-training can start the moment the window opens. tk_distinct/demo.json has 330 rows over 30 distinct labels with train 9 / val 2 layouts, rects 120x48, so the only missing piece is the training artifact. Criterion: three seeds' student.pth averaging 74-78% restores the citation; if the first seed lands under 50% the claim gets withdrawn instead of retrained blindly",
+  "m45_band_corrected": "re-training the 30-label line settled it: the weights are rebuilt, and the 76.8% band turns out to be the trainer's internal held-out (2 layouts, n=60), not eval30 (12 layouts, n=360). Same recipe, same data: n=60 gives 76.7% (median 4px) while eval30 gives 40.6% (median 192px, student.pth) and 38.6% (final.pth). So the old claim is withdrawn and replaced by both numbers with their n. The 12-vs-30 gap is therefore ~50-60pt on eval30, not 15-23pt. M8's methodological point (epoch choice matters more than seed) is unaffected. Only one seed was run, per the stop rule"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
