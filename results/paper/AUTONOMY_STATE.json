@@ -1,7 +1,7 @@
 {
- "version": 274,
- "updated": "2026-12-13T23:13:34",
- "last_run": "2026-12-13T23:13:34",
+ "version": 275,
+ "updated": "2026-12-13T23:40:28",
+ "last_run": "2026-12-13T23:40:28",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
@@ -13,7 +13,8 @@
   "expected_delta": "with 360 clicks the band gets a CI of about +/-4pt instead of +/-11pt, which is what makes it citable",
   "stop_rule": "if the collection budget is better spent elsewhere, retire the band to 'n=60 only' and move on",
   "why": "it is the only remaining metric whose sample size does not support its use in claims",
-  "cost": "1 collection (12 layouts x 30) + 1 eval; no training"
+  "cost": "1 collection (12 layouts x 30) + 1 eval; no training",
+  "ready": "prereg + dataset entry + collector rehearsal done; capture starts after 00:00"
  },
  "attempts": [
   {
@@ -1435,6 +1436,11 @@
    "date": "2026-12-13",
    "action": "Per-layout diagnosis of the eval30 gap",
    "result": "spread 0.30-0.43 (no layout overfitting); eval30 is a different vocabulary (3/30 overlap), so M45's withdrawal was wrong and 76.8% at n=60 stands"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "Prepare the distinct30 eval set (registry entry + collector rehearsal)",
+   "result": "eval_distinct registered; rehearsal wrote 30 rows in eval30 format"
   }
  ],
  "blockers": [
@@ -1754,7 +1760,8 @@
   "m45_ready": "debounce cycle (18 min since M44): M45_PREREG written and the data verified, so the re-training can start the moment the window opens. tk_distinct/demo.json has 330 rows over 30 distinct labels with train 9 / val 2 layouts, rects 120x48, so the only missing piece is the training artifact. Criterion: three seeds' student.pth averaging 74-78% restores the citation; if the first seed lands under 50% the claim gets withdrawn instead of retrained blindly",
   "m45_band_corrected": "re-training the 30-label line settled it: the weights are rebuilt, and the 76.8% band turns out to be the trainer's internal held-out (2 layouts, n=60), not eval30 (12 layouts, n=360). Same recipe, same data: n=60 gives 76.7% (median 4px) while eval30 gives 40.6% (median 192px, student.pth) and 38.6% (final.pth). So the old claim is withdrawn and replaced by both numbers with their n. The 12-vs-30 gap is therefore ~50-60pt on eval30, not 15-23pt. M8's methodological point (epoch choice matters more than seed) is unaffected. Only one seed was run, per the stop rule",
   "m46_ready": "debounce cycle: M46_PREREG written and the per-layout reporting is implemented in evaluate() (each screenshot's hit rate is collected and mode_eval prints layouts/best/worst/median). The question it settles is whether M45's 36-point gap between n=60 (2 layouts) and n=360 (12 layouts) is layout overfitting (then more layouts is the fix and the 30-label route stays) or genuine label difficulty (then ~40% is that route's ceiling). Criterion: a best-worst spread >=0.5 with best >=0.6 means overfitting. The evaluation itself waits for the next cycle",
-  "m46_vocab_mismatch": "M46 both answered and overturned M45. Per-layout spread was 0.30-0.43 across all 12 layouts (range 0.13), so layout overfitting is ruled out. But the decisive finding is that eval30 uses the WIDE vocabulary (Copy/Copy All/Copy Path) while tk_distinct trains on distinct30 (Accept/Browse/Cancel): they share only 3 words (New/Open/Save). So the 40.6% was cross-vocabulary transfer, not the 30-label band, and M45's withdrawal of 76.8% was itself wrong - 76.8% (n=60, same vocabulary) reproduces at 76.7% and is legitimate. Correct statement: 30-label same-vocabulary held-out is 76.7% (2 layouts, n=60); eval30 cannot serve as that line's eval set. An n=360 reading would need one capture of 12 distinct30 layouts"
+  "m46_vocab_mismatch": "M46 both answered and overturned M45. Per-layout spread was 0.30-0.43 across all 12 layouts (range 0.13), so layout overfitting is ruled out. But the decisive finding is that eval30 uses the WIDE vocabulary (Copy/Copy All/Copy Path) while tk_distinct trains on distinct30 (Accept/Browse/Cancel): they share only 3 words (New/Open/Save). So the 40.6% was cross-vocabulary transfer, not the 30-label band, and M45's withdrawal of 76.8% was itself wrong - 76.8% (n=60, same vocabulary) reproduces at 76.7% and is legitimate. Correct statement: 30-label same-vocabulary held-out is 76.7% (2 layouts, n=60); eval30 cannot serve as that line's eval set. An n=360 reading would need one capture of 12 distinct30 layouts",
+  "m47_ready": "M47 is ready for the 12-14 collection budget: a 360-row distinct30 eval set (12 layouts, seeds 600-611), which is the only way to turn the 30-label figure from n=60 (+/-11pt, 2 layouts) into a citable n=360 band. The collector rehearsal wrote 30 rows with rect 120x48 and screen 2560x1440 in the same format as eval30, and eval_distinct is registered in DATASETS so capture and eval are each one command. Criterion: 65-85% keeps the band, under 55% means the n=60 number was two easy layouts and the band gets retired"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
