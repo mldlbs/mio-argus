@@ -1,19 +1,19 @@
 {
- "version": 285,
- "updated": "2026-12-14T04:14:45",
- "last_run": "2026-12-14T04:14:45",
+ "version": 286,
+ "updated": "2026-12-14T04:41:31",
+ "last_run": "2026-12-14T04:41:31",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M55-bottom-rows",
-  "what": "Give the bottom rows more room: capture and evaluate with the crop shifted down (e.g. origin +0,+40) to test whether the 18% degenerate rate is a framing effect, using the existing tk_distinct data first (no capture)",
-  "moves": "would lift the 30-label line from 78% to ~95% if the framing hypothesis holds",
-  "expected_delta": "if shifting the crop down removes most of the 11 bad rows, the fix is a framing change rather than a new model",
-  "stop_rule": "if the bad rows survive three different vertical framings, record the bottom-row weakness as a genuine model limit and stop",
-  "why": "it is the first concrete, cheap lead on a real capability gap in weeks",
-  "cost": "1-2 offline evals, no capture"
+  "id": "M56-is-depth-general",
+  "what": "Check whether the bottom-row collapse is specific to the 30-label 6x5 line or general to the model: evaluate the 12-label radio checkpoint on its own 4x3 eval set (eval_radio, 144 rows) and bucket the errors by vertical position",
+  "moves": "decides the next engineering step: if 4x3 also degrades at the bottom, it is a model property and the fix is geometric (fewer rows); if 4x3 is flat, it is specific to the 30-label training",
+  "expected_delta": "a flat profile on 4x3 would mean the 6x5 line's own data/geometry is at fault, which is fixable; a degraded bottom row would mean Florence-2 loc tokens are weaker near the bottom edge",
+  "stop_rule": "one eval; if the profile is ambiguous at n=144, stop and treat depth as a known boundary",
+  "why": "it separates 'this training line is weak' from 'this decoder is weak low in the frame', which changes what we build next",
+  "cost": "1 offline eval (~1 min)"
  },
  "attempts": [
   {
@@ -1485,6 +1485,11 @@
    "date": "2026-12-14",
    "action": "Report the error distribution and locate the misses",
    "result": "bimodal: median 3.2-3.6px, p90 321-353px, 18% catastrophic and concentrated in the lower rows; not a decoding-budget issue"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Test whether crop framing explains the bottom-row misses",
+   "result": "no: +40/+80 worse, -40 unchanged; failures are 0/9/0/12/46/75% by vertical bucket, so it is a depth limit of the model"
   }
  ],
  "blockers": [
@@ -1815,7 +1820,8 @@
   "m51_degrade": "per charter section 5 this line of work is degraded rather than retried: five instrument probes plus three offline analyses ruled out origin maths, jitter distribution, read/grab order, settle time, window position, crop-origin shift and ink alignment, without finding why today's captures carry a 31px bias while the 12-10 training captures do not. The 30-label band is therefore frozen at n=60 (76.7%) and eval_distinct is marked unusable rather than being patched. All the traps found along the way are now written down once in MEASUREMENT_CONVENTIONS.md so the next person does not repeat them",
   "m52_narrow_vs_wide": "the 12-vs-30-label question is answered under one protocol: with distinct30 / 6x5 / font 9 / jitter 30 online, the 30-label checkpoint scores 24/24 = 100% and the 12-label checkpoint 22/24 = 92% (both misses on 'Build'), so wide training helps by about 8pt and should not be retired - but narrow training transfers well enough to be 93% of the way there. This also resolves the apparent 76.7% vs 92% contradiction: 76.7% is the offline 26px reading on two held-out layouts (n=60), while the same model online on fresh layouts is 100%; the two numbers are both real and not interchangeable. The 12-label arm reproduced M43 exactly (22/24, same word)",
   "m53_metric_not_layout": "the last loose end is closed and it was a metric artefact, not a property: the same checkpoint on the same two layouts (509/510) scores 76.7% offline at hit@26px and 12/12 = 100% online under region-hit. So 76.7% is a precision figure and 100% is the operational one; the earlier 92%/100% online numbers are the same kind of measurement on fresh layouts. Measured and written into MEASUREMENT_CONVENTIONS: every number must carry its metric name",
-  "m54_bimodal": "the 30-label held-out error is bimodal, not a threshold artefact: median 3.2-3.6px but p90 321-353px, with 11 of 60 rows over 100px and 10 of those 11 sitting at normalised ny >= 0.64, i.e. in the lower rows of the 6x5 grid. Those rows also emit a near-constant degenerate coordinate around (1125,720). Dropping generation to 8 tokens and beam 1 leaves the same 11 rows, so it is not the decoding budget. That reframes the earlier 76.7% vs 100%: the online path frames the window differently and happens not to hit the degenerate zone, so the difference is mostly framing, plus the stricter 26px threshold"
+  "m54_bimodal": "the 30-label held-out error is bimodal, not a threshold artefact: median 3.2-3.6px but p90 321-353px, with 11 of 60 rows over 100px and 10 of those 11 sitting at normalised ny >= 0.64, i.e. in the lower rows of the 6x5 grid. Those rows also emit a near-constant degenerate coordinate around (1125,720). Dropping generation to 8 tokens and beam 1 leaves the same 11 rows, so it is not the decoding budget. That reframes the earlier 76.7% vs 100%: the online path frames the window differently and happens not to hit the degenerate zone, so the difference is mostly framing, plus the stricter 26px threshold",
+  "m55_bottom_rows": "framing is ruled out as the cause of the 30-label misses: shifting the crop down makes it worse (+40 -> 73.3%, +80 -> 63.3%) and shifting up is neutral (-40 -> 76.7%, same 11 bad rows). Bucketing the held-out rows by vertical position gives a monotone gradient - 0%, 9%, 0%, 12%, 46%, 75% - so the 76.7% is really 'the top four rows are near-perfect and the bottom two collapse'. The failures are degenerate repeated coordinates around (1125,720), not small offsets. Per the stop rule this is recorded as a genuine model limit of vertical depth, and framing experiments stop. Actionable options: fewer rows or larger pitch, more bottom-margin samples in training, or accept it and write it into the boundary"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
