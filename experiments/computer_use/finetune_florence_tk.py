@@ -503,6 +503,8 @@ def main():
     ap.add_argument("--epochs", type=int, default=20)
     ap.add_argument("--lr", type=float, default=1e-5)
     ap.add_argument("--accum", type=int, default=2)
+    ap.add_argument("--crop-shift", default="",
+                    help="diagnostic: shift every per-shot crop origin by \"dx,dy\" px")
     ap.add_argument("--verbose", type=int, default=0)
     ap.add_argument("--dtype", default="float32")
     ap.add_argument("--optim", default="adamw", choices=["adamw", "adamw8bit"],
@@ -588,6 +590,11 @@ def main():
             y = int(round(cy - ch / 2.0))
             SHOT_CROP[shot] = (max(0, min(x, sw - cw)), max(0, min(y, sh - ch)), cw, ch)
         CROP = None          # 走 crop_box_for 的 SHOT_CROP 分支
+        if getattr(args, "crop_shift", ""):
+            sdx, sdy = (int(v) for v in str(args.crop_shift).split(","))
+            SHOT_CROP.update({k: (v[0] + sdx, v[1] + sdy, v[2], v[3])
+                             for k, v in SHOT_CROP.items()})
+            print(f"[cfg] crop origins shifted by {sdx},{sdy} px (diagnostic)", flush=True)
         sizes = {(v[2], v[3]) for v in SHOT_CROP.values()}
         origins = [(v[0], v[1]) for v in SHOT_CROP.values()]
         print(f"[cfg] per-shot crop: {len(SHOT_CROP)} screenshots, size {sizes}, "
