@@ -1,7 +1,7 @@
 {
- "version": 252,
- "updated": "2026-12-13T11:23:27",
- "last_run": "2026-12-13T11:23:27",
+ "version": 253,
+ "updated": "2026-12-13T11:39:34",
+ "last_run": "2026-12-13T11:39:34",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
@@ -13,7 +13,8 @@
   "expected_delta": "if it recovers, the access condition is 'target is visually distinguishable', which is also what real UIs do; if it stays ~60%, the limit is discrimination, not affordance",
   "stop_rule": "if affordance does not lift it above 75%, record that this 232M model needs 'few words + distinguishable target' and stop adding programs",
   "why": "it is the direct test of the mechanism the control exposed, and it is the only remaining zero-cost route to apps 5",
-  "cost": "code (~10 lines) + evaluation only (~3 min)"
+  "cost": "code (~10 lines) + evaluation only (~3 min)",
+  "ready": "prereg + code done for both arms; only the n=24 evaluation is left"
  },
  "attempts": [
   {
@@ -1325,6 +1326,11 @@
    "date": "2026-12-13",
    "action": "Clutter program (m2e) with near-miss distractors, plus other/none controls",
    "result": "near 62.5%, other 75%, none 50%; apps stays 4; mechanism identified as 'pick one word out of a text field'"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "Prepare the M32 affordance arm (debounce cycle, no evaluation)",
+   "result": "--affordance 0/1 both render 12 targets at identical positions; runner flag wired"
   }
  ],
  "blockers": [
@@ -1621,7 +1627,8 @@
   "m28b_cross_program": "cross-program transfer holds with zero capture: the checkpoint trained only on m2_app scores 24/24 = 100% on m2b_app (canvas-drawn targets, no widget classes), and 12/12 = 100% on fresh12, a vocabulary that appears in no training set. Median click error 23-24 px. That excludes memorised words, memorised cell indices (mostly), dark/light domain mismatch (both arms 6/6) and widget appearance. apps 1 -> 2 strict. Prereg M28B written before the run; the earlier M28 capture plan is now demoted from 'required' to 'optional: does B-domain data push accuracy higher'",
   "m29_non_grid": "third program (m2c) is deliberately not a lattice: toolbar strip, indented tree (110px pitch), key/value details panel, status bar (9pt). Zero-shot with the m2_app checkpoint: 24/24 = 100%, and 100% in each of the four regions, dy 0-1px. That removes 'uniform lattice' as an explanation. Also caught a measurement bug: the app reported the invisible click-rect centre as truth while text is left-anchored, so the model looked 60px off while being correct; publish() now reports the text bbox centre and the run was repeated (24/24, dx 3-23)",
   "m30_inline_text": "fourth program puts the targets inline in flowing text - two in a sentence, a breadcrumb path, a three-column table row, four in a longer sentence - with no frame, no fill and the same 12pt as the body text. Zero-shot: 24/24 = 100%, all four blocks perfect, dx 5-17px, dy 1-2px. apps 3 -> 4. That drops 'structured row' from the access condition, leaving only legible + non-overlapping + clickable. Also recorded a ceiling warning: four clean programs all at 100% means another clean program is worth ~nothing; the 5th must add clutter, smaller type, adjacent targets or scrolling to be informative",
-  "m31_clutter": "the clutter program is the first real degradation after four 100% ones: 15/24 = 62.5% (icons 3/4, near-miss row 2/4, 10pt toolbar 6/9, sentence 4/7). apps stays 4. A three-arm control attributes it: near-miss words cost ~12pt (62.5% vs 75% with unrelated words at identical geometry), but REMOVING the distractors is worse (50%), consistent with the old sparse-fill finding. So the mechanism is 'pick one clickable word out of a text field', not 'confuse look-alikes' - and the next access condition should be 'the target must be visually distinguishable from surrounding text'"
+  "m31_clutter": "the clutter program is the first real degradation after four 100% ones: 15/24 = 62.5% (icons 3/4, near-miss row 2/4, 10pt toolbar 6/9, sentence 4/7). apps stays 4. A three-arm control attributes it: near-miss words cost ~12pt (62.5% vs 75% with unrelated words at identical geometry), but REMOVING the distractors is worse (50%), consistent with the old sparse-fill finding. So the mechanism is 'pick one clickable word out of a text field', not 'confuse look-alikes' - and the next access condition should be 'the target must be visually distinguishable from surrounding text'",
+  "m32_ready": "debounce cycle (last action 15 min ago): wrote M32_PREREG and the --affordance switch on m2e (bold + 1px outline + pale fill on the 12 targets, everything else identical to the M31 near arm, same seeds 1050-1068), verified both arms still report the same 12 positions, and wired --app-affordance into the runner. The evaluation itself is deferred to the next cycle"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",

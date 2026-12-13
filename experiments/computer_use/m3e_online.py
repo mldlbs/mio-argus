@@ -228,6 +228,8 @@ class SlowArm:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", choices=["florence", "qwen3vl"], required=True)
+    ap.add_argument("--app-affordance", type=int, default=0,
+                    help="m2e only: 1 = targets get bold + outline + pale fill")
     ap.add_argument("--app-distract", default="", choices=["", "near", "other", "none"],
                     help="m2e only: which distractors to draw (near=superstrings, other=unrelated, none=absent)")
     ap.add_argument("--app-palette", default="", choices=["", "dark", "light"],
@@ -298,6 +300,8 @@ def main():
             app_extra += ["--seq-repeat"]
         if args.app_grid:
             app_extra += ["--grid", args.app_grid]
+        if getattr(args, "app_affordance", 0):
+            app_extra += ["--affordance", str(args.app_affordance)]
         if getattr(args, "app_distract", ""):
             app_extra += ["--distract", args.app_distract]
         if getattr(args, "app_palette", ""):

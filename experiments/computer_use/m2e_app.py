@@ -54,6 +54,9 @@ NEAR = {"Attach": "Attached", "Detach": "Detached", "Lock": "Locked", "Unlock": 
 OTHER = ["Copy", "Paste", "Save", "Open", "Find", "Close", "Print", "New",
          "Zoom", "Share", "Export", "Delete"]
 
+AFFORD = 0
+if "--affordance" in sys.argv:
+    AFFORD = int(sys.argv[sys.argv.index("--affordance") + 1])
 DISTRACT = "near"
 if "--distract" in sys.argv:
     DISTRACT = sys.argv[sys.argv.index("--distract") + 1]
@@ -125,12 +128,18 @@ def main():
     items = []           # (label, rid, tid, block)
 
     def word(lab, x, y, block, font, fill=INK, anchor="w", clickable=True):
+        weight = "bold" if (AFFORD and clickable) else "normal"
         tid = canvas.create_text(x, y, text=lab, fill=fill, anchor=anchor,
-                                 font=("Segoe UI", font))
+                                 font=("Segoe UI", font, weight))
         if not clickable:
             return tid
         bx1, by1, bx2, by2 = canvas.bbox(tid)
-        rid = canvas.create_rectangle(bx1 - 5, by1 - 4, bx2 + 5, by2 + 4, fill="", outline="")
+        if AFFORD:
+            rid = canvas.create_rectangle(bx1 - 7, by1 - 5, bx2 + 7, by2 + 5,
+                                          fill="#F0F5FA", outline="#8FA6BF")
+            canvas.tag_lower(rid, tid)
+        else:
+            rid = canvas.create_rectangle(bx1 - 5, by1 - 4, bx2 + 5, by2 + 4, fill="", outline="")
         canvas.tag_bind(rid, "<Button-1>", lambda _e, l=lab: on_click(l))
         canvas.tag_bind(tid, "<Button-1>", lambda _e, l=lab: on_click(l))
         items.append((lab, rid, tid, block))
@@ -193,7 +202,7 @@ def main():
     def refresh():
         for lab, rid, tid, _b in items:
             sel = lab in CLICKS or (not SEQ and LAST[0] == lab)
-            canvas.itemconfigure(rid, fill="#DDEBF7" if sel else "")
+            canvas.itemconfigure(rid, fill="#DDEBF7" if sel else ("#F0F5FA" if AFFORD else ""))
             canvas.itemconfigure(tid, fill="#1F6FB2" if sel else INK)
 
     def on_click(label):
