@@ -21,7 +21,8 @@ APP = ROOT / "experiments/computer_use/m2_app.py"
 APP_SCRIPTS = {"m2": APP,
                "m2b": ROOT / "experiments/computer_use/m2b_app.py",
                "m2c": ROOT / "experiments/computer_use/m2c_app.py",
-               "m2d": ROOT / "experiments/computer_use/m2d_app.py"}
+               "m2d": ROOT / "experiments/computer_use/m2d_app.py",
+               "m2e": ROOT / "experiments/computer_use/m2e_app.py"}
 STATE = Path(r"C:\Users\gf191\AppData\Local\Temp\opencode\m2_state.json")
 LABELS = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot"]
 
@@ -91,7 +92,7 @@ def main():
     ap.add_argument("--skin", default="grid", help="grid|column（由应用校验）")
     ap.add_argument("--sparse", type=int, default=0,
                     help="只画 N 个按钮（M3-w 的候选数实验；0 = 全部）")
-    ap.add_argument("--app-script", default="m2", choices=["m2", "m2b", "m2c", "m2d"],
+    ap.add_argument("--app-script", default="m2", choices=["m2", "m2b", "m2c", "m2d", "m2e"],
                     help="which synthetic program to capture from (m2b = canvas-drawn targets)")
     ap.add_argument("--labelset", default="basic",
                     help="basic|confusable|wide|distinct30|second12（取值由应用校验，这里不重复枚举）")

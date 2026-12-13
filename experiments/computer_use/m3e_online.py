@@ -19,7 +19,8 @@ APP = ROOT / "experiments/computer_use/m2_app.py"
 APP_SCRIPTS = {"m2": APP,
                "m2b": ROOT / "experiments/computer_use/m2b_app.py",
                "m2c": ROOT / "experiments/computer_use/m2c_app.py",
-               "m2d": ROOT / "experiments/computer_use/m2d_app.py"}
+               "m2d": ROOT / "experiments/computer_use/m2d_app.py",
+               "m2e": ROOT / "experiments/computer_use/m2e_app.py"}
 STATE = ROOT / "artifacts/computer_use_inloop/m3e_state.json"
 
 
@@ -227,9 +228,11 @@ class SlowArm:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", choices=["florence", "qwen3vl"], required=True)
+    ap.add_argument("--app-distract", default="", choices=["", "near", "other", "none"],
+                    help="m2e only: which distractors to draw (near=superstrings, other=unrelated, none=absent)")
     ap.add_argument("--app-palette", default="", choices=["", "dark", "light"],
                     help="m2b only: dark or light shell, to separate program from value range")
-    ap.add_argument("--app-script", default="m2", choices=["m2", "m2b", "m2c", "m2d"],
+    ap.add_argument("--app-script", default="m2", choices=["m2", "m2b", "m2c", "m2d", "m2e"],
                     help="which synthetic program to drive (m2b = second program, canvas-drawn targets)")
     ap.add_argument("--app-seq-repeat", type=int, default=0,
                     help="allow horizon > label count by sampling consecutive permutations")
@@ -295,6 +298,8 @@ def main():
             app_extra += ["--seq-repeat"]
         if args.app_grid:
             app_extra += ["--grid", args.app_grid]
+        if getattr(args, "app_distract", ""):
+            app_extra += ["--distract", args.app_distract]
         if getattr(args, "app_palette", ""):
             app_extra += ["--palette", args.app_palette]
         if args.app_widgets:
