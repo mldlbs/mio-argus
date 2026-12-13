@@ -149,7 +149,7 @@ def start_app(seed, horizon, labelset, pos="120,120", app_extra=None):
 
 
 def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False, res=0, ntok=24,
-               pre_cropped=False):
+               pre_cropped=False, dtype="fp32"):
     """crop_box: optional 1-element list; when set, the current crop is read from it per call
     (used by --crop-follow, where each trial's window sits at a slightly different origin).
     route=True returns (x, y, mean_logprob) instead of (x, y, None)."""
@@ -159,7 +159,7 @@ def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False, res=0, nt
         sys.path.insert(0, str(ROOT / "experiments" / "computer_use"))
         from finetune_florence_tk import MODEL as F_MODEL, TASK, first_box, phrase_of
         model = AutoModelForCausalLM.from_pretrained(F_MODEL, trust_remote_code=True,
-                                                     torch_dtype=torch.float32)
+                                                     torch_dtype={"fp16": torch.float16, "bf16": torch.bfloat16}.get(dtype, torch.float32))
         model.load_state_dict(torch.load(ckpt, map_location="cpu"), strict=False)
         model.to("cuda").eval()
         proc = AutoProcessor.from_pretrained(F_MODEL, trust_remote_code=True)
@@ -311,6 +311,8 @@ def main():
     ap.add_argument("--trials", type=int, default=6)
     ap.add_argument("--seed", type=int, default=100, help="base seed; trial i uses seed+i")
     ap.add_argument("--labelset", default="confusable")
+    ap.add_argument("--dtype", default="fp32", choices=["fp32", "fp16", "bf16"],
+                    help="florence arm load precision; fp32 is the historical default")
     ap.add_argument("--capture", default="full", choices=["full", "region", "bitblt"],
                     help="region = grab only the crop box instead of the whole screen")
     ap.add_argument("--max-new-tokens", type=int, default=24,
@@ -363,7 +365,8 @@ def main():
                            None if follow is not None else crop, follow,
                            route=(args.policy in ("hybrid", "fast1")), res=getattr(args, "res", 0),
                            ntok=getattr(args, "max_new_tokens", 24),
-                           pre_cropped=(args.capture in ("region", "bitblt")))
+                           pre_cropped=(args.capture in ("region", "bitblt")),
+                           dtype=args.dtype)
         if args.policy == "hybrid":
             slow = SlowArm(args.slow_python, args.side)
 
