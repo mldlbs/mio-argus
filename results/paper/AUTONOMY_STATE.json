@@ -1,20 +1,19 @@
 {
- "version": 253,
- "updated": "2026-12-13T11:39:34",
- "last_run": "2026-12-13T11:39:34",
+ "version": 254,
+ "updated": "2026-12-13T12:22:51",
+ "last_run": "2026-12-13T12:22:51",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M32-affordance",
-  "what": "Same m2e clutter layout, but the 12 targets get a visual affordance (bold + 1px outline box + tinted fill), everything else unchanged; zero-shot at n=24",
-  "moves": "apps 4 -> 5 (strict) if an affordance lifts the same layout from 62.5% back to >=83%",
-  "expected_delta": "if it recovers, the access condition is 'target is visually distinguishable', which is also what real UIs do; if it stays ~60%, the limit is discrimination, not affordance",
-  "stop_rule": "if affordance does not lift it above 75%, record that this 232M model needs 'few words + distinguishable target' and stop adding programs",
-  "why": "it is the direct test of the mechanism the control exposed, and it is the only remaining zero-cost route to apps 5",
-  "cost": "code (~10 lines) + evaluation only (~3 min)",
-  "ready": "prereg + code done for both arms; only the n=24 evaluation is left"
+  "id": "M33-real-applicability",
+  "what": "Test the final access conditions against a harder, more realistic stressor that needs no capture: the 30-label family (distinct30, 76.8% per step) inside the m2e clutter+affordance layout, to see whether the conditions hold when labels are numerous",
+  "moves": "not a scoreboard cell - it tests whether the 4-sentence access condition survives label count, which is what a real app would present",
+  "expected_delta": "if per-step stays around 77%, the drop is label count (already known); if it collapses, the condition needs a 5th clause",
+  "stop_rule": "if it collapses below 50%, stop attributing failures to layout and record label density as the dominant limit",
+  "why": "the scoreboard is now 3.5/5 and the remaining gaps are cost (a property) and the 20-distinct-target reading; the more useful work is checking that the written conditions are not overfitted to 12 labels",
+  "cost": "evaluation only (~4 min)"
  },
  "attempts": [
   {
@@ -1331,6 +1330,11 @@
    "date": "2026-12-13",
    "action": "Prepare the M32 affordance arm (debounce cycle, no evaluation)",
    "result": "--affordance 0/1 both render 12 targets at identical positions; runner flag wired"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "Affordance arm on the clutter program (same seeds, only target appearance changed)",
+   "result": "23/24 = 96% vs 62.5% without; apps 4 -> 5, apps cell complete; residual failure is Attach->Attached"
   }
  ],
  "blockers": [
@@ -1628,7 +1632,8 @@
   "m29_non_grid": "third program (m2c) is deliberately not a lattice: toolbar strip, indented tree (110px pitch), key/value details panel, status bar (9pt). Zero-shot with the m2_app checkpoint: 24/24 = 100%, and 100% in each of the four regions, dy 0-1px. That removes 'uniform lattice' as an explanation. Also caught a measurement bug: the app reported the invisible click-rect centre as truth while text is left-anchored, so the model looked 60px off while being correct; publish() now reports the text bbox centre and the run was repeated (24/24, dx 3-23)",
   "m30_inline_text": "fourth program puts the targets inline in flowing text - two in a sentence, a breadcrumb path, a three-column table row, four in a longer sentence - with no frame, no fill and the same 12pt as the body text. Zero-shot: 24/24 = 100%, all four blocks perfect, dx 5-17px, dy 1-2px. apps 3 -> 4. That drops 'structured row' from the access condition, leaving only legible + non-overlapping + clickable. Also recorded a ceiling warning: four clean programs all at 100% means another clean program is worth ~nothing; the 5th must add clutter, smaller type, adjacent targets or scrolling to be informative",
   "m31_clutter": "the clutter program is the first real degradation after four 100% ones: 15/24 = 62.5% (icons 3/4, near-miss row 2/4, 10pt toolbar 6/9, sentence 4/7). apps stays 4. A three-arm control attributes it: near-miss words cost ~12pt (62.5% vs 75% with unrelated words at identical geometry), but REMOVING the distractors is worse (50%), consistent with the old sparse-fill finding. So the mechanism is 'pick one clickable word out of a text field', not 'confuse look-alikes' - and the next access condition should be 'the target must be visually distinguishable from surrounding text'",
-  "m32_ready": "debounce cycle (last action 15 min ago): wrote M32_PREREG and the --affordance switch on m2e (bold + 1px outline + pale fill on the 12 targets, everything else identical to the M31 near arm, same seeds 1050-1068), verified both arms still report the same 12 positions, and wired --app-affordance into the runner. The evaluation itself is deferred to the next cycle"
+  "m32_ready": "debounce cycle (last action 15 min ago): wrote M32_PREREG and the --affordance switch on m2e (bold + 1px outline + pale fill on the 12 targets, everything else identical to the M31 near arm, same seeds 1050-1068), verified both arms still report the same 12 positions, and wired --app-affordance into the runner. The evaluation itself is deferred to the next cycle",
+  "m32_apps_complete": "M32 closes the apps cell: the same clutter layout that scored 62.5% without an affordance scores 23/24 = 96% once the targets get bold + 1px outline + pale fill (same seeds, only that variable changed). Per block: icons 4/4, near-miss row 3/4, 10pt toolbar 9/9, sentence 7/7. So affordance fixes 'which text is clickable' but not 'Attach' vs 'Attached' - the single remaining failure is exactly that. apps 4 -> 5, so M4 now has apps and steps complete, vs_big_model met, offline met, and only the 1/100 cost pair outstanding"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -1650,9 +1655,10 @@
   "as_of": "2026-12-12",
   "apps": {
    "target": 5,
-   "now": 4,
+   "now": 5,
    "strict": true,
-   "detail": "4 programs: native widgets (m2), canvas-drawn (m2b), non-grid panels (m2c), inline text in paragraphs/breadcrumb/table (m2d). The last three were never trained; each scores 24/24 = 100% zero-shot with the m2_app checkpoint. All self-authored and all clean (no clutter, no scrolling), so the scoreboard is at a ceiling that a 5th clean program cannot move - the next one must add interference"
+   "done": true,
+   "detail": "5 programs: native widgets (m2), canvas-drawn (m2b), non-grid panels (m2c), inline text (m2d), clutter + affordance (m2e). The last four were never trained - the same m2_app checkpoint scores 100/100/100/96 zero-shot. Still all self-authored, so 'across programs' not 'across real software'"
   },
   "max_steps_at_80": {
    "target": 20,
@@ -1666,8 +1672,8 @@
   },
   "cost_ratio": {
    "target": "1/100",
-   "now": "~1/38-1/55",
-   "detail": "per-step median 361-545 ms depending on program vs 20-25 s for the 8B arm"
+   "now": "~1/40-1/55",
+   "detail": "per-step median 361-545 ms on an unloaded machine, up to 2.3 s when the box was busy; 1/100 would need a more extreme model/hardware pair"
   },
   "offline": {
    "target": true,
