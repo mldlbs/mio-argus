@@ -1,19 +1,19 @@
 {
- "version": 282,
- "updated": "2026-12-14T02:39:56",
- "last_run": "2026-12-14T02:39:56",
+ "version": 283,
+ "updated": "2026-12-14T03:14:17",
+ "last_run": "2026-12-14T03:14:17",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M52-next-frontier",
-  "what": "Pick the next research question now that the scoreboard is fixed at 4/5 and the band is frozen: the strongest open lead is that M43 showed a 12-label checkpoint scoring 92% on 30 labels online, while a 30-label-trained checkpoint measures 76.7% on its own held-out - i.e. training on more labels may be worse than not training on them",
-  "moves": "not a scoreboard cell - it tests whether the 30-label line is worth training at all",
-  "expected_delta": "if a 12-label model beats a 30-label model on the same 30-label task under the online protocol, the honest recommendation is to train narrow and let transfer do the rest",
-  "stop_rule": "if the online comparison cannot be run at n>=24 per arm within 90 minutes, defer to the next day rather than half-measure it",
-  "why": "it is a direct, cheap, online-protocol comparison that could remove a whole training line",
-  "cost": "2 online runs (24 trials each), no capture"
+  "id": "M53-offline-vs-online",
+  "what": "Run the 30-label checkpoint online on the two held-out layouts used by the offline eval (seeds 509/510) to see whether the 76.7% offline figure reproduces online, which would tell whether the gap is the metric (26px vs region) or the layouts",
+  "moves": "not a scoreboard cell - it closes the last unexplained discrepancy in the 30-label line",
+  "expected_delta": "if online on 509/510 gives ~75%, the metric accounts for the gap; if it gives ~100%, the two held-out layouts are simply harder than fresh ones",
+  "stop_rule": "if the answer is ambiguous at n=12, stop - the band is frozen and this is curiosity, not a claim",
+  "why": "it is the only remaining loose end that could mislead a reader of the claims",
+  "cost": "one online run (12 trials)"
  },
  "attempts": [
   {
@@ -1470,6 +1470,11 @@
    "date": "2026-12-14",
    "action": "Degrade the n=360 band hunt and consolidate the measurement traps",
    "result": "band frozen at n=60; MEASUREMENT_CONVENTIONS.md written; next question shifted to the online 12-vs-30-label comparison"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Same-protocol online comparison of the 12-label and 30-label checkpoints",
+   "result": "30-label 24/24 = 100%, 12-label 22/24 = 92%; wide training helps ~8pt; the 76.7% figure is an offline metric/layout reading, not a band"
   }
  ],
  "blockers": [
@@ -1797,7 +1802,8 @@
   "m48_recording_side": "the separating test is conclusive about the side of the error: shifting the crop origin by +31px leaves the median error at 31.2px (hits 14.4% -> 18.1%), which is exactly what happens when the model keeps clicking the button it sees - so the mismatch is between image content and the recorded coordinates, not in the model. Mechanism still unresolved: a column-variance scan of the screenshot shows the only strong edge at rect.x+10, which does not explain 31px, and separating 'window moved between read and grab' from 'the app's reported coordinate carries a constant offset' needs one more instrument check. The band stays at n=60 (76.7%) and eval_distinct is marked 'data usable, reading convention broken'. Online results are unaffected",
   "m49_window_position": "same checkpoint, same eval code, two datasets: the training capture (tk_distinct, 12-10) has a 4px median error and 76.7%, today's capture has 31px and 14.4%. A +31px crop-origin shift leaves the median error unchanged, so the model is faithful to the picture and the recorded coordinates are off. New quantitative clue: the two captures' rect-union centres differ by 33.5px (680 vs 646.5), the same magnitude as the bias - so the app's reported coordinates likely carry a frame/client constant that shows up when the window lands elsewhere. Two 10-second captures on 12-15 (same pos twice with swapped read/screenshot order, then pos 200,200) will separate timing from a constant offset",
   "m50_capture_path": "five single-layout probes (no dataset rows) settle the mechanism hunt: read-vs-grab order makes no difference, 0.8/1.4/3.0 s settle make no difference, and pos 200,200 moves the rect set by exactly +80px, so the app's reported coordinates are stable and correct. What does differ is the capture path itself: today's eval_distinct has union x0=166 while a controlled probe with the same seed and flags gives x0=226, five times out of five. The only known flag difference is --quiet-header, which the probe passes and the collector does not, and which changes where pack() puts the canvas. Also corrected M48's reasoning: a crop-origin shift keeps a constant bias either way, so it never could separate model-side from recording-side; M49's 4px-vs-31px and this 166-vs-226 comparison are the real evidence",
-  "m51_degrade": "per charter section 5 this line of work is degraded rather than retried: five instrument probes plus three offline analyses ruled out origin maths, jitter distribution, read/grab order, settle time, window position, crop-origin shift and ink alignment, without finding why today's captures carry a 31px bias while the 12-10 training captures do not. The 30-label band is therefore frozen at n=60 (76.7%) and eval_distinct is marked unusable rather than being patched. All the traps found along the way are now written down once in MEASUREMENT_CONVENTIONS.md so the next person does not repeat them"
+  "m51_degrade": "per charter section 5 this line of work is degraded rather than retried: five instrument probes plus three offline analyses ruled out origin maths, jitter distribution, read/grab order, settle time, window position, crop-origin shift and ink alignment, without finding why today's captures carry a 31px bias while the 12-10 training captures do not. The 30-label band is therefore frozen at n=60 (76.7%) and eval_distinct is marked unusable rather than being patched. All the traps found along the way are now written down once in MEASUREMENT_CONVENTIONS.md so the next person does not repeat them",
+  "m52_narrow_vs_wide": "the 12-vs-30-label question is answered under one protocol: with distinct30 / 6x5 / font 9 / jitter 30 online, the 30-label checkpoint scores 24/24 = 100% and the 12-label checkpoint 22/24 = 92% (both misses on 'Build'), so wide training helps by about 8pt and should not be retired - but narrow training transfers well enough to be 93% of the way there. This also resolves the apparent 76.7% vs 92% contradiction: 76.7% is the offline 26px reading on two held-out layouts (n=60), while the same model online on fresh layouts is 100%; the two numbers are both real and not interchangeable. The 12-label arm reproduced M43 exactly (22/24, same word)"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
