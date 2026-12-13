@@ -1,20 +1,19 @@
 {
- "version": 273,
- "updated": "2026-12-13T22:41:12",
- "last_run": "2026-12-13T22:41:12",
+ "version": 274,
+ "updated": "2026-12-13T23:13:34",
+ "last_run": "2026-12-13T23:13:34",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M46-revisit-30label-route",
-  "what": "Re-examine the 30-label route decision against the corrected number: on eval30 a model trained on 30 labels gets 40.6%, while the 12-label checkpoint scores 92% zero-shot on a 30-word vocabulary online, so the route's premise needs rewriting before anything is built on it",
-  "moves": "not a scoreboard cell - it repairs a decision argued from a mislabelled number",
-  "expected_delta": "either the 30-label line is genuinely weak (say so and stop funding it) or the eval30 protocol is the problem (crop/font mismatch), which one controlled run can separate",
-  "stop_rule": "if the two explanations cannot be separated from recorded data alone, run the single cheapest discriminating test and then stop",
-  "why": "E26 decides what happens next and it was argued from 76.8%",
-  "cost": "analysis first, at most one 3-minute eval",
-  "ready": "prereg + per-layout code done; one 3.5-minute eval next cycle"
+  "id": "M47-distinct30-eval-set",
+  "what": "Decide whether to spend one capture on 12 distinct30 eval layouts so the 30-label band gets a proper n=360 reading, or to leave it at n=60 and stop citing it as a band",
+  "moves": "restores or retires a capability band - the last piece of debt in the claims layer",
+  "expected_delta": "with 360 clicks the band gets a CI of about +/-4pt instead of +/-11pt, which is what makes it citable",
+  "stop_rule": "if the collection budget is better spent elsewhere, retire the band to 'n=60 only' and move on",
+  "why": "it is the only remaining metric whose sample size does not support its use in claims",
+  "cost": "1 collection (12 layouts x 30) + 1 eval; no training"
  },
  "attempts": [
   {
@@ -1431,6 +1430,11 @@
    "date": "2026-12-13",
    "action": "Prepare M46 (per-layout diagnosis of the eval30 gap)",
    "result": "per-screenshot hit reporting added to evaluate() and printed by mode_eval; compile clean; prereg written"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "Per-layout diagnosis of the eval30 gap",
+   "result": "spread 0.30-0.43 (no layout overfitting); eval30 is a different vocabulary (3/30 overlap), so M45's withdrawal was wrong and 76.8% at n=60 stands"
   }
  ],
  "blockers": [
@@ -1446,7 +1450,7 @@
   "GUI online evaluation needs an unlocked desktop session; at night the screen locks and screenshot capture fails, so any online eval must run while the session is awake",
   "GUI evaluation hangs intermittently after ~5-6 trials at night (runner and app both alive, no progress); cause unknown, so long runs are split into <=6-trial invocations",
   "Both remaining scoreboard cells (apps 3->4/5, steps 12->20) need a capture, and the collection budget is 2/2 for 2026-12-13 by 05:00. The route is blocked until 2026-12-14 00:00; the only unblock is raising the cap (charter §4), which is the user's lever, not mine",
-  "Any capability band must now state n and layout count: the 76.8% error came from the trainer printing 'held-out' for both n=60 and n=360"
+  "Comparing two numbers now requires checking set, vocabulary, protocol and n first - today this chain produced three errors: missed poll overhead (M34), mean-vs-steady (M41), and cross-vocabulary mistaken for a capability band (M45)"
  ],
  "budget": {
   "date": "2026-12-13",
@@ -1749,7 +1753,8 @@
   "m44_missing_weights": "the 'Join' control could not be run because the checkpoint it needed does not exist, and chasing that exposed something bigger: the three student.pth files behind M8's 76.8% three-seed band are not on disk. florence_tk_distinct/ is empty; the only surviving variant is florence_tk_distinct_s, whose final scores 28.3% and student 38.9% on eval30 - not the 76.8% model. So the 30-label band is not reproducible from current artifacts and is marked 'await re-train verification' in M8's header. The M43 result is unaffected because it used the intact 12-label checkpoint",
   "m45_ready": "debounce cycle (18 min since M44): M45_PREREG written and the data verified, so the re-training can start the moment the window opens. tk_distinct/demo.json has 330 rows over 30 distinct labels with train 9 / val 2 layouts, rects 120x48, so the only missing piece is the training artifact. Criterion: three seeds' student.pth averaging 74-78% restores the citation; if the first seed lands under 50% the claim gets withdrawn instead of retrained blindly",
   "m45_band_corrected": "re-training the 30-label line settled it: the weights are rebuilt, and the 76.8% band turns out to be the trainer's internal held-out (2 layouts, n=60), not eval30 (12 layouts, n=360). Same recipe, same data: n=60 gives 76.7% (median 4px) while eval30 gives 40.6% (median 192px, student.pth) and 38.6% (final.pth). So the old claim is withdrawn and replaced by both numbers with their n. The 12-vs-30 gap is therefore ~50-60pt on eval30, not 15-23pt. M8's methodological point (epoch choice matters more than seed) is unaffected. Only one seed was run, per the stop rule",
-  "m46_ready": "debounce cycle: M46_PREREG written and the per-layout reporting is implemented in evaluate() (each screenshot's hit rate is collected and mode_eval prints layouts/best/worst/median). The question it settles is whether M45's 36-point gap between n=60 (2 layouts) and n=360 (12 layouts) is layout overfitting (then more layouts is the fix and the 30-label route stays) or genuine label difficulty (then ~40% is that route's ceiling). Criterion: a best-worst spread >=0.5 with best >=0.6 means overfitting. The evaluation itself waits for the next cycle"
+  "m46_ready": "debounce cycle: M46_PREREG written and the per-layout reporting is implemented in evaluate() (each screenshot's hit rate is collected and mode_eval prints layouts/best/worst/median). The question it settles is whether M45's 36-point gap between n=60 (2 layouts) and n=360 (12 layouts) is layout overfitting (then more layouts is the fix and the 30-label route stays) or genuine label difficulty (then ~40% is that route's ceiling). Criterion: a best-worst spread >=0.5 with best >=0.6 means overfitting. The evaluation itself waits for the next cycle",
+  "m46_vocab_mismatch": "M46 both answered and overturned M45. Per-layout spread was 0.30-0.43 across all 12 layouts (range 0.13), so layout overfitting is ruled out. But the decisive finding is that eval30 uses the WIDE vocabulary (Copy/Copy All/Copy Path) while tk_distinct trains on distinct30 (Accept/Browse/Cancel): they share only 3 words (New/Open/Save). So the 40.6% was cross-vocabulary transfer, not the 30-label band, and M45's withdrawal of 76.8% was itself wrong - 76.8% (n=60, same vocabulary) reproduces at 76.7% and is legitimate. Correct statement: 30-label same-vocabulary held-out is 76.7% (2 layouts, n=60); eval30 cannot serve as that line's eval set. An n=360 reading would need one capture of 12 distinct30 layouts"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
