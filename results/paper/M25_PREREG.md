@@ -45,3 +45,46 @@
 | 日期 | 版本 | 变更 |
 |---|---|---|
 | 2026-12-13 | v1.0 | 预注册：third20 词表 + 5×4（行距 110）+ radio；先测 H=1 每步 ≥90% 再决定是否测 H=20；采集等预算重置 |
+
+## 6. 运行卡（12-14 预算重置后照抄，两步）
+
+```powershell
+# 1) 采集：12 训练布局 (500-511) + 2 留出 (512/513) + 12 评测布局 (600-611)，每个布局 20 对
+$env:PYTHONPATH='experiments\computer_use\timm_stub'
+python experiments/computer_use/m2_loop_tk.py --collect artifacts/computer_use_inloop/tk_third20/demo.json `
+  --labelset third20 --grid 5x4 --widgets radio --font 11 --jitter 30 --seed 500 --pos 120,120
+# （评测集同样采集到 eval_third20/demo.json，seeds 600-611）
+
+# 2) 训练（约 8 分钟）
+python experiments/computer_use/finetune_florence_tk.py --dataset tk_third20 `
+  --crop 120,200,1000,520 --crop-follow --seed 500
+
+# 3) 先测 H=1 每步（判据 ≥90% 才允许测 H=20）
+python experiments/computer_use/m3e_online.py --arm florence --policy fast `
+  --ckpt artifacts/computer_use_inloop/florence_tk_third20/final.pth `
+  --crop 120,200,1000,520 --crop-follow --app-grid 5x4 --app-widgets radio --app-jitter 30 `
+  --horizon 1 --trials 12 --seed 600 --labelset third20 --out results/computer_use/m25_h1.json
+```
+
+**记录**：20 标签 5×4 的行距是 440//4 = **110px**（≈212 loc 单位，在安全带内）；
+若 `check_crop_fit` 对新数据集报 FAIL，先修裁剪再采集。
+
+## 7. v1.1 补充（2026-12-13 20:0x 采集前检查）：**必须显式 `--jitter 30`**
+
+5×4 的 `ch = 440//4 = 110px`，而应用默认抖动是 `jx 0..90, jy 0..60`，按钮高约 52px
+⇒ **默认抖动下 `60 + 52 = 112 > 110`，相邻行会物理重叠**，正是 `M19` 判为"布局无效"的 2×6 失败机制。
+
+已加 `--jitter N`（两轴同上限），并做重叠机检（9 个 seed：500–505、600、605、611）：
+
+| 检查 | 结果 |
+|---|---|
+| 任意两目标"水平距离 <120px 且垂直距离 <52px" | **0 对（9/9 seed）** |
+| `--jitter 0` 的行位置 | 255 / 365 / 475 / 585（**pitch 110，干净 4 行**） |
+| `--jitter 30` 最坏情形 | 30 + 52 = **82 < 110** ⇒ 不可能重叠 |
+
+⇒ `M25` 的采集/评测命令一律带 **`--jitter 30`**；运行卡已同步。
+默认抖动保持不变（其他历史数据集依赖它，不回溯修改）。
+
+| 日期 | 版本 | 变更 |
+|---|---|---|
+| 2026-12-13 | v1.1 | 加 `--jitter`；5×4 必须用 30（默认 60 会重叠）；9 seed 重叠机检通过 |

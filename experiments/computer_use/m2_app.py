@@ -49,6 +49,9 @@ LIST_ROWS = 0
 if "--list-rows" in sys.argv:
     LIST_ROWS = int(sys.argv[sys.argv.index("--list-rows") + 1])
 GRID = ""
+JITTER = -1
+if "--jitter" in sys.argv:
+    JITTER = int(sys.argv[sys.argv.index("--jitter") + 1])
 if "--grid" in sys.argv:
     GRID = sys.argv[sys.argv.index("--grid") + 1]
 if LABELSET == "confusable":
@@ -228,6 +231,9 @@ def main():
                           command=on_click)
         if SKIN == "column":
             jx, jy = rng.randint(0, 40), 0
+        elif JITTER >= 0:
+            jx = rng.randint(0, JITTER)
+            jy = rng.randint(0, JITTER)
         else:
             jx = rng.randint(0, 90)
             jy = rng.randint(0, 60)
