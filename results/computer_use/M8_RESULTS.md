@@ -1,3 +1,5 @@
+> **2026-12-13 复验状态（重要）**：本文的 76.8% 用的是三个种子的 `student.pth`（留出早停），但**这些权重现在不在盘上**：`artifacts/computer_use_inloop/florence_tk_distinct/` 为空，唯一存在的 `florence_tk_distinct_s/` 变体在 eval30 上只有 **28.3%（final）/ 38.9%（student）**，并非本文的模型。⇒ **引用 76.8% 前必须重训复验**（见 `M44_RESULTS.md`）。
+
 # M8：所谓"训练方差"大部分是**选错 epoch**，不是种子
 
 > 日期：2026-12-11　性质：0 训练（用 M7 三次训练各自已保存的 `student.pth`）
