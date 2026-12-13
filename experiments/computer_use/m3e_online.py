@@ -293,6 +293,10 @@ class SlowArm:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", choices=["florence", "qwen3vl"], required=True)
+    ap.add_argument("--app-jitter", type=int, default=-1,
+                    help="max jitter in px on both axes (-1 = app default; 5x4 needs 30)")
+    ap.add_argument("--app-extra", default="",
+                    help="extra raw args for the app, space separated (escape hatch)")
     ap.add_argument("--app-affordance", type=int, default=0,
                     help="m2e only: 1 = targets get bold + outline + pale fill")
     ap.add_argument("--app-distract", default="", choices=["", "near", "other", "none"],
@@ -373,6 +377,10 @@ def main():
             app_extra += ["--seq-repeat"]
         if args.app_grid:
             app_extra += ["--grid", args.app_grid]
+        if getattr(args, "app_jitter", -1) >= 0:
+            app_extra += ["--jitter", str(args.app_jitter)]
+        if getattr(args, "app_extra", ""):
+            app_extra += args.app_extra.split()
         if getattr(args, "app_affordance", 0):
             app_extra += ["--affordance", str(args.app_affordance)]
         if getattr(args, "app_distract", ""):

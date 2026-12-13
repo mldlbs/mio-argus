@@ -1,21 +1,20 @@
 {
- "version": 262,
- "updated": "2026-12-13T16:10:14",
- "last_run": "2026-12-13T16:10:14",
+ "version": 263,
+ "updated": "2026-12-13T16:46:28",
+ "last_run": "2026-12-13T16:46:28",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M25-20-distinct",
-  "what": "On 12-14 when the collection budget resets: capture third20 on 5x4 (20 labels, row pitch 110) and train tk_third20, then measure H=1 per-step and H=20 with 20 distinct targets",
-  "moves": "steps cell from '20 steps over 12 distinct labels' to '20 steps over 20 distinct labels'",
-  "expected_delta": "the 12-label line holds 99%+ per step; if 20 labels keeps >=90% per step then H=20 stays >=80%",
-  "stop_rule": "if per-step on 20 labels falls below 90% (the 30-label band sits at 85%), record the label-count/horizon trade-off and keep the cell at the 12-distinct reading",
-  "why": "it is the only remaining honest upgrade to a scoreboard cell, and it needs exactly one capture",
-  "cost": "1 collection + 1 training (~10 min)",
-  "needs_desktop": true,
-  "ready": "code + run card + geometry check done; capture waits for the 12-14 budget"
+  "id": "M40-same-program-baseline",
+  "what": "Measure the 8B arm (policy slow) on exactly this program (third20, 5x4, jitter 30, H=1, 6-12 trials) so the cost ratio uses one workload for both arms",
+  "moves": "cost cell: either reach 1/100 with a defensible numerator/denominator, or record the honest per-workload ratio",
+  "expected_delta": "the 8B arm should be 15-25 s per step here; with 217 ms that is 1/69-1/115, so the answer hinges on the measured baseline",
+  "stop_rule": "if the 8B arm cannot complete 6 trials in 90 minutes, record the partial and stop - the charter caps a single run at 90 min",
+  "why": "the last cell cannot be judged until both arms are measured on the same program",
+  "cost": "evaluation only (~10-15 min, 8B is slow)",
+  "needs_desktop": true
  },
  "attempts": [
   {
@@ -1377,6 +1376,11 @@
    "date": "2026-12-13",
    "action": "Close the jitter gap in the collector and rehearse the full capture path",
    "result": "m2_loop_tk forwards --jitter; rehearsal produced 20 rows, 0 overlapping pairs"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "Zero-shot 20-label test (H=1 then H=20) on third20/5x4",
+   "result": "H=1 12/12; H=20 over 20 distinct labels 23/24 = 96% (471/472); steps cell complete without capture"
   }
  ],
  "blockers": [
@@ -1683,7 +1687,8 @@
   "m37_cost_plateau": "ctypes BitBlt copying only the crop rect is 9 ms against 57 ms for the full-screen grab and is pixel-identical (max channel diff 0, 0/520000 pixels differ), so it is adopted. That takes the per-step total to 274 ms and the cost ratio to ~1/73-1/91. Cumulatively the four working levers took 572 -> 274 ms (-52%), i.e. ~1/35 -> ~1/80. Since ~245 ms of that is backbone inference, the cost cell is closed at the plateau: 1/100 would need a smaller backbone or faster runtime. M4 therefore stands at 4/5 cells met",
   "m38_consolidated": "deliverable refreshed against today's measurements: C15 added (the skin-vs-program correction, five programs with four of them zero-shot, the four-clause access condition, the alternative explanations that were ruled out and the boundaries), CLOSING_REPORT_1213 written with the 4/5 scoreboard and the cost plateau, and the reader map now lists four hard conclusions and points at both closing reports. check_status_numbers passes on all 19 numbers",
   "m25_geometry_check": "pre-capture check found a real defect in the M25 plan: 5x4 means a 110px pitch, but the app's default jitter is up to 60px on y and the button is ~52px tall, so 60+52=112 > 110 and adjacent rows physically overlap - exactly the 2x6 mechanism M19 called invalid. Added --jitter N and pinned M25 to 30 (30+52=82 < 110). Overlap machine check over 9 seeds found zero pairs closer than 120px horizontally and 52px vertically. With --jitter 0 the rows sit at 255/365/475/585. Datasets tk_third20/eval_third20 registered and a copy-paste run card added to M25_PREREG",
-  "m25_collector_jitter": "dry run caught the second half of the jitter problem: m2_loop_tk did not forward --jitter at all, so the run card's --jitter 30 would have been ignored (or rejected), silently restoring the overlapping default. Added the flag and ran an end-to-end rehearsal into a temp path (not the real dataset): 20 buttons found, 20 rows written with params.x/y and meta.rect, zero overlapping pairs at dx<120 and dy<48. The run card is now mechanically correct; the real capture still waits for the 12-14 budget"
+  "m25_collector_jitter": "dry run caught the second half of the jitter problem: m2_loop_tk did not forward --jitter at all, so the run card's --jitter 30 would have been ignored (or rejected), silently restoring the overlapping default. Added the flag and ran an end-to-end rehearsal into a temp path (not the real dataset): 20 buttons found, 20 rows written with params.x/y and meta.rect, zero overlapping pairs at dx<120 and dy<48. The run card is now mechanically correct; the real capture still waits for the 12-14 budget",
+  "m39_distinct20": "the M25 capture turned out to be unnecessary: with the third20 vocabulary on a 5x4 grid (110px pitch, jitter 30) the existing 12-label checkpoint scores 12/12 at H=1 and 23/24 = 96% at H=20 over 20 DISTINCT labels (471/472 steps). Label count is not something the model had to learn - 8 of the 20 words were never in training. So the steps cell is complete in its strictest reading with zero capture, and tomorrow's collection budget should be spent on something else. Also noted: per-step was 217 ms here vs 254 ms on the clutter program, so the cost ratio is workload dependent and needs a same-program slow-arm measurement before any 1/100 claim"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -1713,7 +1718,8 @@
   "max_steps_at_80": {
    "target": 20,
    "now": 20,
-   "detail": "20 steps reached with seq-repeat (consecutive permutations over 12 labels, no adjacent repeats): H=20 = 23/24 = 96% trials, 463/464 = 99.8% steps, n=24. CAVEAT: 12 distinct labels, 8 appearing twice - this is '20 steps', not '20 distinct targets' (that still needs M25's third20)"
+   "done": true,
+   "detail": "20 steps over 20 DISTINCT labels, zero-shot on the third20 vocabulary in a 5x4 grid at 110px pitch with --jitter 30: H=1 is 12/12 and H=20 is 23/24 = 96% (471/472 steps, single mid-run failure at step 12). No capture and no training were needed, so the M25 capture is no longer required for this cell"
   },
   "vs_big_model": {
    "target": ">=80%",
@@ -1722,10 +1728,8 @@
   },
   "cost_ratio": {
    "target": "1/100",
-   "now": "~1/73-1/91",
-   "plateau": "~1/80",
-   "closed": true,
-   "detail": "final per-step total 274 ms (254 ms model+capture with a 9 ms BitBlt grab, plus 20 ms polling). Four levers were tried: 512 input fails outright, 8 tokens helps 32%, 20 ms polling helps 45%, pyautogui region capture is slower, ctypes BitBlt saves 48 ms and is pixel-identical. About 245 ms of what remains is backbone inference, so 1/100 needs a smaller backbone or a faster runtime - not parameter tuning. Cell closed at the measured plateau"
+   "now": "1/73-1/91 (clutter) / ~1/92-1/115 (grid)",
+   "detail": "per-step 254 ms on the clutter program and 217 ms on the 20-label grid, both with 8 tokens and the BitBlt grab. The ratio depends on the workload, and the 20-25 s slow-arm baseline was measured on other programs, so the cell is not claimed: the same-program comparison is the next step"
   },
   "offline": {
    "target": true,
