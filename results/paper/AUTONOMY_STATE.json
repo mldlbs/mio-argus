@@ -1,19 +1,19 @@
 {
- "version": 289,
- "updated": "2026-12-14T06:12:20",
- "last_run": "2026-12-14T06:12:20",
+ "version": 290,
+ "updated": "2026-12-14T07:08:23",
+ "last_run": "2026-12-14T07:08:23",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M59-ny-capture",
-  "what": "On 12-15: capture 30-label data with crop 1400x680 (grid at ny 0.13-0.75), train, and check whether the bottom-row failure rate drops from 67-89% to ~20% and the line moves 78% -> ~90%",
-  "moves": "would remove the bimodality that has been masking the 30-label line's real accuracy",
-  "expected_delta": "the measured ny curve predicts a drop from ~83% to ~17-38% failure for the former bottom row",
-  "stop_rule": "if ny<=0.75 still shows >50% bottom-row failure, the curve does not transfer to a larger crop and the band stays as is",
-  "why": "it is the only quantified fix left for a real gap, and the geometry is now pinned rather than guessed",
-  "cost": "1 capture + 1 training (~12 min) + 2 evals"
+  "id": "M60-recapture-fixed",
+  "what": "On 12-15 with capture budget: re-capture tk_distinct and eval_distinct with the clamped app (verify the button span is 395-400px), retrain seed 1, and measure the band on both the offline (26px) and online (region) protocols",
+  "moves": "restores the 30-label band to a defensible number after an instrument bug",
+  "expected_delta": "if clipping was the cause, the previously failing bottom row should behave like the others and the offline figure should move well above 78%",
+  "stop_rule": "if the recapture still shows a bottom-row outlier, clipping was only part of it and the band is retired at whatever it measures",
+  "why": "every 30-label number in the claims currently rests on data with a known defect",
+  "cost": "1 capture + 1 training (~30 min) + 2 evals"
  },
  "attempts": [
   {
@@ -1505,6 +1505,11 @@
    "date": "2026-12-14",
    "action": "Test whether 30 labels fit in 3 rows (10x3) as a way to avoid the high-ny zone",
    "result": "83% but buttons overlap by up to 47px so the layout is invalid; crop arithmetic instead requires 1400x680 with the grid at ny 0.13-0.75"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Retrain with a larger crop to test the ny curve, then chase the residual bottom-row failures",
+   "result": "78.3% and failures unchanged -> root cause is the last row being clipped by the 440px canvas; fixed by clamping jitter, verified 395-400px spans"
   }
  ],
  "blockers": [
@@ -1521,7 +1526,7 @@
   "GUI evaluation hangs intermittently after ~5-6 trials at night (runner and app both alive, no progress); cause unknown, so long runs are split into <=6-trial invocations",
   "Both remaining scoreboard cells (apps 3->4/5, steps 12->20) need a capture, and the collection budget is 2/2 for 2026-12-13 by 05:00. The route is blocked until 2026-12-14 00:00; the only unblock is raising the cap (charter §4), which is the user's lever, not mine",
   "Comparing two numbers now requires checking set, vocabulary, protocol and n first - today this chain produced three errors: missed poll overhead (M34), mean-vs-steady (M41), and cross-vocabulary mistaken for a capability band (M45)",
-  "The 30-label band is frozen at n=60 (76.7%): a n=360 reading would need a capture whose coordinates match the training convention, and five probes plus three analyses could not establish the difference (M47, M48, M49, M50). Not worth more cycles - it is a claims-layer nicety, not a scoreboard cell"
+  "The 30-label numbers (76.7-78.3%) were measured on data captured with the clipped-bottom-row bug; the band needs a re-capture with the fixed app before any of it is quoted again"
  ],
  "budget": {
   "date": "2026-12-14",
@@ -1839,7 +1844,8 @@
   "m55_bottom_rows": "framing is ruled out as the cause of the 30-label misses: shifting the crop down makes it worse (+40 -> 73.3%, +80 -> 63.3%) and shifting up is neutral (-40 -> 76.7%, same 11 bad rows). Bucketing the held-out rows by vertical position gives a monotone gradient - 0%, 9%, 0%, 12%, 46%, 75% - so the 76.7% is really 'the top four rows are near-perfect and the bottom two collapse'. The failures are degenerate repeated coordinates around (1125,720), not small offsets. Per the stop rule this is recorded as a genuine model limit of vertical depth, and framing experiments stop. Actionable options: fewer rows or larger pitch, more bottom-margin samples in training, or accept it and write it into the boundary",
   "m56_layout_prior": "the bottom-row collapse is a layout-prior effect, not depth: the 12-label model on its own 4x3 eval set is 144/144 with a 1px median, so Florence's loc tokens are fine with three rows. In the 30-label training data the bottom row's normalised y spans 0.69-0.90 (width 0.21) while the other rows span 0.09-0.18, and that bottom row is exactly where 46-75% of the misses sit. Shifting the crop so the content moves up made it worse (6 -> 8 bad rows in that row), which is the opposite of what an 'edge of frame' effect predicts and the signature of departing from a learned ny prior. Fix is capture-side: give the 30-label crop extra bottom margin or fewer rows, so all rows have a tight ny band",
   "m57_ny_curve": "the driver is ny - the target's normalised vertical position inside the crop - and it holds under all three framings: failure is 0-8% below 0.6, 11-38% at 0.6-0.75, and 67-89% above 0.85. That corrects M56's prior-spread story: the +40 framing was worse simply because it pushed more targets into the high-ny zone (rows above 0.75 went 6 -> 9), not because of a learned prior. Mechanically this fits the decoder collapsing to a repeated loc-token sequence near the frame bottom - the bad rows all predict around (1125,720), the crop's lower-right corner - and it explains why 4x3 is 144/144: it never reaches ny 0.8. Actionable spec: capture with all targets at ny <= 0.75 (taller crop or fewer rows), expected to move the line from 78% to about 90%",
-  "m58_10x3_invalid": "the 3-row shortcut does not work as hoped: 10x3 scores 83% but the geometry check shows adjacent buttons overlapping by up to 47px (min column gap 73-83px against a ~120px button), which is the same invalidity as the old 2x6 case, so that number is discarded per the prereg's own risk clause. The arithmetic then pins the crop: the 6x5 grid spans 424px vertically, so with a 508px crop it can never satisfy ny<=0.75; a 1400x680 crop (grid = 62% of height) shifted down ~46px gives ny 0.13-0.75. Tomorrow's capture therefore uses the larger crop rather than a squeezed layout"
+  "m58_10x3_invalid": "the 3-row shortcut does not work as hoped: 10x3 scores 83% but the geometry check shows adjacent buttons overlapping by up to 47px (min column gap 73-83px against a ~120px button), which is the same invalidity as the old 2x6 case, so that number is discarded per the prereg's own risk clause. The arithmetic then pins the crop: the 6x5 grid spans 424px vertically, so with a 508px crop it can never satisfy ny<=0.75; a 1400x680 crop (grid = 62% of height) shifted down ~46px gives ny 0.13-0.75. Tomorrow's capture therefore uses the larger crop rather than a squeezed layout",
+  "m59_root_cause_clipping": "retraining on the same rows with a 1072x620 crop and dy 62 (all targets at ny 0.069-0.731) gave 78.3% and left the failures at the highest-ny band, 11 of 11 - so the ny threshold does not extrapolate. Chasing that found the real defect: the canvas is 980x440, place() uses y = y0+40+jy with jy up to 60 and the last row at y0=352, so 452 > 440 and the last row is clipped. Measured rect spans in tk_distinct are 423-448px against a 440px canvas. A clipped widget is a different visual target, which is why that row failed at 46-100%. Fixed by clamping the jitter before place(); six seeds now span 395-400px. Both earlier explanations (M56 prior, M57 ny threshold) are withdrawn - they were chasing this artefact"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",

@@ -40,6 +40,7 @@ if "--skin" in sys.argv:
     SKIN = sys.argv[sys.argv.index("--skin") + 1]
 WIDGETS = "button"
 ROW_H = 44  # list row height (px)
+CANVAS_W, CANVAS_H = 980, 440
 if "--widgets" in sys.argv:
     WIDGETS = sys.argv[sys.argv.index("--widgets") + 1]
 ROW_H = 44
@@ -237,6 +238,9 @@ def main():
         else:
             jx = rng.randint(0, 90)
             jy = rng.randint(0, 60)
+        # keep the widget fully inside the canvas: a clipped last row is a different visual target
+        jx = min(jx, max(0, CANVAS_W - 130 - (x0 + 30)))
+        jy = min(jy, max(0, CANVAS_H - 60 - (y0 + 40)))
         w.place(x=x0 + 30 + jx, y=y0 + 40 + jy)
         widgets.append((label, w))
 

@@ -526,6 +526,8 @@ def main():
                     help="每张截图按自身窗口居中裁剪（尺寸取 --crop 的 w,h），"
                          "多窗口位置数据集必须用这个：单一固定框对每次采集都错位")
     ap.add_argument("--crop-margin", type=int, default=20)
+    ap.add_argument("--crop-dy", type=int, default=0,
+                    help="shift every per-shot crop origin down by N px so the grid sits higher (smaller ny)")
     ap.add_argument("--seed", type=int, default=-1,
                     help="固定 torch/numpy/random 种子；-1 = 不固定")
     ap.add_argument("--crop-jitter", type=int, default=0,
@@ -591,7 +593,7 @@ def main():
             sw, sh = next(r["screen"] for r in list(tr_rows) + list(va_rows)
                           if r["screenshot"] == shot)
             x = int(round(cx - cw / 2.0))
-            y = int(round(cy - ch / 2.0))
+            y = int(round(cy - ch / 2.0)) + int(getattr(args, "crop_dy", 0))
             SHOT_CROP[shot] = (max(0, min(x, sw - cw)), max(0, min(y, sh - ch)), cw, ch)
         CROP = None          # 走 crop_box_for 的 SHOT_CROP 分支
         if getattr(args, "crop_shift", ""):
