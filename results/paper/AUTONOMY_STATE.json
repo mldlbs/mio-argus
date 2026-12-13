@@ -1,19 +1,19 @@
 {
- "version": 247,
- "updated": "2026-12-13T08:49:18",
- "last_run": "2026-12-13T08:49:18",
+ "version": 248,
+ "updated": "2026-12-13T09:13:08",
+ "last_run": "2026-12-13T09:13:08",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M28-apps-real",
-  "what": "On 12-14 (budget reset), capture + train the two prepared apps: M26 frameless labels (3x4, second12) for the apps cell, and M25 third20/5x4 to get 20 distinct targets",
-  "moves": "apps 1 -> 2 strict (a second generator is required for a real increase; M26 stays the same generator so it only widens the 'interface variants' claim), steps 20 -> 20 distinct",
-  "expected_delta": "M26: H=1 >=83% keeps the recipe working without a visible affordance; M25: per-step >=90% gives 20 distinct targets",
-  "stop_rule": "M26 <60% => add 'target needs a visible boundary' to the access conditions; M25 per-step <90% => record the label-count/horizon trade-off",
-  "why": "steps is now at 20/20, so the only cells left are apps (needs a capture or a second generator) and the 20-distinct-target reading",
-  "cost": "2 collections + 2 trainings (~20 min)",
+  "id": "M28-second-program",
+  "what": "On 12-14: capture 144 pairs from m2b_app (--app-script m2b, second12, 4x3, font 12), train dataset tk_canvas, evaluate H=1 on 12 fresh layouts; then M25 if a slot remains",
+  "moves": "apps 1 -> 2 (strict count: a second program, not a second skin)",
+  "expected_delta": "H=1 >=83% would show the recipe survives a different renderer/hit-test path; <60% would show it depends on the generator",
+  "stop_rule": "if H=1 <60%, record the cross-program boundary in the access conditions and stop adding interfaces",
+  "why": "the apps cell is the only one that cannot be moved by evaluation alone, and skins are already counted out",
+  "cost": "1 collection + 1 training (~10 min) + eval",
   "needs_desktop": true
  },
  "attempts": [
@@ -1301,6 +1301,11 @@
    "date": "2026-12-13",
    "action": "Lift the horizon cap with --seq-repeat and measure H=20 (no capture, no training)",
    "result": "23/24 = 96% trials, 463/464 = 99.8% steps; steps 12 -> 20; caveat: 12 distinct labels"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "Write the second synthetic program (Canvas-drawn targets) and wire it into both runners",
+   "result": "m2b_app renders 12 targets at 142-146px pitch; --app-script m2|m2b in m3e_online and m2_loop_tk; 1-trial plumbing check passed; M28 prereg written"
   }
  ],
  "blockers": [
@@ -1316,7 +1321,7 @@
   "GUI online evaluation needs an unlocked desktop session; at night the screen locks and screenshot capture fails, so any online eval must run while the session is awake",
   "GUI evaluation hangs intermittently after ~5-6 trials at night (runner and app both alive, no progress); cause unknown, so long runs are split into <=6-trial invocations",
   "Both remaining scoreboard cells (apps 3->4/5, steps 12->20) need a capture, and the collection budget is 2/2 for 2026-12-13 by 05:00. The route is blocked until 2026-12-14 00:00; the only unblock is raising the cap (charter §4), which is the user's lever, not mine",
-  "queue for 12-14 (after the collection budget resets): capture+train M25 (20 labels, 5x4) for the steps cell, and capture+train M26 (frameless labels) for the apps cell - both are code-ready"
+  "12-14 queue with only 2 collection slots: 1) M28 second program (moves apps 1->2 strict, the only real path), 2) M25 third20/5x4 (upgrades steps to '20 distinct targets'); M26 frameless labels deferred because it is the same generator and adds the least"
  ],
  "budget": {
   "date": "2026-12-13",
@@ -1593,7 +1598,8 @@
   "compound_script": "experiments/paper/compound_check.py recomputes 'per-step ^ actual horizon' from every recorded online json and compares it with the measured trial rate: 97 runs, mean |predicted - measured| = 1.2pt. CLAIMS C12.3 and the reader map's maintenance list now point at it",
   "m26_code": "fifth-app code ready (no capture): --widgets label binds <Button-1> on a frameless tk.Label, so the next capture tests whether the model needs a visible affordance or just reads text. Same vocabulary (second12), same 3x4 pitch 110 and same crop as app 2, so only the appearance differs. Verified 12 clickable labels.",
   "apps_corrected": "self-check: the apps cell was inflated by skins. Strict count is 1, not 3, because all three share one generator and one click path. APPS_COUNT_CORRECTION.md states that under the 'real GUI structurally closed' constraint this cell can realistically reach 2-3 synthetic programs, and splits the claim into 'stable across interface variants' (measured) and 'works across different software' (untested)",
-  "m27_steps20": "the M24 cap was a property of the task generator, not the model: rng.sample without replacement limited horizon to the label count. Added --seq-repeat (consecutive permutations, no adjacent repeats) and measured H=20 on the same checkpoint with zero capture/training: 23/24 = 96% trials, 463/464 = 99.8% steps. max_steps_at_80 12 -> 20. Caveat recorded: 12 distinct labels, so this is '20 steps' not '20 distinct targets'. Also recorded that per-step latency rose 361 -> 482 ms with the cause not yet isolated"
+  "m27_steps20": "the M24 cap was a property of the task generator, not the model: rng.sample without replacement limited horizon to the label count. Added --seq-repeat (consecutive permutations, no adjacent repeats) and measured H=20 on the same checkpoint with zero capture/training: 23/24 = 96% trials, 463/464 = 99.8% steps. max_steps_at_80 12 -> 20. Caveat recorded: 12 distinct labels, so this is '20 steps' not '20 distinct targets'. Also recorded that per-step latency rose 361 -> 482 ms with the cause not yet isolated",
+  "m28_second_program": "wrote the second program (m2b_app) because skins cannot raise the strict apps count: targets are drawn on one Canvas via create_rectangle/create_text with tag_bind hit testing (no widget classes), dark-slate visual language, alternating row insets; same 1000x520 window, same --grid geometry, same state-json protocol so a comparison isolates the program. Verified 12 targets at ~142-146px row pitch. Both runners now take --app-script m2|m2b. A 1-trial plumbing check passed (blocking-instrument, not a result). M28_PREREG written: >=83% at H=1 => apps 1->2 strict; <60% => record a cross-program boundary and stop stacking interfaces"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",

@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "experiments/computer_use/m2_app.py"
+APP_SCRIPTS = {"m2": APP, "m2b": ROOT / "experiments/computer_use/m2b_app.py"}
 STATE = ROOT / "artifacts/computer_use_inloop/m3e_state.json"
 
 
@@ -46,9 +47,12 @@ def safe_screenshot(tries=5, pause=1.0):
                      f"GUI evaluation needs an unlocked, awake desktop session")
 
 
+APP_SELECTED = [None]
+
+
 def start_app(seed, horizon, labelset, pos="120,120", app_extra=None):
     STATE.write_text("{}", encoding="utf-8")
-    cmd = [sys.executable, str(APP), str(STATE), "--seed", str(seed),
+    cmd = [sys.executable, str(APP_SELECTED[0] or APP), str(STATE), "--seed", str(seed),
            "--seq", str(horizon), "--labelset", labelset, "--quiet-header", "--pos", pos]
     if app_extra:
         cmd += list(app_extra)
@@ -220,8 +224,10 @@ class SlowArm:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", choices=["florence", "qwen3vl"], required=True)
+    ap.add_argument("--app-script", default="m2", choices=["m2", "m2b"],
+                    help="which synthetic program to drive (m2b = second program, canvas-drawn targets)")
     ap.add_argument("--app-seq-repeat", type=int, default=0,
-                help="allow horizon > label count by sampling consecutive permutations")
+                    help="allow horizon > label count by sampling consecutive permutations")
     ap.add_argument("--horizon", type=int, required=True)
     ap.add_argument("--trials", type=int, default=6)
     ap.add_argument("--seed", type=int, default=100, help="base seed; trial i uses seed+i")
@@ -274,6 +280,7 @@ def main():
         if args.policy == "hybrid":
             slow = SlowArm(args.slow_python, args.side)
 
+    APP_SELECTED[0] = APP_SCRIPTS[args.app_script]
     rows, ok = [], 0
     start_fail = 0
     for t in range(args.trials):

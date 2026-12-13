@@ -18,6 +18,7 @@ from pywinauto import Application, Desktop
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "experiments/computer_use/m2_app.py"
+APP_SCRIPTS = {"m2": APP, "m2b": ROOT / "experiments/computer_use/m2b_app.py"}
 STATE = Path(r"C:\Users\gf191\AppData\Local\Temp\opencode\m2_state.json")
 LABELS = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot"]
 
@@ -87,12 +88,14 @@ def main():
     ap.add_argument("--skin", default="grid", help="grid|column（由应用校验）")
     ap.add_argument("--sparse", type=int, default=0,
                     help="只画 N 个按钮（M3-w 的候选数实验；0 = 全部）")
+    ap.add_argument("--app-script", default="m2", choices=["m2", "m2b"],
+                    help="which synthetic program to capture from (m2b = canvas-drawn targets)")
     ap.add_argument("--labelset", default="basic",
                     help="basic|confusable|wide|distinct30|second12（取值由应用校验，这里不重复枚举）")
     args = ap.parse_args()
 
     STATE.parent.mkdir(parents=True, exist_ok=True)
-    app_cmd = [sys.executable, str(APP), str(STATE), "--seed", str(args.seed),
+    app_cmd = [sys.executable, str(APP_SCRIPTS[args.app_script]), str(STATE), "--seed", str(args.seed),
                "--pos", args.pos, "--labelset", args.labelset]
     if args.grid:
         app_cmd += ["--grid", args.grid]
