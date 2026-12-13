@@ -37,13 +37,13 @@ def wait_state(path, timeout=25):
     return None
 
 
-def safe_screenshot(tries=5, pause=1.0):
+def safe_screenshot(tries=5, pause=1.0, region=None):
     """pyautogui raises OSError('screen grab failed') when the session is locked or the display sleeps."""
     import pyautogui
     last = None
     for _ in range(tries):
         try:
-            return pyautogui.screenshot()
+            return pyautogui.screenshot(region=region) if region else pyautogui.screenshot()
         except Exception as e:                                    # noqa: BLE001
             last = e
             time.sleep(pause)
@@ -87,7 +87,8 @@ def start_app(seed, horizon, labelset, pos="120,120", app_extra=None):
     return proc, st, origin
 
 
-def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False, res=0, ntok=24):
+def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False, res=0, ntok=24,
+               pre_cropped=False):
     """crop_box: optional 1-element list; when set, the current crop is read from it per call
     (used by --crop-follow, where each trial's window sits at a slightly different origin).
     route=True returns (x, y, mean_logprob) instead of (x, y, None)."""
@@ -107,7 +108,7 @@ def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False, res=0, nt
 
         def brain(img, instr):
             c = crop_box[0] if crop_box is not None else crop
-            if c:
+            if c and not pre_cropped:
                 cx0, cy0, cw, ch = c
                 feed = img.crop((cx0, cy0, cx0 + cw, cy0 + ch))
             else:
@@ -245,6 +246,8 @@ def main():
     ap.add_argument("--trials", type=int, default=6)
     ap.add_argument("--seed", type=int, default=100, help="base seed; trial i uses seed+i")
     ap.add_argument("--labelset", default="confusable")
+    ap.add_argument("--capture", default="full", choices=["full", "region"],
+                    help="region = grab only the crop box instead of the whole screen")
     ap.add_argument("--max-new-tokens", type=int, default=24,
                     help="florence arm: generation budget (a box needs ~8; 24 is the default)")
     ap.add_argument("--res", type=int, default=0,
@@ -294,7 +297,8 @@ def main():
         brain = make_brain(args.arm, args.ckpt, args.side,
                            None if follow is not None else crop, follow,
                            route=(args.policy in ("hybrid", "fast1")), res=getattr(args, "res", 0),
-                           ntok=getattr(args, "max_new_tokens", 24))
+                           ntok=getattr(args, "max_new_tokens", 24),
+                           pre_cropped=(args.capture == "region"))
         if args.policy == "hybrid":
             slow = SlowArm(args.slow_python, args.side)
 
@@ -338,7 +342,11 @@ def main():
         for step, target in enumerate(seq, 1):
             t_step = time.time()
             try:
-                img = safe_screenshot()
+                if args.capture == "region":
+                    box = (follow[0] if (follow is not None and follow[0]) else crop)
+                    img = safe_screenshot(region=tuple(int(v) for v in box)) if box else safe_screenshot()
+                else:
+                    img = safe_screenshot()
             except SystemExit:
                 try:
                     proc.terminate()          # 不要留下孤儿窗口
