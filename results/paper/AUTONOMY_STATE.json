@@ -1,19 +1,19 @@
 {
- "version": 258,
- "updated": "2026-12-13T14:16:20",
- "last_run": "2026-12-13T14:16:20",
+ "version": 259,
+ "updated": "2026-12-13T14:44:54",
+ "last_run": "2026-12-13T14:44:54",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M37-bitblt",
-  "what": "Replace the screenshot with a direct ctypes BitBlt of only the crop rectangle (no new dependency), keep every criterion identical, and re-measure at 8 tokens",
-  "moves": "cost_ratio ~1/64-1/79 -> 1/100 if the grab drops from ~90 ms to ~20 ms",
-  "expected_delta": "the current grab copies the whole 2560x1440 desktop; BitBlt can copy just 1000x520",
-  "stop_rule": "if this does not bring the total to <=0.25 s, declare the cost plateau at ~1/70 on this hardware and stop attacking this cell",
-  "why": "it is the last in-reach mechanism, and the difference from pyautogui is that it never touches the full screen",
-  "cost": "code (~30 lines) + evaluation only (~3 min)"
+  "id": "M38-consolidate",
+  "what": "Fold the M28-M37 results into the deliverable: C15 claim (five programs + the four-clause access condition) and a closing-report refresh that states 4/5 cells with the cost plateau and the latency table",
+  "moves": "deliverable state (not a scoreboard cell) - the scoreboard is now fixed at 4/5",
+  "expected_delta": "the reader-visible summary must match the measured numbers, including the corrected cost ratio",
+  "stop_rule": "if any number in the report cannot be recomputed from results/, fix the report rather than the number",
+  "why": "the evidence changed substantially today (apps 1->5, cost 1/35->1/80) and the summary docs still carry older figures",
+  "cost": "0 compute"
  },
  "attempts": [
   {
@@ -1355,6 +1355,11 @@
    "date": "2026-12-13",
    "action": "Region-only capture plus HF cache restoration",
    "result": "region capture 12/12 but slower (350 vs 314 ms) and rejected; cache had been deleted, restored from hf-mirror with the same snapshot hash"
+  },
+  {
+   "date": "2026-12-13",
+   "action": "ctypes BitBlt capture of only the crop rectangle",
+   "result": "pixel-identical, 57 -> 9 ms, per-step 274 ms, cost ~1/73-1/91; cost cell closed at the ~1/80 plateau"
   }
  ],
  "blockers": [
@@ -1657,7 +1662,8 @@
   "m33_resolution": "tested the one knob that could have moved the cost cell: processor input size. 512 is not a mild degradation but a total failure (0/24 at 423-495 ms) while 768 gives 5/6 at 552 ms in the same session. Two conclusions: the checkpoint is bound to the 768 grid, and latency is dominated by generation, not by the encoder (halving the pixels saves ~15%). Cost stays ~1/40-1/55; the next lever is max_new_tokens (a box needs far fewer than 24)",
   "m34_tokens_and_cost_bug": "8 generated tokens are enough (12/12, and model time drops 474 -> 322 ms), so the 24-token budget was overkill. But the run exposed a cost-measurement error: mean_step_ms excludes the post-click poll wait, and waited_s is 0.25 s on every step, so the honest latency is 0.57 s not 0.36-0.47 s. The cost ratio is therefore corrected downward to ~1/35-1/44. That 250 ms is pure instrument granularity (sleep(0.25) before each state check) and can be reduced to ~20 ms without changing any hit criterion",
   "m35_poll": "the 250 ms post-click poll was instrument granularity, not app latency: with 20 ms polling the same 8-token setup scores 12/12 with zero retries and the per-step total drops 572 -> 314 ms, so the cost ratio moves ~1/35-1/44 -> ~1/64-1/79. Finer polling also makes the retry decision more reliable. What is left of the 294 ms is mostly the full-screen grab (2560x1440 captured, then cropped to 1000x520)",
-  "m36_region_and_cache_loss": "region capture is not faster on Windows: pyautogui forwards to PIL ImageGrab, which grabs the whole screen anyway, so 330 ms vs 294 ms and the ratio worsens to ~1/57-1/71 - rejected, default stays full. More importantly the cycle opened with every Florence run failing because ~/.cache/huggingface had been deleted between 13:40 and 13:56 (a sibling puppeteer dir has a 13:56 write time). huggingface.co is unreachable but hf-mirror.com is, and re-downloading produced the same snapshot hash 5ca5edf5, so evaluations resumed after 2m51s. No data lost: checkpoints and datasets live in the repo"
+  "m36_region_and_cache_loss": "region capture is not faster on Windows: pyautogui forwards to PIL ImageGrab, which grabs the whole screen anyway, so 330 ms vs 294 ms and the ratio worsens to ~1/57-1/71 - rejected, default stays full. More importantly the cycle opened with every Florence run failing because ~/.cache/huggingface had been deleted between 13:40 and 13:56 (a sibling puppeteer dir has a 13:56 write time). huggingface.co is unreachable but hf-mirror.com is, and re-downloading produced the same snapshot hash 5ca5edf5, so evaluations resumed after 2m51s. No data lost: checkpoints and datasets live in the repo",
+  "m37_cost_plateau": "ctypes BitBlt copying only the crop rect is 9 ms against 57 ms for the full-screen grab and is pixel-identical (max channel diff 0, 0/520000 pixels differ), so it is adopted. That takes the per-step total to 274 ms and the cost ratio to ~1/73-1/91. Cumulatively the four working levers took 572 -> 274 ms (-52%), i.e. ~1/35 -> ~1/80. Since ~245 ms of that is backbone inference, the cost cell is closed at the plateau: 1/100 would need a smaller backbone or faster runtime. M4 therefore stands at 4/5 cells met"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -1696,8 +1702,10 @@
   },
   "cost_ratio": {
    "target": "1/100",
-   "now": "~1/64-1/79",
-   "detail": "three attempts measured: 512 input fails outright (0/24), 8 tokens helps (model time -32%), 20 ms polling helps (-45% per step), region capture is slower (+36 ms). Per-step total 314 ms with a full grab; 1/100 would need <=0.25 s, i.e. a faster screenshot mechanism or a smaller model"
+   "now": "~1/73-1/91",
+   "plateau": "~1/80",
+   "closed": true,
+   "detail": "final per-step total 274 ms (254 ms model+capture with a 9 ms BitBlt grab, plus 20 ms polling). Four levers were tried: 512 input fails outright, 8 tokens helps 32%, 20 ms polling helps 45%, pyautogui region capture is slower, ctypes BitBlt saves 48 ms and is pixel-identical. About 245 ms of what remains is backbone inference, so 1/100 needs a smaller backbone or a faster runtime - not parameter tuning. Cell closed at the measured plateau"
   },
   "offline": {
    "target": true,

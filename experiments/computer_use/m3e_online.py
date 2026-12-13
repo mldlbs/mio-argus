@@ -37,6 +37,67 @@ def wait_state(path, timeout=25):
     return None
 
 
+def grab_rect(box):
+    """Copy just `box` (x, y, w, h) from the desktop DC into a PIL image via BitBlt."""
+    import ctypes
+    from ctypes import wintypes
+    from PIL import Image
+
+    x, y, w, h = (int(v) for v in box)
+    user32 = ctypes.WinDLL("user32", use_last_error=True)
+    gdi32 = ctypes.WinDLL("gdi32", use_last_error=True)
+
+    user32.GetDC.restype = wintypes.HDC
+    user32.GetDC.argtypes = [wintypes.HWND]
+    user32.ReleaseDC.argtypes = [wintypes.HWND, wintypes.HDC]
+    gdi32.CreateCompatibleDC.restype = wintypes.HDC
+    gdi32.CreateCompatibleDC.argtypes = [wintypes.HDC]
+    gdi32.CreateCompatibleBitmap.restype = wintypes.HBITMAP
+    gdi32.CreateCompatibleBitmap.argtypes = [wintypes.HDC, ctypes.c_int, ctypes.c_int]
+    gdi32.SelectObject.restype = wintypes.HGDIOBJ
+    gdi32.SelectObject.argtypes = [wintypes.HDC, wintypes.HGDIOBJ]
+    gdi32.BitBlt.argtypes = [wintypes.HDC, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
+                             wintypes.HDC, ctypes.c_int, ctypes.c_int, wintypes.DWORD]
+    gdi32.DeleteObject.argtypes = [wintypes.HGDIOBJ]
+    gdi32.DeleteDC.argtypes = [wintypes.HDC]
+
+    class BMIH(ctypes.Structure):
+        _fields_ = [("biSize", wintypes.DWORD), ("biWidth", wintypes.LONG), ("biHeight", wintypes.LONG),
+                    ("biPlanes", wintypes.WORD), ("biBitCount", wintypes.WORD),
+                    ("biCompression", wintypes.DWORD), ("biSizeImage", wintypes.DWORD),
+                    ("biXPelsPerMeter", wintypes.LONG), ("biYPelsPerMeter", wintypes.LONG),
+                    ("biClrUsed", wintypes.DWORD), ("biClrImportant", wintypes.DWORD)]
+
+    class BMI(ctypes.Structure):
+        _fields_ = [("bmiHeader", BMIH), ("bmiColors", wintypes.DWORD * 3)]
+
+    hdc_screen = user32.GetDC(None)
+    hdc_mem = gdi32.CreateCompatibleDC(hdc_screen)
+    hbmp = gdi32.CreateCompatibleBitmap(hdc_screen, w, h)
+    old = gdi32.SelectObject(hdc_mem, hbmp)
+    SRCCOPY = 0x00CC0020
+    if not gdi32.BitBlt(hdc_mem, 0, 0, w, h, hdc_screen, x, y, SRCCOPY):
+        raise OSError("BitBlt failed")
+    bmi = BMI()
+    bmi.bmiHeader.biSize = ctypes.sizeof(BMIH)
+    bmi.bmiHeader.biWidth = w
+    bmi.bmiHeader.biHeight = -h            # negative = top-down, so no vertical flip
+    bmi.bmiHeader.biPlanes = 1
+    bmi.bmiHeader.biBitCount = 32
+    bmi.bmiHeader.biCompression = 0        # BI_RGB
+    buf = ctypes.create_string_buffer(w * h * 4)
+    gdi32.GetDIBits.argtypes = [wintypes.HDC, wintypes.HBITMAP, wintypes.UINT, wintypes.UINT,
+                                ctypes.c_void_p, ctypes.POINTER(BMI), wintypes.UINT]
+    n = gdi32.GetDIBits(hdc_mem, hbmp, 0, h, buf, ctypes.byref(bmi), 0)
+    gdi32.SelectObject(hdc_mem, old)
+    gdi32.DeleteObject(hbmp)
+    gdi32.DeleteDC(hdc_mem)
+    user32.ReleaseDC(None, hdc_screen)
+    if n != h:
+        raise OSError(f"GetDIBits returned {n}/{h} lines")
+    return Image.frombuffer("RGB", (w, h), buf, "raw", "BGRX", 0, 1)
+
+
 def safe_screenshot(tries=5, pause=1.0, region=None):
     """pyautogui raises OSError('screen grab failed') when the session is locked or the display sleeps."""
     import pyautogui
@@ -246,7 +307,7 @@ def main():
     ap.add_argument("--trials", type=int, default=6)
     ap.add_argument("--seed", type=int, default=100, help="base seed; trial i uses seed+i")
     ap.add_argument("--labelset", default="confusable")
-    ap.add_argument("--capture", default="full", choices=["full", "region"],
+    ap.add_argument("--capture", default="full", choices=["full", "region", "bitblt"],
                     help="region = grab only the crop box instead of the whole screen")
     ap.add_argument("--max-new-tokens", type=int, default=24,
                     help="florence arm: generation budget (a box needs ~8; 24 is the default)")
@@ -298,7 +359,7 @@ def main():
                            None if follow is not None else crop, follow,
                            route=(args.policy in ("hybrid", "fast1")), res=getattr(args, "res", 0),
                            ntok=getattr(args, "max_new_tokens", 24),
-                           pre_cropped=(args.capture == "region"))
+                           pre_cropped=(args.capture in ("region", "bitblt")))
         if args.policy == "hybrid":
             slow = SlowArm(args.slow_python, args.side)
 
@@ -345,6 +406,9 @@ def main():
                 if args.capture == "region":
                     box = (follow[0] if (follow is not None and follow[0]) else crop)
                     img = safe_screenshot(region=tuple(int(v) for v in box)) if box else safe_screenshot()
+                elif args.capture == "bitblt":
+                    box = (follow[0] if (follow is not None and follow[0]) else crop)
+                    img = grab_rect(box) if box else safe_screenshot()
                 else:
                     img = safe_screenshot()
             except SystemExit:
