@@ -1,14 +1,14 @@
 {
- "version": 310,
- "updated": "2026-12-14T17:09:48",
- "last_run": "2026-12-14T17:09:48",
+ "version": 311,
+ "updated": "2026-12-14T17:40:11",
+ "last_run": "2026-12-14T17:40:11",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
   "id": "M72-recapture-main",
-  "what": "On 12-15: geometry gate, capture 21 layouts with the clamped app, then train AND evaluate with --crop 161,227,1072,620 --crop-dy 62 (bottom row at ny~0.73), and measure both protocols against an 88% expectation",
+  "what": "On 12-15: (1) gate, capture 21 distinct30 layouts, train and evaluate with 620/dy62 against the 85% criterion; (2) with the second slot, capture wide (--labelset wide --tag wide2) and run the same recipe to settle whether the wide vocabulary is genuinely harder",
   "moves": "the last open item on the 30-label line",
   "expected_delta": "offline 85-88% at 26px; residual ~14% is the documented floor",
   "stop_rule": "below 78% => retire the band at that value",
@@ -1611,6 +1611,11 @@
    "date": "2026-12-14",
    "action": "Align M62's run card with the combined fix and add --crop-dy to the online runner",
    "result": "training/eval/online all use 1072x620 + dy62; criteria now 85/78; --crop-dy accepted by m3e_online"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Generalise the capture driver and register the wide datasets",
+   "result": "driver takes --labelset/--tag; wide dry run PASS (span 395); tk_wide2/eval_wide2 registered; M77 prereg written"
   }
  ],
  "blockers": [
@@ -1966,7 +1971,8 @@
   "m73_wide_scope": "the geometry audit over all 24 Tk-grid datasets finds 14 with the defect, not just tk_distinct: eval30 (span_y 457, span_x 1013, 64 overlapping pairs), tk_wide, tk_sparse12 and tk_g26 are all affected, while every line that performs best - tk_g34 97.9%, tk_check 100%, tk_radio 100%, tk_hard - has zero overflow and zero overlap. So 'overflow implies failure' holds at dataset level too, and eval30's 360 clicks (the basis of the 30-label numbers) are contaminated as well. A standalone audit tool is committed and the finding is recorded in C17 section 17.1b; wide and sparse lines need their own re-capture",
   "m74_wide_same_cause": "the wide-vocabulary line lands on exactly the same 76.7% as the distinct line, and its failures are again entirely in the bottom rows: 12 of 12 rows at ny 0.8-0.9 fail, while only 2 of the 48 rows at ny<=0.7 do. Dropping those 12 gives 95.8%, essentially the same as the distinct line's 93.8% and the 92% measured online. So 'wide vocabulary is harder' has no support in these numbers - both lines are pinned by the same clipping defect. eval30 and tk_wide are already marked as overflowing, and the wide line is second in the re-capture queue behind the 30-label distinct set",
   "m75_two_effects": "the bottom row is weak for two stacked reasons, now separated: clipping removes pixels (that row fails 12 of 12 when the layout overflows) and position puts it near the crop's lower edge (even on layouts that do not overflow, rows 0-3 are perfect while rows 4 and 5 fail 35% and 80%). M59's earlier attempt at a larger crop failed only because its data was already clipped, so dy could not recover the missing pixels. Tomorrow must therefore combine both fixes: the clamped app plus crop 1072x620 with dy 62, which puts the bottom row at ny about 0.73. Extrapolating the per-row rates gives about 88%",
-  "m76_recipe_wired": "tomorrow's recipe is now mechanically consistent: M62's step list trains and evaluates with crop 1072x620 plus dy 62 (the combined fix from M75), its criteria were updated from the stale 90/80 thresholds to 85/78, and m3e_online gained the same --crop-dy so the online arm matches. Without that last flag the online step in the run card would have failed outright - caught before spending the capture"
+  "m76_recipe_wired": "tomorrow's recipe is now mechanically consistent: M62's step list trains and evaluates with crop 1072x620 plus dy 62 (the combined fix from M75), its criteria were updated from the stale 90/80 thresholds to 85/78, and m3e_online gained the same --crop-dy so the online arm matches. Without that last flag the online step in the run card would have failed outright - caught before spending the capture",
+  "m77_wide_ready": "the wide line is queued for the second capture slot on 12-15: the re-capture driver now takes --labelset and --tag, its wide dry run is clean (30 rows, span 395, PASS), and tk_wide2 / eval_wide2 are registered in DATASETS with the same split convention. M77_PREREG fixes the test: with the same clamp plus 620/dy62 treatment, wide at 85% or better means 'wide is harder' was a clipping artefact, while below 80% alongside distinct at 85%+ means the vocabulary really is harder"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
