@@ -1,7 +1,7 @@
 {
- "version": 317,
- "updated": "2026-12-14T20:39:26",
- "last_run": "2026-12-14T20:39:26",
+ "version": 318,
+ "updated": "2026-12-14T21:09:36",
+ "last_run": "2026-12-14T21:09:36",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
@@ -1646,6 +1646,11 @@
    "date": "2026-12-14",
    "action": "Add overlap and ny guards to the re-capture driver",
    "result": "dry run PASS with overlaps=0 and ny 0.16-0.84; a set failing any of span/overlap/ny is now refused"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Propagate the 30-label correction to the entry pages",
+   "result": "READER_MAP pauses the figure, GOAL_MILESTONES narrows the 12-vs-30 gap from 15-23pt to 0-7pt"
   }
  ],
  "blockers": [
@@ -2008,7 +2013,8 @@
   "m78_ny_harmless": "the clean 4x3 line puts 41 rows at ny>=0.75 and none of them fail, which rules out the 'lower in the frame is harder' story completely - the 6x5 line fails 67-100% in the same ny range only because its training examples were clipped. That leaves 'the training samples were clipped' as the single consistent explanation, removes the need to dodge ny, and reverts tomorrow's recipe to the original 1072x508 crop with the clamped app. The pre-committed expectation stays: rows 4-5 under 15% failure and about 93% overall",
   "m79_resolution_closed": "the last cost attempt is now closed with training evidence, not just inference: retraining the 12-label line at 512 input gives a held-out hit of 0.000 even on the training set, so the 768 grid is structural for this backbone, not a calibration artefact. Cost stays at 1/90 and all six levers have verdicts - four adopted (8 tokens, 20 ms poll, bitblt grab, fp16) and resolution ruled out twice. 1/100 would require a smaller backbone or a faster runtime. Training budget today 35.5 of 300 minutes",
   "m80_invalid": "the attempt to preview tomorrow by dropping the clipped rows from training is invalid rather than negative: the same recipe on the filtered set (294 rows, 36 dropped) collapses to 32.7% with a 154px median while the training loss falls normally to 0.33, i.e. the training distribution itself was changed - row density, union centre and where each label appears all shift, and C6 already established that this model leans on positional priors. The filter rule was also crude (36 rows dropped where about 48 were clipped). Nothing here bears on the diagnosis, the artefact is marked do-not-use, tomorrow's prediction is unchanged, and the episode argues for the real re-capture rather than assembly-style approximations. Training budget today 61.9 of 300 minutes",
-  "m81_driver_guards": "the re-capture driver now refuses a set for three reasons instead of one: widgets outside the canvas (span), overlapping boxes (the M58 failure mode), and targets falling outside the crop (ny outside 0-1). The dry run reports overlaps=0 and ny 0.16-0.84 for the clamped app, against 0.10-0.90 before, because the clamp also tightens the vertical spread. That matters because M80 showed how easily a layout change breaks the model, so the capture should be validated on every axis the model depends on before any training time is spent"
+  "m81_driver_guards": "the re-capture driver now refuses a set for three reasons instead of one: widgets outside the canvas (span), overlapping boxes (the M58 failure mode), and targets falling outside the crop (ny outside 0-1). The dry run reports overlaps=0 and ny 0.16-0.84 for the clamped app, against 0.10-0.90 before, because the clamp also tightens the vertical spread. That matters because M80 showed how easily a layout change breaks the model, so the capture should be validated on every axis the model depends on before any training time is spent",
+  "m82_entry_pages": "the entry pages no longer advertise a contaminated number: READER_MAP's 30-label row now says the figure is paused (old 76.7% came from captures where 8 of 11 layouts overflowed the canvas), with the unclipped 93.8% and the online 92% replacing it, and GOAL_MILESTONES' capability-band row changes the long-standing '12 vs 30 labels differ by 15-23pt' to 'about 0-7pt' because that gap was the clipped data and the cross-vocabulary comparison. The dated changelog entry carries a note that its 76.7%/40.6% are superseded"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",

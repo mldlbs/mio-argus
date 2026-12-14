@@ -15,7 +15,7 @@
 | 结论 | 数字 | 怎么复现 |
 |---|---|---|
 | **12 标签受控界面：10⁸ 全离线、0.5 s/步** | H=6 两批合计 **21/24 = 88%**（步级 98%） | `m3e_online.py --ckpt artifacts/computer_use_inloop/florence_tk_hard_jitter/final.pth --crop 120,120,1000,520 --horizon 6 --labelset confusable` → `M15_DEMO.md` |
-| **30 标签：同词表留出 76.7%（n=60）** | 重训复现；`eval30` 是**另一套词表**（仅 3 词重合），不能当该线评测集 | `M45_RESULTS.md`、`M46_RESULTS.md` |
+| **30 标签：数字暂停引用（数据被裁）** | 旧 76.7%（n=60）来自**控件越出画布**的采集（8/11 布局，`M73`）；剔除被裁行 **93.8%**、在线 **92%** ⇒ 真实水平 ~93%，待 12-15 重采复测 | `M73_RESULTS.md`、`M78_RESULTS.md` |
 | **交叉点由"每步准确率"决定** | H=1 **+8pt 小模型** / H=2 平 / H=4 **−9pt**；整任务 ≈ 每步^H | `M13_RESULTS.md`、`M14_RESULTS.md`（n=36 与 n=24） |
 | **零样本跨程序：同一 232M ckpt 用在四个从未训练的程序上** | **24/24、24/24、24/24、23/24** | `M28B_RESULTS.md`、`M29_RESULTS.md`、`M30_RESULTS.md`、`M32_RESULTS.md` |
 
