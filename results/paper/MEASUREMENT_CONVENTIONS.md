@@ -52,7 +52,13 @@
 **任何新布局都要先量"按钮跨度 vs 画布尺寸"。**
 
 ```
-python experiments/computer_use/check_widget_span.py --grid 6x5 --labelset distinct30 --font 9 --jitter 30   # 期望 VERDICT: PASS
+python experiments/computer_use/check_widget_span.py
+```
+python experiments/computer_use/audit_dataset_geometry.py   # 扫全部已采数据集，标出越界/重叠（M73）
+```
+
+**M73 的结果**：24 个 Tk 网格数据集里 **14 个有几何缺陷**——`tk_distinct`、**`eval30`**、`tk_wide`、`tk_sparse12`、`tk_g26` 都在其中；而**表现最好的几条线**（`tk_g34`/`tk_check`/`tk_radio`/`tk_hard` 及其 eval 集）全部 OK。
+ --grid 6x5 --labelset distinct30 --font 9 --jitter 30   # 期望 VERDICT: PASS
 ```
 
 它同时检查**越界**与**重叠**：6×5 实测 span_y=400、重叠 0（PASS）；10×3 实测 span_x=999、重叠 154 对（FAIL）。采集前必须先跑它。

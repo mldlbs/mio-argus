@@ -1,14 +1,14 @@
 {
- "version": 306,
- "updated": "2026-12-14T15:09:25",
- "last_run": "2026-12-14T15:09:25",
+ "version": 307,
+ "updated": "2026-12-14T15:41:29",
+ "last_run": "2026-12-14T15:41:29",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
   "id": "M72-recapture-main",
-  "what": "On 12-15: run the geometry gate, capture 21 layouts with the clamped app, train with the original recipe, and evaluate offline plus online (M62's criterion: >=85% offline)",
+  "what": "On 12-15: geometry gate, capture 21 layouts with the clamped app, train the original recipe, evaluate both protocols (>=85% offline per M62); then schedule a second capture for the wide line, whose datasets are also clipped",
   "moves": "the last open item on the 30-label line",
   "expected_delta": "offline 85-88% at 26px; residual ~14% is the documented floor",
   "stop_rule": "below 78% => retire the band at that value",
@@ -1590,6 +1590,11 @@
    "date": "2026-12-14",
    "action": "Consolidate the afternoon's four negative results into the claims and closing report",
    "result": "C17 section 17.5 and the closing report now record all four levers with numbers and verdicts"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Audit all captured datasets for the canvas-overflow defect",
+   "result": "14 of 24 Tk-grid datasets overflow, including eval30/tk_wide/tk_sparse12; the best-performing lines all pass, so overflow tracks failure at dataset level too"
   }
  ],
  "blockers": [
@@ -1941,7 +1946,8 @@
   "m69_jitter_not_lever": "crop-jitter 24 was trained and measured against its own prereg criterion and failed it: 86.1% with 38 rows over 100px, where the criterion asked for under 25 rows and at least 88%. The held-out pair did improve 76.7 -> 80.0, but at n=60 that is inside noise, and the median error got worse (3.3 -> 4.8), so jitter trades precision for a little robustness without touching the ~14% floor. Tomorrow's re-capture therefore uses the original recipe. Training budget now 27.5 of 300 minutes",
   "m70_agreement_detector": "a cross-analysis of three existing evaluations found a near-perfect failure detector: predicting the same target under two crop origins (0 and -40px) and requiring the two boxes to agree within 25.6px keeps 80% coverage at 96% accuracy, and every disagreement (12 of 12) is wrong, against a 1e-7 chance under independence. Mechanistically the degenerate outputs are unstable across framing, which is why they disagree. That turns the ~14% random failures into ~20% detectable uncertainty, which is exactly what a refuse-and-route design needs - the fast arm costs 2x (1/90 -> ~1/45) but the disagreement subset can go to the slow arm",
   "m71_detector_unverified": "the two-crop agreement detector transfers only halfway. First, an implementation trap: with --capture bitblt the image is already cropped, so changing the crop origin leaves the pixels untouched and dist2 came out as exactly the shift (40.0) for all 24 steps - the measurement must use --capture full, after which dist2 has a 1.4px median and 4.6px p90. With that fixed, online coverage at 25.6px is 96% (criterion was 70%) and the agreement subset is 100% accurate, but both online runs totalled 36 steps with zero failures - the two disagreements were both correct - so the detector's discriminating power is unverified online. M70's 12-of-12 offline result remains the only evidence, and with the app fixed there is no longer an easy failure-rich online sample. Keep it as an optional fallback in mio_click, do not put it in the claims",
-  "m72_hour_summary": "the afternoon produced four clean negative results and they are now written where they will be read: C17 gained a section listing every lever tried against the ~14% bimodal floor (decoding budget, larger crop, crop-jitter training, two-crop agreement) with its number and verdict, and the closing report carries the same table. The bound is explicit: about 86% at 26px, unchanged by parameter-level means. That is the honest ceiling until the output representation changes or a refuse-and-route layer is validated online"
+  "m72_hour_summary": "the afternoon produced four clean negative results and they are now written where they will be read: C17 gained a section listing every lever tried against the ~14% bimodal floor (decoding budget, larger crop, crop-jitter training, two-crop agreement) with its number and verdict, and the closing report carries the same table. The bound is explicit: about 86% at 26px, unchanged by parameter-level means. That is the honest ceiling until the output representation changes or a refuse-and-route layer is validated online",
+  "m73_wide_scope": "the geometry audit over all 24 Tk-grid datasets finds 14 with the defect, not just tk_distinct: eval30 (span_y 457, span_x 1013, 64 overlapping pairs), tk_wide, tk_sparse12 and tk_g26 are all affected, while every line that performs best - tk_g34 97.9%, tk_check 100%, tk_radio 100%, tk_hard - has zero overflow and zero overlap. So 'overflow implies failure' holds at dataset level too, and eval30's 360 clicks (the basis of the 30-label numbers) are contaminated as well. A standalone audit tool is committed and the finding is recorded in C17 section 17.1b; wide and sparse lines need their own re-capture"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
