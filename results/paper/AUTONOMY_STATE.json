@@ -1,20 +1,19 @@
 {
- "version": 296,
- "updated": "2026-12-14T09:39:26",
- "last_run": "2026-12-14T09:39:26",
+ "version": 297,
+ "updated": "2026-12-14T10:10:40",
+ "last_run": "2026-12-14T10:10:40",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M62-recapture-pending",
-  "what": "On 12-15: run the geometry gate, re-capture tk_distinct (330) and eval_distinct (360) with the clamped app, retrain, and report offline and online with per-layout spans",
-  "moves": "restores a quotable 30-label number",
-  "expected_delta": "spans all <=440 and the offline figure near 93% - the surviving rows of the old data already score 93.8% once the clipped row is removed",
-  "stop_rule": "if spans are fine and offline still lands near 78%, clipping was not the main cause and the band is retired at that value",
-  "why": "it is the only open item on the 30-label line and every current number depends on it",
-  "cost": "1 capture (2 sets) + 1 training (~27 min) + 2 evals",
-  "ready": "driver + splits + DATASETS entries done and dry-verified; execution waits for 12-15 budget"
+  "id": "M64-recapture-plus-confusion-log",
+  "what": "On 12-15: run the gated re-capture, retrain seed 1, and evaluate - with all_buttons now recorded so any Join failure names the word it was confused with",
+  "moves": "restores a quotable 30-label band and closes the Join confusion question at the same time",
+  "expected_delta": "expect ~93% offline (the unclipped rows already score 93.8%) and, if Join fails again, the identity of the confused word",
+  "stop_rule": "if offline lands near 78% again, clipping was not the cause and the band is retired at that value",
+  "why": "one capture answers both open questions",
+  "cost": "1 capture + 1 training (~27 min) + 2 evals"
  },
  "attempts": [
   {
@@ -1541,6 +1540,11 @@
    "date": "2026-12-14",
    "action": "Wire the re-capture driver to emit splits and register the two new datasets",
    "result": "dry run: 30 rows, span 395, splits written, PASS"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Aggregate per-word failure rates across distinct30 online runs",
+   "result": "Join 5/9 = 56% vs 10.4% base rate (p~0.001), scattered positions, far-off clicks => lexical confusion; all_buttons now recorded to identify the confused word"
   }
  ],
  "blockers": [
@@ -1882,7 +1886,8 @@
   "m61b_online_92": "with the fixed app the same 30-label checkpoint scores 22/24 = 92% online, so the offline 76.7-78.3% is confirmed as a clipping artefact rather than a model limit; both failures were 'Join', which also failed twice for the 12-label checkpoint in M43, making it a word-level weakness independent of label count and layout. Claims now carry a short status note: the n=60 figure is not quotable until the re-capture, the online 92% is quotable with its protocol named, and eval30 is excluded because its vocabulary is 'wide'",
   "m62_driver_ready": "wrote capture_distinct30.py, a one-command re-capture for both 30-label sets with the geometry gate built in: it measures each layout's widget span and refuses to write a dataset if any exceeds the 440px canvas. The dry run confirms the fix works end to end - seed 500 now spans 395px where the old capture spanned 423. Registered the plan in M62_PREREG: gate, capture 21 layouts, train seed 1, then both protocols. Execution waits for the 12-15 collection budget",
   "m62_clipping_cost": "the cost of the clipping defect is now quantified without any compute: dropping the clipped bottom row from the offline eval moves 46/60 = 76.7% to 45/48 = 93.8%, and 11 of the 12 dropped rows were misses. So clipping accounts for roughly 17 points and the surviving rows already agree with the 92% measured online. That pins the expectation for the re-capture: unclipped data should land near 93% offline, not 78%",
-  "m62_wired": "the re-capture driver now also writes the split files, and tk_distinct2 / eval_distinct2 are registered in DATASETS, so tomorrow is literally three commands: run the driver (gate built in), train seed 1, evaluate. The dry run still passes (30 rows, span 395) and produces a splits file, so there is no manual step left that could silently produce a mismatched dataset"
+  "m62_wired": "the re-capture driver now also writes the split files, and tk_distinct2 / eval_distinct2 are registered in DATASETS, so tomorrow is literally three commands: run the driver (gate built in), train seed 1, evaluate. The dry run still passes (30 rows, span 395) and produces a splits file, so there is no manual step left that could silently produce a mismatched dataset",
+  "m63_join_word": "aggregating 24 distinct30 online runs (144 steps) gives a per-word table: Join fails 5 of 9 (56%) against a 10.4% base rate, p about 0.001 uncorrected and about 0.03 after Bonferroni over 30 words, while ten other words never fail. The five failures sit at scattered targets and the clicks land 500-800px away, so it is a lexical confusion rather than a position problem, and both the 12-label and 30-label checkpoints show it. Added all_buttons to each step record so the next failure reveals which word it was mistaken for"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",

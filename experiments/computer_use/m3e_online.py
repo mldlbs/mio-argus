@@ -474,6 +474,7 @@ def main():
                     pyautogui.click(x, y)      # 同一点重试一次
             truth = buttons.get(target)
             steps.append({"target": target, "xy": [round(x), round(y)], "truth": truth,
+                          "all_buttons": dict(buttons),
                           "ok": good, "waited_s": round(waited, 2), "retried": retried,
                           "arm_used": used, "conf_lp": round(lp, 4) if lp is not None else None,
                           "step_ms": round(step_ms)})
