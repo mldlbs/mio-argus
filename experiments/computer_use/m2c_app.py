@@ -41,6 +41,13 @@ if "--labelset" in sys.argv:
 if LABELSET == "confusable":
     LABELS = ["Copy", "Copy All", "Copy Path", "Paste", "Paste Special", "Paste Link",
               "Save", "Save As", "Save All", "Open", "Open Recent", "Open Folder"]
+if LABELSET == "distinct30":
+    LABELS = ["Accept", "Browse", "Cancel", "Delete", "Export",
+              "Filter", "Group", "Hide", "Import", "Join",
+              "Keep", "Layer", "Merge", "New", "Open",
+              "Print", "Query", "Rename", "Save", "Trim",
+              "Undo", "Validate", "Zoom", "Add Field", "Build",
+              "Clip", "Dissolve", "Extract", "Flip", "Grid"]
 if LABELSET == "second12":
     LABELS = ["Attach", "Detach", "Lock", "Unlock", "Pin", "Unpin",
               "Sort", "Reverse", "Expand", "Collapse", "Centre", "Rotate"]

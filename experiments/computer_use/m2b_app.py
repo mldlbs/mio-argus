@@ -55,6 +55,13 @@ if LABELSET == "confusable":
 if LABELSET == "fresh12":
     LABELS = ["Bracket", "Cascade", "Dither", "Ember", "Fathom", "Gauge",
               "Hatch", "Ingot", "Jettison", "Kernel", "Lathe", "Mantle"]
+if LABELSET == "distinct30":
+    LABELS = ["Accept", "Browse", "Cancel", "Delete", "Export",
+              "Filter", "Group", "Hide", "Import", "Join",
+              "Keep", "Layer", "Merge", "New", "Open",
+              "Print", "Query", "Rename", "Save", "Trim",
+              "Undo", "Validate", "Zoom", "Add Field", "Build",
+              "Clip", "Dissolve", "Extract", "Flip", "Grid"]
 if LABELSET == "second12":
     LABELS = ["Attach", "Detach", "Lock", "Unlock", "Pin", "Unpin",
               "Sort", "Reverse", "Expand", "Collapse", "Centre", "Rotate"]
