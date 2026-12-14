@@ -57,6 +57,15 @@ python experiments/computer_use/check_widget_span.py --grid 6x5 --labelset disti
 
 它同时检查**越界**与**重叠**：6×5 实测 span_y=400、重叠 0（PASS）；10×3 实测 span_x=999、重叠 154 对（FAIL）。采集前必须先跑它。
 
+## 1e. 重放布局必须复刻应用的随机数流（2026-12-14）
+
+应用对同一 `--seed` 是确定性的，但**随机数消耗顺序**取决于参数：
+评测时 `m3e_online` 会传 `--seq 1`（先抽目标序列），重放时若漏掉它，布局整体不同。
+
+实测：漏 `--seq 1` 时"离真值最近的按钮"是 `Browse`（6px），补上后是 `Join`（**0px**）。
+
+⇒ 任何"用 seed 重放布局"的分析，必须把应用参数与评测时**逐字对齐**（`MEASUREMENT_CONVENTIONS` §1）。
+
 ## 2. 延迟测量的三个坑
 
 | 坑 | 表现 | 正确做法 |
