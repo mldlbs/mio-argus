@@ -1,7 +1,7 @@
 {
- "version": 312,
- "updated": "2026-12-14T18:09:39",
- "last_run": "2026-12-14T18:09:39",
+ "version": 313,
+ "updated": "2026-12-14T18:39:15",
+ "last_run": "2026-12-14T18:39:15",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
@@ -1621,6 +1621,11 @@
    "date": "2026-12-14",
    "action": "Scope C13's affected numbers after the geometry audit",
    "result": "banner added: 30-label absolutes paused, crop-ratio argument retained"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Pre-commit a testable prediction for the re-capture",
+   "result": "clean data should take rows 4-5 from 35%/80% to <15% and overall to ~93%; otherwise the bottom row is intrinsically weak"
   }
  ],
  "blockers": [
@@ -1978,7 +1983,8 @@
   "m75_two_effects": "the bottom row is weak for two stacked reasons, now separated: clipping removes pixels (that row fails 12 of 12 when the layout overflows) and position puts it near the crop's lower edge (even on layouts that do not overflow, rows 0-3 are perfect while rows 4 and 5 fail 35% and 80%). M59's earlier attempt at a larger crop failed only because its data was already clipped, so dy could not recover the missing pixels. Tomorrow must therefore combine both fixes: the clamped app plus crop 1072x620 with dy 62, which puts the bottom row at ny about 0.73. Extrapolating the per-row rates gives about 88%",
   "m76_recipe_wired": "tomorrow's recipe is now mechanically consistent: M62's step list trains and evaluates with crop 1072x620 plus dy 62 (the combined fix from M75), its criteria were updated from the stale 90/80 thresholds to 85/78, and m3e_online gained the same --crop-dy so the online arm matches. Without that last flag the online step in the run card would have failed outright - caught before spending the capture",
   "m77_wide_ready": "the wide line is queued for the second capture slot on 12-15: the re-capture driver now takes --labelset and --tag, its wide dry run is clean (30 rows, span 395, PASS), and tk_wide2 / eval_wide2 are registered in DATASETS with the same split convention. M77_PREREG fixes the test: with the same clamp plus 620/dy62 treatment, wide at 85% or better means 'wide is harder' was a clipping artefact, while below 80% alongside distinct at 85%+ means the vocabulary really is harder",
-  "c13_scoped": "C13's long 30-label narrative (42% / 75% / 64% / 76.8%) cites eval30, tk_wide and tk_distinct, all of which carry the canvas-overflow defect, so a scope banner now sits under its title: those absolute numbers are not quotable until the re-captures land, while the crop-ratio argument (2.56x for Tk against 1.17x for QGIS, and the 8px text-height criterion) is unaffected because it is about scaling, not about the last row being cut"
+  "c13_scoped": "C13's long 30-label narrative (42% / 75% / 64% / 76.8%) cites eval30, tk_wide and tk_distinct, all of which carry the canvas-overflow defect, so a scope banner now sits under its title: those absolute numbers are not quotable until the re-captures land, while the crop-ratio argument (2.56x for Tk against 1.17x for QGIS, and the 8px text-height criterion) is unaffected because it is about scaling, not about the last row being cut",
+  "m62_bottom_row_prediction": "the three explanations for the bottom-row weakness reduce to one: not the ny threshold (M59's taller crop left the bottom row failing outright), not the row index per se (the 4x3 line, whose data was never clipped, is 144/144 at a 1px median), but the training examples themselves being clipped - M59 changed where the model looked without ever giving it an unclipped training sample. M62 now carries a pre-committed prediction so the result cannot be explained after the fact: with clean data, rows 4 and 5 should drop from 35%/80% failure to under 15% and the overall figure should reach about 93%, matching the clean 4x3 line"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
