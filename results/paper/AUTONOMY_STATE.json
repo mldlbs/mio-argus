@@ -1,7 +1,7 @@
 {
- "version": 300,
- "updated": "2026-12-14T11:44:10",
- "last_run": "2026-12-14T11:44:10",
+ "version": 301,
+ "updated": "2026-12-14T12:09:50",
+ "last_run": "2026-12-14T12:09:50",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
@@ -10,7 +10,7 @@
   "id": "M64-recapture-plus-confusion-log",
   "what": "On 12-15: run the gated re-capture, retrain seed 1, and evaluate - with all_buttons now recorded so any Join failure names the word it was confused with",
   "moves": "restores a quotable 30-label band and closes the Join confusion question at the same time",
-  "expected_delta": "expect ~93% offline (the unclipped rows already score 93.8%) and, if Join fails again, the identity of the confused word",
+  "expected_delta": "spans all <=440 and offline 85-88% at 26px - not 93%, because a ~12% bimodal failure floor exists even on unclipped in-sample layouts",
   "stop_rule": "if offline lands near 78% again, clipping was not the cause and the band is retired at that value",
   "why": "one capture answers both open questions",
   "cost": "1 capture + 1 training (~27 min) + 2 evals"
@@ -1560,6 +1560,11 @@
    "date": "2026-12-14",
    "action": "Check the Join weakness on all 330 in-sample rows",
    "result": "Join 3/11 = 27%, tied with six other words => finding withdrawn; in-sample ceiling is 85.2% at 26px"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Split in-sample failures by whether the layout overflows the canvas",
+   "result": "clipped 15% vs unclipped 12% => clipping acts through the clipped row; a ~12% bimodal floor remains, so the re-capture expectation drops from ~93% to 85-88%"
   }
  ],
  "blockers": [
@@ -1905,7 +1910,8 @@
   "m63_join_word": "aggregating 24 distinct30 online runs (144 steps) gives a per-word table: Join fails 5 of 9 (56%) against a 10.4% base rate, p about 0.001 uncorrected and about 0.03 after Bonferroni over 30 words, while ten other words never fail. The five failures sit at scattered targets and the clicks land 500-800px away, so it is a lexical confusion rather than a position problem, and both the 12-label and 30-label checkpoints show it. Added all_buttons to each step record so the next failure reveals which word it was mistaken for",
   "m64_consolidated": "C17 and CLOSING_REPORT_1214 now carry the day's substance: the clipping defect (canvas 440 vs span up to 458, 8 of 11 layouts affected), its cost (76.7% -> 93.8% once the clipped row is dropped, with 92% online agreeing), the fix (jitter clamp, span 423 -> 395), the gate and re-capture tools, and the per-word finding that Join fails 5 of 9 against a 10.4% base rate. The reader map points at both closing reports and the claims index runs to C17. All 19 cited numbers still verify",
   "m65_join_confusions": "the Join confusions are now named, without any capture, by replaying the app deterministically from the failing seeds: seed 1610 landed on Build (41px) and seed 1611 on Flip (50px), so the confusion target is not fixed. The replay only matched after passing --seq 1, because the app draws the target sequence first and that consumes the RNG; without it the nearest button to the recorded truth was Browse at 6px, with it Join at 0px. That requirement is now written into the conventions. Only two failures are replayable - the rest predate the jitter clamp or come from the invalid 10x3 layout",
-  "m66_join_not_replicated": "the Join finding does not replicate: on all 330 rows in-sample, Join fails 3 of 11 (27%) and ties with six other words for worst, so the online 5 of 9 (56%) was small-sample noise or an online-only adjacency effect. C17 has been rewritten to withdraw it. The more solid observation from the same run is that even on layouts the model trained on, only 85.2% land within 26px (median 4px), i.e. about 15% are the bimodal catastrophic misses seen in M54 - independent of word and of layout familiarity, and on top of the clipping defect"
+  "m66_join_not_replicated": "the Join finding does not replicate: on all 330 rows in-sample, Join fails 3 of 11 (27%) and ties with six other words for worst, so the online 5 of 9 (56%) was small-sample noise or an online-only adjacency effect. C17 has been rewritten to withdraw it. The more solid observation from the same run is that even on layouts the model trained on, only 85.2% land within 26px (median 4px), i.e. about 15% are the bimodal catastrophic misses seen in M54 - independent of word and of layout familiarity, and on top of the clipping defect",
+  "m67_two_problems": "the 30-label line has two independent problems, now separated on the 330 in-sample rows: layouts whose span exceeds the 440px canvas fail 15% while those inside it fail 12%, so clipping costs its 17pt mainly through the one clipped row and the rest of a clipped layout is nearly unaffected. The second problem is a ~12% bimodal failure floor that exists even on layouts the model trained on - median error 3-4px but those rows collapse to a repeated coordinate near the crop's bottom-right. That is why M62's expectation is corrected from ~93% to 85-88%, and the criterion now treats >=85% as the clipping hypothesis being delivered"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
