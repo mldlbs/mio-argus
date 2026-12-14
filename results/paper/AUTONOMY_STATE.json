@@ -1,7 +1,7 @@
 {
- "version": 311,
- "updated": "2026-12-14T17:40:11",
- "last_run": "2026-12-14T17:40:11",
+ "version": 312,
+ "updated": "2026-12-14T18:09:39",
+ "last_run": "2026-12-14T18:09:39",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
@@ -1616,6 +1616,11 @@
    "date": "2026-12-14",
    "action": "Generalise the capture driver and register the wide datasets",
    "result": "driver takes --labelset/--tag; wide dry run PASS (span 395); tk_wide2/eval_wide2 registered; M77 prereg written"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Scope C13's affected numbers after the geometry audit",
+   "result": "banner added: 30-label absolutes paused, crop-ratio argument retained"
   }
  ],
  "blockers": [
@@ -1972,7 +1977,8 @@
   "m74_wide_same_cause": "the wide-vocabulary line lands on exactly the same 76.7% as the distinct line, and its failures are again entirely in the bottom rows: 12 of 12 rows at ny 0.8-0.9 fail, while only 2 of the 48 rows at ny<=0.7 do. Dropping those 12 gives 95.8%, essentially the same as the distinct line's 93.8% and the 92% measured online. So 'wide vocabulary is harder' has no support in these numbers - both lines are pinned by the same clipping defect. eval30 and tk_wide are already marked as overflowing, and the wide line is second in the re-capture queue behind the 30-label distinct set",
   "m75_two_effects": "the bottom row is weak for two stacked reasons, now separated: clipping removes pixels (that row fails 12 of 12 when the layout overflows) and position puts it near the crop's lower edge (even on layouts that do not overflow, rows 0-3 are perfect while rows 4 and 5 fail 35% and 80%). M59's earlier attempt at a larger crop failed only because its data was already clipped, so dy could not recover the missing pixels. Tomorrow must therefore combine both fixes: the clamped app plus crop 1072x620 with dy 62, which puts the bottom row at ny about 0.73. Extrapolating the per-row rates gives about 88%",
   "m76_recipe_wired": "tomorrow's recipe is now mechanically consistent: M62's step list trains and evaluates with crop 1072x620 plus dy 62 (the combined fix from M75), its criteria were updated from the stale 90/80 thresholds to 85/78, and m3e_online gained the same --crop-dy so the online arm matches. Without that last flag the online step in the run card would have failed outright - caught before spending the capture",
-  "m77_wide_ready": "the wide line is queued for the second capture slot on 12-15: the re-capture driver now takes --labelset and --tag, its wide dry run is clean (30 rows, span 395, PASS), and tk_wide2 / eval_wide2 are registered in DATASETS with the same split convention. M77_PREREG fixes the test: with the same clamp plus 620/dy62 treatment, wide at 85% or better means 'wide is harder' was a clipping artefact, while below 80% alongside distinct at 85%+ means the vocabulary really is harder"
+  "m77_wide_ready": "the wide line is queued for the second capture slot on 12-15: the re-capture driver now takes --labelset and --tag, its wide dry run is clean (30 rows, span 395, PASS), and tk_wide2 / eval_wide2 are registered in DATASETS with the same split convention. M77_PREREG fixes the test: with the same clamp plus 620/dy62 treatment, wide at 85% or better means 'wide is harder' was a clipping artefact, while below 80% alongside distinct at 85%+ means the vocabulary really is harder",
+  "c13_scoped": "C13's long 30-label narrative (42% / 75% / 64% / 76.8%) cites eval30, tk_wide and tk_distinct, all of which carry the canvas-overflow defect, so a scope banner now sits under its title: those absolute numbers are not quotable until the re-captures land, while the crop-ratio argument (2.56x for Tk against 1.17x for QGIS, and the 8px text-height criterion) is unaffected because it is about scaling, not about the last row being cut"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
