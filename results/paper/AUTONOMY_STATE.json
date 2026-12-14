@@ -1,7 +1,7 @@
 {
- "version": 315,
- "updated": "2026-12-14T19:48:02",
- "last_run": "2026-12-14T19:48:02",
+ "version": 316,
+ "updated": "2026-12-14T20:37:05",
+ "last_run": "2026-12-14T20:37:05",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
@@ -1636,6 +1636,11 @@
    "date": "2026-12-14",
    "action": "Retrain the 12-label line at 512 input to test whether resolution is a calibration artefact",
    "result": "held-out 0.000 even on training data => 768 is structural; cost closed at 1/90"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Train on the dataset with clipped rows removed to preview the re-capture",
+   "result": "32.7% with a 154px median, training loss normal => the manipulation broke the distribution; marked invalid and not used"
   }
  ],
  "blockers": [
@@ -1656,8 +1661,8 @@
  ],
  "budget": {
   "date": "2026-12-14",
-  "train_runs_today": 2,
-  "train_minutes_today": 35.5,
+  "train_runs_today": 3,
+  "train_minutes_today": 61.9,
   "train_minutes_cap": 300,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 2,
@@ -1996,7 +2001,8 @@
   "c13_scoped": "C13's long 30-label narrative (42% / 75% / 64% / 76.8%) cites eval30, tk_wide and tk_distinct, all of which carry the canvas-overflow defect, so a scope banner now sits under its title: those absolute numbers are not quotable until the re-captures land, while the crop-ratio argument (2.56x for Tk against 1.17x for QGIS, and the 8px text-height criterion) is unaffected because it is about scaling, not about the last row being cut",
   "m62_bottom_row_prediction": "the three explanations for the bottom-row weakness reduce to one: not the ny threshold (M59's taller crop left the bottom row failing outright), not the row index per se (the 4x3 line, whose data was never clipped, is 144/144 at a 1px median), but the training examples themselves being clipped - M59 changed where the model looked without ever giving it an unclipped training sample. M62 now carries a pre-committed prediction so the result cannot be explained after the fact: with clean data, rows 4 and 5 should drop from 35%/80% failure to under 15% and the overall figure should reach about 93%, matching the clean 4x3 line",
   "m78_ny_harmless": "the clean 4x3 line puts 41 rows at ny>=0.75 and none of them fail, which rules out the 'lower in the frame is harder' story completely - the 6x5 line fails 67-100% in the same ny range only because its training examples were clipped. That leaves 'the training samples were clipped' as the single consistent explanation, removes the need to dodge ny, and reverts tomorrow's recipe to the original 1072x508 crop with the clamped app. The pre-committed expectation stays: rows 4-5 under 15% failure and about 93% overall",
-  "m79_resolution_closed": "the last cost attempt is now closed with training evidence, not just inference: retraining the 12-label line at 512 input gives a held-out hit of 0.000 even on the training set, so the 768 grid is structural for this backbone, not a calibration artefact. Cost stays at 1/90 and all six levers have verdicts - four adopted (8 tokens, 20 ms poll, bitblt grab, fp16) and resolution ruled out twice. 1/100 would require a smaller backbone or a faster runtime. Training budget today 35.5 of 300 minutes"
+  "m79_resolution_closed": "the last cost attempt is now closed with training evidence, not just inference: retraining the 12-label line at 512 input gives a held-out hit of 0.000 even on the training set, so the 768 grid is structural for this backbone, not a calibration artefact. Cost stays at 1/90 and all six levers have verdicts - four adopted (8 tokens, 20 ms poll, bitblt grab, fp16) and resolution ruled out twice. 1/100 would require a smaller backbone or a faster runtime. Training budget today 35.5 of 300 minutes",
+  "m80_invalid": "the attempt to preview tomorrow by dropping the clipped rows from training is invalid rather than negative: the same recipe on the filtered set (294 rows, 36 dropped) collapses to 32.7% with a 154px median while the training loss falls normally to 0.33, i.e. the training distribution itself was changed - row density, union centre and where each label appears all shift, and C6 already established that this model leans on positional priors. The filter rule was also crude (36 rows dropped where about 48 were clipped). Nothing here bears on the diagnosis, the artefact is marked do-not-use, tomorrow's prediction is unchanged, and the episode argues for the real re-capture rather than assembly-style approximations. Training budget today 61.9 of 300 minutes"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
