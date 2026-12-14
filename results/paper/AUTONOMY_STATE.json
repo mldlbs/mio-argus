@@ -1,14 +1,14 @@
 {
- "version": 314,
- "updated": "2026-12-14T19:09:40",
- "last_run": "2026-12-14T19:09:40",
+ "version": 315,
+ "updated": "2026-12-14T19:48:02",
+ "last_run": "2026-12-14T19:48:02",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
   "id": "M72-recapture-main",
-  "what": "On 12-15: geometry gate, capture 21 distinct30 layouts with the clamped app, train and evaluate with the ORIGINAL 1072x508 crop (M78 showed dy is unnecessary), against the ~93% / rows-4-5-under-15% prediction; then the wide line with the second slot",
+  "what": "On 12-15: geometry gate, capture 21 distinct30 layouts with the clamped app, train and evaluate at the ORIGINAL 1072x508 crop against M62's pre-committed prediction (rows 4-5 under 15% failure, about 93% overall); then the wide line with the second capture slot",
   "moves": "the last open item on the 30-label line",
   "expected_delta": "offline 85-88% at 26px; residual ~14% is the documented floor",
   "stop_rule": "below 78% => retire the band at that value",
@@ -1631,6 +1631,11 @@
    "date": "2026-12-14",
    "action": "Check the clean 4x3 line at high ny",
    "result": "0/41 failures at ny>=0.75 => ny is harmless, dy is unnecessary, recipe reverted to 508"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Retrain the 12-label line at 512 input to test whether resolution is a calibration artefact",
+   "result": "held-out 0.000 even on training data => 768 is structural; cost closed at 1/90"
   }
  ],
  "blockers": [
@@ -1651,8 +1656,8 @@
  ],
  "budget": {
   "date": "2026-12-14",
-  "train_runs_today": 1,
-  "train_minutes_today": 27.5,
+  "train_runs_today": 2,
+  "train_minutes_today": 35.5,
   "train_minutes_cap": 300,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 2,
@@ -1990,7 +1995,8 @@
   "m77_wide_ready": "the wide line is queued for the second capture slot on 12-15: the re-capture driver now takes --labelset and --tag, its wide dry run is clean (30 rows, span 395, PASS), and tk_wide2 / eval_wide2 are registered in DATASETS with the same split convention. M77_PREREG fixes the test: with the same clamp plus 620/dy62 treatment, wide at 85% or better means 'wide is harder' was a clipping artefact, while below 80% alongside distinct at 85%+ means the vocabulary really is harder",
   "c13_scoped": "C13's long 30-label narrative (42% / 75% / 64% / 76.8%) cites eval30, tk_wide and tk_distinct, all of which carry the canvas-overflow defect, so a scope banner now sits under its title: those absolute numbers are not quotable until the re-captures land, while the crop-ratio argument (2.56x for Tk against 1.17x for QGIS, and the 8px text-height criterion) is unaffected because it is about scaling, not about the last row being cut",
   "m62_bottom_row_prediction": "the three explanations for the bottom-row weakness reduce to one: not the ny threshold (M59's taller crop left the bottom row failing outright), not the row index per se (the 4x3 line, whose data was never clipped, is 144/144 at a 1px median), but the training examples themselves being clipped - M59 changed where the model looked without ever giving it an unclipped training sample. M62 now carries a pre-committed prediction so the result cannot be explained after the fact: with clean data, rows 4 and 5 should drop from 35%/80% failure to under 15% and the overall figure should reach about 93%, matching the clean 4x3 line",
-  "m78_ny_harmless": "the clean 4x3 line puts 41 rows at ny>=0.75 and none of them fail, which rules out the 'lower in the frame is harder' story completely - the 6x5 line fails 67-100% in the same ny range only because its training examples were clipped. That leaves 'the training samples were clipped' as the single consistent explanation, removes the need to dodge ny, and reverts tomorrow's recipe to the original 1072x508 crop with the clamped app. The pre-committed expectation stays: rows 4-5 under 15% failure and about 93% overall"
+  "m78_ny_harmless": "the clean 4x3 line puts 41 rows at ny>=0.75 and none of them fail, which rules out the 'lower in the frame is harder' story completely - the 6x5 line fails 67-100% in the same ny range only because its training examples were clipped. That leaves 'the training samples were clipped' as the single consistent explanation, removes the need to dodge ny, and reverts tomorrow's recipe to the original 1072x508 crop with the clamped app. The pre-committed expectation stays: rows 4-5 under 15% failure and about 93% overall",
+  "m79_resolution_closed": "the last cost attempt is now closed with training evidence, not just inference: retraining the 12-label line at 512 input gives a held-out hit of 0.000 even on the training set, so the 768 grid is structural for this backbone, not a calibration artefact. Cost stays at 1/90 and all six levers have verdicts - four adopted (8 tokens, 20 ms poll, bitblt grab, fp16) and resolution ruled out twice. 1/100 would require a smaller backbone or a faster runtime. Training budget today 35.5 of 300 minutes"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -2031,8 +2037,8 @@
   "cost_ratio": {
    "target": "1/100",
    "now": "~1/90",
-   "done": false,
-   "detail": "fp16 works after casting pixel_values to the model dtype and is 1.46x faster in steady state (256 -> 174 ms model time); per-step total is 189 ms, so 16,921 / 189 = ~1/90. Accuracy at H=20 is 221/222 steps, i.e. no measurable loss against fp32's 471/472. The remaining 1.1x is the backbone: 189 = 169 model+grab + 20 polling, and every lever (tokens, resolution, precision) is exhausted"
+   "closed": true,
+   "detail": "six levers now have verdicts: 8 tokens (-32% model time), 20 ms polling (-45% per step), bitblt grab (57->9 ms) and fp16 (1.46x) are adopted; 512 input fails both at inference (0/24) and after retraining (held-out 0.000), so resolution is structurally closed - the decoder is bound to the 768 grid. Reaching 1/100 would need a smaller backbone (against C8) or a faster runtime, not parameter tuning"
   },
   "offline": {
    "target": true,

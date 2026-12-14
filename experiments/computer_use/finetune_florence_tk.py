@@ -221,12 +221,15 @@ def loc_tokens(box, W, H):
 
 
 # ---------------------------------------------------------------- model
-def load_model(dtype="float32"):
+def load_model(dtype="float32", res=0):
     import torch
     from transformers import AutoModelForCausalLM, AutoProcessor
     model = AutoModelForCausalLM.from_pretrained(MODEL, trust_remote_code=True,
                                                  torch_dtype=getattr(torch, dtype))
     proc = AutoProcessor.from_pretrained(MODEL, trust_remote_code=True)
+    if res:
+        proc.image_processor.size = {"height": int(res), "width": int(res)}
+        print(f"[res] processor input {res}x{res}", flush=True)
     return model, proc
 
 
@@ -365,7 +368,7 @@ def mode_train(args):
     from torch.optim import AdamW
 
     train, val = load_pairs()
-    model, proc = load_model(args.dtype)
+    model, proc = load_model(args.dtype, int(getattr(args, "res", 0)))
     if args.freeze_vision:
         frozen = 0
         for name, prm in model.named_parameters():
@@ -483,7 +486,7 @@ def mode_eval(args):
     import torch
 
     _, val = load_pairs()
-    model, proc = load_model(args.dtype)
+    model, proc = load_model(args.dtype, int(getattr(args, "res", 0)))
     ckpt = Path(args.eval_ckpt) if getattr(args, "eval_ckpt", "") else CKPT
     if ckpt.exists():
         model.load_state_dict(torch.load(ckpt, map_location="cpu"), strict=False)
@@ -546,6 +549,8 @@ def main():
                     help="每张截图按自身窗口居中裁剪（尺寸取 --crop 的 w,h），"
                          "多窗口位置数据集必须用这个：单一固定框对每次采集都错位")
     ap.add_argument("--crop-margin", type=int, default=20)
+    ap.add_argument("--res", type=int, default=0,
+                    help="processor input square size; 0 = model default 768. Training and eval must match")
     ap.add_argument("--crop-dy", type=int, default=0,
                     help="shift every per-shot crop origin down by N px so the grid sits higher (smaller ny)")
     ap.add_argument("--seed", type=int, default=-1,
@@ -637,7 +642,7 @@ def main():
     if args.mode == "dry":
         import torch as _torch
         train, _ = load_pairs()
-        model, proc = load_model(args.dtype)
+        model, proc = load_model(args.dtype, int(getattr(args, "res", 0)))
         model.to("cuda").eval()
         for row in train[:2]:
             inputs, labels = build_example(proc, row)
