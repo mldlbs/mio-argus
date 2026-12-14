@@ -61,6 +61,17 @@ def run_set(name, seeds, out_dir):
         status = "OK" if span <= CANVAS_H else "CLIPPED"
         print(f"  seed {seed}: {len(rows)} rows  span={span}  {status}")
     (out_dir / "demo.json").write_text(json.dumps(rows_all, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    # splits: eval sets hold everything in val; the training set keeps 509/510 as held-out
+    layouts = sorted({r["meta"]["task"] for r in rows_all})
+    if name.startswith("eval"):
+        split_doc = {"train": [], "val": layouts}
+    else:
+        held = [x for x in layouts if x.endswith("509") or x.endswith("510")]
+        split_doc = {"train": [x for x in layouts if x not in held], "val": held}
+    split_path = ROOT / "results/computer_use" / f"{name}_splits.json"
+    split_path.write_text(json.dumps(split_doc, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[{name}] splits -> {split_path.name}: train={len(split_doc['train'])} val={len(split_doc['val'])}")
     print(f"[{name}] {len(rows_all)} rows -> {out_dir / 'demo.json'}  worst span={worst}")
     return rows_all, worst
 

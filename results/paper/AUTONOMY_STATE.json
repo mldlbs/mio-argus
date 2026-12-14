@@ -1,7 +1,7 @@
 {
- "version": 295,
- "updated": "2026-12-14T09:11:08",
- "last_run": "2026-12-14T09:11:08",
+ "version": 296,
+ "updated": "2026-12-14T09:39:26",
+ "last_run": "2026-12-14T09:39:26",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
@@ -14,7 +14,7 @@
   "stop_rule": "if spans are fine and offline still lands near 78%, clipping was not the main cause and the band is retired at that value",
   "why": "it is the only open item on the 30-label line and every current number depends on it",
   "cost": "1 capture (2 sets) + 1 training (~27 min) + 2 evals",
-  "ready": "driver written and dry-verified (span 423 -> 395); execution waits for 12-15 budget"
+  "ready": "driver + splits + DATASETS entries done and dry-verified; execution waits for 12-15 budget"
  },
  "attempts": [
   {
@@ -1536,6 +1536,11 @@
    "date": "2026-12-14",
    "action": "Quantify what the clipping defect costs by dropping the clipped bottom row",
    "result": "76.7% -> 93.8% (45/48); 11 of the 12 dropped rows were misses, matching the online 92%"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Wire the re-capture driver to emit splits and register the two new datasets",
+   "result": "dry run: 30 rows, span 395, splits written, PASS"
   }
  ],
  "blockers": [
@@ -1876,7 +1881,8 @@
   "m60_clipping_supported": "the clipping hypothesis now has quantitative support across every dataset we have: layouts that scored 100% never exceed the canvas (eval_radio 341-394, tk_radio 361-396, eval_check 367-428, all 0/12 or 0/11 over), while tk_distinct spans 423-458 with 8 of 11 layouts over 440. The two held-out layouts used by the eval are precisely two of the clipped ones (455 and 450, over by 15 and 10) and they carry exactly the 11 bad rows we have been chasing. So the 30-label numbers are largely an instrument artefact, which is why they are frozen and not quoted until the fixed app is re-captured",
   "m61b_online_92": "with the fixed app the same 30-label checkpoint scores 22/24 = 92% online, so the offline 76.7-78.3% is confirmed as a clipping artefact rather than a model limit; both failures were 'Join', which also failed twice for the 12-label checkpoint in M43, making it a word-level weakness independent of label count and layout. Claims now carry a short status note: the n=60 figure is not quotable until the re-capture, the online 92% is quotable with its protocol named, and eval30 is excluded because its vocabulary is 'wide'",
   "m62_driver_ready": "wrote capture_distinct30.py, a one-command re-capture for both 30-label sets with the geometry gate built in: it measures each layout's widget span and refuses to write a dataset if any exceeds the 440px canvas. The dry run confirms the fix works end to end - seed 500 now spans 395px where the old capture spanned 423. Registered the plan in M62_PREREG: gate, capture 21 layouts, train seed 1, then both protocols. Execution waits for the 12-15 collection budget",
-  "m62_clipping_cost": "the cost of the clipping defect is now quantified without any compute: dropping the clipped bottom row from the offline eval moves 46/60 = 76.7% to 45/48 = 93.8%, and 11 of the 12 dropped rows were misses. So clipping accounts for roughly 17 points and the surviving rows already agree with the 92% measured online. That pins the expectation for the re-capture: unclipped data should land near 93% offline, not 78%"
+  "m62_clipping_cost": "the cost of the clipping defect is now quantified without any compute: dropping the clipped bottom row from the offline eval moves 46/60 = 76.7% to 45/48 = 93.8%, and 11 of the 12 dropped rows were misses. So clipping accounts for roughly 17 points and the surviving rows already agree with the 92% measured online. That pins the expectation for the re-capture: unclipped data should land near 93% offline, not 78%",
+  "m62_wired": "the re-capture driver now also writes the split files, and tk_distinct2 / eval_distinct2 are registered in DATASETS, so tomorrow is literally three commands: run the driver (gate built in), train seed 1, evaluate. The dry run still passes (30 rows, span 395) and produces a splits file, so there is no manual step left that could silently produce a mismatched dataset"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
