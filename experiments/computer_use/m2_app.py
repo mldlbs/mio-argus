@@ -86,6 +86,10 @@ if LABELSET == "wide":
               "New", "New File", "New Window", "New Tab",
               "Find", "Find Next", "Find All", "Replace", "Replace All", "Replace Next"]
 
+KNOWN_LABELSETS = {"basic", "confusable", "wide", "distinct30", "wide30", "second12", "third20", "fresh12"}
+if "--labelset" in sys.argv and LABELSET not in KNOWN_LABELSETS:
+    raise SystemExit(f"[error] unknown --labelset {LABELSET!r}; known: {sorted(KNOWN_LABELSETS)}")
+
 QUIET_HEADER = "--quiet-header" in sys.argv   # seq 模式也显示训练时的表头（避免分布位移）
 
 FONT = {"confusable": 11, "wide": 9, "distinct30": 9}.get(LABELSET, 14)

@@ -55,6 +55,10 @@ if LABELSET == "fresh12":
     LABELS = ["Bracket", "Cascade", "Dither", "Ember", "Fathom", "Gauge",
               "Hatch", "Ingot", "Jettison", "Kernel", "Lathe", "Mantle"]
 
+KNOWN_LABELSETS = {"basic", "confusable", "wide", "distinct30", "wide30", "second12", "third20", "fresh12"}
+if "--labelset" in sys.argv and LABELSET not in KNOWN_LABELSETS:
+    raise SystemExit(f"[error] unknown --labelset {LABELSET!r}; known: {sorted(KNOWN_LABELSETS)}")
+
 QUIET_HEADER = "--quiet-header" in sys.argv
 FONT = 11
 if "--font" in sys.argv:

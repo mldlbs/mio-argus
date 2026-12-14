@@ -74,6 +74,10 @@ if LABELSET == "third20":
 FONT = {"confusable": 11}.get(LABELSET, 12)
 if "--font" in sys.argv:
     FONT = int(sys.argv[sys.argv.index("--font") + 1])
+KNOWN_LABELSETS = {"basic", "confusable", "wide", "distinct30", "wide30", "second12", "third20", "fresh12"}
+if "--labelset" in sys.argv and LABELSET not in KNOWN_LABELSETS:
+    raise SystemExit(f"[error] unknown --labelset {LABELSET!r}; known: {sorted(KNOWN_LABELSETS)}")
+
 QUIET_HEADER = "--quiet-header" in sys.argv
 
 # palette: dark slate shell, amber chips (deliberately nothing like m2_app's light backgrounds).
