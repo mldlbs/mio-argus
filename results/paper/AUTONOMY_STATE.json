@@ -1,19 +1,19 @@
 {
- "version": 303,
- "updated": "2026-12-14T13:39:27",
- "last_run": "2026-12-14T13:39:27",
+ "version": 304,
+ "updated": "2026-12-14T14:10:01",
+ "last_run": "2026-12-14T14:10:01",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M70-recapture-fixed-recipe",
-  "what": "On 12-15: geometry gate, capture 21 layouts with the clamped app, train with the ORIGINAL recipe (no jitter, 20 epochs, seed 1), evaluate offline and online",
-  "moves": "removes the 17pt clipping artefact so the 30-label line gets a quotable number",
-  "expected_delta": "offline 85-88% at 26px; the residual ~14% is the intrinsic floor",
-  "stop_rule": "below 78% means clipping was not the main cause and the band is retired at that value",
-  "why": "it is the last open item, and M68/M69 have now bounded what it can possibly reach",
-  "cost": "1 capture (21 layouts) + 1 training (~27 min) + 2 evals"
+  "id": "M71-two-crop-online",
+  "what": "Add a two-crop agreement signal to the online runner (predict at two crop origins, mark disagreement) and measure the accuracy/coverage/cost trade-off end to end, including routing disagreements to the slow arm on a small sample",
+  "moves": "converts a random 14% failure rate into a detectable 20% abstention, which serves both vs_big_model and cost",
+  "expected_delta": "agreement subset should hold >=93% accuracy at ~80% coverage, and routing the rest should beat the single-crop baseline on task success",
+  "stop_rule": "if online agreement coverage drops below 60% or the agreement subset is below 90%, the detector does not transfer and the thread stops",
+  "why": "it is the first mechanism found that can raise effective accuracy without retraining or recapturing",
+  "cost": "code (~30 lines) + one online run"
  },
  "attempts": [
   {
@@ -1575,6 +1575,11 @@
    "date": "2026-12-14",
    "action": "Train with crop-jitter 24 and compare against the no-jitter baseline",
    "result": "86.1% / 38 bad rows, criterion not met => jitter is not the lever; held-out 76.7 -> 80.0 inside noise"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Test whether two-crop disagreement predicts failures",
+   "result": "80% coverage at 96% accuracy, 12/12 disagreements wrong (p~1e-7) => near-perfect detector, cost 2x"
   }
  ],
  "blockers": [
@@ -1923,7 +1928,8 @@
   "m66_join_not_replicated": "the Join finding does not replicate: on all 330 rows in-sample, Join fails 3 of 11 (27%) and ties with six other words for worst, so the online 5 of 9 (56%) was small-sample noise or an online-only adjacency effect. C17 has been rewritten to withdraw it. The more solid observation from the same run is that even on layouts the model trained on, only 85.2% land within 26px (median 4px), i.e. about 15% are the bimodal catastrophic misses seen in M54 - independent of word and of layout familiarity, and on top of the clipping defect",
   "m67_two_problems": "the 30-label line has two independent problems, now separated on the 330 in-sample rows: layouts whose span exceeds the 440px canvas fail 15% while those inside it fail 12%, so clipping costs its 17pt mainly through the one clipped row and the rest of a clipped layout is nearly unaffected. The second problem is a ~12% bimodal failure floor that exists even on layouts the model trained on - median error 3-4px but those rows collapse to a repeated coordinate near the crop's bottom-right. That is why M62's expectation is corrected from ~93% to 85-88%, and the criterion now treats >=85% as the clipping hypothesis being delivered",
   "m68_decoding_not_lever": "the decoding-budget question is closed at n=330: 8 tokens / beam 1 gives 86.1% against 85.2% for 32 tokens / beam 3, a 0.9pt difference inside noise (M54's n=60 conclusion holds at scale). So the ~14% bimodal failure floor is intrinsic to this checkpoint - those rows collapse to a repeated coordinate - and neither clipping nor decoding settings move it. The honest characterisation of the 30-label line is therefore 'about 86% within 26px, with the remaining ~14% outright misses', and the re-capture expectation stays at 85-88%",
-  "m69_jitter_not_lever": "crop-jitter 24 was trained and measured against its own prereg criterion and failed it: 86.1% with 38 rows over 100px, where the criterion asked for under 25 rows and at least 88%. The held-out pair did improve 76.7 -> 80.0, but at n=60 that is inside noise, and the median error got worse (3.3 -> 4.8), so jitter trades precision for a little robustness without touching the ~14% floor. Tomorrow's re-capture therefore uses the original recipe. Training budget now 27.5 of 300 minutes"
+  "m69_jitter_not_lever": "crop-jitter 24 was trained and measured against its own prereg criterion and failed it: 86.1% with 38 rows over 100px, where the criterion asked for under 25 rows and at least 88%. The held-out pair did improve 76.7 -> 80.0, but at n=60 that is inside noise, and the median error got worse (3.3 -> 4.8), so jitter trades precision for a little robustness without touching the ~14% floor. Tomorrow's re-capture therefore uses the original recipe. Training budget now 27.5 of 300 minutes",
+  "m70_agreement_detector": "a cross-analysis of three existing evaluations found a near-perfect failure detector: predicting the same target under two crop origins (0 and -40px) and requiring the two boxes to agree within 25.6px keeps 80% coverage at 96% accuracy, and every disagreement (12 of 12) is wrong, against a 1e-7 chance under independence. Mechanistically the degenerate outputs are unstable across framing, which is why they disagree. That turns the ~14% random failures into ~20% detectable uncertainty, which is exactly what a refuse-and-route design needs - the fast arm costs 2x (1/90 -> ~1/45) but the disagreement subset can go to the slow arm"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
