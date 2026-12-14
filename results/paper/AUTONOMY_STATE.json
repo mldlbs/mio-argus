@@ -1,7 +1,7 @@
 {
- "version": 330,
- "updated": "2026-12-15T03:39:36",
- "last_run": "2026-12-15T03:39:36",
+ "version": 331,
+ "updated": "2026-12-15T04:09:37",
+ "last_run": "2026-12-15T04:09:37",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
@@ -1705,6 +1705,11 @@
    "date": "2026-12-15",
    "action": "Link the 12-15 closing report from the reader map",
    "result": "reader map now points at all three closing reports (12-12, 12-13/14, 12-15)"
+  },
+  {
+   "date": "2026-12-15",
+   "action": "Quantify click-registration loss across all recorded online runs",
+   "result": "3/4467 = 0.07% registration loss; 8.35% of accepted clicks sat beyond 26px; retries on 6.31% of steps"
   }
  ],
  "blockers": [
@@ -2079,7 +2084,8 @@
   "m90_online_92_localisation_100": "the clean checkpoint under the online protocol gives 11/12 end-to-end and 12/12 on localisation: the single 'failure' had the click 1.4px from truth, spent the full 3s wait and was retried, so the app never registered a click that landed dead centre. That is an instrument glitch of the same family as M71's, not a model error, and it means the 100% is not an artefact of the offline metric. Proposal recorded in M90: classify 'within 5px but unregistered' separately so instrument loss does not read as model failure",
   "m91_wide_not_harder": "the wide vocabulary is not harder either: with the same clamped app and the same recipe, the clean wide line gives 60/60 on its held-out pair and 359/360 = 99.7% at 26px on eval_wide2 (median 1px), against the old 76.7% that was measured on clipped data. Its single miss is one 209px collapse, the same bimodal shape as M54. So both 30-label lines now sit at 99.7-100%, level with the 12-label line, and the long-standing '12 vs 30 labels differ by 15-23pt' plus 'wide is harder' are both withdrawn - they came from a canvas clipping defect. Collection budget 2/2 and training 57.6 of 300 minutes used today",
   "m92_consolidated": "consolidation after the clean recapture: a scan of every results/paper document for 76.7/76.8 found the two reader-facing files that still quoted the figure as fact - APPS_COUNT_CORRECTION (cross-interface evidence) and CLOSING_REPORT_1212 (the 30-label band row) - and both now carry a dated correction pointing at M73 as the cause and M89/M91 for the clean numbers. The remaining hits are dated prereg or changelog entries, which stay as written. C17 sections 17.6 and 17.7 hold the new claims",
-  "closing_1215": "CLOSING_REPORT_1215 written and linked from the reader map: one page stating the scoreboard (4/5, cost at 1/90 with its six levers decided), today's outcome (clean recapture gives distinct 360/360 and wide 359/360 at n=360, medians 2px and 1px, online localisation 12/12), the two withdrawn claims (the 15-23pt label-count penalty and 'wide is harder', both caused by the canvas clipping defect), why the pre-registered prediction mattered, the five tools added across two days, and the four things still open"
+  "closing_1215": "CLOSING_REPORT_1215 written and linked from the reader map: one page stating the scoreboard (4/5, cost at 1/90 with its six levers decided), today's outcome (clean recapture gives distinct 360/360 and wide 359/360 at n=360, medians 2px and 1px, online localisation 12/12), the two withdrawn claims (the 15-23pt label-count penalty and 'wide is harder', both caused by the canvas clipping defect), why the pre-registered prediction mattered, the five tools added across two days, and the four things still open",
+  "m93_registration_loss": "quantified across 242 online runs and 4467 steps: click registration is reliable, with only 3 steps (0.07%) where the click sat within 5px of truth and the app never recorded it - all three after burning the 3s wait, which makes M90's single failure an instance of a rare event rather than a model error. The scan also settles the two-metric question at scale: 373 steps (8.35%) were accepted by the app while sitting beyond 26px, so the model failure rate should be reported as 'unregistered and >5px' = 14.35%, not 'outside 26px'. Retries fire on 6.31% of steps, which suggests the 3s window is occasionally tight"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
