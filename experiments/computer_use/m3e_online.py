@@ -316,6 +316,8 @@ def main():
     ap.add_argument("--labelset", default="confusable")
     ap.add_argument("--dtype", default="fp32", choices=["fp32", "fp16", "bf16"],
                     help="florence arm load precision; fp32 is the historical default")
+    ap.add_argument("--crop-dy", type=int, default=0,
+                    help="shift each trial's crop origin down by N px (grid sits higher, smaller ny)")
     ap.add_argument("--two-crop", type=int, default=0,
                     help="shift the crop origin by N px, predict again, and record the distance (measurement only)")
     ap.add_argument("--capture", default="full", choices=["full", "region", "bitblt"],
@@ -414,7 +416,8 @@ def main():
             ys = [p[1] for p in buttons.values()]
             cw, ch = crop[2], crop[3]
             cx, cy = (min(xs) + max(xs)) / 2.0, (min(ys) + max(ys)) / 2.0
-            follow[0] = (int(round(cx - cw / 2.0)), int(round(cy - ch / 2.0)), cw, ch)
+            follow[0] = (int(round(cx - cw / 2.0)),
+                         int(round(cy - ch / 2.0)) + int(getattr(args, "crop_dy", 0)), cw, ch)
         steps, hit = [], False
         for step, target in enumerate(seq, 1):
             t_step = time.time()

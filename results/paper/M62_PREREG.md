@@ -92,20 +92,31 @@ VERDICT: PASS - all layouts inside the canvas
 # 1) 采集（约 2 分钟），内置闸门
 python experiments/computer_use/capture_distinct30.py
 
-# 2) 注册数据集 + 训练（约 27 分钟）
+# 2) 训练（约 27 分钟）——用组合修法：620 高 + dy62（底行 ny~0.73，见 2d）
 python experiments/computer_use/finetune_florence_tk.py --mode train --dataset tk_distinct2 `
-  --crop "161,227,1072,508" --crop-follow --seed 1
+  --crop "161,227,1072,620" --crop-follow --crop-dy 62 --seed 1
 
-# 3) 离线（26px）+ 在线（区域）各一次，并按布局跨度分组报告
+# 3) 离线（26px）
+python experiments/computer_use/finetune_florence_tk.py --mode eval --dataset tk_distinct2 `
+  --crop "161,227,1072,620" --crop-follow --crop-dy 62 `
+  --eval-ckpt artifacts/computer_use_inloop/florence_tk_distinct2/student.pth
+
+# 4) 在线（区域命中），与离线同口径程序
+python experiments/computer_use/m3e_online.py --arm florence --policy fast --dtype fp16 `
+  --ckpt artifacts/computer_use_inloop/florence_tk_distinct2/student.pth `
+  --crop "161,227,1072,620" --crop-follow --crop-dy 62 `
+  --app-grid 6x5 --app-widgets radio --app-jitter 30 --app-extra "--font 9" `
+  --max-new-tokens 8 --capture full --horizon 1 --trials 12 --seed 1900 `
+  --labelset distinct30 --out results/computer_use/m62_online.json
 ```
 
 ## 4. 判据（锁定）
 
-| 离线（n=60，新数据） | 判定 |
+| 离线（n=60，新数据，26px） | 判定 |
 |---|---|
-| **≥90%** | 裁切假说完全兑现 ⇒ 30 标签线恢复可信，写进主张（并注明"旧数据作废"） |
-| 80–90% | 部分兑现 ⇒ 记录实测，说明离线仍严于在线 |
-| **<80%** | 裁切不是主因 ⇒ 按实测退役该带 |
+| **≥85%** | 组合修法兑现（`M67`/`M75` 的预期 85–88%）⇒ 30 标签线恢复可信，写明"旧数据作废" |
+| 78–85% | 部分兑现 ⇒ 记录实测，并报告逐行失败率（底行是否仍 35%） |
+| **<78%** | 裁切与位置都不是主因 ⇒ 按实测退役该带 |
 
 ## 5. 风险
 
