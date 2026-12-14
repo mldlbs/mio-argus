@@ -108,6 +108,24 @@ VERDICT: PASS - all layouts inside the canvas
 
 **这条预测必须在采集前写死**，否则明天看到数字时容易事后解释。
 
+
+## 2f. 配方修正（`M78`，12-14 晚）——**回到原始 508 裁剪**
+
+干净 4×3 线（训练数据从未越界）在 **ny≥0.75 的 41 行里 0 失败**：
+
+| 线 | ny ≥0.75 失败率 |
+|---|---|
+| 4×3 干净 | **0/41** |
+| 6×5 越界 | 67–100% |
+
+⇒ **"靠画面下缘就难"不成立**，所以 `M59`/`M75` 的 `620 + dy62` 是无效方向。
+
+| 项 | 最终 |
+|---|---|
+| 应用 | **夹取（已修）** ← 唯一关键 |
+| 裁剪 | **`161,227,1072,508`**（原始，不加 dy） |
+| 预期 | **~93%**（行 4/5 失败 <15%） |
+
 ## 3. 执行步骤（12-15）
 
 ```powershell
@@ -116,17 +134,17 @@ python experiments/computer_use/capture_distinct30.py
 
 # 2) 训练（约 27 分钟）——用组合修法：620 高 + dy62（底行 ny~0.73，见 2d）
 python experiments/computer_use/finetune_florence_tk.py --mode train --dataset tk_distinct2 `
-  --crop "161,227,1072,620" --crop-follow --crop-dy 62 --seed 1
+  --crop "161,227,1072,508" --crop-follow --seed 1
 
 # 3) 离线（26px）
 python experiments/computer_use/finetune_florence_tk.py --mode eval --dataset tk_distinct2 `
-  --crop "161,227,1072,620" --crop-follow --crop-dy 62 `
+  --crop "161,227,1072,508" --crop-follow `
   --eval-ckpt artifacts/computer_use_inloop/florence_tk_distinct2/student.pth
 
 # 4) 在线（区域命中），与离线同口径程序
 python experiments/computer_use/m3e_online.py --arm florence --policy fast --dtype fp16 `
   --ckpt artifacts/computer_use_inloop/florence_tk_distinct2/student.pth `
-  --crop "161,227,1072,620" --crop-follow --crop-dy 62 `
+  --crop "161,227,1072,508" --crop-follow `
   --app-grid 6x5 --app-widgets radio --app-jitter 30 --app-extra "--font 9" `
   --max-new-tokens 8 --capture full --horizon 1 --trials 12 --seed 1900 `
   --labelset distinct30 --out results/computer_use/m62_online.json
