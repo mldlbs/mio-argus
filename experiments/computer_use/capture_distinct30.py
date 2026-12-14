@@ -25,6 +25,14 @@ TMP = Path(r"C:\Users\gf191\AppData\Local\Temp\opencode")
 CANVAS_H = 440
 
 
+
+def _by_shot(rows):
+    out = {}
+    for r in rows:
+        out.setdefault(r["screenshot"], []).append(r)
+    return out
+
+
 def flags(args):
     return ["--labelset", args.labelset, "--grid", args.grid, "--widgets", "radio",
             "--font", str(args.font), "--jitter", str(args.jitter), "--pos", "120,120"]
@@ -62,6 +70,26 @@ def run_set(name, seeds, out_dir, args):
         print(f"  seed {seed}: {len(rows)} rows  span={span}  {'OK' if span <= CANVAS_H else 'CLIPPED'}")
 
     (out_dir / "demo.json").write_text(json.dumps(rows_all, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    # geometry guards: span inside the canvas, no overlapping boxes, targets inside the crop
+    worst_overlap = 0
+    ny_lo, ny_hi = 9.0, -9.0
+    for shot, rs in _by_shot(rows_all).items():
+        ys = [(r["params"]["x"], r["params"]["y"]) for r in rs if "params" in r]
+        for i in range(len(ys)):
+            for j in range(i + 1, len(ys)):
+                if abs(ys[i][0] - ys[j][0]) < 120 and abs(ys[i][1] - ys[j][1]) < 48:
+                    worst_overlap += 1
+        yy0 = min(r["meta"]["rect"][1] for r in rs)
+        yy1 = max(r["meta"]["rect"][1] + r["meta"]["rect"][3] for r in rs)
+        oy = (yy0 + yy1) / 2 - 508 / 2
+        for r in rs:
+            ny = (r["params"]["y"] - oy) / 508
+            ny_lo, ny_hi = min(ny_lo, ny), max(ny_hi, ny)
+    print(f"[{name}] overlaps={worst_overlap}  ny {ny_lo:.2f}..{ny_hi:.2f}")
+    if worst_overlap or ny_lo < 0 or ny_hi > 1:
+        print(f"[FAIL] {name}: layout geometry unusable (overlaps or targets outside the crop)")
+        return None
 
     layouts = sorted({r["meta"]["task"] for r in rows_all})
     if name.startswith("eval"):
