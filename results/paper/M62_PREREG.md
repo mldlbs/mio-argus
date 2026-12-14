@@ -132,7 +132,7 @@ VERDICT: PASS - all layouts inside the canvas
 # 1) 采集（约 2 分钟），内置闸门
 python experiments/computer_use/capture_distinct30.py
 
-# 2) 训练（约 27 分钟）——用组合修法：620 高 + dy62（底行 ny~0.73，见 2d）
+# 2) 训练（约 27 分钟）——原始 508 裁剪（M78 证明 dy 无用，关键只是应用已夹取/不再裁切）
 python experiments/computer_use/finetune_florence_tk.py --mode train --dataset tk_distinct2 `
   --crop "161,227,1072,508" --crop-follow --seed 1
 
