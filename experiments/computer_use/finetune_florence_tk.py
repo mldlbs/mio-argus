@@ -36,6 +36,14 @@ DATASETS = {
                 None,
                 ROOT / "artifacts/computer_use_inloop/florence_tk_hard",
                 ROOT / "results/computer_use/m3c_florence_hard.json"),
+    "tk_wide2": (ROOT / "artifacts/computer_use_inloop/tk_wide2/demo.json",
+                 ROOT / "results/computer_use/tk_wide2_splits.json", None,
+                 ROOT / "artifacts/computer_use_inloop/florence_tk_wide2",
+                 ROOT / "results/computer_use/m77_wide2.json"),
+    "eval_wide2": (ROOT / "artifacts/computer_use_inloop/eval_wide2/demo.json",
+                   ROOT / "results/computer_use/eval_wide2_splits.json", None,
+                   ROOT / "artifacts/computer_use_inloop/florence_eval_wide2",
+                   ROOT / "results/computer_use/m77_eval_wide2.json"),
     "tk_wide": (
         ROOT / "artifacts/computer_use_inloop/tk_wide/demo_merged.json"
         if (ROOT / "artifacts/computer_use_inloop/tk_wide/demo_merged.json").exists()
