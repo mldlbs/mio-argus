@@ -167,8 +167,8 @@ def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False, res=0, nt
             proc.image_processor.size = {"height": int(res), "width": int(res)}
             print(f"[res] processor input set to {res}x{res}", flush=True)
 
-        def brain(img, instr):
-            c = crop_box[0] if crop_box is not None else crop
+        def brain(img, instr, crop_override=None):
+            c = crop_override if crop_override is not None else (crop_box[0] if crop_box is not None else crop)
             if c and not pre_cropped:
                 cx0, cy0, cw, ch = c
                 feed = img.crop((cx0, cy0, cx0 + cw, cy0 + ch))
@@ -316,6 +316,8 @@ def main():
     ap.add_argument("--labelset", default="confusable")
     ap.add_argument("--dtype", default="fp32", choices=["fp32", "fp16", "bf16"],
                     help="florence arm load precision; fp32 is the historical default")
+    ap.add_argument("--two-crop", type=int, default=0,
+                    help="shift the crop origin by N px, predict again, and record the distance (measurement only)")
     ap.add_argument("--capture", default="full", choices=["full", "region", "bitblt"],
                     help="region = grab only the crop box instead of the whole screen")
     ap.add_argument("--max-new-tokens", type=int, default=24,
@@ -453,6 +455,12 @@ def main():
                         x = sx / 1000.0 * img.size[0]
                         y = sy / 1000.0 * img.size[1]
                 used = "slow"
+            dist2 = None
+            if getattr(args, "two_crop", 0) and follow is not None and follow[0] and brain is not None:
+                _b = follow[0]
+                _shift = int(args.two_crop)
+                _x2, _y2, _ = brain(img, instr, crop_override=(_b[0], _b[1] - _shift, _b[2], _b[3]))
+                dist2 = ((x - _x2) ** 2 + (y - _y2) ** 2) ** 0.5
             step_ms = (time.time() - t_step) * 1000
             pyautogui.click(x, y)
             # 注册确认：点击后轮询应用状态，而非固定 sleep 0.45s。
@@ -474,7 +482,7 @@ def main():
                     pyautogui.click(x, y)      # 同一点重试一次
             truth = buttons.get(target)
             steps.append({"target": target, "xy": [round(x), round(y)], "truth": truth,
-                          "all_buttons": dict(buttons),
+                          "all_buttons": dict(buttons), "dist2": None if dist2 is None else round(dist2, 1),
                           "ok": good, "waited_s": round(waited, 2), "retried": retried,
                           "arm_used": used, "conf_lp": round(lp, 4) if lp is not None else None,
                           "step_ms": round(step_ms)})

@@ -77,6 +77,14 @@ python experiments/computer_use/check_widget_span.py --grid 6x5 --labelset disti
 ⇒ 退化的预测对取景**不稳定**，因此**分歧几乎必然意味着错误**（p≈1e-7）。
 代价：快臂成本翻倍（1/90 → ~1/45）。用法：分歧 → 拒答 / 转慢臂（`M70`）。
 
+## 1g. `--capture bitblt` 下换裁剪基点**不会**改变画面（2026-12-14）
+
+`bitblt` 只抓裁剪区并把 `pre_cropped=True` 交给 brain，此时改裁剪基点只影响坐标回加，
+**像素不变** ⇒ 任何"换裁剪再预测一次"的测量（如双裁剪一致性）都会得到 `dist2 == 位移量`。
+
+实测：`--two-crop 40 --capture bitblt` 的 `dist2` 恒为 **40.0**（24/24）。
+改用 `--capture full` 后 `dist2` 中位 **1.4px**。⇒ 这类测量必须用 `full`（`M71`）。
+
 ## 2. 延迟测量的三个坑
 
 | 坑 | 表现 | 正确做法 |
