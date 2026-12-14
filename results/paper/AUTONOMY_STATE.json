@@ -1,7 +1,7 @@
 {
- "version": 305,
- "updated": "2026-12-14T14:47:39",
- "last_run": "2026-12-14T14:47:39",
+ "version": 306,
+ "updated": "2026-12-14T15:09:25",
+ "last_run": "2026-12-14T15:09:25",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
@@ -1585,6 +1585,11 @@
    "date": "2026-12-14",
    "action": "Wire two-crop agreement into the online runner and measure coverage/accuracy/cost",
    "result": "fixed a bitblt-vs-crop-override trap; coverage 96% at 25.6px, dist2 median 1.4px, but 36 steps had zero failures so the detector's power stays unverified online"
+  },
+  {
+   "date": "2026-12-14",
+   "action": "Consolidate the afternoon's four negative results into the claims and closing report",
+   "result": "C17 section 17.5 and the closing report now record all four levers with numbers and verdicts"
   }
  ],
  "blockers": [
@@ -1935,7 +1940,8 @@
   "m68_decoding_not_lever": "the decoding-budget question is closed at n=330: 8 tokens / beam 1 gives 86.1% against 85.2% for 32 tokens / beam 3, a 0.9pt difference inside noise (M54's n=60 conclusion holds at scale). So the ~14% bimodal failure floor is intrinsic to this checkpoint - those rows collapse to a repeated coordinate - and neither clipping nor decoding settings move it. The honest characterisation of the 30-label line is therefore 'about 86% within 26px, with the remaining ~14% outright misses', and the re-capture expectation stays at 85-88%",
   "m69_jitter_not_lever": "crop-jitter 24 was trained and measured against its own prereg criterion and failed it: 86.1% with 38 rows over 100px, where the criterion asked for under 25 rows and at least 88%. The held-out pair did improve 76.7 -> 80.0, but at n=60 that is inside noise, and the median error got worse (3.3 -> 4.8), so jitter trades precision for a little robustness without touching the ~14% floor. Tomorrow's re-capture therefore uses the original recipe. Training budget now 27.5 of 300 minutes",
   "m70_agreement_detector": "a cross-analysis of three existing evaluations found a near-perfect failure detector: predicting the same target under two crop origins (0 and -40px) and requiring the two boxes to agree within 25.6px keeps 80% coverage at 96% accuracy, and every disagreement (12 of 12) is wrong, against a 1e-7 chance under independence. Mechanistically the degenerate outputs are unstable across framing, which is why they disagree. That turns the ~14% random failures into ~20% detectable uncertainty, which is exactly what a refuse-and-route design needs - the fast arm costs 2x (1/90 -> ~1/45) but the disagreement subset can go to the slow arm",
-  "m71_detector_unverified": "the two-crop agreement detector transfers only halfway. First, an implementation trap: with --capture bitblt the image is already cropped, so changing the crop origin leaves the pixels untouched and dist2 came out as exactly the shift (40.0) for all 24 steps - the measurement must use --capture full, after which dist2 has a 1.4px median and 4.6px p90. With that fixed, online coverage at 25.6px is 96% (criterion was 70%) and the agreement subset is 100% accurate, but both online runs totalled 36 steps with zero failures - the two disagreements were both correct - so the detector's discriminating power is unverified online. M70's 12-of-12 offline result remains the only evidence, and with the app fixed there is no longer an easy failure-rich online sample. Keep it as an optional fallback in mio_click, do not put it in the claims"
+  "m71_detector_unverified": "the two-crop agreement detector transfers only halfway. First, an implementation trap: with --capture bitblt the image is already cropped, so changing the crop origin leaves the pixels untouched and dist2 came out as exactly the shift (40.0) for all 24 steps - the measurement must use --capture full, after which dist2 has a 1.4px median and 4.6px p90. With that fixed, online coverage at 25.6px is 96% (criterion was 70%) and the agreement subset is 100% accurate, but both online runs totalled 36 steps with zero failures - the two disagreements were both correct - so the detector's discriminating power is unverified online. M70's 12-of-12 offline result remains the only evidence, and with the app fixed there is no longer an easy failure-rich online sample. Keep it as an optional fallback in mio_click, do not put it in the claims",
+  "m72_hour_summary": "the afternoon produced four clean negative results and they are now written where they will be read: C17 gained a section listing every lever tried against the ~14% bimodal floor (decoding budget, larger crop, crop-jitter training, two-crop agreement) with its number and verdict, and the closing report carries the same table. The bound is explicit: about 86% at 26px, unchanged by parameter-level means. That is the honest ceiling until the output representation changes or a refuse-and-route layer is validated online"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
