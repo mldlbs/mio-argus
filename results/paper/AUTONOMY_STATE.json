@@ -1,7 +1,7 @@
 {
- "version": 348,
- "updated": "2026-12-15T14:09:22",
- "last_run": "2026-12-15T14:09:22",
+ "version": 349,
+ "updated": "2026-12-15T14:38:54",
+ "last_run": "2026-12-15T14:38:54",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
@@ -2152,7 +2152,8 @@
   "m102_health_1309": "health check only: M102 driver processes still alive (started 12:41), no result files yet, driver buffers its output until each seed finishes. Roughly halfway through seed 1. No concurrent training started. Push still failing; 3 commits queued locally",
   "m102_health_1311": "health check only: driver alive, seed 1 checkpoint written at 12:56, no result json yet, no concurrent training started; push still failing with 4 commits queued",
   "m102_seed1_done": "M102 partial: deterministic seed 1 evaluated at 356/360 = 98.9% on eval_wide2 (vs 99.7% without determinism); driver moved on to seed 2 (processes started 13:23). No concurrent training started; push cleared, unpushed = 0",
-  "m102_health_1409": "health check only: seed 1 result 98.9%; seed 2 still in progress (child processes started 14:07, no s2 json yet); no concurrent training started"
+  "m102_health_1409": "health check only: seed 1 result 98.9%; seed 2 still in progress (child processes started 14:07, no s2 json yet); no concurrent training started",
+  "m102_seed2_done": "M102 partial and important: deterministic seed 2 now scores 357/360 = 99.2% on eval_wide2, versus 59.4% in the nondeterministic M98 run. So the earlier failure was very likely SDPA kernel noise, not a seed property. Seed 1 deterministic is 356/360 = 98.9%. Seed 3 still training; no concurrent training started"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
