@@ -1,19 +1,19 @@
 {
- "version": 361,
- "updated": "2026-12-15T20:45:12",
- "last_run": "2026-12-15T20:45:12",
+ "version": 362,
+ "updated": "2026-12-15T21:09:28",
+ "last_run": "2026-12-15T21:09:28",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M112-closeout-docs",
-  "what": "Record the M109-M111 cost-cell closure in the closing report and milestone notes: cost best measured ~1/98 with fast preprocessing but 1/100 target not met, cell permanently closed per prereg; include M110/M111 references and keep the 4/5 scoreboard",
-  "moves": "documentation closure of the only remaining cell; no scoreboard change (M4 finishes at 4/5)",
-  "expected_delta": "closing report and GOAL_MILESTONES state cost permanently closed with the M109-M111 evidence and the 1/98 best measured",
-  "stop_rule": "one documentation pass; do not alter any measured number or reopen the cost cell",
-  "why": "M111 is the terminal action for the cost cell and the docs still describe only the earlier six-lever seal",
-  "cost": "0 training, 0 collection (doc edits + check_status_numbers only)"
+  "id": "M113-readonly-health",
+  "what": "Read-only health check: verify documentation links, check_status_numbers, nightly audit state and working-tree hygiene; no new experiments since M4 is final at 4/5 and the cost cell is permanently closed",
+  "moves": "integrity maintenance only; no scoreboard cell changes",
+  "expected_delta": "all cited files and 19 numbers verify, unpushed = 0, unrelated dirty files untouched",
+  "stop_rule": "one read-only pass; unless a real regression appears, report nothing new",
+  "why": "closing report and milestones changed after the cost-cell terminal result; confirm nothing broke",
+  "cost": "0 training, 0 collection (read-only)"
  },
  "attempts": [
   {
@@ -1810,6 +1810,11 @@
    "date": "2026-12-15",
    "action": "Add --fast-preprocess to m3e_online and run paired online 6-trial H=20 check (M111)",
    "result": "baseline 205 ms/5-6 vs fast 172.5 ms/6-6 (saving 32.5 ms); failed <=169 ms and hit-consistency criteria => cost cell permanently closed per prereg; M4 stays 4/5"
+  },
+  {
+   "date": "2026-12-15",
+   "action": "Document the M109-M111 cost-cell closure in the closing report and milestone notes (M112)",
+   "result": "closing report section 9 added, M4 row says permanently closed with best ~1/98, final 4/5; check_status_numbers passed"
   }
  ],
  "blockers": [
@@ -2217,7 +2222,8 @@
   "m109_runtime_bench_preprocess_hotspot": "M109 tested the runtime arms and found: torch.compile cannot run on this box (Inductor needs a C compiler; no cl/gcc/clang present), and cudnn.benchmark gives only +5.4% (159.35 -> 151.13 ms generate median, identical boxes, projected 180.8 ms step vs 169 ms needed). So neither tested arm reaches the 10% criterion. However the benchmark exposed a big unexamined runtime component: image_processor (1072x508 -> 768x768 bicubic + normalize) takes 42-52 ms per step (22-27% of the 189 ms step), while tokenizer is 0.1 ms. That is 5-6x larger than what cudnn.benchmark saves. M41's 'model 169 ms' had bundled the processor in. Per prereg, because preprocessing was not among the tested runtime arms, the cost cell is NOT closed yet; next action M110 pre-registers a preprocessing optimization (GPU torch bicubic resize + normalize, or equivalent fast path) with criterion image_processor <=10 ms and boxes within 2 px, then a 6-trial online check. No training or collection spent",
   "m110_preprocess_ready": "debounce cycle: wrote M110_PREREG and experiments/computer_use/bench_preprocess.py. The fast path replaces the 42-52 ms CLIPImageProcessor resize+normalize with uint8->GPU -> torch bicubic F.interpolate -> normalize -> fp16, keeping tokenization identical and checking input_ids match. Criterion: fast preprocessing <=10 ms with >=30 ms saving and all 12 boxes within 2 px; otherwise close the cost cell permanently. Next cycle runs it (offline, ~1 minute, 0 training/collection)",
   "m110_gpu_preprocess_pass": "M110 passed all prereg criteria: replacing the CLIPImageProcessor PIL resize+normalize with a GPU torch bicubic path (uint8 -> cuda -> F.interpolate 768x768 antialias=True -> normalize -> fp16) cuts preprocessing from 33.62 ms to 2.35 ms (14.3x, saving 31.3 ms) with tokenizer input_ids identical 12/12 and model output boxes identical 12/12 (max diff 0.00 px). Projected online step = 189 - 31.3 = 157.7 ms, which is under the 169 ms threshold for 1/100; cost ratio would be ~1/107. Cost cell not yet updated: per prereg the next step is one paired online 6-trial check (baseline vs --fast-preprocess in m3e_online). If online median step_ms <=169 and accuracy matches, update cost_ratio to ~1/100+ and M4 scoreboard from 4/5 to 5/5. No training or collection",
-  "m111_online_preprocess_failed_criterion": "M111 paired online check did not pass its prereg criteria. Baseline AutoProcessor: 5/6 trials, 103 steps, step_ms median 205 ms (mean 228). Fast GPU bicubic preprocessing: 6/6 trials, 120 steps, median 172.5 ms (mean 187) - it saved 32.5 ms / 15.9% relative and would be ~1/98.1, but missed the 169 ms threshold by 3.5 ms and the accuracy criterion failed because baseline trial 1 (seed 2206) mispredicted Zoom at step 3 by 278 px while fast got it right (same window origin/crop/truth; offline boxes were identical 0.00 px 12/12). The baseline trial was also anomalously slow on its first three steps (1631/567/687 ms). Cause not identified; per the prereg stop rule the cost cell is permanently closed with no further runtime/preprocess attempts. M4 stays at 4/5, with cost best measured ~1/98 but target 1/100 not met"
+  "m111_online_preprocess_failed_criterion": "M111 paired online check did not pass its prereg criteria. Baseline AutoProcessor: 5/6 trials, 103 steps, step_ms median 205 ms (mean 228). Fast GPU bicubic preprocessing: 6/6 trials, 120 steps, median 172.5 ms (mean 187) - it saved 32.5 ms / 15.9% relative and would be ~1/98.1, but missed the 169 ms threshold by 3.5 ms and the accuracy criterion failed because baseline trial 1 (seed 2206) mispredicted Zoom at step 3 by 278 px while fast got it right (same window origin/crop/truth; offline boxes were identical 0.00 px 12/12). The baseline trial was also anomalously slow on its first three steps (1631/567/687 ms). Cause not identified; per the prereg stop rule the cost cell is permanently closed with no further runtime/preprocess attempts. M4 stays at 4/5, with cost best measured ~1/98 but target 1/100 not met",
+  "m112_cost_closure_documented": "closing report now has section 9 and GOAL_MILESTONES M4 row carries the M109-M111 cost ending: torch.compile unavailable (no C compiler), cudnn.benchmark +5.4%, GPU bicubic preprocessing 33.62->2.35 ms offline with 0.00 px boxes, paired online baseline 205 ms/5-of-6 vs fast 172.5 ms/6-of-6 (~1/98) missing the 169 ms threshold by 3.5 ms and failing the hit-consistency criterion, so the cost cell is permanently closed per prereg and M4 finishes at 4/5"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
