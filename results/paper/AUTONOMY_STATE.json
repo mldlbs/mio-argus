@@ -1,7 +1,7 @@
 {
- "version": 338,
- "updated": "2026-12-15T10:25:27",
- "last_run": "2026-12-15T10:25:27",
+ "version": 339,
+ "updated": "2026-12-15T10:39:30",
+ "last_run": "2026-12-15T10:39:30",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
@@ -1745,6 +1745,11 @@
    "date": "2026-12-15",
    "action": "Third independent run of the wide line",
    "result": "99.7% again => wide ceiling reproduced 2 of 3 times; replication stopped per the stop rule"
+  },
+  {
+   "date": "2026-12-15",
+   "action": "Add a --deterministic switch to the trainer (debounce cycle)",
+   "result": "flag wired and compiles; verification run waits for the next cycle"
   }
  ],
  "blockers": [
@@ -2127,7 +2132,8 @@
   "m97_h20_second_confirmation": "the steps cell now has a second independent confirmation: the clean 30-label checkpoint runs H=20 over 20 distinct labels online at 11/12 = 92% with 222/223 = 99.6% steps and a 191 ms median per step. That matches M39's zero-shot 23/24 = 96% from the 12-label checkpoint, so the 20/20 claim no longer rests on one model or one protocol variant. The single miss was a 416px collapse at step 3, the same bimodal shape as M54",
   "m98_wide_seed2_slow": "the wide line's seed-2 run is not a second success: at the standard 20 epochs it reaches only 66.7% on the held-out pair and 59.4% on eval_wide2 (median 15px), with the loss still falling (0.068) and held-out still climbing (0.23 at ep12, 0.48 at ep16, 0.67 at ep20) - so it is undertrained rather than a hard ceiling. A 40-epoch continuation is running to test that; its log already shows the run diverging around ep35 (loss 0.54, held-out 0.000), which points at training instability for this seed instead of a simple epoch shortfall. Until this is settled, the wide line cannot be quoted as '99.7% and seed-robust' - it has one good seed and one that has not converged cleanly. Training budget today 147.4 of 300 minutes before the in-flight run",
   "m98_wide_unstable_nondeterministic": "two findings, both matter. First, the wide line is unstable across runs: seed 1 gave 99.7%, seed 2 with 20 epochs gave 59.4%, and a fresh seed-2 run with 40 epochs never converged (held-out 0.000, median 519px), so the 99.7% is one good run out of three and 'wide equals distinct' is not established. Second, and more important, the two seed-2 runs are not the same run at all: loss differs from epoch 1 (6.2765 vs 6.2648) and diverges by epoch 5, so training on this GPU stack is not deterministic and --seed does not control a trajectory. The conventions now say to report the number of independent runs rather than a seed count; the distinct line's 'three seeds' becomes 'three independent runs, all 99.4-100%', while wide is 1 of 3. Claims 17.7 carries the qualification. Training budget today 205.6 of 300 minutes",
-  "m99_wide_2of3": "the third independent wide run lands at 99.7% again, so the wide ceiling is 99.7% and it appears in 2 of 3 runs (the third was 59.4%, and a separate 40-epoch run never converged). Per the pre-registered stop rule, replication stops here. The honest framing: distinct is 3 of 3 at 99.4-100% while wide is 2 of 3 at 99.7%, so 'wide is harder' stays withdrawn (same ceiling) but 'the two lines are equivalent' also fails - wide's training is luckier, consistent with prefix-family words being slower to separate. Claims and the reader map now carry the rate rather than a single number. Training budget today 246.0 of 300 minutes"
+  "m99_wide_2of3": "the third independent wide run lands at 99.7% again, so the wide ceiling is 99.7% and it appears in 2 of 3 runs (the third was 59.4%, and a separate 40-epoch run never converged). Per the pre-registered stop rule, replication stops here. The honest framing: distinct is 3 of 3 at 99.4-100% while wide is 2 of 3 at 99.7%, so 'wide is harder' stays withdrawn (same ceiling) but 'the two lines are equivalent' also fails - wide's training is luckier, consistent with prefix-family words being slower to separate. Claims and the reader map now carry the rate rather than a single number. Training budget today 246.0 of 300 minutes",
+  "m100_flag_ready": "debounce cycle: added --deterministic to the trainer (use_deterministic_algorithms warn_only, cudnn deterministic, benchmark off), which is the precondition for ever separating 'wide is less stable' from 'that run was unlucky'. M98 showed two same-seed runs differing at epoch 1, so until this is verified every variance statement is actually a statement about independent runs. Next cycle: two short runs (2 epochs) with the flag, comparing the epoch-1 and epoch-2 losses; equal to float noise means determinism works, otherwise record what still varies"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",

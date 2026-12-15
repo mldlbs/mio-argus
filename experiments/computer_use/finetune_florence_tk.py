@@ -553,6 +553,8 @@ def main():
                     help="每张截图按自身窗口居中裁剪（尺寸取 --crop 的 w,h），"
                          "多窗口位置数据集必须用这个：单一固定框对每次采集都错位")
     ap.add_argument("--crop-margin", type=int, default=20)
+    ap.add_argument("--deterministic", type=int, default=0,
+                    help="1 = ask torch for deterministic kernels (needed to tell seed variance from luck)")
     ap.add_argument("--res", type=int, default=0,
                     help="processor input square size; 0 = model default 768. Training and eval must match")
     ap.add_argument("--crop-dy", type=int, default=0,
@@ -562,6 +564,12 @@ def main():
     ap.add_argument("--crop-jitter", type=int, default=0,
                     help="训练时裁剪原点随机抖动幅度（px，0=关闭）")
     args = ap.parse_args()
+    if int(getattr(args, "deterministic", 0)):
+        import torch as _t
+        _t.use_deterministic_algorithms(True, warn_only=True)
+        _t.backends.cudnn.deterministic = True
+        _t.backends.cudnn.benchmark = False
+        print("[det] deterministic kernels requested", flush=True)
     if args.seed >= 0:
         import random
         import numpy as _np
