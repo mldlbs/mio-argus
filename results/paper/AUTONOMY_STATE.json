@@ -1,7 +1,7 @@
 {
- "version": 346,
- "updated": "2026-12-15T13:13:01",
- "last_run": "2026-12-15T13:13:01",
+ "version": 347,
+ "updated": "2026-12-15T13:39:26",
+ "last_run": "2026-12-15T13:39:26",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
@@ -2150,7 +2150,8 @@
   "m102_ready": "debounce cycle: M102_PREREG written and run_deterministic_wide.py added. It trains tk_wide2 for seeds 1, 2 and 3 with --deterministic 1 and evaluates each on eval_wide2, so the earlier 2-of-3 result can finally be attributed to seed versus SDPA kernel noise. Criteria: all three >=99% means the 59.4% was kernel noise; only seed 2 low means a seed property; several low means bimodal convergence; plus one distinct run under deterministic mode as a control. About 3 x 35 minutes of training, within the new 600-minute cap",
   "m102_in_flight": "launched run_deterministic_wide.py --seeds 1,2,3 in the background: three deterministic (--deterministic 1) trainings on tk_wide2 plus eval_wide2 evaluations, about 47 minutes each under the math-backend SDPA, so the whole batch runs roughly 2.4 hours. No other training may start until it reports; results land in results/computer_use/m102_wide_det_s{1,2,3}.json",
   "m102_health_1309": "health check only: M102 driver processes still alive (started 12:41), no result files yet, driver buffers its output until each seed finishes. Roughly halfway through seed 1. No concurrent training started. Push still failing; 3 commits queued locally",
-  "m102_health_1311": "health check only: driver alive, seed 1 checkpoint written at 12:56, no result json yet, no concurrent training started; push still failing with 4 commits queued"
+  "m102_health_1311": "health check only: driver alive, seed 1 checkpoint written at 12:56, no result json yet, no concurrent training started; push still failing with 4 commits queued",
+  "m102_seed1_done": "M102 partial: deterministic seed 1 evaluated at 356/360 = 98.9% on eval_wide2 (vs 99.7% without determinism); driver moved on to seed 2 (processes started 13:23). No concurrent training started; push cleared, unpushed = 0"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
