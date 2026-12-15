@@ -1,19 +1,19 @@
 {
- "version": 352,
- "updated": "2026-12-15T16:29:51",
- "last_run": "2026-12-15T16:29:51",
+ "version": 353,
+ "updated": "2026-12-15T16:42:04",
+ "last_run": "2026-12-15T16:42:04",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M104-doc-sweep",
-  "what": "Sweep docs and results for stale wording that still says 'wide 2 of 3' or presents seed variance as a model property, and update the closing report with both deterministic baselines; also record the cost-cell blocker explicitly as the only open M4 cell",
-  "moves": "keeps claims consistent with the corrected M102/M103 findings; no scoreboard cell changes (cost is the one open cell and stays blocked)",
-  "expected_delta": "zero stale statements; the M4 status line names cost ~1/90 as the sole open cell and points to the sealed levers",
-  "stop_rule": "one sweep only; report any place where the correction changes an earlier claim",
-  "why": "the determinism correction flipped a headline claim (wide less stable) and documents written before it still carry the old reading",
-  "cost": "0 training, 0 collection (read-only sweep + doc edits)"
+  "id": "M105-regression-audit",
+  "what": "Run the charter pre-run audit (nightly_audit --fast: crop_fit and label_health PASS) plus pytest to confirm the determinism flag, SDPA math-backend change and labelset guard did not regress anything",
+  "moves": "protects the 4/5 baseline; no new scoreboard cell",
+  "expected_delta": "audit 6 items 0 FAIL; pytest matches baseline (42 passed + known test_model failure / test_vm_e2e error unless offline env fixes it)",
+  "stop_rule": "one run of each; if anything regressed, fix before any further claim edits",
+  "why": "the trainer was modified twice for determinism and all five apps gained a startup validator since the last full check",
+  "cost": "0 training, 0 collection (read-only + tests)"
  },
  "attempts": [
   {
@@ -1770,6 +1770,11 @@
    "date": "2026-12-15",
    "action": "Run the distinct deterministic control (M103)",
    "result": "358/360 = 99.4% on eval_distinct2 (median 0.74 px, held-out 60/60) => both lines stable under deterministic training; variance work stops"
+  },
+  {
+   "date": "2026-12-15",
+   "action": "Sweep docs for stale wide/seed wording and update the closing report with deterministic baselines",
+   "result": "closing report section 8 added; GOAL_MILESTONES M3/M4 rows updated; cost recorded as sole open cell"
   }
  ],
  "blockers": [
@@ -1786,7 +1791,8 @@
   "GUI evaluation hangs intermittently after ~5-6 trials at night (runner and app both alive, no progress); cause unknown, so long runs are split into <=6-trial invocations",
   "Both remaining scoreboard cells (apps 3->4/5, steps 12->20) need a capture, and the collection budget is 2/2 for 2026-12-13 by 05:00. The route is blocked until 2026-12-14 00:00; the only unblock is raising the cap (charter §4), which is the user's lever, not mine",
   "Comparing two numbers now requires checking set, vocabulary, protocol and n first - today this chain produced three errors: missed poll overhead (M34), mean-vs-steady (M41), and cross-vocabulary mistaken for a capability band (M45)",
-  "The 30-label numbers (76.7-78.3%) were measured on data captured with the clipped-bottom-row bug; the band needs a re-capture with the fixed app before any of it is quoted again"
+  "The 30-label numbers (76.7-78.3%) were measured on data captured with the clipped-bottom-row bug; the band needs a re-capture with the fixed app before any of it is quoted again",
+  "M4 cost cell is the only open cell: ~1/90 vs 1/100 (189 ms/step vs 16.9 s/step for 8B 4-bit). Six levers have verdicts and the cell is sealed; reaching 1/100 would need a smaller backbone (against C8) or a faster runtime. apps 5/5, steps 20/20, vs_big_model and offline are all green"
  ],
  "budget": {
   "date": "2026-12-15",
@@ -2166,7 +2172,8 @@
   "m102_seed2_done": "M102 partial and important: deterministic seed 2 now scores 357/360 = 99.2% on eval_wide2, versus 59.4% in the nondeterministic M98 run. So the earlier failure was very likely SDPA kernel noise, not a seed property. Seed 1 deterministic is 356/360 = 98.9%. Seed 3 still training; no concurrent training started",
   "m102_wide_deterministic_all_converge": "M102 resolved the wide-line instability question: under --deterministic 1 (SDPA forced to math backend) the three seeds on eval_wide2 score 98.9% / 99.2% / 100.0% (median 0.82/0.80/0.84 px, spread 1.1 pt), and the earlier 59.4% and 40-epoch non-convergence did not reproduce. So the 'wide is less stable / not equivalent to distinct' framing from M98/M99 is withdrawn as an artifact of nondeterministic SDPA kernels. The prereg's first tier (all >=99%) is met effectively though seed 1 sits 0.1 pt under; noted honestly. Claims 17.7, the conventions and the reader map are updated. The one outstanding control is a deterministic distinct run to confirm its 100% survives the math backend. Training budget today 392.8 of 600 minutes",
   "m103_prereg_ready": "debounce cycle (18 min since last run): wrote M103_PREREG for the distinct deterministic control; training waits for the next cycle to open. Criteria: >=99% means the math backend does not hurt distinct; 95-99% record small drop; <95% means the earlier 99.4-100% was default-backend only",
-  "m103_distinct_deterministic_control": "the last open control from M102 is closed: distinct seed 1 retrained under --deterministic 1 scores 358/360 = 99.4% on eval_distinct2 (median 0.74 px, held-out 60/60), meeting the prereg >=99% tier. So the 100%/99.7% /99.4% figures from the default backend were not luck of the nondeterministic kernel: both 30-label lines are stable near 99% under deterministic training (distinct 99.4%, wide 98.9-100%). Variance work stops here per the stop rule. Claims, conventions and the reader map carry the control. Training budget today 442.8 of 600 minutes"
+  "m103_distinct_deterministic_control": "the last open control from M102 is closed: distinct seed 1 retrained under --deterministic 1 scores 358/360 = 99.4% on eval_distinct2 (median 0.74 px, held-out 60/60), meeting the prereg >=99% tier. So the 100%/99.7% /99.4% figures from the default backend were not luck of the nondeterministic kernel: both 30-label lines are stable near 99% under deterministic training (distinct 99.4%, wide 98.9-100%). Variance work stops here per the stop rule. Claims, conventions and the reader map carry the control. Training budget today 442.8 of 600 minutes",
+  "m104_doc_sweep": "doc sweep complete: closing report now carries a follow-up section covering M95-M103 (cross-program 30-label checkpoint, H=20 second confirmation, SDPA nondeterminism root cause, deterministic baselines for both lines, and the withdrawal of 'wide converged less stably'). GOAL_MILESTONES M3/M4 rows updated from the clean 99.4-100% band and the M97/M95 evidence. State now records the cost cell as the only open M4 cell and names what would be needed to close it (smaller backbone or faster runtime). No stale 'wide 2 of 3' wording remains outside the historical prereg files"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -2185,19 +2192,19 @@
   "note": "at night the session locks and screenshots fail; do only desktop-free work then"
  },
  "goal_metrics": {
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-15",
   "apps": {
    "target": 5,
    "now": 5,
    "strict": true,
    "done": true,
-   "detail": "5 programs: native widgets (m2), canvas-drawn (m2b), non-grid panels (m2c), inline text (m2d), clutter + affordance (m2e). The last four were never trained - the same m2_app checkpoint scores 100/100/100/96 zero-shot. Still all self-authored, so 'across programs' not 'across real software'"
+   "detail": "5 programs: native widgets (m2), canvas-drawn (m2b), non-grid panels (m2c), inline text (m2d), clutter + affordance (m2e). The last four were never trained - the same m2_app checkpoint scores 100/100/100/96 zero-shot. M95 also shows the clean 30-label checkpoint transfers to m2b (12/12 online), so '30 labels' and 'different program' hold together. Still all self-authored, so 'across programs' not 'across real software'"
   },
   "max_steps_at_80": {
    "target": 20,
    "now": 20,
    "done": true,
-   "detail": "20 steps over 20 DISTINCT labels, zero-shot on the third20 vocabulary in a 5x4 grid at 110px pitch with --jitter 30: H=1 is 12/12 and H=20 is 23/24 = 96% (471/472 steps, single mid-run failure at step 12). No capture and no training were needed, so the M25 capture is no longer required for this cell"
+   "detail": "20 steps over 20 DISTINCT labels, zero-shot on the third20 vocabulary in a 5x4 grid at 110px pitch with --jitter 30: H=1 is 12/12 and H=20 is 23/24 = 96% (471/472 steps). Second independent confirmation (M97): the clean 30-label checkpoint on distinct30 H=20 over 20 distinct targets scores 11/12 = 92% trials, 222/223 = 99.6% steps, 191 ms/step. Both >=80% at H=20."
   },
   "vs_big_model": {
    "target": ">=80%",
