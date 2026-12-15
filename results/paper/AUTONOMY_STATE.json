@@ -1,19 +1,19 @@
 {
- "version": 354,
- "updated": "2026-12-15T17:10:10",
- "last_run": "2026-12-15T17:10:10",
+ "version": 355,
+ "updated": "2026-12-15T17:38:58",
+ "last_run": "2026-12-15T17:38:58",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M106-claims-header-c13-fix",
-  "what": "Fix the remaining stale 30-label text inside CLAIMS_v2: its top-of-file status block still says recapture is a TODO, and the C13 closing table still reports 76.8% +/- 1.0 as the measured band - annotate/replace both with the clean-recapture 99.4-100% and the deterministic baselines (M89/M94/M102/M103)",
-  "moves": "keeps the primary claims document consistent with the corrected numbers; no scoreboard cell changes (cost remains the sole open cell)",
-  "expected_delta": "no unqualified stale 76.8% or TODO recapture text left in CLAIMS_v2; check_status_numbers still passes",
-  "stop_rule": "one edit pass; if any number touched is not already backed by a results file, do not change it",
-  "why": "M104 swept closing report and milestones but left the top status block and C13 closing table of CLAIMS_v2 stale",
-  "cost": "0 training, 0 collection (doc edits only)"
+  "id": "M107-stale-76-check",
+  "what": "Read-only scan of the remaining results/paper and docs files that still quote 76.7/76.8/40.6/73.5 as live numbers (PROJECT_STATUS, ROADMAP, other reports) and add dated superseded notes where they are presented as current",
+  "moves": "removes the last places where an old contaminated number could be cited; no scoreboard cell changes",
+  "expected_delta": "each remaining live-looking old number carries an explicit pointer to the clean-recapture correction",
+  "stop_rule": "one pass; leave historical prereg files untouched",
+  "why": "the same artifact family (bad instrument + canvas crop) produced several numbers that still appear in summary docs",
+  "cost": "0 training, 0 collection (read-only scan + doc notes)"
  },
  "attempts": [
   {
@@ -1780,6 +1780,11 @@
    "date": "2026-12-15",
    "action": "Regression audit: nightly_audit --fast + pytest (M105)",
    "result": "audit 6 checks 0 FAIL (crop_fit/label_health PASS); pytest 42 passed + 2 known pre-existing red items, no regression"
+  },
+  {
+   "date": "2026-12-15",
+   "action": "Fix stale 30-label text in CLAIMS_v2 (top status block, C13 closing table, 76.8% recommendation)",
+   "result": "top block and C13 now reflect the clean-recapture 99.4-100% and deterministic baselines; stale TODO removed"
   }
  ],
  "blockers": [
@@ -2179,7 +2184,8 @@
   "m103_prereg_ready": "debounce cycle (18 min since last run): wrote M103_PREREG for the distinct deterministic control; training waits for the next cycle to open. Criteria: >=99% means the math backend does not hurt distinct; 95-99% record small drop; <95% means the earlier 99.4-100% was default-backend only",
   "m103_distinct_deterministic_control": "the last open control from M102 is closed: distinct seed 1 retrained under --deterministic 1 scores 358/360 = 99.4% on eval_distinct2 (median 0.74 px, held-out 60/60), meeting the prereg >=99% tier. So the 100%/99.7% /99.4% figures from the default backend were not luck of the nondeterministic kernel: both 30-label lines are stable near 99% under deterministic training (distinct 99.4%, wide 98.9-100%). Variance work stops here per the stop rule. Claims, conventions and the reader map carry the control. Training budget today 442.8 of 600 minutes",
   "m104_doc_sweep": "doc sweep complete: closing report now carries a follow-up section covering M95-M103 (cross-program 30-label checkpoint, H=20 second confirmation, SDPA nondeterminism root cause, deterministic baselines for both lines, and the withdrawal of 'wide converged less stably'). GOAL_MILESTONES M3/M4 rows updated from the clean 99.4-100% band and the M97/M95 evidence. State now records the cost cell as the only open M4 cell and names what would be needed to close it (smaller backbone or faster runtime). No stale 'wide 2 of 3' wording remains outside the historical prereg files",
-  "m105_regression_audit_pass": "M105 regression check passed: nightly_audit --fast shows 6 checks, 0 FAIL, with crop_fit and label_health both PASS across 19 dataset/crop pairs; pytest is 42 passed with the two known pre-existing red items (test_model checkpoint key mismatch, test_vm_e2e cache path), identical to the baseline. So the deterministic flag, the SDPA math-backend change and the labelset guard introduced no regressions"
+  "m105_regression_audit_pass": "M105 regression check passed: nightly_audit --fast shows 6 checks, 0 FAIL, with crop_fit and label_health both PASS across 19 dataset/crop pairs; pytest is 42 passed with the two known pre-existing red items (test_model checkpoint key mismatch, test_vm_e2e cache path), identical to the baseline. So the deterministic flag, the SDPA math-backend change and the labelset guard introduced no regressions",
+  "m106_claims_header_c13_fixed": "CLAIMS_v2 no longer carries stale 30-label text: the top status block now states the clean-recapture numbers (eval_distinct2 100/99.7/99.4% over 3 runs and 99.4% deterministic; eval_wide2 deterministic 98.9/99.2/100%), the old recapture TODO is gone, the C13 closing section is marked superseded (the line is not closed), and the historical 76.8% recommendation is flagged as withdrawn. No number was changed without an existing results file behind it"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
