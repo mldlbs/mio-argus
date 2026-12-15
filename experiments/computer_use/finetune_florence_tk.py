@@ -569,6 +569,13 @@ def main():
         _t.use_deterministic_algorithms(True, warn_only=True)
         _t.backends.cudnn.deterministic = True
         _t.backends.cudnn.benchmark = False
+        try:                       # SDPA attention kernels use atomics; force the math backend
+            _t.backends.cuda.enable_flash_sdp(False)
+            _t.backends.cuda.enable_mem_efficient_sdp(False)
+            _t.backends.cuda.enable_math_sdp(True)
+            print("[det] SDPA forced to math backend", flush=True)
+        except Exception as e:     # noqa: BLE001
+            print(f"[det] could not restrict SDPA: {e}", flush=True)
         print("[det] deterministic kernels requested", flush=True)
     if args.seed >= 0:
         import random

@@ -106,16 +106,25 @@ python experiments/computer_use/audit_dataset_geometry.py   # 扫全部已采数
 ⇒ ①仪器可靠（登记丢失 0.07%）；②**模型失败率应写成「未登记且 >5px」= 14.35%**，
 而不是"超出 26px"；③"登记成功但 >26px"的 8.35% 是按钮区（120×48）大于 26px 圆造成的口径差。
 
-## 1i. 训练不可复现：报「独立运行次数」，不要报「种子数」（2026-12-15，`M98`）
+## 1i. 训练默认不可复现，根因在 SDPA 注意力核；`--deterministic 1` 可修（2026-12-15，`M98`/`M101`）
 
-同一数据、同一 crop、同一 `--seed 2` 的两次训练，**loss 从 ep1 就不同**（6.2765 vs 6.2648），
-ep5 时 1.35 vs 2.37，之后分道扬镳（ep20：0.069 vs 0.928）。
+默认模式下，同一数据、同一 `--seed` 的两次训练 loss 从 ep1 就不同（6.2765 vs 6.2648）。
+只开 `use_deterministic_algorithms` + `cudnn.deterministic` **不够**（ep1 相对差 2.8e-2）——
+日志里的 `Memory Efficient attention…` 警告指向 SDPA 的 flash/mem-efficient 核（反向用原子加）。
 
-⇒ 这套 GPU 训练**不是确定性的**，`--seed` 不控制一条可复现轨迹。
+**修法**：`--deterministic 1` 现在会同时强制 SDPA 走 math 后端：
 
-**写法**：
-- 不要写"三种子 99.4–100%" ⇒ 写"**3 次独立运行** 99.4–100%"；
-- "稳定/不稳定"只能由**多次独立运行的比例**来陈述（distinct 3/3，wide 1/3）。
+```python
+torch.backends.cuda.enable_flash_sdp(False)
+torch.backends.cuda.enable_mem_efficient_sdp(False)
+torch.backends.cuda.enable_math_sdp(True)
+```
+
+实测：两次 2-epoch 训练 **loss 逐位相同（相对差 0.00e+00）**，开销约 **+5%**。
+
+**规则**：
+- 任何"种子/方差"结论必须在 `--deterministic 1` 下测，否则分不清是种子还是核的随机；
+- 不确定模式下的结果仍算实测值，但要注明"单次独立运行"。
 
 ## 2. 延迟测量的三个坑
 
