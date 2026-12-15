@@ -16,7 +16,7 @@
 | 结论 | 数字 | 怎么复现 |
 |---|---|---|
 | **12 标签受控界面：10⁸ 全离线、0.5 s/步** | H=6 两批合计 **21/24 = 88%**（步级 98%） | `m3e_online.py --ckpt artifacts/computer_use_inloop/florence_tk_hard_jitter/final.pth --crop 120,120,1000,520 --horizon 6 --labelset confusable` → `M15_DEMO.md` |
-| **30 标签：99.4–100%（三种子，n=360）** | 修好采集后三种子重训 **100 / 99.7 / 99.4%**（极差 0.6pt，中位 ~1px）；旧 76.7% 是画布裁切所致，已作废 | `M89_RESULTS.md`、`M94_RESULTS.md` |
+| **30 标签：99.4–100%（distinct，3 次独立运行）** | distinct 3/3 ≥99.4%；**wide 2/3 达 99.7%**（一次 59.4%，收敛不稳）；旧 76.7% 是画布裁切所致 | `M89_RESULTS.md`、`M94_RESULTS.md`、`M99_RESULTS.md` |
 | **交叉点由"每步准确率"决定** | H=1 **+8pt 小模型** / H=2 平 / H=4 **−9pt**；整任务 ≈ 每步^H | `M13_RESULTS.md`、`M14_RESULTS.md`（n=36 与 n=24） |
 | **零样本跨程序：同一 232M ckpt 用在四个从未训练的程序上** | **24/24、24/24、24/24、23/24** | `M28B_RESULTS.md`、`M29_RESULTS.md`、`M30_RESULTS.md`、`M32_RESULTS.md` |
 
