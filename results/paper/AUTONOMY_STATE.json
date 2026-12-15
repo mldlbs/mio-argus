@@ -1,7 +1,7 @@
 {
- "version": 350,
- "updated": "2026-12-15T14:50:36",
- "last_run": "2026-12-15T14:50:36",
+ "version": 351,
+ "updated": "2026-12-15T15:09:01",
+ "last_run": "2026-12-15T15:09:01",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
@@ -2159,7 +2159,8 @@
   "m102_seed1_done": "M102 partial: deterministic seed 1 evaluated at 356/360 = 98.9% on eval_wide2 (vs 99.7% without determinism); driver moved on to seed 2 (processes started 13:23). No concurrent training started; push cleared, unpushed = 0",
   "m102_health_1409": "health check only: seed 1 result 98.9%; seed 2 still in progress (child processes started 14:07, no s2 json yet); no concurrent training started",
   "m102_seed2_done": "M102 partial and important: deterministic seed 2 now scores 357/360 = 99.2% on eval_wide2, versus 59.4% in the nondeterministic M98 run. So the earlier failure was very likely SDPA kernel noise, not a seed property. Seed 1 deterministic is 356/360 = 98.9%. Seed 3 still training; no concurrent training started",
-  "m102_wide_deterministic_all_converge": "M102 resolved the wide-line instability question: under --deterministic 1 (SDPA forced to math backend) the three seeds on eval_wide2 score 98.9% / 99.2% / 100.0% (median 0.82/0.80/0.84 px, spread 1.1 pt), and the earlier 59.4% and 40-epoch non-convergence did not reproduce. So the 'wide is less stable / not equivalent to distinct' framing from M98/M99 is withdrawn as an artifact of nondeterministic SDPA kernels. The prereg's first tier (all >=99%) is met effectively though seed 1 sits 0.1 pt under; noted honestly. Claims 17.7, the conventions and the reader map are updated. The one outstanding control is a deterministic distinct run to confirm its 100% survives the math backend. Training budget today 392.8 of 600 minutes"
+  "m102_wide_deterministic_all_converge": "M102 resolved the wide-line instability question: under --deterministic 1 (SDPA forced to math backend) the three seeds on eval_wide2 score 98.9% / 99.2% / 100.0% (median 0.82/0.80/0.84 px, spread 1.1 pt), and the earlier 59.4% and 40-epoch non-convergence did not reproduce. So the 'wide is less stable / not equivalent to distinct' framing from M98/M99 is withdrawn as an artifact of nondeterministic SDPA kernels. The prereg's first tier (all >=99%) is met effectively though seed 1 sits 0.1 pt under; noted honestly. Claims 17.7, the conventions and the reader map are updated. The one outstanding control is a deterministic distinct run to confirm its 100% survives the math backend. Training budget today 392.8 of 600 minutes",
+  "m103_prereg_ready": "debounce cycle (18 min since last run): wrote M103_PREREG for the distinct deterministic control; training waits for the next cycle to open. Criteria: >=99% means the math backend does not hurt distinct; 95-99% record small drop; <95% means the earlier 99.4-100% was default-backend only"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
