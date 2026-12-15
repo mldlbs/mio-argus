@@ -149,10 +149,12 @@ def start_app(seed, horizon, labelset, pos="120,120", app_extra=None):
 
 
 def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False, res=0, ntok=24,
-               pre_cropped=False, dtype="fp32"):
+               pre_cropped=False, dtype="fp32", fast_preprocess=False):
     """crop_box: optional 1-element list; when set, the current crop is read from it per call
     (used by --crop-follow, where each trial's window sits at a slightly different origin).
-    route=True returns (x, y, mean_logprob) instead of (x, y, None)."""
+    route=True returns (x, y, mean_logprob) instead of (x, y, None).
+    fast_preprocess=True replaces the CPU CLIPImageProcessor resize+normalize with a GPU torch bicubic path
+    (M110: 33.6 -> 2.35 ms, output boxes identical 12/12, 0.00 px)."""
     import torch
     if arm == "florence":
         from transformers import AutoModelForCausalLM, AutoProcessor
@@ -166,6 +168,13 @@ def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False, res=0, nt
         if res:
             proc.image_processor.size = {"height": int(res), "width": int(res)}
             print(f"[res] processor input set to {res}x{res}", flush=True)
+        _mean = _std = None
+        if fast_preprocess:
+            import numpy as np
+            import torch.nn.functional as _F
+            _mean = torch.tensor(proc.image_processor.image_mean, device="cuda", dtype=torch.float32).view(1, 3, 1, 1)
+            _std = torch.tensor(proc.image_processor.image_std, device="cuda", dtype=torch.float32).view(1, 3, 1, 1)
+            print("[fast-preprocess] GPU torch bicubic resize+normalize enabled", flush=True)
 
         def brain(img, instr, crop_override=None):
             c = crop_override if crop_override is not None else (crop_box[0] if crop_box is not None else crop)
@@ -175,8 +184,20 @@ def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False, res=0, nt
             else:
                 feed = img
             W, H = feed.size
-            inputs = proc(text=TASK + phrase_of(instr) + " button", images=feed,
-                          return_tensors="pt").to("cuda")
+            if fast_preprocess:
+                txt = proc._construct_prompts([TASK + phrase_of(instr) + " button"])
+                tok = proc.tokenizer(txt, return_tensors="pt")
+                sz = proc.image_processor.size
+                th = int(sz.get("height", 768)) if isinstance(sz, dict) else (int(sz[0]) if isinstance(sz, (list, tuple)) else int(sz))
+                tw = int(sz.get("width", 768)) if isinstance(sz, dict) else (int(sz[1]) if isinstance(sz, (list, tuple)) else int(sz))
+                arr = np.asarray(feed, dtype=np.uint8)
+                t = torch.from_numpy(arr).to("cuda").permute(2, 0, 1).unsqueeze(0).float().div_(255.0)
+                t = _F.interpolate(t, size=(th, tw), mode="bicubic", align_corners=False, antialias=True)
+                t = (t - _mean) / _std
+                inputs = {"input_ids": tok["input_ids"].to("cuda"), "pixel_values": t}
+            else:
+                inputs = proc(text=TASK + phrase_of(instr) + " button", images=feed,
+                              return_tensors="pt").to("cuda")
             if dtype != "fp32":
                 _d = torch.float16 if dtype == "fp16" else torch.bfloat16
                 inputs["pixel_values"] = inputs["pixel_values"].to(_d)
@@ -314,6 +335,8 @@ def main():
     ap.add_argument("--trials", type=int, default=6)
     ap.add_argument("--seed", type=int, default=100, help="base seed; trial i uses seed+i")
     ap.add_argument("--labelset", default="confusable")
+    ap.add_argument("--fast-preprocess", type=int, default=0,
+                    help="1 = GPU torch bicubic resize+normalize instead of CPU CLIPImageProcessor (M110)")
     ap.add_argument("--dtype", default="fp32", choices=["fp32", "fp16", "bf16"],
                     help="florence arm load precision; fp32 is the historical default")
     ap.add_argument("--crop-dy", type=int, default=0,
@@ -373,7 +396,7 @@ def main():
                            route=(args.policy in ("hybrid", "fast1")), res=getattr(args, "res", 0),
                            ntok=getattr(args, "max_new_tokens", 24),
                            pre_cropped=(args.capture in ("region", "bitblt")),
-                           dtype=args.dtype)
+                           dtype=args.dtype, fast_preprocess=bool(args.fast_preprocess))
         if args.policy == "hybrid":
             slow = SlowArm(args.slow_python, args.side)
 
@@ -520,6 +543,7 @@ def main():
                "app_grid": args.app_grid, "app_widgets": args.app_widgets,
                "app_skin": args.app_skin,
                "policy": args.policy, "route_threshold": args.route_threshold,
+               "fast_preprocess": bool(args.fast_preprocess),
                "slow_crop": bool(args.slow_crop), "slow_side": args.side,
                "steps": tot_steps, "slow_steps": tot_slow,
                "slow_rate": round(tot_slow / tot_steps, 3) if tot_steps else None,
