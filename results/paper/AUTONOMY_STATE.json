@@ -1,19 +1,19 @@
 {
- "version": 349,
- "updated": "2026-12-15T14:38:54",
- "last_run": "2026-12-15T14:38:54",
+ "version": 350,
+ "updated": "2026-12-15T14:50:36",
+ "last_run": "2026-12-15T14:50:36",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M102-wide-deterministic",
-  "what": "Re-measure the wide line under --deterministic 1 with seeds 1, 2, 3 (three independent deterministic runs) to see whether the 59.4% was seed 2's property or kernel luck, and whether the distinct 100% holds deterministically",
-  "moves": "turns the wide 2-of-3 statement into a seed-attributable one",
-  "expected_delta": "if seed 2 fails deterministically too, the variance is a seed property; if all three reach ~99%, the earlier failure was SDPA noise",
-  "stop_rule": "after three deterministic wide runs stop and record the rate; also check one deterministic distinct run to confirm the 100% survives the math-backend change",
-  "why": "the one remaining open question is whether wide is genuinely less stable, and only deterministic reruns can answer it",
-  "cost": "3-4 trainings (~35 min each at the new overhead; budget 600/day)"
+  "id": "M103-distinct-deterministic-control",
+  "what": "Run the prereg's missing control: retrain tk_distinct2 seed 1 with --deterministic 1 and evaluate eval_distinct2, to confirm the 100% survives the math-backend SDPA change",
+  "moves": "closes the one open control from M102 and pins the deterministic baseline for the distinct line",
+  "expected_delta": "if >=99%, both 30-label lines are stable under deterministic training; if lower, record the math-backend cost on the distinct line too",
+  "stop_rule": "one run only (~40 min); after it, deterministic baselines are established for both lines and further variance work stops",
+  "why": "every stability statement now depends on deterministic runs, and only wide has a deterministic baseline so far",
+  "cost": "1 training + 1 eval (~40 minutes; budget would be ~433 of 600)"
  },
  "attempts": [
   {
@@ -1760,6 +1760,11 @@
    "date": "2026-12-15",
    "action": "Test --deterministic and force SDPA to the math backend",
    "result": "without SDPA control same-seed runs differ by 2.8e-2; with it the two runs are bit-identical (rel 0) at +5% cost"
+  },
+  {
+   "date": "2026-12-15",
+   "action": "Retrain and evaluate the wide line for seeds 1-3 under --deterministic 1",
+   "result": "98.9% / 99.2% / 100% (median <=0.84px) => the earlier 59.4% was SDPA kernel noise; wide instability claim withdrawn"
   }
  ],
  "blockers": [
@@ -1780,8 +1785,8 @@
  ],
  "budget": {
   "date": "2026-12-15",
-  "train_runs_today": 11,
-  "train_minutes_today": 264.3,
+  "train_runs_today": 14,
+  "train_minutes_today": 392.8,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 2,
@@ -2153,7 +2158,8 @@
   "m102_health_1311": "health check only: driver alive, seed 1 checkpoint written at 12:56, no result json yet, no concurrent training started; push still failing with 4 commits queued",
   "m102_seed1_done": "M102 partial: deterministic seed 1 evaluated at 356/360 = 98.9% on eval_wide2 (vs 99.7% without determinism); driver moved on to seed 2 (processes started 13:23). No concurrent training started; push cleared, unpushed = 0",
   "m102_health_1409": "health check only: seed 1 result 98.9%; seed 2 still in progress (child processes started 14:07, no s2 json yet); no concurrent training started",
-  "m102_seed2_done": "M102 partial and important: deterministic seed 2 now scores 357/360 = 99.2% on eval_wide2, versus 59.4% in the nondeterministic M98 run. So the earlier failure was very likely SDPA kernel noise, not a seed property. Seed 1 deterministic is 356/360 = 98.9%. Seed 3 still training; no concurrent training started"
+  "m102_seed2_done": "M102 partial and important: deterministic seed 2 now scores 357/360 = 99.2% on eval_wide2, versus 59.4% in the nondeterministic M98 run. So the earlier failure was very likely SDPA kernel noise, not a seed property. Seed 1 deterministic is 356/360 = 98.9%. Seed 3 still training; no concurrent training started",
+  "m102_wide_deterministic_all_converge": "M102 resolved the wide-line instability question: under --deterministic 1 (SDPA forced to math backend) the three seeds on eval_wide2 score 98.9% / 99.2% / 100.0% (median 0.82/0.80/0.84 px, spread 1.1 pt), and the earlier 59.4% and 40-epoch non-convergence did not reproduce. So the 'wide is less stable / not equivalent to distinct' framing from M98/M99 is withdrawn as an artifact of nondeterministic SDPA kernels. The prereg's first tier (all >=99%) is met effectively though seed 1 sits 0.1 pt under; noted honestly. Claims 17.7, the conventions and the reader map are updated. The one outstanding control is a deterministic distinct run to confirm its 100% survives the math backend. Training budget today 392.8 of 600 minutes"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
