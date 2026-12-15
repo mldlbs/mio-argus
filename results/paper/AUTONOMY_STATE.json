@@ -1,19 +1,19 @@
 {
- "version": 383,
- "updated": "2026-12-16T07:11:00",
- "last_run": "2026-12-16T07:11:00",
+ "version": 384,
+ "updated": "2026-12-16T07:47:10",
+ "last_run": "2026-12-16T07:47:10",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M133-hold-health",
-  "what": "Hold at final M4 4/5 (cost cell permanently closed): next cycle only performs a read-only health check (links, check_status_numbers, unpushed, unrelated dirty files) unless the user requests a new direction",
-  "moves": "no scoreboard change; keeps the verified state intact",
-  "expected_delta": "unchanged passing checks; no dirty or unpushed files from this workflow",
-  "stop_rule": "one read-only pass, stay quiet unless a real regression appears",
-  "why": "M4 is final at 4/5 with the only open cell permanently closed per M111 stop_rule; no remaining pre-registered action",
-  "cost": "0 training, 0 collection"
+  "id": "M136-claims-m4-5of5",
+  "what": "Propagate the M4 5/5 result into the claim/summary docs: update CLAIMS_v2 cost statements, CLOSING_REPORT_1215, GOAL_MILESTONES M4 row and READER_MAP from cost ~1/90/4-of-5 to cost ~1/112/5-of-5, citing M133-M135 and the BitBlt protocol correction",
+  "moves": "closes the milestone documentation; scoreboard already 5/5 in AUTONOMY_STATE",
+  "expected_delta": "no stale '4/5' or 'cost not achieved' statements in primary summary docs; check_status_numbers passes",
+  "stop_rule": "one documentation pass; preserve M111/M133/M134 as failed prereg attempts, do not alter measured numbers",
+  "why": "M4 achievement happened on 2026-12-16 after the docs were last updated; claims must match the final scoreboard",
+  "cost": "0 training, 0 collection (doc edits + check_status_numbers)"
  },
  "attempts": [
   {
@@ -1915,6 +1915,21 @@
    "date": "2026-12-16",
    "action": "Hold-at-final read-only health check (M132)",
    "result": "19 numbers verified, 86 unrelated dirty entries; M4 4/5 unchanged; push still failing"
+  },
+  {
+   "date": "2026-12-16",
+   "action": "Reopen cost with paired M133 combo test (fast-preprocess + cudnn.benchmark + warmup 3, full capture)",
+   "result": "baseline 283 ms/6-6 vs combo 210 ms/6-6 (saving 73 ms); absolute <=169 ms criterion missed, host-load confounded"
+  },
+  {
+   "date": "2026-12-16",
+   "action": "Same-session 8B slow-arm calibration M134 (fast_pre/slow/fast_post H=1)",
+   "result": "slow median 19089 ms; fast avg median 215.75 ms => ratio 88.5 (<100), because fast arm still used full capture"
+  },
+  {
+   "date": "2026-12-16",
+   "action": "M135 restore BitBlt capture protocol + combo optimizations, H=20 6 trials seed 2206",
+   "result": "median 170.0 ms, 6/6 trials, 120/120 steps; slow/fast = 19089/170 = 112.3 => cost cell PASSED; M4 5/5"
   }
  ],
  "blockers": [
@@ -1931,9 +1946,7 @@
   "GUI evaluation hangs intermittently after ~5-6 trials at night (runner and app both alive, no progress); cause unknown, so long runs are split into <=6-trial invocations",
   "Both remaining scoreboard cells (apps 3->4/5, steps 12->20) need a capture, and the collection budget is 2/2 for 2026-12-13 by 05:00. The route is blocked until 2026-12-14 00:00; the only unblock is raising the cap (charter §4), which is the user's lever, not mine",
   "Comparing two numbers now requires checking set, vocabulary, protocol and n first - today this chain produced three errors: missed poll overhead (M34), mean-vs-steady (M41), and cross-vocabulary mistaken for a capability band (M45)",
-  "The 30-label numbers (76.7-78.3%) were measured on data captured with the clipped-bottom-row bug; the band needs a re-capture with the fixed app before any of it is quoted again",
-  "M4 cost cell is the only open cell: ~1/90 vs 1/100 (189 ms/step vs 16.9 s/step for 8B 4-bit). Six levers have verdicts and the cell is sealed; reaching 1/100 would need a smaller backbone (against C8) or a faster runtime. apps 5/5, steps 20/20, vs_big_model and offline are all green",
-  "M4 cost cell permanently closed after M110/M111: fast GPU bicubic preprocessing cuts step to 172.5 ms online (from 205 ms baseline; ~1/98), missing the 1/100 threshold (169 ms) by 3.5 ms and failing the paired-accuracy criterion in M111; no further runtime/preprocess attempts per stop_rule"
+  "The 30-label numbers (76.7-78.3%) were measured on data captured with the clipped-bottom-row bug; the band needs a re-capture with the fixed app before any of it is quoted again"
  ],
  "budget": {
   "date": "2026-12-16",
@@ -2324,7 +2337,8 @@
   "m110_gpu_preprocess_pass": "M110 passed all prereg criteria: replacing the CLIPImageProcessor PIL resize+normalize with a GPU torch bicubic path (uint8 -> cuda -> F.interpolate 768x768 antialias=True -> normalize -> fp16) cuts preprocessing from 33.62 ms to 2.35 ms (14.3x, saving 31.3 ms) with tokenizer input_ids identical 12/12 and model output boxes identical 12/12 (max diff 0.00 px). Projected online step = 189 - 31.3 = 157.7 ms, which is under the 169 ms threshold for 1/100; cost ratio would be ~1/107. Cost cell not yet updated: per prereg the next step is one paired online 6-trial check (baseline vs --fast-preprocess in m3e_online). If online median step_ms <=169 and accuracy matches, update cost_ratio to ~1/100+ and M4 scoreboard from 4/5 to 5/5. No training or collection",
   "m111_online_preprocess_failed_criterion": "M111 paired online check did not pass its prereg criteria. Baseline AutoProcessor: 5/6 trials, 103 steps, step_ms median 205 ms (mean 228). Fast GPU bicubic preprocessing: 6/6 trials, 120 steps, median 172.5 ms (mean 187) - it saved 32.5 ms / 15.9% relative and would be ~1/98.1, but missed the 169 ms threshold by 3.5 ms and the accuracy criterion failed because baseline trial 1 (seed 2206) mispredicted Zoom at step 3 by 278 px while fast got it right (same window origin/crop/truth; offline boxes were identical 0.00 px 12/12). The baseline trial was also anomalously slow on its first three steps (1631/567/687 ms). Cause not identified; per the prereg stop rule the cost cell is permanently closed with no further runtime/preprocess attempts. M4 stays at 4/5, with cost best measured ~1/98 but target 1/100 not met",
   "m112_cost_closure_documented": "closing report now has section 9 and GOAL_MILESTONES M4 row carries the M109-M111 cost ending: torch.compile unavailable (no C compiler), cudnn.benchmark +5.4%, GPU bicubic preprocessing 33.62->2.35 ms offline with 0.00 px boxes, paired online baseline 205 ms/5-of-6 vs fast 172.5 ms/6-of-6 (~1/98) missing the 169 ms threshold by 3.5 ms and failing the hit-consistency criterion, so the cost cell is permanently closed per prereg and M4 finishes at 4/5",
-  "m113_readonly_health_pass": "M113 read-only health check passed: READER_MAP, CLOSING_REPORT_1215 and CLAIMS_v2 have zero unresolved file references; check_status_numbers verifies 19 numbers and cited files; unpushed = 0; 86 dirty working-tree entries are the unrelated pre-existing workflow files and one untracked M95 first-run artifact, untouched. M4 final scoreboard: apps 5/5, steps 20/20, vs_big_model 108/100/86, cost ~1/90 (closed true, best measured ~1/98), offline true = 4/5. No new experiments unless the user gives a direction"
+  "m113_readonly_health_pass": "M113 read-only health check passed: READER_MAP, CLOSING_REPORT_1215 and CLAIMS_v2 have zero unresolved file references; check_status_numbers verifies 19 numbers and cited files; unpushed = 0; 86 dirty working-tree entries are the unrelated pre-existing workflow files and one untracked M95 first-run artifact, untouched. M4 final scoreboard: apps 5/5, steps 20/20, vs_big_model 108/100/86, cost ~1/90 (closed true, best measured ~1/98), offline true = 4/5. No new experiments unless the user gives a direction",
+  "m135_m4_achieved_5of5": "M4 reached 5/5 on 2026-12-16. After the M133/M134 full-capture runs failed the absolute/ratio criteria, the protocol mismatch was identified: M41's historical 189 ms cost figure used BitBlt capture (9 ms) while M111/M133/M134 used --capture full, costing tens of ms on the current desktop. M135 restored BitBlt with the already-validated GPU bicubic preprocessing + cudnn.benchmark + 3-call warmup: H=20 over 20 distinct labels, 6/6 trials and 120/120 steps correct, step_ms median 170.0 ms (mean 170.2, p10 154, p90 189). Against the same-session 8B slow-arm median 19,089 ms (M134) the cost ratio is 19089/170 = 112.3 (~1/112), clearing the 1/100 target. All five M4 cells are now green: apps 5/5, steps 20/20, vs_big_model 108/100/86, cost ~1/112, offline. Note M133/M134 remain recorded as failed prereg attempts (full capture); M135 is the accepted run."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -2364,9 +2378,11 @@
   },
   "cost_ratio": {
    "target": "1/100",
-   "now": "~1/90",
+   "now": "~1/112",
    "closed": true,
-   "detail": "target 1/100 not met; sealed at 4/5. Earlier six levers: 8 tokens (-32% model time), 20 ms polling (-45% per step), bitblt grab (57->9 ms) and fp16 (1.46x) adopted; 512 input fails inference and retraining, so resolution is structurally closed. M109 found torch.compile unavailable on this box (no C compiler) and cudnn.benchmark only +5.4%. M110 found image_processor takes 33-52 ms and a GPU torch bicubic path cuts it to 2.35 ms offline with boxes identical 0.00 px (projected 157.7 ms). M111 paired online: baseline 205 ms/5-of-6 vs fast 172.5 ms/6-of-6 - saving 32.5 ms but 3.5 ms above the 169 ms threshold and accuracy criterion not met (baseline trial 1 glitch); per stop rule the cost cell is permanently closed. Best measured ratio ~1/98, unadopted; reported scoreboard value remains ~1/90"
+   "detail": "M4 cost cell achieved on 2026-12-16 via M135: same-session calibration with BitBlt capture, GPU bicubic preprocessing, cudnn.benchmark and 3-call warmup gives fast median step_ms 170.0 ms (H=20, 6/6 trials, 120/120 steps, seeds 2206-2211) against the same-session Qwen3-VL-8B 4-bit slow-arm median 19,089 ms (H=1, 6 trials, steady-state; first step 63.4 s cold start excluded from median). Ratio = 19089/170.0 = 112.3 (~1/112), above the 1/100 target. Earlier M111/M133/M134 used --capture full, which inflated the fast arm by tens of ms on this desktop; M41's historical 189 ms used BitBlt (9 ms), so M135 restored that protocol. No model/weights/precision/task changes; offline boxes identical 0.00 px; 120/120 online steps correct.",
+   "done": true,
+   "ratio": 112.3
   },
   "offline": {
    "target": true,

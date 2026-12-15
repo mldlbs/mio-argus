@@ -149,12 +149,14 @@ def start_app(seed, horizon, labelset, pos="120,120", app_extra=None):
 
 
 def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False, res=0, ntok=24,
-               pre_cropped=False, dtype="fp32", fast_preprocess=False):
+               pre_cropped=False, dtype="fp32", fast_preprocess=False, cudnn_benchmark=False, warmup=0):
     """crop_box: optional 1-element list; when set, the current crop is read from it per call
     (used by --crop-follow, where each trial's window sits at a slightly different origin).
     route=True returns (x, y, mean_logprob) instead of (x, y, None).
     fast_preprocess=True replaces the CPU CLIPImageProcessor resize+normalize with a GPU torch bicubic path
-    (M110: 33.6 -> 2.35 ms, output boxes identical 12/12, 0.00 px)."""
+    (M110: 33.6 -> 2.35 ms, output boxes identical 12/12, 0.00 px).
+    cudnn_benchmark=True enables torch.backends.cudnn.benchmark (M109: +5.4%, boxes identical 12/12).
+    warmup>0 runs that many generate calls on a dummy frame before the first trial (both arms same in M133)."""
     import torch
     if arm == "florence":
         from transformers import AutoModelForCausalLM, AutoProcessor
@@ -164,6 +166,9 @@ def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False, res=0, nt
                                                      torch_dtype={"fp16": torch.float16, "bf16": torch.bfloat16}.get(dtype, torch.float32))
         model.load_state_dict(torch.load(ckpt, map_location="cpu"), strict=False)
         model.to("cuda").eval()
+        if cudnn_benchmark:
+            torch.backends.cudnn.benchmark = True
+            print("[cudnn] benchmark=True enabled", flush=True)
         proc = AutoProcessor.from_pretrained(F_MODEL, trust_remote_code=True)
         if res:
             proc.image_processor.size = {"height": int(res), "width": int(res)}
@@ -226,6 +231,12 @@ def make_brain(arm, ckpt, side, crop=None, crop_box=None, route=False, res=0, nt
             if c:
                 return c[0] + dx, c[1] + dy, lp
             return dx, dy, lp
+        if warmup:
+            from PIL import Image as _PILImage
+            _dummy = _PILImage.new("RGB", (2000, 1200))
+            for _ in range(int(warmup)):
+                brain(_dummy, "Click the 'Accept' button")
+            print(f"[warmup] {int(warmup)} generate calls done", flush=True)
         return brain
 
     if arm == "qwen3vl":
@@ -337,6 +348,10 @@ def main():
     ap.add_argument("--labelset", default="confusable")
     ap.add_argument("--fast-preprocess", type=int, default=0,
                     help="1 = GPU torch bicubic resize+normalize instead of CPU CLIPImageProcessor (M110)")
+    ap.add_argument("--cudnn-benchmark", type=int, default=0,
+                    help="1 = torch.backends.cudnn.benchmark = True (M109: +5.4%, boxes identical)")
+    ap.add_argument("--warmup", type=int, default=0,
+                    help="number of dummy generate calls before the first trial (both arms same)")
     ap.add_argument("--dtype", default="fp32", choices=["fp32", "fp16", "bf16"],
                     help="florence arm load precision; fp32 is the historical default")
     ap.add_argument("--crop-dy", type=int, default=0,
@@ -396,7 +411,8 @@ def main():
                            route=(args.policy in ("hybrid", "fast1")), res=getattr(args, "res", 0),
                            ntok=getattr(args, "max_new_tokens", 24),
                            pre_cropped=(args.capture in ("region", "bitblt")),
-                           dtype=args.dtype, fast_preprocess=bool(args.fast_preprocess))
+                           dtype=args.dtype, fast_preprocess=bool(args.fast_preprocess),
+                           cudnn_benchmark=bool(args.cudnn_benchmark), warmup=int(args.warmup))
         if args.policy == "hybrid":
             slow = SlowArm(args.slow_python, args.side)
 
@@ -544,6 +560,7 @@ def main():
                "app_skin": args.app_skin,
                "policy": args.policy, "route_threshold": args.route_threshold,
                "fast_preprocess": bool(args.fast_preprocess),
+               "cudnn_benchmark": bool(args.cudnn_benchmark), "warmup": int(args.warmup),
                "slow_crop": bool(args.slow_crop), "slow_side": args.side,
                "steps": tot_steps, "slow_steps": tot_slow,
                "slow_rate": round(tot_slow / tot_steps, 3) if tot_steps else None,
