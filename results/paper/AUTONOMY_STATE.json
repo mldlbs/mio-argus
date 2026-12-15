@@ -1,19 +1,19 @@
 {
- "version": 336,
- "updated": "2026-12-15T09:04:52",
- "last_run": "2026-12-15T09:04:52",
+ "version": 337,
+ "updated": "2026-12-15T09:10:51",
+ "last_run": "2026-12-15T09:10:51",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M92-consolidate",
-  "what": "Fold M89-M91 into the claims and closing report: the 30-label band is 100% (distinct) and 99.7% (wide) at n=360, the two long-standing claims are withdrawn, and the clipping defect with its three gates is documented as the cause",
-  "moves": "deliverable state - the claims layer now matches defect-free data",
-  "expected_delta": "every 30-label number in the docs traces to a clean dataset, and no doc still advertises 76.7%",
-  "stop_rule": "if a document still cites the contaminated figures without a note, fix that document rather than the number",
-  "why": "two headline claims changed today and the summary layer has to carry the new numbers",
-  "cost": "0 compute"
+  "id": "M99-wide-replicate",
+  "what": "Spend one more training run on the wide line (seed 3, 20 epochs) to estimate the good-run rate, then decide whether to investigate the instability or record wide as a higher-variance line",
+  "moves": "turns a 1-of-3 anecdote into a rate",
+  "expected_delta": "one more sample; 2 of 4 good means ~50% success rate, 1 of 4 means mostly unstable",
+  "stop_rule": "after this run stop replicating and either diagnose (lr/epochs) or record the variance as a boundary",
+  "why": "the honest statement about wide depends on how often a run converges",
+  "cost": "1 training (~30 minutes; budget would be 235.6 of 300)"
  },
  "attempts": [
   {
@@ -1735,6 +1735,11 @@
    "date": "2026-12-15",
    "action": "Retrain the wide line with seed 2",
    "result": "59.4% on eval_wide2 at 20 epochs (loss still falling at ep20); 40-epoch continuation in flight and diverging by ep35"
+  },
+  {
+   "date": "2026-12-15",
+   "action": "Retrain the wide line with seed 2 at 20 and 40 epochs",
+   "result": "59.4% and 0.000 => wide is unstable (1 of 3 runs good); same-seed runs differ from epoch 1, so training is not deterministic"
   }
  ],
  "blockers": [
@@ -1755,8 +1760,8 @@
  ],
  "budget": {
   "date": "2026-12-15",
-  "train_runs_today": 5,
-  "train_minutes_today": 147.4,
+  "train_runs_today": 6,
+  "train_minutes_today": 205.6,
   "train_minutes_cap": 300,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 2,
@@ -2115,7 +2120,8 @@
   "m95_cross_program_30": "the clean 30-label checkpoint transfers to the second program as well: on m2b_app (canvas-drawn targets) it scores 12/12 online with the distinct30 vocabulary. Before that, a silent bug surfaced - m2b/m2c/m2d/m2e had no distinct30 branch and fell back to the 6-word basic set, so the first run was measuring the wrong vocabulary (11/12, with its single miss another registration-only loss identical to M93). The vocabulary was added to all four apps. So '30 labels' and 'a different program' now hold together, which previously rested on separate 12-label experiments",
   "m96_labelset_guard": "structural fix for the class of bug M95 exposed: all five apps now validate --labelset at startup and exit with a clear error on an unknown name, instead of silently falling back to the 6-word basic set. Verified both ways - 'nosuch' exits with the list of known vocabularies, and distinct30 still renders 30 targets in m2b. This is the same pattern as the earlier 'do not enumerate choices in the runner, validate at the single point' rule, now applied to a case where the silent path had produced a wrong measurement",
   "m97_h20_second_confirmation": "the steps cell now has a second independent confirmation: the clean 30-label checkpoint runs H=20 over 20 distinct labels online at 11/12 = 92% with 222/223 = 99.6% steps and a 191 ms median per step. That matches M39's zero-shot 23/24 = 96% from the 12-label checkpoint, so the 20/20 claim no longer rests on one model or one protocol variant. The single miss was a 416px collapse at step 3, the same bimodal shape as M54",
-  "m98_wide_seed2_slow": "the wide line's seed-2 run is not a second success: at the standard 20 epochs it reaches only 66.7% on the held-out pair and 59.4% on eval_wide2 (median 15px), with the loss still falling (0.068) and held-out still climbing (0.23 at ep12, 0.48 at ep16, 0.67 at ep20) - so it is undertrained rather than a hard ceiling. A 40-epoch continuation is running to test that; its log already shows the run diverging around ep35 (loss 0.54, held-out 0.000), which points at training instability for this seed instead of a simple epoch shortfall. Until this is settled, the wide line cannot be quoted as '99.7% and seed-robust' - it has one good seed and one that has not converged cleanly. Training budget today 147.4 of 300 minutes before the in-flight run"
+  "m98_wide_seed2_slow": "the wide line's seed-2 run is not a second success: at the standard 20 epochs it reaches only 66.7% on the held-out pair and 59.4% on eval_wide2 (median 15px), with the loss still falling (0.068) and held-out still climbing (0.23 at ep12, 0.48 at ep16, 0.67 at ep20) - so it is undertrained rather than a hard ceiling. A 40-epoch continuation is running to test that; its log already shows the run diverging around ep35 (loss 0.54, held-out 0.000), which points at training instability for this seed instead of a simple epoch shortfall. Until this is settled, the wide line cannot be quoted as '99.7% and seed-robust' - it has one good seed and one that has not converged cleanly. Training budget today 147.4 of 300 minutes before the in-flight run",
+  "m98_wide_unstable_nondeterministic": "two findings, both matter. First, the wide line is unstable across runs: seed 1 gave 99.7%, seed 2 with 20 epochs gave 59.4%, and a fresh seed-2 run with 40 epochs never converged (held-out 0.000, median 519px), so the 99.7% is one good run out of three and 'wide equals distinct' is not established. Second, and more important, the two seed-2 runs are not the same run at all: loss differs from epoch 1 (6.2765 vs 6.2648) and diverges by epoch 5, so training on this GPU stack is not deterministic and --seed does not control a trajectory. The conventions now say to report the number of independent runs rather than a seed count; the distinct line's 'three seeds' becomes 'three independent runs, all 99.4-100%', while wide is 1 of 3. Claims 17.7 carries the qualification. Training budget today 205.6 of 300 minutes"
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
