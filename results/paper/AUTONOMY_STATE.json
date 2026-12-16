@@ -1,19 +1,19 @@
 {
- "version": 407,
- "updated": "2026-12-16T21:10:29",
- "last_run": "2026-12-16T21:10:29",
+ "version": 408,
+ "updated": "2026-12-16T21:18:43",
+ "last_run": "2026-12-16T21:18:43",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M216-in-flight-health",
-  "what": "While PID 6112 training runs: only health check (no concurrent GPU training/collection); when log/process ends read results/computer_use/m216_finetune_qgis.json and judge fresh55 hit@target_rect against M216_PREREG",
-  "moves": "end-to-end Florence architecture test on true fresh55",
-  "expected_delta": "fresh55 rect-hit >=20% partial / >=40% and >8B strong / <20 fail close Florence line",
-  "stop_rule": "no concurrent training; one health check per cycle; after completion record result and append training minutes",
-  "why": "long single run (<=80 min) in progress",
-  "cost": "already launched; <=80 min GPU, 0 collection"
+  "id": "M217-new-qgis-collection-or-ui-model",
+  "what": "Pivot after closing Florence: inspect existing QGIS collection scripts/bridge and attempt one new real QGIS demo/chain collection session (daily cap 2, currently 0/2) using specific target-name instructions rather than only generic Click-combobox/button templates, producing fresh real screenshots+target_rect rows not in any existing dataset; if collection cannot run from the current environment after 2 attempts, record blocker and instead inspect/run an alternative cached/available UI-pretrained model (e.g. UGround-2B) or write task/eval redefinition prereg (drop ambiguous 4-rect global-template eval; separate specific vs generic instructions)",
+  "moves": "M216 closed Florence with 0/55 on true fresh; fresh55 itself is dominated by ambiguous generic instructions and lacks specific-name unseen chains; new real data is needed to train/test 10^8 UI localization honestly",
+  "expected_delta": "new independent real QGIS rows captured with specific instructions and GT rects; if collection works, freeze as new eval and combine old fresh55 into training in next step; if not, alternative UI model/task definition baseline",
+  "stop_rule": "one collection attempt <=60min or 2 start failures then record blocker; no more Florence training; no training on evaluation labels; keep daily collection <=2",
+  "why": "all in-repo labeled data is exhausted (890 demo click+rect: 835 train, 55 ambiguous fresh eval); more specific-instruction real data or another UI-pretrained model is the necessary next lever",
+  "cost": "collection budget 0/2 today; <=60 min; 0 training minutes unless next step"
  },
  "attempts": [
   {
@@ -2040,6 +2040,11 @@
    "date": "2026-12-16",
    "action": "M216 health check 21:09",
    "result": "PID 6112 alive; ep1-3 checkpoints saved; ep4 at 2000/3426 rows elapsed 57.3min loss 0.32; expected finish ~64-66min then fresh55 eval; no concurrent training"
+  },
+  {
+   "date": "2026-12-16",
+   "action": "M216 end-to-end Florence-2-base 232M fine-tune on 3426 real augmented QGIS rows (4 epochs, 64.8 min)",
+   "result": "fresh55 hit@rect 0/55 (hit26 0, m405.7px, parse_fail 0; predictions collapsed) vs 8B 16.4% => fail; close Florence line"
   }
  ],
  "blockers": [
@@ -2061,12 +2066,13 @@
   "M206/M207: frozen ImageNet ViT-224 (whole/tiled) + MLP regression cannot distill GUI-Actor-2B A3u on real QGIS (cascade 5.1%/3.2% vs teacher 62.5%); needs pointer/cross-modal architecture or pretrained UI VLM",
   "M212 invalid (path-resolution bug: all 63 val images in audit training set); M213 true fresh 55 student 0/55 vs 8B 16.4% - old 216/audit results do not generalize to unseen chains/generic instructions; need expanded data/model",
   "M214: expanded 2153-row student only reaches 9.1% on true fresh55 vs 8B 16.4%; generic instruction templates (28/2153 training, 55/55 test) and unseen chains remain unsolved; next try generic-template relabel augmentation or abandon architecture",
-  "M215: frozen Florence spatial-token+pointer architecture hard-stopped after fresh55 failures (M214 9.1%, M215 blend 1.8%; only post-hoc S512 23.6% > 8B 16.4%); needs end-to-end fine-tuned model or new data collection"
+  "M215: frozen Florence spatial-token+pointer architecture hard-stopped after fresh55 failures (M214 9.1%, M215 blend 1.8%; only post-hoc S512 23.6% > 8B 16.4%); needs end-to-end fine-tuned model or new data collection",
+  "M216: end-to-end Florence-2-base on 3426 augmented rows (4 ep, 64.8 min, loss 0.45) also scores 0/55 on true fresh55; Florence line closed; 8B 16.4% still above all 10^8 results (best true-fresh M214 9.1%); need new real-chain data / task redefinition or alternative UI-pretrained model"
  ],
  "budget": {
   "date": "2026-12-16",
-  "train_runs_today": 16,
-  "train_minutes_today": 39.3,
+  "train_runs_today": 17,
+  "train_minutes_today": 104.1,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 0,
@@ -2476,7 +2482,8 @@
   "m215_template_aug_fails_1p8_hard_stop_architecture": "M215 generic-template relabel augmentation: base 2153 + 897 button copies + 47*8=376 combobox copies = 3426 training rows, same cached Florence features / pointer architecture / hyperparams, fresh55 held out. Result on fresh55: D-blend 1/55 = 1.8% (pre-registered primary arm; fail <20%), coarse 0/55, S256 3/55=5.45%, S512 13/55=23.6% (diagnostic only, post-hoc, not promoted), hit_any 15/55=27.3%; by instruction: button 0/12, combobox blend 1/43=2.3%, hit512 13/43=30.2%. Same-set 8B 16.4% still above primary blend. Per M215 stop rule (<20%) HARD STOP the frozen Florence spatial-token + pointer architecture: no more relabel/epoch/data tweaks there. M214 audit expanded result 9.1% also below 20; M212 58.7 invalid/retracted. Next M216: switch architecture - end-to-end fine-tune Florence-2-base 232M on the expanded real QGIS corpus (correct labels, generic template augmentation; single run <=90min; 5-8 epochs if feasible) evaluated on fresh55 (>=20 partial, >=40 strong; <20 close Florence line), or if budget/time not feasible do new real-chain collection first. Training budget today 39.3/600 min, 0 collection.",
   "m216_finetune_in_flight": "M216 end-to-end Florence-2-base fine-tune launched in background (PID 6112, log Temp/opencode/m216_finetune.log): 3426 augmented real QGIS rows (2153 base + 897 button + 376 combobox generic copies), fresh55 held out with 0 image overlap, AdamW lr1e-5 fp16 autocast accum2 batch1, max 4 epochs / 80-min wall guard, checkpoints in artifacts/computer_use_inloop/m216_finetune_qgis/. Next action while running: health check only; when done read m216_finetune_qgis.json result and judge fresh55 rect-hit vs prereg (>=40% and >8B 16.4 strong, 20-40 partial, <20 fail close Florence line). Training minutes not yet charged; budget today 39.3/600.",
   "m216_health_2038": "epoch1 done 20:27, epoch2 at 2600/3426 rows, elapsed 26.5min, loss 0.44 decreasing; ~15min/epoch so 4 epochs ~60min within 80min guard; no concurrent training",
-  "m216_health_2109": "PID 6112 alive; ep1-3 checkpoints saved; ep4 at 2000/3426 rows elapsed 57.3min loss 0.32; expected finish ~64-66min then fresh55 eval; no concurrent training"
+  "m216_health_2109": "PID 6112 alive; ep1-3 checkpoints saved; ep4 at 2000/3426 rows elapsed 57.3min loss 0.32; expected finish ~64-66min then fresh55 eval; no concurrent training",
+  "m216_endtoend_florence_fresh55_0of55_closed": "M216 end-to-end fine-tune of pretrained Florence-2-base (232M, all params, AdamW lr1e-5, fp16 autocast, accum2, batch1, seed20261216) on 3426 augmented real QGIS rows (base 2153: audit216+m1d1102+demo835; plus 897 button and 376 combobox generic copies; fresh55 image overlap 0) completed 4/4 epochs in 64.8 min (13704 steps, ep1-4 final loss 0.4549, wall guard 80min not hit; checkpoints artifacts/computer_use_inloop/m216_finetune_qgis/ep*.pth + final.pth). fresh55 eval via F.evaluate (beams3/32tokens): hit@target_rect 0/55 = 0.0%, hit@26px_center 0/55, median error 405.7px, parse_fail 0; by instruction button 0/12, combobox 0/43; predictions collapsed to repeated identical loc-token sequence (e.g. loc_109,155,126,172...). Same-set 8B 4-bit 9/55=16.4% remains above; prereg <20% fail => CLOSE Florence line (no more epochs/heads/relabel/data on Florence). Best independent true-fresh result on 10^8 route remains M214 9.1%; all prior audit 54% domain-bound. Next M217: per stop rule pivot to new real QGIS collection (0/2 sessions used today) with specific-instruction tasks via existing bridge/collect scripts, or check alternative UI-pretrained models (UGround-2B) / task redefinition; no more Florence tuning. Training budget today 104.1/600 min, 0 collection."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
