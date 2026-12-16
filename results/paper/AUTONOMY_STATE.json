@@ -1,19 +1,19 @@
 {
- "version": 409,
- "updated": "2026-12-16T21:43:42",
- "last_run": "2026-12-16T21:43:42",
+ "version": 410,
+ "updated": "2026-12-16T22:12:27",
+ "last_run": "2026-12-16T22:12:27",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M218-fanout-environment-feedback-ranker",
-  "what": "Write M218 prereg and evaluate environment-feedback candidate ranking on the new 175-row/14-image QGIS fanout set (artifacts/computer_use_inloop/fanout/20261216_214101/demo.json): for each row treat the other rows sharing the same screenshot as the candidate pool (13-84 candidates/image with UIA-provided label/type/rect), train/validate the small candidate ranker on old data only (no fanout labels for training), and evaluate top-1 target identification; report per-kind breakdown (menu/menuitem/button/checkbox/edit), lexical/exact-label baseline, and M203 old-audit reference (69.1%)",
-  "moves": "M5 real GUI generalization via environment feedback (10^8 small policy over UIA/bridge candidate set) on newly collected unambiguous specific-name data; uses no closed Florence spatial-token/pointer training",
-  "expected_delta": "candidate top-1 on new 175 rows: >=85% partial, >=90% strong (vs 69.1% old audit candidate ranker); report lexical exact-label ceiling so label-matching vs learned ranking is explicit; include per-kind and failure/ambiguity analysis",
-  "stop_rule": "one prereg + offline evals <=30 min, 0 collection, 0 training minutes; if <50% fail or if only exact-label lexical matching works, record boundary and pivot to paraphrase/new model; never retrain closed Florence line",
-  "why": "M217 gives 175 fresh specific-name rows with 0 overlap; environment feedback (UIA candidate list) is the unique 10^8 lever and was not tested on this new set",
-  "cost": "0 collection, ~minutes CPU/GPU; today training budget 104.1/600 min, collection 1/2"
+  "id": "M219-live-qgis-closed-loop-env-policy",
+  "what": "Write M219 prereg and run one live closed-loop verification on QGIS 3.44.15 with the learned M218 environment-feedback ranker recipe (trained only on old cand_manifest 74 rows, no live labels): capture full live UIA/bridge candidate pool for current state, issue mechanically verifiable specific-name instructions (e.g., open each menubar menu and verify dropdown MenuItems appear; then Esc; only safe non-destructive UI actions), policy selects candidate coordinate and clicks; independent verifier checks post-click UI state change; report success per instruction, candidate-pool size, ranker/lexical choice, failures",
+  "moves": "M5 real GUI closed-loop via 10^8-ish small policy + environment feedback (learned candidate selection on full live UIA tree, not just offline pre-enumerated rows)",
+  "expected_delta": "live closed-loop success from prior manual exact-button 4/4 / paraphrase 0/4 baseline to >=80% (e.g., >=10/13 safe named menu-open trials) with full live UIA candidate pools; report top1 selection and verifier-confirmed state change; strong >=90%",
+  "stop_rule": "one prereg + one live run <=30 min, 0 collection, 0 new training (reuse M218 recipe/model or train only on old 74 rows); if <50% succeed record failure modes/blocker and do not repeat same setup; always Esc/close menus and leave QGIS state unchanged",
+  "why": "M218 shows offline environment-feedback ranking 97.7% on held-out specific-name fanout; the missing step is live closed-loop with real full UIA candidate pools and independent state verification",
+  "cost": "<=30 min live interaction (not new collection/training budget), 0 collection, 0 train minutes; today train 104.2/600, collect 1/2"
  },
  "attempts": [
   {
@@ -2050,6 +2050,11 @@
    "date": "2026-12-16",
    "action": "M217 new real QGIS fanout collection session (specific-name instructions, same-screen multi-target)",
    "result": "pass: 175 rows/14 images/171 unique instructions/0 generic templates/0 path overlap/0 exact pixel duplicates; freeze for independent eval"
+  },
+  {
+   "date": "2026-12-16",
+   "action": "M218 environment-feedback ranker on held-out 175-row fanout set (old 74 rows train, unique-label analysis)",
+   "result": "top1 171/175=97.71% (strong; exact 97.71%, lexical2 96.57%, lexical 94.86%); unique-label 167/167=100%; 4 errors are same-name UIA duplicate buttons; boundary: exact accessible-name template, not paraphrase/visual generalization"
   }
  ],
  "blockers": [
@@ -2076,8 +2081,8 @@
  ],
  "budget": {
   "date": "2026-12-16",
-  "train_runs_today": 17,
-  "train_minutes_today": 104.1,
+  "train_runs_today": 18,
+  "train_minutes_today": 104.2,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 1,
@@ -2489,7 +2494,8 @@
   "m216_health_2038": "epoch1 done 20:27, epoch2 at 2600/3426 rows, elapsed 26.5min, loss 0.44 decreasing; ~15min/epoch so 4 epochs ~60min within 80min guard; no concurrent training",
   "m216_health_2109": "PID 6112 alive; ep1-3 checkpoints saved; ep4 at 2000/3426 rows elapsed 57.3min loss 0.32; expected finish ~64-66min then fresh55 eval; no concurrent training",
   "m216_endtoend_florence_fresh55_0of55_closed": "M216 end-to-end fine-tune of pretrained Florence-2-base (232M, all params, AdamW lr1e-5, fp16 autocast, accum2, batch1, seed20261216) on 3426 augmented real QGIS rows (base 2153: audit216+m1d1102+demo835; plus 897 button and 376 combobox generic copies; fresh55 image overlap 0) completed 4/4 epochs in 64.8 min (13704 steps, ep1-4 final loss 0.4549, wall guard 80min not hit; checkpoints artifacts/computer_use_inloop/m216_finetune_qgis/ep*.pth + final.pth). fresh55 eval via F.evaluate (beams3/32tokens): hit@target_rect 0/55 = 0.0%, hit@26px_center 0/55, median error 405.7px, parse_fail 0; by instruction button 0/12, combobox 0/43; predictions collapsed to repeated identical loc-token sequence (e.g. loc_109,155,126,172...). Same-set 8B 4-bit 9/55=16.4% remains above; prereg <20% fail => CLOSE Florence line (no more epochs/heads/relabel/data on Florence). Best independent true-fresh result on 10^8 route remains M214 9.1%; all prior audit 54% domain-bound. Next M217: per stop rule pivot to new real QGIS collection (0/2 sessions used today) with specific-instruction tasks via existing bridge/collect scripts, or check alternative UI-pretrained models (UGround-2B) / task redefinition; no more Florence tuning. Training budget today 104.1/600 min, 0 collection.",
-  "m217_new_fanout_collection_pass_175rows": "M217 new real QGIS collection session (1/2 today) succeeded: collect_fanout_qgis.py --max-menus 12 --max-items 12 --fullscreen on live QGIS 3.44.15 (PID 18700, bridge ok, desktop 2560x1440 ok) produced 175 click rows / 14 distinct screenshots (menubar 13, main_controls 84, 12 menus 78) / 171 unique specific-name instructions: menuitem 78, named button 57, checkbox 23, menu 13, edit 4; 0 generic Click-combobox/button templates; all 175 rect/params valid; path overlap with old 2806 unique images = 0; exact SHA256 pixel duplicates vs old = 0/14. Output artifacts/computer_use_inloop/fanout/20261216_214101/demo.json and results/computer_use/m217_fanout_collect.json. Prereg pass. Boundary: instructions are exact accessible-name templates (not natural language paraphrase), single app/14 images/one session, no closed loop, no model trained yet. Collection budget today 1/2; training minutes 104.1/600. Next M218: evaluate environment-feedback candidate ranking on this held-out fanout set (per-screenshot candidate pools 13-84/image, M203-style small ranker trained on old data only; include lexical exact-label baseline), target top-1 >=85% partial / >=90% strong; do not retrain closed Florence line."
+  "m217_new_fanout_collection_pass_175rows": "M217 new real QGIS collection session (1/2 today) succeeded: collect_fanout_qgis.py --max-menus 12 --max-items 12 --fullscreen on live QGIS 3.44.15 (PID 18700, bridge ok, desktop 2560x1440 ok) produced 175 click rows / 14 distinct screenshots (menubar 13, main_controls 84, 12 menus 78) / 171 unique specific-name instructions: menuitem 78, named button 57, checkbox 23, menu 13, edit 4; 0 generic Click-combobox/button templates; all 175 rect/params valid; path overlap with old 2806 unique images = 0; exact SHA256 pixel duplicates vs old = 0/14. Output artifacts/computer_use_inloop/fanout/20261216_214101/demo.json and results/computer_use/m217_fanout_collect.json. Prereg pass. Boundary: instructions are exact accessible-name templates (not natural language paraphrase), single app/14 images/one session, no closed loop, no model trained yet. Collection budget today 1/2; training minutes 104.1/600. Next M218: evaluate environment-feedback candidate ranking on this held-out fanout set (per-screenshot candidate pools 13-84/image, M203-style small ranker trained on old data only; include lexical exact-label baseline), target top-1 >=85% partial / >=90% strong; do not retrain closed Florence line.",
+  "m218_fanout_env_ranker_97p7_strong": "M218 environment-feedback candidate ranking on the new held-out QGIS fanout set (175 rows / 14 images, specific UIA/menu accessible names, 13-84 candidates per frame, 175/175 recallable, 0 ambiguous centers): small M201-feature Ranker (54-d lexical/role/geometry/meta features, hidden64, 7745 params, 80 epochs, Adam lr1e-3 wd1e-4 seed20261216) trained ONLY on old cand_manifest 74 rows, evaluated once on new 175 rows: top1 171/175=97.71%, top3 100%, MRR .9886. Baselines same pool: exact-label 97.71%, lexical2 96.57%, lexical 94.86%. By role: menu 13/13, menuitem 78/78, checkbox 24/24, edit 3/3, button 53/57; unique-label subset (167 rows excluding 8 duplicate-name rows) learned 167/167=100%, lexical2 98.8%, lexical 97.0%. All 4 errors are 4 pairs of same-name UIA buttons in main.png (Refresh, Collapse All, _close_, _float_) where text-only ranking is inherently 50/50; not localization errors. Prereg verdict strong (>=90%), only_exact_label_works=False; 7.6s CPU eval, 0 collection, ~0.1 train minute (today 104.2/600). Boundary: instruction text is exact UIA accessible-name template from the same tree; this validates environment-feedback retrieval/ranking, NOT natural-language paraphrase/cross-app visual generalization; no same-set 8B baseline yet; no closed-loop verification. Next M219: live closed-loop test of this learned env-feedback policy on live QGIS 3.44.15 using the full live UIA/bridge candidate pool (not pre-enumerated fanout rows), pick named menu/control, click, independent verifier checks state change (e.g. menu opens with items visible), Esc/restore; one prereg <=30 min, 0 collection, 0 new training."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
