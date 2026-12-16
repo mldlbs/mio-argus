@@ -1,19 +1,19 @@
 {
- "version": 394,
- "updated": "2026-12-16T14:42:20",
- "last_run": "2026-12-16T14:42:20",
+ "version": 395,
+ "updated": "2026-12-16T15:13:53",
+ "last_run": "2026-12-16T15:13:53",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M206-distill-qgis-teacher",
-  "what": "Write M206 prereg and run a teacher-distillation pilot on real QGIS data: first verify available 2B GUI-Actor active-zoom teacher artifacts/checkpoint (layered_predictions / external GUI-Actor path); use them as pseudo-label/teacher targets for a 10^8 student on corrected-rect QGIS screenshots/crops, or if unavailable, generate teacher labels with the local Qwen3-VL-8B on QGIS crops (active-zoom style); evaluate student offline top-1/@26px against 2B A3u 62.5% and 8B 29.2% on a frozen split",
-  "moves": "replaces handcrafted lexical/metadata ranking with teacher-distilled semantic/visual policy, directly addressing M205's paraphrase failure; uses environment UIA for evaluation but student learns visual/action mapping",
-  "expected_delta": "student offline top-1/@26px above M201/M202/M203 offline candidate ranker (69.1%) and approaching 2B A3u 62.5% on real QGIS full localization; if teacher assets unavailable, record blocker and produce Qwen3-VL-8B teacher labels first",
-  "stop_rule": "one prereg + one <=90-min distillation pilot this cycle if data/teacher ready; do not tune handcrafted features further; if teacher artifacts unavailable or no gain, record boundary and switch to targeted data collection/other teacher",
-  "why": "M205 showed current ranker fails OOD paraphrases even with visual crops; teacher semantic knowledge plus correct QGIS labels (rect bug fixed) is the missing ingredient; feedback must become semantic",
-  "cost": "0 new collection if existing QGIS assets/teacher predictions suffice; <=90 min training within today's 600-min cap (~14.7 used)"
+  "id": "M207-highres-tiled-distill",
+  "what": "Write M207 prereg and implement a high-resolution/tiled 10^8 distillation student: avoid 512->224 downscale (interpolated high-res ViT or 2x2 tile encoder; full screenshot tiled instead of 224 whole), add 1102 corrected-rect m1d_train GT rows to the 216 teacher rows, and use a cached pretrained text encoder (Florence BART/GPT2) instead of hashed BoW; evaluate on the same 216 frozen QGIS rows with 4-task-group LOOCV against teacher A3u 62.5%",
+  "moves": "fixes the M206 bottlenecks (input resolution, data amount, text semantics) while keeping the 10^8 student and real-QGIS target; tests whether active-zoom teacher can be distilled once representation preserves pixel detail",
+  "expected_delta": "held-out cascade hit >=30% (partial) / >=50% strong and oracle-crop refiner >=55%, vs M206 5.1%/8.3%; report per-task-group LOOCV honestly",
+  "stop_rule": "one prereg + one <=90 min pilot; if cascade still <30%, stop the frozen ViT-224+MLP path and switch architecture (e.g., native-resolution/vision-language 10^8 backbone or different task framing); do not add epochs to M206 config",
+  "why": "M206 failed due representation/resolution/data, not because teacher labels absent; M207 changes those variables before abandoning distillation",
+  "cost": "0 new collection (existing QGIS screenshots/labels/teacher JSON); <=90 min training within today's 600-min cap (15.0 used)"
  },
  "attempts": [
   {
@@ -1975,6 +1975,11 @@
    "date": "2026-12-16",
    "action": "M205 paraphrased-instruction live QGIS closed-loop with safe blacklist and lexical/meta/visual ranking",
    "result": "target top1/top3 0/4 all arms; new-window feedback 4/4 all MetaSearch false positives; per rule stop tuning and pivot to teacher distillation"
+  },
+  {
+   "date": "2026-12-16",
+   "action": "M206 distill cached 2B A3u teacher into frozen ViT-base-224 + BoW student (5-fold task-group CV, 216 QGIS rows)",
+   "result": "coarse 1.9%, oracle refiner 8.3%, cascade 5.1% vs teacher 43.1/62.5% => fail <30%; next high-res/tiled student + 1102 GT + stronger text encoder"
   }
  ],
  "blockers": [
@@ -1996,8 +2001,8 @@
  ],
  "budget": {
   "date": "2026-12-16",
-  "train_runs_today": 6,
-  "train_minutes_today": 14.7,
+  "train_runs_today": 7,
+  "train_minutes_today": 15.0,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 0,
@@ -2394,7 +2399,8 @@
   "m202_visual_candidate_ranker_strong_pass": "M202 vision-augmented candidate ranker passed strongly: on the same 68 recallable QGIS rows / same 5-fold hash as M201, adding frozen ViT-base-patch16-224 CLS features (86M, 768-d, candidate context crops padded 0.5*max(w,h)) via per-fold PCA32 to the 54 metadata features raises top-1 from 54.4% to 66.2% (top-3 83.8%, MRR 0.751); visual_only is 22.1%, meta_only reproduces 54.4%. All five folds improve (78.6/56.2/86.7/40.0/75.0). 21,941 candidate crops encoded in 74.7s. Criterion >=65% (strong pass). Caveats: 74 rows / single QGIS recording, candidates still UIA/QAction metadata, frozen ImageNet ViT not UI-trained, no click/feedback loop yet; errors remain on same-text controls (multiple OK/color edits). Next M203: real QGIS closed-loop pilot (rank top-1 -> click -> verify environment state -> fallback top-k/zoom), or if live harness unavailable a clearly-labelled global-context/visibility visual ablation on frozen manifest. Training budget today 8.5/600 min.",
   "m203_wide_context_partial": "M203 wide-context visual ablation on same 68 recallable QGIS rows / 5-fold: meta+tight(ViT pad0.5)+wide(ViT pad2.0) PCA32 gives top-1 69.1% (vs M202 66.2%, +2.9pt / +2 rows), top-3 unchanged 83.8%, MRR 0.759. meta+wide alone 63.2%; wide_only 29.4%; tight repro 66.2%. Per prereg (need >=75% top1 or >=90% top3 to pass; 66.2-75% is partial) this is partial: STOP offline visual-feature tuning; go directly to M204 real-QGIS click/environment-feedback closed-loop pilot (or 2B active-zoom distillation if live harness cannot start after two attempts). Clearly offline, not closed-loop, not an external claim. Training budget today 13.0/600 min.",
   "m204_live_qgis_closed_loop_4of4": "M204 live closed-loop pilot PASSED on real QGIS 3.44.15: bridge ready in 16s; 55 UIA buttons enumerated; final 118-d M203 trio ranker (meta54 + tight ViT PCA32 + wide ViT PCA32) fit on all 68 recallable manifest rows and exported. On 4 safe dialog-opening UIA-named tasks (Data Source Manager, Layout Manager…, New Print Layout…, Style Manager…) top-1 was correct 4/4, clicked once, and environment feedback (new visible top-level window: Data Source Manager — Browser / Layout Manager / Create print layout / Style Manager) confirmed 4/4 success; closed-loop rate 100% (criterion >=3/4); rank latency 0.67-1.18s/task; dialogs closed via WM_CLOSE. Important caveat: live UIA names exactly match instruction phrases, so metadata alone can pick them; this validates the closed-loop infrastructure and feedback detection, NOT hard visual localization, and is NOT comparable to 8B 29.2% or 2B active-zoom 62.5%. First script run crashed at SetForegroundWindow before any click; fixed by qg.set_focus() fallback. QGIS left running on the bridge for M205. Training budget today approx 14.0/600 min, 0 collection.",
-  "m205_paraphrase_live_fails_0of4_feedback_false_positive": "M205 harder live QGIS closed-loop with four paraphrased instructions (no lexical overlap with target button names, same 55 UIA buttons and 4 safe dialog targets): all three ranking arms failed to put any target in top-3 (lexical target-in-top3 0/4; meta-only top1/top3 0/4; visual trio raw and safe top1/top3 0/4). The preregistered 'any new top-level window' feedback falsely flagged 4/4 success because every detected new window was 'MetaSearch' opened by wrong clicks; none of the intended dialogs appeared. The visual/metadata ranker has no paraphrase/semantic generalization; M204's 4/4 was only exact-name tasks. Per stop rule: stop ranker/feature tuning. M205 also shows generic new-window feedback is insufficient; need semantic state verification. Next M206: teacher distillation (2B GUI-Actor active-zoom if cached predictions/checkpoint usable, else Qwen3-VL-8B teacher on real QGIS crops) and semantic feedback design. Training budget today about 14.7/600 min, 0 collection."
+  "m205_paraphrase_live_fails_0of4_feedback_false_positive": "M205 harder live QGIS closed-loop with four paraphrased instructions (no lexical overlap with target button names, same 55 UIA buttons and 4 safe dialog targets): all three ranking arms failed to put any target in top-3 (lexical target-in-top3 0/4; meta-only top1/top3 0/4; visual trio raw and safe top1/top3 0/4). The preregistered 'any new top-level window' feedback falsely flagged 4/4 success because every detected new window was 'MetaSearch' opened by wrong clicks; none of the intended dialogs appeared. The visual/metadata ranker has no paraphrase/semantic generalization; M204's 4/4 was only exact-name tasks. Per stop rule: stop ranker/feature tuning. M205 also shows generic new-window feedback is insufficient; need semantic state verification. Next M206: teacher distillation (2B GUI-Actor active-zoom if cached predictions/checkpoint usable, else Qwen3-VL-8B teacher on real QGIS crops) and semantic feedback design. Training budget today about 14.7/600 min, 0 collection.",
+  "m206_teacher_distill_failed_5pct": "M206 distillation of cached GUI-Actor-2B A3u active-zoom outputs into a 10^8 student FAILED: on 216 real QGIS rows (actually 4 task groups: w27_r00/w27_r01/w26_v2_r00/w26_v2_r01, not the 52 written in prereg; group-CV by task hash still leak-free, nonempty test folds n=74/34/108), teacher A1=43.1%, A3u=62.5%, but frozen ViT-base-224 + 258-d hashed instruction BoW student gets coarse-only 1.9%, oracle-teacher-crop refiner 8.3%, cascade 5.1% (all folds <6%). Per prereg <30% = fail; no same-config epochs. Diagnosis: 224 full-image resolution reduces QGIS text to 1-3px, 512 crops resized to 224 throw away active-zoom resolution, only 216 rows/4 groups and non-semantic BoW. Next M207 must change input resolution/architecture (high-res ViT or tiled features, no 512->224 downscale), add 1102 corrected-rect GT rows plus 216 teacher rows, and use a stronger pretrained text encoder; held-out criterion cascade >=30% partial / >=50% strong, oracle refiner >=55%; if <30% stop ViT-224+MLP path. Training budget today 15.0/600 min, 0 collection."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
