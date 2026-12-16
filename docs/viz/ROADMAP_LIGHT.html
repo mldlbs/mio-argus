@@ -228,25 +228,26 @@
 
 <div class="wrap">
   <header class="hero">
-    <div class="kicker">MioArgus · 2026-11-19 → 2026-12-12</div>
-    <h1>项目<em>路线图</em><br/>24 天，23 个里程碑</h1>
+    <div class="kicker">MioArgus · 2026-11-19 → 2026-12-16</div>
+    <h1>项目<em>路线图</em><br/>28 天，29 个里程碑</h1>
     <p class="lede">
-      验证一个 10⁸ 参数的接地策略能否在长任务上替代通用大模型。结论是分条件的：
-      12 标签长任务 88%（6 步），30 标签与 8B 的交叉点落在 H=2 与 H=4 之间。
+      验证一个 10⁸ 参数的接地策略能否在长任务上替代通用大模型。2026-12-16 记分板 5/5：
+      5 个应用、20 步任务 96%、单步成本 1/112、全离线。边界：只在自写合成 Tk 程序上成立。
     </p>
     <div class="chips">
-      <div class="chip"><b>24</b> 天</div>
-      <div class="chip"><b>23</b> 个里程碑</div>
-      <div class="chip"><b>8</b> 个押注（6 弃 / 2 通）</div>
-      <div class="chip ok">(c) 成立 <b>条件已收窄</b></div>
-      <div class="chip">能力带 <b>30 标签 76.8%</b></div>
+      <div class="chip"><b>28</b> 天</div>
+      <div class="chip"><b>29</b> 个里程碑</div>
+      <div class="chip"><b>8</b> 个押注（5 弃 / 3 通）</div>
+      <div class="chip ok">记分板 <b>5 / 5</b></div>
+      <div class="chip">成本 <b>1/112</b></div>
+      <div class="chip">30 标签 <b>99.7%</b></div>
       <div class="chip bad">真实 GUI <b>关闭</b></div>
     </div>
     <p class="xlink"><a href="/argus/">← 先读项目介绍：一次训练到底跑了什么</a></p>
   </header>
 
   <section id="timeline">
-    <div class="sec-head"><h2>时间轴</h2><span class="rule"></span><span class="range">六个阶段 · 左侧虚线为押注，可点开</span></div>
+    <div class="sec-head"><h2>时间轴</h2><span class="rule"></span><span class="range">七个阶段 · 左侧虚线为押注，可点开</span></div>
 
     <div class="sec-head"><h2>一 · 立项</h2><span class="rule"></span><span class="range">11-19 → 12-04 · 建立可测指标</span></div>
     <div id="g1"></div>
@@ -265,21 +266,24 @@
 
     <div class="sec-head"><h2>六 · 收口</h2><span class="rule"></span><span class="range">12-09 → 12-12 · 方差、仪器、假设清除、交叉点</span></div>
     <div id="g6"></div>
-  </section>  </section>
+
+    <div class="sec-head"><h2>七 · 交付</h2><span class="rule"></span><span class="range">12-12 → 12-16 · 5 个应用、20 步、干净重采、成本 1/112</span></div>
+    <div id="g7"></div>
+  </section>
 
   <div class="sec-head"><h2>项目结论</h2><span class="rule"></span><span class="range">三条，均附条件</span></div>
   <div class="grid3">
     <div class="panel">
-      <h4>12 标签长任务可用</h4>
-      <p>H=1..4 <span style="color:#e6f2ff">92–94%</span>（n=36）；H=6 任务成功 <span style="color:#e6f2ff">88%</span>（n=24）、步级 98%、约 0.5 s/步。</p>
+      <h4>长任务 20 步</h4>
+      <p>H=20 连续 20 个不同目标：<span style="color:#e6f2ff">23/24 = 96%</span>，步级 471/472 = 99.8%；30 标签 ckpt 独立复验 92%、步级 99.6%、中位 191 ms。</p>
     </div>
     <div class="panel">
-      <h4>30 标签有交叉点</h4>
-      <p>同布局、两侧 n≥24：H=1 小模型 <span style="color:#e6f2ff">+8pt</span>、H=2 平、H=4 <span style="color:#e6f2ff">−9pt</span>；单步延迟约 1/30。</p>
+      <h4>30 标签追平 12 标签</h4>
+      <p>干净重采（n=360）：distinct <span style="color:#e6f2ff">100%</span>、wide <span style="color:#e6f2ff">99.7%</span>、12 标签 100%；旧 15–23pt 差距撤回，差 <span style="color:#e6f2ff">0pt</span>。</p>
     </div>
     <div class="panel">
-      <h4>能力带已量化</h4>
-      <p>12 标签 <span style="color:#e6f2ff">92–100%</span> vs 30 标签 <span style="color:#e6f2ff">76.8% ± 1.0</span>（三种子 n=360、留出早停）。</p>
+      <h4>记分板 5 / 5</h4>
+      <p>apps 5/5 · steps 20/20 · vs 8B 108/100/86% · cost <span style="color:#e6f2ff">1/112</span>（170 ms vs 19,089 ms）· offline ✓。</p>
     </div>
   </div>
 
@@ -287,18 +291,18 @@
   <div class="grid3">
     <div class="panel">
       <h4>可以说</h4>
-      <div class="big" style="color:var(--ok)">88%</div>
-      <p>12 标签族 6 步任务成功率（n=24），步级 98%，0.45–0.56 s/步，全离线。</p>
+      <div class="big" style="color:var(--ok)">5 / 5</div>
+      <p>5 个应用、20/20 步、成本 1/112、全离线，全部来自自写合成 Tk 程序 + 单一 0.23B ckpt。</p>
     </div>
     <div class="panel">
       <h4>不能说</h4>
-      <div class="big" style="color:var(--bad)">全面胜出</div>
-      <p>30 标签 H=4 落后 9pt；真实 GUI 0/192；整屏输入下优势消失。</p>
+      <div class="big" style="color:var(--bad)">任意 GUI</div>
+      <p>真实软件 0/192（裁剪上限 1.17× &lt; 1.4×）；跨真实软件未验证；30 标签 H=4 仍差 9pt。</p>
     </div>
     <div class="panel">
       <h4>下一步</h4>
-      <div class="big">路由</div>
-      <p>H≤2 用 10⁸，H≥3 交 8B；要救真实 GUI 需要新硬件或原生动态分辨率主干。</p>
+      <div class="big">真实 GUI</div>
+      <p>需要 ≥24GB 显存或原生动态分辨率的 ≤0.5B 主干；其余格子已达成。</p>
     </div>
   </div>
 
@@ -318,7 +322,7 @@
     </div>
   </div>
 
-  <div class="sec-head"><h2>报数前的 7 项核对</h2><span class="rule"></span><span class="range">由 6 次测量错误归纳</span></div>
+  <div class="sec-head"><h2>报数前的 8 项核对</h2><span class="rule"></span><span class="range">由 7 次测量错误归纳</span></div>
   <ol class="lessons">
     <li><b>解析器</b>：先按模型自身格式解析（Qwen3-VL 为 0–1000 与框坐标）。</li>
     <li><b>输出格式</b>：Florence 会重复 loc token，只取前 4 个。</li>
@@ -327,10 +331,11 @@
     <li><b>ckpt 选择</b>：不用同一批留出挑 checkpoint（37.5% 曾被报成 54.2%）。</li>
     <li><b>标签抽样</b>：每个 trial 重新抽样（H=1 曾重复同一标签）。</li>
     <li><b>轮次选择</b>：固定 epoch 会混入收敛波动（同配置重训 75% → 58%）；用留出早停并报极差。</li>
+    <li><b>几何闸门</b>：控件越界或被裁切会让整条线虚低（24 个 Tk 网格曾 14 个有缺陷）；采集前后跑跨度 / 重叠 / ny 三重闸门。</li>
   </ol>
 
   <footer>
-    数据源：results/paper/ROADMAP.md · CLAIMS_v2.md（C1–C13）· PROJECT_STATUS.md（v1.3）
+    数据源：results/paper/ROADMAP.md · CLAIMS_v2.md（C1–C17）· CLOSING_REPORT_1215.md · M4_ACHIEVED_1216.md
   </footer>
 </div>
 
@@ -404,7 +409,7 @@
      kv:[["在线","42%"],["8B@512","0/12"]],tag:"warn",ev:"M3J_RESULTS.md"},
 
     {g:6,id:"P16",t:"数据量 4×：75/54/67%",s:"同 30 标签补到 810 / 1080 对。",
-     note:"在线 75/54/67%（n=24）。这是第 15 轮的单点结果，重训即掉（P18）；带种子与早停的正确值是 76.8% ± 1.0。",
+     note:"在线 75/54/67%（n=24）。后来查出这一整条线的 76.7/76.8% 都受画布裁切缺陷影响；干净重采后 30 标签为 99.4–100%（P25）。",
      kv:[["在线","75/54/67%"],["结论","42% 是欠训"]],tag:"ok",ev:"M3K / M3L_RESULTS.md"},
 
     {g:6,id:"P17",t:"混杂控制：24/24 vs 18/24",s:"同一 seed 同时评测 12 标签与 30 标签模型。",
@@ -413,15 +418,15 @@
 
     // ---------------------------------------------------------------- 幕六 收口（续）
     {g:6,id:"P18",t:"同配置重训：75% 掉到 58%",s:"1080 对、15 轮、同一套裁剪与抖动，再训一次。",
-     note:"在线从 75/54/67% 掉到 58/33/8%。30 标签的单次结果不能当作能力描述。",
+     note:"在线从 75/54/67% 掉到 58/33/8%。后证实主因是画布裁切 + 停在哪一轮；干净重采后稳定在 99.4–100%（P25/P26）。",
      kv:[["第一次","75/54/67%"],["重训","58/33/8%"]],tag:"bad",ev:"M3L2_RESULTS.md"},
 
     {g:6,id:"P19",t:"先查仪器：41% 的训练行不在框里",s:"审计裁剪框、多窗口单框、评测链路三层。",
-     note:"固定框 120,120,1000,520 只覆盖 30 标签网格的 80%；训练行仅 41% 可用，标签误差中位 52px。修好后在线仍 56%，仪器不是主因。",
+     note:"固定框 120,120,1000,520 只覆盖 30 标签网格的 80%；训练行仅 41% 可用，标签误差中位 52px。当时结论「仪器不是主因」后来被推翻：12-14 查出更深的画布裁切缺陷（P25）。",
      kv:[["可用训练行","41%"],["标签误差","52px 中位"],["修好后在线","56%"]],tag:"warn",ev:"M3S_CROP_AUDIT · M3S_A_RESULTS"},
 
     {g:6,id:"P20",t:"五个假设全部证伪",s:"依次测错标、前缀、常量偏移、界面干扰、字号。",
-     note:"前五个都带数字被否；第六个（候选数）因稀疏网格训不起来而未判定。顺带确认：每图标签数决定能否训起来。",
+     note:"前五个都带数字被否；第六个（候选数）因稀疏网格训不起来而未判定。这批检验基于被画布裁切污染的 30 标签数据，随 P25 一并作废。",
      kv:[["证伪","5 / 6"],["未判定","候选数"]],tag:"warn",ev:"M3S_A/B/U/V/W_RESULTS"},
 
     {g:6,id:"P21",t:"长任务 ≈ 每步准确率的 H 次方",s:"同任务四臂 × H=1/2/4。",
@@ -430,7 +435,32 @@
 
     {g:6,id:"P22",t:"两侧补到 n≥24：差距从 22pt 缩到 9pt",s:"8B 原生新增 seeds 612–623，与 600–611 合并。",
      note:"H=1 小模型 +8pt、H=2 平、H=4 −9pt（53% vs 62%）；每步 85% vs 89%，连乘对得上。此前 22pt 的交叉点作废。",
-     kv:[["H=1","+8pt"],["H=2","0"],["H=4","−9pt"]],tag:"ok",ev:"M14_RESULTS.md"}
+     kv:[["H=1","+8pt"],["H=2","0"],["H=4","−9pt"]],tag:"ok",ev:"M14_RESULTS.md"},
+
+    // ---------------------------------------------------------------- 幕七 交付
+    {g:7,id:"P23",t:"应用扩到 5 个，跨程序零样本",s:"布局、控件与文案各异的 5 个 Tk 程序，用 30 标签 ckpt 跨程序测。",
+     note:"5/5 应用通过（M28B–M32）；干净 30 标签 ckpt 在 Canvas 自绘程序 m2b 上零样本 12/12（M95）。",
+     kv:[["应用","5/5"],["跨程序零样本","12/12"]],tag:"ok",ev:"M28B / M29 / M30 / M32 / M95_RESULTS"},
+
+    {g:7,id:"P24",t:"长任务推到 20 步",s:"每 trial 重启应用并换种子，连续 20 个不同目标。",
+     note:"零样本 H=20：23/24 = 96%，步级 471/472 = 99.8%（M39）；干净 30 标签 ckpt：11/12 = 92%，步级 99.6%，中位 191 ms（M97）。",
+     kv:[["整任务","23/24 = 96%"],["步级","471/472 = 99.8%"]],tag:"ok",ev:"M39_RESULTS.md · M97_RESULTS.md"},
+
+    {g:7,id:"P25",t:"干净重采：30 标签从 76.7% 到 100%",s:"查出画布裁切缺陷（8/11 布局越界 423–458px），按三重闸门重采两套 30 标签数据。",
+     note:"distinct30 360/360 = 100%，wide 359/360 = 99.7%，12 标签对照 100%，中位 1–2px。撤回「12 vs 30 有 15–23pt 代价」与「wide 更难」——差距 0pt。",
+     kv:[["distinct30","100%"],["wide","99.7%"],["差距","0pt"]],tag:"ok",ev:"M89 / M94 / M102 / M103 · CLOSING_REPORT_1215"},
+
+    {g:7,id:"P26",t:"训练确定性：同一 seed 逐位相同",s:"同 seed 两次训练从 ep1 就不同，根因是 SDPA 的 flash / mem-efficient 内核。",
+     note:"强制 math 后端后逐位相同（开销约 +5%）。确定性基线：distinct 99.4%，wide 三 seed 98.9 / 99.2 / 100%；「种子 / 方差」类结论必须在确定性模式测。",
+     kv:[["逐位相对差","0"],["开销","+5%"],["确定性基线","99.4%"]],tag:"warn",ev:"M101 / M102 / M103_RESULTS"},
+
+    {g:7,id:"P27",t:"成本：170 ms 对 19,089 ms = 1/112",s:"BitBlt 抓图 + GPU BICUBIC 预处理（33.6 → 2.35 ms）+ cudnn.benchmark + 预热。",
+     note:"同会话 8B 4-bit 慢臂 19,089 ms，快臂 170.0 ms（H=20、120/120 步正确）。此前误用全屏抓图口径得到假阴性，已恢复 BitBlt 并保留失败记录。",
+     kv:[["快臂","170 ms/步"],["8B","19,089 ms/步"],["比值","1/112"]],tag:"ok",ev:"M109 / M110 / M133–M135_RESULTS"},
+
+    {g:7,id:"P28",t:"记分板 5 / 5",s:"apps 5/5 · steps 20/20 · vs_big_model 108/100/86% · cost ~1/112 · offline ✓。",
+     note:"2026-12-16 达成。边界不变：全部来自自写合成 Tk 程序 + 单一 0.23B Florence-2 ckpt；真实软件仍结构性关闭。",
+     kv:[["apps","5/5"],["steps","20/20"],["cost","1/112"]],tag:"ok",ev:"M4_ACHIEVED_1216.md"}
   ];
 
   // 支路：从主轨分出去、然后熄掉的路线（dead）与仍然通着的支路（live）
@@ -477,19 +507,19 @@
      why:"QGIS 界面铺满屏幕，工具栏、面板、菜单分散在四边，按录制裁剪几乎没有可裁区域；Tk 窗口可裁出 2.56×。",
      ev:"M3G_RESULTS.md · C13"},
 
-    {from:16, dx:-172, dy: 48, label:"押注 · 加数据扩标签", short:"76.8% ± 1.0", tone:"live",
+    {from:16, dx:-172, dy: 48, label:"押注 · 加数据扩标签", short:"99.7–100%", tone:"live",
      title:"押注：加数据扩到 30 标签",
-     verdict:"成立：76.8% ± 1.0",
-     kv:[["每标签","9 → 36 对"],["三 seed 早停","76.8% ± 1.0"]],
-     why:"42% 主要来自仪器与单点 checkpoint；修好裁剪、改用留出早停后，三种子均值 76.8%、极差 1.9pt（n=360）。",
-     ev:"M3K / M3L2 / M8_RESULTS.md"},
+     verdict:"成立：重采后 99.7–100%",
+     kv:[["distinct30","360/360"],["wide","359/360"]],
+     why:"旧 76.7/76.8% 受画布裁切影响；按三重闸门干净重采后，两套 30 标签数据为 100% 与 99.7%（n=360，中位 1–2px）。",
+     ev:"M89 / M94 / M102 / M103_RESULTS"},
 
-    {from:20, dx:-176, dy:-44, label:"押注 · 更硬的标签", short:"装置不支持", tone:"dead",
+    {from:20, dx:-176, dy:-44, label:"押注 · 更硬的标签", short:"已恢复", tone:"live",
      title:"押注：更硬的标签（40 个/屏）",
-     verdict:"关闭：实验装置不支持",
-     kv:[["假设","5/6 证伪"],["候选数","未判定"]],
-     why:"错标、前缀、偏移、界面干扰、字号五项全部带数字证伪；候选数因稀疏网格两版都训不起来而未判定。重启需要新装置（同一画面可切 12/30 候选）。",
-     ev:"M3S_A/B/U/V/W_RESULTS.md"}
+     verdict:"恢复：旧关闭理由作废",
+     kv:[["旧 76.8%","作废"],["重采 n=360","99.4–100%"]],
+     why:"12-14 查出画布裁切缺陷（8/11 布局越界 423–458px）；三重闸门重采后 30 标签 99.4–100%，「能力带上限」结论作废，该线恢复。40 个/屏尚未做。",
+     ev:"M89 / M94 / M102 / M103 · CLOSING_REPORT_1215"}
   ];
 
   var BR_GEO = [];
