@@ -303,7 +303,7 @@ def main():
 
     # 1) teacher paraphrase generation (label+screenshot only; test sets not shown)
     env = dict(os.environ, TRANSFORMERS_OFFLINE="1", PYTHONIOENCODING="utf-8")
-    teacher_rows, err = generate_teacher(SHOT, "", [s for _, _, _ in TASKS], env)
+    teacher_rows, err = generate_teacher(SHOT, "", [], env)
     # regenerate correctly with all test sentences filter; function above uses TASKS internally
     if err is not None:
         res = {"status": "blocked", "error": err, "seconds": round(time.time() - t_all, 1)}
