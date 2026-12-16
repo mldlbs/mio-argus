@@ -75,3 +75,4 @@ python experiments/paper/compound_check.py         # 重算「每步^H」预测�
 | 相对大模型 | ≥80% | H=1 **108%**、H=2 100%、H=4 **86%** | M14_RESULTS.md |
 | 成本 | 1/100 | **✅ ~1/112**（同会话：8B 4-bit 慢臂 19,089 ms vs 快臂 170.0 ms；BitBlt + GPU 预处理 + cudnn.benchmark，`M135`；`M133`/`M134` 失败留档） | `M135_RESULTS.md`、`M134_RESULTS.md`、`M41_RESULTS.md` |
 | 离线 | 必须 | ✅ | M15_DEMO.md |
+> **12-16 里程碑**：M4_ACHIEVED_1216.md（**M4 5/5**：apps 5/5、steps 20/20、vs_big 108/100/86、cost ~1/112、offline ✅）

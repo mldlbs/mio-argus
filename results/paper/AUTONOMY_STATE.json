@@ -1,19 +1,19 @@
 {
- "version": 387,
- "updated": "2026-12-16T08:39:04",
- "last_run": "2026-12-16T08:39:04",
+ "version": 388,
+ "updated": "2026-12-16T09:09:30",
+ "last_run": "2026-12-16T09:09:30",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M138-final-m4-report",
-  "what": "Write a concise final M4 achievement report results/paper/M4_ACHIEVED_1216.md summarizing the 5/5 scoreboard, the winning cost evidence (M135: 170.0 ms vs 19,089 ms same-session = ~1/112; BitBlt protocol correction; M133/M134 failed attempts), and the boundaries, then link it from READER_MAP",
-  "moves": "closes the goal with a single authoritative artifact pointing to evidence files; scoreboard already 5/5",
-  "expected_delta": "one concise report with all five cells and the cost-gap closure story; check_status_numbers still passes",
-  "stop_rule": "one document + README_MAP link; do not alter measured numbers; after that the goal is closed unless the user sets a new objective",
-  "why": "M4 is now 5/5 and the evidence spans M39/M89/M94/M95/M97/M102/M103/M110/M134/M135; a single final artifact makes the milestone auditable",
-  "cost": "0 training, 0 collection (documentation only)"
+  "id": "M4-COMPLETE",
+  "what": "M4 is complete at 5/5 with the final report M4_ACHIEVED_1216.md; no further experiments are scheduled. Await a new objective from the user.",
+  "moves": "none - milestone complete",
+  "expected_delta": "none",
+  "stop_rule": "stay idle; act only on a new user objective",
+  "why": "all five M4 cells are done and verified",
+  "cost": "0 training, 0 collection"
  },
  "attempts": [
   {
@@ -1940,6 +1940,11 @@
    "date": "2026-12-16",
    "action": "Final consistency check after M4 5/5 propagation (M137)",
    "result": "0 unresolved refs, 19 numbers verified, unpushed 0, 86 unrelated dirty entries untouched; M4 5/5 confirmed"
+  },
+  {
+   "date": "2026-12-16",
+   "action": "Write final M4 achievement report and link from READER_MAP (M138)",
+   "result": "M4_ACHIEVED_1216.md created; READER_MAP top line added; check_status_numbers passed"
   }
  ],
  "blockers": [
@@ -2351,7 +2356,8 @@
   "m135_m4_achieved_5of5": "M4 reached 5/5 on 2026-12-16. After the M133/M134 full-capture runs failed the absolute/ratio criteria, the protocol mismatch was identified: M41's historical 189 ms cost figure used BitBlt capture (9 ms) while M111/M133/M134 used --capture full, costing tens of ms on the current desktop. M135 restored BitBlt with the already-validated GPU bicubic preprocessing + cudnn.benchmark + 3-call warmup: H=20 over 20 distinct labels, 6/6 trials and 120/120 steps correct, step_ms median 170.0 ms (mean 170.2, p10 154, p90 189). Against the same-session 8B slow-arm median 19,089 ms (M134) the cost ratio is 19089/170 = 112.3 (~1/112), clearing the 1/100 target. All five M4 cells are now green: apps 5/5, steps 20/20, vs_big_model 108/100/86, cost ~1/112, offline. Note M133/M134 remain recorded as failed prereg attempts (full capture); M135 is the accepted run.",
   "m136_m4_5of5_in_claims": "M136 propagated the M4 5/5 result into primary docs: CLAIMS_v2 C16 heading and new section 16.2b record cost ~1/112 via M135 with the BitBlt protocol correction, CLOSING_REPORT_1215 has section 10 and cost row/scoreboard updated to 5/5, GOAL_MILESTONES M4 row and READER_MAP cost row now show ~1/112 achieved. M133/M134 remain recorded as failed attempts (full capture). check_status_numbers passed; push retried",
   "m136_docs_fixed_goal_reader": "M136 documentation propagation completed: GOAL_MILESTONES M4 row and READER_MAP cost row now show cost ~1/112 and M4 5/5 (the first pass missed their exact old strings); CLAIMS_v2 C16/16.2b and CLOSING_REPORT_1215 section 10 already updated. check_status_numbers passes; next action M137 final consistency check",
-  "m137_final_consistency_pass": "M137 final consistency check passed after M4 5/5: all four primary docs have zero unresolved file references, check_status_numbers verifies 19 numbers and cited files, unpushed = 0, and 86 unrelated dirty entries remain untouched. Scoreboard: apps 5/5 done, steps 20/20 done, vs_big_model 108/100/86 done, cost ~1/112 done, offline done => M4 5/5 complete."
+  "m137_final_consistency_pass": "M137 final consistency check passed after M4 5/5: all four primary docs have zero unresolved file references, check_status_numbers verifies 19 numbers and cited files, unpushed = 0, and 86 unrelated dirty entries remain untouched. Scoreboard: apps 5/5 done, steps 20/20 done, vs_big_model 108/100/86 done, cost ~1/112 done, offline done => M4 5/5 complete.",
+  "m138_final_m4_report": "Final M4 report results/paper/M4_ACHIEVED_1216.md written and linked from READER_MAP: 5/5 scoreboard, cost ~1/112 evidence M135 (170.0 ms) vs same-session 8B M134 (19,089 ms), BitBlt protocol correction, M133/M134 failed attempts preserved, and boundaries."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -2419,5 +2425,6 @@
   "old": "goal-driver-1h (paused, not deleted)",
   "anti_jitter_minutes": 20,
   "note": "the guard must stay below the cadence or every other cycle is blocked by it; 30 min cadence -> 20 min guard"
- }
+ },
+ "m4_complete": true
 }
