@@ -1,0 +1,625 @@
+{
+ "meta": {
+  "tasks_defined": 7,
+  "tasks_run": 7,
+  "aborted": false,
+  "seconds": 147.2,
+  "model_train_rows": 243,
+  "model_train_variants": 972,
+  "model_params": 7745,
+  "base_pool": 235,
+  "base_dropdown": 0,
+  "settle_seconds": 2.5,
+  "note": "same 7 safe tasks as M224; deterministic M220 ranker recipe; step2 wait 2.5s vs 1.1s; recorded top/target enabled flags; verify new dialog window + safe close/restore"
+ },
+ "summary": {
+  "n_tasks": 7,
+  "full_two_step_success": 7,
+  "full_two_step_rate": 1.0,
+  "step1_selected_correct": 7,
+  "step1_menu_open_verified": 7,
+  "step2_selected_correct": 7,
+  "step2_dialog_opened": 7,
+  "restored": 7,
+  "verdict": "strong",
+  "strong_ge_6_of_7": true,
+  "partial_5_of_7": false,
+  "fail_le_4": false,
+  "previous_failures_classified": [
+   {
+    "item": "Properties…",
+    "selected_correct": true,
+    "top_enabled": true,
+    "target_enabled_flags": [
+     true
+    ],
+    "dialog_opened": true,
+    "new_windows": [
+     "Project Properties — CRS"
+    ],
+    "classification": "lazy_dialog_resolved_with_2.5s"
+   },
+   {
+    "item": "Custom Projections…",
+    "selected_correct": true,
+    "top_enabled": true,
+    "target_enabled_flags": [
+     true
+    ],
+    "dialog_opened": true,
+    "new_windows": [
+     "Options — User Defined CRS"
+    ],
+    "classification": "lazy_dialog_resolved_with_2.5s"
+   }
+  ],
+  "m224_reference_full_success": 5
+ },
+ "tasks": [
+  {
+   "task": "Project -> Properties…",
+   "menu": "Project",
+   "item": "Properties…",
+   "step1_instruction": "Click the 'Project' menuitem",
+   "step1": {
+    "n_cands": 235,
+    "model_top1_text": "Project",
+    "model_top1_rect": [
+     6,
+     23,
+     48,
+     22
+    ],
+    "click_point": [
+     30.0,
+     34.0
+    ],
+    "selected_correct": true,
+    "safe_menubar": true,
+    "clicked": true,
+    "lexical2_top1_text": "Project",
+    "lexical2_correct": true,
+    "dropdown_before": 0,
+    "dropdown_open": 18,
+    "menu_open_verified": true
+   },
+   "step2": {
+    "performed": true,
+    "instruction": "Click the 'Properties…' menuitem",
+    "n_cands_open": 254,
+    "model_top1_text": "Properties…",
+    "model_top1_rect": [
+     6,
+     303,
+     307,
+     25
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "Properties…",
+      "cls": "MenuItem",
+      "kind": "uia",
+      "rect": [
+       6,
+       303,
+       307,
+       25
+      ],
+      "enabled": true,
+      "control_type": "MenuItem"
+     }
+    ],
+    "lexical2_top1_text": "Show Properties",
+    "selected_correct": true,
+    "lexical2_correct": false,
+    "safe_item": true,
+    "clicked": true,
+    "dialog_opened": true,
+    "wait_seconds": 2.5,
+    "new_windows": [
+     {
+      "title": "Project Properties — CRS",
+      "cls": "Qt51513QWindowIcon",
+      "w": 873,
+      "h": 880
+     }
+    ],
+    "restored": true,
+    "restore_leftover_windows": [],
+    "dropdown_after_restore": 0
+   },
+   "full_two_step_success": true,
+   "restored": true,
+   "task_seconds": 16.02
+  },
+  {
+   "task": "Project -> Snapping Options…",
+   "menu": "Project",
+   "item": "Snapping Options…",
+   "step1_instruction": "Click the 'Project' menuitem",
+   "step1": {
+    "n_cands": 235,
+    "model_top1_text": "Project",
+    "model_top1_rect": [
+     6,
+     23,
+     48,
+     22
+    ],
+    "click_point": [
+     30.0,
+     34.0
+    ],
+    "selected_correct": true,
+    "safe_menubar": true,
+    "clicked": true,
+    "lexical2_top1_text": "Project",
+    "lexical2_correct": true,
+    "dropdown_before": 0,
+    "dropdown_open": 18,
+    "menu_open_verified": true
+   },
+   "step2": {
+    "performed": true,
+    "instruction": "Click the 'Snapping Options…' menuitem",
+    "n_cands_open": 254,
+    "model_top1_text": "Snapping Options…",
+    "model_top1_rect": [
+     6,
+     328,
+     307,
+     25
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "Snapping Options…",
+      "cls": "MenuItem",
+      "kind": "uia",
+      "rect": [
+       6,
+       328,
+       307,
+       25
+      ],
+      "enabled": true,
+      "control_type": "MenuItem"
+     }
+    ],
+    "lexical2_top1_text": "Snapping Options…",
+    "selected_correct": true,
+    "lexical2_correct": true,
+    "safe_item": true,
+    "clicked": true,
+    "dialog_opened": true,
+    "wait_seconds": 2.5,
+    "new_windows": [
+     {
+      "title": "Project Snapping Settings",
+      "cls": "Qt51513QWindowToolSaveBits",
+      "w": 992,
+      "h": 80
+     }
+    ],
+    "restored": true,
+    "restore_leftover_windows": [],
+    "dropdown_after_restore": 0
+   },
+   "full_two_step_success": true,
+   "restored": true,
+   "task_seconds": 14.51
+  },
+  {
+   "task": "Settings -> Custom Projections…",
+   "menu": "Settings",
+   "item": "Custom Projections…",
+   "step1_instruction": "Click the 'Settings' menuitem",
+   "step1": {
+    "n_cands": 235,
+    "model_top1_text": "Settings",
+    "model_top1_rect": [
+     182,
+     23,
+     54,
+     22
+    ],
+    "click_point": [
+     209.0,
+     34.0
+    ],
+    "selected_correct": true,
+    "safe_menubar": true,
+    "clicked": true,
+    "lexical2_top1_text": "Settings",
+    "lexical2_correct": true,
+    "dropdown_before": 0,
+    "dropdown_open": 5,
+    "menu_open_verified": true
+   },
+   "step2": {
+    "performed": true,
+    "instruction": "Click the 'Custom Projections…' menuitem",
+    "n_cands_open": 241,
+    "model_top1_text": "Custom Projections…",
+    "model_top1_rect": [
+     182,
+     95,
+     244,
+     25
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "Custom Projections…",
+      "cls": "MenuItem",
+      "kind": "uia",
+      "rect": [
+       182,
+       95,
+       244,
+       25
+      ],
+      "enabled": true,
+      "control_type": "MenuItem"
+     }
+    ],
+    "lexical2_top1_text": "Custom Projections…",
+    "selected_correct": true,
+    "lexical2_correct": true,
+    "safe_item": true,
+    "clicked": true,
+    "dialog_opened": true,
+    "wait_seconds": 2.5,
+    "new_windows": [
+     {
+      "title": "Options — User Defined CRS",
+      "cls": "Qt51513QWindowIcon",
+      "w": 1045,
+      "h": 773
+     }
+    ],
+    "restored": true,
+    "restore_leftover_windows": [],
+    "dropdown_after_restore": 0
+   },
+   "full_two_step_success": true,
+   "restored": true,
+   "task_seconds": 14.56
+  },
+  {
+   "task": "Settings -> Keyboard Shortcuts…",
+   "menu": "Settings",
+   "item": "Keyboard Shortcuts…",
+   "step1_instruction": "Click the 'Settings' menuitem",
+   "step1": {
+    "n_cands": 236,
+    "model_top1_text": "Settings",
+    "model_top1_rect": [
+     182,
+     23,
+     54,
+     22
+    ],
+    "click_point": [
+     209.0,
+     34.0
+    ],
+    "selected_correct": true,
+    "safe_menubar": true,
+    "clicked": true,
+    "lexical2_top1_text": "Settings",
+    "lexical2_correct": true,
+    "dropdown_before": 0,
+    "dropdown_open": 5,
+    "menu_open_verified": true
+   },
+   "step2": {
+    "performed": true,
+    "instruction": "Click the 'Keyboard Shortcuts…' menuitem",
+    "n_cands_open": 241,
+    "model_top1_text": "Keyboard Shortcuts…",
+    "model_top1_rect": [
+     182,
+     122,
+     244,
+     25
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "Keyboard Shortcuts…",
+      "cls": "MenuItem",
+      "kind": "uia",
+      "rect": [
+       182,
+       122,
+       244,
+       25
+      ],
+      "enabled": true,
+      "control_type": "MenuItem"
+     }
+    ],
+    "lexical2_top1_text": "Keyboard Shortcuts…",
+    "selected_correct": true,
+    "lexical2_correct": true,
+    "safe_item": true,
+    "clicked": true,
+    "dialog_opened": true,
+    "wait_seconds": 2.5,
+    "new_windows": [
+     {
+      "title": "Keyboard Shortcuts",
+      "cls": "Qt51513QWindowIcon",
+      "w": 401,
+      "h": 343
+     }
+    ],
+    "restored": true,
+    "restore_leftover_windows": [],
+    "dropdown_after_restore": 0
+   },
+   "full_two_step_success": true,
+   "restored": true,
+   "task_seconds": 14.74
+  },
+  {
+   "task": "Settings -> Interface Customization…",
+   "menu": "Settings",
+   "item": "Interface Customization…",
+   "step1_instruction": "Click the 'Settings' menuitem",
+   "step1": {
+    "n_cands": 235,
+    "model_top1_text": "Settings",
+    "model_top1_rect": [
+     182,
+     23,
+     54,
+     22
+    ],
+    "click_point": [
+     209.0,
+     34.0
+    ],
+    "selected_correct": true,
+    "safe_menubar": true,
+    "clicked": true,
+    "lexical2_top1_text": "Settings",
+    "lexical2_correct": true,
+    "dropdown_before": 0,
+    "dropdown_open": 5,
+    "menu_open_verified": true
+   },
+   "step2": {
+    "performed": true,
+    "instruction": "Click the 'Interface Customization…' menuitem",
+    "n_cands_open": 241,
+    "model_top1_text": "Interface Customization…",
+    "model_top1_rect": [
+     182,
+     147,
+     244,
+     25
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "Interface Customization…",
+      "cls": "MenuItem",
+      "kind": "uia",
+      "rect": [
+       182,
+       147,
+       244,
+       25
+      ],
+      "enabled": true,
+      "control_type": "MenuItem"
+     }
+    ],
+    "lexical2_top1_text": "Interface Customization…",
+    "selected_correct": true,
+    "lexical2_correct": true,
+    "safe_item": true,
+    "clicked": true,
+    "dialog_opened": true,
+    "wait_seconds": 2.5,
+    "new_windows": [
+     {
+      "title": "Interface Customization",
+      "cls": "Qt51513QWindowIcon",
+      "w": 519,
+      "h": 409
+     }
+    ],
+    "restored": true,
+    "restore_leftover_windows": [],
+    "dropdown_after_restore": 0
+   },
+   "full_two_step_success": true,
+   "restored": true,
+   "task_seconds": 14.65
+  },
+  {
+   "task": "Settings -> Options…",
+   "menu": "Settings",
+   "item": "Options…",
+   "step1_instruction": "Click the 'Settings' menuitem",
+   "step1": {
+    "n_cands": 235,
+    "model_top1_text": "Settings",
+    "model_top1_rect": [
+     182,
+     23,
+     54,
+     22
+    ],
+    "click_point": [
+     209.0,
+     34.0
+    ],
+    "selected_correct": true,
+    "safe_menubar": true,
+    "clicked": true,
+    "lexical2_top1_text": "Settings",
+    "lexical2_correct": true,
+    "dropdown_before": 0,
+    "dropdown_open": 5,
+    "menu_open_verified": true
+   },
+   "step2": {
+    "performed": true,
+    "instruction": "Click the 'Options…' menuitem",
+    "n_cands_open": 241,
+    "model_top1_text": "Options…",
+    "model_top1_rect": [
+     182,
+     174,
+     244,
+     25
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "Options",
+      "cls": "QAction",
+      "kind": "action",
+      "rect": [
+       2548,
+       150,
+       24,
+       23
+      ],
+      "enabled": true,
+      "control_type": null
+     },
+     {
+      "text": "Options…",
+      "cls": "MenuItem",
+      "kind": "uia",
+      "rect": [
+       182,
+       174,
+       244,
+       25
+      ],
+      "enabled": true,
+      "control_type": "MenuItem"
+     },
+     {
+      "text": "Options",
+      "cls": "Button",
+      "kind": "uia",
+      "rect": [
+       2405,
+       146,
+       24,
+       23
+      ],
+      "enabled": true,
+      "control_type": "Button"
+     }
+    ],
+    "lexical2_top1_text": "Options",
+    "selected_correct": true,
+    "lexical2_correct": false,
+    "safe_item": true,
+    "clicked": true,
+    "dialog_opened": true,
+    "wait_seconds": 2.5,
+    "new_windows": [
+     {
+      "title": "Options — User Defined CRS",
+      "cls": "Qt51513QWindowIcon",
+      "w": 1045,
+      "h": 773
+     }
+    ],
+    "restored": true,
+    "restore_leftover_windows": [],
+    "dropdown_after_restore": 0
+   },
+   "full_two_step_success": true,
+   "restored": true,
+   "task_seconds": 14.78
+  },
+  {
+   "task": "Raster -> Raster Calculator…",
+   "menu": "Raster",
+   "item": "Raster Calculator…",
+   "step1_instruction": "Click the 'Raster' menuitem",
+   "step1": {
+    "n_cands": 235,
+    "model_top1_text": "Raster",
+    "model_top1_rect": [
+     349,
+     23,
+     45,
+     22
+    ],
+    "click_point": [
+     371.5,
+     34.0
+    ],
+    "selected_correct": true,
+    "safe_menubar": true,
+    "clicked": true,
+    "lexical2_top1_text": "Raster",
+    "lexical2_correct": true,
+    "dropdown_before": 0,
+    "dropdown_open": 6,
+    "menu_open_verified": true
+   },
+   "step2": {
+    "performed": true,
+    "instruction": "Click the 'Raster Calculator…' menuitem",
+    "n_cands_open": 242,
+    "model_top1_text": "Raster Calculator…",
+    "model_top1_rect": [
+     349,
+     45,
+     206,
+     25
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "Raster Calculator…",
+      "cls": "MenuItem",
+      "kind": "uia",
+      "rect": [
+       349,
+       45,
+       206,
+       25
+      ],
+      "enabled": true,
+      "control_type": "MenuItem"
+     }
+    ],
+    "lexical2_top1_text": "Raster Calculator…",
+    "selected_correct": true,
+    "lexical2_correct": true,
+    "safe_item": true,
+    "clicked": true,
+    "dialog_opened": true,
+    "wait_seconds": 2.5,
+    "new_windows": [
+     {
+      "title": "Raster Calculator",
+      "cls": "Qt51513QWindowIcon",
+      "w": 947,
+      "h": 615
+     }
+    ],
+    "restored": true,
+    "restore_leftover_windows": [],
+    "dropdown_after_restore": 0
+   },
+   "full_two_step_success": true,
+   "restored": true,
+   "task_seconds": 14.66
+  }
+ ]
+}
