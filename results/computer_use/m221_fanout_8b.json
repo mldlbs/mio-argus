@@ -1,0 +1,1148 @@
+{
+ "status": "timeout_partial",
+ "meta": {
+  "fanout": "D:\\work\\code\\nanoGPT\\artifacts\\computer_use_inloop\\fanout\\20261216_214101\\demo.json",
+  "rows": 175,
+  "unique_images": 14,
+  "model": "Qwen3-VL-8B-Instruct-4bit (slow_arm_server.py)",
+  "criterion": "hit if predicted (px,py) inside meta.rect (target_rect_img); x,y from 0-1000",
+  "wall_limit_s": 1800,
+  "timed_out": true,
+  "valid_for_8b_claim": false,
+  "black_images": ["menubar.png", "main.png"],
+  "data_integrity_note": "menubar.png and main.png are all-black (mean=0.0,std=0.0,10811 bytes); first 46 rows are all these two images and 8B replied 'no visible UI elements' for 42/46; remaining 12 menu_XX images are valid (~255-292KB, mean~245.9/std~28); 0/46 partial is NOT a Qwen3-VL-8B capability result; 2560x1440 side=0 inference took ~39s/row wall (>30min limit)",
+  "env_ranker_reference": {
+   "m218_top1": 171,
+   "n": 175,
+   "rate": 0.9771
+  }
+ },
+ "overall": {
+  "n": 46,
+  "expected_n": 175,
+  "hits": 0,
+  "hit_rate": 0.0,
+  "parse_errors": 42,
+  "median_err_px": 394.8,
+  "median_latency_ms": 13383.1,
+  "total_seconds": 1804.1
+ },
+ "by_role": {
+  "button": {
+   "n": 33,
+   "hits": 0,
+   "hit_rate": 0.0
+  },
+  "menu": {
+   "n": 13,
+   "hits": 0,
+   "hit_rate": 0.0
+  }
+ },
+ "comparison": {
+  "env_ranker_hits": 171,
+  "env_ranker_rate": 0.9771,
+  "eight_b_hits": 0,
+  "eight_b_rate": 0.0,
+  "env_minus_8b": 0.9771,
+  "env_beats_8b": null
+ },
+ "per_row": [
+  {
+   "id": "menubar:0",
+   "instruction": "Click the 'Project' menu",
+   "role": "menu",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    6.0,
+    23.0,
+    54.0,
+    45.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There is no visible 'Project' menu or any UI elements in the provided screenshot",
+    "latency_ms": 14563.5
+   }
+  },
+  {
+   "id": "menubar:1",
+   "instruction": "Click the 'Edit' menu",
+   "role": "menu",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    60.0,
+    23.0,
+    90.0,
+    45.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible menu items or UI elements in the provided screenshot. The i",
+    "latency_ms": 13312.9
+   }
+  },
+  {
+   "id": "menubar:2",
+   "instruction": "Click the 'View' menu",
+   "role": "menu",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    96.0,
+    23.0,
+    131.0,
+    45.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There is no visible 'View' menu or any other UI elements in the provided screens",
+    "latency_ms": 12753.2
+   }
+  },
+  {
+   "id": "menubar:3",
+   "instruction": "Click the 'Layer' menu",
+   "role": "menu",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    137.0,
+    23.0,
+    176.0,
+    45.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There is no visible 'Layer' menu or any UI elements in the provided screenshot. ",
+    "latency_ms": 13340.5
+   }
+  },
+  {
+   "id": "menubar:4",
+   "instruction": "Click the 'Settings' menu",
+   "role": "menu",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    182.0,
+    23.0,
+    236.0,
+    45.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible UI elements or a 'Settings' menu in the provided screenshot",
+    "latency_ms": 13335.3
+   }
+  },
+  {
+   "id": "menubar:5",
+   "instruction": "Click the 'Plugins' menu",
+   "role": "menu",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    242.0,
+    23.0,
+    291.0,
+    45.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are none.",
+    "latency_ms": 9328.4
+   }
+  },
+  {
+   "id": "menubar:6",
+   "instruction": "Click the 'Vector' menu",
+   "role": "menu",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    297.0,
+    23.0,
+    343.0,
+    45.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible UI elements or menu options in the provided screenshot. The",
+    "latency_ms": 13364.1
+   }
+  },
+  {
+   "id": "menubar:7",
+   "instruction": "Click the 'Raster' menu",
+   "role": "menu",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    349.0,
+    23.0,
+    394.0,
+    45.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible UI elements or menu options in the provided screenshot. The",
+    "latency_ms": 13360.2
+   }
+  },
+  {
+   "id": "menubar:8",
+   "instruction": "Click the 'Database' menu",
+   "role": "menu",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    400.0,
+    23.0,
+    463.0,
+    45.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible menu items or UI elements in the provided screenshot. The i",
+    "latency_ms": 13386.0
+   }
+  },
+  {
+   "id": "menubar:9",
+   "instruction": "Click the 'Web' menu",
+   "role": "menu",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    469.0,
+    23.0,
+    504.0,
+    45.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible UI elements, including a 'Web' menu, in the provided screen",
+    "latency_ms": 13385.9
+   }
+  },
+  {
+   "id": "menubar:10",
+   "instruction": "Click the 'Mesh' menu",
+   "role": "menu",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    510.0,
+    23.0,
+    550.0,
+    45.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible UI elements or menu options in the provided screenshot. The",
+    "latency_ms": 13376.4
+   }
+  },
+  {
+   "id": "menubar:11",
+   "instruction": "Click the 'Processing' menu",
+   "role": "menu",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    556.0,
+    23.0,
+    627.0,
+    45.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible menu items or UI elements in the provided screenshot. The i",
+    "latency_ms": 13383.1
+   }
+  },
+  {
+   "id": "menubar:12",
+   "instruction": "Click the 'Help' menu",
+   "role": "menu",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    633.0,
+    23.0,
+    668.0,
+    45.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible menu items or UI elements in the provided screenshot. The i",
+    "latency_ms": 13388.7
+   }
+  },
+  {
+   "id": "main_controls:0",
+   "instruction": "Click the 'EPSG:4326' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    2433.0,
+    1367.0,
+    2527.0,
+    1390.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The image provided is entirely black, with no visible elements, text, or buttons",
+    "latency_ms": 79865.4
+   }
+  },
+  {
+   "id": "main_controls:1",
+   "instruction": "Click the 'New' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    13.0,
+    49.0,
+    45.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 13201.8
+   }
+  },
+  {
+   "id": "main_controls:2",
+   "instruction": "Click the 'Open…' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    46.0,
+    49.0,
+    78.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible UI elements or buttons in the provided screenshot. The imag",
+    "latency_ms": 13331.4
+   }
+  },
+  {
+   "id": "main_controls:3",
+   "instruction": "Click the 'Save' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    79.0,
+    49.0,
+    111.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 13356.4
+   }
+  },
+  {
+   "id": "main_controls:4",
+   "instruction": "Click the 'New Print Layout…' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    112.0,
+    49.0,
+    144.0,
+    80.0
+   ],
+   "8b": {
+    "px": 0.0,
+    "py": 0.0,
+    "hit": false,
+    "err_px": 143.3,
+    "latency_ms": 77914.6
+   }
+  },
+  {
+   "id": "main_controls:5",
+   "instruction": "Click the 'Layout Manager…' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    145.0,
+    49.0,
+    177.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 78235.7
+   }
+  },
+  {
+   "id": "main_controls:6",
+   "instruction": "Click the 'Style Manager…' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    178.0,
+    49.0,
+    210.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or UI elements in the provided screenshot. The imag",
+    "latency_ms": 78262.7
+   }
+  },
+  {
+   "id": "main_controls:7",
+   "instruction": "Click the 'Current Edits' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    260.0,
+    88.0,
+    292.0,
+    119.0
+   ],
+   "8b": {
+    "px": 0.0,
+    "py": 0.0,
+    "hit": false,
+    "err_px": 294.8,
+    "latency_ms": 78501.5
+   }
+  },
+  {
+   "id": "main_controls:8",
+   "instruction": "Click the 'Save Layer Edits' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    326.0,
+    88.0,
+    358.0,
+    119.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 77983.9
+   }
+  },
+  {
+   "id": "main_controls:9",
+   "instruction": "Click the 'Modify Attributes of Selected Features' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    482.0,
+    88.0,
+    514.0,
+    119.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 78417.2
+   }
+  },
+  {
+   "id": "main_controls:10",
+   "instruction": "Click the 'Delete Selected' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    515.0,
+    88.0,
+    547.0,
+    119.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 13278.0
+   }
+  },
+  {
+   "id": "main_controls:11",
+   "instruction": "Click the 'Cut Features' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    548.0,
+    88.0,
+    580.0,
+    119.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The image is entirely black, with no visible interface elements, buttons, or tex",
+    "latency_ms": 13287.1
+   }
+  },
+  {
+   "id": "main_controls:12",
+   "instruction": "Click the 'Copy Features' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    581.0,
+    88.0,
+    613.0,
+    119.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 13328.3
+   }
+  },
+  {
+   "id": "main_controls:13",
+   "instruction": "Click the 'Paste Features' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    614.0,
+    88.0,
+    646.0,
+    119.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 13334.5
+   }
+  },
+  {
+   "id": "main_controls:14",
+   "instruction": "Click the 'Undo' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    647.0,
+    88.0,
+    679.0,
+    119.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or UI elements in the provided screenshot. The imag",
+    "latency_ms": 13345.2
+   }
+  },
+  {
+   "id": "main_controls:15",
+   "instruction": "Click the 'Redo' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    680.0,
+    88.0,
+    712.0,
+    119.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The image provided is entirely black, with no visible elements, icons, or button",
+    "latency_ms": 13352.8
+   }
+  },
+  {
+   "id": "main_controls:16",
+   "instruction": "Click the 'Digitize with Segment' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    359.0,
+    88.0,
+    403.0,
+    119.0
+   ],
+   "8b": {
+    "px": 0.0,
+    "py": 0.0,
+    "hit": false,
+    "err_px": 394.8,
+    "latency_ms": 78149.8
+   }
+  },
+  {
+   "id": "main_controls:17",
+   "instruction": "Click the 'Pan Map to Selection' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    260.0,
+    49.0,
+    292.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 77904.1
+   }
+  },
+  {
+   "id": "main_controls:18",
+   "instruction": "Click the 'Zoom Full' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    359.0,
+    49.0,
+    391.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 13276.5
+   }
+  },
+  {
+   "id": "main_controls:19",
+   "instruction": "Click the 'Zoom to Selection' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    392.0,
+    49.0,
+    424.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 78323.4
+   }
+  },
+  {
+   "id": "main_controls:20",
+   "instruction": "Click the 'Zoom to Layer(s)' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    425.0,
+    49.0,
+    457.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 77930.8
+   }
+  },
+  {
+   "id": "main_controls:21",
+   "instruction": "Click the 'Zoom to Native Resolution (100%)' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    458.0,
+    49.0,
+    490.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The image provided is entirely black, with no visible elements, text, or buttons",
+    "latency_ms": 78587.1
+   }
+  },
+  {
+   "id": "main_controls:22",
+   "instruction": "Click the 'Zoom Last' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    491.0,
+    49.0,
+    523.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 13287.7
+   }
+  },
+  {
+   "id": "main_controls:23",
+   "instruction": "Click the 'Zoom Next' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    524.0,
+    49.0,
+    556.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 13293.8
+   }
+  },
+  {
+   "id": "main_controls:24",
+   "instruction": "Click the 'New Map View' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    557.0,
+    49.0,
+    589.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 78290.5
+   }
+  },
+  {
+   "id": "main_controls:25",
+   "instruction": "Click the 'New 3D Map View' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    590.0,
+    49.0,
+    622.0,
+    80.0
+   ],
+   "8b": {
+    "px": 7.7,
+    "py": 0.0,
+    "hit": false,
+    "err_px": 601.8,
+    "latency_ms": 77409.6
+   }
+  },
+  {
+   "id": "main_controls:26",
+   "instruction": "Click the 'New Spatial Bookmark…' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    623.0,
+    49.0,
+    655.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The image is entirely black, with no visible interface elements, buttons, or tex",
+    "latency_ms": 78018.8
+   }
+  },
+  {
+   "id": "main_controls:27",
+   "instruction": "Click the 'Show Spatial Bookmarks' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    656.0,
+    49.0,
+    688.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 78195.3
+   }
+  },
+  {
+   "id": "main_controls:28",
+   "instruction": "Click the 'Refresh' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    722.0,
+    49.0,
+    754.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 13291.5
+   }
+  },
+  {
+   "id": "main_controls:29",
+   "instruction": "Click the 'Open Field Calculator…' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    1000.0,
+    49.0,
+    1032.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 77888.0
+   }
+  },
+  {
+   "id": "main_controls:30",
+   "instruction": "Click the 'Feature Action' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    1222.0,
+    49.0,
+    1266.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 13274.8
+   }
+  },
+  {
+   "id": "main_controls:31",
+   "instruction": "Click the 'Open Attribute Table' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    1099.0,
+    49.0,
+    1143.0,
+    80.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 78222.4
+   }
+  },
+  {
+   "id": "main_controls:32",
+   "instruction": "Click the 'Help Contents' button",
+   "role": "button",
+   "image_size": [
+    2560,
+    1440
+   ],
+   "target_rect_img": [
+    1154.0,
+    88.0,
+    1186.0,
+    119.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There are no visible buttons or interactive elements in the provided screenshot.",
+    "latency_ms": 13281.0
+   }
+  }
+ ]
+}
