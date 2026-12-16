@@ -98,6 +98,8 @@
   .card h3{margin:0 0 8px;font-size:15.5px;letter-spacing:-.01em;color:#e8f3ff;font-weight:650}
   .card p{margin:0;color:#95abc4;font-size:13.4px}
   .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid-2>*,.grid-3>*{min-width:0}
+  .code{max-width:100%}
   .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 
   .kv{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
@@ -122,6 +124,7 @@
   .tbl td{padding:9px 0;border-top:1px solid rgba(115,165,235,.10);color:#a8bed6;vertical-align:top}
   .tbl td:first-child{color:#dceafa;width:40%}
   .tbl .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.4px}
+  .tbl td,.tbl th{overflow-wrap:anywhere;word-break:break-word}
   .num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#eaf5ff}
 
   code,.code{
@@ -223,6 +226,7 @@
       <a href="#crop">关键一步</a>
       <a href="#bugs">踩过的坑</a>
       <a href="#limit">边界</a>
+      <a href="#usage">用法</a>
     </div>
     <a class="nav-cta" href="/roadmap-light/">路线图 →</a>
   </div>
@@ -590,7 +594,7 @@ target  <span class="g">&lt;loc_312&gt;&lt;loc_588&gt;&lt;loc_401&gt;&lt;loc_612
           <h3>训练</h3>
           <div class="code" style="margin-top:10px">
 <span class="c"># 需要 transformers 4.51.3 + timm stub</span>
-$env:PYTHONPATH='artifacts\computer_use\timm_stub'
+$env:PYTHONPATH='experiments\computer_use\timm_stub'
 
 python experiments\computer_use\finetune_florence_tk.py `
   --mode train `
@@ -629,6 +633,123 @@ python experiments\computer_use\m3e_online.py `
               <li>只在<b>自写合成 Tk 程序</b>上成立；真实 GUI 已按几何理由关闭，跨真实软件未验证。</li>
               <li>8B 用 <b>512 输入</b>是主动降级；给它原生分辨率会强得多，但代价是 4–11 s/步。</li>
               <li>所有对比数字标注 n 与种子批次；<b>n=12 的差异不作证据</b>。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ 8 -->
+  <section id="usage">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-no">08 / 用法</div>
+        <h2>使用教程：<span class="hl">从一张截图到一次点击</span></h2>
+        <p class="sub">
+          可直接使用的产物是 <b>mio_click</b>：输入一张截图 + 一句指令，输出点击坐标与延迟。
+          下面按「环境 → 单步 → 路由 → 训练 → 评测 → 边界」排列。
+        </p>
+      </div>
+
+      <div class="card reveal" style="margin-top:18px">
+        <h3>1 · 环境</h3>
+        <table class="tbl" style="margin-top:10px">
+          <tr><td>主环境</td><td class="mono">Python 3.12 · transformers 5.x</td></tr>
+          <tr><td>Florence 环境</td><td class="mono">artifacts\audit_env（transformers 4.51.3）</td></tr>
+          <tr><td>timm 桩</td><td class="mono">experiments\computer_use\timm_stub</td></tr>
+          <tr><td>权重</td><td class="mono">artifacts\computer_use_inloop\florence_tk_hard_jitter\final.pth</td></tr>
+        </table>
+        <div class="code" style="margin-top:12px">
+<span class="c"># 进入 Florence 臂前（PowerShell）</span>
+$env:PYTHONPATH='experiments\computer_use\timm_stub'
+$env:TRANSFORMERS_OFFLINE='1'
+        </div>
+      </div>
+
+      <div class="card reveal" style="margin-top:18px">
+        <h3>2 · 单步点击（快臂）</h3>
+        <div class="code" style="margin-top:10px">
+artifacts\audit_env\Scripts\python.exe experiments\computer_use\mio_click.py `
+  --arm florence `
+  --image shot.png `
+  --instruction "Click the 'Alpha' button" `
+  --screen 2560x1440 `
+  --out out.json
+        </div>
+        <p style="margin-top:12px">输出示例（用 <code>--out</code> 避免控制台中文截断）：</p>
+        <div class="code" style="margin-top:8px">
+{"arm": "florence-232M", "point_px": [907.5, 333.4], "latency_ms": 775.9}
+        </div>
+      </div>
+
+      <div class="card reveal" style="margin-top:18px">
+        <h3>3 · 跨域路由（<code>--route</code>）</h3>
+        <p>快臂在同一次推理里输出平均 token 对数概率，用来判断「这一单有没有把握」：</p>
+        <div class="code" style="margin-top:10px">
+artifacts\audit_env\Scripts\python.exe experiments\computer_use\mio_click.py `
+  --arm florence --route --image shot.png `
+  --instruction "Click the 'Alpha' button" --out out.json
+        </div>
+        <p style="margin-top:12px">
+          阈值 <b>−0.50</b>：受控界面 <code>lp −0.391…−0.215</code> → 采纳；
+          真实 GUI <code>lp −1.423…−0.601</code> → 拒绝并给出 <code>fallback</code>。
+          误拒 0%（132/132），误收 5.7%（11/192）。
+        </p>
+      </div>
+
+      <div class="card reveal" style="margin-top:18px">
+        <h3>4 · 按任务长度选臂</h3>
+        <table class="tbl" style="margin-top:10px">
+          <tr><th>任务长度</th><th>用谁</th><th>实测</th></tr>
+          <tr><td>H=1</td><td>快臂</td><td class="num">83% · 0.37 s/步</td></tr>
+          <tr><td>H=2</td><td>快臂</td><td class="num">67%（8B 同分，慢 35×）</td></tr>
+          <tr><td>H≥3</td><td>慢臂 8B</td><td class="num">H=4：75% vs 快臂 25%</td></tr>
+        </table>
+        <p style="margin-top:12px">
+          只看建议、不推理：<code>mio_click.py --advise-horizon 4</code>。
+          同域内不要按置信度切（AUROC 只有 0.79），要按步长切。
+        </p>
+      </div>
+
+      <div class="card reveal" style="margin-top:18px">
+        <h3>5 · 重跑一次训练</h3>
+        <div class="code" style="margin-top:10px">
+artifacts\audit_env\Scripts\python.exe experiments\computer_use\finetune_florence_tk.py `
+  --dataset tk_hard --mode train `
+  --crop "120,120,1000,520" --crop-jitter 120
+        </div>
+        <p style="margin-top:12px">108 对、20 轮、单卡 3060 约 12 分钟。</p>
+      </div>
+
+      <div class="card reveal" style="margin-top:18px">
+        <h3>6 · 在线评测</h3>
+        <div class="code" style="margin-top:10px">
+artifacts\audit_env\Scripts\python.exe experiments\computer_use\m3e_online.py `
+  --arm florence --policy fast `
+  --ckpt artifacts\computer_use_inloop\florence_tk_hard_jitter\final.pth `
+  --crop "120,120,1000,520" --horizon 6 --trials 12 --labelset confusable
+        </div>
+        <p style="margin-top:12px">评测会重启应用并换种子；12 标签族 H=6 两批合计 21/24 = 88%。</p>
+      </div>
+
+      <div class="card reveal" style="margin-top:18px">
+        <h3>7 · 适用范围</h3>
+        <div class="grid-2" style="margin-top:10px">
+          <div>
+            <p style="margin-bottom:8px"><span class="tag ok">能用</span></p>
+            <ul class="plain">
+              <li>固定布局 + 清晰文字（臂 A <code>patch</code>）</li>
+              <li>受控界面、按钮与菜单文字（臂 B <code>florence</code>）</li>
+              <li>单步点击；多步任务按任务长度选臂</li>
+            </ul>
+          </div>
+          <div>
+            <p style="margin-bottom:8px"><span class="tag no">不能用</span></p>
+            <ul class="plain">
+              <li>真实 GUI 小控件：0/192</li>
+              <li>图标按钮（名字不可见）：0/31</li>
+              <li>任意新应用 / 未见的随机布局：臂 A 退化成位置先验</li>
             </ul>
           </div>
         </div>
