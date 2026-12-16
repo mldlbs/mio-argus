@@ -1,19 +1,19 @@
 {
- "version": 389,
- "updated": "2026-12-16T12:16:21",
- "last_run": "2026-12-16T12:16:21",
+ "version": 390,
+ "updated": "2026-12-16T12:42:48",
+ "last_run": "2026-12-16T12:42:48",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M201-real-gui-candidate-ranker-pilot",
-  "what": "Write the M201 prereg and run the first real-GUI active-perception pilot: build a candidate-crop ranking dataset from existing QGIS assets (m1d_train/val rows, cand_manifest.json UIA/QAction candidates, eval_qgis), train a small 10^8 candidate scorer/ranker with multi-candidate softmax (not free-form loc tokens) and evaluate held-out QGIS top-1 vs the 22.1% lexical baseline and 8B 29.2% reference",
-  "moves": "shifts from synthetic Tk scoreboard and failed one-shot generative Florence to real-software active perception with environment candidates and explicit negative candidates; aligns with the true target (10^8 + environment feedback vs 10^10)",
-  "expected_delta": "held-out QGIS candidate top-1 > 22.1% lexical baseline (target >=30% to enter active zoom closed-loop evaluation); zero collection using existing real screenshots/labels",
-  "stop_rule": "one prereg + one small training pilot (<=90 min): if <=22.1%, do not add epochs; change features/candidate source (OCR/icon/context) or distillation; if >=30%, evaluate active zoom + click/verify feedback on frozen real GUI split vs 8B",
-  "why": "M200 showed label fix alone does not make single-shot Florence fit real GUI; the bottleneck is the one-shot generative loc-token formulation and missing environment feedback, not just data labels",
-  "cost": "<=90 min training within today's 600-min cap, 0 new collection (reuse existing real QGIS assets)"
+  "id": "M202-qgis-active-feedback-pilot",
+  "what": "Write M202 prereg and run the next real-GUI pilot: add visual crop features / a 10^8 vision-language candidate scorer to the M201 ranker and evaluate a closed-loop QGIS loop (click top-1, verify environment/screen state, fallback top-k or zoom) on a frozen real split against 8B 29.2% and 2B active-zoom 62.5%",
+  "moves": "turns the metadata candidate-ranking signal into an end-to-end active-perception + environment-feedback policy on real GUI; aligns with the M5 objective",
+  "expected_delta": "closed-loop real-GUI task success > 8B 29.2% reference and/or ranker >54.4% top-1 with visual features; report per-step latency and retry count; no synthetic-Tk evidence",
+  "stop_rule": "one prereg + one <=90 min pilot; if visual/closed-loop shows no gain over metadata ranker or harness unavailable, record boundary and next try teacher distillation/active zoom; do not add epochs to the same pilot",
+  "why": "M201 passed its >=30% gate (54.4% top-1) but uses only UIA metadata features and never clicks with feedback",
+  "cost": "<=90 min training within today's 600-min cap (6.1 used); 0 new collection unless prereg justifies one capture (0/2 used today)"
  },
  "attempts": [
   {
@@ -1950,6 +1950,11 @@
    "date": "2026-12-16",
    "action": "M200 real-GUI QGIS label-schema audit + 24-row overfit probe after fixing box_of",
    "result": "fixed 146/1102 xyxy/xywh labels; probe loss 3.37->0.306 still 0/24 self-check (median 1470px) => fail prereg; pivot to active perception + environment feedback + candidate ranking"
+  },
+  {
+   "date": "2026-12-16",
+   "action": "Train 5-fold listwise MLP candidate ranker on real QGIS cand_manifest (M201)",
+   "result": "top-1 54.4% vs 22.1% lexical baseline; top-3 80.9%, MRR 0.678; recallable 68/74=91.9%; PASS >=30%"
   }
  ],
  "blockers": [
@@ -1970,8 +1975,8 @@
  ],
  "budget": {
   "date": "2026-12-16",
-  "train_runs_today": 1,
-  "train_minutes_today": 5.8,
+  "train_runs_today": 2,
+  "train_minutes_today": 6.1,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 0,
@@ -2363,7 +2368,8 @@
   "m136_docs_fixed_goal_reader": "M136 documentation propagation completed: GOAL_MILESTONES M4 row and READER_MAP cost row now show cost ~1/112 and M4 5/5 (the first pass missed their exact old strings); CLAIMS_v2 C16/16.2b and CLOSING_REPORT_1215 section 10 already updated. check_status_numbers passes; next action M137 final consistency check",
   "m137_final_consistency_pass": "M137 final consistency check passed after M4 5/5: all four primary docs have zero unresolved file references, check_status_numbers verifies 19 numbers and cited files, unpushed = 0, and 86 unrelated dirty entries remain untouched. Scoreboard: apps 5/5 done, steps 20/20 done, vs_big_model 108/100/86 done, cost ~1/112 done, offline done => M4 5/5 complete.",
   "m138_final_m4_report": "Final M4 report results/paper/M4_ACHIEVED_1216.md written and linked from READER_MAP: 5/5 scoreboard, cost ~1/112 evidence M135 (170.0 ms) vs same-session 8B M134 (19,089 ms), BitBlt protocol correction, M133/M134 failed attempts preserved, and boundaries.",
-  "m200_real_gui_label_bug_and_strategy_pivot": "User said training cannot stop and the distance to the real goal is long. Pivoted back to real GUI: found a mixed rect schema in results/computer_use/m1d_train.json (146/1102 rows store [x1,y1,x2,y2] but old box_of read [x,y,w,h], displacing labels 452-766 px); fixed box_of to pick the encoding whose centre is closer to params (331/331 rect rows now <=26 px). But the preregistered 24-row QGIS overfit probe (20 epochs, tiles 3) still gets 0/24 self-check (median 1470 px) while loss is still falling (3.37 -> 0.306, not plateaued) and free generation drifts from the first loc token. Per M200 stop rule (<40%): stop the same recipe, do NOT add epochs. New strategy (STRATEGY_PIVOT_1216.md): treat M4 5/5 as a synthetic engineering baseline only; real GUI becomes the objective via active perception + environment feedback (UIA/QAction/OCR candidates -> small 10^8 candidate scorer on zoomed crops with negative candidates -> click/verify/retry), candidate-ranking/InfoNCE training instead of free-form loc-token generation, distillation from 2B/8B active-zoom teachers, frozen real GUI evaluation vs 8B 29.2%. Next M201 builds a candidate-crop ranking pilot on existing QGIS data and trains daily; training budget today 5.8/600 min used."
+  "m200_real_gui_label_bug_and_strategy_pivot": "User said training cannot stop and the distance to the real goal is long. Pivoted back to real GUI: found a mixed rect schema in results/computer_use/m1d_train.json (146/1102 rows store [x1,y1,x2,y2] but old box_of read [x,y,w,h], displacing labels 452-766 px); fixed box_of to pick the encoding whose centre is closer to params (331/331 rect rows now <=26 px). But the preregistered 24-row QGIS overfit probe (20 epochs, tiles 3) still gets 0/24 self-check (median 1470 px) while loss is still falling (3.37 -> 0.306, not plateaued) and free generation drifts from the first loc token. Per M200 stop rule (<40%): stop the same recipe, do NOT add epochs. New strategy (STRATEGY_PIVOT_1216.md): treat M4 5/5 as a synthetic engineering baseline only; real GUI becomes the objective via active perception + environment feedback (UIA/QAction/OCR candidates -> small 10^8 candidate scorer on zoomed crops with negative candidates -> click/verify/retry), candidate-ranking/InfoNCE training instead of free-form loc-token generation, distillation from 2B/8B active-zoom teachers, frozen real GUI evaluation vs 8B 29.2%. Next M201 builds a candidate-crop ranking pilot on existing QGIS data and trains daily; training budget today 5.8/600 min used.",
+  "m201_qgis_candidate_ranker_passed": "M201 real-GUI candidate-ranking pilot passed: on cand_manifest.json (74 QGIS rows, 68 recallable = 91.9% environment UIA/QAction candidate recall), a 54-feature listwise MLP ranker over text/role/geometry reaches 5-fold CV top-1 54.4%, top-3 80.9%, MRR 0.678 vs lexical2 baseline 22.1% / 44.1% / 0.329; every fold improves (64.3/50.0/66.7/33.3/62.5). Criterion was >=30% to proceed. Caveats: only 74 rows from one QGIS recording, metadata (UIA/QAction) candidates not raw pixels, no click/feedback loop yet, MLP ~7k params (signal pilot, not a 10^8 visual-language policy). Next M202 adds visual candidate crops + 10^8 scorer and an environment-feedback closed-loop QGIS evaluation against 8B 29.2% / 2B active-zoom 62.5%."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
