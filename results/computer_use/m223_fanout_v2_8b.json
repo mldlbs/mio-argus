@@ -1,0 +1,3986 @@
+{
+ "status": "ok",
+ "meta": {
+  "v2_demo": "D:\\work\\code\\nanoGPT\\artifacts\\computer_use_inloop\\fanout_v2\\20261217_004010\\demo.json",
+  "rows": 175,
+  "unique_images": 14,
+  "image_size": [
+   1536,
+   864
+  ],
+  "model": "Qwen3-VL-8B-Instruct-4bit (slow_arm_server.py, side=0)",
+  "criterion": "hit if predicted (x/1000*1536, y/1000*864) inside rect_1536",
+  "wall_limit_s": 1800,
+  "timed_out": false,
+  "env_ranker_reference": {
+   "m218_top1": 171,
+   "n": 175,
+   "rate": 0.9771
+  },
+  "note": "fanout_v2 preserves exact M217 175-row set; 1536x864 valid images; M221 invalid run not used"
+ },
+ "overall": {
+  "n": 175,
+  "expected_n": 175,
+  "hits": 51,
+  "hit_rate": 0.2914,
+  "parse_errors": 31,
+  "median_err_px": 91.8,
+  "median_latency_ms": 2557.5,
+  "total_seconds": 560.2
+ },
+ "by_role": {
+  "button": {
+   "n": 57,
+   "hits": 3,
+   "hit_rate": 0.0526
+  },
+  "checkbox": {
+   "n": 24,
+   "hits": 0,
+   "hit_rate": 0.0
+  },
+  "edit": {
+   "n": 3,
+   "hits": 1,
+   "hit_rate": 0.3333
+  },
+  "menu": {
+   "n": 13,
+   "hits": 3,
+   "hit_rate": 0.2308
+  },
+  "menuitem": {
+   "n": 78,
+   "hits": 44,
+   "hit_rate": 0.5641
+  }
+ },
+ "comparison": {
+  "env_ranker_hits": 171,
+  "env_ranker_rate": 0.9771,
+  "eight_b_hits": 51,
+  "eight_b_rate": 0.2914,
+  "env_minus_8b": 0.6857,
+  "env_beats_8b": true,
+  "per_row_agreement": {
+   "both": 51,
+   "env_only": 120,
+   "neither": 4
+  }
+ },
+ "per_row": [
+  {
+   "id": "menubar:0",
+   "instruction": "Click the 'Project' menu",
+   "role": "menu",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    3.6,
+    13.8,
+    32.4,
+    27.0
+   ],
+   "8b": {
+    "px": 7.7,
+    "py": 15.6,
+    "hit": true,
+    "err_px": 11.4,
+    "latency_ms": 3408.1
+   }
+  },
+  {
+   "id": "menubar:1",
+   "instruction": "Click the 'Edit' menu",
+   "role": "menu",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    36.0,
+    13.8,
+    54.0,
+    27.0
+   ],
+   "8b": {
+    "px": 32.3,
+    "py": 15.6,
+    "hit": false,
+    "err_px": 13.6,
+    "latency_ms": 2444.2
+   }
+  },
+  {
+   "id": "menubar:2",
+   "instruction": "Click the 'View' menu",
+   "role": "menu",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    57.6,
+    13.8,
+    78.6,
+    27.0
+   ],
+   "8b": {
+    "px": 47.6,
+    "py": 18.1,
+    "hit": false,
+    "err_px": 20.6,
+    "latency_ms": 2479.8
+   }
+  },
+  {
+   "id": "menubar:3",
+   "instruction": "Click the 'Layer' menu",
+   "role": "menu",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    82.2,
+    13.8,
+    105.6,
+    27.0
+   ],
+   "8b": {
+    "px": 73.7,
+    "py": 15.6,
+    "hit": false,
+    "err_px": 20.7,
+    "latency_ms": 2937.1
+   }
+  },
+  {
+   "id": "menubar:4",
+   "instruction": "Click the 'Settings' menu",
+   "role": "menu",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    109.2,
+    13.8,
+    141.6,
+    27.0
+   ],
+   "8b": {
+    "px": 109.1,
+    "py": 18.1,
+    "hit": false,
+    "err_px": 16.5,
+    "latency_ms": 2461.4
+   }
+  },
+  {
+   "id": "menubar:5",
+   "instruction": "Click the 'Plugins' menu",
+   "role": "menu",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    145.2,
+    13.8,
+    174.6,
+    27.0
+   ],
+   "8b": {
+    "px": 144.4,
+    "py": 18.1,
+    "hit": false,
+    "err_px": 15.7,
+    "latency_ms": 2446.8
+   }
+  },
+  {
+   "id": "menubar:6",
+   "instruction": "Click the 'Vector' menu",
+   "role": "menu",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    178.2,
+    13.8,
+    205.8,
+    27.0
+   ],
+   "8b": {
+    "px": 175.1,
+    "py": 18.1,
+    "hit": false,
+    "err_px": 17.0,
+    "latency_ms": 2528.2
+   }
+  },
+  {
+   "id": "menubar:7",
+   "instruction": "Click the 'Raster' menu",
+   "role": "menu",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    209.4,
+    13.8,
+    236.4,
+    27.0
+   ],
+   "8b": {
+    "px": 187.4,
+    "py": 18.1,
+    "hit": false,
+    "err_px": 35.6,
+    "latency_ms": 2512.7
+   }
+  },
+  {
+   "id": "menubar:8",
+   "instruction": "Click the 'Database' menu",
+   "role": "menu",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    240.0,
+    13.8,
+    277.8,
+    27.0
+   ],
+   "8b": {
+    "px": 227.3,
+    "py": 18.1,
+    "hit": false,
+    "err_px": 31.7,
+    "latency_ms": 2539.2
+   }
+  },
+  {
+   "id": "menubar:9",
+   "instruction": "Click the 'Web' menu",
+   "role": "menu",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    281.4,
+    13.8,
+    302.4,
+    27.0
+   ],
+   "8b": {
+    "px": 294.9,
+    "py": 18.1,
+    "hit": true,
+    "err_px": 3.8,
+    "latency_ms": 2521.9
+   }
+  },
+  {
+   "id": "menubar:10",
+   "instruction": "Click the 'Mesh' menu",
+   "role": "menu",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    306.0,
+    13.8,
+    330.0,
+    27.0
+   ],
+   "8b": {
+    "px": 319.5,
+    "py": 19.0,
+    "hit": true,
+    "err_px": 2.0,
+    "latency_ms": 2555.4
+   }
+  },
+  {
+   "id": "menubar:11",
+   "instruction": "Click the 'Processing' menu",
+   "role": "menu",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    333.6,
+    13.8,
+    376.2,
+    27.0
+   ],
+   "8b": {
+    "px": 387.1,
+    "py": 30.2,
+    "hit": false,
+    "err_px": 33.6,
+    "latency_ms": 2500.3
+   }
+  },
+  {
+   "id": "menubar:12",
+   "instruction": "Click the 'Help' menu",
+   "role": "menu",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    379.8,
+    13.8,
+    400.8,
+    27.0
+   ],
+   "8b": {
+    "px": 1536.0,
+    "py": 15.6,
+    "hit": false,
+    "err_px": 1145.7,
+    "latency_ms": 2597.4
+   }
+  },
+  {
+   "id": "main_controls:0",
+   "instruction": "Click the 'EPSG:4326' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    1459.8,
+    820.2,
+    1516.2,
+    834.0
+   ],
+   "8b": {
+    "px": 1379.3,
+    "py": 821.7,
+    "hit": false,
+    "err_px": 108.8,
+    "latency_ms": 4756.7
+   }
+  },
+  {
+   "id": "main_controls:1",
+   "instruction": "Click the 'New' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    7.8,
+    29.4,
+    27.0,
+    48.0
+   ],
+   "8b": {
+    "px": 26.1,
+    "py": 37.2,
+    "hit": true,
+    "err_px": 8.8,
+    "latency_ms": 2453.6
+   }
+  },
+  {
+   "id": "main_controls:2",
+   "instruction": "Click the 'Open…' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    27.6,
+    29.4,
+    46.8,
+    48.0
+   ],
+   "8b": {
+    "px": 36.9,
+    "py": 36.3,
+    "hit": true,
+    "err_px": 2.4,
+    "latency_ms": 2453.8
+   }
+  },
+  {
+   "id": "main_controls:3",
+   "instruction": "Click the 'Save' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    47.4,
+    29.4,
+    66.6,
+    48.0
+   ],
+   "8b": {
+    "px": 36.9,
+    "py": 37.2,
+    "hit": false,
+    "err_px": 20.2,
+    "latency_ms": 2540.8
+   }
+  },
+  {
+   "id": "main_controls:4",
+   "instruction": "Click the 'New Print Layout…' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    67.2,
+    29.4,
+    86.4,
+    48.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The 'New Print Layout…' button is located in the toolbar at the top of the appli",
+    "latency_ms": 4850.7
+   }
+  },
+  {
+   "id": "main_controls:5",
+   "instruction": "Click the 'Layout Manager…' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    87.0,
+    29.4,
+    106.2,
+    48.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The 'Layout Manager…' button is located in the top toolbar, near the left side. ",
+    "latency_ms": 4826.2
+   }
+  },
+  {
+   "id": "main_controls:6",
+   "instruction": "Click the 'Style Manager…' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    106.8,
+    29.4,
+    126.0,
+    48.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The 'Style Manager…' button is located in the toolbar at the top of the applicat",
+    "latency_ms": 4884.3
+   }
+  },
+  {
+   "id": "main_controls:7",
+   "instruction": "Click the 'Current Edits' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    156.0,
+    52.8,
+    175.2,
+    71.4
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The \"Current Edits\" button is not visible in the provided screenshot. The interf",
+    "latency_ms": 4811.8
+   }
+  },
+  {
+   "id": "main_controls:8",
+   "instruction": "Click the 'Save Layer Edits' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    195.6,
+    52.8,
+    214.8,
+    71.4
+   ],
+   "8b": {
+    "px": 49.2,
+    "py": 469.2,
+    "hit": false,
+    "err_px": 435.9,
+    "latency_ms": 2931.2
+   }
+  },
+  {
+   "id": "main_controls:9",
+   "instruction": "Click the 'Modify Attributes of Selected Features' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    289.2,
+    52.8,
+    308.4,
+    71.4
+   ],
+   "8b": {
+    "px": 43.0,
+    "py": 468.3,
+    "hit": false,
+    "err_px": 480.0,
+    "latency_ms": 2509.8
+   }
+  },
+  {
+   "id": "main_controls:10",
+   "instruction": "Click the 'Delete Selected' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    309.0,
+    52.8,
+    328.2,
+    71.4
+   ],
+   "8b": {
+    "px": 153.6,
+    "py": 43.2,
+    "hit": false,
+    "err_px": 166.1,
+    "latency_ms": 4816.2
+   }
+  },
+  {
+   "id": "main_controls:11",
+   "instruction": "Click the 'Cut Features' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    328.8,
+    52.8,
+    348.0,
+    71.4
+   ],
+   "8b": {
+    "px": 43.0,
+    "py": 468.3,
+    "hit": false,
+    "err_px": 502.2,
+    "latency_ms": 2516.1
+   }
+  },
+  {
+   "id": "main_controls:12",
+   "instruction": "Click the 'Copy Features' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    348.6,
+    52.8,
+    367.8,
+    71.4
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The 'Copy Features' button is located in the toolbar at the top of the applicati",
+    "latency_ms": 4938.6
+   }
+  },
+  {
+   "id": "main_controls:13",
+   "instruction": "Click the 'Paste Features' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    368.4,
+    52.8,
+    387.6,
+    71.4
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The 'Paste Features' button is located in the toolbar at the top of the applicat",
+    "latency_ms": 4901.7
+   }
+  },
+  {
+   "id": "main_controls:14",
+   "instruction": "Click the 'Undo' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    388.2,
+    52.8,
+    407.4,
+    71.4
+   ],
+   "8b": {
+    "px": 411.6,
+    "py": 38.0,
+    "hit": false,
+    "err_px": 27.8,
+    "latency_ms": 2524.2
+   }
+  },
+  {
+   "id": "main_controls:15",
+   "instruction": "Click the 'Redo' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    408.0,
+    52.8,
+    427.2,
+    71.4
+   ],
+   "8b": {
+    "px": 433.2,
+    "py": 44.9,
+    "hit": false,
+    "err_px": 23.2,
+    "latency_ms": 2536.8
+   }
+  },
+  {
+   "id": "main_controls:16",
+   "instruction": "Click the 'Digitize with Segment' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    215.4,
+    52.8,
+    241.8,
+    71.4
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The 'Digitize with Segment' button is located in the toolbar at the top of the a",
+    "latency_ms": 4839.7
+   }
+  },
+  {
+   "id": "main_controls:17",
+   "instruction": "Click the 'Pan Map to Selection' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    156.0,
+    29.4,
+    175.2,
+    48.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The 'Pan Map to Selection' button is typically represented by a hand icon in GIS",
+    "latency_ms": 4882.2
+   }
+  },
+  {
+   "id": "main_controls:18",
+   "instruction": "Click the 'Zoom Full' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    215.4,
+    29.4,
+    234.6,
+    48.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The 'Zoom Full' button is typically represented by a magnifying glass icon with ",
+    "latency_ms": 4870.2
+   }
+  },
+  {
+   "id": "main_controls:19",
+   "instruction": "Click the 'Zoom to Selection' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    235.2,
+    29.4,
+    254.4,
+    48.0
+   ],
+   "8b": {
+    "px": 460.8,
+    "py": 60.5,
+    "hit": false,
+    "err_px": 217.1,
+    "latency_ms": 2540.4
+   }
+  },
+  {
+   "id": "main_controls:20",
+   "instruction": "Click the 'Zoom to Layer(s)' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    255.0,
+    29.4,
+    274.2,
+    48.0
+   ],
+   "8b": {
+    "px": 43.0,
+    "py": 468.3,
+    "hit": false,
+    "err_px": 483.4,
+    "latency_ms": 2544.0
+   }
+  },
+  {
+   "id": "main_controls:21",
+   "instruction": "Click the 'Zoom to Native Resolution (100%)' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    274.8,
+    29.4,
+    294.0,
+    48.0
+   ],
+   "8b": {
+    "px": 1270.3,
+    "py": 821.7,
+    "hit": false,
+    "err_px": 1259.0,
+    "latency_ms": 2992.8
+   }
+  },
+  {
+   "id": "main_controls:22",
+   "instruction": "Click the 'Zoom Last' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    294.6,
+    29.4,
+    313.8,
+    48.0
+   ],
+   "8b": {
+    "px": 460.8,
+    "py": 59.6,
+    "hit": false,
+    "err_px": 158.0,
+    "latency_ms": 2547.4
+   }
+  },
+  {
+   "id": "main_controls:23",
+   "instruction": "Click the 'Zoom Next' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    314.4,
+    29.4,
+    333.6,
+    48.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The 'Zoom Next' button is typically represented by a magnifying glass icon with ",
+    "latency_ms": 4991.3
+   }
+  },
+  {
+   "id": "main_controls:24",
+   "instruction": "Click the 'New Map View' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    334.2,
+    29.4,
+    353.4,
+    48.0
+   ],
+   "8b": {
+    "px": 76.8,
+    "py": 468.3,
+    "hit": false,
+    "err_px": 505.8,
+    "latency_ms": 2547.7
+   }
+  },
+  {
+   "id": "main_controls:25",
+   "instruction": "Click the 'New 3D Map View' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    354.0,
+    29.4,
+    373.2,
+    48.0
+   ],
+   "8b": {
+    "px": 678.9,
+    "py": 63.9,
+    "hit": false,
+    "err_px": 316.3,
+    "latency_ms": 2951.6
+   }
+  },
+  {
+   "id": "main_controls:26",
+   "instruction": "Click the 'New Spatial Bookmark…' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    373.8,
+    29.4,
+    393.0,
+    48.0
+   ],
+   "8b": {
+    "px": 30.7,
+    "py": 116.6,
+    "hit": false,
+    "err_px": 361.2,
+    "latency_ms": 2548.3
+   }
+  },
+  {
+   "id": "main_controls:27",
+   "instruction": "Click the 'Show Spatial Bookmarks' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    393.6,
+    29.4,
+    412.8,
+    48.0
+   ],
+   "8b": {
+    "px": 43.0,
+    "py": 116.6,
+    "hit": false,
+    "err_px": 368.5,
+    "latency_ms": 2536.3
+   }
+  },
+  {
+   "id": "main_controls:28",
+   "instruction": "Click the 'Refresh' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    433.2,
+    29.4,
+    452.4,
+    48.0
+   ],
+   "8b": {
+    "px": 434.7,
+    "py": 38.0,
+    "hit": true,
+    "err_px": 8.1,
+    "latency_ms": 2511.0
+   }
+  },
+  {
+   "id": "main_controls:29",
+   "instruction": "Click the 'Open Field Calculator…' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    600.0,
+    29.4,
+    619.2,
+    48.0
+   ],
+   "8b": {
+    "px": 525.3,
+    "py": 37.2,
+    "hit": false,
+    "err_px": 84.3,
+    "latency_ms": 2525.5
+   }
+  },
+  {
+   "id": "main_controls:30",
+   "instruction": "Click the 'Feature Action' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    733.2,
+    29.4,
+    759.6,
+    48.0
+   ],
+   "8b": {
+    "px": 50.7,
+    "py": 469.2,
+    "hit": false,
+    "err_px": 818.1,
+    "latency_ms": 2936.2
+   }
+  },
+  {
+   "id": "main_controls:31",
+   "instruction": "Click the 'Open Attribute Table' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    659.4,
+    29.4,
+    685.8,
+    48.0
+   ],
+   "8b": {
+    "px": 479.2,
+    "py": 62.2,
+    "hit": false,
+    "err_px": 194.8,
+    "latency_ms": 2557.5
+   }
+  },
+  {
+   "id": "main_controls:32",
+   "instruction": "Click the 'Help Contents' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    692.4,
+    52.8,
+    711.6,
+    71.4
+   ],
+   "8b": {
+    "px": 153.6,
+    "py": 86.4,
+    "hit": false,
+    "err_px": 548.9,
+    "latency_ms": 2580.5
+   }
+  },
+  {
+   "id": "main_controls:33",
+   "instruction": "Click the 'Labeling' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    437.4,
+    52.8,
+    456.6,
+    71.4
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The 'Labeling' button is located in the toolbar at the top of the application wi",
+    "latency_ms": 4885.8
+   }
+  },
+  {
+   "id": "main_controls:34",
+   "instruction": "Click the 'Diagram Options' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    457.2,
+    52.8,
+    476.4,
+    71.4
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There is no \"Diagram Options\" button visible in the provided screenshot of the Q",
+    "latency_ms": 4898.9
+   }
+  },
+  {
+   "id": "main_controls:35",
+   "instruction": "Click the 'MetaSearch' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    633.6,
+    52.8,
+    652.8,
+    71.4
+   ],
+   "8b": {
+    "px": 442.4,
+    "py": 38.0,
+    "hit": false,
+    "err_px": 202.3,
+    "latency_ms": 2549.5
+   }
+  },
+  {
+   "id": "main_controls:36",
+   "instruction": "Click the 'Data Source Manager' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    7.8,
+    52.8,
+    27.0,
+    71.4
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The 'Data Source Manager' button is located in the toolbar at the top of the app",
+    "latency_ms": 4888.1
+   }
+  },
+  {
+   "id": "main_controls:37",
+   "instruction": "Click the 'New GeoPackage Layer…' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    27.6,
+    52.8,
+    46.8,
+    71.4
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 468.3,
+    "hit": false,
+    "err_px": 406.8,
+    "latency_ms": 2537.6
+   }
+  },
+  {
+   "id": "main_controls:38",
+   "instruction": "Click the 'New Shapefile Layer…' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    47.4,
+    52.8,
+    66.6,
+    71.4
+   ],
+   "8b": {
+    "px": 43.0,
+    "py": 468.3,
+    "hit": false,
+    "err_px": 406.4,
+    "latency_ms": 2533.3
+   }
+  },
+  {
+   "id": "main_controls:39",
+   "instruction": "Click the 'New SpatiaLite Layer…' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    67.2,
+    52.8,
+    86.4,
+    71.4
+   ],
+   "8b": {
+    "px": 33.8,
+    "py": 468.3,
+    "hit": false,
+    "err_px": 408.5,
+    "latency_ms": 2527.5
+   }
+  },
+  {
+   "id": "main_controls:40",
+   "instruction": "Click the 'New Temporary Scratch Layer…' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    87.0,
+    52.8,
+    106.2,
+    71.4
+   ],
+   "8b": {
+    "px": 33.8,
+    "py": 468.3,
+    "hit": false,
+    "err_px": 411.0,
+    "latency_ms": 2534.3
+   }
+  },
+  {
+   "id": "main_controls:41",
+   "instruction": "Click the 'New Mesh Layer…' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    106.8,
+    52.8,
+    126.0,
+    71.4
+   ],
+   "8b": {
+    "px": 473.1,
+    "py": 38.0,
+    "hit": false,
+    "err_px": 357.5,
+    "latency_ms": 2516.3
+   }
+  },
+  {
+   "id": "main_controls:42",
+   "instruction": "Click the 'New Virtual Layer…' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    126.6,
+    52.8,
+    145.8,
+    71.4
+   ],
+   "8b": {
+    "px": 457.7,
+    "py": 46.7,
+    "hit": false,
+    "err_px": 321.9,
+    "latency_ms": 2525.5
+   }
+  },
+  {
+   "id": "main_controls:43",
+   "instruction": "Click the 'Select Features by Expression…' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    489.6,
+    29.4,
+    516.0,
+    48.0
+   ],
+   "8b": {
+    "px": 517.6,
+    "py": 36.3,
+    "hit": false,
+    "err_px": 15.0,
+    "latency_ms": 2566.6
+   }
+  },
+  {
+   "id": "main_controls:44",
+   "instruction": "Click the 'Deselect Features from All Layers' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    516.6,
+    29.4,
+    543.0,
+    48.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The 'Deselect Features from All Layers' button is typically found in the toolbar",
+    "latency_ms": 4960.7
+   }
+  },
+  {
+   "id": "main_controls:45",
+   "instruction": "Click the 'Select by location' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    543.6,
+    29.4,
+    570.0,
+    48.0
+   ],
+   "8b": {
+    "px": 43.0,
+    "py": 468.3,
+    "hit": false,
+    "err_px": 669.7,
+    "latency_ms": 2554.1
+   }
+  },
+  {
+   "id": "main_controls:46",
+   "instruction": "Click the 'Add Group' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    17.4,
+    462.0,
+    31.8,
+    475.8
+   ],
+   "8b": {
+    "px": 165.9,
+    "py": 452.7,
+    "hit": false,
+    "err_px": 142.2,
+    "latency_ms": 2565.0
+   }
+  },
+  {
+   "id": "main_controls:47",
+   "instruction": "Click the 'Expand All' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    84.6,
+    462.0,
+    99.0,
+    475.8
+   ],
+   "8b": {
+    "px": 167.4,
+    "py": 452.7,
+    "hit": false,
+    "err_px": 77.3,
+    "latency_ms": 2601.8
+   }
+  },
+  {
+   "id": "main_controls:48",
+   "instruction": "Click the 'Collapse All' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    99.6,
+    462.0,
+    114.0,
+    475.8
+   ],
+   "8b": {
+    "px": 167.4,
+    "py": 452.7,
+    "hit": false,
+    "err_px": 62.7,
+    "latency_ms": 2601.6
+   }
+  },
+  {
+   "id": "main_controls:49",
+   "instruction": "Click the 'Remove Layer/Group' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    114.6,
+    462.0,
+    129.0,
+    475.8
+   ],
+   "8b": {
+    "px": 21.5,
+    "py": 468.3,
+    "hit": false,
+    "err_px": 100.3,
+    "latency_ms": 2515.6
+   }
+  },
+  {
+   "id": "main_controls:50",
+   "instruction": "Click the '关闭' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    168.0,
+    449.4,
+    175.8,
+    458.4
+   ],
+   "8b": {
+    "px": 1514.5,
+    "py": 4.3,
+    "hit": false,
+    "err_px": 1415.9,
+    "latency_ms": 2475.7
+   }
+  },
+  {
+   "id": "main_controls:51",
+   "instruction": "Click the '悬浮' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    159.6,
+    449.4,
+    167.4,
+    458.4
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There is no button labeled \"悬浮\" (which means \"float\" or \"hover\" in Chinese) visi",
+    "latency_ms": 4903.6
+   }
+  },
+  {
+   "id": "main_controls:52",
+   "instruction": "Click the 'Add Layers' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    2.4,
+    87.6,
+    16.8,
+    101.4
+   ],
+   "8b": {
+    "px": 21.5,
+    "py": 468.3,
+    "hit": false,
+    "err_px": 374.0,
+    "latency_ms": 2529.1
+   }
+  },
+  {
+   "id": "main_controls:53",
+   "instruction": "Click the 'Refresh' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    17.4,
+    87.6,
+    31.8,
+    101.4
+   ],
+   "8b": {
+    "px": 434.7,
+    "py": 38.0,
+    "hit": false,
+    "err_px": 414.0,
+    "latency_ms": 2544.3
+   }
+  },
+  {
+   "id": "main_controls:54",
+   "instruction": "Click the 'Collapse All' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    47.4,
+    87.6,
+    61.8,
+    101.4
+   ],
+   "8b": {
+    "px": 167.4,
+    "py": 452.7,
+    "hit": false,
+    "err_px": 375.6,
+    "latency_ms": 2610.5
+   }
+  },
+  {
+   "id": "main_controls:55",
+   "instruction": "Click the '关闭' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    168.0,
+    75.0,
+    175.8,
+    84.0
+   ],
+   "8b": {
+    "px": 1514.5,
+    "py": 4.3,
+    "hit": false,
+    "err_px": 1344.7,
+    "latency_ms": 2503.4
+   }
+  },
+  {
+   "id": "main_controls:56",
+   "instruction": "Click the '悬浮' button",
+   "role": "button",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    159.6,
+    75.0,
+    167.4,
+    84.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There is no button labeled \"悬浮\" (which means \"float\" or \"hover\" in Chinese) visi",
+    "latency_ms": 4835.8
+   }
+  },
+  {
+   "id": "main_controls:57",
+   "instruction": "Click the 'Render' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    1419.6,
+    822.6,
+    1454.4,
+    831.6
+   ],
+   "8b": {
+    "px": 1379.3,
+    "py": 821.7,
+    "hit": false,
+    "err_px": 57.9,
+    "latency_ms": 2591.7
+   }
+  },
+  {
+   "id": "main_controls:58",
+   "instruction": "Click the 'Toggle Editing' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    175.8,
+    52.8,
+    195.0,
+    71.4
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There is no \"Toggle Editing\" checkbox visible in the provided screenshot of the ",
+    "latency_ms": 4853.2
+   }
+  },
+  {
+   "id": "main_controls:59",
+   "instruction": "Click the 'Add Feature' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    242.4,
+    52.8,
+    261.6,
+    71.4
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There is no \"Add Feature\" checkbox visible in the provided screenshot of the QGI",
+    "latency_ms": 4916.4
+   }
+  },
+  {
+   "id": "main_controls:60",
+   "instruction": "Click the 'Vertex Tool (Current Layer)' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    262.2,
+    52.8,
+    288.6,
+    71.4
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 468.3,
+    "hit": false,
+    "err_px": 482.3,
+    "latency_ms": 2514.0
+   }
+  },
+  {
+   "id": "main_controls:61",
+   "instruction": "Click the 'Pan Map' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    136.2,
+    29.4,
+    155.4,
+    48.0
+   ],
+   "8b": {
+    "px": 1121.3,
+    "py": 825.1,
+    "hit": false,
+    "err_px": 1253.0,
+    "latency_ms": 4847.4
+   }
+  },
+  {
+   "id": "main_controls:62",
+   "instruction": "Click the 'Zoom In' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    175.8,
+    29.4,
+    195.0,
+    48.0
+   ],
+   "8b": {
+    "px": 1228.8,
+    "py": 821.7,
+    "hit": false,
+    "err_px": 1304.5,
+    "latency_ms": 2607.0
+   }
+  },
+  {
+   "id": "main_controls:63",
+   "instruction": "Click the 'Zoom Out' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    195.6,
+    29.4,
+    214.8,
+    48.0
+   ],
+   "8b": {
+    "px": 1305.6,
+    "py": 820.8,
+    "hit": false,
+    "err_px": 1350.0,
+    "latency_ms": 4921.7
+   }
+  },
+  {
+   "id": "main_controls:64",
+   "instruction": "Click the 'Temporal Controller' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    413.4,
+    29.4,
+    432.6,
+    48.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The image shows the QGIS desktop application interface. There is no visible \"Tem",
+    "latency_ms": 4929.4
+   }
+  },
+  {
+   "id": "main_controls:65",
+   "instruction": "Click the 'Identify Features' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    580.2,
+    29.4,
+    599.4,
+    48.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The \"Identify Features\" checkbox is not visible in the provided screenshot. The ",
+    "latency_ms": 4933.6
+   }
+  },
+  {
+   "id": "main_controls:66",
+   "instruction": "Click the 'Statistical Summary' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    639.6,
+    29.4,
+    658.8,
+    48.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There is no \"Statistical Summary\" checkbox visible in the provided screenshot of",
+    "latency_ms": 4866.1
+   }
+  },
+  {
+   "id": "main_controls:67",
+   "instruction": "Click the 'Show Map Tips' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    713.4,
+    29.4,
+    732.6,
+    48.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There is no \"Show Map Tips\" checkbox visible in the provided screenshot of the Q",
+    "latency_ms": 4868.8
+   }
+  },
+  {
+   "id": "main_controls:68",
+   "instruction": "Click the 'Measure Line' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    686.4,
+    29.4,
+    712.8,
+    48.0
+   ],
+   "8b": {
+    "px": 33.8,
+    "py": 468.3,
+    "hit": false,
+    "err_px": 792.4,
+    "latency_ms": 2533.5
+   }
+  },
+  {
+   "id": "main_controls:69",
+   "instruction": "Click the 'Toolbox' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    619.8,
+    29.4,
+    639.0,
+    48.0
+   ],
+   "8b": {
+    "px": 167.4,
+    "py": 452.7,
+    "hit": false,
+    "err_px": 620.4,
+    "latency_ms": 2579.3
+   }
+  },
+  {
+   "id": "main_controls:70",
+   "instruction": "Click the 'Python Console' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    663.0,
+    52.8,
+    682.2,
+    71.4
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The image shows the QGIS desktop application interface. There is no visible \"Pyt",
+    "latency_ms": 4876.2
+   }
+  },
+  {
+   "id": "main_controls:71",
+   "instruction": "Click the 'Show Unplaced Labels' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    501.0,
+    52.8,
+    520.2,
+    71.4
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There is no \"Show Unplaced Labels\" checkbox visible in the provided screenshot o",
+    "latency_ms": 4834.2
+   }
+  },
+  {
+   "id": "main_controls:72",
+   "instruction": "Click the 'Pin/Unpin Labels and Diagrams' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    525.0,
+    52.8,
+    544.2,
+    71.4
+   ],
+   "8b": {
+    "px": 167.4,
+    "py": 452.7,
+    "hit": false,
+    "err_px": 536.1,
+    "latency_ms": 2598.9
+   }
+  },
+  {
+   "id": "main_controls:73",
+   "instruction": "Click the 'Show/Hide Labels and Diagrams' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    544.8,
+    52.8,
+    564.0,
+    71.4
+   ],
+   "8b": {
+    "px": 164.4,
+    "py": 452.7,
+    "hit": false,
+    "err_px": 552.0,
+    "latency_ms": 2688.0
+   }
+  },
+  {
+   "id": "main_controls:74",
+   "instruction": "Click the 'Move Label, Diagram or Callout' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    564.6,
+    52.8,
+    583.8,
+    71.4
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There is no \"Move Label, Diagram or Callout\" checkbox visible in the provided sc",
+    "latency_ms": 4928.7
+   }
+  },
+  {
+   "id": "main_controls:75",
+   "instruction": "Click the 'Rotate Label' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    584.4,
+    52.8,
+    603.6,
+    71.4
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The instruction is to click the 'Rotate Label' checkbox. However, after examinin",
+    "latency_ms": 4861.9
+   }
+  },
+  {
+   "id": "main_controls:76",
+   "instruction": "Click the 'Change Label' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    604.2,
+    52.8,
+    623.4,
+    71.4
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There is no \"Change Label\" checkbox visible in the provided screenshot of the QG",
+    "latency_ms": 4916.9
+   }
+  },
+  {
+   "id": "main_controls:77",
+   "instruction": "Click the 'Select Feature(s)' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    462.6,
+    29.4,
+    489.0,
+    48.0
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There is no \"Select Feature(s)\" checkbox visible in the provided screenshot. The",
+    "latency_ms": 4943.5
+   }
+  },
+  {
+   "id": "main_controls:78",
+   "instruction": "Click the 'Layer Styling' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    2.4,
+    462.0,
+    16.8,
+    475.8
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There is no \"Layer Styling\" checkbox visible in the provided screenshot. The int",
+    "latency_ms": 4932.1
+   }
+  },
+  {
+   "id": "main_controls:79",
+   "instruction": "Click the 'Filter Browser' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    32.4,
+    87.6,
+    46.8,
+    101.4
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 453.6,
+    "hit": false,
+    "err_px": 359.9,
+    "latency_ms": 2535.2
+   }
+  },
+  {
+   "id": "main_controls:80",
+   "instruction": "Click the 'Show Properties' checkbox",
+   "role": "checkbox",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    62.4,
+    87.6,
+    76.8,
+    101.4
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "There is no \"Show Properties\" checkbox visible in the provided screenshot of the",
+    "latency_ms": 4855.5
+   }
+  },
+  {
+   "id": "main_controls:81",
+   "instruction": "Click the '1:29854292' edit",
+   "role": "edit",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    1167.0,
+    821.4,
+    1203.0,
+    832.2
+   ],
+   "8b": {
+    "px": 1193.5,
+    "py": 822.5,
+    "hit": true,
+    "err_px": 9.5,
+    "latency_ms": 2626.5
+   }
+  },
+  {
+   "id": "main_controls:82",
+   "instruction": "Click the '100%' edit",
+   "role": "edit",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    1271.4,
+    822.0,
+    1312.8,
+    831.6
+   ],
+   "8b": {
+    "px": 1274.9,
+    "py": 821.7,
+    "hit": false,
+    "err_px": 18.0,
+    "latency_ms": 2621.4
+   }
+  },
+  {
+   "id": "main_controls:83",
+   "instruction": "Click the '0.0 °' edit",
+   "role": "edit",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    1364.4,
+    822.0,
+    1405.8,
+    831.6
+   ],
+   "8b": {
+    "px": 1370.1,
+    "py": 821.7,
+    "hit": false,
+    "err_px": 15.8,
+    "latency_ms": 2591.9
+   }
+  },
+  {
+   "id": "menu_00:0",
+   "instruction": "Click the 'New' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    3.6,
+    27.0,
+    187.8,
+    42.0
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 19.0,
+    "hit": false,
+    "err_px": 81.8,
+    "latency_ms": 2486.0
+   }
+  },
+  {
+   "id": "menu_00:1",
+   "instruction": "Click the 'New from Template' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    3.6,
+    42.0,
+    187.8,
+    57.0
+   ],
+   "8b": {
+    "px": 755.7,
+    "py": 485.6,
+    "hit": false,
+    "err_px": 791.1,
+    "latency_ms": 2641.3
+   }
+  },
+  {
+   "id": "menu_00:2",
+   "instruction": "Click the 'Open…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    3.6,
+    58.2,
+    187.8,
+    73.2
+   ],
+   "8b": {
+    "px": 26.1,
+    "py": 36.3,
+    "hit": false,
+    "err_px": 75.5,
+    "latency_ms": 2485.6
+   }
+  },
+  {
+   "id": "menu_00:3",
+   "instruction": "Click the 'Open From' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    3.6,
+    73.2,
+    187.8,
+    88.2
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 36.3,
+    "hit": false,
+    "err_px": 91.8,
+    "latency_ms": 2457.2
+   }
+  },
+  {
+   "id": "menu_00:4",
+   "instruction": "Click the 'Open Recent' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    3.6,
+    88.2,
+    187.8,
+    103.2
+   ],
+   "8b": {
+    "px": 26.1,
+    "py": 38.0,
+    "hit": false,
+    "err_px": 90.4,
+    "latency_ms": 2480.3
+   }
+  },
+  {
+   "id": "menu_00:5",
+   "instruction": "Click the 'Close' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    3.6,
+    104.4,
+    187.8,
+    119.4
+   ],
+   "8b": {
+    "px": null,
+    "py": null,
+    "hit": false,
+    "err_px": null,
+    "error": "no numbers",
+    "raw": "The 'Close' menuitem is not visible in the provided screenshot. The application ",
+    "latency_ms": 4749.9
+   }
+  },
+  {
+   "id": "menu_00:6",
+   "instruction": "Click the 'Save' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    3.6,
+    120.6,
+    187.8,
+    135.6
+   ],
+   "8b": {
+    "px": 26.1,
+    "py": 27.6,
+    "hit": false,
+    "err_px": 122.2,
+    "latency_ms": 2462.1
+   }
+  },
+  {
+   "id": "menu_00:7",
+   "instruction": "Click the 'Save As…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    3.6,
+    135.6,
+    187.8,
+    150.6
+   ],
+   "8b": {
+    "px": 26.1,
+    "py": 38.0,
+    "hit": false,
+    "err_px": 126.0,
+    "latency_ms": 2534.3
+   }
+  },
+  {
+   "id": "menu_00:8",
+   "instruction": "Click the 'Save To' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    3.6,
+    150.6,
+    187.8,
+    165.6
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 36.3,
+    "hit": false,
+    "err_px": 145.9,
+    "latency_ms": 2474.9
+   }
+  },
+  {
+   "id": "menu_00:9",
+   "instruction": "Click the 'Revert…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    3.6,
+    165.6,
+    187.8,
+    180.6
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 25.9,
+    "hit": false,
+    "err_px": 167.7,
+    "latency_ms": 2467.2
+   }
+  },
+  {
+   "id": "menu_00:10",
+   "instruction": "Click the 'Properties…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    3.6,
+    181.8,
+    187.8,
+    196.8
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 17.3,
+    "hit": false,
+    "err_px": 189.9,
+    "latency_ms": 2507.0
+   }
+  },
+  {
+   "id": "menu_00:11",
+   "instruction": "Click the 'Snapping Options…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    3.6,
+    196.8,
+    187.8,
+    211.8
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 38.0,
+    "hit": false,
+    "err_px": 184.7,
+    "latency_ms": 2498.1
+   }
+  },
+  {
+   "id": "menu_01:0",
+   "instruction": "Click the 'Undo' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    36.0,
+    27.0,
+    210.6,
+    42.0
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 8.6,
+    "hit": false,
+    "err_px": 111.0,
+    "latency_ms": 2530.5
+   }
+  },
+  {
+   "id": "menu_01:1",
+   "instruction": "Click the 'Redo' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    36.0,
+    42.0,
+    210.6,
+    57.0
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 50.1,
+    "hit": false,
+    "err_px": 107.9,
+    "latency_ms": 2508.3
+   }
+  },
+  {
+   "id": "menu_01:2",
+   "instruction": "Click the 'Cut Features' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    36.0,
+    58.2,
+    210.6,
+    73.2
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 127.9,
+    "hit": false,
+    "err_px": 124.6,
+    "latency_ms": 2548.5
+   }
+  },
+  {
+   "id": "menu_01:3",
+   "instruction": "Click the 'Copy Features' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    36.0,
+    73.2,
+    210.6,
+    88.2
+   ],
+   "8b": {
+    "px": 72.2,
+    "py": 92.4,
+    "hit": false,
+    "err_px": 52.4,
+    "latency_ms": 2535.0
+   }
+  },
+  {
+   "id": "menu_01:4",
+   "instruction": "Click the 'Paste Features' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    36.0,
+    88.2,
+    210.6,
+    103.2
+   ],
+   "8b": {
+    "px": 76.8,
+    "py": 95.0,
+    "hit": true,
+    "err_px": 46.5,
+    "latency_ms": 2554.6
+   }
+  },
+  {
+   "id": "menu_01:5",
+   "instruction": "Click the 'Paste Features As' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    36.0,
+    103.2,
+    210.6,
+    118.2
+   ],
+   "8b": {
+    "px": 89.1,
+    "py": 107.1,
+    "hit": true,
+    "err_px": 34.4,
+    "latency_ms": 2544.0
+   }
+  },
+  {
+   "id": "menu_01:6",
+   "instruction": "Click the 'Delete Selected' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    36.0,
+    118.2,
+    210.6,
+    133.2
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 122.7,
+    "hit": false,
+    "err_px": 108.0,
+    "latency_ms": 2530.5
+   }
+  },
+  {
+   "id": "menu_01:7",
+   "instruction": "Click the 'Select' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    36.0,
+    133.2,
+    210.6,
+    148.2
+   ],
+   "8b": {
+    "px": 58.4,
+    "py": 133.9,
+    "hit": true,
+    "err_px": 65.3,
+    "latency_ms": 2523.2
+   }
+  },
+  {
+   "id": "menu_01:8",
+   "instruction": "Click the 'Add Feature' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    36.0,
+    149.4,
+    210.6,
+    164.4
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 153.8,
+    "hit": false,
+    "err_px": 108.0,
+    "latency_ms": 2546.7
+   }
+  },
+  {
+   "id": "menu_01:9",
+   "instruction": "Click the 'Add Annotation' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    36.0,
+    164.4,
+    210.6,
+    179.4
+   ],
+   "8b": {
+    "px": 43.0,
+    "py": 165.9,
+    "hit": true,
+    "err_px": 80.5,
+    "latency_ms": 2532.1
+   }
+  },
+  {
+   "id": "menu_01:10",
+   "instruction": "Click the 'Edit Attributes' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    36.0,
+    180.6,
+    210.6,
+    195.6
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 159.8,
+    "hit": false,
+    "err_px": 111.6,
+    "latency_ms": 2519.2
+   }
+  },
+  {
+   "id": "menu_01:11",
+   "instruction": "Click the 'Edit Geometry' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    36.0,
+    195.6,
+    210.6,
+    210.6
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 200.4,
+    "hit": false,
+    "err_px": 108.0,
+    "latency_ms": 2540.8
+   }
+  },
+  {
+   "id": "menu_02:0",
+   "instruction": "Click the 'New Map View' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    57.6,
+    27.0,
+    286.8,
+    42.0
+   ],
+   "8b": {
+    "px": 76.8,
+    "py": 32.8,
+    "hit": true,
+    "err_px": 95.4,
+    "latency_ms": 2909.3
+   }
+  },
+  {
+   "id": "menu_02:1",
+   "instruction": "Click the '3D Map Views' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    57.6,
+    42.0,
+    286.8,
+    57.0
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 44.9,
+    "hit": false,
+    "err_px": 156.9,
+    "latency_ms": 2509.8
+   }
+  },
+  {
+   "id": "menu_02:2",
+   "instruction": "Click the 'Pan Map' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    57.6,
+    57.0,
+    286.8,
+    72.0
+   ],
+   "8b": {
+    "px": 79.9,
+    "py": 61.3,
+    "hit": true,
+    "err_px": 92.4,
+    "latency_ms": 4826.5
+   }
+  },
+  {
+   "id": "menu_02:3",
+   "instruction": "Click the 'Pan Map to Selection' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    57.6,
+    72.0,
+    286.8,
+    87.0
+   ],
+   "8b": {
+    "px": 153.6,
+    "py": 76.0,
+    "hit": true,
+    "err_px": 18.9,
+    "latency_ms": 3004.5
+   }
+  },
+  {
+   "id": "menu_02:4",
+   "instruction": "Click the 'Zoom In' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    57.6,
+    87.0,
+    286.8,
+    102.0
+   ],
+   "8b": {
+    "px": 76.8,
+    "py": 92.4,
+    "hit": true,
+    "err_px": 95.4,
+    "latency_ms": 2574.4
+   }
+  },
+  {
+   "id": "menu_02:5",
+   "instruction": "Click the 'Zoom Out' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    57.6,
+    102.0,
+    286.8,
+    117.0
+   ],
+   "8b": {
+    "px": 76.8,
+    "py": 108.0,
+    "hit": true,
+    "err_px": 95.4,
+    "latency_ms": 2541.9
+   }
+  },
+  {
+   "id": "menu_02:6",
+   "instruction": "Click the 'Data Filtering' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    57.6,
+    118.2,
+    286.8,
+    133.2
+   ],
+   "8b": {
+    "px": 72.2,
+    "py": 127.9,
+    "hit": true,
+    "err_px": 100.0,
+    "latency_ms": 2560.0
+   }
+  },
+  {
+   "id": "menu_02:7",
+   "instruction": "Click the 'Identify Features' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    57.6,
+    133.2,
+    286.8,
+    148.2
+   ],
+   "8b": {
+    "px": 67.6,
+    "py": 133.9,
+    "hit": true,
+    "err_px": 104.8,
+    "latency_ms": 2535.2
+   }
+  },
+  {
+   "id": "menu_02:8",
+   "instruction": "Click the 'Measure' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    57.6,
+    148.2,
+    286.8,
+    163.2
+   ],
+   "8b": {
+    "px": 89.1,
+    "py": 150.3,
+    "hit": true,
+    "err_px": 83.3,
+    "latency_ms": 2588.2
+   }
+  },
+  {
+   "id": "menu_02:9",
+   "instruction": "Click the 'Statistical Summary' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    57.6,
+    163.2,
+    286.8,
+    178.2
+   ],
+   "8b": {
+    "px": 67.6,
+    "py": 167.6,
+    "hit": true,
+    "err_px": 104.7,
+    "latency_ms": 2523.9
+   }
+  },
+  {
+   "id": "menu_02:10",
+   "instruction": "Click the 'Elevation Profile' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    57.6,
+    178.2,
+    286.8,
+    193.2
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 179.7,
+    "hit": false,
+    "err_px": 157.0,
+    "latency_ms": 2539.7
+   }
+  },
+  {
+   "id": "menu_02:11",
+   "instruction": "Click the 'Zoom Full' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    57.6,
+    194.4,
+    286.8,
+    209.4
+   ],
+   "8b": {
+    "px": 153.6,
+    "py": 198.7,
+    "hit": true,
+    "err_px": 18.9,
+    "latency_ms": 2593.4
+   }
+  },
+  {
+   "id": "menu_03:0",
+   "instruction": "Click the 'Data Source Manager' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    82.2,
+    27.0,
+    292.8,
+    42.0
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 44.9,
+    "hit": false,
+    "err_px": 172.5,
+    "latency_ms": 2907.6
+   }
+  },
+  {
+   "id": "menu_03:1",
+   "instruction": "Click the 'Create Layer' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    82.2,
+    42.0,
+    292.8,
+    57.0
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 93.3,
+    "hit": false,
+    "err_px": 177.6,
+    "latency_ms": 2575.8
+   }
+  },
+  {
+   "id": "menu_03:2",
+   "instruction": "Click the 'Add Layer' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    82.2,
+    57.0,
+    292.8,
+    72.0
+   ],
+   "8b": {
+    "px": 15.4,
+    "py": 93.3,
+    "hit": false,
+    "err_px": 174.5,
+    "latency_ms": 2562.9
+   }
+  },
+  {
+   "id": "menu_03:3",
+   "instruction": "Click the 'Embed Layers and Groups…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    82.2,
+    72.0,
+    292.8,
+    87.0
+   ],
+   "8b": {
+    "px": 18.4,
+    "py": 88.1,
+    "hit": false,
+    "err_px": 169.3,
+    "latency_ms": 2553.4
+   }
+  },
+  {
+   "id": "menu_03:4",
+   "instruction": "Click the 'Add from Layer Definition File…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    82.2,
+    87.0,
+    292.8,
+    102.0
+   ],
+   "8b": {
+    "px": 195.1,
+    "py": 89.9,
+    "hit": true,
+    "err_px": 8.9,
+    "latency_ms": 2609.8
+   }
+  },
+  {
+   "id": "menu_03:5",
+   "instruction": "Click the 'Georeferencer…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    82.2,
+    102.0,
+    292.8,
+    117.0
+   ],
+   "8b": {
+    "px": 92.2,
+    "py": 107.1,
+    "hit": true,
+    "err_px": 95.4,
+    "latency_ms": 2547.1
+   }
+  },
+  {
+   "id": "menu_03:6",
+   "instruction": "Click the 'Copy Style' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    82.2,
+    118.2,
+    292.8,
+    133.2
+   ],
+   "8b": {
+    "px": 104.4,
+    "py": 116.6,
+    "hit": false,
+    "err_px": 83.5,
+    "latency_ms": 2537.7
+   }
+  },
+  {
+   "id": "menu_03:7",
+   "instruction": "Click the 'Paste Style' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    82.2,
+    133.2,
+    292.8,
+    148.2
+   ],
+   "8b": {
+    "px": 164.4,
+    "py": 136.5,
+    "hit": true,
+    "err_px": 23.5,
+    "latency_ms": 2621.2
+   }
+  },
+  {
+   "id": "menu_03:8",
+   "instruction": "Click the 'Copy Layer' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    82.2,
+    149.4,
+    292.8,
+    164.4
+   ],
+   "8b": {
+    "px": 164.4,
+    "py": 151.2,
+    "hit": true,
+    "err_px": 23.8,
+    "latency_ms": 2690.2
+   }
+  },
+  {
+   "id": "menu_03:9",
+   "instruction": "Click the 'Paste Layer/Group' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    82.2,
+    164.4,
+    292.8,
+    179.4
+   ],
+   "8b": {
+    "px": 164.4,
+    "py": 168.5,
+    "hit": true,
+    "err_px": 23.4,
+    "latency_ms": 2607.2
+   }
+  },
+  {
+   "id": "menu_03:10",
+   "instruction": "Click the 'Open Attribute Table' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    82.2,
+    180.6,
+    292.8,
+    195.6
+   ],
+   "8b": {
+    "px": 104.4,
+    "py": 184.9,
+    "hit": true,
+    "err_px": 83.1,
+    "latency_ms": 2542.4
+   }
+  },
+  {
+   "id": "menu_03:11",
+   "instruction": "Click the 'Filter Attribute Table' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    82.2,
+    195.6,
+    292.8,
+    210.6
+   ],
+   "8b": {
+    "px": 164.4,
+    "py": 198.7,
+    "hit": true,
+    "err_px": 23.6,
+    "latency_ms": 2573.2
+   }
+  },
+  {
+   "id": "menu_04:0",
+   "instruction": "Click the 'User Profiles' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    109.2,
+    27.0,
+    255.6,
+    42.0
+   ],
+   "8b": {
+    "px": 119.8,
+    "py": 32.0,
+    "hit": true,
+    "err_px": 62.6,
+    "latency_ms": 2513.5
+   }
+  },
+  {
+   "id": "menu_04:1",
+   "instruction": "Click the 'Style Manager…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    109.2,
+    42.0,
+    255.6,
+    57.0
+   ],
+   "8b": {
+    "px": 153.6,
+    "py": 44.9,
+    "hit": true,
+    "err_px": 29.2,
+    "latency_ms": 2551.1
+   }
+  },
+  {
+   "id": "menu_04:2",
+   "instruction": "Click the 'Custom Projections…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    109.2,
+    57.0,
+    255.6,
+    72.0
+   ],
+   "8b": {
+    "px": 153.6,
+    "py": 75.2,
+    "hit": false,
+    "err_px": 30.7,
+    "latency_ms": 2526.7
+   }
+  },
+  {
+   "id": "menu_04:3",
+   "instruction": "Click the 'Keyboard Shortcuts…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    109.2,
+    73.2,
+    255.6,
+    88.2
+   ],
+   "8b": {
+    "px": 153.6,
+    "py": 88.1,
+    "hit": true,
+    "err_px": 29.7,
+    "latency_ms": 2591.5
+   }
+  },
+  {
+   "id": "menu_04:4",
+   "instruction": "Click the 'Interface Customization…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    109.2,
+    88.2,
+    255.6,
+    103.2
+   ],
+   "8b": {
+    "px": 153.6,
+    "py": 103.7,
+    "hit": false,
+    "err_px": 29.9,
+    "latency_ms": 2626.6
+   }
+  },
+  {
+   "id": "menu_04:5",
+   "instruction": "Click the 'Options…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    109.2,
+    104.4,
+    255.6,
+    119.4
+   ],
+   "8b": {
+    "px": 153.6,
+    "py": 109.7,
+    "hit": true,
+    "err_px": 28.9,
+    "latency_ms": 2609.8
+   }
+  },
+  {
+   "id": "menu_05:0",
+   "instruction": "Click the 'Manage and Install Plugins…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    145.2,
+    27.0,
+    339.6,
+    42.0
+   ],
+   "8b": {
+    "px": 18.4,
+    "py": 36.3,
+    "hit": false,
+    "err_px": 224.0,
+    "latency_ms": 2509.9
+   }
+  },
+  {
+   "id": "menu_05:1",
+   "instruction": "Click the 'Python Console' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    145.2,
+    43.2,
+    339.6,
+    58.2
+   ],
+   "8b": {
+    "px": 227.3,
+    "py": 49.2,
+    "hit": true,
+    "err_px": 15.1,
+    "latency_ms": 2529.9
+   }
+  },
+  {
+   "id": "menu_06:0",
+   "instruction": "Click the 'Analysis Tools' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    178.2,
+    27.0,
+    308.4,
+    42.0
+   ],
+   "8b": {
+    "px": 195.1,
+    "py": 32.0,
+    "hit": true,
+    "err_px": 48.3,
+    "latency_ms": 2602.4
+   }
+  },
+  {
+   "id": "menu_06:1",
+   "instruction": "Click the 'Geoprocessing Tools' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    178.2,
+    42.0,
+    308.4,
+    57.0
+   ],
+   "8b": {
+    "px": 227.3,
+    "py": 47.5,
+    "hit": true,
+    "err_px": 16.1,
+    "latency_ms": 2563.4
+   }
+  },
+  {
+   "id": "menu_06:2",
+   "instruction": "Click the 'Geometry Tools' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    178.2,
+    57.0,
+    308.4,
+    72.0
+   ],
+   "8b": {
+    "px": 212.0,
+    "py": 88.1,
+    "hit": false,
+    "err_px": 39.2,
+    "latency_ms": 2596.5
+   }
+  },
+  {
+   "id": "menu_06:3",
+   "instruction": "Click the 'Research Tools' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    178.2,
+    72.0,
+    308.4,
+    87.0
+   ],
+   "8b": {
+    "px": 20.0,
+    "py": 86.4,
+    "hit": false,
+    "err_px": 223.4,
+    "latency_ms": 2537.6
+   }
+  },
+  {
+   "id": "menu_06:4",
+   "instruction": "Click the 'Data Management Tools' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    178.2,
+    87.0,
+    308.4,
+    102.0
+   ],
+   "8b": {
+    "px": 212.0,
+    "py": 92.4,
+    "hit": true,
+    "err_px": 31.4,
+    "latency_ms": 2596.4
+   }
+  },
+  {
+   "id": "menu_07:0",
+   "instruction": "Click the 'Raster Calculator…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    209.4,
+    27.0,
+    333.0,
+    42.0
+   ],
+   "8b": {
+    "px": 227.3,
+    "py": 32.0,
+    "hit": true,
+    "err_px": 43.9,
+    "latency_ms": 2572.3
+   }
+  },
+  {
+   "id": "menu_07:1",
+   "instruction": "Click the 'Analysis' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    209.4,
+    42.0,
+    333.0,
+    57.0
+   ],
+   "8b": {
+    "px": 227.3,
+    "py": 50.1,
+    "hit": true,
+    "err_px": 43.9,
+    "latency_ms": 2536.7
+   }
+  },
+  {
+   "id": "menu_07:2",
+   "instruction": "Click the 'Projections' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    209.4,
+    57.0,
+    333.0,
+    72.0
+   ],
+   "8b": {
+    "px": 227.3,
+    "py": 70.8,
+    "hit": true,
+    "err_px": 44.3,
+    "latency_ms": 2529.5
+   }
+  },
+  {
+   "id": "menu_07:3",
+   "instruction": "Click the 'Miscellaneous' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    209.4,
+    72.0,
+    333.0,
+    87.0
+   ],
+   "8b": {
+    "px": 233.5,
+    "py": 88.1,
+    "hit": false,
+    "err_px": 38.7,
+    "latency_ms": 2645.3
+   }
+  },
+  {
+   "id": "menu_07:4",
+   "instruction": "Click the 'Extraction' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    209.4,
+    87.0,
+    333.0,
+    102.0
+   ],
+   "8b": {
+    "px": 242.7,
+    "py": 92.4,
+    "hit": true,
+    "err_px": 28.6,
+    "latency_ms": 2574.0
+   }
+  },
+  {
+   "id": "menu_07:5",
+   "instruction": "Click the 'Conversion' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    209.4,
+    102.0,
+    333.0,
+    117.0
+   ],
+   "8b": {
+    "px": 307.2,
+    "py": 103.7,
+    "hit": true,
+    "err_px": 36.5,
+    "latency_ms": 2616.7
+   }
+  },
+  {
+   "id": "menu_07:6",
+   "instruction": "Click the 'Align rasters…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    209.4,
+    117.0,
+    333.0,
+    132.0
+   ],
+   "8b": {
+    "px": 233.5,
+    "py": 123.6,
+    "hit": true,
+    "err_px": 37.7,
+    "latency_ms": 2644.4
+   }
+  },
+  {
+   "id": "menu_08:0",
+   "instruction": "Click the 'Query History…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    240.0,
+    27.0,
+    352.2,
+    42.0
+   ],
+   "8b": {
+    "px": 258.0,
+    "py": 37.2,
+    "hit": true,
+    "err_px": 38.1,
+    "latency_ms": 2536.0
+   }
+  },
+  {
+   "id": "menu_08:1",
+   "instruction": "Click the 'DB Manager…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    240.0,
+    42.0,
+    352.2,
+    57.0
+   ],
+   "8b": {
+    "px": 258.0,
+    "py": 56.2,
+    "hit": true,
+    "err_px": 38.6,
+    "latency_ms": 2531.6
+   }
+  },
+  {
+   "id": "menu_09:0",
+   "instruction": "Click the 'MetaSearch' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    281.4,
+    27.0,
+    366.6,
+    42.0
+   ],
+   "8b": {
+    "px": 319.5,
+    "py": 33.7,
+    "hit": true,
+    "err_px": 4.6,
+    "latency_ms": 2576.0
+   }
+  },
+  {
+   "id": "menu_10:0",
+   "instruction": "Click the 'Mesh Calculator…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    306.0,
+    27.0,
+    459.0,
+    42.0
+   ],
+   "8b": {
+    "px": 337.9,
+    "py": 32.0,
+    "hit": true,
+    "err_px": 44.7,
+    "latency_ms": 2554.7
+   }
+  },
+  {
+   "id": "menu_10:1",
+   "instruction": "Click the 'Reindex Faces and Vertices' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    306.0,
+    42.0,
+    459.0,
+    57.0
+   ],
+   "8b": {
+    "px": 394.8,
+    "py": 38.0,
+    "hit": false,
+    "err_px": 16.8,
+    "latency_ms": 2545.9
+   }
+  },
+  {
+   "id": "menu_11:0",
+   "instruction": "Click the 'Toolbox' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    333.6,
+    27.0,
+    510.6,
+    42.0
+   ],
+   "8b": {
+    "px": 353.3,
+    "py": 32.0,
+    "hit": true,
+    "err_px": 68.9,
+    "latency_ms": 2579.6
+   }
+  },
+  {
+   "id": "menu_11:1",
+   "instruction": "Click the 'Model Designer…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    333.6,
+    42.0,
+    510.6,
+    57.0
+   ],
+   "8b": {
+    "px": 364.0,
+    "py": 53.6,
+    "hit": true,
+    "err_px": 58.2,
+    "latency_ms": 2529.2
+   }
+  },
+  {
+   "id": "menu_11:2",
+   "instruction": "Click the 'History…' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    333.6,
+    57.0,
+    510.6,
+    72.0
+   ],
+   "8b": {
+    "px": 364.0,
+    "py": 62.2,
+    "hit": true,
+    "err_px": 58.1,
+    "latency_ms": 2534.1
+   }
+  },
+  {
+   "id": "menu_11:3",
+   "instruction": "Click the 'Results Viewer' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    333.6,
+    72.0,
+    510.6,
+    87.0
+   ],
+   "8b": {
+    "px": 364.0,
+    "py": 79.5,
+    "hit": true,
+    "err_px": 58.1,
+    "latency_ms": 2532.9
+   }
+  },
+  {
+   "id": "menu_11:4",
+   "instruction": "Click the 'Edit Features In-Place' menuitem",
+   "role": "menuitem",
+   "image_size": [
+    1536,
+    864
+   ],
+   "target_rect_1536": [
+    333.6,
+    87.0,
+    510.6,
+    102.0
+   ],
+   "8b": {
+    "px": 364.0,
+    "py": 92.4,
+    "hit": true,
+    "err_px": 58.1,
+    "latency_ms": 2591.4
+   }
+  }
+ ]
+}
