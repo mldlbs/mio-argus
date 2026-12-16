@@ -33,10 +33,23 @@ RESULT = ROOT / "results/computer_use/m2v2_tiles.json"
 
 
 def box_of(row):
+    """Rect in screen coords as [x, y, w, h].
+
+    The historical m1d_train.json mixes two rect encodings: most rows store [x, y, w, h]
+    but 146/1102 (all `fan_menubar`/`fanout_menu` rows) store [x1, y1, x2, y2].
+    Treating the latter as [x, y, w, h] displaced the training label hundreds of px from the
+    recorded click point. Pick the encoding whose centre is closer to params (the actual click
+    point); all 331 rect-bearing rows have a consistent centre under one of the two schemas.
+    """
     rect = row["meta"].get("rect")
-    if rect:
-        return rect
     p = row["params"]
+    if rect:
+        x, y, a, b = rect
+        d_xywh = abs(x + a / 2.0 - p["x"]) + abs(y + b / 2.0 - p["y"])
+        d_xyxy = abs((x + a) / 2.0 - p["x"]) + abs((y + b) / 2.0 - p["y"])
+        if d_xyxy < d_xywh:
+            return [x, y, a - x, b - y]
+        return rect
     return [p["x"] - 60, p["y"] - 12, 120, 24]
 
 
@@ -130,10 +143,7 @@ def target_visible(row):
     import numpy as np
     img = Image.open(row["screenshot"]).convert("RGB")
     W, H = img.size
-    rect = row["meta"].get("rect")
-    if not rect:
-        p = row["params"]
-        rect = [p["x"] - 60, p["y"] - 12, 120, 24]
+    rect = box_of(row)
     kx, ky = W / 2560, H / 1440
     x1, y1 = max(0, int(rect[0] * kx)), max(0, int(rect[1] * ky))
     x2, y2 = min(W, int((rect[0] + rect[2]) * kx) + 1), min(H, int((rect[1] + rect[3]) * ky) + 1)
@@ -151,6 +161,11 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-5)
     ap.add_argument("--accum", type=int, default=2)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--val-limit", type=int, default=0)
+    ap.add_argument("--train-json", default=str(TRAIN_JSON))
+    ap.add_argument("--val-json", default=str(VAL_JSON if VAL_JSON.exists() else VAL_FALLBACK))
+    ap.add_argument("--work", default=str(WORK))
+    ap.add_argument("--self-check", type=int, default=0)
     args = ap.parse_args()
 
     import numpy as np
@@ -158,19 +173,22 @@ def main():
     from torch.optim import AdamW
     from transformers import AutoModelForCausalLM, AutoProcessor
 
-    train = json.load(open(TRAIN_JSON, encoding="utf-8"))
-    val_path = VAL_JSON if VAL_JSON.exists() else VAL_FALLBACK
+    train = json.load(open(args.train_json, encoding="utf-8"))
+    val_path = Path(args.val_json)
     val = json.load(open(val_path, encoding="utf-8"))
     print(f"[val] {val_path.name}", flush=True)
     if args.limit:
         train, val = train[:args.limit], val[:args.limit]
+    if args.val_limit:
+        val = val[:args.val_limit]
     print(f"[data] train={len(train)} val={len(val)} tiles={args.tiles}x{args.tiles}", flush=True)
 
     model = AutoModelForCausalLM.from_pretrained(MODEL, trust_remote_code=True,
                                                 torch_dtype=torch.float32)
     proc = AutoProcessor.from_pretrained(MODEL, trust_remote_code=True)
     model.to("cuda")
-    ck = WORK / "student.pth"
+    work_dir = Path(args.work)
+    ck = work_dir / "student.pth"
 
     if args.mode == "dry":
         from PIL import Image
@@ -198,7 +216,7 @@ def main():
         model.train()
         opt = AdamW([p for p in model.parameters() if p.requires_grad], lr=args.lr)
         scaler = torch.amp.GradScaler("cuda")
-        WORK.mkdir(parents=True, exist_ok=True)
+        work_dir.mkdir(parents=True, exist_ok=True)
         for ep in range(1, args.epochs + 1):
             t0, tot, n = time.time(), 0.0, 0
             for i, row in enumerate(train):
@@ -238,6 +256,19 @@ def main():
             e = np.array(errs)
             print(f"  {i+1}/{len(val)} hit={np.mean(e <= 0.01):.3f} "
                   f"median={np.median(e) * 2560:.0f}px {time.time() - t0:.0f}s", flush=True)
+
+    if args.self_check:
+        sc_errs = []
+        for row in train[:args.self_check]:
+            p = eval_row(model, proc, row, args.tiles)
+            tx, ty = row["params"]["x"], row["params"]["y"]
+            if p is None:
+                sc_errs.append(9.9)
+            else:
+                sc_errs.append(math.hypot(p[0] / 2560 - tx / 2560, p[1] / 1440 - ty / 1440))
+        se = np.array(sc_errs)
+        print(f"[self-check] n={len(se)} hit@26px={np.mean(se <= 0.01):.3f} "
+              f"median={np.median(se) * 2560:.0f}px", flush=True)
 
     e = np.array(errs)
     vis = np.array([r["visible"] for r in rows])
