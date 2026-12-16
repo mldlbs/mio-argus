@@ -1,19 +1,19 @@
 {
- "version": 399,
- "updated": "2026-12-16T17:15:57",
- "last_run": "2026-12-16T17:15:57",
+ "version": 400,
+ "updated": "2026-12-16T17:44:13",
+ "last_run": "2026-12-16T17:44:13",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M211-refiner-selection-calibration",
-  "what": "Write M211 prereg after error analysis and test calibration/selection fixes on the same 216 rows/4-group LOOCV without new feature extraction where possible: (a) center-weighted jitter training for S256/S512 reusing cached crop features (favoring offsets near crop center to match actual coarse-error distribution), (b) predict-selection/gating using agreement or geometric/confidence features vs the miscalibrated max-attention rule, (c) optional 5-shift 256-crop voting around coarse to cover ±192. Target select cascade >=55% (strong), 50-55 partial, <50 stop dual-scale tuning",
-  "moves": "M210 select 51.9% with hit_any 58.8% upper bound; improving calibration/selection can recover ~15 rows toward teacher 62.5% without changing coarse",
-  "expected_delta": "cascade >=55% with calibrated selection/center-weighted refiner; report which arm recovers S512-only rows and w27 accuracy",
-  "stop_rule": "one prereg + one <=90-min pilot; if select still <50% or no gain over M210 51.9%, stop dual-scale tuning and move to real closed-loop top-1/feedback verification or stronger architecture",
-  "why": "S512 adds geometric coverage (87.5% inside) and hit_any is 58.8% but max-attention selection is miscalibrated (picked 256 only 31.9%); calibration/selection is the binding bottleneck",
-  "cost": "0 new collection; reuse m209/m210 caches where possible (shifted crops ~1-2 min if needed), pointer heads <=10 min; budget 600 min/day (28.7 used)"
+  "id": "M212-independent-validation-m1dval",
+  "what": "Write M212 prereg and run an independent validation of the M211 primary refiner (weighted 256+512 + 0.75/0.25 blend, coarse fixed as trained M208-style? If needed retrain coarse on train 1318 and run cascade) on fresh m1d_val_frozen images not present in audit_manifest: parse GT clicks/rect from m1d_val_frozen (mixed rect schema handled by box/params), filter images not in audit and not in m1d_train; retrain M211 heads on all 1318 train rows and evaluate cascade/hit coverage on this fresh set; report vs 216 reference",
+  "moves": "tests whether the 54.2% / 55.1% result generalizes beyond the repeatedly-used 216-row frozen set; prevents selection overfitting before further tuning",
+  "expected_delta": "fresh-image cascade >=40% would support generalization (note domain/protocol caveats); <30% indicates overfit and mandates new collection/closed-loop; report coverage and failure modes",
+  "stop_rule": "one validation pilot (no fitting on fresh rows); if <30% stop tuning on 216 and collect new real QGIS data / redesign evaluation; do not add features based on fresh labels",
+  "why": "M211 arm A 55.1% was post-hoc on the same 216 rows and D 54.2% is close to selection boundary; independent m1d_val images are available without new collection",
+  "cost": "0 new collection; feature extraction for fresh val rows (~1-2 min) + retrain 8 heads (~1 min); budget 600 min/day (30.7 used)"
  },
  "attempts": [
   {
@@ -2000,6 +2000,11 @@
    "date": "2026-12-16",
    "action": "M210 dual-scale 256+512 refiner with attention-confidence selection (4-group LOOCV, 216 QGIS rows)",
    "result": "select cascade 51.9% (partial; 256-only 49.5%, 512-only 44.0%, hit_any 58.8%); coverage 87.5% but confidence miscalibrated"
+  },
+  {
+   "date": "2026-12-16",
+   "action": "M211 center-weighted refiner training + 0.75/0.25 dual-scale blend (4-group LOOCV, 216 QGIS rows)",
+   "result": "primary D 54.2% (partial, 0.8pt below 55% strong); A diagnostic 55.1% post-hoc; B w256 53.2%; C w512 42.1%; next independent validation on m1d_val fresh images"
   }
  ],
  "blockers": [
@@ -2022,8 +2027,8 @@
  ],
  "budget": {
   "date": "2026-12-16",
-  "train_runs_today": 11,
-  "train_minutes_today": 28.7,
+  "train_runs_today": 12,
+  "train_minutes_today": 30.7,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 0,
@@ -2425,7 +2430,8 @@
   "m207_tiled_gpt2_1102gt_still_fails_3pct": "M207 high-res/tiled distillation also failed: 216 frozen QGIS rows, 4 task groups LOOCV, student inputs were frozen ViT-base-224 on 4x2 full-image tiles (6912-d) and 2x2 tiles of 512 crops (3840-d) + frozen GPT2 wte mean instruction embedding (768-d) + MLP heads, with 1102 m1d GT rows added (filtered per fold for test prefix/screenshot; 920-1102 train GT; 769-929 valid jitter crops). Results worsened: coarse hit 1.4%, oracle-crop refiner 3.7%, cascade 3.2% (M206 1.9/8.3/5.1) vs teacher A1 43.1% / A3u 62.5%; per-group cascade 2.9/0/4.1/4.1%. Per prereg fail <30%: STOP frozen ViT-224+MLP path, no more epochs/features. Diagnosis: simple concat-MLP on tile CLS lacks cross-modal spatial attention/pointer; teacher A3u behavior from 2B Qwen2-VL pointer model cannot be distilled by coordinate regression over generic ImageNet features; adding 1102 GT and GPT2 wte did not fix it. Next M208 switches architecture: Florence-2-base 232M backbone with pointer/regression/heatmap head (no free-form loc-token generation) on 768 input / active-zoom crops, or a cross-attention pointer over tiled features; evaluate same 4-group LOOCV vs teacher 62.5%. Training budget today 17.3/600 min, 0 collection.",
   "m208_florence_pointer_partial_33pct": "M208 architecture switch worked partially: frozen Florence-2-base _encode_image spatial tokens (24x24x768 -> fixed random proj 128) + GPT2-wte instruction query + cross-modal pointer head (attention soft-argmax + residual, CE + smooth-L1) on 216 QGIS rows / 4-task-group LOOCV gives coarse hit 40.3% (teacher A1 43.1%), oracle-crop refiner 16.7%, cascade 33.8% vs M206/M207 5.1%/3.2% and teacher A3u 62.5%. Folds cascade 47.1/38.2/33.8/25.7%. Prereg verdict: partial (30-50%; strong needed >=50% and oracle>=55%). Deployed params: 91.2M Florence vision + 38.6M GPT2 wte + 0.54M pointer heads = 130.3M (~1.3e8, slightly above). Coarse is near teacher A1; refiner is the bottleneck (512->768 is only 1.5x, 24x24 cell ~21 image px > target height ~12px; mixed with 879 synthetic GT jitter vs 182 teacher rows). Next M209 keeps coarse and rebuilds refiner with 256x256 crop upscaled 3x to 768 (cell ~10.7px) and GT-centered supervision (audit train rect center + m1d GT clicks, deterministic jitter <=90px), using M208 coarse predictions for test cascade; same 4-group LOOCV; >=30% partial, >=50% strong with oracle>=55%. Training budget today 21.9/600 min, 0 collection.",
   "m209_256crop_refiner_cascade_49p5": "M209 only-refiner upgrade worked: keeping M208 out-of-fold coarse predictions, a 256x256 crop upscaled 3x to 768 (Florence 24x24 spatial tokens, fixed random proj 128) + pointer head trained on pure GT targets (audit rect centers + m1d GT clicks, deterministic uniform offset [-100,100]^2) raises cascade on 216 frozen QGIS rows / 4-group LOOCV from 33.8% to 49.5% (+15.7pt), oracle refiner raw 16.7->33.8%, oracle-inside 49.0% (n=149), and conditional cascade 60.5% among 177 rows whose target lies inside the student 256 crop (177/216=81.9% geometric coverage). Folds cascade 70.6/73.5/39.2/39.2%. Prereg: partial (30-50%; strong needed cascade>=50% and oracle-inside>=70%; missed 50 by 0.5pt, oracle 49<70). Deployed params same ~130M. Next M210 partial branch: error analysis + multi-scale/calibration/confidence fallback (256+512 or shifted crops, calibrated jitter/centered examples, confidence-aware fallback) to target cascade>=55% and oracle-inside>=65%, without re-tuning M209 config or touching coarse. Training budget today 24.5/600 min, 0 collection.",
-  "m210_dual_scale_partial_51p9": "M210 dual-scale refiner (256 + 512 crops around M208 coarse) on 216 frozen QGIS rows / 4-group LOOCV: S256-only 49.5% (reproduces M209), S512-only 44.0%, confidence-select (max attention prob over 576 tokens) 51.9% (+2.4pt, partial 50-55, strong required >=55%), hit_any oracle upper bound 58.8%. Target-inside-crop coverage rises from 81.9% (256) to 87.5% (512), recovering 12 rows geometrically, but S512 precision is 5.5pt lower and max-attention confidence is miscalibrated: it chose 256 only 31.9% of rows despite S256 being better. Folds hit_select 61.8/79.4/40.5/45.9. No new collection; GT supervision; coarse fixed from M208. Next M211: calibration/selection (center-weighted jitter training with existing cached features, agreement/geometry/confidence gating, or shifted-crop voting) targeting select cascade >=55%; if still <55%, move to real closed-loop feedback verification between scale candidates. Training budget today 28.7/600 min."
+  "m210_dual_scale_partial_51p9": "M210 dual-scale refiner (256 + 512 crops around M208 coarse) on 216 frozen QGIS rows / 4-group LOOCV: S256-only 49.5% (reproduces M209), S512-only 44.0%, confidence-select (max attention prob over 576 tokens) 51.9% (+2.4pt, partial 50-55, strong required >=55%), hit_any oracle upper bound 58.8%. Target-inside-crop coverage rises from 81.9% (256) to 87.5% (512), recovering 12 rows geometrically, but S512 precision is 5.5pt lower and max-attention confidence is miscalibrated: it chose 256 only 31.9% of rows despite S256 being better. Folds hit_select 61.8/79.4/40.5/45.9. No new collection; GT supervision; coarse fixed from M208. Next M211: calibration/selection (center-weighted jitter training with existing cached features, agreement/geometry/confidence gating, or shifted-crop voting) targeting select cascade >=55%; if still <55%, move to real closed-loop feedback verification between scale candidates. Training budget today 28.7/600 min.",
+  "m211_center_weighted_blend_partial_54p2": "M211 center-weighted jitter training + 0.75/0.25 dual-scale fusion on the 216 frozen QGIS rows / 4-group LOOCV: primary arm D (weighted S256/S512 then 0.75/0.25 blend) reaches 54.2% cascade, partial (50-55%; strong required D>=55%, missed by 0.8pt). Diagnostics: A (post-hoc 0.75/0.25 blend of M210 saved predictions) 55.1% - not accepted because the weight was chosen on the same frozen set; B weighted S256-only 53.2% (up from 49.5%); C weighted S512-only 42.1%. Folds: A 73.5/76.5/43.2/48.6, D 70.6/76.5/45.9/44.6; w27 remains the weak pair. No new collection; ~2 min training with cached features. Risk: repeated evaluation on the same 216 rows -> selection overfit; next M212 first validates on fresh images from m1d_val_frozen.json (192 rows, 101 images, 38 overlap with audit, 0 with m1d_train), keeping only images not in audit as a clean independent validation set, retraining M211 primary heads on all 1318 train rows and measuring cascade/coverage there; criteria to be locked in M212 prereg (>=40% generalizing signal, <30% means overfit and need new collection/closed-loop). Training budget today 30.7/600 min."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
