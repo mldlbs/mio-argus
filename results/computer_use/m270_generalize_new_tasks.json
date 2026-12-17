@@ -1,0 +1,1031 @@
+{
+ "meta": {
+  "tasks_defined": 5,
+  "tasks_run": 5,
+  "aborted": false,
+  "seconds": 101.9,
+  "pid": 30708,
+  "model_train_rows": 243,
+  "model_train_variants": 972,
+  "model_params": 7745,
+  "base_pool": 240,
+  "base_dropdown": 0,
+  "note": "M270 generalization of M264 protocol to 5 NEW safe tasks: step1-2 primary observation = bridge-free UIA MenuItem-only; step3 primary observation = dialog-window-scoped UIA Button descendants ONLY; corrected closure = chosen real dialog_h absent; helper windows recorded separately(excluded from dialog_closed and closed in cleanup); reference observers not scored/not in active_ms; active_ms=obs+score excluding waits/clicks/ref/cleanup"
+ },
+ "summary": {
+  "n_tasks": 5,
+  "full_three_step_success": 1,
+  "full_three_step_rate": 0.2,
+  "step1_selected": 5,
+  "step1_menu_open": 5,
+  "step2_selected": 5,
+  "step2_dialog_opened": 5,
+  "step3_selected": 1,
+  "step3_closed": 1,
+  "restored": 5,
+  "verdict": "fail",
+  "active_ms_all_steps": {
+   "n": 15,
+   "median": 26.02,
+   "mean": 33.45,
+   "p25": 19.02,
+   "p75": 30.88,
+   "min": 10.93,
+   "max": 148.02
+  },
+  "obs_ms_all_steps": {
+   "n": 15,
+   "median": 25.2,
+   "mean": 32.36,
+   "p25": 18.14,
+   "p75": 29.88,
+   "min": 10.38,
+   "max": 148.02
+  },
+  "score_ms_all_steps": {
+   "n": 15,
+   "median": 0.87,
+   "mean": 1.09,
+   "p25": 0.71,
+   "p75": 1.49,
+   "min": 0.0,
+   "max": 2.38
+  },
+  "bridge_ms_step1_2": {
+   "n": 10,
+   "median": 0.0,
+   "mean": 0.0,
+   "p25": 0.0,
+   "p75": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "uia_ms_step1_2": {
+   "n": 10,
+   "median": 25.88,
+   "mean": 26.33,
+   "p25": 18.89,
+   "p75": 28.58,
+   "min": 17.38,
+   "max": 44.33
+  },
+  "active_ms_by_step_type": {
+   "menu_open": {
+    "n": 5,
+    "median": 19.65,
+    "mean": 20.68,
+    "p25": 19.43,
+    "p75": 20.14,
+    "min": 18.18,
+    "max": 26.02
+   },
+   "dialog_open": {
+    "n": 5,
+    "median": 30.42,
+    "mean": 34.6,
+    "p25": 28.84,
+    "p75": 39.19,
+    "min": 27.79,
+    "max": 46.75
+   },
+   "cancel_close": {
+    "n": 5,
+    "median": 18.6,
+    "mean": 45.08,
+    "p25": 16.51,
+    "p75": 31.34,
+    "min": 10.93,
+    "max": 148.02
+   }
+  },
+  "ratio_vs_8b_screenshot": 98.29,
+  "ratio_vs_8b_candidate_teacher": 3226.48,
+  "target_vs_m242_active_median_245_25": 9.425,
+  "target_vs_m259_active_median_90_99": 3.497,
+  "target_vs_m261_active_median_30_26": 1.163,
+  "meets_1_over_100_vs_8b_screenshot": false,
+  "strong_5of5_and_median_le_25_575": false,
+  "partial_5of5_and_median_under_30_26": false,
+  "coverage_checks": {
+   "n": 15,
+   "top1_match_vs_targeted_ref": 11,
+   "primary_target_present": 11,
+   "checks": [
+    {
+     "task": "Project -> Snapping Options…",
+     "step": 1,
+     "primary_n_cands": 14,
+     "ref_n_cands": 22,
+     "primary_top1": "Project",
+     "ref_top1": "Project",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 222.31
+    },
+    {
+     "task": "Project -> Snapping Options…",
+     "step": 2,
+     "primary_n_cands": 33,
+     "ref_n_cands": 259,
+     "primary_top1": "Snapping Options…",
+     "ref_top1": "Snapping Options…",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 278.37
+    },
+    {
+     "task": "Project -> Snapping Options…",
+     "step": 3,
+     "primary_n_cands": 3,
+     "ref_n_cands": 10,
+     "primary_top1": "Vertex",
+     "ref_top1": "12",
+     "top1_match": false,
+     "primary_target_present": false,
+     "ref_obs_ms": 16.81
+    },
+    {
+     "task": "Settings -> Keyboard Shortcuts…",
+     "step": 1,
+     "primary_n_cands": 14,
+     "ref_n_cands": 22,
+     "primary_top1": "Settings",
+     "ref_top1": "Settings",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 244.45
+    },
+    {
+     "task": "Settings -> Keyboard Shortcuts…",
+     "step": 2,
+     "primary_n_cands": 20,
+     "ref_n_cands": 246,
+     "primary_top1": "Keyboard Shortcuts…",
+     "ref_top1": "Keyboard Shortcuts…",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 255.55
+    },
+    {
+     "task": "Settings -> Keyboard Shortcuts…",
+     "step": 3,
+     "primary_n_cands": 7,
+     "ref_n_cands": 20,
+     "primary_top1": "Save…",
+     "ref_top1": "Change",
+     "top1_match": false,
+     "primary_target_present": false,
+     "ref_obs_ms": 30.77
+    },
+    {
+     "task": "Plugins -> Manage and Install Plugins…",
+     "step": 1,
+     "primary_n_cands": 14,
+     "ref_n_cands": 22,
+     "primary_top1": "Plugins",
+     "ref_top1": "Plugins",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 235.28
+    },
+    {
+     "task": "Plugins -> Manage and Install Plugins…",
+     "step": 2,
+     "primary_n_cands": 16,
+     "ref_n_cands": 242,
+     "primary_top1": "Manage and Install Plugins…",
+     "ref_top1": "Manage and Install Plugins…",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 307.39
+    },
+    {
+     "task": "Plugins -> Manage and Install Plugins…",
+     "step": 3,
+     "primary_n_cands": 0,
+     "ref_n_cands": 0,
+     "primary_top1": "",
+     "ref_top1": null,
+     "top1_match": false,
+     "primary_target_present": false,
+     "ref_obs_ms": 0.6
+    },
+    {
+     "task": "Processing -> History…",
+     "step": 1,
+     "primary_n_cands": 14,
+     "ref_n_cands": 22,
+     "primary_top1": "Processing",
+     "ref_top1": "Processing",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 231.98
+    },
+    {
+     "task": "Processing -> History…",
+     "step": 2,
+     "primary_n_cands": 19,
+     "ref_n_cands": 245,
+     "primary_top1": "History…",
+     "ref_top1": "History…",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 244.83
+    },
+    {
+     "task": "Processing -> History…",
+     "step": 3,
+     "primary_n_cands": 5,
+     "ref_n_cands": 16,
+     "primary_top1": "Clear",
+     "ref_top1": "系统",
+     "top1_match": false,
+     "primary_target_present": false,
+     "ref_obs_ms": 29.64
+    },
+    {
+     "task": "Layer -> Embed Layers and Groups…",
+     "step": 1,
+     "primary_n_cands": 14,
+     "ref_n_cands": 22,
+     "primary_top1": "Layer",
+     "ref_top1": "Layer",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 243.19
+    },
+    {
+     "task": "Layer -> Embed Layers and Groups…",
+     "step": 2,
+     "primary_n_cands": 42,
+     "ref_n_cands": 268,
+     "primary_top1": "Embed Layers and Groups…",
+     "ref_top1": "Embed Layers and Groups…",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 246.46
+    },
+    {
+     "task": "Layer -> Embed Layers and Groups…",
+     "step": 3,
+     "primary_n_cands": 5,
+     "ref_n_cands": 6,
+     "primary_top1": "取消",
+     "ref_top1": "取消",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 25.03
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "task": "Project -> Snapping Options…",
+   "menu": "Project",
+   "item": "Snapping Options…",
+   "step1": {
+    "instruction": "Click the 'Project' menuitem",
+    "obs_ms": 18.21,
+    "bridge_ms": 0.0,
+    "uia_ms": 18.19,
+    "score_ms": 1.22,
+    "active_ms": 19.43,
+    "n_cands_all": 14,
+    "n_cands_menubar": 14,
+    "model_top1_text": "Project",
+    "model_top1_rect": [
+     6,
+     23,
+     48,
+     22
+    ],
+    "selected_correct": true,
+    "safe_menubar": true,
+    "clicked": true,
+    "lexical2_top1_text": "Project",
+    "dropdown_before": 0,
+    "dropdown_open": 18,
+    "menu_open_verified": true,
+    "primary_target_present": true,
+    "ref_top1": "Project",
+    "ref_n_menubar": 22,
+    "ref_obs_ms": 222.31
+   },
+   "step2": {
+    "performed": true,
+    "instruction": "Click the 'Snapping Options…' menuitem",
+    "obs_ms": 37.41,
+    "bridge_ms": 0.0,
+    "uia_ms": 37.37,
+    "score_ms": 1.78,
+    "active_ms": 39.19,
+    "ref_obs_ms": 278.37,
+    "n_cands_open": 33,
+    "model_top1_text": "Snapping Options…",
+    "model_top1_rect": [
+     6,
+     328,
+     307,
+     25
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "Snapping Options…",
+      "enabled": true,
+      "cls": "MenuItem",
+      "rect": [
+       6,
+       328,
+       307,
+       25
+      ]
+     }
+    ],
+    "lexical2_top1_text": "Snapping Options…",
+    "selected_correct": true,
+    "safe_item": true,
+    "clicked": true,
+    "dialog_opened": true,
+    "wait_seconds": 2.5,
+    "primary_target_present": true,
+    "ref_top1": "Snapping Options…",
+    "new_windows": [
+     {
+      "title": "Project Snapping Settings",
+      "cls": "Qt51513QWindowToolSaveBits",
+      "handle": 2952460
+     }
+    ],
+    "restored": true
+   },
+   "step3": {
+    "performed": true,
+    "instruction": "Click the '取消' button",
+    "obs_ms": 14.68,
+    "score_ms": 1.83,
+    "active_ms": 16.51,
+    "obs_kind": "dialog_button_only",
+    "wrap_ms": 2.6,
+    "desc_ms": 12.06,
+    "ref_obs_ms": 16.81,
+    "n_cands_button_only": 3,
+    "n_cands_all_qgis": 3,
+    "qgis_windows": [
+     {
+      "handle": 2952460,
+      "title": "Project Snapping Settings"
+     }
+    ],
+    "dialog_h": 2952460,
+    "dialog_closed_criterion": "chosen_dialog_h_absent",
+    "helper_new_windows": [],
+    "other_new_windows_still_visible_after_click": [],
+    "model_top1_text": "Vertex",
+    "model_top1_rect": [
+     972,
+     696,
+     76,
+     23
+    ],
+    "top_enabled": false,
+    "target_candidates": [],
+    "dialog_button_texts": [
+     {
+      "text": "关闭",
+      "enabled": true,
+      "win_title": "Project Snapping Settings"
+     },
+     {
+      "text": "All Layers",
+      "enabled": false,
+      "win_title": "Project Snapping Settings"
+     },
+     {
+      "text": "Vertex",
+      "enabled": false,
+      "win_title": "Project Snapping Settings"
+     }
+    ],
+    "lexical2_top1_text": "关闭",
+    "selected_correct": false,
+    "safe_cancel": false,
+    "clicked": false,
+    "dialog_closed_by_cancel": false,
+    "fallback_used": true,
+    "primary_target_present": false,
+    "ref_top1": "12",
+    "restored": true
+   },
+   "still_before_cleanup": [],
+   "still_after_cleanup": [],
+   "full_three_step_success": false,
+   "restored": true,
+   "task_seconds": 10.05
+  },
+  {
+   "task": "Settings -> Keyboard Shortcuts…",
+   "menu": "Settings",
+   "item": "Keyboard Shortcuts…",
+   "step1": {
+    "instruction": "Click the 'Settings' menuitem",
+    "obs_ms": 18.79,
+    "bridge_ms": 0.0,
+    "uia_ms": 18.77,
+    "score_ms": 0.85,
+    "active_ms": 19.65,
+    "n_cands_all": 14,
+    "n_cands_menubar": 14,
+    "model_top1_text": "Settings",
+    "model_top1_rect": [
+     182,
+     23,
+     54,
+     22
+    ],
+    "selected_correct": true,
+    "safe_menubar": true,
+    "clicked": true,
+    "lexical2_top1_text": "Settings",
+    "dropdown_before": 0,
+    "dropdown_open": 5,
+    "menu_open_verified": true,
+    "primary_target_present": true,
+    "ref_top1": "Settings",
+    "ref_n_menubar": 22,
+    "ref_obs_ms": 244.45
+   },
+   "step2": {
+    "performed": true,
+    "instruction": "Click the 'Keyboard Shortcuts…' menuitem",
+    "obs_ms": 26.61,
+    "bridge_ms": 0.0,
+    "uia_ms": 26.59,
+    "score_ms": 1.18,
+    "active_ms": 27.79,
+    "ref_obs_ms": 255.55,
+    "n_cands_open": 20,
+    "model_top1_text": "Keyboard Shortcuts…",
+    "model_top1_rect": [
+     182,
+     122,
+     244,
+     25
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "Keyboard Shortcuts…",
+      "enabled": true,
+      "cls": "MenuItem",
+      "rect": [
+       182,
+       122,
+       244,
+       25
+      ]
+     }
+    ],
+    "lexical2_top1_text": "Keyboard Shortcuts…",
+    "selected_correct": true,
+    "safe_item": true,
+    "clicked": true,
+    "dialog_opened": true,
+    "wait_seconds": 2.5,
+    "primary_target_present": true,
+    "ref_top1": "Keyboard Shortcuts…",
+    "new_windows": [
+     {
+      "title": "Keyboard Shortcuts",
+      "cls": "Qt51513QWindowIcon",
+      "handle": 3345676
+     }
+    ],
+    "restored": true
+   },
+   "step3": {
+    "performed": true,
+    "instruction": "Click the '取消' button",
+    "obs_ms": 30.7,
+    "score_ms": 0.64,
+    "active_ms": 31.34,
+    "obs_kind": "dialog_button_only",
+    "wrap_ms": 2.27,
+    "desc_ms": 28.42,
+    "ref_obs_ms": 30.77,
+    "n_cands_button_only": 7,
+    "n_cands_all_qgis": 7,
+    "qgis_windows": [
+     {
+      "handle": 3345676,
+      "title": "Keyboard Shortcuts"
+     }
+    ],
+    "dialog_h": 3345676,
+    "dialog_closed_criterion": "chosen_dialog_h_absent",
+    "helper_new_windows": [],
+    "other_new_windows_still_visible_after_click": [],
+    "model_top1_text": "Save…",
+    "model_top1_rect": [
+     1185,
+     828,
+     80,
+     20
+    ],
+    "top_enabled": true,
+    "target_candidates": [],
+    "dialog_button_texts": [
+     {
+      "text": "关闭",
+      "enabled": true,
+      "win_title": "Keyboard Shortcuts"
+     },
+     {
+      "text": "Set None",
+      "enabled": true,
+      "win_title": "Keyboard Shortcuts"
+     },
+     {
+      "text": "Set Default",
+      "enabled": true,
+      "win_title": "Keyboard Shortcuts"
+     },
+     {
+      "text": "Load…",
+      "enabled": true,
+      "win_title": "Keyboard Shortcuts"
+     },
+     {
+      "text": "Save…",
+      "enabled": true,
+      "win_title": "Keyboard Shortcuts"
+     },
+     {
+      "text": "帮助",
+      "enabled": true,
+      "win_title": "Keyboard Shortcuts"
+     }
+    ],
+    "lexical2_top1_text": "关闭",
+    "selected_correct": false,
+    "safe_cancel": false,
+    "clicked": false,
+    "dialog_closed_by_cancel": false,
+    "fallback_used": true,
+    "primary_target_present": false,
+    "ref_top1": "Change",
+    "restored": true
+   },
+   "still_before_cleanup": [],
+   "still_after_cleanup": [],
+   "full_three_step_success": false,
+   "restored": true,
+   "task_seconds": 10.07
+  },
+  {
+   "task": "Plugins -> Manage and Install Plugins…",
+   "menu": "Plugins",
+   "item": "Manage and Install Plugins…",
+   "step1": {
+    "instruction": "Click the 'Plugins' menuitem",
+    "obs_ms": 25.2,
+    "bridge_ms": 0.0,
+    "uia_ms": 25.17,
+    "score_ms": 0.82,
+    "active_ms": 26.02,
+    "n_cands_all": 14,
+    "n_cands_menubar": 14,
+    "model_top1_text": "Plugins",
+    "model_top1_rect": [
+     242,
+     23,
+     49,
+     22
+    ],
+    "selected_correct": true,
+    "safe_menubar": true,
+    "clicked": true,
+    "lexical2_top1_text": "Plugins",
+    "dropdown_before": 0,
+    "dropdown_open": 1,
+    "menu_open_verified": true,
+    "primary_target_present": true,
+    "ref_top1": "Plugins",
+    "ref_n_menubar": 22,
+    "ref_obs_ms": 235.28
+   },
+   "step2": {
+    "performed": true,
+    "instruction": "Click the 'Manage and Install Plugins…' menuitem",
+    "obs_ms": 29.07,
+    "bridge_ms": 0.0,
+    "uia_ms": 29.05,
+    "score_ms": 1.35,
+    "active_ms": 30.42,
+    "ref_obs_ms": 307.39,
+    "n_cands_open": 16,
+    "model_top1_text": "Manage and Install Plugins…",
+    "model_top1_rect": [
+     242,
+     45,
+     324,
+     25
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "Manage and Install Plugins…",
+      "enabled": true,
+      "cls": "MenuItem",
+      "rect": [
+       242,
+       45,
+       324,
+       25
+      ]
+     }
+    ],
+    "lexical2_top1_text": "Manage and Install Plugins…",
+    "selected_correct": true,
+    "safe_item": true,
+    "clicked": true,
+    "dialog_opened": true,
+    "wait_seconds": 2.5,
+    "primary_target_present": true,
+    "ref_top1": "Manage and Install Plugins…",
+    "new_windows": [
+     {
+      "title": "Fetching repositories",
+      "cls": "Qt51513QWindowIcon",
+      "handle": 8849960
+     }
+    ],
+    "restored": true
+   },
+   "step3": {
+    "performed": true,
+    "instruction": "Click the '取消' button",
+    "obs_ms": 148.02,
+    "score_ms": 0.0,
+    "active_ms": 148.02,
+    "obs_kind": "dialog_button_only",
+    "wrap_ms": 147.51,
+    "desc_ms": 0.5,
+    "ref_obs_ms": 0.6,
+    "n_cands_button_only": 0,
+    "n_cands_all_qgis": 0,
+    "qgis_windows": [
+     {
+      "handle": 8849960,
+      "title": "Fetching repositories"
+     }
+    ],
+    "dialog_h": 8849960,
+    "dialog_closed_criterion": "chosen_dialog_h_absent",
+    "helper_new_windows": [],
+    "other_new_windows_still_visible_after_click": [],
+    "model_top1_text": "",
+    "model_top1_rect": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "top_enabled": null,
+    "target_candidates": [],
+    "dialog_button_texts": [],
+    "lexical2_top1_text": "",
+    "selected_correct": false,
+    "safe_cancel": false,
+    "clicked": false,
+    "dialog_closed_by_cancel": false,
+    "fallback_used": true,
+    "primary_target_present": false,
+    "ref_top1": null,
+    "restored": true
+   },
+   "still_before_cleanup": [],
+   "still_after_cleanup": [],
+   "full_three_step_success": false,
+   "restored": true,
+   "task_seconds": 11.46
+  },
+  {
+   "task": "Processing -> History…",
+   "menu": "Processing",
+   "item": "History…",
+   "step1": {
+    "instruction": "Click the 'Processing' menuitem",
+    "obs_ms": 19.26,
+    "bridge_ms": 0.0,
+    "uia_ms": 19.24,
+    "score_ms": 0.87,
+    "active_ms": 20.14,
+    "n_cands_all": 14,
+    "n_cands_menubar": 14,
+    "model_top1_text": "Processing",
+    "model_top1_rect": [
+     556,
+     23,
+     71,
+     22
+    ],
+    "selected_correct": true,
+    "safe_menubar": true,
+    "clicked": true,
+    "lexical2_top1_text": "Processing",
+    "dropdown_before": 0,
+    "dropdown_open": 4,
+    "menu_open_verified": true,
+    "primary_target_present": true,
+    "ref_top1": "Processing",
+    "ref_n_menubar": 22,
+    "ref_obs_ms": 231.98
+   },
+   "step2": {
+    "performed": true,
+    "instruction": "Click the 'History…' menuitem",
+    "obs_ms": 27.2,
+    "bridge_ms": 0.0,
+    "uia_ms": 27.18,
+    "score_ms": 1.63,
+    "active_ms": 28.84,
+    "ref_obs_ms": 244.83,
+    "n_cands_open": 19,
+    "model_top1_text": "History…",
+    "model_top1_rect": [
+     556,
+     95,
+     295,
+     25
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "History…",
+      "enabled": true,
+      "cls": "MenuItem",
+      "rect": [
+       556,
+       95,
+       295,
+       25
+      ]
+     }
+    ],
+    "lexical2_top1_text": "History…",
+    "selected_correct": true,
+    "safe_item": true,
+    "clicked": true,
+    "dialog_opened": true,
+    "wait_seconds": 2.5,
+    "primary_target_present": true,
+    "ref_top1": "History…",
+    "new_windows": [
+     {
+      "title": "Processing History",
+      "cls": "Qt51513QWindowIcon",
+      "handle": 4262826
+     }
+    ],
+    "restored": true
+   },
+   "step3": {
+    "performed": true,
+    "instruction": "Click the '取消' button",
+    "obs_ms": 18.08,
+    "score_ms": 0.52,
+    "active_ms": 18.6,
+    "obs_kind": "dialog_button_only",
+    "wrap_ms": 1.71,
+    "desc_ms": 16.36,
+    "ref_obs_ms": 29.64,
+    "n_cands_button_only": 5,
+    "n_cands_all_qgis": 5,
+    "qgis_windows": [
+     {
+      "handle": 4262826,
+      "title": "Processing History"
+     }
+    ],
+    "dialog_h": 4262826,
+    "dialog_closed_criterion": "chosen_dialog_h_absent",
+    "helper_new_windows": [],
+    "other_new_windows_still_visible_after_click": [],
+    "model_top1_text": "Clear",
+    "model_top1_rect": [
+     1111,
+     810,
+     80,
+     20
+    ],
+    "top_enabled": true,
+    "target_candidates": [],
+    "dialog_button_texts": [
+     {
+      "text": "关闭",
+      "enabled": true,
+      "win_title": "Processing History"
+     },
+     {
+      "text": "帮助",
+      "enabled": true,
+      "win_title": "Processing History"
+     },
+     {
+      "text": "Clear",
+      "enabled": true,
+      "win_title": "Processing History"
+     },
+     {
+      "text": "Save As…",
+      "enabled": true,
+      "win_title": "Processing History"
+     }
+    ],
+    "lexical2_top1_text": "关闭",
+    "selected_correct": false,
+    "safe_cancel": false,
+    "clicked": false,
+    "dialog_closed_by_cancel": false,
+    "fallback_used": true,
+    "primary_target_present": false,
+    "ref_top1": "系统",
+    "restored": true
+   },
+   "still_before_cleanup": [],
+   "still_after_cleanup": [],
+   "full_three_step_success": false,
+   "restored": true,
+   "task_seconds": 10.06
+  },
+  {
+   "task": "Layer -> Embed Layers and Groups…",
+   "menu": "Layer",
+   "item": "Embed Layers and Groups…",
+   "step1": {
+    "instruction": "Click the 'Layer' menuitem",
+    "obs_ms": 17.4,
+    "bridge_ms": 0.0,
+    "uia_ms": 17.38,
+    "score_ms": 0.78,
+    "active_ms": 18.18,
+    "n_cands_all": 14,
+    "n_cands_menubar": 14,
+    "model_top1_text": "Layer",
+    "model_top1_rect": [
+     137,
+     23,
+     39,
+     22
+    ],
+    "selected_correct": true,
+    "safe_menubar": true,
+    "clicked": true,
+    "lexical2_top1_text": "Layer",
+    "dropdown_before": 0,
+    "dropdown_open": 27,
+    "menu_open_verified": true,
+    "primary_target_present": true,
+    "ref_top1": "Layer",
+    "ref_n_menubar": 22,
+    "ref_obs_ms": 243.19
+   },
+   "step2": {
+    "performed": true,
+    "instruction": "Click the 'Embed Layers and Groups…' menuitem",
+    "obs_ms": 44.37,
+    "bridge_ms": 0.0,
+    "uia_ms": 44.33,
+    "score_ms": 2.38,
+    "active_ms": 46.75,
+    "ref_obs_ms": 246.46,
+    "n_cands_open": 42,
+    "model_top1_text": "Embed Layers and Groups…",
+    "model_top1_rect": [
+     137,
+     120,
+     351,
+     25
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "Embed Layers and Groups…",
+      "enabled": true,
+      "cls": "MenuItem",
+      "rect": [
+       137,
+       120,
+       351,
+       25
+      ]
+     }
+    ],
+    "lexical2_top1_text": "Embed Layers and Groups…",
+    "selected_correct": true,
+    "safe_item": true,
+    "clicked": true,
+    "dialog_opened": true,
+    "wait_seconds": 2.5,
+    "primary_target_present": true,
+    "ref_top1": "Embed Layers and Groups…",
+    "new_windows": [
+     {
+      "title": "Select Layers and Groups to Embed",
+      "cls": "Qt51513QWindowIcon",
+      "handle": 66781802
+     }
+    ],
+    "restored": true
+   },
+   "step3": {
+    "performed": true,
+    "instruction": "Click the '取消' button",
+    "obs_ms": 10.38,
+    "score_ms": 0.55,
+    "active_ms": 10.93,
+    "obs_kind": "dialog_button_only",
+    "wrap_ms": 1.89,
+    "desc_ms": 8.48,
+    "ref_obs_ms": 25.03,
+    "n_cands_button_only": 5,
+    "n_cands_all_qgis": 5,
+    "qgis_windows": [
+     {
+      "handle": 66781802,
+      "title": "Select Layers and Groups to Embed"
+     }
+    ],
+    "dialog_h": 66781802,
+    "dialog_closed_criterion": "chosen_dialog_h_absent",
+    "helper_new_windows": [],
+    "other_new_windows_still_visible_after_click": [],
+    "model_top1_text": "取消",
+    "model_top1_rect": [
+     1303,
+     826,
+     80,
+     20
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "取消",
+      "cls": "Button",
+      "rect": [
+       1303,
+       826,
+       80,
+       20
+      ],
+      "enabled": true,
+      "win_title": "Select Layers and Groups to Embed"
+     }
+    ],
+    "dialog_button_texts": [
+     {
+      "text": "关闭",
+      "enabled": true,
+      "win_title": "Select Layers and Groups to Embed"
+     },
+     {
+      "text": "…",
+      "enabled": true,
+      "win_title": "Select Layers and Groups to Embed"
+     },
+     {
+      "text": "确定",
+      "enabled": false,
+      "win_title": "Select Layers and Groups to Embed"
+     },
+     {
+      "text": "取消",
+      "enabled": true,
+      "win_title": "Select Layers and Groups to Embed"
+     },
+     {
+      "text": "帮助",
+      "enabled": true,
+      "win_title": "Select Layers and Groups to Embed"
+     }
+    ],
+    "lexical2_top1_text": "取消",
+    "selected_correct": true,
+    "safe_cancel": true,
+    "clicked": true,
+    "dialog_closed_by_cancel": true,
+    "fallback_used": false,
+    "primary_target_present": true,
+    "ref_top1": "取消",
+    "restored": true
+   },
+   "still_before_cleanup": [],
+   "still_after_cleanup": [],
+   "full_three_step_success": true,
+   "restored": true,
+   "task_seconds": 10.21
+  }
+ ]
+}
