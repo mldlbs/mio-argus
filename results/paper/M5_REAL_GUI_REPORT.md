@@ -1,0 +1,71 @@
+# M5 真实 GUI 证据报告（环境反馈策略 / 多步闭环 / 可逆状态 / 跨应用 / 成本）— 2026-12-17
+
+> 用途：收口 M218–M248 的真实 GUI（QGIS + Notepad）主张、证据、数字、判据与**明确边界**；0 新采集 / 0 训练（仅文档）。
+> 重要区分：**M4 的 5/5 记分板**（合成 Tk，见 `M4_ACHIEVED_1216.md`、`GOAL_MILESTONES.md`）已完成且口径不变；本报告是随后 M5 真实 GUI 线的可追溯证据表，不替换/不改写 M0–M4 定义。
+
+---
+
+## 1. Claim 总表（带证据路径与判据）
+
+| 编号 | 主张（带条件） | 关键数字 | 证据 |
+|---|---|---|---|
+| **M5-1** | 真实 QGIS 具名可访问候选排序：7,745 参数环境反馈 ranker 在全新 fanout_v2 175 行（14 图）上泛化 | **171/175 = 97.71%** top1；lexical2 96.57%、exact-label 97.71%；唯一标签子集（167 行）167/167=100%；4 错全为重名 UIA 按钮（Refresh/Collapse All/关闭/悬浮） | `M218_RESULTS.md`、`m218_fanout_ranker.json`、`M222_RESULTS.md`、`fanout_v2/20261217_004010` |
+| **M5-2** | 同 175 行有效 1536×864 图，Qwen3-VL-8B 4-bit 零样本（仅截图+指令）同集对照 | **51/175 = 29.14%**（parse_errors 31；中位延迟 2,557.5 ms；9.34 min/175）；环境反馈 97.71% 高 +68.57pt | `M223_RESULTS.md`、`m223_fanout_v2_8b.json`；M221 黑图 46 行作废见 `M221_RESULTS.md` |
+| **M5-3** | Live QGIS 单步环境反馈闭环（真实 UIA/桥候选池） | 精确菜单 12/13=92.3% strong（选择 13/13；Web 验证失败）；名称词保持改写对话框 **10/10**（精确与改写均 10/10） | `M219_RESULTS.md`、`M220_RESULTS.md` |
+| **M5-4** | Live QGIS 多步闭环 strong（安全菜单→对话框→取消，均在窗口/环境反馈验证与恢复下） | 两步 **14/14** strong（M229 7/7 + M231 7/7；M224 5/7 lazy-dialog 问题修复）；本地化 3 步 **14/15** strong（M234 5/5、M235 5/6、M236 4/4）；4 步 **5/5** strong（M237）；6 步 **5/5 + 6/6 = 11/11** strong（M238/M239） | `M229_RESULTS.md`、`M231_RESULTS.md`、`M234`–`M239` 各自 `*_RESULTS.md` 与 JSON |
+| **M5-5** | QGIS 可逆**状态改变**（真正 checkable toggle） | `Temporal Controller` **5/5**：checked False→True→False 5/5，pixel after≈7.496 / restore≈0.001；3 其他动作（Show Map Tips / Show Unplaced Labels / Filter Browser）×2 = **6/6**；4 步双 toggle 序列 **5/6** strong（restore 6/6） | `M244_RESULTS.md`、`M245_RESULTS.md`、`M246_RESULTS.md`、`M243_RESULTS.md`（非 checkable 失败记录） |
+| **M5-6** | 跨应用（未训练过的 Notepad 中文 UI）环境反馈菜单打开 | M247 选择/打开 6/6 但像素恢复 5/6 严格 fail；**M248 fresh-process 隔离 6/6 strong**（`文件`/`编辑`/`查看` 精确中文可访问名；MenuItem 4→17/19/8；清理 6/6，无输入/保存） | `M247_RESULTS.md`、`M248_RESULTS.md`、JSON |
+| **M5-7** | 真实 GUI 活跃单步延迟/成本（不含固定等待/点击） | M240 旧观测 2,021.9 ms（观测占 2,020.6；评分 1.04–8.44 ms）→ M241 优化观测 262.73 ms strong（候选集与旧池 Jaccard 1.0，Project top1 一致）→ M242 接入 3 步闭环 5/5 strong，15 步活跃中位 **245.25 ms**（观测 244.2 + 评分 1.68）；比值 **10.43×** vs 8B screenshot-only（**未达 1/100**）、**342.3×** vs 8B+candidate 教师（达 1/100） | `M240_RESULTS.md`、`M241_RESULTS.md`、`M242_RESULTS.md`、JSON |
+
+---
+
+## 2. 语义/开放自然语言边界（明确失败线，不能宣称已解）
+
+| 实验 | 做法 | 结果 | 结论/证据 |
+|---|---|---|---|
+| M225 | 10 条低词面重叠 hard paraphrase live（同 10 安全控件） | **0/10**；top1 全 `Browser`，安全闸拦截无点击；lexical2 1/10 | 词面特征 54 维小策略不会语义改写；`M225_RESULTS.md` |
+| M226 | 8B 教师 + 191 候选列表，10 hard +10 exact | hard **6/10 = 60% partial**；exact 9/10；0 parse errors；中位 83,953 ms；20.4 min | 教师有部分语义但慢/不稳；`M226_RESULTS.md` |
+| M227 | 8B 只看标签+截图生成 55 条改写 → 7,745 参数 ranker 蒸馏 | fresh hard10 **0/10 fail**（dev M225 1/10；exact 选择 10/10；restore 30/30） | 改写多保留标题技术词，未解决；`M227_RESULTS.md` |
+| M228 | 冻结完整 GPT2（124M）last-layer mean-pool cosine / wte / hybrid | fresh hard **0/10**（exact 也 0/10）；wte exact 6/10；hybrid fresh 1/10 | GPT2 路线无信号；`M228_RESULTS.md` |
+
+- M220 的“改写 10/10”仅证明**名称词保持**的模板归一化（lexical2 也 10/10），不能写成自然语言语义泛化。
+- 以上 4 条语义尝试后已按 §5 转向 grounded accessible-name 任务 + 多步/状态/成本；不重复同配置。
+
+---
+
+## 3. 关键口径/仪器更正（必须一起引用）
+
+- **M217/M221 图像数据**：M217 fanout `menubar.png`/`main.png` 全黑；M221 8B 30 min 仅 46/175（0 hit、42 parse errors）**作废**，不是 8B 能力证据；`fanout_v2` M222 修复为 14/14 有效图、175 行同集、1536×864 副本、路径交集 0；M213/M214/M215/M216 旧 fresh55 与 Florence 路线已关闭（M216 0/55），不再调参。
+- **M224 vs M229**：M224 两步 5/7 是 1.1s 等待过短，两个失败项 enabled=True 在 2.5s 后打开（lazy dialog）；M229 2.5s 等待后 7/7 strong。
+- **M230 vs M231**：M230 新任务 4/7 是 step1 被非 menubar 候选（Mesh 面板 y=395；Processing Toolbox offscreen x=4524）挤占；M231 加 menubar 区域过滤后 7/7 strong。
+- **M233 vs M234/M236**：Qt 对话框标准按钮本地化为中文（`取消`/`关闭` 等）；英文 `Cancel` 无候选；且主窗与对话框有同名 `关闭` → M236 用 Step2 对话框 hwnd 作用域；`Show Spatial Bookmarks` 是 checkable=False（M243 失败）。
+- **M238/M239**：脚本 `performed` 字段与文件对话框瞬态 helper hwnd bug 已修，结果以最终干净运行为准（JSON/`M238_RESULTS.md`、`M239_RESULTS.md` 已注）。
+- **M247 vs M248**：Notepad 跨 trial 像素恢复漂移导致严格 fail；M248 每 trial 新进程 + 仅终止新 pid 后 6/6 strong、cleanup 6/6。
+
+---
+
+## 4. 明确不主张（Claim 边界）
+
+1. **不主张**“纯视觉 10⁸ 小模型超过 8B/10¹⁰”：M5-1/M5-2 中环境反馈使用 UIA/菜单候选文本+类型+矩形，8B 是 screenshot-only 1536×864；输入不对称，且 8B 31/175 parse errors；只能表述“10⁸ 小策略 + 环境候选反馈 vs 10¹⁰ 通用 screenshot-only 模型”。
+2. **不主张**自然语言语义改写/跨语言翻译已解：M225–M228 失败；M247/M248 的中文 `文件/编辑/查看` 是精确可访问名匹配，不是英文→中文语义翻译。
+3. **不主张**成本全面达到 1/100：真实 GUI 优化活跃步 245.25ms，相对 8B screenshot-only 2,557.5ms 仅 **10.43×**（未达 1/100）；相对 8B+candidate 教师 83,953ms 为 **342×**；M4 合成 Tk 的 ~1/112（BitBlt/GPU 预处理，170.0ms vs 19,089ms）是独立口径，不得混用。
+4. **不主张**跨软件通用 GUI：仅 QGIS（主）+ Notepad 菜单打开（fresh-process、中文精确标签）；未做复杂状态/文件写/跨应用长任务。
+5. **不主张** M220 的改写 10/10 是语义泛化（名称词保持，lexical2 也 10/10）；**不主张** M218 97.71% 外推到未见指令类型（fresh55 0/10、M216 0/55 已示边界）。
+6. 所有 live 结果 n 小（5–175），单机/单屏/环境为 QGIS 3.44.15；恢复/验证依赖 UIA/bridge/像素；未声明的统计泛化不成立。
+
+---
+
+## 5. 复现入口（按线）
+
+- 数据：`artifacts/computer_use_inloop/fanout_v2/20261217_004010/`（`demo.json`、`shots/`、`shots_1536/`、`v2_manifest.json`）；旧 fanout `artifacts/computer_use_inloop/fanout/20261216_214101/`（仅文本/几何可用，黑图不可视觉评测）。
+- 8B/教师：`experiments/computer_use/m223_fanout_v2_8b.py`（8B 同集 1536）、`m226_8b_semantic_teacher.py` + `m226_teacher_server.py`（hard 教师）。
+- 策略：`m220_paraphrase_policy.py`（M220 配方/训练）、`m241_optimize_observer.py`（优化观测）、`m236_dialog_scoped_close.py`（对话框窗口作用域 UIA 帮助）、`m242_fast_live_loop.py`（优化观测 3 步闭环）、`m244_checkable_temporal_toggle.py`/`m245_checkable_actions.py`/`m246_checkable_sequences.py`（checkable 状态）、`m247_notepad_pilot.py`/`m248_notepad_fresh_process.py`（跨应用 Notepad）。
+- 结果/判据：M217–M248 各 `results/paper/MXXX_PREREG.md` 与 `results/computer_use/MXXX_RESULTS.md`；机器可读 JSON 同目录 `mXXX_*.json`；状态源 `results/paper/AUTONOMY_STATE.json`。
+
+---
+
+## 6. 当前主要 blockers / 下一步候选
+
+- **语义自然语言（M225–M228）**：当前 7,745 参数词面/角色/几何 features + 教师改写/GPT2 编码器均未解低词面重叠 hard paraphrase；如需继续需更强语义编码/更大教师数据或任务重定义（当前按 §5 已暂停该配置重复）。
+- **成本 1/100 vs screenshot-only**：观测（UIA ~0.24s/步）仍主导，当前活跃步 245ms ≈ 1/10.4；要 1/100 需进一步事件驱动/缓存观测或改比较口径（不得偷换口径）；相对 8B+candidate 教师已 >300×。
+- **跨应用/状态验证稳健性**：M248 Notepad 菜单 6/6 strong 已隔离跨 trial 像素漂移；下一步可做 fresh-process Notepad 多菜单顺序（或更强状态动作），或针对语义失败另立新路线；不再重训 Florence。

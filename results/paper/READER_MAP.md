@@ -76,3 +76,14 @@ python experiments/paper/compound_check.py         # 重算「每步^H」预测�
 | 成本 | 1/100 | **✅ ~1/112**（同会话：8B 4-bit 慢臂 19,089 ms vs 快臂 170.0 ms；BitBlt + GPU 预处理 + cudnn.benchmark，`M135`；`M133`/`M134` 失败留档） | `M135_RESULTS.md`、`M134_RESULTS.md`、`M41_RESULTS.md` |
 | 离线 | 必须 | ✅ | M15_DEMO.md |
 > **12-16 里程碑**：M4_ACHIEVED_1216.md（**M4 5/5**：apps 5/5、steps 20/20、vs_big 108/100/86、cost ~1/112、offline ✅）
+
+## 8. M5 真实 GUI 线（2026-12-17 收口）
+
+> **主文档**：`M5_REAL_GUI_REPORT.md`（M218–M248 的可追溯主张、证据路径、判据与边界；0 新采集/0 训练）。
+> 快速定位：
+> - 环境反馈候选排序 fanout_v2 175 行 **97.71%** vs 同集 Qwen3-VL-8B 4-bit screenshot-only **29.14%**（输入不对称 caveat）：`M218_RESULTS.md`、`M223_RESULTS.md`、`M222_RESULTS.md`。
+> - Live QGIS 多步闭环 strong：两步 **14/14**（`M229`/`M231`）、本地化三步 **14/15**（`M234`–`M236`）、四步 **5/5**（`M237`）、六步 **11/11**（`M238`/`M239`）。
+> - 可逆 checkable 状态：Temporal **5/5**、3 动作 **6/6**、4 步序列 **5/6**（`M244`–`M246`）；跨应用 Notepad fresh-process 菜单 **6/6**（`M248`）。
+> - 成本：优化 live 活跃步 **245.25 ms**，相对 8B screenshot-only **10.43×**（未达 1/100），相对 8B+candidate 教师 **342×**（`M240`–`M242`）。
+> - 语义 hard paraphrase 明确失败：M225 0/10、M226 教师 6/10 partial、M227 蒸馏 fresh 0/10、M228 GPT2 0/10（边界，不宣称语义泛化）。
+> - 仪器/作废：M221 黑图作废 / M222 修复；M243 非 checkable 失败（已由 M244 修复）；M247 像素恢复失败（M248 fresh-process 修复）。
