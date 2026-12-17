@@ -84,6 +84,6 @@ python experiments/paper/compound_check.py         # 重算「每步^H」预测�
 > - 环境反馈候选排序 fanout_v2 175 行 **97.71%** vs 同集 Qwen3-VL-8B 4-bit screenshot-only **29.14%**（输入不对称 caveat）：`M218_RESULTS.md`、`M223_RESULTS.md`、`M222_RESULTS.md`。
 > - Live QGIS 多步闭环 strong：两步 **14/14**（`M229`/`M231`）、本地化三步 **14/15**（`M234`–`M236`）、四步 **5/5**（`M237`）、六步 **11/11**（`M238`/`M239`）。
 > - 可逆 checkable 状态：Temporal **5/5**、3 动作 **6/6**、4 步序列 **5/6**（`M244`–`M246`）；跨应用 Notepad fresh-process 菜单 **6/6**（`M248`）、3 菜单顺序 **6/6**（`M250`）、`文件→新建标签页` 菜单项动作 **3/3**（`M251`，含会话跨进程恢复边界）；**负结果**：`新建标签页→关闭选项卡` **0/3**（`M253`，点击正确但 TabItem 不回基线、会话标签累积 4→7，已停该配置）；**对话框安全循环**：`文件→页面设置→Esc` 修正检测后 **3/3 strong**（`M257`；M255 检测口径错 0/3 → M256 诊断证实主窗内嵌模态 #32770 +36 UIA 控件 → M257 Esc 1 次 UIA 0/0、pd_restore 0.0010–0.0019；仅打开/取消无状态改变）。
-> - 成本：优化 live 活跃步 **245.25 ms**（M240–M242）；**M259 MenuItem-only UIA+bridge** 再降到 **90.99 ms**（obs 88.19+score 2.05；bridge 62.91+UIA 27.0；覆盖 10/10）→ vs 8B screenshot-only **28.11×**（仍未达 1/100），vs 8B+candidate 教师 **922.7×**；M4 Tk ~1/112 独立口径。
+> - 成本：优化 live 活跃步 **245.25 ms**（M240–M242）；M259 MenuItem-only UIA+bridge **90.99 ms**；**M261 无 bridge UIA MenuItem** 再降到 **30.26 ms**（obs 29.13+score 1.45；UIA 25.52；覆盖 10/10）→ vs 8B screenshot-only **84.52×**（仍未达 1/100，需 ≤25.575ms），vs 8B+candidate 教师 **2,774.4×**；M4 Tk ~1/112 独立口径。
 > - 语义 hard paraphrase 明确失败：M225 0/10、M226 教师 6/10 partial、M227 蒸馏 fresh 0/10、M228 GPT2 0/10（边界，不宣称语义泛化）。
 > - 仪器/作废：M221 黑图作废 / M222 修复；M243 非 checkable 失败（已由 M244 修复）；M247 像素恢复失败（M248 fresh-process 修复）。
