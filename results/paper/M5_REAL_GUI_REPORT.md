@@ -1,6 +1,6 @@
 # M5 真实 GUI 证据报告（环境反馈策略 / 多步闭环 / 可逆状态 / 跨应用 / 成本）— 2026-12-17
 
-> 用途：收口 M218–M261 的真实 GUI（QGIS + Notepad）主张、证据、数字、判据与**明确边界**；0 新采集 / 0 训练（仅文档）。
+> 用途：收口 M218–M264 的真实 GUI（QGIS + Notepad）主张、证据、数字、判据与**明确边界**；0 新采集 / 0 训练（仅文档）。
 > 重要区分：**M4 的 5/5 记分板**（合成 Tk，见 `M4_ACHIEVED_1216.md`、`GOAL_MILESTONES.md`）已完成且口径不变；本报告是随后 M5 真实 GUI 线的可追溯证据表，不替换/不改写 M0–M4 定义。
 
 ---
@@ -19,7 +19,7 @@
 | **M5-8** | 跨应用 Notepad 顺序/动作：fresh-process 3 菜单顺序打开/Esc/UIA 恢复；以及 `文件→新建标签*` 菜单项状态改变（TabItem 增加） | **M250**：2 序列×3 菜单=**6/6 menu steps strong**（MenuItem 4→17/19/8→4；Esc 1 次/步；清理 2/2 remaining=[]）；**M251**：3/3 strong（`文件` 4→17；唯一 `新建标签页` 菜单项选中点击；TabItem 1→2/2→3/3→4；清理 3/3）；边界：现代 Notepad 跨进程恢复上次会话标签，baseline 1/2/3 而非全新，增量每 trial 成立 | `M250_RESULTS.md`、`M251_RESULTS.md`、JSON |
 | **M5-9** | 跨应用 Notepad **可逆**新建→关闭标签（**负结果/边界**） | **M253 0/3 fail**：4 步（`文件`→`新建标签页` Tab+1→重开 `文件`→`关闭选项卡`）所有 top1/安全闸/点击均正确，但点击后 1.0s UIA TabItem 未减少（仍=base+1）；Notepad 跨进程会话标签累积 **4→5→6→7**；清理 3/3 remaining=[]；无输入/保存；已记 blocker 并停止同配置；跨应用可逆状态不成立（可逆性仍以 QGIS M244–M246 为准） | `M253_RESULTS.md`、`M253_PREREG.md`、`m253_notepad_close_tab.json` |
 | **M5-10** | 跨应用 Notepad **菜单→主窗内嵌页面设置对话框→Esc 恢复**（无状态改变） | M255 0/3（检测口径错+Esc wiring，仪器问题）；**M256 诊断**：`页面设置` 是主窗内嵌模态（主窗 UIA 新增 36 控件含 `页面设置` `[136,130,550,358]` `#32770`、`确定` `[510,444,75,23]`、`取消` `[591,444,75,23]`，无新顶层窗；Esc 1 次 UIA 0 diff、pd_restore 0.0042）；**M257 修正后 3/3 strong**：`文件` 菜单打开 3/3、`页面设置` top1/点击 3/3、UIA 对话框 +36 3/3、Esc 1 次 UIA 0 增/0 删且 pd_restore 0.0010–0.0019、清理 3/3 remaining=[] | `M255_RESULTS.md`、`M256_RESULTS.md`、`M257_RESULTS.md`、JSON |
-| **M5-11** | 真实 QGIS 观测降本（MenuItem-only UIA；M259 带 bridge → M261 **去 bridge** step1/2） | **M259**：bridge+UIA MenuItem 5/5 strong，15 步活跃中位 90.99ms（obs 88.19+score 2.05；bridge 62.91+UIA 27.0）；**M261**：无 bridge、仅 UIA MenuItem 5/5 strong，15 步活跃中位 **30.26 ms**（obs 29.13 + score 1.45；UIA 25.52；按步骤 22.29/30.26/52.94）；覆盖参考 targeted+bridge 观测 **10/10 top1 一致、10/10 目标在主池**；较 M242 245.25ms 快 **8.11×**；比值 **84.52×** vs 8B screenshot-only（**仍未达 1/100**，需 ≤25.575ms，差 1.18×）、**2,774.4×** vs 8B+candidate teacher；恢复 5/5、0 采集 | `M259_RESULTS.md`、`M261_RESULTS.md`、`m261_bridgefree_loop.json` |
+| **M5-11** | 真实 QGIS 观测降本：M259 bridge+UIA MenuItem → M261 去 bridge → M263 step3 Button-only（4/5 仪器误判）→ **M264 修正关闭判据 5/5 strong** | **M259** 90.99ms；**M261** 无 bridge UIA MenuItem 5/5 strong 30.26ms（obs 29.13+score 1.45）；**M263** step3 Button-only 活跃中位 22.56ms=113.4× vs screenshot-only，但 4/5 fail（Raster transient `FlutterMultiWindow` helper 被 all-new_wins 关闭判据误判；fallback 后 restored 5/5）；**M264** 关闭判据改为真实 `dialog_h` 消失 + helper 单列清理：**5/5 strong，15 步活跃中位 25.25 ms**（obs 24.23+score 0.94；按步骤 19.43/25.67/30.32；覆盖 15/15 top1/target；helper 本轮全空、0 fallback、恢复 5/5）；比值 **101.29×** vs 8B screenshot-only 2,557.5ms（**首次达到 1/100 阈值 ≤25.575ms**，余量 0.325ms）、**3,324.9×** vs 8B+candidate teacher；**仅活跃步口径**（不含等待/点击/参考/清理；task_seconds ~10.1s 含等待），n=5 小样本，输入不对称 caveat 仍在 | `M259`/`M261`/`M263`/`M264_RESULTS.md`、`m264_buttononly_fixed_closure.json` |
 
 ---
 
@@ -50,6 +50,8 @@
 - **M255→M256→M257 Notepad 对话框仪器更正**：M255 用“同新 pid 额外顶层窗口”检测 `页面设置` 得 0/3，且 `dialog_appeared=False` 时未发 Esc（wiring bug），pd2 0.0045/1.6472/1.6486；M256 blocking-instrument 查明 `页面设置` 是**主窗内嵌 Win32 `#32770` 模态面板**（无新顶层窗；UIA 新增 36 控件含 `确定`/`取消`；Esc 1 次后 UIA 0 diff、pd 0.0042）；M257 改为主窗全量 UIA 差异检测 + 无条件 Esc，3/3 strong（Esc 1 次恢复 UIA 0/0、pd_restore 0.0010–0.0019）。
 - **M259 观测口径**：step1/2 主观测只用 bridge structure + UIA `MenuItem`；参考 targeted 6 类观测仅用于覆盖校验且不计 active（10/10 top1 一致、10/10 目标覆盖）；bridge structure 中位 62.91ms 为当时瓶颈，UIA MenuItem 27.0ms；比值为同截图/教师参照的活跃步（不含固定等待/点击/参考/清理）。
 - **M261 观测口径**：step1/2 主观测去掉 bridge structure，仅 `qg.descendants(control_type="MenuItem")`（UIA 中位 25.52ms）；候选池 step1 14、step2 20–33；参考 targeted+bridge 观测不计 active，覆盖 10/10 top1 一致/10/10 目标存在；step3 仍为 M36 对话框窗口作用域（中位 52.94ms，剩余主要成本）。
+- **M263→M264 step3 Button-only 与关闭判据**：M263 step3 改为 `win32gui.GetWindowText(dialog_h)` + `M36.wrap_hwnd(dialog_h)` + `descendants(control_type="Button")`（候选 5–40），活跃中位 22.56ms，但 task5 Raster 的 `new_wins` 同时含空标题 `FlutterMultiWindow` helper 与真实 `Raster Calculator` 对话框；旧判据要求 all new_wins 消失，被 helper 误判 False 而触发 fallback（4/5 fail）。M264 判据改为 `dialog_closed = (真实 dialog_h not in wins_after3)`；helper 单列 `helper_new_windows` 并在 cleanup 关闭；本轮 5/5 helper 为空、`still_before/after_cleanup` 5/5 空、真实 dialog_h closed 5/5；即 M263 helper 为瞬态。
+- **M264 成本口径边界**：15 步活跃中位 25.25ms = obs+score（不含 2.5s 对话框 settle、0.75/1.0s 等待、参考观测与 cleanup）；`task_seconds` ~10.1s/任务仅作透明记录，**不是端到端实时性主张**；ratio vs screenshot-only 101.29× 仅比阈值低 0.325ms（25.575ms），n=5/task 小样本；输入不对称 caveat 仍在（环境反馈候选 vs 8B screenshot-only）。
 
 ---
 
@@ -57,7 +59,7 @@
 
 1. **不主张**“纯视觉 10⁸ 小模型超过 8B/10¹⁰”：M5-1/M5-2 中环境反馈使用 UIA/菜单候选文本+类型+矩形，8B 是 screenshot-only 1536×864；输入不对称，且 8B 31/175 parse errors；只能表述“10⁸ 小策略 + 环境候选反馈 vs 10¹⁰ 通用 screenshot-only 模型”。
 2. **不主张**自然语言语义改写/跨语言翻译已解：M225–M228 失败；M247/M248 的中文 `文件/编辑/查看` 是精确可访问名匹配，不是英文→中文语义翻译。
-3. **不主张**成本全面达到 1/100：真实 GUI 最新优化活跃步 30.26ms（M261 无 bridge UIA MenuItem；M259 90.99ms），相对 8B screenshot-only 2,557.5ms 为 **84.52×**（**仍未达 1/100**；需 ≤25.575ms，差 1.18×）；相对 8B+candidate 教师 83,953ms 为 **2,774.4×**；M4 合成 Tk 的 ~1/112（BitBlt/GPU 预处理，170.0ms vs 19,089ms）是独立口径，不得混用。
+3. **不主张**无条件或端到端成本 1/100：真实 GUI **活跃步口径**（obs+score，不含固定等待/点击/参考/清理）最新 M264 为 25.25ms（obs 24.23+score 0.94），相对 8B screenshot-only 2,557.5ms 为 **101.29×**（刚过 1/100 阈值 ≤25.575ms，余量 0.325ms；n=5 小样本）；相对 8B+candidate 教师 83,953ms 为 **3,324.9×**；但单任务 `task_seconds` ~10.1s 含 2.5s settle 等固定等待，**不是端到端实时性主张**；输入不对称 caveat 仍在（环境反馈用 UIA MenuItem/Button 候选+几何 vs 8B screenshot-only 1536×864）；M4 合成 Tk 的 ~1/112（BitBlt/GPU 预处理，170.0ms vs 19,089ms）是独立口径，不得混用。
 4. **不主张**跨软件通用 GUI：仅 QGIS（主）+ Notepad 菜单打开/顺序打开/`新建标签页` 菜单项/`页面设置` 对话框打开-Esc 取消（fresh-process、中文精确标签）；未做文件写/复杂状态/长任务跨应用；**不主张** Notepad 新建标签动作可逆（M253 关闭标签恢复 0/3 fail，会话标签反而累积）；M257 仅打开/取消安全对话框，**未改变任何应用状态**，不构成可逆状态改变。
 5. **不主张** M220 的改写 10/10 是语义泛化（名称词保持，lexical2 也 10/10）；**不主张** M218 97.71% 外推到未见指令类型（fresh55 0/10、M216 0/55 已示边界）。
 6. 所有 live 结果 n 小（5–175），单机/单屏/环境为 QGIS 3.44.15；恢复/验证依赖 UIA/bridge/像素；未声明的统计泛化不成立。
@@ -68,15 +70,15 @@
 
 - 数据：`artifacts/computer_use_inloop/fanout_v2/20261217_004010/`（`demo.json`、`shots/`、`shots_1536/`、`v2_manifest.json`）；旧 fanout `artifacts/computer_use_inloop/fanout/20261216_214101/`（仅文本/几何可用，黑图不可视觉评测）。
 - 8B/教师：`experiments/computer_use/m223_fanout_v2_8b.py`（8B 同集 1536）、`m226_8b_semantic_teacher.py` + `m226_teacher_server.py`（hard 教师）。
-- 策略：`m220_paraphrase_policy.py`（M220 配方/训练）、`m241_optimize_observer.py`（优化观测）、`m236_dialog_scoped_close.py`（对话框窗口作用域 UIA 帮助）、`m242_fast_live_loop.py`（优化观测 3 步闭环）、`m259_menuitem_only_loop.py`（MenuItem-only UIA+bridge 观测闭环）、`m261_bridgefree_loop.py`（无 bridge UIA MenuItem 观测闭环）、`m244_checkable_temporal_toggle.py`/`m245_checkable_actions.py`/`m246_checkable_sequences.py`（checkable 状态）、`m247_notepad_pilot.py`/`m248_notepad_fresh_process.py`/`m250_notepad_menu_sequence.py`/`m251_notepad_new_tab.py`/`m253_notepad_close_tab.py`/`m255_notepad_dialog.py`/`m256_notepad_dialog_probe.py`/`m257_notepad_dialog_restore.py`（跨应用 Notepad）。
-- 结果/判据：M217–M261 各 `results/paper/MXXX_PREREG.md` 与 `results/computer_use/MXXX_RESULTS.md`；机器可读 JSON 同目录 `mXXX_*.json`；状态源 `results/paper/AUTONOMY_STATE.json`。
+- 策略：`m220_paraphrase_policy.py`（M220 配方/训练）、`m241_optimize_observer.py`（优化观测）、`m236_dialog_scoped_close.py`（对话框窗口作用域 UIA 帮助）、`m242_fast_live_loop.py`（优化观测 3 步闭环）、`m259_menuitem_only_loop.py`（MenuItem-only UIA+bridge 观测闭环）、`m261_bridgefree_loop.py`（无 bridge UIA MenuItem 观测闭环）、`m263_dialog_buttononly_loop.py`/`m264_buttononly_fixed_closure.py`（step3 Button-only 观测与修正 dialog_h 关闭判据）、`m244_checkable_temporal_toggle.py`/`m245_checkable_actions.py`/`m246_checkable_sequences.py`（checkable 状态）、`m247_notepad_pilot.py`/`m248_notepad_fresh_process.py`/`m250_notepad_menu_sequence.py`/`m251_notepad_new_tab.py`/`m253_notepad_close_tab.py`/`m255_notepad_dialog.py`/`m256_notepad_dialog_probe.py`/`m257_notepad_dialog_restore.py`（跨应用 Notepad）。
+- 结果/判据：M217–M264 各 `results/paper/MXXX_PREREG.md` 与 `results/computer_use/MXXX_RESULTS.md`；机器可读 JSON 同目录 `mXXX_*.json`；状态源 `results/paper/AUTONOMY_STATE.json`。
 
 ---
 
 ## 6. 当前主要 blockers / 下一步候选
 
 - **语义自然语言（M225–M228）**：当前 7,745 参数词面/角色/几何 features + 教师改写/GPT2 编码器均未解低词面重叠 hard paraphrase；如需继续需更强语义编码/更大教师数据或任务重定义（当前按 §5 已暂停该配置重复）。
-- **成本 1/100 vs screenshot-only**：M259 90.99ms（28.11×）→ **M261 无 bridge UIA MenuItem 观测 30.26ms（84.52×，仍未达 1/100；需 ≤25.575ms，差 1.18×）**；相对 8B+candidate 教师 2,774.4× 已达标；当前剩余瓶颈 step3 对话框 `取消` 观测中位 52.94ms（M36.all_qgis_candidates）与 step1/2 UIA MenuItem ~25.5ms；下一步可测 step3 Button-only 窗口作用域（M263 候选），不得偷换口径。
+- **成本 1/100 vs screenshot-only（活跃步口径）**：M259 90.99ms（28.11×）→ M261 30.26ms（84.52×）→ **M264 25.25ms（101.29×，首次达到 1/100 阈值 ≤25.575ms，余量 0.325ms；obs 24.23+score 0.94；3,324.9× vs candidate teacher）**；该口径不含固定等待/点击/参考/清理（task_seconds ~10.1s 含 settle 等），n=5 小样本、输入不对称 caveat 仍在，不得写成端到端实时性；下一步候选：固定等待/端到端墙钟优化或语义路线（另立 prereg）。
 - **跨应用/状态验证稳健性**：M248 Notepad 单菜单 6/6、M250 顺序 6 菜单 6/6、M251 `新建标签页` 3/3 strong 已完成；M253 `关闭选项卡` 恢复 0/3 fail（会话标签累积 4→7，已停该配置）；M257 `文件→页面设置` 主窗内嵌对话框→Esc 恢复 **3/3 strong**（仅打开/取消、无状态改变）；不再重复 Notepad close-tab 配置；不再重训 Florence。
 
 ## 7. 变更记录
@@ -89,3 +91,4 @@
 | 2026-12-17 | v1.3 | M258 更新：加入 M255（0/3 检测/wiring 问题）、M256（blocking-instrument 页面设置为内嵌模态）、M257（修正后 3/3 strong）证据链（M5-10）；更新仪器更正/边界/复现/索引至 M257 |
 | 2026-12-17 | v1.4 | M260 更新：加入 M259（MenuItem-only UIA+bridge 观测：5/5 strong、活跃中位 90.99ms、28.11× vs screenshot-only 未达 1/100、922.7× vs candidate teacher、覆盖 10/10、bridge 62.9ms 瓶颈）M5-11；更新成本边界/复现/索引至 M259 |
 | 2026-12-17 | v1.5 | M262 更新：M5-11 更新为 M261（无 bridge UIA MenuItem 观测：5/5 strong、活跃中位 30.26ms、84.52× vs screenshot-only 仍未达 1/100、2,774.4× vs candidate teacher、覆盖 10/10、剩余 step3 52.94ms）；更新成本边界/复现/索引至 M261 |
+| 2026-12-17 | v1.6 | M265 更新：加入 M263（step3 Button-only 4/5 fail/helper 误判，22.56ms/113.4×）与 M264（修正 dialog_h 关闭判据后 5/5 strong、活跃中位 25.25ms、101.29× vs screenshot-only 首次达 1/100 活跃步阈值、3,324.9× vs teacher、覆盖 15/15、helper 本轮空）；更新成本口径边界/小样本 caveat/复现/索引至 M264 |
