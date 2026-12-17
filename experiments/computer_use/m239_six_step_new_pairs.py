@@ -106,7 +106,8 @@ def open_dialog_from_menu(model, mu, sd, idf, cands_open, item):
         new_wins = M20.useful_new_windows(wins_before, wins_after)
         dialog_opened = len(new_wins) > 0
         if new_wins:
-            dialog_h = new_wins[0][0]
+            # choose largest-area new window as primary (file dialogs can create transient helper windows)
+            dialog_h = max(new_wins, key=lambda hw: (hw[1].get("w", 0) or 0) * (hw[1].get("h", 0) or 0))[0]
     targets = [{"text": c.get("text"), "enabled": c.get("enabled"), "cls": c.get("cls"),
                 "rect": c.get("rect")}
                for c in cands_open if M20.clean_text(c.get("text") or "").lower() == target]
@@ -121,14 +122,30 @@ def open_dialog_from_menu(model, mu, sd, idf, cands_open, item):
 
 
 def cancel_dialog(pid, dialog_h, new_wins, call):
-    if dialog_h is None:
+    if dialog_h is None or not new_wins:
         return {"performed": False, "selected_correct": False, "safe_cancel": False,
                 "dialog_closed_by_cancel": False, "fallback_used": False, "restored": False}
     time.sleep(0.25)
-    all_cands, qwins = M36.all_qgis_candidates(pid, only_hwnds={dialog_h})
+    scope_handles = {h for h, _ in new_wins}
+    all_cands, qwins = M36.all_qgis_candidates(pid, only_hwnds=scope_handles)
     dedup = cb.dedupe(all_cands, [2560, 1440])
     if len(dedup) != len(all_cands):
         dedup = all_cands
+    if not dedup:
+        res = {"performed": True, "instruction": "Click the '取消' button", "n_cands_all_qgis": 0,
+               "qgis_windows": qwins, "model_top1_text": None, "model_top1_rect": None,
+               "top_enabled": None, "target_candidates": [], "dialog_button_texts": [],
+               "lexical2_top1_text": None, "selected_correct": False, "safe_cancel": False,
+               "clicked": False, "dialog_closed_by_cancel": False, "fallback_used": True,
+               "error": "empty_candidate_pool"}
+        for h, w in new_wins:
+            M20.close_hwnd(h)
+        try:
+            call({"op": "close_dialogs"}, timeout=3)
+        except Exception:
+            pass
+        time.sleep(0.4)
+        return res
     instr = "Click the '取消' button"
     bi, li, ph = M20.score(MODEL_CTX["model"], MODEL_CTX["mu"], MODEL_CTX["sd"], MODEL_CTX["idf"], dedup, instr)
     top = dedup[bi]
@@ -162,7 +179,7 @@ def cancel_dialog(pid, dialog_h, new_wins, call):
         clicked = True
         time.sleep(1.0)
         wins_after = M20.visible_windows()
-        closed = (dialog_h not in wins_after)
+        closed = all(h not in wins_after for h, _ in new_wins)
     res = {"performed": True, "instruction": instr, "n_cands_all_qgis": len(dedup),
            "qgis_windows": qwins, "model_top1_text": txt, "model_top1_rect": r,
            "top_enabled": top.get("enabled"), "target_candidates": targets,
