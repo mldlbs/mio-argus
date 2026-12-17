@@ -1,0 +1,1396 @@
+{
+ "meta": {
+  "tasks_defined": 5,
+  "tasks_run": 5,
+  "aborted": false,
+  "seconds": 85.5,
+  "pid": 30708,
+  "model_train_rows": 243,
+  "model_train_variants": 972,
+  "model_params": 7745,
+  "base_pool": 240,
+  "base_dropdown": 0,
+  "note": "M273: M264 protocol with event-driven waits: step1-2 bridge-free UIA MenuItem-only; step3 dialog Button-only + corrected closure; replace fixed 2.5s dialog settle with 100ms polling of visible windows until new useful window (cap 4s); replace fixed 1.0s close wait with 100ms polling until dialog_h absent (cap 2s); reference observers not scored/not in active_ms; active_ms=obs+score excluding waits/clicks/ref/cleanup; verdict based on task_seconds median"
+ },
+ "summary": {
+  "n_tasks": 5,
+  "full_three_step_success": 5,
+  "full_three_step_rate": 1.0,
+  "step1_selected": 5,
+  "step1_menu_open": 5,
+  "step2_selected": 5,
+  "step2_dialog_opened": 5,
+  "step3_selected": 5,
+  "step3_closed": 5,
+  "restored": 5,
+  "verdict": "strong",
+  "active_ms_all_steps": {
+   "n": 15,
+   "median": 26.78,
+   "mean": 29.58,
+   "p25": 21.74,
+   "p75": 37.57,
+   "min": 18.56,
+   "max": 47.97
+  },
+  "obs_ms_all_steps": {
+   "n": 15,
+   "median": 25.15,
+   "mean": 28.32,
+   "p25": 21.01,
+   "p75": 35.61,
+   "min": 17.73,
+   "max": 46.54
+  },
+  "score_ms_all_steps": {
+   "n": 15,
+   "median": 1.14,
+   "mean": 1.26,
+   "p25": 0.82,
+   "p75": 1.53,
+   "min": 0.63,
+   "max": 2.79
+  },
+  "bridge_ms_step1_2": {
+   "n": 10,
+   "median": 0.0,
+   "mean": 0.0,
+   "p25": 0.0,
+   "p75": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "uia_ms_step1_2": {
+   "n": 10,
+   "median": 24.12,
+   "mean": 26.72,
+   "p25": 20.65,
+   "p75": 32.04,
+   "min": 17.71,
+   "max": 40.99
+  },
+  "active_ms_by_step_type": {
+   "menu_open": {
+    "n": 5,
+    "median": 21.37,
+    "mean": 21.37,
+    "p25": 20.32,
+    "p75": 22.08,
+    "min": 18.56,
+    "max": 24.54
+   },
+   "dialog_open": {
+    "n": 5,
+    "median": 35.25,
+    "mean": 34.65,
+    "p25": 27.11,
+    "p75": 41.27,
+    "min": 26.78,
+    "max": 42.83
+   },
+   "cancel_close": {
+    "n": 5,
+    "median": 30.65,
+    "mean": 32.71,
+    "p25": 23.66,
+    "p75": 39.89,
+    "min": 21.4,
+    "max": 47.97
+   }
+  },
+  "ratio_vs_8b_screenshot": 95.5,
+  "ratio_vs_8b_candidate_teacher": 3134.91,
+  "target_vs_m242_active_median_245_25": 9.158,
+  "target_vs_m259_active_median_90_99": 3.398,
+  "target_vs_m261_active_median_30_26": 1.13,
+  "meets_1_over_100_vs_8b_screenshot": false,
+  "task_seconds": {
+   "n": 5,
+   "median": 7.32,
+   "mean": 7.13,
+   "p25": 6.81,
+   "p75": 7.36,
+   "min": 6.7,
+   "max": 7.46
+  },
+  "settle_wait_s": {
+   "n": 5,
+   "median": 0.61,
+   "mean": 0.37,
+   "p25": 0.0,
+   "p75": 0.61,
+   "min": 0.0,
+   "max": 0.61
+  },
+  "close_wait_s": {
+   "n": 5,
+   "median": 0.0,
+   "mean": 0.0,
+   "p25": 0.0,
+   "p75": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "strong_5of5_task_median_lt_9_0": true,
+  "partial_5of5_task_median_lt_10_1": false,
+  "coverage_checks": {
+   "n": 15,
+   "top1_match_vs_targeted_ref": 15,
+   "primary_target_present": 15,
+   "checks": [
+    {
+     "task": "Project -> Properties…",
+     "step": 1,
+     "primary_n_cands": 14,
+     "ref_n_cands": 22,
+     "primary_top1": "Project",
+     "ref_top1": "Project",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 242.23
+    },
+    {
+     "task": "Project -> Properties…",
+     "step": 2,
+     "primary_n_cands": 33,
+     "ref_n_cands": 259,
+     "primary_top1": "Properties…",
+     "ref_top1": "Properties…",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 282.68
+    },
+    {
+     "task": "Project -> Properties…",
+     "step": 3,
+     "primary_n_cands": 5,
+     "ref_n_cands": 56,
+     "primary_top1": "取消",
+     "ref_top1": "取消",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 103.08
+    },
+    {
+     "task": "Settings -> Custom Projections…",
+     "step": 1,
+     "primary_n_cands": 14,
+     "ref_n_cands": 22,
+     "primary_top1": "Settings",
+     "ref_top1": "Settings",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 227.87
+    },
+    {
+     "task": "Settings -> Custom Projections…",
+     "step": 2,
+     "primary_n_cands": 20,
+     "ref_n_cands": 246,
+     "primary_top1": "Custom Projections…",
+     "ref_top1": "Custom Projections…",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 280.61
+    },
+    {
+     "task": "Settings -> Custom Projections…",
+     "step": 3,
+     "primary_n_cands": 8,
+     "ref_n_cands": 41,
+     "primary_top1": "取消",
+     "ref_top1": "取消",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 50.05
+    },
+    {
+     "task": "Settings -> Interface Customization…",
+     "step": 1,
+     "primary_n_cands": 14,
+     "ref_n_cands": 22,
+     "primary_top1": "Settings",
+     "ref_top1": "Settings",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 242.59
+    },
+    {
+     "task": "Settings -> Interface Customization…",
+     "step": 2,
+     "primary_n_cands": 20,
+     "ref_n_cands": 246,
+     "primary_top1": "Interface Customization…",
+     "ref_top1": "Interface Customization…",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 241.45
+    },
+    {
+     "task": "Settings -> Interface Customization…",
+     "step": 3,
+     "primary_n_cands": 13,
+     "ref_n_cands": 41,
+     "primary_top1": "取消",
+     "ref_top1": "取消",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 48.07
+    },
+    {
+     "task": "Settings -> Options…",
+     "step": 1,
+     "primary_n_cands": 14,
+     "ref_n_cands": 22,
+     "primary_top1": "Settings",
+     "ref_top1": "Settings",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 237.2
+    },
+    {
+     "task": "Settings -> Options…",
+     "step": 2,
+     "primary_n_cands": 20,
+     "ref_n_cands": 246,
+     "primary_top1": "Options…",
+     "ref_top1": "Options…",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 277.64
+    },
+    {
+     "task": "Settings -> Options…",
+     "step": 3,
+     "primary_n_cands": 8,
+     "ref_n_cands": 41,
+     "primary_top1": "取消",
+     "ref_top1": "取消",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 50.31
+    },
+    {
+     "task": "Raster -> Raster Calculator…",
+     "step": 1,
+     "primary_n_cands": 14,
+     "ref_n_cands": 22,
+     "primary_top1": "Raster",
+     "ref_top1": "Raster",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 240.53
+    },
+    {
+     "task": "Raster -> Raster Calculator…",
+     "step": 2,
+     "primary_n_cands": 21,
+     "ref_n_cands": 247,
+     "primary_top1": "Raster Calculator…",
+     "ref_top1": "Raster Calculator…",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 276.69
+    },
+    {
+     "task": "Raster -> Raster Calculator…",
+     "step": 3,
+     "primary_n_cands": 40,
+     "ref_n_cands": 74,
+     "primary_top1": "取消",
+     "ref_top1": "取消",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 112.85
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "task": "Project -> Properties…",
+   "menu": "Project",
+   "item": "Properties…",
+   "step1": {
+    "instruction": "Click the 'Project' menuitem",
+    "obs_ms": 23.13,
+    "bridge_ms": 0.0,
+    "uia_ms": 23.11,
+    "score_ms": 1.42,
+    "active_ms": 24.54,
+    "n_cands_all": 14,
+    "n_cands_menubar": 14,
+    "model_top1_text": "Project",
+    "model_top1_rect": [
+     6,
+     23,
+     48,
+     22
+    ],
+    "selected_correct": true,
+    "safe_menubar": true,
+    "clicked": true,
+    "lexical2_top1_text": "Project",
+    "dropdown_before": 0,
+    "dropdown_open": 18,
+    "menu_open_verified": true,
+    "primary_target_present": true,
+    "ref_top1": "Project",
+    "ref_n_menubar": 22,
+    "ref_obs_ms": 242.23
+   },
+   "step2": {
+    "performed": true,
+    "instruction": "Click the 'Properties…' menuitem",
+    "obs_ms": 41.03,
+    "bridge_ms": 0.0,
+    "uia_ms": 40.99,
+    "score_ms": 1.8,
+    "active_ms": 42.83,
+    "ref_obs_ms": 282.68,
+    "n_cands_open": 33,
+    "model_top1_text": "Properties…",
+    "model_top1_rect": [
+     6,
+     303,
+     307,
+     25
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "Properties…",
+      "enabled": true,
+      "cls": "MenuItem",
+      "rect": [
+       6,
+       303,
+       307,
+       25
+      ]
+     }
+    ],
+    "lexical2_top1_text": "Properties…",
+    "selected_correct": true,
+    "safe_item": true,
+    "clicked": true,
+    "dialog_opened": true,
+    "wait_seconds": 0.61,
+    "wait_mode": "poll_visible_windows_100ms_cap4s",
+    "primary_target_present": true,
+    "ref_top1": "Properties…",
+    "new_windows": [
+     {
+      "title": "Project Properties — CRS",
+      "cls": "Qt51513QWindowIcon",
+      "handle": 2231354
+     }
+    ],
+    "restored": true
+   },
+   "step3": {
+    "performed": true,
+    "instruction": "Click the '取消' button",
+    "obs_ms": 37.1,
+    "score_ms": 2.79,
+    "active_ms": 39.89,
+    "wait_seconds": 0.0,
+    "wait_mode": "poll_visible_windows_100ms_cap2s",
+    "obs_kind": "dialog_button_only",
+    "wrap_ms": 5.43,
+    "desc_ms": 31.65,
+    "ref_obs_ms": 103.08,
+    "n_cands_button_only": 5,
+    "n_cands_all_qgis": 5,
+    "qgis_windows": [
+     {
+      "handle": 2231354,
+      "title": "Project Properties — CRS"
+     }
+    ],
+    "dialog_h": 2231354,
+    "dialog_closed_criterion": "chosen_dialog_h_absent",
+    "helper_new_windows": [],
+    "other_new_windows_still_visible_after_click": [],
+    "model_top1_text": "取消",
+    "model_top1_rect": [
+     850,
+     1104,
+     80,
+     20
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "取消",
+      "cls": "Button",
+      "rect": [
+       850,
+       1104,
+       80,
+       20
+      ],
+      "enabled": true,
+      "win_title": "Project Properties — CRS"
+     }
+    ],
+    "dialog_button_texts": [
+     {
+      "text": "关闭",
+      "enabled": true,
+      "win_title": "Project Properties — CRS"
+     },
+     {
+      "text": "确定",
+      "enabled": true,
+      "win_title": "Project Properties — CRS"
+     },
+     {
+      "text": "取消",
+      "enabled": true,
+      "win_title": "Project Properties — CRS"
+     },
+     {
+      "text": "帮助",
+      "enabled": true,
+      "win_title": "Project Properties — CRS"
+     },
+     {
+      "text": "应用",
+      "enabled": true,
+      "win_title": "Project Properties — CRS"
+     }
+    ],
+    "lexical2_top1_text": "取消",
+    "selected_correct": true,
+    "safe_cancel": true,
+    "clicked": true,
+    "dialog_closed_by_cancel": true,
+    "fallback_used": false,
+    "primary_target_present": true,
+    "ref_top1": "取消",
+    "restored": true
+   },
+   "still_before_cleanup": [],
+   "still_after_cleanup": [],
+   "full_three_step_success": true,
+   "restored": true,
+   "task_seconds": 7.46
+  },
+  {
+   "task": "Settings -> Custom Projections…",
+   "menu": "Settings",
+   "item": "Custom Projections…",
+   "step1": {
+    "instruction": "Click the 'Settings' menuitem",
+    "obs_ms": 21.25,
+    "bridge_ms": 0.0,
+    "uia_ms": 21.23,
+    "score_ms": 0.82,
+    "active_ms": 22.08,
+    "n_cands_all": 14,
+    "n_cands_menubar": 14,
+    "model_top1_text": "Settings",
+    "model_top1_rect": [
+     182,
+     23,
+     54,
+     22
+    ],
+    "selected_correct": true,
+    "safe_menubar": true,
+    "clicked": true,
+    "lexical2_top1_text": "Settings",
+    "dropdown_before": 0,
+    "dropdown_open": 5,
+    "menu_open_verified": true,
+    "primary_target_present": true,
+    "ref_top1": "Settings",
+    "ref_n_menubar": 22,
+    "ref_obs_ms": 227.87
+   },
+   "step2": {
+    "performed": true,
+    "instruction": "Click the 'Custom Projections…' menuitem",
+    "obs_ms": 39.39,
+    "bridge_ms": 0.0,
+    "uia_ms": 39.36,
+    "score_ms": 1.88,
+    "active_ms": 41.27,
+    "ref_obs_ms": 280.61,
+    "n_cands_open": 20,
+    "model_top1_text": "Custom Projections…",
+    "model_top1_rect": [
+     182,
+     95,
+     244,
+     25
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "Custom Projections…",
+      "enabled": true,
+      "cls": "MenuItem",
+      "rect": [
+       182,
+       95,
+       244,
+       25
+      ]
+     }
+    ],
+    "lexical2_top1_text": "Custom Projections…",
+    "selected_correct": true,
+    "safe_item": true,
+    "clicked": true,
+    "dialog_opened": true,
+    "wait_seconds": 0.61,
+    "wait_mode": "poll_visible_windows_100ms_cap4s",
+    "primary_target_present": true,
+    "ref_top1": "Custom Projections…",
+    "new_windows": [
+     {
+      "title": "Options — User Defined CRS",
+      "cls": "Qt51513QWindowIcon",
+      "handle": 2362426
+     }
+    ],
+    "restored": true
+   },
+   "step3": {
+    "performed": true,
+    "instruction": "Click the '取消' button",
+    "obs_ms": 23.02,
+    "score_ms": 0.64,
+    "active_ms": 23.66,
+    "wait_seconds": 0.0,
+    "wait_mode": "poll_visible_windows_100ms_cap2s",
+    "obs_kind": "dialog_button_only",
+    "wrap_ms": 1.82,
+    "desc_ms": 21.19,
+    "ref_obs_ms": 50.05,
+    "n_cands_button_only": 8,
+    "n_cands_all_qgis": 8,
+    "qgis_windows": [
+     {
+      "handle": 2362426,
+      "title": "Options — User Defined CRS"
+     }
+    ],
+    "dialog_h": 2362426,
+    "dialog_closed_criterion": "chosen_dialog_h_absent",
+    "helper_new_windows": [],
+    "other_new_windows_still_visible_after_click": [],
+    "model_top1_text": "取消",
+    "model_top1_rect": [
+     1754,
+     875,
+     80,
+     20
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "取消",
+      "cls": "Button",
+      "rect": [
+       1754,
+       875,
+       80,
+       20
+      ],
+      "enabled": true,
+      "win_title": "Options — User Defined CRS"
+     }
+    ],
+    "dialog_button_texts": [
+     {
+      "text": "关闭",
+      "enabled": true,
+      "win_title": "Options — User Defined CRS"
+     },
+     {
+      "text": "Definition",
+      "enabled": false,
+      "win_title": "Options — User Defined CRS"
+     },
+     {
+      "text": "Validate",
+      "enabled": false,
+      "win_title": "Options — User Defined CRS"
+     },
+     {
+      "text": "Test",
+      "enabled": false,
+      "win_title": "Options — User Defined CRS"
+     },
+     {
+      "text": "确定",
+      "enabled": true,
+      "win_title": "Options — User Defined CRS"
+     },
+     {
+      "text": "取消",
+      "enabled": true,
+      "win_title": "Options — User Defined CRS"
+     },
+     {
+      "text": "帮助",
+      "enabled": true,
+      "win_title": "Options — User Defined CRS"
+     }
+    ],
+    "lexical2_top1_text": "取消",
+    "selected_correct": true,
+    "safe_cancel": true,
+    "clicked": true,
+    "dialog_closed_by_cancel": true,
+    "fallback_used": false,
+    "primary_target_present": true,
+    "ref_top1": "取消",
+    "restored": true
+   },
+   "still_before_cleanup": [],
+   "still_after_cleanup": [],
+   "full_three_step_success": true,
+   "restored": true,
+   "task_seconds": 7.36
+  },
+  {
+   "task": "Settings -> Interface Customization…",
+   "menu": "Settings",
+   "item": "Interface Customization…",
+   "step1": {
+    "instruction": "Click the 'Settings' menuitem",
+    "obs_ms": 20.48,
+    "bridge_ms": 0.0,
+    "uia_ms": 20.46,
+    "score_ms": 0.88,
+    "active_ms": 21.37,
+    "n_cands_all": 14,
+    "n_cands_menubar": 14,
+    "model_top1_text": "Settings",
+    "model_top1_rect": [
+     182,
+     23,
+     54,
+     22
+    ],
+    "selected_correct": true,
+    "safe_menubar": true,
+    "clicked": true,
+    "lexical2_top1_text": "Settings",
+    "dropdown_before": 0,
+    "dropdown_open": 5,
+    "menu_open_verified": true,
+    "primary_target_present": true,
+    "ref_top1": "Settings",
+    "ref_n_menubar": 22,
+    "ref_obs_ms": 242.59
+   },
+   "step2": {
+    "performed": true,
+    "instruction": "Click the 'Interface Customization…' menuitem",
+    "obs_ms": 25.93,
+    "bridge_ms": 0.0,
+    "uia_ms": 25.9,
+    "score_ms": 1.18,
+    "active_ms": 27.11,
+    "ref_obs_ms": 241.45,
+    "n_cands_open": 20,
+    "model_top1_text": "Interface Customization…",
+    "model_top1_rect": [
+     182,
+     147,
+     244,
+     25
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "Interface Customization…",
+      "enabled": true,
+      "cls": "MenuItem",
+      "rect": [
+       182,
+       147,
+       244,
+       25
+      ]
+     }
+    ],
+    "lexical2_top1_text": "Interface Customization…",
+    "selected_correct": true,
+    "safe_item": true,
+    "clicked": true,
+    "dialog_opened": true,
+    "wait_seconds": 0.0,
+    "wait_mode": "poll_visible_windows_100ms_cap4s",
+    "primary_target_present": true,
+    "ref_top1": "Interface Customization…",
+    "new_windows": [
+     {
+      "title": "Interface Customization",
+      "cls": "Qt51513QWindowIcon",
+      "handle": 17957990
+     }
+    ],
+    "restored": true
+   },
+   "step3": {
+    "performed": true,
+    "instruction": "Click the '取消' button",
+    "obs_ms": 29.94,
+    "score_ms": 0.71,
+    "active_ms": 30.65,
+    "wait_seconds": 0.0,
+    "wait_mode": "poll_visible_windows_100ms_cap2s",
+    "obs_kind": "dialog_button_only",
+    "wrap_ms": 1.38,
+    "desc_ms": 28.54,
+    "ref_obs_ms": 48.07,
+    "n_cands_button_only": 13,
+    "n_cands_all_qgis": 13,
+    "qgis_windows": [
+     {
+      "handle": 17957990,
+      "title": "Interface Customization"
+     }
+    ],
+    "dialog_h": 17957990,
+    "dialog_closed_criterion": "chosen_dialog_h_absent",
+    "helper_new_windows": [],
+    "other_new_windows_still_visible_after_click": [],
+    "model_top1_text": "取消",
+    "model_top1_rect": [
+     1270,
+     864,
+     80,
+     20
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "取消",
+      "cls": "Button",
+      "rect": [
+       1270,
+       864,
+       80,
+       20
+      ],
+      "enabled": true,
+      "win_title": "Interface Customization"
+     }
+    ],
+    "dialog_button_texts": [
+     {
+      "text": "最小化",
+      "enabled": true,
+      "win_title": "Interface Customization"
+     },
+     {
+      "text": "最大化",
+      "enabled": true,
+      "win_title": "Interface Customization"
+     },
+     {
+      "text": "关闭",
+      "enabled": true,
+      "win_title": "Interface Customization"
+     },
+     {
+      "text": "确定",
+      "enabled": true,
+      "win_title": "Interface Customization"
+     },
+     {
+      "text": "取消",
+      "enabled": true,
+      "win_title": "Interface Customization"
+     },
+     {
+      "text": "帮助",
+      "enabled": true,
+      "win_title": "Interface Customization"
+     },
+     {
+      "text": "应用",
+      "enabled": true,
+      "win_title": "Interface Customization"
+     },
+     {
+      "text": "重置",
+      "enabled": true,
+      "win_title": "Interface Customization"
+     },
+     {
+      "text": "Save",
+      "enabled": false,
+      "win_title": "Interface Customization"
+     },
+     {
+      "text": "Load",
+      "enabled": false,
+      "win_title": "Interface Customization"
+     },
+     {
+      "text": "Expand All",
+      "enabled": false,
+      "win_title": "Interface Customization"
+     },
+     {
+      "text": "Collapse All",
+      "enabled": false,
+      "win_title": "Interface Customization"
+     },
+     {
+      "text": "Check All",
+      "enabled": false,
+      "win_title": "Interface Customization"
+     }
+    ],
+    "lexical2_top1_text": "取消",
+    "selected_correct": true,
+    "safe_cancel": true,
+    "clicked": true,
+    "dialog_closed_by_cancel": true,
+    "fallback_used": false,
+    "primary_target_present": true,
+    "ref_top1": "取消",
+    "restored": true
+   },
+   "still_before_cleanup": [],
+   "still_after_cleanup": [],
+   "full_three_step_success": true,
+   "restored": true,
+   "task_seconds": 6.7
+  },
+  {
+   "task": "Settings -> Options…",
+   "menu": "Settings",
+   "item": "Options…",
+   "step1": {
+    "instruction": "Click the 'Settings' menuitem",
+    "obs_ms": 19.26,
+    "bridge_ms": 0.0,
+    "uia_ms": 19.24,
+    "score_ms": 1.06,
+    "active_ms": 20.32,
+    "n_cands_all": 14,
+    "n_cands_menubar": 14,
+    "model_top1_text": "Settings",
+    "model_top1_rect": [
+     182,
+     23,
+     54,
+     22
+    ],
+    "selected_correct": true,
+    "safe_menubar": true,
+    "clicked": true,
+    "lexical2_top1_text": "Settings",
+    "dropdown_before": 0,
+    "dropdown_open": 5,
+    "menu_open_verified": true,
+    "primary_target_present": true,
+    "ref_top1": "Settings",
+    "ref_n_menubar": 22,
+    "ref_obs_ms": 237.2
+   },
+   "step2": {
+    "performed": true,
+    "instruction": "Click the 'Options…' menuitem",
+    "obs_ms": 25.15,
+    "bridge_ms": 0.0,
+    "uia_ms": 25.12,
+    "score_ms": 1.63,
+    "active_ms": 26.78,
+    "ref_obs_ms": 277.64,
+    "n_cands_open": 20,
+    "model_top1_text": "Options…",
+    "model_top1_rect": [
+     182,
+     174,
+     244,
+     25
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "Options…",
+      "enabled": true,
+      "cls": "MenuItem",
+      "rect": [
+       182,
+       174,
+       244,
+       25
+      ]
+     }
+    ],
+    "lexical2_top1_text": "Options…",
+    "selected_correct": true,
+    "safe_item": true,
+    "clicked": true,
+    "dialog_opened": true,
+    "wait_seconds": 0.61,
+    "wait_mode": "poll_visible_windows_100ms_cap4s",
+    "primary_target_present": true,
+    "ref_top1": "Options…",
+    "new_windows": [
+     {
+      "title": "Options — User Defined CRS",
+      "cls": "Qt51513QWindowIcon",
+      "handle": 1903494
+     }
+    ],
+    "restored": true
+   },
+   "step3": {
+    "performed": true,
+    "instruction": "Click the '取消' button",
+    "obs_ms": 20.77,
+    "score_ms": 0.63,
+    "active_ms": 21.4,
+    "wait_seconds": 0.0,
+    "wait_mode": "poll_visible_windows_100ms_cap2s",
+    "obs_kind": "dialog_button_only",
+    "wrap_ms": 2.2,
+    "desc_ms": 18.56,
+    "ref_obs_ms": 50.31,
+    "n_cands_button_only": 8,
+    "n_cands_all_qgis": 8,
+    "qgis_windows": [
+     {
+      "handle": 1903494,
+      "title": "Options — User Defined CRS"
+     }
+    ],
+    "dialog_h": 1903494,
+    "dialog_closed_criterion": "chosen_dialog_h_absent",
+    "helper_new_windows": [],
+    "other_new_windows_still_visible_after_click": [],
+    "model_top1_text": "取消",
+    "model_top1_rect": [
+     1754,
+     875,
+     80,
+     20
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "取消",
+      "cls": "Button",
+      "rect": [
+       1754,
+       875,
+       80,
+       20
+      ],
+      "enabled": true,
+      "win_title": "Options — User Defined CRS"
+     }
+    ],
+    "dialog_button_texts": [
+     {
+      "text": "关闭",
+      "enabled": true,
+      "win_title": "Options — User Defined CRS"
+     },
+     {
+      "text": "Definition",
+      "enabled": false,
+      "win_title": "Options — User Defined CRS"
+     },
+     {
+      "text": "Validate",
+      "enabled": false,
+      "win_title": "Options — User Defined CRS"
+     },
+     {
+      "text": "Test",
+      "enabled": false,
+      "win_title": "Options — User Defined CRS"
+     },
+     {
+      "text": "确定",
+      "enabled": true,
+      "win_title": "Options — User Defined CRS"
+     },
+     {
+      "text": "取消",
+      "enabled": true,
+      "win_title": "Options — User Defined CRS"
+     },
+     {
+      "text": "帮助",
+      "enabled": true,
+      "win_title": "Options — User Defined CRS"
+     }
+    ],
+    "lexical2_top1_text": "取消",
+    "selected_correct": true,
+    "safe_cancel": true,
+    "clicked": true,
+    "dialog_closed_by_cancel": true,
+    "fallback_used": false,
+    "primary_target_present": true,
+    "ref_top1": "取消",
+    "restored": true
+   },
+   "still_before_cleanup": [],
+   "still_after_cleanup": [],
+   "full_three_step_success": true,
+   "restored": true,
+   "task_seconds": 7.32
+  },
+  {
+   "task": "Raster -> Raster Calculator…",
+   "menu": "Raster",
+   "item": "Raster Calculator…",
+   "step1": {
+    "instruction": "Click the 'Raster' menuitem",
+    "obs_ms": 17.73,
+    "bridge_ms": 0.0,
+    "uia_ms": 17.71,
+    "score_ms": 0.83,
+    "active_ms": 18.56,
+    "n_cands_all": 14,
+    "n_cands_menubar": 14,
+    "model_top1_text": "Raster",
+    "model_top1_rect": [
+     349,
+     23,
+     45,
+     22
+    ],
+    "selected_correct": true,
+    "safe_menubar": true,
+    "clicked": true,
+    "lexical2_top1_text": "Raster",
+    "dropdown_before": 0,
+    "dropdown_open": 6,
+    "menu_open_verified": true,
+    "primary_target_present": true,
+    "ref_top1": "Raster",
+    "ref_n_menubar": 22,
+    "ref_obs_ms": 240.53
+   },
+   "step2": {
+    "performed": true,
+    "instruction": "Click the 'Raster Calculator…' menuitem",
+    "obs_ms": 34.11,
+    "bridge_ms": 0.0,
+    "uia_ms": 34.09,
+    "score_ms": 1.14,
+    "active_ms": 35.25,
+    "ref_obs_ms": 276.69,
+    "n_cands_open": 21,
+    "model_top1_text": "Raster Calculator…",
+    "model_top1_rect": [
+     349,
+     45,
+     206,
+     25
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "Raster Calculator…",
+      "enabled": true,
+      "cls": "MenuItem",
+      "rect": [
+       349,
+       45,
+       206,
+       25
+      ]
+     }
+    ],
+    "lexical2_top1_text": "Raster Calculator…",
+    "selected_correct": true,
+    "safe_item": true,
+    "clicked": true,
+    "dialog_opened": true,
+    "wait_seconds": 0.0,
+    "wait_mode": "poll_visible_windows_100ms_cap4s",
+    "primary_target_present": true,
+    "ref_top1": "Raster Calculator…",
+    "new_windows": [
+     {
+      "title": "Raster Calculator",
+      "cls": "Qt51513QWindowIcon",
+      "handle": 2034566
+     }
+    ],
+    "restored": true
+   },
+   "step3": {
+    "performed": true,
+    "instruction": "Click the '取消' button",
+    "obs_ms": 46.54,
+    "score_ms": 1.43,
+    "active_ms": 47.97,
+    "wait_seconds": 0.0,
+    "wait_mode": "poll_visible_windows_100ms_cap2s",
+    "obs_kind": "dialog_button_only",
+    "wrap_ms": 3.21,
+    "desc_ms": 43.31,
+    "ref_obs_ms": 112.85,
+    "n_cands_button_only": 40,
+    "n_cands_all_qgis": 40,
+    "qgis_windows": [
+     {
+      "handle": 2034566,
+      "title": "Raster Calculator"
+     }
+    ],
+    "dialog_h": 2034566,
+    "dialog_closed_criterion": "chosen_dialog_h_absent",
+    "helper_new_windows": [],
+    "other_new_windows_still_visible_after_click": [],
+    "model_top1_text": "取消",
+    "model_top1_rect": [
+     1569,
+     964,
+     80,
+     20
+    ],
+    "top_enabled": true,
+    "target_candidates": [
+     {
+      "text": "取消",
+      "cls": "Button",
+      "rect": [
+       1569,
+       964,
+       80,
+       20
+      ],
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     }
+    ],
+    "dialog_button_texts": [
+     {
+      "text": "关闭",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "Operators",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "+",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "*",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "(",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "min",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "IF",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "cos",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "acos",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "-",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "/",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": ")",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "max",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "AND",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "sin",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "asin",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "<",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": ">",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "=",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "abs",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "OR",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "tan",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "atan",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "<=",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": ">=",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "!=",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "^",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "sqrt",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "log10",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "ln",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "…",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "Spatial Extent",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "Layer",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "Layout Map",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "Bookmark",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "Map Canvas Extent",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "Create Options",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "确定",
+      "enabled": false,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "取消",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     },
+     {
+      "text": "帮助",
+      "enabled": true,
+      "win_title": "Raster Calculator"
+     }
+    ],
+    "lexical2_top1_text": "取消",
+    "selected_correct": true,
+    "safe_cancel": true,
+    "clicked": true,
+    "dialog_closed_by_cancel": true,
+    "fallback_used": false,
+    "primary_target_present": true,
+    "ref_top1": "取消",
+    "restored": true
+   },
+   "still_before_cleanup": [],
+   "still_after_cleanup": [],
+   "full_three_step_success": true,
+   "restored": true,
+   "task_seconds": 6.81
+  }
+ ]
+}
