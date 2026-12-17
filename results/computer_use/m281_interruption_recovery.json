@@ -1,0 +1,334 @@
+{
+ "meta": {
+  "n_trials": 5,
+  "tasks_run": 3,
+  "aborted": true,
+  "seconds": 99.2,
+  "pid": 30708,
+  "model_params": 7745,
+  "model_train_rows": 243,
+  "model_train_variants": 972,
+  "base_pool": 240,
+  "base_dropdown": 0,
+  "esc_cap_s": 2.0,
+  "settle_cap_s": 4.0,
+  "note": "M281 interruption/recovery pilot: policy opens menu/item dialog then ONE external Esc injected instead of policy close click; poll visible windows 100ms cap2s until real dialog_h gone; verify restore/cleanup; no input/save; 0 collection"
+ },
+ "summary": {
+  "n": 3,
+  "full_interruption_success": 2,
+  "restored": 2,
+  "interrupt_recovered": 2,
+  "verdict": "fail",
+  "strong_5of5_restored_5of5": false,
+  "partial_4of5_restored_5of5": false,
+  "interrupt_recovery_ms": {
+   "n": 2,
+   "median": 102.72,
+   "mean": 102.72,
+   "p25": 102.69,
+   "p75": 102.76,
+   "min": 102.66,
+   "max": 102.79
+  },
+  "settle_wait_s": {
+   "n": 3,
+   "median": 0.81,
+   "mean": 1.8,
+   "p25": 0.66,
+   "p75": 2.45,
+   "min": 0.51,
+   "max": 4.08
+  },
+  "coverage_checks": {
+   "n": 6,
+   "top1_match_vs_targeted_ref": 6,
+   "primary_target_present": 6,
+   "checks": [
+    {
+     "task": "Project -> Properties…",
+     "step": 1,
+     "primary_n_cands": 14,
+     "ref_n_cands": 22,
+     "primary_top1": "Project",
+     "ref_top1": "Project",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 320.2
+    },
+    {
+     "task": "Project -> Properties…",
+     "step": 2,
+     "primary_n_cands": 33,
+     "ref_n_cands": 259,
+     "primary_top1": "Properties…",
+     "ref_top1": "Properties…",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 332.27
+    },
+    {
+     "task": "Settings -> Custom Projections…",
+     "step": 1,
+     "primary_n_cands": 14,
+     "ref_n_cands": 22,
+     "primary_top1": "Settings",
+     "ref_top1": "Settings",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 269.33
+    },
+    {
+     "task": "Settings -> Custom Projections…",
+     "step": 2,
+     "primary_n_cands": 20,
+     "ref_n_cands": 246,
+     "primary_top1": "Custom Projections…",
+     "ref_top1": "Custom Projections…",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 332.37
+    },
+    {
+     "task": "Settings -> Interface Customization…",
+     "step": 1,
+     "primary_n_cands": 14,
+     "ref_n_cands": 22,
+     "primary_top1": "Settings",
+     "ref_top1": "Settings",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 311.84
+    },
+    {
+     "task": "Settings -> Interface Customization…",
+     "step": 2,
+     "primary_n_cands": 20,
+     "ref_n_cands": 245,
+     "primary_top1": "Interface Customization…",
+     "ref_top1": "Interface Customization…",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 297.47
+    }
+   ]
+  },
+  "fallback_trials": 0,
+  "error_clicks": 0
+ },
+ "trials": [
+  {
+   "trial": 1,
+   "task": "Project -> Properties…",
+   "menu": "Project",
+   "item": "Properties…",
+   "step1": {
+    "instruction": "Click the 'Project' menuitem",
+    "n_cands": 14,
+    "model_top1_text": "Project",
+    "model_top1_rect": [
+     6,
+     23,
+     48,
+     22
+    ],
+    "top_enabled": true,
+    "top_class": null,
+    "top_control_type": "MenuItem",
+    "click_point": [
+     30.0,
+     34.0
+    ],
+    "score_ms": 1.27,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "Project"
+   },
+   "step2": {
+    "instruction": "Click the 'Properties…' menuitem",
+    "n_cands": 33,
+    "model_top1_text": "Properties…",
+    "model_top1_rect": [
+     6,
+     303,
+     307,
+     25
+    ],
+    "top_enabled": true,
+    "top_class": null,
+    "top_control_type": "MenuItem",
+    "click_point": [
+     159.5,
+     315.5
+    ],
+    "score_ms": 1.71,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "Properties…"
+   },
+   "menu_open_verified": true,
+   "dialog_opened": true,
+   "settle_wait_s": 0.51,
+   "dialog_h": 44632534,
+   "helper_new_windows": [],
+   "interruption": "inject_1_esc_no_close_click",
+   "interrupt_recovery_ms": 102.66,
+   "interrupt_recovered": true,
+   "still_after_interrupt": [],
+   "fallback_used": false,
+   "still_before_cleanup": [],
+   "still_after_cleanup": [],
+   "dialog_gone_final": true,
+   "dd_end": 0,
+   "base_dd": 0,
+   "ping_ok": true,
+   "restored": true,
+   "full_interruption_success": true,
+   "task_seconds": 7.4
+  },
+  {
+   "trial": 2,
+   "task": "Settings -> Custom Projections…",
+   "menu": "Settings",
+   "item": "Custom Projections…",
+   "step1": {
+    "instruction": "Click the 'Settings' menuitem",
+    "n_cands": 14,
+    "model_top1_text": "Settings",
+    "model_top1_rect": [
+     182,
+     23,
+     54,
+     22
+    ],
+    "top_enabled": true,
+    "top_class": null,
+    "top_control_type": "MenuItem",
+    "click_point": [
+     209.0,
+     34.0
+    ],
+    "score_ms": 0.64,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "Settings"
+   },
+   "step2": {
+    "instruction": "Click the 'Custom Projections…' menuitem",
+    "n_cands": 20,
+    "model_top1_text": "Custom Projections…",
+    "model_top1_rect": [
+     182,
+     95,
+     244,
+     25
+    ],
+    "top_enabled": true,
+    "top_class": null,
+    "top_control_type": "MenuItem",
+    "click_point": [
+     304.0,
+     107.5
+    ],
+    "score_ms": 1.2,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "Custom Projections…"
+   },
+   "menu_open_verified": true,
+   "dialog_opened": true,
+   "settle_wait_s": 0.81,
+   "dialog_h": 44763606,
+   "helper_new_windows": [],
+   "interruption": "inject_1_esc_no_close_click",
+   "interrupt_recovery_ms": 102.79,
+   "interrupt_recovered": true,
+   "still_after_interrupt": [],
+   "fallback_used": false,
+   "still_before_cleanup": [],
+   "still_after_cleanup": [],
+   "dialog_gone_final": true,
+   "dd_end": 0,
+   "base_dd": 0,
+   "ping_ok": true,
+   "restored": true,
+   "full_interruption_success": true,
+   "task_seconds": 7.68
+  },
+  {
+   "trial": 3,
+   "task": "Settings -> Interface Customization…",
+   "menu": "Settings",
+   "item": "Interface Customization…",
+   "step1": {
+    "instruction": "Click the 'Settings' menuitem",
+    "n_cands": 14,
+    "model_top1_text": "Settings",
+    "model_top1_rect": [
+     182,
+     23,
+     54,
+     22
+    ],
+    "top_enabled": true,
+    "top_class": null,
+    "top_control_type": "MenuItem",
+    "click_point": [
+     209.0,
+     34.0
+    ],
+    "score_ms": 1.28,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "Settings"
+   },
+   "step2": {
+    "instruction": "Click the 'Interface Customization…' menuitem",
+    "n_cands": 20,
+    "model_top1_text": "Interface Customization…",
+    "model_top1_rect": [
+     182,
+     147,
+     244,
+     25
+    ],
+    "top_enabled": true,
+    "top_class": null,
+    "top_control_type": "MenuItem",
+    "click_point": [
+     304.0,
+     159.5
+    ],
+    "score_ms": 1.1,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "Interface Customization…"
+   },
+   "menu_open_verified": true,
+   "dialog_opened": false,
+   "settle_wait_s": 4.08,
+   "dialog_h": null,
+   "helper_new_windows": [],
+   "interruption": "inject_1_esc_no_close_click",
+   "interrupt_recovery_ms": null,
+   "interrupt_recovered": false,
+   "still_after_interrupt": [],
+   "fallback_used": false,
+   "still_before_cleanup": [],
+   "still_after_cleanup": [],
+   "dialog_gone_final": true,
+   "dd_end": 1,
+   "base_dd": 0,
+   "ping_ok": true,
+   "restored": false,
+   "full_interruption_success": false,
+   "task_seconds": 10.74
+  }
+ ]
+}
