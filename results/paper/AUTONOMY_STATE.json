@@ -1,19 +1,19 @@
 {
- "version": 506,
- "updated": "2026-12-19T00:41:28",
- "last_run": "2026-12-19T00:41:28",
+ "version": 507,
+ "updated": "2026-12-19T01:13:01",
+ "last_run": "2026-12-19T01:13:01",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M315-settle-2s-before-final-temporal-sequences",
-  "what": "Write M315 prereg and repeat M313 protocol with 2.0s settle before final screenshot on fresh QGIS pid10408 (Temporal three-action event-polled forward/reverse sequences, 2 seq x2=4 trials/24 steps); test whether 0.17-0.28 small pixel residual after 0.7s is longer-tail redraw/tooltip; criteria strong 4/4 steps/restored and all final pd <=0.05, partial 4/4 but any final pd >0.05, fail <4/4; 0 collection, deterministic M220 refit ~0.5 train min",
-  "moves": "M5 evidence refinement: test whether extending settle from 0.7s to 2.0s removes residual final pd >0.05 in multi-toggle Temporal sequences (distinguish longer-tail redraw vs persistent small residual)",
-  "expected_delta": "4/4 steps/restored/recovery 0, 24/24 checked, final pd values; verdict strong if all final pd <=0.05 else partial; 0 collection",
-  "stop_rule": "one prereg + one live session <=30min, 0 collection, deterministic refit <=1 train min; fresh QGIS pid10408; only Temporal/MapTips/Unplaced; poll cap2s; 0 error clicks; restore each trial; record actual result no retry loop; no Florence",
-  "why": "M313 left 0.17-0.28 final pd in 2/4 trials after 0.7s settle; testing 2.0s settle determines whether residual is longer-tail redraw or persistent small state/layout diff",
-  "cost": "<=30min live, 0 collection, deterministic refit ~30-55s (0.5-1.0 train min); today train 0.5/600 min, collect 0/2; QGIS pid 10408 running"
+  "id": "M316-update-m5-report-m315-partial-blocker",
+  "what": "Update results/paper/M5_REAL_GUI_REPORT.md (v1.31) and READER_MAP section 8 with M315 2.0s settle Temporal three-action sequences partial (4/4 steps/restored, final symdiff 0, final pd 0.0538/0.1582/0.0081/0.0004, 2/4 >0.05); record settle-extension route stopped after M313+M315 partials in boundaries/blockers (pixel-exact claim dropped; checked-state restoration 4/4); update M5-5/instrumentation/boundary item9/scripts/index/changelog v1.31",
+  "moves": "M5 traceability update: record M315 partial result and settle-route stopped blocker, finalize pixel restoration boundary honestly",
+  "expected_delta": "M5 report v1.31 + READER_MAP include M315 numbers and stopped-route blocker; check_status_numbers pass; 0 training/collection",
+  "stop_rule": "one documentation update <=20min; 0 training/collection; cite existing evidence only; no unsupported claims; no Florence",
+  "why": "M315 repeated partial at 2.0s settle; per section 5 route stops and M5 report must record blocker and drop pixel-exact claim while preserving checked-state evidence",
+  "cost": "0 training, 0 collection"
  },
  "attempts": [
   {
@@ -2535,6 +2535,11 @@
    "date": "2026-12-19",
    "action": "M314 update M5_REAL_GUI_REPORT.md (v1.30) + READER_MAP with M313 0.7s settle partial result and refined pixel caveat scope",
    "result": "report v1.30 covers M218-M313; M5-5 includes M313 partial (4/4 steps/restored, final symdiff 0, final pd 0.0058/0.2831/0.0016/0.1696, 2/4 >0.05); boundaries/scripts/index/changelog updated; READER_MAP updated; check_status_numbers pending; 0 training/collection"
+  },
+  {
+   "date": "2026-12-19",
+   "action": "M315 Temporal three-action event-polled sequences with 2.0s settle before final screenshot (4 trials/24 steps)",
+   "result": "partial per prereg: 4/4 steps/restored/recovery 0, final symdiff 0, final pd 0.0538/0.1582/0.0081/0.0004 (2/4 >0.05, max 0.1582); 2.0s settle does not eliminate small residual; settle-extension route stopped after 2 partials; 0 collection, 0.5 train min"
   }
  ],
  "blockers": [
@@ -2564,12 +2569,17 @@
   "M241: optimized live observation 262.7ms / active step 263.6ms; vs 8B screenshot-only ratio 9.70x still NOT 1/100 (vs 8B candidate-list teacher 318x meets 1/100); UIA observation remains dominant, cost boundary for screenshot-only comparison remains",
   "M253: Notepad 关闭选项卡 click selected/clicked correctly but UIA TabItem count did not decrease (0/3); session tabs accumulated 4->5->6->7 across fresh launches; no input/save; need not repeat close-tab config; cross-app reversible state boundary stands",
   "M255 blocker-instrument: Notepad 页面设置 click top1/correct 3/3 but dialog not seen via same-pid extra top-level window; Esc skipped when detection false; need M256 diagnostic probe with broader UIA/all-window detection and unconditional Esc; do not conclude dialog route failure yet",
-  "M285 interruption route stopped per section 5 after 3 failed attempts (M281 2/3 aborted, M283 3/5, M285 fresh QGIS 3/5): consecutive 4th/5th tasks after modal dialogs show no dialog within 4s even with visible+UIA dual detection; fresh QGIS base_pool 238/0 did not fix; Esc recovery ~103ms works when dialog detected; do not repeat same interruption config"
+  "M285 interruption route stopped per section 5 after 3 failed attempts (M281 2/3 aborted, M283 3/5, M285 fresh QGIS 3/5): consecutive 4th/5th tasks after modal dialogs show no dialog within 4s even with visible+UIA dual detection; fresh QGIS base_pool 238/0 did not fix; Esc recovery ~103ms works when dialog detected; do not repeat same interruption config",
+  {
+   "id": "settle-pixel-restoration",
+   "date": "2026-12-19",
+   "summary": "Pixel-exact restoration after multi-toggle Temporal sequences not achieved by settle waiting: M313 0.7s settle partial (final pd max 0.2831, 2/4 >0.05) and M315 2.0s settle partial (final pd max 0.1582, 2/4 >0.05) while checked/symdiff restored 4/4; route stopped after 2 partials per section 5; do not repeat same pixel criterion; checked-state restoration remains primary evidence."
+  }
  ],
  "budget": {
   "date": "2026-12-19",
-  "train_runs_today": 1,
-  "train_minutes_today": 0.5,
+  "train_runs_today": 2,
+  "train_minutes_today": 1.0,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 0,
@@ -3078,7 +3088,8 @@
   "m311_diagnostic_temporal_close_animation_timing": "M311 read-only blocking-instrument diagnostic on fresh QGIS pid10408: 2 Temporal open/close cycles; open checked True wait 81.47/61.85ms pd_open 13.57; close checked False wait 49.39/47.32ms; pd vs baseline at +0.05s 0.1728/0.1702, +0.2s 0.1715/0.1694, +0.5s 0.0037/0.0015, +1.0s 0.0046/0.0017, +2.0s 0.0051/0.0018; final checked baseline restored 2/2, symdiff 0. Verdict animation-timing 2/2: M309 trial9 final pd 13.097 was captured during panel-close animation/redraw, not persistent layout residual; checked restores immediately, pixels settle by ~0.5s (do not claim instantaneous pixel-exact restore). 0 collection; deterministic M220 refit 30.5s (0.5 train min; today 14.9/600, collect 0/2). Next M312: update M5_REAL_GUI_REPORT.md (v1.29) + READER_MAP section 8 with M311 animation-timing diagnosis and revised M309 pixel caveat; 0 training/collection.",
   "m312_m5_report_v129_m311_animation_timing_diagnosis": "M312 documentation update completed: M5_REAL_GUI_REPORT.md v1.29 now covers M218-M311; M5-5 and instrumentation note revised with M311 animation-timing diagnosis (2 cycles: +0.05/0.2s pd~0.17 -> +0.5s 0.0015-0.0037 -> +2.0s 0.0018-0.0051; open pd 13.57; checked/sym restored), M309 trial9 13.097 caveat revised to panel-close animation/redraw frame (not persistent layout residual; no instantaneous pixel-exact claim). Boundary item 9, reproduction script m311, evidence index to M311, blockers checkable line with M313 settle-before-final-screenshot candidate, v1.29 change log updated. READER_MAP updated. check_status_numbers to verify; 0 training/collection. Next M313: repeat M307 Temporal three-action event-polled sequences (2 seq x2=4 trials/24 steps) on fresh QGIS pid10408 with 0.7s redraw settle before final screenshot; check whether all 4 final pd <=0.05 (validates animation explanation in-sequence); 0 collection, deterministic M220 refit ~0.5 train min.",
   "m313_settle_0p7s_sequence_partial_pixel_residual": "M313 M307 Temporal three-action event-polled sequences with 0.7s redraw settle before final screenshot on fresh QGIS pid10408/base_pool238/dd0 (2 seq x2=4 trials/24 steps): steps 4/4 full success (24/24 checked, restored 4/4, recovery 0, 0 error clicks, ping 4/4), final symdiff all 0; final pd 0.0058/0.2831/0.0016/0.1696 -> 2/4 >0.05 -> PREREG VERDICT PARTIAL (all_final_pd_le_0_05 false, max 0.2831). Interpretation: 0.7s wait removed 13-level residual vs M309 trial9 13.097, consistent with M311 Temporal panel close animation; but 0.17-0.28 residual persists after 0.7s in 2/4 (likely MapTips/overlay/toolbar redraw longer tail), so animation-timing window applies to standalone Temporal close, not full pixel restoration after multi-toggle sequences. trial_seconds median 7.28s (6.78-8.85; +0.7s settle), step_wait median 63.12ms (43.23-89.06), total 72.2s. 0 collection; deterministic M220 refit ~30s (0.5 train min; new day 2026-12-19 budget reset: train 0.5/600, collect 0/2). Next M314: update M5_REAL_GUI_REPORT.md (v1.30) + READER_MAP section 8 with M313 partial result and refined M311/M309 pixel caveat scope; 0 training/collection.",
-  "m314_m5_report_v130_m313_partial_0p7s_settle": "M314 documentation update completed: M5_REAL_GUI_REPORT.md v1.30 now covers M218-M313; M5-5 extended with M313 0.7s settle Temporal three-action sequences partial per prereg (4/4 steps/restored, 24/24 checked, recovery 0, final symdiff all 0; final pd 0.0058/0.2831/0.0016/0.1696 -> 2/4 >0.05, max 0.2831; trial_seconds median 7.28s, step_wait 63.12ms). Refined pixel caveat scope: M311 animation-timing applies to single Temporal close in isolation, M313 shows small 0.17-0.28 residual persists after 0.7s in multi-toggle sequences; no pixel-exact claim. Updated instrumentation note M313, boundary item 9, script m313, evidence index to M313, blockers line with M315 2.0s settle candidate, v1.30 change log. READER_MAP updated. check_status_numbers to verify; 0 training/collection. Next M315: repeat M313 protocol with 2.0s settle before final screenshot (2 seq x2=4 trials/24 steps) to test whether small residual is longer-tail redraw; criteria strong 4/4 and all final pd <=0.05; 0 collection, deterministic M220 refit ~0.5 train min."
+  "m314_m5_report_v130_m313_partial_0p7s_settle": "M314 documentation update completed: M5_REAL_GUI_REPORT.md v1.30 now covers M218-M313; M5-5 extended with M313 0.7s settle Temporal three-action sequences partial per prereg (4/4 steps/restored, 24/24 checked, recovery 0, final symdiff all 0; final pd 0.0058/0.2831/0.0016/0.1696 -> 2/4 >0.05, max 0.2831; trial_seconds median 7.28s, step_wait 63.12ms). Refined pixel caveat scope: M311 animation-timing applies to single Temporal close in isolation, M313 shows small 0.17-0.28 residual persists after 0.7s in multi-toggle sequences; no pixel-exact claim. Updated instrumentation note M313, boundary item 9, script m313, evidence index to M313, blockers line with M315 2.0s settle candidate, v1.30 change log. READER_MAP updated. check_status_numbers to verify; 0 training/collection. Next M315: repeat M313 protocol with 2.0s settle before final screenshot (2 seq x2=4 trials/24 steps) to test whether small residual is longer-tail redraw; criteria strong 4/4 and all final pd <=0.05; 0 collection, deterministic M220 refit ~0.5 train min.",
+  "m315_2s_settle_partial_route_stopped": "M315 repeated M313 Temporal three-action event-polled sequences with 2.0s settle before final screenshot (2 seq x2=4 trials/24 steps) on fresh QGIS pid10408/base_pool238/dd0: steps 4/4 full success (24/24 checked, restored 4/4, recovery 0, 0 error clicks, final symdiff all 0), final pd 0.0538/0.1582/0.0081/0.0004 -> 2/4 >0.05, max 0.1582 -> PREREG VERDICT PARTIAL again. Compared M313 0.7s partial (max 0.2831): extending settle to 2.0s does not bring all trials <=0.05; small residual ~0.05-0.28 persists in some trials while checked/symdiff restored (source not localized). Settle-extension route stopped after 2 partial neg results per section 5 (M313 0.7s, M315 2.0s) - do not repeat same pixel criterion third time; pixel-exact restoration claim dropped, checked-state restoration remains 4/4. trial_seconds median 7.79s (7.69-7.89), step_wait median 66.26ms (41.31-89.55), total 73.1s. 0 collection; deterministic M220 refit 31.6s (0.5 train min; today 1.0/600, collect 0/2). Next M316: update M5_REAL_GUI_REPORT.md (v1.31) + READER_MAP with M315 partial and settle-route stopped blocker; 0 training/collection."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
