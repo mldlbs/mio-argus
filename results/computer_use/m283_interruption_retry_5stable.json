@@ -1,0 +1,520 @@
+{
+ "meta": {
+  "n_trials": 5,
+  "tasks_run": 5,
+  "aborted": false,
+  "seconds": 93.3,
+  "pid": 30708,
+  "model_params": 7745,
+  "model_train_rows": 243,
+  "model_train_variants": 972,
+  "base_pool": 290,
+  "base_dropdown": 1,
+  "esc_cap_s": 2.0,
+  "settle_cap_s": 4.0,
+  "note": "M283 interruption/recovery retry on 5 stable safe tasks (Project Properties, Custom Projections, Options, Raster Calculator, Snapping Options; exclude Interface Customization): policy opens menu/item dialog then ONE external Esc injected instead of policy close click; poll visible windows 100ms cap2s until real dialog_h gone; verify restore/cleanup; no input/save; 0 collection"
+ },
+ "summary": {
+  "n": 5,
+  "full_interruption_success": 3,
+  "restored": 5,
+  "interrupt_recovered": 3,
+  "verdict": "fail",
+  "strong_5of5_restored_5of5": false,
+  "partial_4of5_restored_5of5": false,
+  "interrupt_recovery_ms": {
+   "n": 3,
+   "median": 101.7,
+   "mean": 101.67,
+   "p25": 101.58,
+   "p75": 101.77,
+   "min": 101.46,
+   "max": 101.84
+  },
+  "settle_wait_s": {
+   "n": 5,
+   "median": 0.71,
+   "mean": 2.02,
+   "p25": 0.71,
+   "p75": 4.04,
+   "min": 0.61,
+   "max": 4.05
+  },
+  "coverage_checks": {
+   "n": 10,
+   "top1_match_vs_targeted_ref": 10,
+   "primary_target_present": 10,
+   "checks": [
+    {
+     "task": "Project -> Properties…",
+     "step": 1,
+     "primary_n_cands": 14,
+     "ref_n_cands": 22,
+     "primary_top1": "Project",
+     "ref_top1": "Project",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 306.09
+    },
+    {
+     "task": "Project -> Properties…",
+     "step": 2,
+     "primary_n_cands": 34,
+     "ref_n_cands": 309,
+     "primary_top1": "Properties…",
+     "ref_top1": "Properties…",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 376.32
+    },
+    {
+     "task": "Settings -> Custom Projections…",
+     "step": 1,
+     "primary_n_cands": 14,
+     "ref_n_cands": 22,
+     "primary_top1": "Settings",
+     "ref_top1": "Settings",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 320.26
+    },
+    {
+     "task": "Settings -> Custom Projections…",
+     "step": 2,
+     "primary_n_cands": 21,
+     "ref_n_cands": 296,
+     "primary_top1": "Custom Projections…",
+     "ref_top1": "Custom Projections…",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 375.38
+    },
+    {
+     "task": "Settings -> Options…",
+     "step": 1,
+     "primary_n_cands": 14,
+     "ref_n_cands": 22,
+     "primary_top1": "Settings",
+     "ref_top1": "Settings",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 297.79
+    },
+    {
+     "task": "Settings -> Options…",
+     "step": 2,
+     "primary_n_cands": 21,
+     "ref_n_cands": 296,
+     "primary_top1": "Options…",
+     "ref_top1": "Options…",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 347.12
+    },
+    {
+     "task": "Raster -> Raster Calculator…",
+     "step": 1,
+     "primary_n_cands": 14,
+     "ref_n_cands": 22,
+     "primary_top1": "Raster",
+     "ref_top1": "Raster",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 300.01
+    },
+    {
+     "task": "Raster -> Raster Calculator…",
+     "step": 2,
+     "primary_n_cands": 22,
+     "ref_n_cands": 297,
+     "primary_top1": "Raster Calculator…",
+     "ref_top1": "Raster Calculator…",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 334.11
+    },
+    {
+     "task": "Project -> Snapping Options…",
+     "step": 1,
+     "primary_n_cands": 14,
+     "ref_n_cands": 22,
+     "primary_top1": "Project",
+     "ref_top1": "Project",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 342.78
+    },
+    {
+     "task": "Project -> Snapping Options…",
+     "step": 2,
+     "primary_n_cands": 34,
+     "ref_n_cands": 309,
+     "primary_top1": "Snapping Options…",
+     "ref_top1": "Snapping Options…",
+     "top1_match": true,
+     "primary_target_present": true,
+     "ref_obs_ms": 326.72
+    }
+   ]
+  },
+  "fallback_trials": 0,
+  "error_clicks": 0
+ },
+ "trials": [
+  {
+   "trial": 1,
+   "task": "Project -> Properties…",
+   "menu": "Project",
+   "item": "Properties…",
+   "step1": {
+    "instruction": "Click the 'Project' menuitem",
+    "n_cands": 14,
+    "model_top1_text": "Project",
+    "model_top1_rect": [
+     6,
+     23,
+     48,
+     22
+    ],
+    "top_enabled": true,
+    "top_class": null,
+    "top_control_type": "MenuItem",
+    "click_point": [
+     30.0,
+     34.0
+    ],
+    "score_ms": 1.19,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "Project"
+   },
+   "step2": {
+    "instruction": "Click the 'Properties…' menuitem",
+    "n_cands": 34,
+    "model_top1_text": "Properties…",
+    "model_top1_rect": [
+     6,
+     303,
+     307,
+     25
+    ],
+    "top_enabled": true,
+    "top_class": null,
+    "top_control_type": "MenuItem",
+    "click_point": [
+     159.5,
+     315.5
+    ],
+    "score_ms": 2.46,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "Properties…"
+   },
+   "menu_open_verified": true,
+   "dialog_opened": true,
+   "settle_wait_s": 0.61,
+   "dialog_h": 4261256,
+   "helper_new_windows": [],
+   "interruption": "inject_1_esc_no_close_click",
+   "interrupt_recovery_ms": 101.7,
+   "interrupt_recovered": true,
+   "still_after_interrupt": [],
+   "fallback_used": false,
+   "still_before_cleanup": [],
+   "still_after_cleanup": [],
+   "dialog_gone_final": true,
+   "dd_end": 1,
+   "base_dd": 1,
+   "ping_ok": true,
+   "restored": true,
+   "full_interruption_success": true,
+   "task_seconds": 7.6
+  },
+  {
+   "trial": 2,
+   "task": "Settings -> Custom Projections…",
+   "menu": "Settings",
+   "item": "Custom Projections…",
+   "step1": {
+    "instruction": "Click the 'Settings' menuitem",
+    "n_cands": 14,
+    "model_top1_text": "Settings",
+    "model_top1_rect": [
+     182,
+     23,
+     54,
+     22
+    ],
+    "top_enabled": true,
+    "top_class": null,
+    "top_control_type": "MenuItem",
+    "click_point": [
+     209.0,
+     34.0
+    ],
+    "score_ms": 0.78,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "Settings"
+   },
+   "step2": {
+    "instruction": "Click the 'Custom Projections…' menuitem",
+    "n_cands": 21,
+    "model_top1_text": "Custom Projections…",
+    "model_top1_rect": [
+     182,
+     95,
+     244,
+     25
+    ],
+    "top_enabled": true,
+    "top_class": null,
+    "top_control_type": "MenuItem",
+    "click_point": [
+     304.0,
+     107.5
+    ],
+    "score_ms": 1.64,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "Custom Projections…"
+   },
+   "menu_open_verified": true,
+   "dialog_opened": true,
+   "settle_wait_s": 0.71,
+   "dialog_h": 4392328,
+   "helper_new_windows": [],
+   "interruption": "inject_1_esc_no_close_click",
+   "interrupt_recovery_ms": 101.46,
+   "interrupt_recovered": true,
+   "still_after_interrupt": [],
+   "fallback_used": false,
+   "still_before_cleanup": [],
+   "still_after_cleanup": [],
+   "dialog_gone_final": true,
+   "dd_end": 1,
+   "base_dd": 1,
+   "ping_ok": true,
+   "restored": true,
+   "full_interruption_success": true,
+   "task_seconds": 7.68
+  },
+  {
+   "trial": 3,
+   "task": "Settings -> Options…",
+   "menu": "Settings",
+   "item": "Options…",
+   "step1": {
+    "instruction": "Click the 'Settings' menuitem",
+    "n_cands": 14,
+    "model_top1_text": "Settings",
+    "model_top1_rect": [
+     182,
+     23,
+     54,
+     22
+    ],
+    "top_enabled": true,
+    "top_class": null,
+    "top_control_type": "MenuItem",
+    "click_point": [
+     209.0,
+     34.0
+    ],
+    "score_ms": 0.75,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "Settings"
+   },
+   "step2": {
+    "instruction": "Click the 'Options…' menuitem",
+    "n_cands": 21,
+    "model_top1_text": "Options…",
+    "model_top1_rect": [
+     182,
+     174,
+     244,
+     25
+    ],
+    "top_enabled": true,
+    "top_class": null,
+    "top_control_type": "MenuItem",
+    "click_point": [
+     304.0,
+     186.5
+    ],
+    "score_ms": 1.79,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "Options…"
+   },
+   "menu_open_verified": true,
+   "dialog_opened": true,
+   "settle_wait_s": 0.71,
+   "dialog_h": 14288122,
+   "helper_new_windows": [],
+   "interruption": "inject_1_esc_no_close_click",
+   "interrupt_recovery_ms": 101.84,
+   "interrupt_recovered": true,
+   "still_after_interrupt": [],
+   "fallback_used": false,
+   "still_before_cleanup": [],
+   "still_after_cleanup": [],
+   "dialog_gone_final": true,
+   "dd_end": 1,
+   "base_dd": 1,
+   "ping_ok": true,
+   "restored": true,
+   "full_interruption_success": true,
+   "task_seconds": 7.61
+  },
+  {
+   "trial": 4,
+   "task": "Raster -> Raster Calculator…",
+   "menu": "Raster",
+   "item": "Raster Calculator…",
+   "step1": {
+    "instruction": "Click the 'Raster' menuitem",
+    "n_cands": 14,
+    "model_top1_text": "Raster",
+    "model_top1_rect": [
+     349,
+     23,
+     45,
+     22
+    ],
+    "top_enabled": true,
+    "top_class": null,
+    "top_control_type": "MenuItem",
+    "click_point": [
+     371.5,
+     34.0
+    ],
+    "score_ms": 0.59,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "Raster"
+   },
+   "step2": {
+    "instruction": "Click the 'Raster Calculator…' menuitem",
+    "n_cands": 22,
+    "model_top1_text": "Raster Calculator…",
+    "model_top1_rect": [
+     349,
+     45,
+     206,
+     25
+    ],
+    "top_enabled": true,
+    "top_class": null,
+    "top_control_type": "MenuItem",
+    "click_point": [
+     452.0,
+     57.5
+    ],
+    "score_ms": 1.1,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "Raster Calculator…"
+   },
+   "menu_open_verified": true,
+   "dialog_opened": false,
+   "settle_wait_s": 4.05,
+   "dialog_h": null,
+   "helper_new_windows": [],
+   "interruption": "inject_1_esc_no_close_click",
+   "interrupt_recovery_ms": null,
+   "interrupt_recovered": false,
+   "still_after_interrupt": [],
+   "fallback_used": false,
+   "still_before_cleanup": [],
+   "still_after_cleanup": [],
+   "dialog_gone_final": true,
+   "dd_end": 1,
+   "base_dd": 1,
+   "ping_ok": true,
+   "restored": true,
+   "full_interruption_success": false,
+   "task_seconds": 10.61
+  },
+  {
+   "trial": 5,
+   "task": "Project -> Snapping Options…",
+   "menu": "Project",
+   "item": "Snapping Options…",
+   "step1": {
+    "instruction": "Click the 'Project' menuitem",
+    "n_cands": 14,
+    "model_top1_text": "Project",
+    "model_top1_rect": [
+     6,
+     23,
+     48,
+     22
+    ],
+    "top_enabled": true,
+    "top_class": null,
+    "top_control_type": "MenuItem",
+    "click_point": [
+     30.0,
+     34.0
+    ],
+    "score_ms": 0.54,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "Project"
+   },
+   "step2": {
+    "instruction": "Click the 'Snapping Options…' menuitem",
+    "n_cands": 34,
+    "model_top1_text": "Snapping Options…",
+    "model_top1_rect": [
+     6,
+     328,
+     307,
+     25
+    ],
+    "top_enabled": true,
+    "top_class": null,
+    "top_control_type": "MenuItem",
+    "click_point": [
+     159.5,
+     340.5
+    ],
+    "score_ms": 1.61,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "Snapping Options…"
+   },
+   "menu_open_verified": true,
+   "dialog_opened": false,
+   "settle_wait_s": 4.04,
+   "dialog_h": null,
+   "helper_new_windows": [],
+   "interruption": "inject_1_esc_no_close_click",
+   "interrupt_recovery_ms": null,
+   "interrupt_recovered": false,
+   "still_after_interrupt": [],
+   "fallback_used": false,
+   "still_before_cleanup": [],
+   "still_after_cleanup": [],
+   "dialog_gone_final": true,
+   "dd_end": 1,
+   "base_dd": 1,
+   "ping_ok": true,
+   "restored": true,
+   "full_interruption_success": false,
+   "task_seconds": 10.7
+  }
+ ]
+}
