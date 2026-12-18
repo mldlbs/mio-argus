@@ -228,26 +228,25 @@
 
 <div class="wrap">
   <header class="hero">
-    <div class="kicker">MioArgus · 2026-11-19 → 2026-12-16</div>
-    <h1>项目<em>路线图</em><br/>28 天，29 个里程碑</h1>
+    <div class="kicker">MioArgus · 2026-11-19 → 2026-12-18</div>
+    <h1>项目<em>路线图</em><br/>30 天，36 个里程碑</h1>
     <p class="lede">
-      验证一个 10⁸ 参数的接地策略能否在长任务上替代通用大模型。2026-12-16 记分板 5/5：
-      5 个应用、20 步任务 96%、单步成本 1/112、全离线。边界：只在自写合成 Tk 程序上成立。
+      合成 Tk 上记分板 5/5；12-16 转向真实 GUI：环境反馈候选 + 7,745 参数排序器，
+      真实 QGIS 175 行 top-1 97.7%（8B 仅截图 29.1%），live 闭环 9 个任务 9/9、开关三动作 12/12。
     </p>
     <div class="chips">
-      <div class="chip"><b>28</b> 天</div>
-      <div class="chip"><b>29</b> 个里程碑</div>
+      <div class="chip"><b>30</b> 天</div>
+      <div class="chip"><b>36</b> 个里程碑</div>
       <div class="chip"><b>8</b> 个押注（5 弃 / 3 通）</div>
-      <div class="chip ok">记分板 <b>5 / 5</b></div>
-      <div class="chip">成本 <b>1/112</b></div>
-      <div class="chip">30 标签 <b>99.7%</b></div>
-      <div class="chip bad">真实 GUI <b>关闭</b></div>
+      <div class="chip ok">合成 Tk <b>5 / 5</b></div>
+      <div class="chip ok">真实 GUI 排序 <b>97.7%</b></div>
+      <div class="chip">vs 8B <b>+68.6pt</b></div>
     </div>
     <p class="xlink"><a href="/argus/">← 项目介绍：一次训练到底跑了什么</a> · <a href="/argus/#usage">使用教程</a></p>
   </header>
 
   <section id="timeline">
-    <div class="sec-head"><h2>时间轴</h2><span class="rule"></span><span class="range">七个阶段 · 左侧虚线为押注，可点开</span></div>
+    <div class="sec-head"><h2>时间轴</h2><span class="rule"></span><span class="range">八个阶段 · 左侧虚线为押注，可点开</span></div>
 
     <div class="sec-head"><h2>一 · 立项</h2><span class="rule"></span><span class="range">11-19 → 12-04 · 建立可测指标</span></div>
     <div id="g1"></div>
@@ -269,21 +268,24 @@
 
     <div class="sec-head"><h2>七 · 交付</h2><span class="rule"></span><span class="range">12-12 → 12-16 · 5 个应用、20 步、干净重采、成本 1/112</span></div>
     <div id="g7"></div>
+
+    <div class="sec-head"><h2>八 · 真实 GUI</h2><span class="rule"></span><span class="range">12-16 → 12-18 · 环境反馈候选 + 小排序器 + 闭环</span></div>
+    <div id="g8"></div>
   </section>
 
-  <div class="sec-head"><h2>项目结论</h2><span class="rule"></span><span class="range">三条，均附条件</span></div>
+  <div class="sec-head"><h2>项目结论</h2><span class="rule"></span><span class="range">两条线，各附条件</span></div>
   <div class="grid3">
     <div class="panel">
-      <h4>长任务 20 步</h4>
-      <p>H=20 连续 20 个不同目标：<span style="color:#e6f2ff">23/24 = 96%</span>，步级 471/472 = 99.8%；30 标签 ckpt 独立复验 92%、步级 99.6%、中位 191 ms。</p>
+      <h4>合成 Tk：记分板 5 / 5</h4>
+      <p>apps 5/5 · steps 20/20（H=20 <span style="color:#e6f2ff">96%</span>）· vs 8B 108/100/86% · cost <span style="color:#e6f2ff">1/112</span> · offline ✓；30 标签干净重采 100% / 99.7%。</p>
     </div>
     <div class="panel">
-      <h4>30 标签追平 12 标签</h4>
-      <p>干净重采（n=360）：distinct <span style="color:#e6f2ff">100%</span>、wide <span style="color:#e6f2ff">99.7%</span>、12 标签 100%；旧 15–23pt 差距撤回，差 <span style="color:#e6f2ff">0pt</span>。</p>
+      <h4>真实 GUI：候选排序 97.7%</h4>
+      <p>QGIS 175 行：环境候选 + 排序器 <span style="color:#e6f2ff">171/175</span>；8B 仅截图零样本 51/175 = 29.1%。live 闭环 2/4/6 步全过，9 任务 <span style="color:#e6f2ff">9/9</span>。</p>
     </div>
     <div class="panel">
-      <h4>记分板 5 / 5</h4>
-      <p>apps 5/5 · steps 20/20 · vs 8B 108/100/86% · cost <span style="color:#e6f2ff">1/112</span>（170 ms vs 19,089 ms）· offline ✓。</p>
+      <h4>真实 GUI：延迟与状态</h4>
+      <p>活跃步 <span style="color:#e6f2ff">25–28 ms</span>（~90–101× vs 8B 截图，1/100 未稳定）；开关三动作序列 12/12；9 任务墙钟 7.12 s。</p>
     </div>
   </div>
 
@@ -291,18 +293,18 @@
   <div class="grid3">
     <div class="panel">
       <h4>可以说</h4>
-      <div class="big" style="color:var(--ok)">5 / 5</div>
-      <p>5 个应用、20/20 步、成本 1/112、全离线，全部来自自写合成 Tk 程序 + 单一 0.23B ckpt。</p>
+      <div class="big" style="color:var(--ok)">97.7%</div>
+      <p>真实 QGIS 候选排序（7,745 参数），8B 仅截图零样本 29.1%；真实 QGIS 9 任务 9/9、开关三动作 12/12；合成 Tk 记分板 5/5。</p>
     </div>
     <div class="panel">
       <h4>不能说</h4>
-      <div class="big" style="color:var(--bad)">任意 GUI</div>
-      <p>真实软件 0/192（裁剪上限 1.17× &lt; 1.4×）；跨真实软件未验证；30 标签 H=4 仍差 9pt。</p>
+      <div class="big" style="color:var(--bad)">纯视觉超 8B</div>
+      <p>候选排序用了 UIA/环境反馈，与 8B 仅截图输入不对称；语义改写 0/10；动作中断 3 次失败停线；真实 GUI 活跃步 1/100 未稳定。</p>
     </div>
     <div class="panel">
       <h4>下一步</h4>
-      <div class="big">真实 GUI</div>
-      <p>需要 ≥24GB 显存或原生动态分辨率的 ≤0.5B 主干；其余格子已达成。</p>
+      <div class="big">待定</div>
+      <p>语义改写需要更强编码或教师数据；中断恢复已停线；下一步以状态/动作序列与跨应用为主。</p>
     </div>
   </div>
 
@@ -335,7 +337,7 @@
   </ol>
 
   <footer>
-    数据源：results/paper/ROADMAP.md · CLAIMS_v2.md（C1–C17）· CLOSING_REPORT_1215.md · M4_ACHIEVED_1216.md
+    数据源：results/paper/ROADMAP.md · CLAIMS_v2.md（C1–C17）· M4_ACHIEVED_1216.md · M5_REAL_GUI_REPORT.md（M5-1…M5-15）
   </footer>
 </div>
 
@@ -460,7 +462,36 @@
 
     {g:7,id:"P28",t:"记分板 5 / 5",s:"apps 5/5 · steps 20/20 · vs_big_model 108/100/86% · cost ~1/112 · offline ✓。",
      note:"2026-12-16 达成。边界不变：全部来自自写合成 Tk 程序 + 单一 0.23B Florence-2 ckpt；真实软件仍结构性关闭。",
-     kv:[["apps","5/5"],["steps","20/20"],["cost","1/112"]],tag:"ok",ev:"M4_ACHIEVED_1216.md"}
+     kv:[["apps","5/5"],["steps","20/20"],["cost","1/112"]],tag:"ok",ev:"M4_ACHIEVED_1216.md"},
+
+    // ---------------------------------------------------------------- 幕八 真实 GUI（M5）
+    {g:8,id:"P29",t:"转向真实 GUI：先修数据，再换方法",s:"M4 是自写 Tk 代理；回到真实 QGIS，先查数据再查方法。",
+     note:"查出 146/1102 行 rect 混用 [x1,y1,x2,y2] 与 [x,y,w,h]；修好后过拟合探针 20 轮仍 0/24。⇒ 放弃整屏生成 4 个坐标，改为「环境给候选 → 小模型排序 → 反馈闭环」。",
+     kv:[["数据 bug","146/1102"],["修复后探针","0/24"]],tag:"warn",ev:"M200_RESULTS.md · STRATEGY_PIVOT_1216.md"},
+
+    {g:8,id:"P30",t:"环境候选 + 7,745 参数排序器：97.71%",s:"UIA/QAction 候选的文本、角色、矩形 → 轻量排序；全新 fanout_v2 175 行、14 张图。",
+     note:"top-1 171/175 = 97.71%。同集 8B 4-bit 零样本（仅截图 + 指令）51/175 = 29.14%，差 +68.6pt；输入不对称，不能写成纯视觉 10⁸ 超过 8B。",
+     kv:[["排序器 top-1","97.71%"],["8B 零样本","29.14%"],["差","+68.6pt"]],tag:"ok",ev:"M218 / M222 / M223_RESULTS"},
+
+    {g:8,id:"P31",t:"真实 QGIS 的 live 闭环",s:"菜单 → 对话框 → 取消，每一步用环境反馈验证。",
+     note:"单步精确菜单 12/13；两步 14/14；本地化三步 14/15；四步 5/5；六步 11/11。",
+     kv:[["两步","14/14"],["六步","11/11"]],tag:"ok",ev:"M219 / M229 / M234–M239"},
+
+    {g:8,id:"P32",t:"可逆状态与动作序列",s:"QGIS 带勾选状态的开关（Map Tips / Unplaced / Filter / Temporal）正反向切换并校验恢复。",
+     note:"3 个开关 ×2 6/6；两步序列 18/18；三动作序列固定等待 fail 4/6 → 事件轮询后 12/12（trial 3.85–5.66 s，step_wait ~60 ms）。",
+     kv:[["两步序列","18/18"],["三动作","12/12"],["trial","3.9–5.7 s"]],tag:"ok",ev:"M287–M309_RESULTS"},
+
+    {g:8,id:"P33",t:"跨应用：Notepad（未训练）",s:"中文菜单、顺序打开、新建标签、页面设置对话框。",
+     note:"读菜单 6/6；顺序 3 菜单 6/6；新建标签 3/3；页面设置 → Esc 3/3。关闭标签 0/3（会话标签累积）——这条不成立。",
+     kv:[["菜单","6/6"],["新建标签","3/3"],["关闭标签","0/3"]],tag:"warn",ev:"M248 / M250 / M251 / M253 / M257"},
+
+    {g:8,id:"P34",t:"真实 GUI 的延迟",s:"活跃步 = 观测 + 打分；墙钟 = 完整任务。",
+     note:"活跃步 25–28 ms ⇒ 约 90–101× vs 8B 仅截图 2,557 ms、~3,000× vs 8B 候选教师 84 s（1/100 未稳定复现）。事件轮询替代固定等待：5 任务墙钟 10.3→7.3 s；统一 9 任务 7.12 s（9/9）。",
+     kv:[["活跃步","25–28 ms"],["vs 8B 截图","~90–101×"],["9 任务墙钟","7.12 s"]],tag:"ok",ev:"M240–M279_RESULTS"},
+
+    {g:8,id:"P35",t:"三条没走通的路",s:"语义改写、动作中断、跨应用可逆。",
+     note:"硬改写 0/10（8B 教师 6/10）；中断恢复连续三次失败（2/3、3/5、3/5）→ 停线；Notepad 关闭标签 0/3。均不主张成立。",
+     kv:[["硬改写","0/10"],["中断恢复","停线"],["关闭标签","0/3"]],tag:"bad",ev:"M225–M228 · M281–M285 · M253"}
   ];
 
   // 支路：从主轨分出去、然后熄掉的路线（dead）与仍然通着的支路（live）
@@ -504,8 +535,8 @@
      title:"押注：真实 GUI 靠裁剪救",
      verdict:"关闭：1.17× < 1.4×",
      kv:[["裁剪宽","2193 / 2560"],["需要","≥1.4×"],["训练","0 次"]],
-     why:"QGIS 界面铺满屏幕，工具栏、面板、菜单分散在四边，按录制裁剪几乎没有可裁区域；Tk 窗口可裁出 2.56×。",
-     ev:"M3G_RESULTS.md · C13"},
+     why:"QGIS 界面铺满屏幕，工具栏、面板、菜单分散在四边，按录制裁剪几乎没有可裁区域；Tk 窗口可裁出 2.56×。12-16 换方法（环境候选 + 排序器 + 反馈闭环）后，真实 GUI 另立 M5 线并成立（见 P30–P34）。",
+     ev:"M3G_RESULTS.md · C13 · M5_REAL_GUI_REPORT.md"},
 
     {from:16, dx:-172, dy: 48, label:"押注 · 加数据扩标签", short:"99.7–100%", tone:"live",
      title:"押注：加数据扩到 30 标签",
