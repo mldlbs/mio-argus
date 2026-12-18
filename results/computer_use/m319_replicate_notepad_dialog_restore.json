@@ -1,0 +1,1725 @@
+{
+ "status": "ok",
+ "meta": {
+  "n_trials": 3,
+  "first_menu": "文件",
+  "dialog_item": "页面设置",
+  "pixel_change_threshold": 0.05,
+  "pixel_restore_threshold": 0.05,
+  "model_params": 7745,
+  "seconds": 62.1,
+  "note": "M319 replication of M257: fresh notepad per trial; UIA-only candidate pool; dialog detection via full main-window UIA descendant diff (页面设置 in-window modal with 确定/取消); unconditional Esc max 2; restore requires UIA 0 added/removed and pd_restore<0.05; terminate only new pid; no input/no save/no file write; 0 collection"
+ },
+ "summary": {
+  "n": 3,
+  "full_success": 3,
+  "cleanup_ok": 3,
+  "verdict": "strong",
+  "strong_3_of_3": true,
+  "partial_2_of_3": false,
+  "fail_le_1_of_3": false
+ },
+ "trials": [
+  {
+   "trial": 1,
+   "notepad_title": "无标题 - Notepad",
+   "notepad_class": "Notepad",
+   "new_pids": [
+    30312
+   ],
+   "killed_pids": [
+    30312
+   ],
+   "remaining_pids": [],
+   "base_n_cands": 26,
+   "base_n_menuitem": 4,
+   "base_n_uia_full": 55,
+   "base_obs_ms": 4524.45,
+   "step1_open_file": {
+    "instruction": "Click the '文件' menuitem",
+    "n_cands": 26,
+    "model_top1_text": "文件",
+    "model_top1_rect": [
+     140,
+     172,
+     48,
+     32
+    ],
+    "top_enabled": true,
+    "top_class": "Microsoft.UI.Xaml.Controls.MenuBarItem",
+    "top_control_type": "MenuItem",
+    "click_point": [
+     164.0,
+     188.0
+    ],
+    "score_ms": 3.21,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "关闭标签页"
+   },
+   "pd1": 0.3438,
+   "n_menu_after_open": 17,
+   "menu_open": true,
+   "page_setup_item": {
+    "text": "页面设置",
+    "rect": [
+     145,
+     475,
+     222,
+     29
+    ],
+    "class_name": "MenuFlyoutItem",
+    "control_type": "MenuItem",
+    "enabled": true
+   },
+   "step2_click_page_setup": {
+    "instruction": "Click the '页面设置' menuitem",
+    "n_cands": 39,
+    "model_top1_text": "页面设置",
+    "model_top1_rect": [
+     145,
+     475,
+     222,
+     29
+    ],
+    "top_enabled": true,
+    "top_class": "MenuFlyoutItem",
+    "top_control_type": "MenuItem",
+    "click_point": [
+     256.0,
+     489.5
+    ],
+    "score_ms": 2.31,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "关闭标签页"
+   },
+   "pd2": 1.7416,
+   "uia_diff_after_click": {
+    "n_added": 36,
+    "n_removed": 0,
+    "added_texts": [
+     "页面设置",
+     "纸张",
+     "大小:",
+     "大小:",
+     "大小:",
+     "打开",
+     "源:",
+     "源:",
+     "源:",
+     "打开",
+     "方向",
+     "纵向",
+     "横向",
+     "边距",
+     "左:",
+     "左:",
+     "右:",
+     "右:",
+     "显示:",
+     "显示:",
+     "下:",
+     "下:",
+     "页眉:",
+     "页眉:",
+     "页脚:",
+     "页脚:",
+     "输入值",
+     "输入值",
+     "确定",
+     "取消",
+     "预览",
+     "预览",
+     "",
+     "",
+     "",
+     "关闭"
+    ],
+    "added_samples": [
+     {
+      "text": "页面设置",
+      "rect": [
+       136,
+       130,
+       550,
+       358
+      ],
+      "class_name": "#32770",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "纸张",
+      "rect": [
+       156,
+       174,
+       336,
+       91
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "大小:",
+      "rect": [
+       168,
+       200,
+       54,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "大小:",
+      "rect": [
+       240,
+       198,
+       240,
+       21
+      ],
+      "class_name": "ComboBox",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "大小:",
+      "rect": [
+       3,
+       3,
+       217,
+       15
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "打开",
+      "rect": [
+       464,
+       199,
+       15,
+       19
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "源:",
+      "rect": [
+       168,
+       234,
+       54,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "源:",
+      "rect": [
+       240,
+       229,
+       240,
+       21
+      ],
+      "class_name": "ComboBox",
+      "control_type": "",
+      "enabled": false
+     },
+     {
+      "text": "源:",
+      "rect": [
+       3,
+       3,
+       217,
+       15
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "打开",
+      "rect": [
+       464,
+       230,
+       15,
+       19
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "方向",
+      "rect": [
+       156,
+       273,
+       96,
+       91
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "纵向",
+      "rect": [
+       168,
+       294,
+       78,
+       20
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "横向",
+      "rect": [
+       168,
+       328,
+       78,
+       20
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "边距",
+      "rect": [
+       264,
+       273,
+       228,
+       91
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "左:",
+      "rect": [
+       276,
+       299,
+       48,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "左:",
+      "rect": [
+       324,
+       294,
+       42,
+       20
+      ],
+      "class_name": "Edit",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "右:",
+      "rect": [
+       390,
+       299,
+       48,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "右:",
+      "rect": [
+       438,
+       294,
+       42,
+       20
+      ],
+      "class_name": "Edit",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "显示:",
+      "rect": [
+       276,
+       330,
+       48,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "显示:",
+      "rect": [
+       324,
+       328,
+       42,
+       20
+      ],
+      "class_name": "Edit",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "下:",
+      "rect": [
+       390,
+       330,
+       48,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "下:",
+      "rect": [
+       438,
+       328,
+       42,
+       20
+      ],
+      "class_name": "Edit",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "页眉:",
+      "rect": [
+       156,
+       380,
+       44,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "页眉:",
+      "rect": [
+       228,
+       379,
+       261,
+       20
+      ],
+      "class_name": "Edit",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "页脚:",
+      "rect": [
+       156,
+       411,
+       44,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "页脚:",
+      "rect": [
+       228,
+       410,
+       261,
+       20
+      ],
+      "class_name": "Edit",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "输入值",
+      "rect": [
+       228,
+       437,
+       230,
+       13
+      ],
+      "class_name": "SysLink",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "输入值",
+      "rect": [
+       228,
+       437,
+       36,
+       13
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "确定",
+      "rect": [
+       510,
+       444,
+       75,
+       23
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "取消",
+      "rect": [
+       591,
+       444,
+       75,
+       23
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "预览",
+      "rect": [
+       504,
+       174,
+       162,
+       257
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "预览",
+      "rect": [
+       539,
+       236,
+       91,
+       130
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       630,
+       244,
+       8,
+       130
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       547,
+       366,
+       91,
+       8
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       144,
+       133,
+       534,
+       28
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "关闭",
+      "rect": [
+       645,
+       131,
+       34,
+       30
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     }
+    ]
+   },
+   "dialog_appeared": true,
+   "esc_attempts": 1,
+   "uia_diff_restore": {
+    "n_added": 0,
+    "n_removed": 0,
+    "added_texts": [],
+    "added_samples": []
+   },
+   "pd_restore": 0.0029,
+   "restored": true,
+   "cleanup_ok": true,
+   "full_success": true,
+   "trial_seconds": 14.64
+  },
+  {
+   "trial": 2,
+   "notepad_title": "无标题 - Notepad",
+   "notepad_class": "Notepad",
+   "new_pids": [
+    28516
+   ],
+   "killed_pids": [
+    28516
+   ],
+   "remaining_pids": [],
+   "base_n_cands": 26,
+   "base_n_menuitem": 4,
+   "base_n_uia_full": 55,
+   "base_obs_ms": 292.73,
+   "step1_open_file": {
+    "instruction": "Click the '文件' menuitem",
+    "n_cands": 26,
+    "model_top1_text": "文件",
+    "model_top1_rect": [
+     140,
+     172,
+     48,
+     32
+    ],
+    "top_enabled": true,
+    "top_class": "Microsoft.UI.Xaml.Controls.MenuBarItem",
+    "top_control_type": "MenuItem",
+    "click_point": [
+     164.0,
+     188.0
+    ],
+    "score_ms": 1.19,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "关闭标签页"
+   },
+   "pd1": 0.3432,
+   "n_menu_after_open": 17,
+   "menu_open": true,
+   "page_setup_item": {
+    "text": "页面设置",
+    "rect": [
+     145,
+     475,
+     222,
+     29
+    ],
+    "class_name": "MenuFlyoutItem",
+    "control_type": "MenuItem",
+    "enabled": true
+   },
+   "step2_click_page_setup": {
+    "instruction": "Click the '页面设置' menuitem",
+    "n_cands": 39,
+    "model_top1_text": "页面设置",
+    "model_top1_rect": [
+     145,
+     475,
+     222,
+     29
+    ],
+    "top_enabled": true,
+    "top_class": "MenuFlyoutItem",
+    "top_control_type": "MenuItem",
+    "click_point": [
+     256.0,
+     489.5
+    ],
+    "score_ms": 1.76,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "关闭标签页"
+   },
+   "pd2": 1.7416,
+   "uia_diff_after_click": {
+    "n_added": 36,
+    "n_removed": 0,
+    "added_texts": [
+     "页面设置",
+     "纸张",
+     "大小:",
+     "大小:",
+     "大小:",
+     "打开",
+     "源:",
+     "源:",
+     "源:",
+     "打开",
+     "方向",
+     "纵向",
+     "横向",
+     "边距",
+     "左:",
+     "左:",
+     "右:",
+     "右:",
+     "显示:",
+     "显示:",
+     "下:",
+     "下:",
+     "页眉:",
+     "页眉:",
+     "页脚:",
+     "页脚:",
+     "输入值",
+     "输入值",
+     "确定",
+     "取消",
+     "预览",
+     "预览",
+     "",
+     "",
+     "",
+     "关闭"
+    ],
+    "added_samples": [
+     {
+      "text": "页面设置",
+      "rect": [
+       136,
+       130,
+       550,
+       358
+      ],
+      "class_name": "#32770",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "纸张",
+      "rect": [
+       156,
+       174,
+       336,
+       91
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "大小:",
+      "rect": [
+       168,
+       200,
+       54,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "大小:",
+      "rect": [
+       240,
+       198,
+       240,
+       21
+      ],
+      "class_name": "ComboBox",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "大小:",
+      "rect": [
+       3,
+       3,
+       217,
+       15
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "打开",
+      "rect": [
+       464,
+       199,
+       15,
+       19
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "源:",
+      "rect": [
+       168,
+       234,
+       54,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "源:",
+      "rect": [
+       240,
+       229,
+       240,
+       21
+      ],
+      "class_name": "ComboBox",
+      "control_type": "",
+      "enabled": false
+     },
+     {
+      "text": "源:",
+      "rect": [
+       3,
+       3,
+       217,
+       15
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "打开",
+      "rect": [
+       464,
+       230,
+       15,
+       19
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "方向",
+      "rect": [
+       156,
+       273,
+       96,
+       91
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "纵向",
+      "rect": [
+       168,
+       294,
+       78,
+       20
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "横向",
+      "rect": [
+       168,
+       328,
+       78,
+       20
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "边距",
+      "rect": [
+       264,
+       273,
+       228,
+       91
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "左:",
+      "rect": [
+       276,
+       299,
+       48,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "左:",
+      "rect": [
+       324,
+       294,
+       42,
+       20
+      ],
+      "class_name": "Edit",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "右:",
+      "rect": [
+       390,
+       299,
+       48,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "右:",
+      "rect": [
+       438,
+       294,
+       42,
+       20
+      ],
+      "class_name": "Edit",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "显示:",
+      "rect": [
+       276,
+       330,
+       48,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "显示:",
+      "rect": [
+       324,
+       328,
+       42,
+       20
+      ],
+      "class_name": "Edit",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "下:",
+      "rect": [
+       390,
+       330,
+       48,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "下:",
+      "rect": [
+       438,
+       328,
+       42,
+       20
+      ],
+      "class_name": "Edit",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "页眉:",
+      "rect": [
+       156,
+       380,
+       44,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "页眉:",
+      "rect": [
+       228,
+       379,
+       261,
+       20
+      ],
+      "class_name": "Edit",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "页脚:",
+      "rect": [
+       156,
+       411,
+       44,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "页脚:",
+      "rect": [
+       228,
+       410,
+       261,
+       20
+      ],
+      "class_name": "Edit",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "输入值",
+      "rect": [
+       228,
+       437,
+       230,
+       13
+      ],
+      "class_name": "SysLink",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "输入值",
+      "rect": [
+       228,
+       437,
+       36,
+       13
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "确定",
+      "rect": [
+       510,
+       444,
+       75,
+       23
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "取消",
+      "rect": [
+       591,
+       444,
+       75,
+       23
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "预览",
+      "rect": [
+       504,
+       174,
+       162,
+       257
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "预览",
+      "rect": [
+       539,
+       236,
+       91,
+       130
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       630,
+       244,
+       8,
+       130
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       547,
+       366,
+       91,
+       8
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       144,
+       133,
+       534,
+       28
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "关闭",
+      "rect": [
+       645,
+       131,
+       34,
+       30
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     }
+    ]
+   },
+   "dialog_appeared": true,
+   "esc_attempts": 1,
+   "uia_diff_restore": {
+    "n_added": 0,
+    "n_removed": 0,
+    "added_texts": [],
+    "added_samples": []
+   },
+   "pd_restore": 0.0016,
+   "restored": true,
+   "cleanup_ok": true,
+   "full_success": true,
+   "trial_seconds": 8.04
+  },
+  {
+   "trial": 3,
+   "notepad_title": "无标题 - Notepad",
+   "notepad_class": "Notepad",
+   "new_pids": [
+    15508
+   ],
+   "killed_pids": [
+    15508
+   ],
+   "remaining_pids": [],
+   "base_n_cands": 26,
+   "base_n_menuitem": 4,
+   "base_n_uia_full": 55,
+   "base_obs_ms": 329.45,
+   "step1_open_file": {
+    "instruction": "Click the '文件' menuitem",
+    "n_cands": 26,
+    "model_top1_text": "文件",
+    "model_top1_rect": [
+     140,
+     172,
+     48,
+     32
+    ],
+    "top_enabled": true,
+    "top_class": "Microsoft.UI.Xaml.Controls.MenuBarItem",
+    "top_control_type": "MenuItem",
+    "click_point": [
+     164.0,
+     188.0
+    ],
+    "score_ms": 1.75,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "关闭标签页"
+   },
+   "pd1": 0.3427,
+   "n_menu_after_open": 17,
+   "menu_open": true,
+   "page_setup_item": {
+    "text": "页面设置",
+    "rect": [
+     145,
+     475,
+     222,
+     29
+    ],
+    "class_name": "MenuFlyoutItem",
+    "control_type": "MenuItem",
+    "enabled": true
+   },
+   "step2_click_page_setup": {
+    "instruction": "Click the '页面设置' menuitem",
+    "n_cands": 39,
+    "model_top1_text": "页面设置",
+    "model_top1_rect": [
+     145,
+     475,
+     222,
+     29
+    ],
+    "top_enabled": true,
+    "top_class": "MenuFlyoutItem",
+    "top_control_type": "MenuItem",
+    "click_point": [
+     256.0,
+     489.5
+    ],
+    "score_ms": 1.86,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "关闭标签页"
+   },
+   "pd2": 1.742,
+   "uia_diff_after_click": {
+    "n_added": 36,
+    "n_removed": 0,
+    "added_texts": [
+     "页面设置",
+     "纸张",
+     "大小:",
+     "大小:",
+     "大小:",
+     "打开",
+     "源:",
+     "源:",
+     "源:",
+     "打开",
+     "方向",
+     "纵向",
+     "横向",
+     "边距",
+     "左:",
+     "左:",
+     "右:",
+     "右:",
+     "显示:",
+     "显示:",
+     "下:",
+     "下:",
+     "页眉:",
+     "页眉:",
+     "页脚:",
+     "页脚:",
+     "输入值",
+     "输入值",
+     "确定",
+     "取消",
+     "预览",
+     "预览",
+     "",
+     "",
+     "",
+     "关闭"
+    ],
+    "added_samples": [
+     {
+      "text": "页面设置",
+      "rect": [
+       136,
+       130,
+       550,
+       358
+      ],
+      "class_name": "#32770",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "纸张",
+      "rect": [
+       156,
+       174,
+       336,
+       91
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "大小:",
+      "rect": [
+       168,
+       200,
+       54,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "大小:",
+      "rect": [
+       240,
+       198,
+       240,
+       21
+      ],
+      "class_name": "ComboBox",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "大小:",
+      "rect": [
+       3,
+       3,
+       217,
+       15
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "打开",
+      "rect": [
+       464,
+       199,
+       15,
+       19
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "源:",
+      "rect": [
+       168,
+       234,
+       54,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "源:",
+      "rect": [
+       240,
+       229,
+       240,
+       21
+      ],
+      "class_name": "ComboBox",
+      "control_type": "",
+      "enabled": false
+     },
+     {
+      "text": "源:",
+      "rect": [
+       3,
+       3,
+       217,
+       15
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "打开",
+      "rect": [
+       464,
+       230,
+       15,
+       19
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "方向",
+      "rect": [
+       156,
+       273,
+       96,
+       91
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "纵向",
+      "rect": [
+       168,
+       294,
+       78,
+       20
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "横向",
+      "rect": [
+       168,
+       328,
+       78,
+       20
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "边距",
+      "rect": [
+       264,
+       273,
+       228,
+       91
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "左:",
+      "rect": [
+       276,
+       299,
+       48,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "左:",
+      "rect": [
+       324,
+       294,
+       42,
+       20
+      ],
+      "class_name": "Edit",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "右:",
+      "rect": [
+       390,
+       299,
+       48,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "右:",
+      "rect": [
+       438,
+       294,
+       42,
+       20
+      ],
+      "class_name": "Edit",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "显示:",
+      "rect": [
+       276,
+       330,
+       48,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "显示:",
+      "rect": [
+       324,
+       328,
+       42,
+       20
+      ],
+      "class_name": "Edit",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "下:",
+      "rect": [
+       390,
+       330,
+       48,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "下:",
+      "rect": [
+       438,
+       328,
+       42,
+       20
+      ],
+      "class_name": "Edit",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "页眉:",
+      "rect": [
+       156,
+       380,
+       44,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "页眉:",
+      "rect": [
+       228,
+       379,
+       261,
+       20
+      ],
+      "class_name": "Edit",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "页脚:",
+      "rect": [
+       156,
+       411,
+       44,
+       13
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "页脚:",
+      "rect": [
+       228,
+       410,
+       261,
+       20
+      ],
+      "class_name": "Edit",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "输入值",
+      "rect": [
+       228,
+       437,
+       230,
+       13
+      ],
+      "class_name": "SysLink",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "输入值",
+      "rect": [
+       228,
+       437,
+       36,
+       13
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "确定",
+      "rect": [
+       510,
+       444,
+       75,
+       23
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "取消",
+      "rect": [
+       591,
+       444,
+       75,
+       23
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "预览",
+      "rect": [
+       504,
+       174,
+       162,
+       257
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "预览",
+      "rect": [
+       539,
+       236,
+       91,
+       130
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       630,
+       244,
+       8,
+       130
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       547,
+       366,
+       91,
+       8
+      ],
+      "class_name": "Static",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       144,
+       133,
+       534,
+       28
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "关闭",
+      "rect": [
+       645,
+       131,
+       34,
+       30
+      ],
+      "class_name": "",
+      "control_type": "",
+      "enabled": true
+     }
+    ]
+   },
+   "dialog_appeared": true,
+   "esc_attempts": 1,
+   "uia_diff_restore": {
+    "n_added": 0,
+    "n_removed": 0,
+    "added_texts": [],
+    "added_samples": []
+   },
+   "pd_restore": 0.0011,
+   "restored": true,
+   "cleanup_ok": true,
+   "full_success": true,
+   "trial_seconds": 7.99
+  }
+ ]
+}
