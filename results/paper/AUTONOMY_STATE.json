@@ -1,19 +1,19 @@
 {
- "version": 486,
- "updated": "2026-12-18T15:11:20",
- "last_run": "2026-12-18T15:11:20",
+ "version": 487,
+ "updated": "2026-12-18T15:41:38",
+ "last_run": "2026-12-18T15:41:38",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M295-event-polled-checked-two-action-sequences",
-  "what": "Write M295 prereg and run M289 two-action sequences [A,A,B,B] 3 pairs x2=6 trials on fresh QGIS pid10408 with event-driven checked polling: after each policy click, poll bridge checked_of(action) every 100ms up to 2.0s until checked == expected (instead of fixed 1.0s sleep); record wait_ms; verify 24/24 steps expected, restored 6/6, recovery 0, final symdiff/pd; criteria 6/6 strong, 5/6 partial, <=4 fail; 0 collection, deterministic M220 refit ~0.5-1.0 train min",
-  "moves": "M5 state-control latency + event-driven feedback: replace fixed 1.0s sleep in two-action reversible sequences with polling checked state (100ms cap2s), testing shorter trial wall time while preserving 6/6 checked/restore",
-  "expected_delta": "6/6 full sequences strong (24/24 checked steps, restored 6/6, recovery 0); report per-step wait_ms, trial_seconds vs M289 8.22-8.34s, final symdiff/pd; 0 collection",
-  "stop_rule": "one prereg + one live session <=30min, 0 collection, deterministic refit <=1 train min; fresh QGIS pid10408; only 3 checkable actions; 0 error clicks; poll cap2s; restore each trial; if <5/6 or restore fails record fail/blocker (do not repeat same config 3x); no Florence",
-  "why": "M289/M291 two-action sequences are robust 6/6 and 18/18 but use fixed 1s sleeps per step; event-poll checked state (like M273 event waits) may cut trial wall time while preserving verified reversible control",
-  "cost": "<=30min live, 0 collection, deterministic refit ~30-55s (0.5-1.0 train min); today train 10.2/600 min, collect 0/2; QGIS pid 10408 running"
+  "id": "M296-update-m5-report-m295-event-polled-sequences",
+  "what": "Update results/paper/M5_REAL_GUI_REPORT.md (v1.21) and READER_MAP section 8 with M295 event-polled two-action sequences strong: 6/6, 24/24 checked steps, restored 6/6, recovery 0, final symdiff 0, final pd 0.0001-0.0063, trial_seconds median 4.29s (range 4.17-4.33) vs M289 8.22-8.34s (~-48%), step_wait median 54.47ms range 41.17-93.41; update M5-5/scripts/evidence index to M295/change log v1.21",
+  "moves": "M5 traceability update: record event-polled state-control latency improvement and verify 6/6 reversible sequences",
+  "expected_delta": "M5 report v1.21 + READER_MAP include M295 numbers/boundaries; check_status_numbers pass; 0 training/collection",
+  "stop_rule": "one documentation update <=20min; 0 training/collection; cite existing evidence only; no unsupported claims; no Florence",
+  "why": "M295 reduced reversible sequence trial wall time from 8.22-8.34s to 4.29s while keeping 6/6 checked/restore; central report/reader map should include it",
+  "cost": "0 training, 0 collection"
  },
  "attempts": [
   {
@@ -2435,6 +2435,11 @@
    "date": "2026-12-18",
    "action": "M294 update M5_REAL_GUI_REPORT.md (v1.20) + READER_MAP with M293 three-action sequences fail 4/6 boundary",
    "result": "report v1.20 covers M218-M293; M5-5 includes M293 fail 4/6 (reverse 3/3, forward 1/3, restored 6/6, final symdiff 0/1, final pd 0.0004-0.1769; three-action not established); boundaries/scripts/index/changelog updated; READER_MAP updated; check_status_numbers OK; 0 training/collection"
+  },
+  {
+   "date": "2026-12-18",
+   "action": "M295 fresh-QGIS two-action sequences with event-polled checked state (3 pairs x2 =6 trials)",
+   "result": "strong 6/6: 24/24 steps checked expected, restored 6/6, recovery 0, final symdiff 0, final pd 0.0001-0.0063; trial_seconds median 4.29s vs M289 8.22-8.34s, step wait median 54.47ms; 0 collection, 0.5 train min"
   }
  ],
  "blockers": [
@@ -2468,8 +2473,8 @@
  ],
  "budget": {
   "date": "2026-12-18",
-  "train_runs_today": 15,
-  "train_minutes_today": 10.2,
+  "train_runs_today": 16,
+  "train_minutes_today": 10.7,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 0,
@@ -2958,7 +2963,8 @@
   "m291_replicate_sequences_18of18_strong": "M291 3x replication of M289 two-action sequences [A,A,B,B] on fresh QGIS pid 10408/base_pool238/dd0 STRONG 18/18: 3 pairs x6 =18 trials/72 steps, all 72 step selected/safe/clicked/checked expected, restored 18/18, recovery_used False all, final symdiff 0 all, final pd 0.0003-0.0556 (max trial1 0.0556), trial_seconds 7.72-7.86 median 7.77 (fixed 1s waits), total 178.1s; by sequence 6/6 each (MapTips->Unplaced, Unplaced->Filter, MapTips->Filter); 0 error clicks. 0 collection; deterministic M220 refit 28.8s (0.5 train min; today 9.6/600, collect 0/2); QGIS pid 10408 clean. Next M292: update M5_REAL_GUI_REPORT.md (v1.19) + READER_MAP section 8 with M291 replication strong 18/18 (steps/checked/restored/recovery0/pd/symdiff); 0 training/collection.",
   "m292_m5_report_v119_m291_18of18_replicated": "M292 documentation update completed: M5_REAL_GUI_REPORT.md v1.19 now covers M218-M291; M5-5 extended with M291 3x replication (3 pairs x6 =18 trials/72 steps): 18/18 strong, 72/72 steps checked trajectory, restored 18/18, recovery 0, final symdiff 0, final pd 0.0003-0.0556 (max 0.0556), trial_seconds 7.72-7.86 median 7.77, per seq 6/6 each. Updated instrumentation note M291, boundary item 9, reproduction script m291, evidence index to M291, blockers checkable line with M293 three-action sequence candidate, v1.19 change log. READER_MAP updated. check_status_numbers passed; 0 training/collection. Next M293: test three-action sequential reversible sequences on fresh QGIS pid10408: forward [MapTips,MapTips,Unplaced,Unplaced,Filter,Filter] and reverse [Filter,Filter,Unplaced,Unplaced,MapTips,MapTips], 3 trials each =6 trials/36 steps; UIA-only M244 pool + M220 policy + bridge checked each step + baseline restore; criteria 6/6 strong, 5/6 partial, <=4 fail; restored<6 abort; 0 collection, deterministic M220 refit ~0.5-1.0 train min.",
   "m293_three_action_sequences_fail_4of6": "M293 fresh-QGIS three-action forward/reverse sequences (2 sequences x3 =6 trials/36 steps) FAIL 4/6 per prereg (strong 6/6/partial 5/6 not met): forward seq [MapTips,MapTips,Unplaced,Unplaced,Filter,Filter] 1/3 (trial1 6/6 steps success; trial2/3 step1 Show Map Tips top1 exact/safe/clicked but checked stayed True after 1.0s instead of False -> break at 1/6); reverse seq [Filter,Filter,Unplaced,Unplaced,MapTips,MapTips] 3/3 success (6/6 steps each, MapTips steps 5/6 worked); restored 6/6, recovery_used False all, ping 6/6, final symdiff {0,1} (trial4/5=1), final pd 0.0030/0.1769/0.1682/0.0404/0.0418/0.0004, trial_seconds 11.52/3.54/3.52/11.56/11.38/11.14. Failure isolated to trial2/3 first-step Map Tips click not toggling state (possible focus/timing transient; no error click); do not claim three-action sequences; M289/M291 two-action 6/6 and 18/18 remain. 0 collection; deterministic M220 refit 35.5s (0.6 train min; today 10.2/600, collect 0/2); live 1.64min. QGIS pid 10408 clean/baseline restored. Next M294: update M5_REAL_GUI_REPORT.md (v1.20) + READER_MAP section 8 with M293 three-action sequence negative/partial boundary; 0 training/collection.",
-  "m294_m5_report_v120_m293_three_action_fail": "M294 documentation update completed: M5_REAL_GUI_REPORT.md v1.20 now covers M218-M293; M5-5 appended M293 three-action forward/reverse sequences fail 4/6 (reverse 3/3, forward 1/3: trial2/3 step1 Show Map Tips top1/safe/clicked but checked stayed True after 1.0s -> break 1/6; restored 6/6, recovery 0, final symdiff {0,1}, final pd 0.0004-0.1769; trial_seconds 11.52/3.54/3.52/11.56/11.38/11.14; three-action not established; M289/M291 two-action strong remain). Updated instrumentation note M293, boundary item 9 (three-action fail noted), reproduction script m293, evidence index to M293, blockers checkable line with M295 event-checked polling candidate, v1.20 change log. READER_MAP updated. check_status_numbers passed; 0 training/collection. Next M295: two-action sequence protocol (3 pairs x2 =6 trials) with event-driven checked polling replacing fixed 1.0s sleep after each click: poll checked_of(action) every 100ms up to 2s until expected; verify trajectory/restored/final symdiff; record wait_ms/trial_seconds; criteria 6/6 strong (all 24 steps checked expected + restored + recovery 0), 5/6 partial, <=4 fail; 0 collection, deterministic M220 refit ~0.5-1.0 train min."
+  "m294_m5_report_v120_m293_three_action_fail": "M294 documentation update completed: M5_REAL_GUI_REPORT.md v1.20 now covers M218-M293; M5-5 appended M293 three-action forward/reverse sequences fail 4/6 (reverse 3/3, forward 1/3: trial2/3 step1 Show Map Tips top1/safe/clicked but checked stayed True after 1.0s -> break 1/6; restored 6/6, recovery 0, final symdiff {0,1}, final pd 0.0004-0.1769; trial_seconds 11.52/3.54/3.52/11.56/11.38/11.14; three-action not established; M289/M291 two-action strong remain). Updated instrumentation note M293, boundary item 9 (three-action fail noted), reproduction script m293, evidence index to M293, blockers checkable line with M295 event-checked polling candidate, v1.20 change log. READER_MAP updated. check_status_numbers passed; 0 training/collection. Next M295: two-action sequence protocol (3 pairs x2 =6 trials) with event-driven checked polling replacing fixed 1.0s sleep after each click: poll checked_of(action) every 100ms up to 2s until expected; verify trajectory/restored/final symdiff; record wait_ms/trial_seconds; criteria 6/6 strong (all 24 steps checked expected + restored + recovery 0), 5/6 partial, <=4 fail; 0 collection, deterministic M220 refit ~0.5-1.0 train min.",
+  "m295_event_polled_sequences_strong_4_29s": "M295 fresh-QGIS two-action sequences with event-polled checked state STRONG 6/6: 3 pairs x2=6 trials/24 steps replaced fixed 1.0s sleep with 100ms checked_of polling cap2s; all 24 steps checked expected, restored 6/6, recovery_used False all, ping 6/6, final symdiff 0, final pd 0.0038/0.0007/0.0063/0.0001/0.0016/0.0014 (0.0001-0.0063). trial_seconds median 4.29s (mean 4.25, range 4.17-4.33) vs M289 8.22-8.34s (~-48%); step_wait_ms median 54.47ms (mean 57.9, range 41.17-93.41, cap2s not reached). 0 collection; deterministic M220 refit 32.1s (0.5 train min; today 10.7/600, collect 0/2); total 64.5s; QGIS pid 10408 clean. Next M296: update M5_REAL_GUI_REPORT.md (v1.21) + READER_MAP section 8 with M295 event-polled sequences strong and wall-clock reduction; 0 training/collection."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
