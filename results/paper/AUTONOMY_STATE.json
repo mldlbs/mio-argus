@@ -1,19 +1,19 @@
 {
- "version": 492,
- "updated": "2026-12-18T18:09:40",
- "last_run": "2026-12-18T18:09:40",
+ "version": 493,
+ "updated": "2026-12-18T18:42:58",
+ "last_run": "2026-12-18T18:42:58",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M301-replicate-temporal-controller-sequences-12trials",
-  "what": "Write M301 prereg and replicate M299 Temporal Controller event-polled sequences 3x on fresh QGIS pid10408 (2 pairs x6 =12 trials/48 steps): Temporal->MapTips and Temporal->Unplaced; UIA-only M244 pool + M220 policy + checked poll 100ms cap2s; baseline restore; criteria 12/12 strong, 11/12 partial, <=10 fail; restored 12/12; 0 collection, deterministic M220 refit ~0.5-1.0 train min",
-  "moves": "M5 state-control robustness: 3x replication of Temporal Controller event-polled sequences (12 trials/48 steps) to verify Temporal panel toggle/restore stability beyond single 6-trial run",
-  "expected_delta": "12/12 strong (48/48 steps checked, restored 12/12, recovery 0); report checked trajectories, waits, trial_seconds; 0 collection",
-  "stop_rule": "one prereg + one live session <=30min, 0 collection, deterministic refit <=1 train min; fresh QGIS pid10408; only Temporal/MapTips/Unplaced; poll cap2s; 0 error clicks; restore each trial; if <11/12 or restored<12 record fail/blocker (do not repeat same config 3x); no Florence",
-  "why": "M299 Temporal Controller pairs passed 6/6 once with event polling; 3x replication checks stability of panel toggling and restore",
-  "cost": "<=30min live, 0 collection, deterministic refit ~30-55s (0.5-1.0 train min); today train 11.7/600 min, collect 0/2; QGIS pid 10408 running"
+  "id": "M302-update-m5-report-m301-temporal-replication",
+  "what": "Update results/paper/M5_REAL_GUI_REPORT.md (v1.24) and READER_MAP section 8 with M301 Temporal Controller 3x replication: 12/12 strong, 48/48 steps checked, restored 12/12, recovery 0, trial_seconds median 3.92s (3.83-3.97), step_wait median 61.81ms, final pd 0.0005-0.0906, symdiff {0,1}; update M5-5/scripts/evidence index to M301/change log v1.24",
+  "moves": "M5 traceability update: record M301 replication confirming Temporal Controller sequential state-control stability",
+  "expected_delta": "M5 report v1.24 + READER_MAP include M301 numbers/boundaries; check_status_numbers pass; 0 training/collection",
+  "stop_rule": "one documentation update <=20min; 0 training/collection; cite existing evidence only; no unsupported claims; no Florence",
+  "why": "M301 replicated Temporal Controller event-polled sequences 3x with 12/12 strong; report must include stability evidence",
+  "cost": "0 training, 0 collection"
  },
  "attempts": [
   {
@@ -2465,6 +2465,11 @@
    "date": "2026-12-18",
    "action": "M300 update M5_REAL_GUI_REPORT.md (v1.23) + READER_MAP with M299 Temporal Controller event-polled sequences strong 6/6",
    "result": "report v1.23 covers M218-M299; M5-5 includes M299 6/6 strong (24/24 steps, restored 6/6, recovery 0, trial_seconds median 3.94s, step wait 60.18ms, final pd 0.0014-0.0908, symdiff 0/1); boundaries/scripts/index/changelog updated; READER_MAP updated; check_status_numbers OK; 0 training/collection"
+  },
+  {
+   "date": "2026-12-18",
+   "action": "M301 3x replication Temporal Controller event-polled sequences (12 trials/48 steps)",
+   "result": "strong 12/12: 48/48 steps checked, restored 12/12, recovery 0, trial_seconds median 3.92s, step wait 61.81ms, final pd 0.0005-0.0906, symdiff 0/1; 0 collection, 0.5 train min"
   }
  ],
  "blockers": [
@@ -2498,8 +2503,8 @@
  ],
  "budget": {
   "date": "2026-12-18",
-  "train_runs_today": 18,
-  "train_minutes_today": 11.7,
+  "train_runs_today": 19,
+  "train_minutes_today": 12.2,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 0,
@@ -2994,7 +2999,8 @@
   "m297_replicate_event_polled_18of18_strong_3_85s": "M297 3x replication of M295 event-polled two-action reversible sequences on fresh QGIS pid 10408/base_pool238/dd0 STRONG 18/18: 3 pairs x6=18 trials/72 steps; all 72 steps checked expected, restored 18/18, recovery_used False all, final symdiff 0 all, final pd 0.0003-0.0543 (max trial1 0.0543, rest <0.007); trial_seconds median 3.85s (mean 3.84, range 3.70-4.12) vs M295 4.29s/M291 7.72-7.86s; step_wait_ms median 61.11 (mean 58.56, min 37.70, max 90.61, cap2s not reached); by seq 6/6 each; 0 error clicks. 0 collection; deterministic M220 refit 31.4s (0.5 train min; today 11.2/600, collect 0/2); total 109.3s; QGIS pid 10408 clean. Next M298: update M5_REAL_GUI_REPORT.md (v1.22) + READER_MAP section 8 with M297 replication strong 18/18 and 3.85s trial median; 0 training/collection.",
   "m298_m5_report_v122_m297_18of18_3_85s": "M298 documentation update completed: M5_REAL_GUI_REPORT.md v1.22 now covers M218-M297; M5-5 extended with M297 event-polled 3x replication (3 pairs x6 =18 trials/72 steps): 18/18 strong, 72/72 steps checked expected, restored 18/18, recovery 0, final symdiff 0, final pd 0.0003-0.0543 (max 0.0543), trial_seconds median 3.85s (range 3.70-4.12), step_wait median 61.11ms (37.70-90.61); updated instrument note M297, boundary item 9, reproduction script m297, evidence index to M297, blockers checkable line with M299 candidate, v1.22 change log. READER_MAP updated. check_status_numbers passed; 0 training/collection. Next M299: add Temporal Controller to event-polled two-action sequences on fresh QGIS pid10408: 2 pairs [TemporalController,TemporalController,ShowMapTips,ShowMapTips] and [TemporalController,TemporalController,ShowUnplacedLabels,ShowUnplacedLabels] x3=6 trials/24 steps; UIA-only M244 pool + M220 policy + bridge checked 100ms poll cap2s; baseline restore; criteria 6/6 strong, 5/6 partial, <=4 fail; 0 collection, deterministic M220 refit ~0.5-1.0 train min.",
   "m299_temporal_controller_sequences_strong_6of6": "M299 Temporal Controller event-polled two-action sequences on fresh QGIS pid10408/base_pool238/dd0 STRONG 6/6: 2 pairs x3 =6 trials/24 steps: [Temporal,Temporal,MapTips,MapTips] 3/3 (Temporal False->True->False, MapTips True->False->True); [Temporal,Temporal,Unplaced,Unplaced] 3/3 (Temporal False->True->False, Unplaced False->True->False); all 24 steps checked expected, top1 exact, restored 6/6, recovery_used False all, ping 6/6; trial_seconds median 3.94 (3.79-3.95), step_wait median 60.18ms (36.70-79.17), final pd 0.0908/0.0019/0.0024/0.0464/0.0020/0.0014, final symdiff {0,1}; 0 error clicks. 0 collection; deterministic M220 refit 28.5s (0.5 train min; today 11.7/600, collect 0/2); total 61.1s; QGIS pid 10408 restored clean. Next M300: update M5_REAL_GUI_REPORT.md (v1.23) + READER_MAP section 8 with M299 Temporal Controller sequences strong; 0 training/collection.",
-  "m300_m5_report_v123_m299_temporal_6of6": "M300 documentation update completed: M5_REAL_GUI_REPORT.md v1.23 now covers M218-M299; M5-5 extended with M299 Temporal Controller event-polled two-action sequences strong 6/6 (2 pairs x3: Temporal->MapTips 3/3, Temporal->Unplaced 3/3; 24/24 steps checked, restored 6/6, recovery 0, trial_seconds median 3.94s range 3.79-3.95, step_wait median 60.18ms, final pd 0.0014-0.0908, final symdiff {0,1}). Updated instrument note M299, boundary item 9, reproduction script m299, evidence index to M299, blockers checkable line with M301 3x replication candidate, v1.23 change log. READER_MAP updated. check_status_numbers passed; 0 training/collection. Next M301: replicate M299 Temporal Controller sequences 3x on fresh QGIS pid10408 (2 pairs x6 = 12 trials/48 steps): event-polled checked 100ms cap2s, UIA-only M244 pool + M220 policy; criteria 12/12 strong, 11/12 partial, <=10 fail; restored 12/12; 0 collection, deterministic M220 refit ~0.5-1.0 train min."
+  "m300_m5_report_v123_m299_temporal_6of6": "M300 documentation update completed: M5_REAL_GUI_REPORT.md v1.23 now covers M218-M299; M5-5 extended with M299 Temporal Controller event-polled two-action sequences strong 6/6 (2 pairs x3: Temporal->MapTips 3/3, Temporal->Unplaced 3/3; 24/24 steps checked, restored 6/6, recovery 0, trial_seconds median 3.94s range 3.79-3.95, step_wait median 60.18ms, final pd 0.0014-0.0908, final symdiff {0,1}). Updated instrument note M299, boundary item 9, reproduction script m299, evidence index to M299, blockers checkable line with M301 3x replication candidate, v1.23 change log. READER_MAP updated. check_status_numbers passed; 0 training/collection. Next M301: replicate M299 Temporal Controller sequences 3x on fresh QGIS pid10408 (2 pairs x6 = 12 trials/48 steps): event-polled checked 100ms cap2s, UIA-only M244 pool + M220 policy; criteria 12/12 strong, 11/12 partial, <=10 fail; restored 12/12; 0 collection, deterministic M220 refit ~0.5-1.0 train min.",
+  "m301_replicate_temporal_12of12_strong_3_92s": "M301 3x replication of M299 Temporal Controller event-polled sequences on fresh QGIS pid10408/base_pool238/dd0 STRONG 12/12: 2 pairs x6 =12 trials/48 steps (Temporal->MapTips 6/6; Temporal->Unplaced 6/6); all 48 steps checked expected (Temporal panel False->True->False), top1 exact, restored 12/12, recovery_used False all, ping 12/12; trial_seconds median 3.92s (mean 3.92, range 3.83-3.97), step_wait 48 steps median 61.81ms (mean 61.13, min 36.80, max 104.98); final symdiff {0,1}, final pd 0.0005-0.0906 (trial1 0.0906, trial7 0.0441); 0 error clicks. 0 collection; deterministic M220 refit 28.2s (0.5 train min; today 12.2/600, collect 0/2); total 83.9s; QGIS pid 10408 restored clean. Next M302: update M5_REAL_GUI_REPORT.md (v1.24) + READER_MAP section 8 with M301 replication strong 12/12; 0 training/collection."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
