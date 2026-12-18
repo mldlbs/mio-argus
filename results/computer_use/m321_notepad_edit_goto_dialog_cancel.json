@@ -1,0 +1,1364 @@
+{
+ "status": "ok",
+ "meta": {
+  "n_trials": 3,
+  "first_menu": "编辑",
+  "dialog_item": "转到",
+  "pixel_change_threshold": 0.05,
+  "pixel_restore_threshold": 0.05,
+  "model_params": 7745,
+  "seconds": 68.6,
+  "note": "M321 fresh notepad per trial; UIA-only candidate pool; 编辑->转到 navigation dialog; full main-window UIA desc diff for dialog detection/restore; unconditional Esc max 2; safe 取消 button fallback if Esc fails; restore requires UIA 0 added/removed and pd<0.05; terminate only new pid; no text input/no Go/no save/no file write; 0 collection"
+ },
+ "summary": {
+  "n": 3,
+  "full_success": 3,
+  "cleanup_ok": 3,
+  "esc_restored": 0,
+  "cancel_fallback_used": 3,
+  "verdict": "partial",
+  "strong_esc_3_of_3": false,
+  "partial_cancel_3_of_3": true,
+  "fail": false
+ },
+ "trials": [
+  {
+   "trial": 1,
+   "notepad_title": "无标题 - Notepad",
+   "notepad_class": "Notepad",
+   "new_pids": [
+    27284
+   ],
+   "killed_pids": [
+    27284
+   ],
+   "remaining_pids": [],
+   "base_n_cands": 26,
+   "base_n_menuitem": 4,
+   "base_n_uia_full": 55,
+   "base_obs_ms": 290.67,
+   "step1_open_menu": {
+    "instruction": "Click the '编辑' menuitem",
+    "n_cands": 26,
+    "model_top1_text": "编辑",
+    "model_top1_rect": [
+     196,
+     172,
+     48,
+     32
+    ],
+    "top_enabled": true,
+    "top_class": "Microsoft.UI.Xaml.Controls.MenuBarItem",
+    "top_control_type": "MenuItem",
+    "click_point": [
+     220.0,
+     188.0
+    ],
+    "score_ms": 1.53,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "关闭标签页"
+   },
+   "pd1": 0.2746,
+   "n_menu_after_open": 19,
+   "menu_open": true,
+   "goto_item": {
+    "text": "转到",
+    "rect": [
+     201,
+     581,
+     222,
+     29
+    ],
+    "class_name": "MenuFlyoutItem",
+    "control_type": "MenuItem",
+    "enabled": true
+   },
+   "step2_click_goto": {
+    "instruction": "Click the '转到' menuitem",
+    "n_cands": 41,
+    "model_top1_text": "转到",
+    "model_top1_rect": [
+     201,
+     581,
+     222,
+     29
+    ],
+    "top_enabled": true,
+    "top_class": "MenuFlyoutItem",
+    "top_control_type": "MenuItem",
+    "click_point": [
+     312.0,
+     595.5
+    ],
+    "score_ms": 2.14,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "关闭标签页"
+   },
+   "pd2": 23.6493,
+   "uia_diff_after_click": {
+    "n_added": 12,
+    "n_removed": 0,
+    "added_texts": [
+     "",
+     "",
+     "弹出窗口",
+     "转到行",
+     "",
+     "转到行",
+     "1",
+     "行号",
+     "转到",
+     "转到",
+     "取消",
+     "取消"
+    ],
+    "added_samples": [
+     {
+      "text": "",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "Microsoft.UI.Content.DesktopChildSiteBridge",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "InputSiteWindowClass",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "弹出窗口",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "Popup",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到行",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "Popup",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       652,
+       459,
+       360,
+       147
+      ],
+      "class_name": "ScrollViewer",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到行",
+      "rect": [
+       676,
+       483,
+       62,
+       27
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "1",
+      "rect": [
+       676,
+       522,
+       312,
+       59
+      ],
+      "class_name": "TextBox",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "行号",
+      "rect": [
+       676,
+       522,
+       28,
+       19
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到",
+      "rect": [
+       676,
+       630,
+       152,
+       32
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到",
+      "rect": [
+       738,
+       636,
+       28,
+       19
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "取消",
+      "rect": [
+       836,
+       630,
+       152,
+       32
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "取消",
+      "rect": [
+       898,
+       636,
+       28,
+       19
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     }
+    ]
+   },
+   "dialog_appeared": true,
+   "esc_attempts": 2,
+   "uia_diff_esc": {
+    "n_added": 12,
+    "n_removed": 0,
+    "added_texts": [
+     "",
+     "",
+     "弹出窗口",
+     "转到行",
+     "",
+     "转到行",
+     "1",
+     "行号",
+     "转到",
+     "转到",
+     "取消",
+     "取消"
+    ],
+    "added_samples": [
+     {
+      "text": "",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "Microsoft.UI.Content.DesktopChildSiteBridge",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "InputSiteWindowClass",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "弹出窗口",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "Popup",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到行",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "Popup",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       652,
+       459,
+       360,
+       147
+      ],
+      "class_name": "ScrollViewer",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到行",
+      "rect": [
+       676,
+       483,
+       62,
+       27
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "1",
+      "rect": [
+       676,
+       522,
+       312,
+       59
+      ],
+      "class_name": "TextBox",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "行号",
+      "rect": [
+       676,
+       522,
+       28,
+       19
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到",
+      "rect": [
+       676,
+       630,
+       152,
+       32
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到",
+      "rect": [
+       738,
+       636,
+       28,
+       19
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "取消",
+      "rect": [
+       836,
+       630,
+       152,
+       32
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "取消",
+      "rect": [
+       898,
+       636,
+       28,
+       19
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     }
+    ]
+   },
+   "pd_esc_restore": 23.6478,
+   "restored_esc": false,
+   "cancel_fallback": true,
+   "step3_cancel": {
+    "instruction": "Click the '取消' button",
+    "n_cands": 29,
+    "model_top1_text": "取消",
+    "model_top1_rect": [
+     836,
+     630,
+     152,
+     32
+    ],
+    "top_enabled": true,
+    "top_class": "Button",
+    "top_control_type": "Button",
+    "click_point": [
+     912.0,
+     646.0
+    ],
+    "score_ms": 1.03,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "取消"
+   },
+   "uia_diff_cancel": {
+    "n_added": 0,
+    "n_removed": 0,
+    "added_texts": [],
+    "added_samples": []
+   },
+   "pd_cancel_restore": 0.0014,
+   "restored_cancel": true,
+   "restored": true,
+   "cleanup_ok": true,
+   "full_success": true,
+   "trial_seconds": 10.73
+  },
+  {
+   "trial": 2,
+   "notepad_title": "无标题 - Notepad",
+   "notepad_class": "Notepad",
+   "new_pids": [
+    13636
+   ],
+   "killed_pids": [
+    13636
+   ],
+   "remaining_pids": [],
+   "base_n_cands": 26,
+   "base_n_menuitem": 4,
+   "base_n_uia_full": 55,
+   "base_obs_ms": 287.53,
+   "step1_open_menu": {
+    "instruction": "Click the '编辑' menuitem",
+    "n_cands": 26,
+    "model_top1_text": "编辑",
+    "model_top1_rect": [
+     196,
+     172,
+     48,
+     32
+    ],
+    "top_enabled": true,
+    "top_class": "Microsoft.UI.Xaml.Controls.MenuBarItem",
+    "top_control_type": "MenuItem",
+    "click_point": [
+     220.0,
+     188.0
+    ],
+    "score_ms": 1.22,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "关闭标签页"
+   },
+   "pd1": 0.2744,
+   "n_menu_after_open": 19,
+   "menu_open": true,
+   "goto_item": {
+    "text": "转到",
+    "rect": [
+     201,
+     581,
+     222,
+     29
+    ],
+    "class_name": "MenuFlyoutItem",
+    "control_type": "MenuItem",
+    "enabled": true
+   },
+   "step2_click_goto": {
+    "instruction": "Click the '转到' menuitem",
+    "n_cands": 41,
+    "model_top1_text": "转到",
+    "model_top1_rect": [
+     201,
+     581,
+     222,
+     29
+    ],
+    "top_enabled": true,
+    "top_class": "MenuFlyoutItem",
+    "top_control_type": "MenuItem",
+    "click_point": [
+     312.0,
+     595.5
+    ],
+    "score_ms": 1.53,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "关闭标签页"
+   },
+   "pd2": 23.6482,
+   "uia_diff_after_click": {
+    "n_added": 12,
+    "n_removed": 0,
+    "added_texts": [
+     "",
+     "",
+     "弹出窗口",
+     "转到行",
+     "",
+     "转到行",
+     "1",
+     "行号",
+     "转到",
+     "转到",
+     "取消",
+     "取消"
+    ],
+    "added_samples": [
+     {
+      "text": "",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "Microsoft.UI.Content.DesktopChildSiteBridge",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "InputSiteWindowClass",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "弹出窗口",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "Popup",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到行",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "Popup",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       652,
+       459,
+       360,
+       147
+      ],
+      "class_name": "ScrollViewer",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到行",
+      "rect": [
+       676,
+       483,
+       62,
+       27
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "1",
+      "rect": [
+       676,
+       522,
+       312,
+       59
+      ],
+      "class_name": "TextBox",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "行号",
+      "rect": [
+       676,
+       522,
+       28,
+       19
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到",
+      "rect": [
+       676,
+       630,
+       152,
+       32
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到",
+      "rect": [
+       738,
+       636,
+       28,
+       19
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "取消",
+      "rect": [
+       836,
+       630,
+       152,
+       32
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "取消",
+      "rect": [
+       898,
+       636,
+       28,
+       19
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     }
+    ]
+   },
+   "dialog_appeared": true,
+   "esc_attempts": 2,
+   "uia_diff_esc": {
+    "n_added": 12,
+    "n_removed": 0,
+    "added_texts": [
+     "",
+     "",
+     "弹出窗口",
+     "转到行",
+     "",
+     "转到行",
+     "1",
+     "行号",
+     "转到",
+     "转到",
+     "取消",
+     "取消"
+    ],
+    "added_samples": [
+     {
+      "text": "",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "Microsoft.UI.Content.DesktopChildSiteBridge",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "InputSiteWindowClass",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "弹出窗口",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "Popup",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到行",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "Popup",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       652,
+       459,
+       360,
+       147
+      ],
+      "class_name": "ScrollViewer",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到行",
+      "rect": [
+       676,
+       483,
+       62,
+       27
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "1",
+      "rect": [
+       676,
+       522,
+       312,
+       59
+      ],
+      "class_name": "TextBox",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "行号",
+      "rect": [
+       676,
+       522,
+       28,
+       19
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到",
+      "rect": [
+       676,
+       630,
+       152,
+       32
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到",
+      "rect": [
+       738,
+       636,
+       28,
+       19
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "取消",
+      "rect": [
+       836,
+       630,
+       152,
+       32
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "取消",
+      "rect": [
+       898,
+       636,
+       28,
+       19
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     }
+    ]
+   },
+   "pd_esc_restore": 23.6491,
+   "restored_esc": false,
+   "cancel_fallback": true,
+   "step3_cancel": {
+    "instruction": "Click the '取消' button",
+    "n_cands": 29,
+    "model_top1_text": "取消",
+    "model_top1_rect": [
+     836,
+     630,
+     152,
+     32
+    ],
+    "top_enabled": true,
+    "top_class": "Button",
+    "top_control_type": "Button",
+    "click_point": [
+     912.0,
+     646.0
+    ],
+    "score_ms": 1.07,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "取消"
+   },
+   "uia_diff_cancel": {
+    "n_added": 0,
+    "n_removed": 0,
+    "added_texts": [],
+    "added_samples": []
+   },
+   "pd_cancel_restore": 0.0005,
+   "restored_cancel": true,
+   "restored": true,
+   "cleanup_ok": true,
+   "full_success": true,
+   "trial_seconds": 10.77
+  },
+  {
+   "trial": 3,
+   "notepad_title": "无标题 - Notepad",
+   "notepad_class": "Notepad",
+   "new_pids": [
+    30424
+   ],
+   "killed_pids": [
+    30424
+   ],
+   "remaining_pids": [],
+   "base_n_cands": 26,
+   "base_n_menuitem": 4,
+   "base_n_uia_full": 55,
+   "base_obs_ms": 287.05,
+   "step1_open_menu": {
+    "instruction": "Click the '编辑' menuitem",
+    "n_cands": 26,
+    "model_top1_text": "编辑",
+    "model_top1_rect": [
+     196,
+     172,
+     48,
+     32
+    ],
+    "top_enabled": true,
+    "top_class": "Microsoft.UI.Xaml.Controls.MenuBarItem",
+    "top_control_type": "MenuItem",
+    "click_point": [
+     220.0,
+     188.0
+    ],
+    "score_ms": 1.14,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "关闭标签页"
+   },
+   "pd1": 0.2748,
+   "n_menu_after_open": 19,
+   "menu_open": true,
+   "goto_item": {
+    "text": "转到",
+    "rect": [
+     201,
+     581,
+     222,
+     29
+    ],
+    "class_name": "MenuFlyoutItem",
+    "control_type": "MenuItem",
+    "enabled": true
+   },
+   "step2_click_goto": {
+    "instruction": "Click the '转到' menuitem",
+    "n_cands": 41,
+    "model_top1_text": "转到",
+    "model_top1_rect": [
+     201,
+     581,
+     222,
+     29
+    ],
+    "top_enabled": true,
+    "top_class": "MenuFlyoutItem",
+    "top_control_type": "MenuItem",
+    "click_point": [
+     312.0,
+     595.5
+    ],
+    "score_ms": 1.61,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "关闭标签页"
+   },
+   "pd2": 23.6474,
+   "uia_diff_after_click": {
+    "n_added": 12,
+    "n_removed": 0,
+    "added_texts": [
+     "",
+     "",
+     "弹出窗口",
+     "转到行",
+     "",
+     "转到行",
+     "1",
+     "行号",
+     "转到",
+     "转到",
+     "取消",
+     "取消"
+    ],
+    "added_samples": [
+     {
+      "text": "",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "Microsoft.UI.Content.DesktopChildSiteBridge",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "InputSiteWindowClass",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "弹出窗口",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "Popup",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到行",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "Popup",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       652,
+       459,
+       360,
+       147
+      ],
+      "class_name": "ScrollViewer",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到行",
+      "rect": [
+       676,
+       483,
+       62,
+       27
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "1",
+      "rect": [
+       676,
+       522,
+       312,
+       59
+      ],
+      "class_name": "TextBox",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "行号",
+      "rect": [
+       676,
+       522,
+       28,
+       19
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到",
+      "rect": [
+       676,
+       630,
+       152,
+       32
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到",
+      "rect": [
+       738,
+       636,
+       28,
+       19
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "取消",
+      "rect": [
+       836,
+       630,
+       152,
+       32
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "取消",
+      "rect": [
+       898,
+       636,
+       28,
+       19
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     }
+    ]
+   },
+   "dialog_appeared": true,
+   "esc_attempts": 2,
+   "uia_diff_esc": {
+    "n_added": 12,
+    "n_removed": 0,
+    "added_texts": [
+     "",
+     "",
+     "弹出窗口",
+     "转到行",
+     "",
+     "转到行",
+     "1",
+     "行号",
+     "转到",
+     "转到",
+     "取消",
+     "取消"
+    ],
+    "added_samples": [
+     {
+      "text": "",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "Microsoft.UI.Content.DesktopChildSiteBridge",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "InputSiteWindowClass",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "弹出窗口",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "Popup",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到行",
+      "rect": [
+       136,
+       130,
+       1391,
+       884
+      ],
+      "class_name": "Popup",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "",
+      "rect": [
+       652,
+       459,
+       360,
+       147
+      ],
+      "class_name": "ScrollViewer",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到行",
+      "rect": [
+       676,
+       483,
+       62,
+       27
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "1",
+      "rect": [
+       676,
+       522,
+       312,
+       59
+      ],
+      "class_name": "TextBox",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "行号",
+      "rect": [
+       676,
+       522,
+       28,
+       19
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到",
+      "rect": [
+       676,
+       630,
+       152,
+       32
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "转到",
+      "rect": [
+       738,
+       636,
+       28,
+       19
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "取消",
+      "rect": [
+       836,
+       630,
+       152,
+       32
+      ],
+      "class_name": "Button",
+      "control_type": "",
+      "enabled": true
+     },
+     {
+      "text": "取消",
+      "rect": [
+       898,
+       636,
+       28,
+       19
+      ],
+      "class_name": "TextBlock",
+      "control_type": "",
+      "enabled": true
+     }
+    ]
+   },
+   "pd_esc_restore": 23.6477,
+   "restored_esc": false,
+   "cancel_fallback": true,
+   "step3_cancel": {
+    "instruction": "Click the '取消' button",
+    "n_cands": 29,
+    "model_top1_text": "取消",
+    "model_top1_rect": [
+     836,
+     630,
+     152,
+     32
+    ],
+    "top_enabled": true,
+    "top_class": "Button",
+    "top_control_type": "Button",
+    "click_point": [
+     912.0,
+     646.0
+    ],
+    "score_ms": 1.16,
+    "selected_correct": true,
+    "safe": true,
+    "clicked": true,
+    "lexical2_top1_text": "取消"
+   },
+   "uia_diff_cancel": {
+    "n_added": 0,
+    "n_removed": 0,
+    "added_texts": [],
+    "added_samples": []
+   },
+   "pd_cancel_restore": 0.0001,
+   "restored_cancel": true,
+   "restored": true,
+   "cleanup_ok": true,
+   "full_success": true,
+   "trial_seconds": 10.74
+  }
+ ]
+}
