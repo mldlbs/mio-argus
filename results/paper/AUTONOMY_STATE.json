@@ -1,19 +1,19 @@
 {
- "version": 508,
- "updated": "2026-12-19T01:39:50",
- "last_run": "2026-12-19T01:39:50",
+ "version": 509,
+ "updated": "2026-12-19T02:13:03",
+ "last_run": "2026-12-19T02:13:03",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M2",
  "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M317-localize-small-temporal-sequence-pixel-residual",
-  "what": "Write M317 prereg (blocking-instrument read-only diagnostic) and run single forward Temporal three-action event-polled sequence on fresh QGIS pid10408; after 0.7s settle capture final screenshot, compute pixel diff vs baseline: bbox of changed pixels, count, max diff, row/col histogram, fraction inside toolbar/panel/button rects from UIA; compare against baseline and open-panel screenshots; localize M313/M315 small 0.05-0.28 residual; 0 collection, deterministic M220 refit ~0.5 train min",
-  "moves": "M5 evidence clarity: localize the persistent small pixel residual (M313 0.2831 / M315 0.1582) to specific screen regions (toolbar/panel/overlay vs canvas) to document honest pixel boundary source",
-  "expected_delta": "diagnostic JSON/MD with bbox, nonzero count, max diff, region fractions; verdict localized vs dispersed; 0 training/0 collection besides 0.5 min refit",
-  "stop_rule": "one read-only diagnostic <=10min, 0 collection, no input/save/file write; only toggle Temporal/MapTips/Unplaced and restore baseline checked; if UI/bridge fails once record and stop; no Florence",
-  "why": "M313/M315 small residual source unlocalized; region distribution tells whether residual is toolbar/panel widget repaint or canvas/tooltip artifact, completing the pixel caveat",
-  "cost": "<=10min live, 0 collection, deterministic refit ~30s (0.5 train min); today train 1.0/600 min, collect 0/2; QGIS pid 10408 running"
+  "id": "M318-update-m5-report-m317-residual-localization",
+  "what": "Update results/paper/M5_REAL_GUI_REPORT.md (v1.32) and READER_MAP section 8 with M317 residual localization diagnostic: dispersed, mean_abs 0.0529, 2290/1693/1691 px >5/>10/>25, bbox 705x1347 (25.76% area), centroid (1301,700), top rows 728-735 / cols 1308-1346, 0% inside action rects, restored/symdiff 0; record pixel-boundary source not localized to control, cause not claimed; update M5-5/instrumentation/boundary item9/scripts/index/changelog v1.32",
+  "moves": "M5 traceability update: record M317 localization of residual pixels (dispersed, outside action controls) completing pixel-caveat boundary",
+  "expected_delta": "M5 report v1.32 + READER_MAP include M317 numbers/verdict; check_status_numbers pass; 0 training/collection",
+  "stop_rule": "one documentation update <=20min; 0 training/collection; cite existing evidence only; no unsupported claims; no Florence",
+  "why": "M317 localized residual away from action controls to sparse canvas/panel pixels; report must include this boundary honestly without claiming cause or pixel-exact restoration",
+  "cost": "0 training, 0 collection"
  },
  "attempts": [
   {
@@ -2545,6 +2545,11 @@
    "date": "2026-12-19",
    "action": "M316 update M5_REAL_GUI_REPORT.md (v1.31) + READER_MAP with M315 partial, settle-route stopped blocker, pixel-exact claim dropped",
    "result": "report v1.31 covers M218-M315; M5-5 includes M315 partial (4/4 steps/restored, final symdiff 0, final pd 0.0538/0.1582/0.0081/0.0004, 2/4 >0.05); boundaries/scripts/index/changelog updated; READER_MAP updated; check_status_numbers pending; 0 training/collection"
+  },
+  {
+   "date": "2026-12-19",
+   "action": "M317 read-only localization of small pixel residual after forward Temporal three-action sequence (0.7s settle, pixel diff map)",
+   "result": "dispersed: mean_abs 0.0529, 1693 px >10 / 1691 >25, bbox 705x1347 (25.76% area), centroid (1301,700), 0% weighted diff inside action rects; restored True, symdiff 0; 0 collection, 0.5 train min"
   }
  ],
  "blockers": [
@@ -2583,8 +2588,8 @@
  ],
  "budget": {
   "date": "2026-12-19",
-  "train_runs_today": 2,
-  "train_minutes_today": 1.0,
+  "train_runs_today": 3,
+  "train_minutes_today": 1.5,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 0,
@@ -3095,7 +3100,8 @@
   "m313_settle_0p7s_sequence_partial_pixel_residual": "M313 M307 Temporal three-action event-polled sequences with 0.7s redraw settle before final screenshot on fresh QGIS pid10408/base_pool238/dd0 (2 seq x2=4 trials/24 steps): steps 4/4 full success (24/24 checked, restored 4/4, recovery 0, 0 error clicks, ping 4/4), final symdiff all 0; final pd 0.0058/0.2831/0.0016/0.1696 -> 2/4 >0.05 -> PREREG VERDICT PARTIAL (all_final_pd_le_0_05 false, max 0.2831). Interpretation: 0.7s wait removed 13-level residual vs M309 trial9 13.097, consistent with M311 Temporal panel close animation; but 0.17-0.28 residual persists after 0.7s in 2/4 (likely MapTips/overlay/toolbar redraw longer tail), so animation-timing window applies to standalone Temporal close, not full pixel restoration after multi-toggle sequences. trial_seconds median 7.28s (6.78-8.85; +0.7s settle), step_wait median 63.12ms (43.23-89.06), total 72.2s. 0 collection; deterministic M220 refit ~30s (0.5 train min; new day 2026-12-19 budget reset: train 0.5/600, collect 0/2). Next M314: update M5_REAL_GUI_REPORT.md (v1.30) + READER_MAP section 8 with M313 partial result and refined M311/M309 pixel caveat scope; 0 training/collection.",
   "m314_m5_report_v130_m313_partial_0p7s_settle": "M314 documentation update completed: M5_REAL_GUI_REPORT.md v1.30 now covers M218-M313; M5-5 extended with M313 0.7s settle Temporal three-action sequences partial per prereg (4/4 steps/restored, 24/24 checked, recovery 0, final symdiff all 0; final pd 0.0058/0.2831/0.0016/0.1696 -> 2/4 >0.05, max 0.2831; trial_seconds median 7.28s, step_wait 63.12ms). Refined pixel caveat scope: M311 animation-timing applies to single Temporal close in isolation, M313 shows small 0.17-0.28 residual persists after 0.7s in multi-toggle sequences; no pixel-exact claim. Updated instrumentation note M313, boundary item 9, script m313, evidence index to M313, blockers line with M315 2.0s settle candidate, v1.30 change log. READER_MAP updated. check_status_numbers to verify; 0 training/collection. Next M315: repeat M313 protocol with 2.0s settle before final screenshot (2 seq x2=4 trials/24 steps) to test whether small residual is longer-tail redraw; criteria strong 4/4 and all final pd <=0.05; 0 collection, deterministic M220 refit ~0.5 train min.",
   "m315_2s_settle_partial_route_stopped": "M315 repeated M313 Temporal three-action event-polled sequences with 2.0s settle before final screenshot (2 seq x2=4 trials/24 steps) on fresh QGIS pid10408/base_pool238/dd0: steps 4/4 full success (24/24 checked, restored 4/4, recovery 0, 0 error clicks, final symdiff all 0), final pd 0.0538/0.1582/0.0081/0.0004 -> 2/4 >0.05, max 0.1582 -> PREREG VERDICT PARTIAL again. Compared M313 0.7s partial (max 0.2831): extending settle to 2.0s does not bring all trials <=0.05; small residual ~0.05-0.28 persists in some trials while checked/symdiff restored (source not localized). Settle-extension route stopped after 2 partial neg results per section 5 (M313 0.7s, M315 2.0s) - do not repeat same pixel criterion third time; pixel-exact restoration claim dropped, checked-state restoration remains 4/4. trial_seconds median 7.79s (7.69-7.89), step_wait median 66.26ms (41.31-89.55), total 73.1s. 0 collection; deterministic M220 refit 31.6s (0.5 train min; today 1.0/600, collect 0/2). Next M316: update M5_REAL_GUI_REPORT.md (v1.31) + READER_MAP with M315 partial and settle-route stopped blocker; 0 training/collection.",
-  "m316_m5_report_v131_m315_partial_settle_route_stopped": "M316 documentation update completed: M5_REAL_GUI_REPORT.md v1.31 now covers M218-M315; M5-5 extended with M315 2.0s settle Temporal three-action sequences partial per prereg (4/4 steps/restored, 24/24 checked, recovery 0, final symdiff all 0; final pd 0.0538/0.1582/0.0081/0.0004 -> 2/4 >0.05, max 0.1582; trial_seconds median 7.79s, step_wait 66.26ms). Recorded settle-extension route stopped after 2 partials (M313 0.7s + M315 2.0s) per section 5 as blocker; dropped pixel-exact restoration claim, checked-state restoration 4/4 primary. Updated instrumentation note M315, boundary item 9, script m315, evidence index to M315, blockers line, v1.31 change log. READER_MAP updated. check_status_numbers pending; 0 training/collection. Next M317: read-only residual localization diagnostic (single forward Temporal three-action sequence, 0.7s settle, pixel diff vs baseline -> bbox, nonzero pixel count, row/column distribution, fraction inside toolbar/panel/button regions) to localize M313/M315 small residual source; 0 collection, deterministic M220 refit ~0.5 train min."
+  "m316_m5_report_v131_m315_partial_settle_route_stopped": "M316 documentation update completed: M5_REAL_GUI_REPORT.md v1.31 now covers M218-M315; M5-5 extended with M315 2.0s settle Temporal three-action sequences partial per prereg (4/4 steps/restored, 24/24 checked, recovery 0, final symdiff all 0; final pd 0.0538/0.1582/0.0081/0.0004 -> 2/4 >0.05, max 0.1582; trial_seconds median 7.79s, step_wait 66.26ms). Recorded settle-extension route stopped after 2 partials (M313 0.7s + M315 2.0s) per section 5 as blocker; dropped pixel-exact restoration claim, checked-state restoration 4/4 primary. Updated instrumentation note M315, boundary item 9, script m315, evidence index to M315, blockers line, v1.31 change log. READER_MAP updated. check_status_numbers pending; 0 training/collection. Next M317: read-only residual localization diagnostic (single forward Temporal three-action sequence, 0.7s settle, pixel diff vs baseline -> bbox, nonzero pixel count, row/column distribution, fraction inside toolbar/panel/button regions) to localize M313/M315 small residual source; 0 collection, deterministic M220 refit ~0.5 train min.",
+  "m317_residual_localization_dispersed_canvas_panel": "M317 read-only localization of post-sequence small pixel residual on fresh QGIS pid10408/base_pool238/dd0: single forward Temporal three-action sequence [T,T,M,M,U,U] (6/6 steps checked, wait 50-75ms, restored True, final symdiff 0); 0.7s settle; mean_abs 0.0529, max_abs 202; per-pixel max-channel diff d>5: 2290 px, d>10: 1693 px, d>25: 1691 px (~0.046% screen); d>10 bbox x835-1540 y88-1435 (705x1347; 25.76% screen area, sparse high-contrast pixels); weighted centroid (1301.0, 699.7); top rows 728-735, top cols 1308-1346; fraction of weighted diff inside 3 action UIA rects 0.0 (d>10 inside also 0.0) -> verdict DISPERSED per prereg. Residual is outside action button controls, sparse high-contrast pixels in canvas/dock-panel area (suspected repaint/dock border/overlay but NOT localized to specific control; cause not claimed). 0 collection; deterministic M220 refit 33.0s (0.5 train min; today 1.5/600, collect 0/2). Next M318: update M5_REAL_GUI_REPORT.md (v1.32) + READER_MAP with M317 localization and pixel boundary; 0 training/collection."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
