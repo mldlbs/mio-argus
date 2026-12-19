@@ -21,6 +21,7 @@ import psutil  # noqa: E402
 import pyautogui  # noqa: E402
 import win32con  # noqa: E402
 import win32gui  # noqa: E402
+import win32process  # noqa: E402
 
 from m365_inkscape_doc_window_probe import render_stats, visible_rect, safe_rect  # noqa: E402
 from m366_inkscape_zoom_calibration import find_window_for_pids, descendants  # noqa: E402
@@ -79,6 +80,30 @@ def find_red_bbox(win_rect):
     return bbox, info
 
 
+def find_qgis_window():
+    found = []
+
+    def cb(hwnd, extra):
+        try:
+            if not win32gui.IsWindowVisible(hwnd):
+                return True
+            _, wpid = win32process.GetWindowThreadProcessId(hwnd)
+            if wpid != 7508:
+                return True
+            r = win32gui.GetWindowRect(hwnd)
+            if r[2] - r[0] >= 600 and r[3] - r[1] >= 400:
+                found.append((hwnd, win32gui.GetWindowText(hwnd)))
+        except Exception:
+            pass
+        return True
+
+    try:
+        win32gui.EnumWindows(cb, None)
+    except Exception:
+        pass
+    return found[0] if found else (None, None)
+
+
 def main():
     t_all = time.time()
     SCRATCH.mkdir(parents=True, exist_ok=True)
@@ -87,6 +112,15 @@ def main():
     base_bytes = BASE_SVG.read_bytes()
     shutil.copy2(BASE_SVG, WORK_SVG)
     r0 = parse_rect(WORK_SVG)
+    qg_hwnd, qg_title = find_qgis_window()
+    qg_min = False
+    if qg_hwnd:
+        try:
+            win32gui.ShowWindow(qg_hwnd, win32con.SW_MINIMIZE)
+            qg_min = True
+            time.sleep(0.5)
+        except Exception:
+            pass
     proc = subprocess.Popen([str(EXE), str(WORK_SVG)])
     own_pid = proc.pid
     print(f"[launch] inkscape pid={own_pid} svg={WORK_SVG}", flush=True)
@@ -98,6 +132,7 @@ def main():
     red_info = {}
     r_move = r_back = None
     click_pos = None
+    fg_info = {}
     try:
         time.sleep(1.5)
         pids = {own_pid} | descendants(own_pid)
@@ -124,10 +159,28 @@ def main():
         if rr:
             win["rect"] = rr
         try:
-            win32gui.SetForegroundWindow(win["hwnd"])
+            win32gui.ShowWindow(win["hwnd"], win32con.SW_RESTORE)
+            win32gui.SetWindowPos(win["hwnd"], win32con.HWND_TOP, 0, 0, 0, 0,
+                                  win32con.SWP_NOMOVE | win32con.SWP_NOSIZE | win32con.SWP_SHOWWINDOW)
         except Exception:
             pass
-        time.sleep(0.3)
+        time.sleep(0.2)
+        fg_before = win32gui.GetForegroundWindow()
+        wx, wy, ww, wh = win["rect"]
+        for _ in range(5):
+            if win32gui.GetForegroundWindow() == win["hwnd"]:
+                break
+            try:
+                win32gui.SetForegroundWindow(win["hwnd"])
+            except Exception:
+                pass
+            pyautogui.click(wx + ww // 2, max(6, min(wy + 14, 20)))
+            time.sleep(0.4)
+        fg_after = win32gui.GetForegroundWindow()
+        fg_info = {"foreground_before": int(fg_before), "foreground_after": int(fg_after),
+                   "window_hwnd": int(win["hwnd"]), "is_foreground": bool(fg_after == win["hwnd"])}
+        print(f"[fg] {fg_info}", flush=True)
+        time.sleep(0.4)
         render = render_stats(win["rect"])
         bbox, red_info = find_red_bbox(win["rect"])
         if bbox is None:
@@ -138,7 +191,7 @@ def main():
             click_pos = bbox["center_global"]
             pyautogui.click(click_pos[0], click_pos[1])
             time.sleep(0.4)
-            pyautogui.press("ctrl+s", presses=1)
+            pyautogui.hotkey("ctrl", "s")
             time.sleep(0.5)
             # nudge right x10
             for _ in range(10):
@@ -176,6 +229,17 @@ def main():
                 pass
         time.sleep(0.6)
     remaining = [pid for pid in kill_pids if psutil.pid_exists(pid)]
+    qg_restored = False
+    if qg_min and qg_hwnd:
+        try:
+            win32gui.ShowWindow(qg_hwnd, win32con.SW_RESTORE)
+            try:
+                win32gui.SetForegroundWindow(qg_hwnd)
+            except Exception:
+                pass
+            qg_restored = True
+        except Exception:
+            pass
     base_unchanged = (BASE_SVG.read_bytes() == base_bytes)
     x0 = r0.get("x") if r0.get("ok") else None
     xm = r_move.get("x") if isinstance(r_move, dict) and r_move.get("ok") else None
@@ -196,11 +260,15 @@ def main():
         "moved_onscreen": moved,
         "move_error": move_err,
         "render": render,
+        "foreground": fg_info,
         "red_locate": red_info,
         "click_pos": click_pos,
         "rect": {"baseline": r0, "after_move_right10": r_move, "after_back_left10": r_back,
                  "dx_move": dx_move, "err_back": err_back},
         "base_svg_unchanged": base_unchanged,
+        "qgis_minimized_during_probe": qg_min,
+        "qgis_restored": qg_restored,
+        "qgis_window": {"hwnd": qg_hwnd, "title": qg_title},
         "cleanup": {"killed_pids": sorted(kill_pids), "remaining_pids": remaining},
         "verdict": verdict,
     }
