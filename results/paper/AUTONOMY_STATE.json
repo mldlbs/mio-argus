@@ -1,19 +1,19 @@
 {
- "version": 567,
- "updated": "2026-12-20T02:42:24",
- "last_run": "2026-12-20T02:42:24",
+ "version": 568,
+ "updated": "2026-12-20T03:10:47",
+ "last_run": "2026-12-20T03:10:47",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M364-pixel-policy-v8-highres-392x248-v5-data-holdout-e4",
-  "what": "Write M364 prereg + train offline pixel policy v8: input resolution 392x248 RGB (4x pixels vs 196x124), same v5 small architecture 127,984 params (conv 16-32-64-64 + AdaptiveAvgPool(4x4) + FC64 + log head + 15-class dose head), trained on v5 data ONLY: canonical train 42 + E1-E3 75 + E5-E11 175 = 292 samples (exclude E12), holdout E4 5 imgs x5 targets=25; epochs 120 batch 32 Adam 1e-3 GPU; evaluate canonical val log MAE/dose and E4 log MAE + log-head/cls-head dose hit+-2; verdict learnable if canonical log MAE<=0.10 & E4 log MAE<=0.03 & E4 loghead hit+-2>=0.90; partial if E4 log MAE<=0.0614 or hit>=0.76; else fail; save policy_v8.pt + JSON",
-  "moves": "M5-V1 main scene: improve pixel scale estimation precision (v5 0.0614 log MAE insufficient for live convergence) by increasing input resolution 196x124 -> 392x248, route change after E12-poisoning ablation",
-  "expected_delta": "v8 params/train seconds; canonical log MAE; E4 log MAE and hit+-2 vs v5 (0.0614/0.76); verdict learnable/partial/fail; checkpoint+JSON; 1.0 train min, 0 collection",
-  "stop_rule": "one offline run <=10min, <=1.0 train min, 0 collection; fixed v5 data 292 samples and holdout E4/epochs120; no synthetic aug; save metrics+checkpoint; record actual; no live GUI; no Florence",
-  "why": "M363 showed E12 data poisoned regression; v5 196x124 precision 0.061 is the remaining bottleneck; higher-res input may preserve map scale cues and improve E4 held-out precision",
-  "cost": "<=10min wall, <=1.0 train min, 0 collection; GPU RTX3060; today train 4.0/600, collect 2/2"
+  "id": "M365-sprint2-inkscape-doc-window-render-calibration",
+  "what": "Write M365 prereg + script for Sprint 2 non-map/non-Electron candidate: generate temp SVG 400x300 (rect+circle) under artifacts/computer_use/m5v/inkscape_scratch/, launch C:/Program Files/Inkscape/bin/inkscape.exe <svg>, find new-pid doc window via win32gui, MoveWindow to (80,80,1200,800)+SetForegroundWindow if offscreen, wait 2.5s, capture window (mean/std/colors) + UIA 2-level named count, verify inkscape --query-all <svg> CLI; judge open-render-ok = on-screen rendered std>=5 & colors>=20 & SVG parses & no leftover pid; close/kill own pid only; blocking-instrument for Sprint 2, 0 train/0 collect <=10min",
+  "moves": "M5-V main-scene diversity (Sprint 2): start porting pixel-only pipeline to a non-map, non-Electron application after QGIS cross-extent route frozen per §5",
+  "expected_delta": "Inkscape doc window moved on-screen, render stats, UIA named count, --query-all status, cleanup; verdict open-render-ok/partial/fail; 0 train/0 collect",
+  "stop_rule": "one probe <=10min, 0 training, 0 collection; only temp SVG/own launch/own pid cleanup; no clicks/input/user files; no personal config; if offscreen fix fails record fail and move to Scribus/KiCad/FreeCAD candidates next; no Florence",
+  "why": "After 3 consecutive cross-extent fails (v6/v7/v8) per §5 route switch; M5-V needs non-map/Electron diversity; M343 showed Inkscape exe works but window offscreen, SVG/--query-all verifier clear; VS Code isolated failed twice (M344/M345)",
+  "cost": "<=10min live, 0 training, 0 collection; today train 5.0/600, collect 2/2"
  },
  "attempts": [
   {
@@ -2840,6 +2840,11 @@
    "date": "2026-12-20",
    "action": "M363 ablation pixel policy v7 (v5 small arch, 317 samples incl E12, holdout E4)",
    "result": "fail_no_signal: canonical 0.18893, E4 log MAE 0.38144/hit2 0.72 (E12 data poisons regression); 1.0 train min, 0 collection"
+  },
+  {
+   "date": "2026-12-20",
+   "action": "M364 train pixel policy v8 high-res 392x248 (v5 10-center 292 samples, holdout E4)",
+   "result": "fail_no_signal: canonical 0.13796; E4 log MAE 0.15637/hit2 0.36 (v5 0.0614/0.76); 1.0 train min, 0 collection; 3 consecutive fails -> route switch"
   }
  ],
  "blockers": [
@@ -2878,8 +2883,8 @@
  ],
  "budget": {
   "date": "2026-12-20",
-  "train_runs_today": 4,
-  "train_minutes_today": 4.0,
+  "train_runs_today": 5,
+  "train_minutes_today": 5.0,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 2,
@@ -3449,7 +3454,8 @@
   "m360_pixel_policy_v5_partial_e4_improved_e12_fail": "M360 pixel policy v5 offline trained on canonical 42 + E1-E3 75 + E5-E11 175 =292 real samples (11 multi-extent centers; no synthetic aug; 127,984 params; 120 epochs; GPU 5.03s; counted 1.0 train min; 0 collection). Held-out: canonical val log MAE 0.11656 (v4 0.00343; regressed), log-head hit2 0.1667, cls 0.75; E4 log MAE 0.06136 (v4 0.27482 big improvement), log-head hit2 0.76, cls 0.72; E12 log MAE 0.36933, log-head hit2 0.04, cls 0.40 -> prereg PARTIAL. More real centers helped held-out E4; canonical regression and extreme center E12 still fail. Saved policy_v5.pt + m360_pixel_policy_v5.json; budget today train 2.0/600, collect 2/2; capability runs=6. Next M361: live pixel-only closed-loop eval of policy_v5 log-head on held-out extent E4 start view (center 116.8625,40.5503 base span 1.20 -> box [115.2551,39.5311,118.4699,41.5695], init factor~1.20) x5 targets 0.78/0.82/0.88/0.92/0.97 x2=10 tasks; <=8 steps +-3%, restore canonical each task; strong>=8/10 & 10/10 restored, partial6-7, fail<=5; 0 train/0 collect no screenshots saved.",
   "m361_v5_live_heldout_e4_partial_6of10_precision_gap": "M361 live pixel-only closed-loop eval of policy_v5 log-head on QGIS pid7508 using held-out extent E4 start box [115.2551,39.5311,118.4699,41.5695] init scale 379400.6 factor~1.1935; 5 factor x2 trials=10 tasks: VERDICT PARTIAL 6/10 (restored 10/10). f0.78 0/2 (8 steps err 0.0764/0.3320); f0.82 2/2 (3 steps err 0.0217); f0.88 0/2 (8 steps err 0.1629 both); f0.92 2/2 (3 steps err 0.0254); f0.97 2/2 (3 steps err 0.0150). Offline E4 hit 0.76 did not translate to live strong: v5 E4 log MAE 0.0614 ~7.4 dose units error accumulates over multi-step zoom (0.78 needs ~4 steps, 0.88 ~3 steps). 0 train/0 collect; no screenshots saved; QGIS restored canonical. Next M362: pixel policy v6 offline (0 collection, <=1.0 train min): train on canonical 42 + E1-E3 15 imgs + E5-E12 40 imgs (include E12; 11 multi centers) x5 targets = 275 -> 317 samples; hold out ONLY E4 (5 imgs x25 combos); larger CNN 5 conv 32-64-128-128 + GroupNorm + pool4x4 + FC128 + log head + 15-class dose head (~0.5-2M params <=1e8); epochs 200; evaluate canonical val + E4 log MAE/dose hit±2; strong-offline = canonical log MAE<=0.10 & E4 log MAE<=0.02 & E4 loghead hit±2>=0.90; partial = E4 log MAE<=0.05 or hit±2>=0.76; fail other; save policy_v6.pt+JSON; then M363 live E4 re-eval.",
   "m362_pixel_policy_v6_fail_larger_cnn_overfit_e4": "M362 pixel policy v6 offline: 655,376-param 5-conv CNN (32-64-128-128 + GroupNorm + FC128), 317 samples (canonical 42 + E1-E3 75 + E5-E12 200, 11 real centers incl E12), hold out ONLY entire extent E4; 200 epochs cosine, GPU 15.64s, counted 1.0 train min, 0 collection. Canonical val: log MAE 0.00544, log-head dose hit+-2 1.0, cls 0.75. Held-out E4: log MAE 0.12785 (v5 0.06136 worse), log-head dose MAE 3.72/hit+-2 0.60 (v5 0.76), cls 0.72 -> prereg FAIL_NO_SIGNAL. Larger capacity + extra center E12 overfit training centers; v5 small arch remains best E4 offline (0.0614/0.76) but live partial 6/10 (M361). Saved policy_v6.pt + m362_pixel_policy_v6.json; today train 3.0/600, collect 2/2, capability runs=7. Next M363: controlled ablation small v5 architecture (127,984 params, epochs 120) on all 11 centers 317 samples hold out E4; learnable-small = canonical log MAE<=0.10 & E4 log MAE<=0.05 & E4 loghead hit+-2>=0.80; partial = E4 log MAE<=0.0614 or hit>=0.76; else fail; 0 collection; if still not near <=0.02 precision for live convergence, switch route per §5 (retrieval/regression mix or next-day collection + leave-one-extent-out CV).",
-  "m363_v7_small_arch_all_centers_fail_e12_poison": "M363 ablation v7: v5 small architecture (127,984 params) trained on 317 samples incl E12 (all 11 centers), hold out E4; epochs120 GPU 4.98s counted 1.0 train min; 0 collection. Canonical val log MAE 0.18893 (v5 0.11656), log-head hit2 0.1667; held-out E4 log MAE 0.38144 (v5 0.06136, v6 0.12785), log-head MAE 3.0/hit2 0.72, cls 0.72 -> prereg FAIL_NO_SIGNAL; E4 predictions collapsed 0.354-0.470 (true -0.111..0.176). Controlled ablation: both v6 (+capacity+E12) and v7 (+E12 only) regress -> adding E12 extreme center (lat39.0 base1.35 log0.037..0.325 rel_err0.0249) poisons regression, not capacity; v5 (10 centers 292 samples) remains best E4 offline (0.0614/0.76) but live 6/10. Saved policy_v7.pt + JSON; today train 4.0/600, collect 2/2, capability runs=8. Next M364 switch route: higher input resolution 392x248 RGB pixel policy v8, same 127,984 arch and v5 10-center 292 samples (exclude E12), epochs120, holdout E4; learnable if canonical log MAE<=0.10 & E4 log MAE<=0.03 & E4 loghead hit+-2>=0.90; partial if E4 log MAE<=0.0614 or hit>=0.76; else fail; 0 collection, 1.0 train min; if learnable M365 live E4 eval at 392x248."
+  "m363_v7_small_arch_all_centers_fail_e12_poison": "M363 ablation v7: v5 small architecture (127,984 params) trained on 317 samples incl E12 (all 11 centers), hold out E4; epochs120 GPU 4.98s counted 1.0 train min; 0 collection. Canonical val log MAE 0.18893 (v5 0.11656), log-head hit2 0.1667; held-out E4 log MAE 0.38144 (v5 0.06136, v6 0.12785), log-head MAE 3.0/hit2 0.72, cls 0.72 -> prereg FAIL_NO_SIGNAL; E4 predictions collapsed 0.354-0.470 (true -0.111..0.176). Controlled ablation: both v6 (+capacity+E12) and v7 (+E12 only) regress -> adding E12 extreme center (lat39.0 base1.35 log0.037..0.325 rel_err0.0249) poisons regression, not capacity; v5 (10 centers 292 samples) remains best E4 offline (0.0614/0.76) but live 6/10. Saved policy_v7.pt + JSON; today train 4.0/600, collect 2/2, capability runs=8. Next M364 switch route: higher input resolution 392x248 RGB pixel policy v8, same 127,984 arch and v5 10-center 292 samples (exclude E12), epochs120, holdout E4; learnable if canonical log MAE<=0.10 & E4 log MAE<=0.03 & E4 loghead hit+-2>=0.90; partial if E4 log MAE<=0.0614 or hit>=0.76; else fail; 0 collection, 1.0 train min; if learnable M365 live E4 eval at 392x248.",
+  "m364_v8_highres_fail_route_switch_sprint2_inkscape": "M364 pixel policy v8 high-res input 392x248 (same 127,984 arch, v5 292 samples exclude E12, holdout E4, epochs120, GPU 11.69s, counted 1.0 train min, 0 collection): canonical val log MAE 0.13796 hit2 0.1667; held-out E4 log MAE 0.15637 (v5 0.06136), log-head MAE 6.16/hit2 0.36 (v5 0.76), cls 0.72 -> prereg FAIL_NO_SIGNAL. Three consecutive fails after v5 partial (v6 0.1279, v7 0.3814, v8 0.1564) -> per §5 route switch/downgrade: STOP further QGIS cross-extent arch/resolution/data micro-tuning; freeze QGIS pixel policy status (canonical 10/10 M350; cross-extent best v5 offline 0.0614/0.76 & live 6/10 M361; E12 poisoning; unseen-extent precision insufficient for live strong). Saved policy_v8.pt + JSON; today train 5.0/600, collect 2/2, capability runs=9. Next M365: Sprint 2 non-map/non-Electron app startup - Inkscape temp SVG doc window calibration (blocking-instrument for Sprint 2, 0 train/0 collect <=10min): create temp SVG 400x300 rect+circle in artifacts/computer_use/m5v/inkscape_scratch/, launch Inkscape exe with svg, find new-pid doc window via win32gui, MoveWindow to (80,80,1200,800)+SetForegroundWindow if offscreen, wait 2.5s, capture window mean/std/colors + UIA 2-level names, verify inkscape --query-all CLI; judge open-render-ok = on-screen std>=5 & colors>=20 & SVG parses & no leftover pid; close/kill only own pid; no clicks/input/user files."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -3551,7 +3557,7 @@
   "capability_target_tracking": {
    "since": "2026-12-19",
    "target": "M5-V1",
-   "runs": 8,
+   "runs": 9,
    "note": "restarted 2026-12-19 for main-scene M5-V1 (self-drawn/pixel real GUI); UIA M5-A/M334 is auxiliary and not counted as capability-target training"
   }
  },
