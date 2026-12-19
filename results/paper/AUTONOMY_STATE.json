@@ -1,19 +1,19 @@
 {
- "version": 554,
- "updated": "2026-12-19T20:42:38",
- "last_run": "2026-12-19T20:42:38",
+ "version": 555,
+ "updated": "2026-12-19T21:10:22",
+ "last_run": "2026-12-19T21:10:22",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M353-train-pixel-policy-v2-translation-scale-aug",
-  "what": "Write M353 prereg and train pixel policy v2 offline on Sprint1 54 samples with translation+scale augmentation: training variants per real step N_AUG=8: random translation/crop shift dx,dy up to +-12% (edge replicated fill; log_scale unchanged) plus scale k in [0.85,1.15] (log_scale - ln k) with dose recomputed; same 24/6 task split; held-out real screenshots un-augmented; model same 127k CNN with log head + 15-class dose head; fixed epochs 100; GPU; <=1.0 train min; 0 collection; save policy_v2.pt + results JSON; verdict learnable/partial/fail per M349 rules (record actual); next M354 live re-eval v2 on C/D shifted-wide extents",
-  "moves": "M5-V1 pixel policy training: improve cross-extent generalization (M352 partial 6/10) via translation+scale augmentation offline before live re-eval",
-  "expected_delta": "v2 offline held-out metrics + checkpoint; then live C/D re-eval next; 1.0 train min, 0 collection",
-  "stop_rule": "one offline training <=10min, <=1.0 train min, 0 collection; fixed split/epochs no held-out tuning; save metrics/checkpoint; record actual; no live GUI this step; no Florence",
-  "why": "M352 showed v1 cross-extent partial 6/10 due OOD shifted geography; M353 augments translation/scale on existing screenshots to improve invariance at zero collection cost",
-  "cost": "<=10min wall, <=1.0 train min, 0 collection; GPU RTX3060; today train 6.0/600, collect 2/2"
+  "id": "M354-pixel-policy-v2-live-shifted-wide-eval",
+  "what": "Write M354 prereg and run live pixel-only closed-loop re-eval of policy_v2 log-head on QGIS pid7508 same C/D shifted-wide start extents x5 target factors 0.78/0.82/0.88/0.92/0.97 =10 tasks (compare v1 6/10); each task set_extent start extent -> <=8 steps screenshot->196x124->model log head->dose->canvas center scroll->bridge scale evaluator +-3% -> restore canonical verify; criteria strong >=8/10 & 10/10 restored, partial 6-7, fail <=5 or restore fail; 0 training, 0 collection (no screenshots saved)",
+  "moves": "M5-V1 main scene: test whether v2 translation+scale augmentation fixes v1 cross-extent partial 6/10 on shifted+wide map views",
+  "expected_delta": "live cross-extent success rate 10 tasks (v1 6/10); verdict strong/partial/fail; record steps/final err/restored; 0 train/0 collect",
+  "stop_rule": "one live eval <=15min, 0 train/0 collect; only QGIS pid7508 canvas screenshots read + focus click + scroll + bridge set_extent/canvas; no saved screenshots/UI controls/input/user files; if modal blocks record fail; QGIS left canonical restored/running; no Florence",
+  "why": "M353 v2 log-head held-out log MAE 0.0083 (vs 0.0221), hit±2 1.0, proxy 6/6 -> test live on shifted-wide extents where v1 scored 6/10",
+  "cost": "<=15min live, 0 training, 0 collection; QGIS pid7508 bridge running"
  },
  "attempts": [
   {
@@ -2775,6 +2775,11 @@
    "date": "2026-12-19",
    "action": "M352 feasible shifted-wide cross-extent live pixel-only eval policy_v1 (C/D extents x5 targets=10 tasks)",
    "result": "partial 6/10: C 2/5, D 4/5; success final err 0.0005-0.0135; fails 8 steps final err 0.0977-0.3878; restored 10/10; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-19",
+   "action": "M353 train pixel policy v2 offline with translation+scale augmentation",
+   "result": "partial: 127,984 params; held-out log MAE 0.00828 (v1 0.0221), log-head hit+-2 1.0, proxy 6/6; cls head 0.583; 1.0 train min, 0 collection"
   }
  ],
  "blockers": [
@@ -2813,8 +2818,8 @@
  ],
  "budget": {
   "date": "2026-12-19",
-  "train_runs_today": 10,
-  "train_minutes_today": 6.0,
+  "train_runs_today": 11,
+  "train_minutes_today": 7.0,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 2,
@@ -3371,7 +3376,8 @@
   "m349_pixel_policy_v1_partial_loghead_hit2_0p667_proxy_5of6": "M349 pixel policy v1 offline (127,984 params; train 42 real steps x6 aug=252 samples/24 tasks; held-out 12 real steps/6 tasks un-augmented; 80 epochs; GPU 4.92s; counted 1.0 train min; 0 collection). Held-out: log-scale MAE 0.02209 (v0 0.04526), dose log-head derived hit+-2 0.6667 (v0 0.333), cls head hit+-2 0.5833/MAE 3.417, proxy closed-loop log-head 5/6 (cls 1/6; v0 0/6). Prereg verdict PARTIAL (primary cls hit2 <0.70). Saved policy_v1.pt + m349_pixel_policy_v1.json; capability_target_tracking runs=2; budget today train 6.0/600 min, collect 2/2. Next M350: live pixel-only closed-loop evaluation of policy_v1 log-head on QGIS pid7508: unseen target factors [0.78,0.82,0.88,0.92,0.97] x2=10 tasks; reset canonical base via set_extent (evaluator only), loop <=8 steps: canvas screenshot -> 196x124 -> model log head -> dose=clamp(round((pred_log-ln(target_factor))/ln(1.00833)),1,15) -> click canvas center focus + scroll at center; evaluator bridge canvas.scale check +-3% terminal; success/restore; strong >=8/10 & 10/10 restore, partial 6-7, fail <=5; 0 training, 0 collection (no screenshots saved).",
   "m350_pixel_policy_v1_live_closed_loop_strong_10of10": "M350 live pixel-only closed-loop evaluation of pixel policy v1 (log head) on QGIS pid7508 canvas: STRONG 10/10. Unseen target factors 0.78/0.82/0.88/0.92/0.97 x2 trials=10 tasks; policy observes only canvas screenshot (196x124) + target factor; bridge canvas.scale evaluator-only; per task reset canonical extent scale 318059.20 via set_extent. All 10 success within +-3% (final rel err 0.00827-0.02704; 0.92 tasks 0.02704 near edge), 10/10 restored, 2/2 per factor, mean steps 1.8; 0 training, 0 collection (no screenshots saved); QGIS pid7508 left running/restored. First live closed-loop pixel-policy task success on a real non-UIA-dependent surface (single task family map zoom, single baseline extent, no 8B comparison). Next M351: cross-extent live eval with 2 alternative starting base extents (set_extent to broader/shifted views) and target absolute factors relative canonical base; 10 tasks; policy pixels + target factor only; bridge verifier +-3%; restore canonical each task; strong >=8/10 & 10/10 restored; tests whether policy generalizes beyond canonical screenshot; 0 train/0 collect.",
   "m351_cross_extent_fail_A_5of5_B_0of5_design_flaw_plus_ood": "M351 cross-extent live pixel-only eval policy_v1 on QGIS pid7508: VERDICT FAIL 5/10 (restored 10/10). A_wide1.5x (init scale 477109.3 factor1.5): 5/5 success steps5-6 final err 0.00552-0.02454. B_shift_zoom0.8x (init 255469.2 factor0.803): 0/5, 8 steps, final err 0.14589-0.53663. Analysis: (1) design flaw - targets factor 0.82/0.88/0.92/0.97 exceed initial 0.803 -> require zoom-out (negative scroll) but action space only positive scroll(+d clamped>=1), so 4/5 B tasks unreachable by design; (2) real OOD on only feasible t6 factor0.78 (needs ~+3.5 units): model pred_log -0.1815 vs true -0.2191 (+0.038 err ~4.6 units) -> first dose 8 overshoot, then diverged doses 8->9->11->13->15 to final err 0.537. 10/10 canonical restored; 0 train/0 collect; no screenshots saved. Next M352: fix task design - 2 shifted+wide extents with initial factor >0.97 (C center +0.8 lon wide 1.3x ~factor1.3; D center -0.6 lon wide 1.25x ~1.25) x 5 targets 0.78..0.97 =10 tasks all positive zoom-in reachable; same pixel-only closed loop <=8 steps +-3%, restore 10/10, strong>=8/10 partial6-7 fail<=5; separates design flaw from true OOD; 0 train/0 collect.",
-  "m352_feasible_shift_extent_partial_6of10_cross_extent_not_robust": "M352 feasible shifted-wide cross-extent live pixel-only eval policy_v1 on QGIS pid7508: VERDICT PARTIAL 6/10 (restored 10/10). C shift+0.8lon wide1.3x init scale 413477.8 (factor1.30): 2/5 success (fail f0.78 err 0.2889, f0.92 0.0977, f0.97 0.2236; successes f0.82 err0.0122/f0.88 0.0136). D shift-0.6lon wide1.25x init 397588.4 (factor1.25): 4/5 success (fail f0.82 err0.3878; success f0.78 err0.0005, f0.88 0.0023, f0.92 0.0018, f0.97 0.0135). Mean steps 4.0 for successes. All targets positive-scroll reachable (design flaw from M351 fixed); v1 true cross-extent generalization partial/unstable (4 fails 8 steps). vs M350 canonical 10/10, M351 A wide 5/5 -> pure zoom-out view works, shifted geography+zoom partially fails. 0 train/0 collect; no screenshots saved; QGIS restored canonical. Next M353: offline train pixel policy v2 with translation+scale augmentation on existing 54 screenshots (random yaw? no: random crop shift dx/dy up to +-12% with edge fill, log_scale label unchanged, plus scale k 0.85-1.15 label adjust; N_AUG=8; same 24/6 split; fixed epochs 100; <=1.0 train min; 0 collection); M354 live re-eval v2 on C/D extents."
+  "m352_feasible_shift_extent_partial_6of10_cross_extent_not_robust": "M352 feasible shifted-wide cross-extent live pixel-only eval policy_v1 on QGIS pid7508: VERDICT PARTIAL 6/10 (restored 10/10). C shift+0.8lon wide1.3x init scale 413477.8 (factor1.30): 2/5 success (fail f0.78 err 0.2889, f0.92 0.0977, f0.97 0.2236; successes f0.82 err0.0122/f0.88 0.0136). D shift-0.6lon wide1.25x init 397588.4 (factor1.25): 4/5 success (fail f0.82 err0.3878; success f0.78 err0.0005, f0.88 0.0023, f0.92 0.0018, f0.97 0.0135). Mean steps 4.0 for successes. All targets positive-scroll reachable (design flaw from M351 fixed); v1 true cross-extent generalization partial/unstable (4 fails 8 steps). vs M350 canonical 10/10, M351 A wide 5/5 -> pure zoom-out view works, shifted geography+zoom partially fails. 0 train/0 collect; no screenshots saved; QGIS restored canonical. Next M353: offline train pixel policy v2 with translation+scale augmentation on existing 54 screenshots (random yaw? no: random crop shift dx/dy up to +-12% with edge fill, log_scale label unchanged, plus scale k 0.85-1.15 label adjust; N_AUG=8; same 24/6 split; fixed epochs 100; <=1.0 train min; 0 collection); M354 live re-eval v2 on C/D extents.",
+  "m353_pixel_policy_v2_partial_loghead_hit2_1p0_proxy_6of6": "M353 pixel policy v2 offline trained with translation + scale augmentation (train 42 real steps x8 aug=336/24 tasks; held-out 12 real steps/6 tasks un-augmented; 127,984 params; 100 epochs; GPU 7.4s; counted 1.0 train min; 0 collection). Held-out: log-scale MAE 0.00828 (v1 0.0221), log-head dose hit+-2 1.0 (v1 0.667), cls-head hit+-2 0.5833/MAE 3.417 unchanged, proxy closed-loop log 6/6 (v1 5/6). Prereg verdict PARTIAL (primary cls hit2 <0.70). Saved policy_v2.pt + m353_pixel_policy_v2.json; budget today train 7.0/600, collect 2/2; capability runs=3. Next M354: live pixel-only re-eval of policy_v2 log-head on same C/D shifted+wide extents x5 targets=10 tasks (v1 was partial 6/10 C2/5 D4/5); <=8 steps +-3% bridge verifier; restore canonical; strong>=8/10&10/10 restored, partial6-7, fail<=5; 0 train/0 collect no screenshots saved."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -3473,7 +3479,7 @@
   "capability_target_tracking": {
    "since": "2026-12-19",
    "target": "M5-V1",
-   "runs": 2,
+   "runs": 3,
    "note": "restarted 2026-12-19 for main-scene M5-V1 (self-drawn/pixel real GUI); UIA M5-A/M334 is auxiliary and not counted as capability-target training"
   }
  },
