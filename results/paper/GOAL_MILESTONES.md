@@ -70,7 +70,7 @@ python experiments/computer_use/eval_instruction_pairs.py `
 
 | M5-V 主线（不依赖 UIA 的应用，像素为主） | 判据 | 现状 | 状态 | 证据 |
 |---|---|---|---|---|
-| **M5-V1** 真实非 UIA 应用终局验证任务 | 策略仅像素输入 + 机械终局验证 + 小视觉策略（允许分块/动态分辨率）成功 ≥80% 且成本有界 | 未测；下一步 M343 非地图/Electron 隔离候选探针（Scribus/Inkscape/KiCad/FreeCAD + Obsidian/VS Code） | **未成立/待可行性** | `M4C_RESOLUTION_CEILING.md`、`M5_TRAINING_GOAL_REASSESSMENT.md` |
+| **M5-V1** 真实非 UIA 应用终局验证任务 | 策略仅像素输入 + 机械终局验证 + 小视觉策略（允许分块/动态分辨率）成功 ≥80% 且成本有界 | **QGIS 画布缩放（单任务族）已成立**：M350 `policy_v1`（127,984 参数）live 像素-only 闭环 canonical 基线 **10/10** unseen targets（±3%，10/10 恢复，mean 1.8 步）；跨 extent 泛化 v5 partial（离线留出 E4 log MAE 0.0614/hit±2 0.76，live 6/10 M361）后 v6/v7/v8 连续 3 次 fail（M362–M364）按 §5 冻结（E12 极端中心数据污染、扩容/高分辨率无效）。**Sprint 2 非地图/非 Electron（Inkscape 对象水平位置控制）**：M365–M368 完成标定（文档窗渲染、像素点击选中 rect→方向键精确 2.0 SVG 单位/键、Ctrl+S→SVG `rect@x` 外部校验、d=1/3/6/10 剂量-响应 4/4 误差 0）；M369 采集 30 tasks（自检脚本已备，2026-12-20 采集 2/2 满→延期 2026-12-21）、M370 训练、M371 live 评测脚本已备未执行 | **部分成立**：QGIS 单任务族 canonical 10/10 strong；跨 extent 冻结；Inkscape 链路标定完成待数据（非地图 live 未达） | `M350_RESULTS.md`、`M361_RESULTS.md`、`M364_RESULTS.md`、`M365_RESULTS.md`、`M366_RESULTS.md`、`M367_RESULTS.md`、`M368_RESULTS.md`、`M5_TRAINING_GOAL_REASSESSMENT.md` |
 
 | M5-A 辅助线（UIA 可访问名，G1–G7；非主场景） | 判据 | 现状 | 状态 | 证据 |
 |---|---|---|---|---|
@@ -100,3 +100,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-16 | v1.9 | `M133`–`M135`：恢复 BitBlt 口径 + 组合优化，成本 **~1/112**，**M4 5/5 达成** |
 | 2026-12-19 | v1.10 | 训练目标重新评估（`M5_TRAINING_GOAL_REASSESSMENT.md`）：M4 冻结；M5 正式化 G1–G7 记分板（G1/G2 达成有界，G3 阻塞，G4 停产，G5 条件达成，G6 不主张）；新训练目标 M5-T1（4 动作 8 步状态控制泛化，M334 零样本基线）；重置 capability-target 计数 |
 | 2026-12-19 | v1.11 | **主场景修正**：自绘/像素真实 GUI（M5-V）列为**主线**（真实自绘 GUI 尚未成立，Florence-2 裁剪 1.17×<1.4× 阻塞；下一步 M335 只读可行性探针）；原 G1–G7 与 M5-T1（M334）降为 **M5-A 辅助线**（有 UIA 可访问名软件），M334 已准备但暂缓不执行；M4 `m2b_app` Canvas 自绘 24/24 为唯一自绘证据（合成 Tk） |
+| 2026-12-20 | v1.12 | **M5-V1 部分成立**：QGIS 画布缩放 M350 pixel-only canonical 10/10 strong；跨 extent v5 partial（离线 0.0614/0.76、live 6/10 M361）后 v6/v7/v8 连续 3 fail（M362–M364）冻结。Sprint 2 非地图/非 Electron **Inkscape 对象位置控制**：M365–M368 链路标定完成（像素点击→方向键 2.0 单位/键→SVG `rect@x` 外部校验；剂量-响应 4/4）；M369 采集脚本就绪但 2026-12-20 采集额度 2/2 满延期 2026-12-21；M370 训练与 M371 live 评测脚本已备 |
