@@ -1,19 +1,19 @@
 {
- "version": 561,
- "updated": "2026-12-20T00:10:45",
- "last_run": "2026-12-20T00:10:45",
+ "version": 562,
+ "updated": "2026-12-20T00:39:51",
+ "last_run": "2026-12-20T00:39:51",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M358-train-pixel-policy-v4-real-multiextent",
-  "what": "Write M358 training script (if not already) and run offline training of pixel policy v4 per M358_PREREG.md: load canonical sprint1 manifest (train 24 tasks/42 steps, held-out 6/12) + sprint_multi_extent manifest (train E1-E3 15 imgs x5 target factors 0.78/0.82/0.88/0.92/0.97 with dose label from actual log_scale; held-out E4 5 imgs x5 targets=25 combos); model 127,984 CNN log+dose heads; no synthetic aug; epochs 120; GPU <=1.0 train min; 0 collection; evaluate canonical heldout and E4 metrics; verdict learnable/partial/fail per prereg; save policy_v4.pt + results JSON",
-  "moves": "M5-V1 pixel policy training: train v4 on real multi-extent wide data to fix geography/scale OOD (v3 6/10 cross-extent)",
-  "expected_delta": "v4 held-out canonical + E4 log MAE and E4 dose hit±2; learnable/partial/fail; checkpoint+JSON; 1.0 train min, 0 collection",
-  "stop_rule": "one offline run <=10min, <=1.0 train min, 0 collection; fixed split/extent holdout E4/epochs; save metrics/checkpoint; record actual; no live GUI; no Florence",
-  "why": "M357 collected 20 real multi-extent wide images covering log range -0.108..0.300; M358 trains v4 on real data (no synthetic aug) with leave-one-extent-out E4 validation",
-  "cost": "<=10min wall, <=1.0 train min, 0 collection; GPU RTX3060; today train 0/600, collect 1/2"
+  "id": "M359-multi-extent-real-data-collection-session2",
+  "what": "Write M359 prereg and collect 2nd session today (1/2->2/2) on QGIS pid7508: 8 new extent centers E5-E12 (varied lon/lat centers around region, base spans 1.0-1.35) x5 zooms (0.75/0.82/0.88/0.94/1.00) =40 canvas PNGs saved to artifacts/computer_use/m5v/sprint_multi_extent2/ + manifest {extent_id,center,base_factor,zoom,box,expected_scale,actual_scale,log_scale,png,std}; verify expected scale and restore canonical after each extent; criteria collected-ok >=36/40 valid (std>=5) & 8/8 restored; 0 training, collection 2/2",
+  "moves": "M5-V1 main scene: expand real geographic diversity of pixel training data (8 new centers x5 zooms=40 PNGs) after v4 failed held-out extent E4",
+  "expected_delta": "40 valid PNGs across 8 new real centers with scale labels + manifest; canonical restored 8/8; 1 collection session (2/2); 0 training",
+  "stop_rule": "one collection session <=20min, collection 1 (2/2 cap), 0 training; only QGIS pid7508 bridge set_extent/canvas screenshots to artifacts/computer_use/m5v/sprint_multi_extent2/; no UI clicks/input/user files; restore canonical after each extent; record actual; no Florence",
+  "why": "M358 v4 failed held-out extent E4 (log MAE 0.275) because only 3 wide training centers; second session adds 8 diverse real centers for v5 training",
+  "cost": "<=20min live, 1 collection session (2/2 cap), 0 training; QGIS pid7508 running; today collect 1/2"
  },
  "attempts": [
   {
@@ -2810,6 +2810,11 @@
    "date": "2026-12-20",
    "action": "M357 real multi-extent wide-view collection on QGIS pid7508 (4 extents x5 zooms=20 PNGs)",
    "result": "collected-ok: 20/20 valid PNGs + manifest (log range -0.108..0.300), 4/4 canonical restored exact; 1 collection session (1/2), 0 training"
+  },
+  {
+   "date": "2026-12-20",
+   "action": "M358 train pixel policy v4 offline on canonical + real multi-extent E1-E3; held-out E4 eval",
+   "result": "fail_no_signal: canonical val log MAE 0.00343/hit2 1.0; held-out E4 log MAE 0.27482/loghead hit2 0.16/cls 0.72; 1.0 train min, 0 collection"
   }
  ],
  "blockers": [
@@ -2848,8 +2853,8 @@
  ],
  "budget": {
   "date": "2026-12-20",
-  "train_runs_today": 0,
-  "train_minutes_today": 0,
+  "train_runs_today": 1,
+  "train_minutes_today": 1.0,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 1,
@@ -3413,7 +3418,8 @@
   "m356_policy_v3_cross_extent_partial_6of10_stop_synthetic_aug": "M356 live pixel-only re-eval policy_v3 log-head on QGIS pid7508 C/D shifted+wide extents x5 targets=10 tasks: VERDICT PARTIAL 6/10 (restored 10/10). C shift+0.8lon wide1.3x: 3/5 (fail f0.88 err 0.3931, f0.97 0.3333); D shift-0.6lon wide1.25x: 3/5 (fail f0.82 err 0.4059, f0.92 0.4458); mean steps 3.67. First-step pred_log: C ~0.234-0.237 vs true 0.2624 (err -0.025..-0.029; much better than v2 0.08), D ~0.130-0.132 vs true 0.2232 (err -0.091..-0.093 ~11 units). Geography-dependent scale bias persists; synthetic edge-fill zoom-out augmentation insufficient (v1 6/10, v2 5/10, v3 6/10) -> STOP synthetic augmentation route. 0 train/0 collect; no screenshots saved; QGIS restored canonical. Next M357: real multi-extent wide training data collection, ONLY when budget date resets (2026-12-20) / collect_sessions_today<2; today collect 2/2 cap. Plan: 1 collection session <=20min, 4 different center/wide extents x5 zoom levels (log-scale covering ~-0.29..+0.34 incl wide factors 1.30/1.25/1.05) = ~20 PNGs saved to artifacts/computer_use/m5v/sprint_multi_extent/ with scale labels; leave-one-extent-out split; restore canonical; M358 train v4; M359 live held-out extent eval; then port to non-map/Electron.",
   "m357_prereg_script_ready_deferred_collection_cap_full_1219": "M357 multi-extent real data collection prereg (results/paper/M357_PREREG.md) and script (experiments/computer_use/m357_multi_extent_data_collection.py) prepared/compiled; script self-guards: refuses live collection and writes deferred_budget_cap if budget.date same day and collect_sessions_today >= collect_cap. Today 2026-12-19 collect 2/2 full -> NO collection run now (strictly deferred to 2026-12-20 after midnight reset). Plan: 4 extents (E1 canon wide1.35; E2 +0.8lon wide1.30; E3 -0.6lon wide1.25; E4 +0.4lon+0.3lat wide1.20) x5 zooms (0.75/0.82/0.88/0.94/1.00) =20 canvas PNGs + manifest under artifacts/computer_use/m5v/sprint_multi_extent/; verify expected scale rel err and canonical restore after each extent; collected-ok >=18/20 valid & 4/4 restored; 0 training. next_action M357 unchanged; execute next cycle when date resets (or if cap somehow resets).",
   "m358_prereg_prepared_waiting_m357_real_multi_extent_data": "Still 2026-12-19 23:38, budget date 2026-12-19 collect 2/2 full -> M357 collection cannot run yet; prepared M358_PREREG.md (pixel policy v4 offline training on canonical 54 samples + real multi-extent data from M357: train canonical 24 tasks/42 steps + E1-E3 15 imgs x5 target factors=75 -> 117 samples; held-out canonical 12 steps + leave-one-extent-out E4 5 imgs x5 targets=25 combos; no synthetic aug; same 127,984 CNN log+dose heads epochs 120; learnable canonical log MAE<=0.10 & E4 log MAE<=0.10 & E4 log-head hit+-2>=0.70; partial E4 log MAE<=0.15 or hit>=0.40). M358 script to prepare next; M357 self-guarding collection script ready, will run after midnight reset (2026-12-20). 0 train/0 collect this cycle.",
-  "m357_multi_extent_real_data_collected_20of20": "M357 real multi-extent wide data collection executed on new day 2026-12-20 (budget reset; collect 1/2): QGIS pid7508, 4 extents x5 zooms =20 canvas PNGs valid 20/20 (std 34.2-40.9, colors 119-123) saved to artifacts/computer_use/m5v/sprint_multi_extent/ + manifest; extents E1 canon center wide1.35 (abs factors 1.013-1.350), E2 +0.8lon 1.30 (0.975-1.300), E3 -0.6lon 1.25 (0.938-1.250), E4 +0.4lon/+0.3lat 1.20 (0.900-1.200, held-out extent); actual scale rel err 0.0000 (E4 0.0060 due center/projection, actual recorded); canonical restored 4/4 exact (rel 0/ed 0); log range -0.108..0.300 covers wide views. 0 training; QGIS restored canonical. Next M358: write/run offline train pixel policy v4 (127,984 params CNN, no synthetic aug, real images only): canonical train 24 tasks/42 steps + E1-E3 15 imgs x5 target factors (0.78/0.82/0.88/0.92/0.97)=75 -> 117 samples; validate canonical held-out 6 tasks/12 steps + E4 5 held-out extent imgs x5 targets=25 combos; metrics canonical log MAE/dose/proxy + E4 log MAE + E4 log-head dose hit+-2 vs oracle dose (true log formula); learnable = canonical log MAE<=0.10 & E4 log MAE<=0.10 & E4 hit+-2>=0.70; partial = E4 log MAE<=0.15 or hit+-2>=0.40; fail other; 1.0 train min, 0 collection; save policy_v4.pt + JSON."
+  "m357_multi_extent_real_data_collected_20of20": "M357 real multi-extent wide data collection executed on new day 2026-12-20 (budget reset; collect 1/2): QGIS pid7508, 4 extents x5 zooms =20 canvas PNGs valid 20/20 (std 34.2-40.9, colors 119-123) saved to artifacts/computer_use/m5v/sprint_multi_extent/ + manifest; extents E1 canon center wide1.35 (abs factors 1.013-1.350), E2 +0.8lon 1.30 (0.975-1.300), E3 -0.6lon 1.25 (0.938-1.250), E4 +0.4lon/+0.3lat 1.20 (0.900-1.200, held-out extent); actual scale rel err 0.0000 (E4 0.0060 due center/projection, actual recorded); canonical restored 4/4 exact (rel 0/ed 0); log range -0.108..0.300 covers wide views. 0 training; QGIS restored canonical. Next M358: write/run offline train pixel policy v4 (127,984 params CNN, no synthetic aug, real images only): canonical train 24 tasks/42 steps + E1-E3 15 imgs x5 target factors (0.78/0.82/0.88/0.92/0.97)=75 -> 117 samples; validate canonical held-out 6 tasks/12 steps + E4 5 held-out extent imgs x5 targets=25 combos; metrics canonical log MAE/dose/proxy + E4 log MAE + E4 log-head dose hit+-2 vs oracle dose (true log formula); learnable = canonical log MAE<=0.10 & E4 log MAE<=0.10 & E4 hit+-2>=0.70; partial = E4 log MAE<=0.15 or hit+-2>=0.40; fail other; 1.0 train min, 0 collection; save policy_v4.pt + JSON.",
+  "m358_pixel_policy_v4_fail_holdout_extent_e4": "M358 pixel policy v4 offline trained on canonical train 42 steps + M357 E1-E3 real multi-extent 15 imgs x5 target factors=75 ->117 samples; held-out canonical 12 steps + entire extent E4 5 imgs x5 targets=25; 127,984 params; epochs120; GPU 2.16s; counted 1.0 train min; 0 collection. Canonical val: log MAE 0.00343, log-head dose hit+-2 1.0, cls 0.75. Held-out E4: log MAE 0.27482, log-head dose MAE 10.72/hit+-2 0.16, cls head hit+-2 0.72 -> prereg FAIL_NO_SIGNAL. Only 3 multi-extent training centers (and E1-E3 overlap earlier live C/D centers) -> not geography-invariant; need more diverse real centers. Saved policy_v4.pt + m358_pixel_policy_v4.json; budget today train 1.0/600, collect 1/2; capability runs=5. Next M359: second collection session today (1/2->2/2): 8 new centers/extents E5-E12 (varied lon/lat centers, base spans 1.0-1.35) x5 zooms (0.75/0.82/0.88/0.94/1.00)=40 canvas PNGs -> artifacts/computer_use/m5v/sprint_multi_extent2/ + manifest; verify valid>=36/40 & restore 8/8; 0 training; then M360 train v5 with more centers, leave E4 + 1 new extent held-out."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -3515,7 +3521,7 @@
   "capability_target_tracking": {
    "since": "2026-12-19",
    "target": "M5-V1",
-   "runs": 4,
+   "runs": 5,
    "note": "restarted 2026-12-19 for main-scene M5-V1 (self-drawn/pixel real GUI); UIA M5-A/M334 is auxiliary and not counted as capability-target training"
   }
  },
