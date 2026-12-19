@@ -63,14 +63,14 @@ python experiments/computer_use/eval_instruction_pairs.py `
 2. 把 30 标签每步从 65% 往上推：唯一没被证伪的候选是"每图标签数/候选结构"（`M3W` 的稀疏路线失败，需换设计）；
 3. 交付侧：`HYBRID_GUIDE` 与 `mio_click` 的服务化封装（按步长切换的规则已定）。
 
-## M5 真实 GUI（2026-12-19 重新评估；**主场景：自绘/像素 M5-V；UIA 可访问名线 M5-A 为辅助**）
+## M5 真实 GUI（2026-12-19 重新评估；**主场景：不依赖 UIA 的应用 M5-V（像素为主）；UIA 可访问名环境反馈线 M5-A 为辅助**）
 
 > 详细评估与停止/启动规则见 `results/paper/M5_TRAINING_GOAL_REASSESSMENT.md`；证据表见 `results/paper/M5_REAL_GUI_REPORT.md`。M5 不替换 M0–M4 判据。
-> **主场景校正（2026-12-19 v1.1）**：主场景是自绘/像素界面（M5-V）；下表 G1–G7 是有辅助功能树的 UIA 辅助线（M5-A）记分板，不能替代主场景主张；主场景现有证据仅 M4 `m2b_app` Canvas 自绘（合成 Tk，零样本 24/24），真实自绘 GUI 尚未成立（Florence-2 裁剪上限 1.17×<1.4× 阻塞）。
+> **主场景定义（2026-12-19 v1.2 修正）**：主场景 = **不依赖 UIA/可访问树的应用**（无 UIA、UIA 不完整/不可靠或策略不允许使用 UIA；含自绘/画布、游戏/OpenGL/WebGL、Electron/WebView 等），策略观测以像素/截图为主；独立终局验证器（文件/API/DOM/CDP 状态）不算策略输入。下表 G1–G7 是有辅助功能树的 UIA 辅助线（M5-A）记分板，不能替代主场景主张；主场景现有证据仅 M4 `m2b_app` Canvas 自绘（合成 Tk，零样本 24/24），真实非 UIA 应用尚未成立（Florence-2 裁剪上限 1.17×<1.4× 阻塞）。
 
-| M5-V 主线（自绘/像素真实 GUI） | 判据 | 现状 | 状态 | 证据 |
+| M5-V 主线（不依赖 UIA 的应用，像素为主） | 判据 | 现状 | 状态 | 证据 |
 |---|---|---|---|---|
-| **M5-V1** 真实自绘 GUI 终局验证任务 | 无 UIA 可访问名/自绘画布任务 + 机械终局验证 + 小视觉策略（允许分块/动态分辨率）成功 ≥80% 且成本有界 | 未测；下一步 M335 只读可行性探针（找候选 + 评估裁剪/分块） | **未成立/待可行性** | `M4C_RESOLUTION_CEILING.md`、`M5_TRAINING_GOAL_REASSESSMENT.md` |
+| **M5-V1** 真实非 UIA 应用终局验证任务 | 策略仅像素输入 + 机械终局验证 + 小视觉策略（允许分块/动态分辨率）成功 ≥80% 且成本有界 | 未测；下一步 M343 非地图/Electron 隔离候选探针（Scribus/Inkscape/KiCad/FreeCAD + Obsidian/VS Code） | **未成立/待可行性** | `M4C_RESOLUTION_CEILING.md`、`M5_TRAINING_GOAL_REASSESSMENT.md` |
 
 | M5-A 辅助线（UIA 可访问名，G1–G7；非主场景） | 判据 | 现状 | 状态 | 证据 |
 |---|---|---|---|---|

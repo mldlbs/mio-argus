@@ -1,6 +1,6 @@
 # M5 训练目标重新评估（2026-12-19，v1.1 主场景修正）
 
-> **主场景修正（2026-12-19，用户指出后）**：**主场景是自绘/像素界面（M5-V）**——真实软件大量控件由自绘、游戏、Canvas/Web/Electron/Flutter 自定义绘制，没有稳定 UIA 可访问名，像素才是通用接口；**UIA/可访问名环境反馈线（M5-A，QGIS/Notepad）只是有辅助功能树软件的辅助/窄线**，存在输入不对称，不能代表“10⁸ 专用策略替代 10¹⁰ 通用模型”的主主张。下述 G1–G7 与 M5-T1 均须按此主次理解：M5-A 数字是辅助线参考，M5-V 才是主目标。主场景现有证据仅 M4 `m2b_app`（Canvas 自绘，零样本 24/24=100%；30 标签 ckpt 12/12）但为自写合成 Tk；真实自绘 GUI 的 Florence-2 像素路线受裁剪上限 1.17×<1.4× 结构性阻塞（`M4C_RESOLUTION_CEILING.md`）。
+> 术语修正（2026-12-19，v1.2，用户澄清）：**主场景 = "不依赖 UIA/可访问树的应用"（M5-V，像素为主）**——包括无 UIA、UIA 不完整/不可靠或不允许策略使用 UIA 的应用（自绘/画布、游戏/OpenGL/WebGL、Electron/WebView、无辅助功能软件等）；"自绘"只是其中一类，不是限定。**判定标准是策略观测不依赖 UIA 可访问名/控件树（以像素/截图为主）**；独立终局验证器（文件/API/DOM/CDP 状态）可用于判定，但不能作为策略的观测输入，也不把 UIA 候选喂给策略。**UIA 可访问名环境反馈线（M5-A，QGIS/Notepad 的 7,745 ranker 候选排序）只是辅助/窄线**，存在输入不对称，不能代表主主张。主场景现有证据仅 M4 `m2b_app`（Canvas 自绘，合成 Tk）但为自写合成；真实非 UIA 应用的 Florence-2 像素路线受裁剪上限 1.17×<1.4× 结构性阻塞（`M4C_RESOLUTION_CEILING.md`）。
 > 原结论（辅助线）：M4 5/5 已达成并冻结；真实 GUI（UIA 辅助线）应正式化为有边界的证据/记分板，并停止把预算继续花在像素等待与成本微复跑上。原 M5-T1（UIA 4 动作 8 步）降为辅助线项目（M334 预注册/脚本保留但不执行，让位主场景 M5-V）。
 
 ---
@@ -8,7 +8,7 @@
 ## 0.1 应用场景多样性（2026-12-19 补充，用户指出"只有地图软件？"）
 - **不是只做地图软件**。M5-V 主场景是"自绘/像素真实 GUI"，需覆盖多类真实自绘应用；已装候选：**Inkscape**（矢量绘图/SVG）、**Scribus**（DTP 排版/SLA）、**KiCad**（EDA 原理图/PCB）、**FreeCAD**（CAD/草图）、**Blender**（3D 视口/bpy）、**GIMP/Pinta**（位图/PNG/XCF）、**Godot**（游戏引擎/tscn）、以及 **QGIS/Tiled**（地图画布）。QGIS 有现成 bridge 验证器、Tiled 是 Pinta 时序失败后的回退候选，二者只是执行顺序靠前，不代表目标收窄为地图。
 - 后续 M5-V 目标至少覆盖 **≥2 类非地图自绘应用**并各自有机械化终局验证（如 Scribus SLA XML / Inkscape SVG / KiCad S-expr / FreeCAD FCStd / Blender bpy）；Tiled 修复（M343）降为次要，优先测非地图候选（Scribus 已在 M338 渲染 500×401、UIA 0；Inkscape/Blender/GIMP 修正启动等待/窗口抓取后重测）。
-- **Electron / WebView 类（2026-12-19 补充）**：也是真实桌面主要类别（本机已装 VS Code、Obsidian、OpenCode、TaskHub 等）。分两面看：(a) DOM/ARIA 元素通常经 Chromium 可访问树暴露 UIA 名 → 属 **M5-A 辅助线**，不能当自绘主场景捷径；(b) **canvas/WebGL/自定义绘制表面**（终端 xterm canvas、图表/白板/Canvas 编辑器、PDF 渲染等）内容无 UIA 名 → 适合 **M5-V 像素主线**。可用的隔离与验证器：临时 `--user-data-dir`/scratch workspace/vault（不碰个人配置/账号/网络），终局用临时文件（如 `.md`、obsidian `.canvas` JSON、VS Code 工作区文件）或隔离 CDP/JS 状态机械验证；策略仍只给像素，验证器独立。候选：Obsidian Canvas（本地临时 vault，`.canvas` JSON 验证）、VS Code（临时用户目录/工作区，canvas 终端/minimap/图表或文件状态验证）。避免个人聊天/个人 vault/登录账号。
+- **Electron / WebView 类（2026-12-19 补充，v1.2 修正）**：属于**主场景 M5-V（不依赖 UIA 的应用）**而非自动归 M5-A。即使 Chromium 存在 DOM/ARIA 可访问树，只要策略观测被限定为像素/截图、不读取 UIA 名/控件树，即属于非 UIA 依赖主线；DOM/CDP/临时文件（`.md`、`.canvas` JSON、workspace 文件）只能作为**独立终局验证器**（不喂给策略）。例外：若任务本身把 UIA 候选排序作为策略输入，才归 M5-A 辅助线。隔离：临时 `--user-data-dir`/scratch workspace/vault（不碰个人配置/账号/网络）；候选 Obsidian Canvas（`.canvas` JSON 验证）、VS Code（临时用户目录/工作区，canvas 终端/minimap/图表或文件状态验证）、其他无 UIA 的 Electron/Web 应用；避免个人聊天/个人 vault/登录账号。
 
 ## 0. 主场景校正后的执行顺序（supersedes §4.3/§5 优先级）
 1. **主线 M5-V（视觉/自绘真实 GUI）**：下一步 **M335** 为 blocking-instrument 只读可行性探针（0 训练/0 采集）：检查 QGIS 中无 UIA 可访问名的自绘画布/控件候选与 bridge 可验证终局状态，并评估分块/动态分辨率小像素策略绕开 Florence-2 1.17× 裁剪上限的可行性；据结果写 M5-V 预注册。
