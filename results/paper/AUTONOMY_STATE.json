@@ -1,18 +1,18 @@
 {
- "version": 524,
- "updated": "2026-12-19T09:41:10",
- "last_run": "2026-12-19T09:41:10",
+ "version": 525,
+ "updated": "2026-12-19T10:03:41",
+ "last_run": "2026-12-19T10:03:41",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
- "milestone": "M2",
- "milestone_status": "M22: the third app (tk.Radiobutton, 4x3 at pitch 146, font 12, same second12 vocabulary as app 2 - so the widget type is the only change) trains from 108 pairs in 8.9 min and scores 144/144 = 100%. apps goes 2 -> 3. Across three apps there are now 2 vocabularies, 3 widget types and 2 grids, all trainable; the remaining untested axes are real-software screenshots (structurally closed), non-widget targets (list rows), and long horizons (blocked by the GUI hang)",
+ "milestone": "M4 frozen (5/5) -> M5 real-GUI formalized; next target M5-T1",
+ "milestone_status": "2026-12-19 reassessment: M4 5/5 achieved and frozen. M5 real-GUI formal scoreboard G1-G7 added to GOAL_MILESTONES.md (G1 grounded multi-step safe loops achieved bounded; G2 QGIS reversible checkable sequences achieved bounded; G3 semantic blocked 0/10 x4; G4 cross-app reversible stopped M253 0/3; G5 cost 1/100 conditionally achieved only under declared trial-cached restricted config 113.26x M331, uncached 258.26ms=9.90x M323 / restricted 85.89ms=29.78x M327; G6 pixel-exact restoration not claimed/blocker; G7/M5-T1 new capability training target: 4-action 8-step forward/reverse state-control generalization, baseline next M334).",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M333-trial-cached-restricted-pool-reverse-sequence",
-  "what": "Write M333 prereg and replicate M331 trial-cached restricted Button+CheckBox pool on reverse sequence [Show Unplaced Labels,Show Unplaced Labels,Show Map Tips,Show Map Tips,Temporal Controller,Temporal Controller] x3 trials=18 steps on fresh QGIS pid10408: capture restricted pool once per trial after baseline (cache build ms), reuse 6 steps (obs=0, score only), checked polled via bridge; 18/18 steps + restored 3/3; criteria strong amortized median <=25.575ms (>=100x), partial 25.575-50ms, fail otherwise; 0 collection, deterministic M220 refit ~0.5 train min",
-  "moves": "M5 cost result robustness: replicate M331 trial-cached restricted-pool 113x on reverse sequence (direction generalization)",
-  "expected_delta": "18/18 steps, restored 3/3, amortized active median and ratio; verdict strong/partial/fail; 0 collection",
-  "stop_rule": "one prereg + one live session <=30min, 0 collection, deterministic refit <=1 train min; fresh QGIS pid10408; only Temporal/MapTips/Unplaced reverse sequence; cache once per trial; poll cap2s; restore each trial; record actual result no retry loop; no Florence",
-  "why": "M331 achieved 113.26x amortized strong on forward sequence; reverse sequence replication checks direction generalization and stability of trial-cached restricted pool",
+  "id": "M334-m5-t1-4action-8step-baseline",
+  "what": "Write M334 prereg and run M5-T1 phase-1 zero-shot baseline on fresh QGIS pid10408: 4 checkable actions (Temporal Controller, Show Map Tips, Show Unplaced Labels, Filter Browser) 8-step forward [T,T,M,M,U,U,F,F] and reverse [F,F,U,U,M,M,T,T] sequences, 2 seq x3 trials=6 trials/48 steps; per step 100ms checked poll cap2s via bridge; UIA-only candidate pool (M244) + deterministic M220 policy; baseline restore each trial; report step success/restored/recovery/trial_seconds and trial-cached restricted vs uncached active cost as secondary; criteria strong=6/6 trials & 48/48 steps checked & restored 6/6 & recovery 0, partial=5/6, fail<=4/6; 0 collection, deterministic M220 refit ~0.5-1 train min",
+  "moves": "M5-T1 capability training target: test zero-shot generalization to 4 checkable actions and 8-step forward/reverse sequences (longer horizon + new action Filter Browser) under M220 family",
+  "expected_delta": "6/6 trials (48/48 steps checked, restored 6/6, recovery 0) = strong; 5/6 = partial; <=4/6 = fail (then phase-2 collection/training decision); 0 collection",
+  "stop_rule": "one prereg + one live session <=30min, 0 collection, deterministic refit <=1 train min; fresh QGIS pid10408; only Temporal/MapTips/Unplaced/Filter; poll cap2s; restore each trial; record actual result no retry loop; no Florence",
+  "why": "Reassessment 2026-12-19: M5 evidence saturated on 3-action sequences; next capability target M5-T1 tests 4-action 8-step state-control generalization; phase 1 baseline before any new data/training",
   "cost": "<=30min live, 0 collection, deterministic refit ~30-55s (0.5-1.0 train min); today train 4.0/600 min, collect 0/2; QGIS pid 10408 running"
  },
  "attempts": [
@@ -2625,6 +2625,11 @@
    "date": "2026-12-19",
    "action": "M332 update M5_REAL_GUI_REPORT.md (v1.39) + READER_MAP with M331 trial-cached restricted pool strong (22.58ms amortized, 113.26x)",
    "result": "report v1.39 covers M218-M331; M5-11/boundaries include M331 strong (18/18 steps, restored 3/3; amortized active 22.58ms = score 4.86 + cache/6 = 113.26x; cache build 102.66-114.60ms/91 cands; caveats stable pool/6 steps/no poll); scripts/index/changelog updated; READER_MAP updated; check_status_numbers pending; 0 training/collection"
+  },
+  {
+   "date": "2026-12-19",
+   "action": "Re-evaluate training goal: freeze M4; formalize M5 G1-G7 scoreboard; define M5-T1 capability target; stop micro-optimization routes",
+   "result": "M4 5/5 frozen; M5_REAL_GUI G1/G2 bounded achieved, G3 blocked, G4 stopped, G5 conditional (M331 113x declared cached vs M323 9.9x uncached), G6 not claimed; M5-T1 defined (4-action 8-step forward/reverse baseline M334); capability-target tracking restarted; docs/state updated; 0 training/collection"
   }
  ],
  "blockers": [
@@ -3191,7 +3196,8 @@
   "m329_restricted_pool_enumeration_dominant_55ms": "M329 read-only API timing breakdown + composition of restricted Button+CheckBox UIA pool on fresh QGIS pid10408 (10 reps, no clicks/input, 0 training/0 collection): VERDICT ENUMERATION-DOMINANT. Median ms: descendants(Button+CheckBox) 55.31ms (55.67% of parts sum), window_text 26.03 (26.19%), rectangle 10.34 (10.41%), is_enabled 7.58 (7.63%), cb.dedupe 0.10 (0.10%); parts sum 99.36ms; ref full restricted capture median 108.81ms (diagnostic script double-enumeration/overhead; vs M327 obs 81.72ms, diff not localized; does not replace M327 numbers). Pool composition every rep: Button 71 + CheckBox 30 -> 10 empty text filtered -> 91 kept, dedupe 91, enabled 71, small 0, dup 0. Skipping is_enabled saves only ~7.58ms (~7.6%); even removing all per-control reads leaves ~55.3ms enumeration (>2x 25.575ms 1/100 threshold). 0 training/0 collection; today 3.5/600 min, collect 0/2. Next M330: update M5_REAL_GUI_REPORT.md (v1.38) + READER_MAP with M329 enumeration-dominant breakdown and 108.81 vs 81.72ms note; 0 training/collection.",
   "m330_m5_report_v138_m329_enumeration_dominant": "M330 documentation update completed: M5_REAL_GUI_REPORT.md v1.38 now covers M218-M329; M5-11 and cost boundaries updated with M329 restricted Button+CheckBox pool API timing breakdown: enumeration-dominant, descendants(Button+CheckBox) 55.31ms (55.67% of parts sum), window_text 26.03 (26.19%), rectangle 10.34 (10.41%), is_enabled 7.58 (7.63%), cb.dedupe 0.10 (0.10%); parts sum 99.36ms; ref full restricted capture 108.81ms vs M327 obs 81.72ms (diff not localized; does not replace M327 numbers); pool Button 71 + CheckBox 30 -> empty-text filter 10 -> 91 kept, dedupe 91, enabled 71. Skipping is_enabled saves ~7.58ms (~7.6%); even removing per-control reads leaves ~55.3ms enumeration (>2x 25.575ms 1/100 threshold). Updated instrumentation note M329, boundary item 3, script m329, evidence index to M329, blockers line with M331 trial-cached restricted-pool candidate, v1.38 change log. READER_MAP updated. check_status_numbers pending; 0 training/collection. Next M331: test trial-cached restricted pool (Button+CheckBox captured once after baseline, reused for 6 steps; checked still polled via bridge) on checkable three-action sequence 3 trials/18 steps; report cached active_ms (score only + amortized cache build/6) vs 25.575ms threshold and correctness 18/18/restored 3/3; 0 collection, deterministic M220 refit ~0.5 train min.",
   "m331_trial_cached_restricted_pool_strong_22_58ms_113x": "M331 trial-cached restricted UIA pool (Button+CheckBox captured once per trial after baseline, reused 6 steps; checked still polled via bridge) on QGIS checkable three-action event-polled forward sequence [T,T,M,M,U,U] x3 trials=18 steps on fresh QGIS pid10408: STRONG per prereg (<=25.575ms): 18/18 steps success, restored 3/3, 0 error clicks; amortized active_ms median 22.58ms (mean 22.98, min 21.35, max 25.26) = score_ms median 4.86ms (4.24-7.80) + cache_build/6 (17.11-19.10); cache_build 102.66/114.60/104.74ms for 91 candidates; ratio vs 8B screenshot-only 2557.5ms = 113.26x (>=100x). Series: M323 258.26ms (9.90x) -> M327 85.89ms (29.78x) -> M331 amortized 22.58ms (113.26x). trial_seconds 3.00-3.03s (incl poll/esc/focus). Caveats: cached pool assumes stable control rect/text within trial (checked via bridge each step); amortization depends on 6 steps/trial (cache build ~105ms one-off; short tasks higher); excludes poll/click/screenshot/settle; no dynamic-layout/other-action/other-app generalization. 0 collection; deterministic M220 refit 42.0s (0.5 train min; today 4.0/600, collect 0/2). Next M332: update M5_REAL_GUI_REPORT.md (v1.39) + READER_MAP with M331 strong and cache-boundary caveats; 0 training/collection.",
-  "m332_m5_report_v139_m331_trial_cached_strong_113x": "M332 documentation update completed: M5_REAL_GUI_REPORT.md v1.39 now covers M218-M331; M5-11 and cost boundaries updated with M331 trial-cached restricted UIA pool strong: 18/18 steps, restored 3/3; amortized active median 22.58ms (mean 22.98, min 21.35, max 25.26) = score median 4.86ms (4.24-7.80) + cache/6 17.11-19.10ms; cache build 102.66/114.60/104.74ms for 91 candidates; ratio 2557.5/22.58 = 113.26x vs screenshot-only (>=100x, prereg strong <=25.575ms); instant score 4.86ms; caveats: trial-stable pool assumption, 6 steps/trial amortization (cache ~105ms one-off), excludes poll/click/screenshot/settle, no dynamic-layout/other-action/software generalization; M259-M268 distinct configs. Updated instrumentation note M331, boundary item 3, script m331, evidence index to M331, blockers line with M333 reverse-sequence replication candidate, v1.39 change log. READER_MAP updated. check_status_numbers pending; 0 training/collection. Next M333: replicate trial-cached restricted pool on reverse sequence [U,U,M,M,T,T] x3 trials/18 steps (same criteria strong <=25.575ms amortized + 18/18 + restored 3/3); 0 collection, deterministic M220 refit ~0.5 train min."
+  "m332_m5_report_v139_m331_trial_cached_strong_113x": "M332 documentation update completed: M5_REAL_GUI_REPORT.md v1.39 now covers M218-M331; M5-11 and cost boundaries updated with M331 trial-cached restricted UIA pool strong: 18/18 steps, restored 3/3; amortized active median 22.58ms (mean 22.98, min 21.35, max 25.26) = score median 4.86ms (4.24-7.80) + cache/6 17.11-19.10ms; cache build 102.66/114.60/104.74ms for 91 candidates; ratio 2557.5/22.58 = 113.26x vs screenshot-only (>=100x, prereg strong <=25.575ms); instant score 4.86ms; caveats: trial-stable pool assumption, 6 steps/trial amortization (cache ~105ms one-off), excludes poll/click/screenshot/settle, no dynamic-layout/other-action/software generalization; M259-M268 distinct configs. Updated instrumentation note M331, boundary item 3, script m331, evidence index to M331, blockers line with M333 reverse-sequence replication candidate, v1.39 change log. READER_MAP updated. check_status_numbers pending; 0 training/collection. Next M333: replicate trial-cached restricted pool on reverse sequence [U,U,M,M,T,T] x3 trials/18 steps (same criteria strong <=25.575ms amortized + 18/18 + restored 3/3); 0 collection, deterministic M220 refit ~0.5 train min.",
+  "m5_training_goal_reassessment_20261219": "Training goal reassessed 2026-12-19. M4 5/5 frozen (no more Tk training/eval). M5 formalized in GOAL_MILESTONES.md as G1-G7: G1 grounded multi-step safe loops achieved bounded (QGIS 9/9 strong M279; Notepad M257/M319 3/3 strong x2; M321 Esc not universal), G2 QGIS reversible checkable sequences achieved bounded (M305 12/12, M309 12/12), G3 semantic blocked (0/10 x4), G4 cross-app reversible stopped (M253 0/3), G5 cost conditionally achieved only under trial-cached restricted config (M331 22.58ms = 113.26x amortized; uncached M323 258.26ms = 9.90x fail; M327 85.89ms = 29.78x), G6 pixel-exact not claimed (settle route stopped/blocker), G7/M5-T1 new capability training target: 4-action (incl Filter Browser) 8-step forward/reverse state-control generalization, M334 phase-1 baseline 6 trials/48 steps strong=6/6 & 48/48 checked & restored 6/6; phase 2 collection/training only if baseline gap. Stopped: pixel settle, interruption, Notepad close-tab, semantic same-route retries, cost micro-replication (M333 deferred). capability_target_tracking restarted (0 runs). No training/collection used this action."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -3210,7 +3216,7 @@
   "note": "at night the session locks and screenshots fail; do only desktop-free work then"
  },
  "goal_metrics": {
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-19",
   "apps": {
    "target": 5,
    "now": 5,
@@ -3247,11 +3253,52 @@
    "window_days": 3,
    "runs": 16,
    "with_target": 3,
-   "detail": "M18 (stop rule), M20 (apps 1->2), M22 (apps 2->3)"
+   "detail": "M18 (stop rule), M20 (apps 1->2), M22 (apps 2->3)",
+   "reassessed_note": "historical entry as_of 2026-12-15; reassessed 2026-12-19: M220 refits for evaluation are NOT counted as capability-target training; counting restarts under capability_target_tracking for M5-T1."
   },
-  "stale_days": 0
+  "stale_days": 0,
+  "m5_real_gui": {
+   "G1_grounded_multistep_safe_loops": {
+    "status": "achieved_bounded",
+    "detail": "QGIS 9 safe tasks 9/9 strong (M279, task_seconds median 7.12s); 6-step 11/11 (M238/M239); Notepad menu order 6/6 (M250), dialog+Esc 3/3 strong x2 (M257, M319); Esc not universal (M321 0/3, cancel button fallback 3/3)"
+   },
+   "G2_qgis_reversible_checkable_sequences": {
+    "status": "achieved_bounded",
+    "detail": "QGIS single app, <=4 checkable actions: 2-action 3x 18/18 (M291/M297); 3-action event-polled 3x 12/12 (M305); Temporal 3-action 3x 12/12 (M309); restored 100%, checked primary"
+   },
+   "G3_semantic_instruction_generalization": {
+    "status": "blocked",
+    "detail": "M225 0/10; M226 teacher 6/10 partial; M227 distilled 0/10; M228 GPT2 0/10; 7,745 lexical/geometry ranker lacks semantic representation; requires new model/data route"
+   },
+   "G4_cross_app_reversible_state": {
+    "status": "not_achieved_stopped",
+    "detail": "Notepad close-tab 0/3 (M253), session tabs accumulated 4->7; route stopped; only safe dialog open/cancel (no state change) evidenced"
+   },
+   "G5_cost_1_100": {
+    "status": "conditionally_achieved_declared_config",
+    "detail": "amortized trial-cached restricted Button+CheckBox pool 22.58ms = 113.26x vs screenshot-only (M331 strong, forward 3-action sequence; cache build 102.66-114.60ms one-off / 6 steps; excludes poll/click/screenshot/settle); uncached full UIA sequence 258.26ms = 9.90x (M323 fail); restricted per-frame 85.89ms = 29.78x (M327); M259-M268 90-101x menu/close not stable 1/100; UIA enumeration 55.31ms (55.67%) bottleneck (M329)"
+   },
+   "G6_pixel_exact_restoration": {
+    "status": "not_claimed_blocker",
+    "detail": "M313 0.7s and M315 2.0s settle partial (2/4 >0.05); M311 animation-timing; M317 dispersed residual (0% in action rects); settle route stopped/blocker; checked/symdiff primary"
+   },
+   "G7_M5_T1_goal_long_horizon_state_control": {
+    "status": "next_target_untested",
+    "detail": "M5-T1 phase 1 baseline (M334): 4 checkable actions incl Filter Browser, 8-step forward/reverse sequences, 2 seq x3 = 6 trials/48 steps, strong=6/6 & 48/48 checked & restored 6/6; phase 2 new collection/training only if baseline gap"
+   },
+   "interruption_recovery": {
+    "status": "stopped_blocker",
+    "detail": "M281/M283/M285 3 consecutive failures; route stopped per section 5"
+   }
+  },
+  "capability_target_tracking": {
+   "since": "2026-12-19",
+   "target": "M5-T1",
+   "runs": 0,
+   "note": "only prereg'd runs with expected_delta on M5-T1 capability cell count; evaluation refits stay in budget only"
+  }
  },
- "milestone_state_note": "apps cell attempted and refused by its own stop rule",
+ "milestone_state_note": "M5 training goal reassessed 2026-12-19 (results/paper/M5_TRAINING_GOAL_REASSESSMENT.md); M4 frozen; M5-T1 is the only next capability target; M333 cost replication deferred; capability-target training count restarted 2026-12-19.",
  "cadence": {
   "seconds": 1800,
   "changed": "2026-12-12T22:09:25",
