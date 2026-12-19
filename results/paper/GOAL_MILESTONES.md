@@ -63,11 +63,16 @@ python experiments/computer_use/eval_instruction_pairs.py `
 2. 把 30 标签每步从 65% 往上推：唯一没被证伪的候选是"每图标签数/候选结构"（`M3W` 的稀疏路线失败，需换设计）；
 3. 交付侧：`HYBRID_GUIDE` 与 `mio_click` 的服务化封装（按步长切换的规则已定）。
 
-## M5 真实 GUI（2026-12-19 重新评估后的正式记分板）
+## M5 真实 GUI（2026-12-19 重新评估；**主场景：自绘/像素 M5-V；UIA 可访问名线 M5-A 为辅助**）
 
 > 详细评估与停止/启动规则见 `results/paper/M5_TRAINING_GOAL_REASSESSMENT.md`；证据表见 `results/paper/M5_REAL_GUI_REPORT.md`。M5 不替换 M0–M4 判据。
+> **主场景校正（2026-12-19 v1.1）**：主场景是自绘/像素界面（M5-V）；下表 G1–G7 是有辅助功能树的 UIA 辅助线（M5-A）记分板，不能替代主场景主张；主场景现有证据仅 M4 `m2b_app` Canvas 自绘（合成 Tk，零样本 24/24），真实自绘 GUI 尚未成立（Florence-2 裁剪上限 1.17×<1.4× 阻塞）。
 
-| M5 子目标 | 判据 | 现状 | 状态 | 证据 |
+| M5-V 主线（自绘/像素真实 GUI） | 判据 | 现状 | 状态 | 证据 |
+|---|---|---|---|---|
+| **M5-V1** 真实自绘 GUI 终局验证任务 | 无 UIA 可访问名/自绘画布任务 + 机械终局验证 + 小视觉策略（允许分块/动态分辨率）成功 ≥80% 且成本有界 | 未测；下一步 M335 只读可行性探针（找候选 + 评估裁剪/分块） | **未成立/待可行性** | `M4C_RESOLUTION_CEILING.md`、`M5_TRAINING_GOAL_REASSESSMENT.md` |
+
+| M5-A 辅助线（UIA 可访问名，G1–G7；非主场景） | 判据 | 现状 | 状态 | 证据 |
 |---|---|---|---|---|
 | **G1** 真实应用多步安全闭环 | ≥2 真实应用、≥9 安全任务 strong + 恢复/清理 100% | QGIS 9 任务 9/9 strong；Notepad 菜单/对话框 3/3 strong×2（Esc 非普适） | **达成（有限任务/安全操作）** | `M279_RESULTS.md`、`M257_RESULTS.md`、`M319_RESULTS.md`、`M321_RESULTS.md` |
 | **G2** QGIS 可逆状态序列 | 3 动作正/反向 3× 复现 strong、restored 100% | 三动作 12/12 strong（M305）；Temporal 三动作 12/12 strong（M309） | **达成（QGIS 单应用、4 动作以内）** | `M305_RESULTS.md`、`M309_RESULTS.md` |
@@ -77,7 +82,7 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | **G6** 像素严格恢复 | 序列后 final pd ≤0.05 全 trial | 0.7s/2.0s settle 均 partial；残差 dispersed | **不主张/blocker** | `M313_RESULTS.md`、`M315_RESULTS.md`、`M317_RESULTS.md` |
 | **G7 / M5-T1** 目标/长序列状态控制泛化 | 4 个 checkable 动作（含 Filter）8 步正/反向 6 trials/48 步，strong=6/6 且 48/48 步 checked、restored 6/6；缺口才启动采集/训练 | 未测（下一步 M334 零样本基线） | **下一训练目标** | `M5_TRAINING_GOAL_REASSESSMENT.md` |
 
-- M4 5/5（合成 Tk）**冻结**，不再占用训练/评测预算；评估型 M220 refit 不计入 capability-target 训练；capability-target 计数自 2026-12-19 按 M5-T1 重新开始。
+- M4 5/5（合成 Tk）**冻结**，不再占用训练/评测预算；评估型 M220 refit 不计入 capability-target 训练；capability-target 计数自 2026-12-19 按主线 M5-V 重新开始（M334 的 UIA 辅助线基线已准备但暂缓不执行）。
 
 ## 变更记录
 
@@ -94,3 +99,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-15 | v1.8 | 成本格终局（`M109`–`M111`）：预处理快路径在线 172.5 ms ≈1/98，未过判据按预注册永久关闭；M4 最终 4/5 |
 | 2026-12-16 | v1.9 | `M133`–`M135`：恢复 BitBlt 口径 + 组合优化，成本 **~1/112**，**M4 5/5 达成** |
 | 2026-12-19 | v1.10 | 训练目标重新评估（`M5_TRAINING_GOAL_REASSESSMENT.md`）：M4 冻结；M5 正式化 G1–G7 记分板（G1/G2 达成有界，G3 阻塞，G4 停产，G5 条件达成，G6 不主张）；新训练目标 M5-T1（4 动作 8 步状态控制泛化，M334 零样本基线）；重置 capability-target 计数 |
+| 2026-12-19 | v1.11 | **主场景修正**：自绘/像素真实 GUI（M5-V）列为**主线**（真实自绘 GUI 尚未成立，Florence-2 裁剪 1.17×<1.4× 阻塞；下一步 M335 只读可行性探针）；原 G1–G7 与 M5-T1（M334）降为 **M5-A 辅助线**（有 UIA 可访问名软件），M334 已准备但暂缓不执行；M4 `m2b_app` Canvas 自绘 24/24 为唯一自绘证据（合成 Tk） |
