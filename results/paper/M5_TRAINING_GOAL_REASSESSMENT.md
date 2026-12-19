@@ -5,6 +5,10 @@
 
 ---
 
+## 0.1 应用场景多样性（2026-12-19 补充，用户指出"只有地图软件？"）
+- **不是只做地图软件**。M5-V 主场景是"自绘/像素真实 GUI"，需覆盖多类真实自绘应用；已装候选：**Inkscape**（矢量绘图/SVG）、**Scribus**（DTP 排版/SLA）、**KiCad**（EDA 原理图/PCB）、**FreeCAD**（CAD/草图）、**Blender**（3D 视口/bpy）、**GIMP/Pinta**（位图/PNG/XCF）、**Godot**（游戏引擎/tscn）、以及 **QGIS/Tiled**（地图画布）。QGIS 有现成 bridge 验证器、Tiled 是 Pinta 时序失败后的回退候选，二者只是执行顺序靠前，不代表目标收窄为地图。
+- 后续 M5-V 目标至少覆盖 **≥2 类非地图自绘应用**并各自有机械化终局验证（如 Scribus SLA XML / Inkscape SVG / KiCad S-expr / FreeCAD FCStd / Blender bpy）；Tiled 修复（M343）降为次要，优先测非地图候选（Scribus 已在 M338 渲染 500×401、UIA 0；Inkscape/Blender/GIMP 修正启动等待/窗口抓取后重测）。
+
 ## 0. 主场景校正后的执行顺序（supersedes §4.3/§5 优先级）
 1. **主线 M5-V（视觉/自绘真实 GUI）**：下一步 **M335** 为 blocking-instrument 只读可行性探针（0 训练/0 采集）：检查 QGIS 中无 UIA 可访问名的自绘画布/控件候选与 bridge 可验证终局状态，并评估分块/动态分辨率小像素策略绕开 Florence-2 1.17× 裁剪上限的可行性；据结果写 M5-V 预注册。
 2. **辅助线 M5-A（UIA 可访问名）**：G1–G7 报告保留，但标注为辅助线；M334（4 动作 8 步 UIA 基线）暂缓。
