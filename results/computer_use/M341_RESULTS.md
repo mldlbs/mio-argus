@@ -1,3 +1,5 @@
+> 2026-12-19 **更正（M342 发现）**：M341 的 render-ok 是**假阳性**——窗口实际显示"打开文件出错 - Tiled：图层 'ground' 数据已损坏（行 16 列 1）"错误窗，TMX CSV 格式无效，地图未打开；M341 的 render std 25.41/795 色来自错误对话框而非地图画布。M341 的 render-ok 判定撤销，等待 M343 修正 TMX CSV 后重测。
+
 # M341 结果：Tiled 打开最小 TMX 地图 **render-ok**（1200×700、std 25.41 / 795 色、UIA 具名 17、无残留）
 
 > 日期：2026-12-19　预注册：`M341_PREREG.md`（render-ok = 窗口 ≤15s、std≥5、颜色 >20、TMX 可解析；partial 窗口但弱渲染；fail 无窗口）
