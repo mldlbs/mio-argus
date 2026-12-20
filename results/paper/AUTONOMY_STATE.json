@@ -1,7 +1,7 @@
 {
- "version": 578,
- "updated": "2026-12-20T08:10:37",
- "last_run": "2026-12-20T08:10:37",
+ "version": 579,
+ "updated": "2026-12-20T08:39:16",
+ "last_run": "2026-12-20T08:39:16",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
@@ -2895,6 +2895,11 @@
    "date": "2026-12-20",
    "action": "Update M5_REAL_GUI_REPORT.md to v1.40 with M5-V main-line section 6.1 (offline docs work; M369 deferred by cap 2/2)",
    "result": "M5 report v1.40 section 6.1 + changelog added; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-20",
+   "action": "Offline forward/shape/checkpoint roundtrip sanity for M370 Inkscape pixel policy model (no train/GUI)",
+   "result": "params 129024; forward (2,)/(2,31) OK; state_dict roundtrip OK; 0 train/0 collect; M369 deferred by cap"
   }
  ],
  "blockers": [
@@ -3515,7 +3520,8 @@
   "m371_live_eval_prereg_script_ready_offline": "M371 Sprint 2 Inkscape pixel policy v1 live pixel-only closed-loop eval prereg (results/paper/M371_PREREG.md) + script (experiments/computer_use/m371_inkscape_pixel_policy_live_eval.py) prepared/compiled offline while M369 collection still capped (2026-12-20 collect 2/2 full). Script guard verified: exits code 1 without GUI when policy_inkscape_v1.pt missing or M370 verdict not learnable/partial. Eval design: 10 new tasks seed 4242 (start_x 16..196, target_x=start_x+2k k +-6..30 within [10,210], excludes M369 manifest pairs); per task fresh temp SVG, largest red comp click select (privileged reset), <=8 steps: 196x124 screenshot + target_x/400 -> model x_hat -> dose=clamp(round((target_x-x_hat)/2),-15,15) -> arrow keys -> Ctrl+S -> evaluator parses SVG rect@x; success |x-target|<=2.0; QGIS minimized during eval restored after; own pid cleanup; strong >=8/10 & restored 10/10 & QGIS canonical; partial 6-7; fail <=5; 0 train/0 collect (screenshots not saved). Next still M369 collection (deferred to 2026-12-21 reset) -> M370 train -> M371 live eval.",
   "goal_milestones_v1_12_m5v_partial_qgis_inkscape_calibrated": "Updated results/paper/GOAL_MILESTONES.md to v1.12 (M5-V1 row + changelog): records M5-V partial status - QGIS canvas pixel-only canonical 10/10 strong (M350, 127,984 params); cross-extent frozen after v6/v7/v8 3 consecutive fails (M362-M364; best v5 offline heldout E4 0.0614/hit 0.76, live 6/10 M361); Sprint 2 non-map/non-Electron Inkscape object x-position control calibrated M365-M368 (render, pixel click->arrow 2.0 SVG units/key, Ctrl+S->SVG rect@x verifier, dose-response d=1/3/6/10 4/4 err0); M369 collection script ready deferred to 2026-12-21 by 2026-12-20 cap 2/2, M370 train and M371 live eval scripts prepared. Docs-only cycle (0 train/0 collect); next_action remains M369.",
   "m369_m370_m371_offline_logic_sanity_ok": "Offline logic sanity checks (no GUI/train/collect; 2026-12-20 collect cap 2/2 still blocks M369): m369.build_tasks -> 30 unique tasks, start 20..196, target 19..204 all within [6,214], 0 bad, max |units| 35 (<=8 steps); m370.target_set(40,80)=[80,8,24,56,72], signed_dose checks (100->15, 10->-15, 41->0, 274->15, -40->-15); m371.build_tasks -> 10 unique eval tasks start 46..173 target 20..209, overlap with m369=0 (with manifest present exclusion enforced). Scripts ready; next_action remains M369 collection deferred to 2026-12-21 reset; 0 train/0 collect.",
-  "m5_real_gui_report_v1_40_m5v_section_added": "Updated results/paper/M5_REAL_GUI_REPORT.md to v1.40: added section 6.1 M5-V main-line evidence table (M335-M371): M5-V0 QGIS canonical pixel-only 10/10 strong M350 (127,984 params); M5-V1 cross-extent v5 partial offline 0.0614/0.76 & live 6/10 M361 after v6/v7/v8 3 consecutive fails M362-M364 -> frozen per §5; M5-V2 Sprint 2 Inkscape non-map/non-Electron task calibration M365-M368 (click red rect->arrow 2.0 units/key->Ctrl+S->SVG rect@x verifier; dose-response 4/4); M369 collection deferred to 2026-12-21 by cap 2/2, M370 train and M371 live eval scripts ready & logic-sanity passed. Boundaries: no cross-extent claim, no Inkscape live/trained claim, no 8B/cost. Docs-only cycle 0 train/0 collect; next_action stays M369."
+  "m5_real_gui_report_v1_40_m5v_section_added": "Updated results/paper/M5_REAL_GUI_REPORT.md to v1.40: added section 6.1 M5-V main-line evidence table (M335-M371): M5-V0 QGIS canonical pixel-only 10/10 strong M350 (127,984 params); M5-V1 cross-extent v5 partial offline 0.0614/0.76 & live 6/10 M361 after v6/v7/v8 3 consecutive fails M362-M364 -> frozen per §5; M5-V2 Sprint 2 Inkscape non-map/non-Electron task calibration M365-M368 (click red rect->arrow 2.0 units/key->Ctrl+S->SVG rect@x verifier; dose-response 4/4); M369 collection deferred to 2026-12-21 by cap 2/2, M370 train and M371 live eval scripts ready & logic-sanity passed. Boundaries: no cross-extent claim, no Inkscape live/trained claim, no 8B/cost. Docs-only cycle 0 train/0 collect; next_action stays M369.",
+  "m370_model_forward_shape_sanity_129024_params": "M370 PixelPolicyInkscapeV1 forward/roundtrip sanity (no training/GUI, 0 collect): params 129,024, input batch2 3x124x196 + tf[[0.5],[1.0]] -> x_pred shape (2,), dose_logits shape (2,31); state_dict roundtrip into fresh model OK. Updated M370_PREREG model param note to exact 129,024. M369 collection still deferred to 2026-12-21 by 2026-12-20 cap 2/2; next_action stays M369."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
