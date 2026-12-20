@@ -71,7 +71,8 @@ def find_qgis_window():
             if not win32gui.IsWindowVisible(hwnd):
                 return True
             _, wpid = win32process.GetWindowThreadProcessId(hwnd)
-            if wpid != QGIS_PID:
+            title = win32gui.GetWindowText(hwnd) or ""
+            if wpid != QGIS_PID and "QGIS" not in title:
                 return True
             r = win32gui.GetWindowRect(hwnd)
             if r[2] - r[0] >= 600 and r[3] - r[1] >= 400:
