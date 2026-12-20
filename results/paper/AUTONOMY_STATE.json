@@ -1,19 +1,19 @@
 {
- "version": 590,
- "updated": "2026-12-20T12:09:29",
- "last_run": "2026-12-20T12:09:29",
+ "version": 591,
+ "updated": "2026-12-20T12:39:58",
+ "last_run": "2026-12-20T12:39:58",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M376-inkscape-pixel-policy-v2-392x248",
-  "what": "Write M376 prereg + training script (adapt M370 for 392x248 input and v4 data dir) and run offline training: data artifacts/computer_use/m5v/sprint2_inkscape_arrow_v4/manifest.json (collected-ok), hold out task_idx%5==0 (6 valid tasks), train on 21 valid tasks/38 steps; each step 392x248 RGB + target_x/400 paired targets orig + x_before+-16/+-32 within [6,214]; labels x_before SVG units + 31-class signed dose; PixelPolicyInkscapeV1 129,024 params (conv 16-32-64-64 + AdaptiveAvgPool(4x4) + FC64 + x head + dose head); seed0 Adam 1e-3 epochs120 batch32 GPU; evaluate heldout x MAE units and xhead/clshead signed dose exact/hit+-1; verdict learnable = x MAE<=1.0 & xhead exact>=0.80; partial = x MAE<=2.0 or hit+-1>=0.70; else fail; 1.0 train min, 0 collection; save policy_inkscape_v2.pt + m376 JSON",
-  "moves": "M5-V main-scene diversity (Sprint 2): train higher-resolution 392x248 pixel policy v2 on clean fixed-viewport Inkscape v4 dataset to fix v1 x-bias/deadband live failure",
-  "expected_delta": "v2 heldout x MAE (units), xhead dose exact/hit+-1, clshead dose metrics; params/train seconds; verdict learnable/partial/fail; checkpoint+JSON; 1.0 train min, 0 collect",
-  "stop_rule": "one offline training <=10min wall, 1.0 train min, 0 collection; fixed task holdout/epochs120; only M375 real images (no synthetic image aug); save metrics+checkpoint; record actual; no live GUI; no Florence",
-  "why": "M371 v1 live failed 4/10 due x bias/deadband from noisy 196x124 full-window screenshots; M375 provided 392x248 fixed-'5'-viewport data (27/30 valid, 38 exact steps); M376 tests whether higher-res clean input lowers heldout x MAE to <=1.0 unit for live convergence",
-  "cost": "<=10min wall, 1.0 train min, 0 collection; GPU RTX3060; today train 6.0/600, collect 6 (cap null)"
+  "id": "M377-inkscape-pixel-policy-v3-normalized-loss-cosine",
+  "what": "Write M377 prereg + script (adapt M376) and train offline pixel policy v3 on M375 v4 data 392x248: paired targets orig + x_before+-{8,16,24,32,48} within [6,214]; x target normalized x/400; loss 1000*MSE(x_norm)+CE(dose); Adam lr 3e-4 CosineAnnealingLR eta_min 1e-5 epochs400 batch32 grad clip 5 seed0 GPU; evaluate heldout x MAE units, orig subset, xhead/clshead signed dose exact/hit+-1; verdict learnable x MAE<=1.0 & xhead exact>=0.80; partial x MAE<=2.0 or hit+-1>=0.70; else fail; save policy_inkscape_v3.pt + JSON; 1.0 train min, 0 collection",
+  "moves": "M5-V main-scene diversity (Sprint 2): stabilize training via normalized x target, denser target pairing, lower lr/cosine/grad clip to fit 392x248 Inkscape v4 data after M376 fail",
+  "expected_delta": "v3 heldout x MAE units, xhead/clshead dose metrics, train loss; params/train seconds; verdict learnable/partial/fail; checkpoint+JSON; 1.0 train min, 0 collect",
+  "stop_rule": "one offline training <=10min wall, 1.0 train min, 0 collection; fixed holdout/epochs400; only M375 v4 real images; save metrics+checkpoint; record actual; no live GUI; no Florence",
+  "why": "M376 loss oscillated (259->331) and heldout x MAE 9.86 because raw-unit MSE huge scale and small 133 samples; normalized target + denser paired targets + lower lr/cosine/grad clip should stabilize and fit",
+  "cost": "<=10min wall, 1.0 train min, 0 collection; GPU RTX3060; today train 7.0/600, collect 6 cap null"
  },
  "attempts": [
   {
@@ -2955,6 +2955,11 @@
    "date": "2026-12-20",
    "action": "Prepare M376 Inkscape pixel policy v2 (392x248) prereg + training script; anti-jitter <20min no training",
    "result": "prereg+script compiled; sanity train 21 tasks/28 steps val 6 tasks/10 steps; model 129,024 params forward OK; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-20",
+   "action": "M376 train Inkscape pixel policy v2 (392x248, M375 v4 data, 129,024 params)",
+   "result": "fail_no_signal: heldout x MAE 9.8611 units, xhead dose exact 0.38/hit1 0.54, loss unstable 259->331; 1.0 train min, 0 collection"
   }
  ],
  "blockers": [
@@ -2993,8 +2998,8 @@
  ],
  "budget": {
   "date": "2026-12-20",
-  "train_runs_today": 6,
-  "train_minutes_today": 6.0,
+  "train_runs_today": 7,
+  "train_minutes_today": 7.0,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 6,
@@ -3588,7 +3593,8 @@
   "m374_v3_collection_prereg_script_ready_wait_antijitter": "M374 Inkscape v3 collection fix prereg (results/paper/M374_PREREG.md) + script (experiments/computer_use/m374_inkscape_v3_collection.py) prepared/compiled; sanity: budget unlimited used 4, existing_pairs 70 (M369 30 + M373 30 + M371 seed4242 10), build_tasks 30 unique seed8 no overlap, start 15..181 target 11..200. Fixes: red connected component search restricted to central crop (x 8%-92%, y 8%-88%), record window rect; selection verification Right1+CtrlS expect +2 then Left1+CtrlS back start with up to 3 click attempts; failure marks invalid without 8 wasted steps; 392x248 PNGs to artifacts/computer_use/m5v/sprint2_inkscape_arrow_v3/ + manifest. Not executed this cycle due to anti-jitter last_run<20min; run next cycle (last_run reset now). 0 train/0 collect this cycle; next_action remains M374.",
   "m374_v3_collection_fail_20of30_offscreen_small_window_tasks1_9": "M374 Inkscape v3 collection FAIL 20/30 (1 collection count 4->5, cap null; 0 train; 463.4s=7.7min): 20 valid trajectories tasks 10-20,22-30, 32 steps all dx exact, 392x248 PNGs under sprint2_inkscape_arrow_v3; 10 invalid: tasks 1-9 find_window_for_pids returned offscreen small transient window rect [819,1869,752,293] and never re-enumerated -> central crop no red selection_failed; task21 red comp 23208px bbox 213x140 clicked but Right1+CtrlS x stayed 147 (not selected) 3 retries. Selection check worked (no 8-step empty loops; total steps 131->32); central crop avoided right-edge 58434 UI comp; resets 30/30, no leftover, QGIS restored canonical verified. Next M375 v4 collection fix: wait <=12s re-enumerating for on-screen main doc window visible area >=900x600 (ignore offscreen/small transient; once found focus+blank click+'5'), after '5' wait 0.6s recheck window, central crop red comp area>=25000 else retry up to 3; 30 new tasks seed9 excluding all prior pairs M369/M371/M373/M374; 392x248 PNGs to sprint2_inkscape_arrow_v4/ + manifest; collected-ok >=27/30 & all dx exact & resets 30/30 & no leftover & QGIS canonical; 1 collection session, 0 train.",
   "m375_v4_collection_collected_ok_27of30_38steps_392x248": "M375 Inkscape v4 collection collected-ok 27/30 (1 collection count 5->6, cap null; 0 train; 427.4s=7.1min): wait on-screen main window >=900x600 fixed M374 transient offscreen issue (window_wait 2.41s, rect [-8,-8,2576,1408]); 27 valid trajectories 38 steps, 38 PNGs 392x248 RGB under artifacts/computer_use/m5v/sprint2_inkscape_arrow_v4/ + manifest; all_dx_exact true; resets 30/30; no leftover pid; QGIS restored canonical verified; 3 invalid tasks 3/16/29 selection_failed (x_test unchanged 98/96/159, red area 26491/26611/22725 bbox 213x140, 0 steps, not wasted loops); all 6 holdout tasks (task%5==0) valid. Next M376: write prereg + script and train Inkscape pixel policy v2 on v4 data with 392x248 input (PixelPolicyInkscapeV1 129,024 params, task_idx%5==0 holdout 6 tasks, 21 valid train tasks/38 steps, paired targets orig +-16/+-32, x regression + 31-class signed dose, seed0 Adam 1e-3 epochs120 batch32 GPU; learnable heldout x MAE<=1.0 units & xhead dose exact>=0.80; partial x MAE<=2.0 or hit+-1>=0.70; else fail; 1.0 train min, 0 collection; save policy_inkscape_v2.pt + JSON); if learnable/partial -> M377 live eval 392x248 input fixed '5' viewport 10 new tasks.",
-  "m376_v2_training_prereg_script_ready_wait_antijitter": "M376 Inkscape pixel policy v2 (392x248 input) prereg (results/paper/M376_PREREG.md) + training script (experiments/computer_use/m376_train_inkscape_pixel_policy_v2.py) prepared/compiled; sanity: v4 manifest verdict collected-ok, 27 valid tasks; train 21 tasks/28 steps, val 6 tasks/10 steps; PixelPolicyInkscapeV2 params 129,024, forward on (2,3,248,392) gives x (2,) and dose logits (2,31). Not executed this cycle due to anti-jitter last_run<20min; run next cycle if >=20min. 0 train/0 collect this cycle; next_action remains M376."
+  "m376_v2_training_prereg_script_ready_wait_antijitter": "M376 Inkscape pixel policy v2 (392x248 input) prereg (results/paper/M376_PREREG.md) + training script (experiments/computer_use/m376_train_inkscape_pixel_policy_v2.py) prepared/compiled; sanity: v4 manifest verdict collected-ok, 27 valid tasks; train 21 tasks/28 steps, val 6 tasks/10 steps; PixelPolicyInkscapeV2 params 129,024, forward on (2,3,248,392) gives x (2,) and dose logits (2,31). Not executed this cycle due to anti-jitter last_run<20min; run next cycle if >=20min. 0 train/0 collect this cycle; next_action remains M376.",
+  "m376_inkscape_v2_392_fail_training_unstable_mae_9_86": "M376 Inkscape pixel policy v2 (392x248 input, M375 v4 data, train 21 tasks/28 steps, val 6 tasks/10 steps, paired targets orig +-16/32 -> 133 samples, 129,024 params, epochs120 batch32 seed0 GPU 6.36s counted 1.0 train min, 0 collection): train loss 13597.5->720.2->259.3->331.4 (oscillating/unfit); heldout x MAE 9.8611 SVG units (orig 9.8633; v1 2.4835 worse), xhead signed dose exact 0.380/hit1 0.540/MAE 3.300, clshead exact 0.260/hit1 0.260/MAE 14.740 -> prereg FAIL_NO_SIGNAL. Likely raw-unit MSE huge scale + lr 1e-3 + small sample 133 unstable. Saved policy_inkscape_v2.pt + JSON; today train 7.0/600, runs 7, capability runs 11, collect 6 cap null. Next M377: retrain v3 on same v4 data 392x248 with normalized x target x/400, paired targets orig + x_before+-{8,16,24,32,48} within [6,214] (~200+ samples), loss 1000*MSE(x_norm)+CE(dose), Adam lr 3e-4 cosine eta_min 1e-5, epochs 400 batch32 grad clip 5, seed0 GPU; same metrics/criteria (learnable x MAE<=1.0 & xhead exact>=0.80; partial x MAE<=2.0 or hit1>=0.70; else fail); 1.0 train min, 0 collection; save policy_inkscape_v3.pt + JSON."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -3690,7 +3696,7 @@
   "capability_target_tracking": {
    "since": "2026-12-19",
    "target": "M5-V1",
-   "runs": 10,
+   "runs": 11,
    "note": "restarted 2026-12-19 for main-scene M5-V1 (self-drawn/pixel real GUI); UIA M5-A/M334 is auxiliary and not counted as capability-target training"
   }
  },
