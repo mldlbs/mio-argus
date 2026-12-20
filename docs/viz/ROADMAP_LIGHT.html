@@ -228,19 +228,19 @@
 
 <div class="wrap">
   <header class="hero">
-    <div class="kicker">MioArgus · 2026-11-19 → 2026-12-18</div>
-    <h1>项目<em>路线图</em><br/>30 天，36 个里程碑</h1>
+    <div class="kicker">MioArgus · 2026-11-19 → 2026-12-20</div>
+    <h1>项目<em>路线图</em><br/>32 天，38 个里程碑</h1>
     <p class="lede">
-      合成 Tk 上记分板 5/5；12-16 转向真实 GUI：环境反馈候选 + 7,745 参数排序器，
-      真实 QGIS 175 行 top-1 97.7%（8B 仅截图 29.1%），live 闭环 9 个任务 9/9、开关三动作 12/12。
+      验证一个 10⁸ 参数的接地策略能否在长任务上替代通用大模型。合成 Tk 记分板 5/5 之后转向真实 GUI：
+      环境反馈候选排序 97.71%，像素策略在 Inkscape 对象定位上两次独立 live 8/10。
     </p>
     <div class="chips">
-      <div class="chip"><b>30</b> 天</div>
-      <div class="chip"><b>36</b> 个里程碑</div>
-      <div class="chip"><b>8</b> 个押注（5 弃 / 3 通）</div>
-      <div class="chip ok">合成 Tk <b>5 / 5</b></div>
-      <div class="chip ok">真实 GUI 排序 <b>97.7%</b></div>
-      <div class="chip">vs 8B <b>+68.6pt</b></div>
+      <div class="chip"><b>32</b> 天</div>
+      <div class="chip"><b>38</b> 个里程碑</div>
+      <div class="chip"><b>10</b> 个押注（6 弃 / 4 通）</div>
+      <div class="chip ok">合成记分板 <b>5 / 5</b></div>
+      <div class="chip">真实 GUI <b>97.71%</b></div>
+      <div class="chip">像素策略 <b>8/10 ×2</b></div>
     </div>
     <p class="xlink"><a href="/argus/">← 项目介绍：一次训练到底跑了什么</a> · <a href="/argus/#usage">使用教程</a></p>
   </header>
@@ -269,23 +269,23 @@
     <div class="sec-head"><h2>七 · 交付</h2><span class="rule"></span><span class="range">12-12 → 12-16 · 5 个应用、20 步、干净重采、成本 1/112</span></div>
     <div id="g7"></div>
 
-    <div class="sec-head"><h2>八 · 真实 GUI</h2><span class="rule"></span><span class="range">12-16 → 12-18 · 环境反馈候选 + 小排序器 + 闭环</span></div>
+    <div class="sec-head"><h2>八 · 真实 GUI</h2><span class="rule"></span><span class="range">12-16 → 12-20 · 环境反馈候选、像素策略、成本与边界</span></div>
     <div id="g8"></div>
   </section>
 
-  <div class="sec-head"><h2>项目结论</h2><span class="rule"></span><span class="range">两条线，各附条件</span></div>
+  <div class="sec-head"><h2>项目结论</h2><span class="rule"></span><span class="range">三条，均附条件</span></div>
   <div class="grid3">
     <div class="panel">
       <h4>合成 Tk：记分板 5 / 5</h4>
-      <p>apps 5/5 · steps 20/20（H=20 <span style="color:#e6f2ff">96%</span>）· vs 8B 108/100/86% · cost <span style="color:#e6f2ff">1/112</span> · offline ✓；30 标签干净重采 100% / 99.7%。</p>
+      <p>apps 5/5 · steps 20/20 · vs 8B 108/100/86% · cost <span style="color:#e6f2ff">1/112</span> · offline ✓（2026-12-16 冻结）。</p>
     </div>
     <div class="panel">
-      <h4>真实 GUI：候选排序 97.7%</h4>
-      <p>QGIS 175 行：环境候选 + 排序器 <span style="color:#e6f2ff">171/175</span>；8B 仅截图零样本 51/175 = 29.1%。live 闭环 2/4/6 步全过，9 任务 <span style="color:#e6f2ff">9/9</span>。</p>
+      <h4>真实 GUI：候选排序</h4>
+      <p>7,745 参数排序器 top1 <span style="color:#e6f2ff">97.71%</span>（175 行）vs 8B 截图零样本 29.14%；输入不对称，属辅助线（M5-A）。</p>
     </div>
     <div class="panel">
-      <h4>真实 GUI：延迟与状态</h4>
-      <p>活跃步 <span style="color:#e6f2ff">25–28 ms</span>（~90–101× vs 8B 截图，1/100 未稳定）；开关三动作序列 12/12；9 任务墙钟 7.12 s。</p>
+      <h4>像素策略：主线 M5-V</h4>
+      <p>Inkscape 对象定位两次独立 live <span style="color:#e6f2ff">8/10</span>（合计 16/20）；QGIS 画布缩放 10/10。单应用、固定视口。</p>
     </div>
   </div>
 
@@ -293,18 +293,18 @@
   <div class="grid3">
     <div class="panel">
       <h4>可以说</h4>
-      <div class="big" style="color:var(--ok)">97.7%</div>
-      <p>真实 QGIS 候选排序（7,745 参数），8B 仅截图零样本 29.1%；真实 QGIS 9 任务 9/9、开关三动作 12/12；合成 Tk 记分板 5/5。</p>
+      <div class="big" style="color:var(--ok)">97.71%</div>
+      <p>真实 QGIS 候选排序（175 行，输入为环境反馈候选）；像素策略 Inkscape 8/10 ×2。</p>
     </div>
     <div class="panel">
       <h4>不能说</h4>
-      <div class="big" style="color:var(--bad)">纯视觉超 8B</div>
-      <p>候选排序用了 UIA/环境反馈，与 8B 仅截图输入不对称；语义改写 0/10；动作中断 3 次失败停线；真实 GUI 活跃步 1/100 未稳定。</p>
+      <div class="big" style="color:var(--bad)">通用 GUI</div>
+      <p>跨应用 / 跨任务族未验证；语义改写 0/10；1/100 活跃步未稳定复现；单应用固定视口。</p>
     </div>
     <div class="panel">
       <h4>下一步</h4>
-      <div class="big">待定</div>
-      <p>语义改写需要更强编码或教师数据；中断恢复已停线；下一步以状态/动作序列与跨应用为主。</p>
+      <div class="big">M5-V</div>
+      <p>像素策略扩到第二类应用（Scribus 已标定）与长任务；与 8B 同协议对照。</p>
     </div>
   </div>
 
@@ -337,7 +337,7 @@
   </ol>
 
   <footer>
-    数据源：results/paper/ROADMAP.md · CLAIMS_v2.md（C1–C17）· M4_ACHIEVED_1216.md · M5_REAL_GUI_REPORT.md（M5-1…M5-15）
+    数据源：results/paper/ROADMAP.md · CLAIMS_v2.md（C1–C17）· M4_ACHIEVED_1216.md · M5_REAL_GUI_REPORT.md · GOAL_MILESTONES.md
   </footer>
 </div>
 
@@ -464,34 +464,42 @@
      note:"2026-12-16 达成。边界不变：全部来自自写合成 Tk 程序 + 单一 0.23B Florence-2 ckpt；真实软件仍结构性关闭。",
      kv:[["apps","5/5"],["steps","20/20"],["cost","1/112"]],tag:"ok",ev:"M4_ACHIEVED_1216.md"},
 
-    // ---------------------------------------------------------------- 幕八 真实 GUI（M5）
-    {g:8,id:"P29",t:"转向真实 GUI：先修数据，再换方法",s:"M4 是自写 Tk 代理；回到真实 QGIS，先查数据再查方法。",
-     note:"查出 146/1102 行 rect 混用 [x1,y1,x2,y2] 与 [x,y,w,h]；修好后过拟合探针 20 轮仍 0/24。⇒ 放弃整屏生成 4 个坐标，改为「环境给候选 → 小模型排序 → 反馈闭环」。",
-     kv:[["数据 bug","146/1102"],["修复后探针","0/24"]],tag:"warn",ev:"M200_RESULTS.md · STRATEGY_PIVOT_1216.md"},
+    // ---------------------------------------------------------------- 幕八 真实 GUI
+    {g:8,id:"P29",t:"转向：真实 GUI 改用环境反馈候选",s:"合成 Tk 记分板 5/5 冻结；真实 GUI 不再整屏生成坐标，改为「候选 + 小策略排序」。",
+     note:"候选来自 Windows UIA / 菜单可访问名 + 类型 + 矩形，约几十到几百个；排序器只有 7,745 参数。",
+     kv:[["排序器","7,745 参数"],["候选来源","UIA / 菜单树"]],tag:"warn",ev:"STRATEGY_PIVOT_1216 · M201/M202"},
 
-    {g:8,id:"P30",t:"环境候选 + 7,745 参数排序器：97.71%",s:"UIA/QAction 候选的文本、角色、矩形 → 轻量排序；全新 fanout_v2 175 行、14 张图。",
-     note:"top-1 171/175 = 97.71%。同集 8B 4-bit 零样本（仅截图 + 指令）51/175 = 29.14%，差 +68.6pt；输入不对称，不能写成纯视觉 10⁸ 超过 8B。",
-     kv:[["排序器 top-1","97.71%"],["8B 零样本","29.14%"],["差","+68.6pt"]],tag:"ok",ev:"M218 / M222 / M223_RESULTS"},
+    {g:8,id:"P30",t:"候选排序：97.71% vs 8B 29.14%",s:"新采 fanout_v2 175 行（14 图）；同集 Qwen3-VL-8B 4-bit 只看截图零样本。",
+     note:"排序器 top1 171/175 = 97.71%；8B 51/175 = 29.14%。输入不对称（候选文本 + 几何 vs 仅截图），只算辅助线。",
+     kv:[["排序器","97.71%"],["8B","29.14%"]],tag:"ok",ev:"M218 / M222 / M223_RESULTS"},
 
-    {g:8,id:"P31",t:"真实 QGIS 的 live 闭环",s:"菜单 → 对话框 → 取消，每一步用环境反馈验证。",
-     note:"单步精确菜单 12/13；两步 14/14；本地化三步 14/15；四步 5/5；六步 11/11。",
-     kv:[["两步","14/14"],["六步","11/11"]],tag:"ok",ev:"M219 / M229 / M234–M239"},
+    {g:8,id:"P31",t:"Live QGIS：多步闭环",s:"真实 QGIS 上跑安全菜单 → 对话框 → 取消。",
+     note:"单步精确菜单 12/13、名称词保持改写 10/10；多步 2 步 14/14、3 步 14/15、4 步 5/5、6 步 11/11 strong。",
+     kv:[["2 步","14/14"],["6 步","11/11"]],tag:"ok",ev:"M219 / M229 / M234–M239_RESULTS"},
 
-    {g:8,id:"P32",t:"可逆状态与动作序列",s:"QGIS 带勾选状态的开关（Map Tips / Unplaced / Filter / Temporal）正反向切换并校验恢复。",
-     note:"3 个开关 ×2 6/6；两步序列 18/18；三动作序列固定等待 fail 4/6 → 事件轮询后 12/12（trial 3.85–5.66 s，step_wait ~60 ms）。",
-     kv:[["两步序列","18/18"],["三动作","12/12"],["trial","3.9–5.7 s"]],tag:"ok",ev:"M287–M309_RESULTS"},
+    {g:8,id:"P32",t:"可逆状态改变：12/12",s:"QGIS 4 个 checkable 动作，两步与三动作序列。",
+     note:"两步序列 18/18；三动作序列固定 1s 等待版 4/6 fail，改 100ms 事件轮询后 12/12 strong，状态恢复 12/12。",
+     kv:[["两步","18/18"],["三动作","12/12"]],tag:"ok",ev:"M287–M309_RESULTS"},
 
-    {g:8,id:"P33",t:"跨应用：Notepad（未训练）",s:"中文菜单、顺序打开、新建标签、页面设置对话框。",
-     note:"读菜单 6/6；顺序 3 菜单 6/6；新建标签 3/3；页面设置 → Esc 3/3。关闭标签 0/3（会话标签累积）——这条不成立。",
-     kv:[["菜单","6/6"],["新建标签","3/3"],["关闭标签","0/3"]],tag:"warn",ev:"M248 / M250 / M251 / M253 / M257"},
+    {g:8,id:"P33",t:"跨应用 Notepad：菜单与对话框",s:"未训练过的中文 Notepad，fresh-process 隔离。",
+     note:"菜单打开 6/6、顺序 6/6、新建标签 3/3、对话框打开→Esc/取消 3/3；关闭标签 0/3（跨应用可逆状态不成立）。",
+     kv:[["菜单 / 顺序","6/6 · 6/6"],["关闭标签","0/3"]],tag:"warn",ev:"M248 / M250 / M251 / M257 / M319 / M321"},
 
-    {g:8,id:"P34",t:"真实 GUI 的延迟",s:"活跃步 = 观测 + 打分；墙钟 = 完整任务。",
-     note:"活跃步 25–28 ms ⇒ 约 90–101× vs 8B 仅截图 2,557 ms、~3,000× vs 8B 候选教师 84 s（1/100 未稳定复现）。事件轮询替代固定等待：5 任务墙钟 10.3→7.3 s；统一 9 任务 7.12 s（9/9）。",
-     kv:[["活跃步","25–28 ms"],["vs 8B 截图","~90–101×"],["9 任务墙钟","7.12 s"]],tag:"ok",ev:"M240–M279_RESULTS"},
+    {g:8,id:"P34",t:"成本：活跃步 25–28 ms",s:"观测 + 评分口径，不含固定等待；事件轮询压墙钟。",
+     note:"活跃步 25.25 ms 单次（101×）、重复 26.91 / 28.15 ms（95× / 91×），1/100 未稳定复现；一般 checkable 序列 258 ms（9.9×），类型受限 85.9 ms（29.8×）。事件轮询下统一 9 任务 9/9、墙钟 7.12 s。",
+     kv:[["活跃步","25–28 ms"],["统一 9 任务","9/9"]],tag:"warn",ev:"M264–M268 / M273–M279 / M323 / M327"},
 
-    {g:8,id:"P35",t:"三条没走通的路",s:"语义改写、动作中断、跨应用可逆。",
-     note:"硬改写 0/10（8B 教师 6/10）；中断恢复连续三次失败（2/3、3/5、3/5）→ 停线；Notepad 关闭标签 0/3。均不主张成立。",
-     kv:[["硬改写","0/10"],["中断恢复","停线"],["关闭标签","0/3"]],tag:"bad",ev:"M225–M228 · M281–M285 · M253"}
+    {g:8,id:"P35",t:"主线修正：像素 / 自绘真实 GUI",s:"M5-A（UIA 候选排序）降为辅助线；主线改为不依赖 UIA 的像素策略。",
+     note:"原因：UIA 候选有输入不对称，且不适用于自绘 / 画布 / WebGL 类应用。",
+     kv:[["主线","M5-V 像素"],["辅助","M5-A UIA"]],tag:"warn",ev:"M5_TRAINING_GOAL_REASSESSMENT"},
+
+    {g:8,id:"P36",t:"像素策略：Inkscape 对象定位 8/10 ×2",s:"像素点击 → 方向键微调 → SVG rect@x 外部校验；QGIS 画布缩放。",
+     note:"QGIS 画布缩放 pixel-only 10/10 strong；Inkscape 策略 129,024 参数，两次独立 live 8/10（合计 16/20，有效 88.9%）。边界：单应用、单任务族、固定视口。",
+     kv:[["QGIS 缩放","10/10"],["Inkscape live","8/10 ×2"]],tag:"ok",ev:"M350 / M376–M381_RESULTS"},
+
+    {g:8,id:"P37",t:"停止与边界",s:"语义改写、中断恢复、关闭标签、跨 extent 缩放。",
+     note:"语义改写 0/10（四种尝试全失败）；中断恢复连续 3 次 fail 后停止；Notepad 关闭标签 0/3；QGIS 跨 extent v6–v8 连续 3 fail 冻结；像素严格归零放弃。",
+     kv:[["语义改写","0/10"],["中断恢复","停止"]],tag:"bad",ev:"M225–M228 / M253 / M281–M285 / M313–M317 / M362–M364"}
   ];
 
   // 支路：从主轨分出去、然后熄掉的路线（dead）与仍然通着的支路（live）
@@ -535,8 +543,8 @@
      title:"押注：真实 GUI 靠裁剪救",
      verdict:"关闭：1.17× < 1.4×",
      kv:[["裁剪宽","2193 / 2560"],["需要","≥1.4×"],["训练","0 次"]],
-     why:"QGIS 界面铺满屏幕，工具栏、面板、菜单分散在四边，按录制裁剪几乎没有可裁区域；Tk 窗口可裁出 2.56×。12-16 换方法（环境候选 + 排序器 + 反馈闭环）后，真实 GUI 另立 M5 线并成立（见 P30–P34）。",
-     ev:"M3G_RESULTS.md · C13 · M5_REAL_GUI_REPORT.md"},
+     why:"QGIS 界面铺满屏幕，工具栏、面板、菜单分散在四边，按录制裁剪几乎没有可裁区域；Tk 窗口可裁出 2.56×。",
+     ev:"M3G_RESULTS.md · C13"},
 
     {from:16, dx:-172, dy: 48, label:"押注 · 加数据扩标签", short:"99.7–100%", tone:"live",
      title:"押注：加数据扩到 30 标签",
@@ -550,7 +558,21 @@
      verdict:"恢复：旧关闭理由作废",
      kv:[["旧 76.8%","作废"],["重采 n=360","99.4–100%"]],
      why:"12-14 查出画布裁切缺陷（8/11 布局越界 423–458px）；三重闸门重采后 30 标签 99.4–100%，「能力带上限」结论作废，该线恢复。40 个/屏尚未做。",
-     ev:"M89 / M94 / M102 / M103 · CLOSING_REPORT_1215"}
+     ev:"M89 / M94 / M102 / M103 · CLOSING_REPORT_1215"},
+
+    {from:29, dx:-176, dy:-42, label:"押注 · 真实 GUI 候选", short:"97.71%", tone:"live",
+     title:"押注：真实 GUI 改用环境反馈候选",
+     verdict:"部分成立：97.71% vs 29.14%",
+     kv:[["排序器","7,745 参数"],["8B 截图","29.14%"]],
+     why:"UIA / 菜单可访问名给出几十到几百个候选，小排序器做判别而非生成。输入不对称（候选文本 + 几何 vs 仅截图），只算辅助线。",
+     ev:"M218 / M222 / M223_RESULTS"},
+
+    {from:31, dx:-176, dy: 46, label:"押注 · 语义改写", short:"0/10", tone:"dead",
+     title:"押注：词面策略能扛语义改写",
+     verdict:"不成立：0/10",
+     kv:[["hard paraphrase","0/10"],["8B 教师","6/10"]],
+     why:"10 条低词面重叠改写全部落到同一候选；8B 教师 6/10 但慢且不稳；蒸馏与 GPT2 编码器均 0/10。",
+     ev:"M225–M228_RESULTS"}
   ];
 
   var BR_GEO = [];
