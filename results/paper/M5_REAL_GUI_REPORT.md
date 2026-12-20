@@ -173,3 +173,4 @@
 | 2026-12-21 | v1.54 | §6.1 M5-V2 追加 M405 Scribus 像素策略 v1 离线训练 learnable（551 训练对/157 留出对/10 截图；x MAE 0.1479 pt、dose exact 1.0、near_target_exact 1.0、no_op 1.0/1.0；GPU 73.23s 计 1.2 分钟；0 采集） |
 | 2026-12-21 | v1.55 | §6.1 M5-V2 追加 M406 Scribus 策略 v1 live 像素-only 评测 strong 10/10（10 新任务 seed13；14 步；err 0–1；选中 10/10 首次；无残留；QGIS canonical；attempt1 fail 9/10 修复后重跑）；0 训练/0 采集 |
 | 2026-12-21 | v1.56 | §6.1 M5-V2 追加 M407 Scribus 策略 v1 near-target/小偏移 live strong 10/10（seed14，距离 3–8 pt；全部 1 步、总 10 步、err 全 0.0；红域 10/10；选中 10/10 首次；无残留；QGIS canonical）；M406+M407 合计 20/20；0 训练/0 采集 |
+| 2026-12-21 | v1.57 | §6.1 M5-V2 追加 M408 Scribus 策略 v1 混合偏移 live 复现 strong 10/10（seed15，距离 2–24 pt；12 步；err 0–1；选中 10/10 首次；无残留；QGIS canonical）；Scribus 三次独立 live 合计 30/30；双非地图类别 live 合计 60/60；0 训练/0 采集 |
