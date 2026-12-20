@@ -110,3 +110,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-21 | v1.19 | **显式视口 v7 复现**：M398 以同策略/同 M397 协议在 10 新任务 seed4253 复现 live strong **10/10**（全部 1–2 步、16 步、err 0–2；视口校准 10/10；选中 10/10 首次；无 reset/死区）；M397+M398 合计 20/20；0 训练/0 采集 |
 | 2026-12-21 | v1.20 | **near-target live 验证**：M399 显式视口 v7 near-target/小偏移 live strong 10/10（seed4254，k±{2,3,4,6,8}，距离4–16单位/dose 2–8；全部 1 步、总10步、err 0–2；校准 10/10；选中 10/10 首次；无 reset/死区）；M397+M398+M399 三次独立显式视口 live 合计 30/30；0 训练/0 采集 |
 | 2026-12-21 | v1.21 | **第二类别探针**：M400 Scribus DTP 链路探针 **probe-ok**（UIA 按钮 rect 点击关闭 `警告` 模态；主窗渲染 std 32.09/1505 色；SLA 23 页/22 对象可解析；无残留；QGIS canonical；像素动作→SLA 因 fg_ok=false 未确认，下一步 M401 置前重测）；0 训练/0 采集 |
+| 2026-12-21 | v1.22 | **第二类别链路确认**：M401 Scribus 像素动作→SLA 外部校验 **link-ok**（处理 `警告`→`替换字体`确认(O)→字体提示三模态；加载 0.15s；白页 bbox 653×981 aspect 0.666；点击页 0 对象中心+Right×5+Ctrl+S → SLA XPOS 589.6008→594.6008 = +5.0 pt（**1.0 pt/键**），sha 变化；无残留；QGIS canonical；0 训练/0 采集） |
