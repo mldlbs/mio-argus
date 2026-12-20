@@ -169,3 +169,4 @@
 | 2026-12-21 | v1.50 | §6.1 M5-V2 追加 M401 Scribus 像素动作→SLA 外部校验 link-ok（三模态 `警告`确定/`替换字体`确认(O)/字体提示确定；白页 bbox 653×981 aspect 0.666；点击页 0 对象中心+Right×5+Ctrl+S → SLA XPOS 589.6008→594.6008 +5.0 pt = 1.0 pt/键；sha 变化；无残留；QGIS canonical）；0 训练/0 采集 |
 | 2026-12-21 | v1.51 | §6.1 M5-V2 追加 M402 Scribus 任务族标定 calib-ok（d∈{1,3,6,10} 全部精确 dx==d×1.0 pt；d=1 选中校验 Right1 +1.0→Left1 回起点；白页 bbox 653×981 加载 0.14–0.16s；无残留；QGIS canonical）；0 训练/0 采集 |
 | 2026-12-21 | v1.52 | §6.1 M5-V2 追加 M403 Scribus 最小单红矩形任务文档+端到端像素链路 probe-ok（headless Scribus Scripter 生成 1 页 1 红矩形 SLA；无模态加载 0.14s；红域 area 48,060；点击红域中心+Right×5+Ctrl+S → SLA 页内 x 60→65 +5.0 pt；无残留；QGIS canonical）；0 训练/0 采集 |
+| 2026-12-21 | v1.53 | §6.1 M5-V2 追加 M404 Scribus 像素任务 v1 采集 collected-ok 30/30（30 tasks seed12、46 步/46 张 392×248 唯一 PNG、dx 全部精确 == dose×1.0 pt、labels 0、选中 30/30 首次、无残留、QGIS canonical；attempt1 partial 29/30 red_not_detected 修复后重跑）；2 次采集/0 训练 |
