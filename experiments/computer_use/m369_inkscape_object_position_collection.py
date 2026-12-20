@@ -59,7 +59,10 @@ def budget_allows():
     if b.get("date") != today:
         return True, f"new budget day: {b.get('date')} -> {today}"
     used = int(b.get("collect_sessions_today", 0))
-    cap = int(b.get("collect_cap", 2))
+    cap = b.get("collect_cap")
+    if cap is None:
+        return True, f"collection unlimited (used {used}; cap null)"
+    cap = int(cap)
     if used >= cap:
         return False, f"collection cap full today ({used}/{cap})"
     return True, f"collection allowed ({used}/{cap})"
