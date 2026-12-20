@@ -1,0 +1,142 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M370 Sprint 2 Inkscape pixel policy v1 offline training; 196x124 RGB + target_x/400 -> x regression (SVG units) + 31-class signed dose head; paired targets orig +-16/32; task holdout task_idx%5==0; no synthetic image aug; 0 collection; training counted 1.0 min",
+  "seconds": 6.3,
+  "train_seconds": 4.27,
+  "device": "cuda",
+  "params": 129024,
+  "epochs": 120,
+  "batch": 32,
+  "img_wh": [
+   196,
+   124
+  ],
+  "n_train_samples": 174,
+  "step_per_key": 2.0,
+  "tol": 2.0
+ },
+ "dataset": {
+  "train_steps": 36,
+  "val_steps": 9,
+  "data_verdict": "collected-ok"
+ },
+ "heldout_metrics": {
+  "n_val_samples": 43,
+  "x_mae_units": 2.4835,
+  "xhead_dose": {
+   "exact_hit": 0.4419,
+   "hit_1": 0.8605,
+   "mae_dose": 0.791
+  },
+  "clshead_dose": {
+   "exact_hit": 0.2791,
+   "hit_1": 0.2791,
+   "mae_dose": 13.372
+  },
+  "orig_target_subset": {
+   "n": 9,
+   "x_mae_units": 2.6477,
+   "rows": [
+    {
+     "task": 5,
+     "png": "artifacts/computer_use/m5v/sprint2_inkscape_arrow/task05_step01.png",
+     "x_before": 84.0,
+     "target_x": 68.0,
+     "pred_x": 77.491,
+     "true_dose": -8,
+     "pred_dose_xhead": -5,
+     "pred_dose_cls": -15
+    },
+    {
+     "task": 10,
+     "png": "artifacts/computer_use/m5v/sprint2_inkscape_arrow/task10_step01.png",
+     "x_before": 145.0,
+     "target_x": 109.0,
+     "pred_x": 142.915,
+     "true_dose": -15,
+     "pred_dose_xhead": -15,
+     "pred_dose_cls": -8
+    },
+    {
+     "task": 10,
+     "png": "artifacts/computer_use/m5v/sprint2_inkscape_arrow/task10_step02.png",
+     "x_before": 115.0,
+     "target_x": 109.0,
+     "pred_x": 116.07,
+     "true_dose": -3,
+     "pred_dose_xhead": -4,
+     "pred_dose_cls": -15
+    },
+    {
+     "task": 15,
+     "png": "artifacts/computer_use/m5v/sprint2_inkscape_arrow/task15_step01.png",
+     "x_before": 32.0,
+     "target_x": 80.0,
+     "pred_x": 37.778,
+     "true_dose": 15,
+     "pred_dose_xhead": 15,
+     "pred_dose_cls": 15
+    },
+    {
+     "task": 15,
+     "png": "artifacts/computer_use/m5v/sprint2_inkscape_arrow/task15_step02.png",
+     "x_before": 62.0,
+     "target_x": 80.0,
+     "pred_x": 59.307,
+     "true_dose": 9,
+     "pred_dose_xhead": 10,
+     "pred_dose_cls": 15
+    },
+    {
+     "task": 20,
+     "png": "artifacts/computer_use/m5v/sprint2_inkscape_arrow/task20_step01.png",
+     "x_before": 93.0,
+     "target_x": 123.0,
+     "pred_x": 94.163,
+     "true_dose": 15,
+     "pred_dose_xhead": 14,
+     "pred_dose_cls": -15
+    },
+    {
+     "task": 25,
+     "png": "artifacts/computer_use/m5v/sprint2_inkscape_arrow/task25_step01.png",
+     "x_before": 145.0,
+     "target_x": 115.0,
+     "pred_x": 146.566,
+     "true_dose": -15,
+     "pred_dose_xhead": -15,
+     "pred_dose_cls": -15
+    },
+    {
+     "task": 30,
+     "png": "artifacts/computer_use/m5v/sprint2_inkscape_arrow/task30_step01.png",
+     "x_before": 55.0,
+     "target_x": 103.0,
+     "pred_x": 56.238,
+     "true_dose": 15,
+     "pred_dose_xhead": 15,
+     "pred_dose_cls": 15
+    },
+    {
+     "task": 30,
+     "png": "artifacts/computer_use/m5v/sprint2_inkscape_arrow/task30_step02.png",
+     "x_before": 85.0,
+     "target_x": 103.0,
+     "pred_x": 83.273,
+     "true_dose": 9,
+     "pred_dose_xhead": 10,
+     "pred_dose_cls": -15
+    }
+   ]
+  }
+ },
+ "checks": {
+  "heldout_x_mae_units": 2.4835,
+  "orig_x_mae_units": 2.6477,
+  "xhead_dose_exact": 0.4419,
+  "xhead_dose_hit1": 0.8605,
+  "clshead_dose_exact": 0.2791
+ },
+ "verdict": "partial"
+}
