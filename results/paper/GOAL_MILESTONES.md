@@ -125,3 +125,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-21 | v1.34 | **第三类别策略 live**：M413 Blender 策略 v1 live 像素-only 评测 **strong 10/10**（seed17，10 新任务；12 步、err 全 0.0；品红 10/10；选中 10/10；无残留；QGIS canonical；0 训练/0 采集）；M5-V 三非地图类别 live 合计 70/70（Inkscape 30 + Scribus 30 + Blender 10） |
 | 2026-12-21 | v1.35 | **第三类别复现**：M414 Blender 策略 v1 live 复现 **strong 10/10**（seed18，距离 3–10；11 步、err 全 0.0；品红 10/10；选中 10/10；无残留；QGIS canonical；0 训练/0 采集）；Blender 两次独立 live 合计 20/20；三非地图类别 live 合计 80/80 |
 | 2026-12-21 | v1.36 | **第三类别 near-target live**：M415 Blender 策略 v1 near-target/小偏移 live **strong 10/10**（seed19，距离 1–5；11 步、err 全 0.0；品红 10/10；选中 10/10；无残留；QGIS canonical；0 训练/0 采集）；Blender 三次独立 live 合计 30/30；三非地图类别 live 合计 **90/90**（113 步） |
+| 2026-12-21 | v1.37 | **推理成本测量**：M416 三类别 127k 像素策略本地前向 **measurement-ok**（GPU batch1 median 0.39–0.49 ms、CPU 0.83–1.06 ms；vs 8B slow-arm 19,089 ms 快 18,000–49,000×；参数量比 1/62,988；仅模型前向，不含截图/动作/校验/应用开销；0 训练/0 采集） |
