@@ -211,3 +211,4 @@
 | 2026-12-22 | v1.87 | §6.1 M5-V2 追加 M442 四类别 batch size 消融 442-ok（batch 16 vs 64，8 次训练 GPU 529.86s=8.83 分钟；batch 16 在 Scribus/Blender/GIMP/Inkscape x MAE 最优；batch 64 更快且 Inkscape/GIMP exact/near 最高；0 采集） |
 | 2026-12-22 | v1.88 | §6.1 M5-V2 追加 M443 四类别权重衰减消融 443-ok（AdamW wd 0.01 vs 0.1，8 次训练 GPU 535.48s=8.92 分钟；wd 0.1 在 GIMP/Scribus/Blender 最优，wd 0.01 在 Inkscape 2.3700 最优；0 采集） |
 | 2026-12-22 | v1.89 | §6.1 M5-V2 追加 M444 四类别 AdamW wd 0.1 多 seed 复现 444-ok（seed1/2 8 次训练 GPU 534.84s=8.91 分钟；GIMP near 0.9014±0.0/exact 0.9384±0.003、Blender 0.0006±0.0002、Inkscape 2.7907±0.3668、Scribus 0.1922±0.0119；GIMP/Blender 优于 Adam，Scribus 略逊；0 采集） |
+| 2026-12-22 | v1.90 | §6.1 M5-V2 追加 M445 四类别目标组成消融 445-ok（near-only vs old-only，8 次训练 GPU 270.12s=4.50 分钟；old-only 4/4 优于 near-only，两者均逊于 expanded；old 偏移是 dose 精度主要驱动；0 采集） |

@@ -1,0 +1,214 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M445 four-category target-composition ablation: nearonly (|target-x_before| <= near_thresh) vs oldonly (> near_thresh) training; holdout always expanded pairs; single-head PixelPolicyInkscapeXOnly 127,009 params seed0 Adam lr3e-4 cosine 400 epochs batch32 clip5 GPU; 0 collection, 8 training runs",
+  "seconds": 273.4,
+  "total_train_seconds": 270.12,
+  "total_train_minutes": 4.5,
+  "device": "cuda",
+  "epochs": 400,
+  "lr": 0.0003,
+  "batch": 32,
+  "seed": 0,
+  "modes": [
+   "nearonly",
+   "oldonly"
+  ],
+  "n_runs": 8
+ },
+ "categories": {
+  "inkscape_v7": {
+   "manifest": "artifacts/computer_use/m5v/sprint2_inkscape_fullscreen_v5/manifest.json",
+   "unit": "svg_units",
+   "x_norm": 400.0,
+   "modes": {
+    "nearonly": {
+     "n_pairs": 129,
+     "x_mae": 2.6469,
+     "dose_exact": 0.7597,
+     "dose_hit1": 0.8062,
+     "near_target_n": 56,
+     "near_target_exact": 0.7321,
+     "zero_true": 8,
+     "zero_pred": 7,
+     "no_op_precision": 0.8571,
+     "no_op_recall": 0.75,
+     "params": 127009,
+     "train_seconds": 35.07,
+     "train_pairs": 259,
+     "val_pairs": 129
+    },
+    "oldonly": {
+     "n_pairs": 129,
+     "x_mae": 2.4354,
+     "dose_exact": 0.8062,
+     "dose_hit1": 0.8062,
+     "near_target_n": 56,
+     "near_target_exact": 0.75,
+     "zero_true": 8,
+     "zero_pred": 7,
+     "no_op_precision": 0.8571,
+     "no_op_recall": 0.75,
+     "params": 127009,
+     "train_seconds": 49.53,
+     "train_pairs": 378,
+     "val_pairs": 129
+    }
+   },
+   "delta_nearonly_minus_oldonly": {
+    "x_mae": 0.2115,
+    "dose_exact": -0.0465,
+    "dose_hit1": 0.0,
+    "near_target_exact": -0.0179,
+    "no_op_precision": 0.0,
+    "no_op_recall": 0.0
+   },
+   "nearonly_better": false
+  },
+  "scribus_v1": {
+   "manifest": "artifacts/computer_use/m5v/sprint3_scribus_v1/manifest.json",
+   "unit": "pt",
+   "x_norm": 400.0,
+   "modes": {
+    "nearonly": {
+     "n_pairs": 154,
+     "x_mae": 0.5679,
+     "dose_exact": 0.8571,
+     "dose_hit1": 1.0,
+     "near_target_n": 70,
+     "near_target_exact": 0.8429,
+     "zero_true": 10,
+     "zero_pred": 9,
+     "no_op_precision": 1.0,
+     "no_op_recall": 0.9,
+     "params": 127009,
+     "train_seconds": 34.84,
+     "train_pairs": 259,
+     "val_pairs": 154
+    },
+    "oldonly": {
+     "n_pairs": 154,
+     "x_mae": 0.2077,
+     "dose_exact": 1.0,
+     "dose_hit1": 1.0,
+     "near_target_n": 70,
+     "near_target_exact": 1.0,
+     "zero_true": 10,
+     "zero_pred": 10,
+     "no_op_precision": 1.0,
+     "no_op_recall": 1.0,
+     "params": 127009,
+     "train_seconds": 36.66,
+     "train_pairs": 278,
+     "val_pairs": 154
+    }
+   },
+   "delta_nearonly_minus_oldonly": {
+    "x_mae": 0.3602,
+    "dose_exact": -0.1429,
+    "dose_hit1": 0.0,
+    "near_target_exact": -0.1571,
+    "no_op_precision": 0.0,
+    "no_op_recall": -0.1
+   },
+   "nearonly_better": false
+  },
+  "blender_v1": {
+   "manifest": "artifacts/computer_use/m5v/sprint3_blender_v1/manifest.json",
+   "unit": "units",
+   "x_norm": 20.0,
+   "modes": {
+    "nearonly": {
+     "n_pairs": 68,
+     "x_mae": 0.0113,
+     "dose_exact": 1.0,
+     "dose_hit1": 1.0,
+     "near_target_n": 30,
+     "near_target_exact": 1.0,
+     "zero_true": 6,
+     "zero_pred": 6,
+     "no_op_precision": 1.0,
+     "no_op_recall": 1.0,
+     "params": 127009,
+     "train_seconds": 18.18,
+     "train_pairs": 130,
+     "val_pairs": 68
+    },
+    "oldonly": {
+     "n_pairs": 68,
+     "x_mae": 0.0006,
+     "dose_exact": 1.0,
+     "dose_hit1": 1.0,
+     "near_target_n": 30,
+     "near_target_exact": 1.0,
+     "zero_true": 6,
+     "zero_pred": 6,
+     "no_op_precision": 1.0,
+     "no_op_recall": 1.0,
+     "params": 127009,
+     "train_seconds": 22.61,
+     "train_pairs": 168,
+     "val_pairs": 68
+    }
+   },
+   "delta_nearonly_minus_oldonly": {
+    "x_mae": 0.0107,
+    "dose_exact": 0.0,
+    "dose_hit1": 0.0,
+    "near_target_exact": 0.0,
+    "no_op_precision": 0.0,
+    "no_op_recall": 0.0
+   },
+   "nearonly_better": false
+  },
+  "gimp_v1": {
+   "manifest": "artifacts/computer_use/m5v/sprint3_gimp_v1/manifest.json",
+   "unit": "px",
+   "x_norm": 400.0,
+   "modes": {
+    "nearonly": {
+     "n_pairs": 157,
+     "x_mae": 0.6069,
+     "dose_exact": 0.8217,
+     "dose_hit1": 1.0,
+     "near_target_n": 71,
+     "near_target_exact": 0.7465,
+     "zero_true": 10,
+     "zero_pred": 8,
+     "no_op_precision": 1.0,
+     "no_op_recall": 0.8,
+     "params": 127009,
+     "train_seconds": 33.78,
+     "train_pairs": 256,
+     "val_pairs": 157
+    },
+    "oldonly": {
+     "n_pairs": 157,
+     "x_mae": 0.3116,
+     "dose_exact": 0.9427,
+     "dose_hit1": 1.0,
+     "near_target_n": 71,
+     "near_target_exact": 0.9014,
+     "zero_true": 10,
+     "zero_pred": 9,
+     "no_op_precision": 1.0,
+     "no_op_recall": 0.9,
+     "params": 127009,
+     "train_seconds": 39.45,
+     "train_pairs": 295,
+     "val_pairs": 157
+    }
+   },
+   "delta_nearonly_minus_oldonly": {
+    "x_mae": 0.2953,
+    "dose_exact": -0.121,
+    "dose_hit1": 0.0,
+    "near_target_exact": -0.1549,
+    "no_op_precision": 0.0,
+    "no_op_recall": -0.1
+   },
+   "nearonly_better": false
+  }
+ },
+ "verdict": "445-ok"
+}
