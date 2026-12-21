@@ -1,0 +1,254 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M446 four-category dense-offset ablation: expanded (orig+old+near) vs dense (expanded + extra intermediate offsets, bounds-filtered dedup); holdout always expanded pairs; single-head PixelPolicyInkscapeXOnly 127,009 params seed0 Adam lr3e-4 cosine 400 epochs batch32 clip5 GPU; 0 collection, 8 training runs",
+  "seconds": 801.8,
+  "total_train_seconds": 797.03,
+  "total_train_minutes": 13.28,
+  "device": "cuda",
+  "epochs": 400,
+  "lr": 0.0003,
+  "batch": 32,
+  "seed": 0,
+  "modes": [
+   "expanded",
+   "dense"
+  ],
+  "n_runs": 8,
+  "extra_offsets": {
+   "inkscape_v7": [
+    10.0,
+    12.0,
+    14.0,
+    18.0,
+    20.0,
+    22.0,
+    26.0,
+    28.0,
+    30.0,
+    36.0,
+    40.0,
+    44.0
+   ],
+   "scribus_v1": [
+    8.0,
+    10.0,
+    14.0,
+    16.0,
+    20.0,
+    22.0,
+    26.0,
+    28.0
+   ],
+   "blender_v1": [
+    5.0,
+    7.0
+   ],
+   "gimp_v1": [
+    8.0,
+    10.0,
+    14.0,
+    16.0,
+    20.0,
+    22.0,
+    26.0,
+    28.0
+   ]
+  }
+ },
+ "categories": {
+  "inkscape_v7": {
+   "manifest": "artifacts/computer_use/m5v/sprint2_inkscape_fullscreen_v5/manifest.json",
+   "unit": "svg_units",
+   "x_norm": 400.0,
+   "modes": {
+    "expanded": {
+     "n_pairs": 129,
+     "x_mae": 2.4713,
+     "dose_exact": 0.7054,
+     "dose_hit1": 0.8062,
+     "near_target_n": 56,
+     "near_target_exact": 0.625,
+     "zero_true": 8,
+     "zero_pred": 7,
+     "no_op_precision": 0.7143,
+     "no_op_recall": 0.625,
+     "params": 127009,
+     "train_seconds": 83.6,
+     "train_pairs": 637,
+     "val_pairs": 129
+    },
+    "dense": {
+     "n_pairs": 129,
+     "x_mae": 2.0927,
+     "dose_exact": 0.6977,
+     "dose_hit1": 0.8062,
+     "near_target_n": 56,
+     "near_target_exact": 0.625,
+     "zero_true": 8,
+     "zero_pred": 7,
+     "no_op_precision": 0.7143,
+     "no_op_recall": 0.625,
+     "params": 127009,
+     "train_seconds": 194.76,
+     "train_pairs": 1478,
+     "val_pairs": 129
+    }
+   },
+   "delta_dense_minus_expanded": {
+    "x_mae": -0.3786,
+    "dose_exact": -0.0077,
+    "dose_hit1": 0.0,
+    "near_target_exact": 0.0,
+    "no_op_precision": 0.0,
+    "no_op_recall": 0.0
+   },
+   "dense_better": true
+  },
+  "scribus_v1": {
+   "manifest": "artifacts/computer_use/m5v/sprint3_scribus_v1/manifest.json",
+   "unit": "pt",
+   "x_norm": 400.0,
+   "modes": {
+    "expanded": {
+     "n_pairs": 154,
+     "x_mae": 0.1158,
+     "dose_exact": 1.0,
+     "dose_hit1": 1.0,
+     "near_target_n": 70,
+     "near_target_exact": 1.0,
+     "zero_true": 10,
+     "zero_pred": 10,
+     "no_op_precision": 1.0,
+     "no_op_recall": 1.0,
+     "params": 127009,
+     "train_seconds": 70.78,
+     "train_pairs": 537,
+     "val_pairs": 154
+    },
+    "dense": {
+     "n_pairs": 154,
+     "x_mae": 0.115,
+     "dose_exact": 1.0,
+     "dose_hit1": 1.0,
+     "near_target_n": 70,
+     "near_target_exact": 1.0,
+     "zero_true": 10,
+     "zero_pred": 10,
+     "no_op_precision": 1.0,
+     "no_op_recall": 1.0,
+     "params": 127009,
+     "train_seconds": 140.66,
+     "train_pairs": 1066,
+     "val_pairs": 154
+    }
+   },
+   "delta_dense_minus_expanded": {
+    "x_mae": -0.0008,
+    "dose_exact": 0.0,
+    "dose_hit1": 0.0,
+    "near_target_exact": 0.0,
+    "no_op_precision": 0.0,
+    "no_op_recall": 0.0
+   },
+   "dense_better": true
+  },
+  "blender_v1": {
+   "manifest": "artifacts/computer_use/m5v/sprint3_blender_v1/manifest.json",
+   "unit": "units",
+   "x_norm": 20.0,
+   "modes": {
+    "expanded": {
+     "n_pairs": 68,
+     "x_mae": 0.0016,
+     "dose_exact": 1.0,
+     "dose_hit1": 1.0,
+     "near_target_n": 30,
+     "near_target_exact": 1.0,
+     "zero_true": 6,
+     "zero_pred": 6,
+     "no_op_precision": 1.0,
+     "no_op_recall": 1.0,
+     "params": 127009,
+     "train_seconds": 39.79,
+     "train_pairs": 298,
+     "val_pairs": 68
+    },
+    "dense": {
+     "n_pairs": 68,
+     "x_mae": 0.0005,
+     "dose_exact": 1.0,
+     "dose_hit1": 1.0,
+     "near_target_n": 30,
+     "near_target_exact": 1.0,
+     "zero_true": 6,
+     "zero_pred": 6,
+     "no_op_precision": 1.0,
+     "no_op_recall": 1.0,
+     "params": 127009,
+     "train_seconds": 48.96,
+     "train_pairs": 369,
+     "val_pairs": 68
+    }
+   },
+   "delta_dense_minus_expanded": {
+    "x_mae": -0.0011,
+    "dose_exact": 0.0,
+    "dose_hit1": 0.0,
+    "near_target_exact": 0.0,
+    "no_op_precision": 0.0,
+    "no_op_recall": 0.0
+   },
+   "dense_better": true
+  },
+  "gimp_v1": {
+   "manifest": "artifacts/computer_use/m5v/sprint3_gimp_v1/manifest.json",
+   "unit": "px",
+   "x_norm": 400.0,
+   "modes": {
+    "expanded": {
+     "n_pairs": 157,
+     "x_mae": 0.2841,
+     "dose_exact": 0.879,
+     "dose_hit1": 1.0,
+     "near_target_n": 71,
+     "near_target_exact": 0.8028,
+     "zero_true": 10,
+     "zero_pred": 8,
+     "no_op_precision": 1.0,
+     "no_op_recall": 0.8,
+     "params": 127009,
+     "train_seconds": 73.41,
+     "train_pairs": 551,
+     "val_pairs": 157
+    },
+    "dense": {
+     "n_pairs": 157,
+     "x_mae": 0.1911,
+     "dose_exact": 0.9363,
+     "dose_hit1": 1.0,
+     "near_target_n": 71,
+     "near_target_exact": 0.9014,
+     "zero_true": 10,
+     "zero_pred": 9,
+     "no_op_precision": 1.0,
+     "no_op_recall": 0.9,
+     "params": 127009,
+     "train_seconds": 145.07,
+     "train_pairs": 1095,
+     "val_pairs": 157
+    }
+   },
+   "delta_dense_minus_expanded": {
+    "x_mae": -0.093,
+    "dose_exact": 0.0573,
+    "dose_hit1": 0.0,
+    "near_target_exact": 0.0986,
+    "no_op_precision": 0.0,
+    "no_op_recall": 0.1
+   },
+   "dense_better": true
+  }
+ },
+ "verdict": "446-ok"
+}
