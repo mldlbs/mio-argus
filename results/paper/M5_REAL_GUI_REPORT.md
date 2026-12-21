@@ -186,3 +186,4 @@
 | 2026-12-21 | v1.65 | §6.1 M5-V2 追加 M416 三类别 127k 像素策略本地推理成本 measurement-ok（GPU batch1 median 0.39–0.49 ms、CPU 0.83–1.06 ms；vs 8B slow-arm 19,089 ms 快 18,000–49,000×；参数量比 1/62,988；仅模型前向条件说明）；0 训练/0 采集 |
 | 2026-12-21 | v1.66 | M417 整合收口：新增 M5-16 三非地图类别 live 90/90（113 步）+ M416 推理成本行；§4 边界第 10 条（三类别任务/成本/基线边界）；状态 M5_V_main 更新为 achieved_three_non_map_categories_live_90_of_90_pixel_policies；0 训练/0 采集 |
 | 2026-12-21 | v1.67 | §6.1 M5-V2 追加 M418 第四非地图类别候选 GIMP 3 光栅编辑链路探针 probe-ok（headless GIMP Python 生成 XCF；红域 area 21,004；像素点击 Move 工具图标 (32,103)+拖拽+60px+Ctrl+S → offsets x 60→115 Δ+55；无残留；QGIS canonical 精确核验）；0 训练/0 采集 |
+| 2026-12-21 | v1.68 | §6.1 M5-V2 追加 M419 GIMP 3 任务族标定 calib-ok（d∈{1,3,6,10} 全部精确 dx=+1/+3/+6/+10 px；d=1 选中校验 Left×1 回 60.0；红域 21,004；无残留；QGIS canonical 精确核验；0 训练/0 采集） |
