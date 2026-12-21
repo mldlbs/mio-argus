@@ -1,0 +1,115 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M431 final read-only M5-V evidence verification/summary; 0 train/0 collect; no GUI/network",
+  "seconds": 0.1
+ },
+ "files": {
+  "checked": 50,
+  "present": 50,
+  "missing": []
+ },
+ "check_status_numbers": {
+  "returncode": 0,
+  "ok": true,
+  "output": "OK: 19 numbers and every cited file verified"
+ },
+ "state_version": 654,
+ "M5_V_main_status": "achieved_four_non_map_categories_live_120_of_120_pixel_policies",
+ "M5_V_main_total": {
+  "tasks_live": "120/120 strong",
+  "steps": 150,
+  "categories": 4,
+  "params_each": 127009
+ },
+ "live_summary": {
+  "inkscape": {
+   "success": 30,
+   "tasks": 30,
+   "steps": 43,
+   "verdicts": [
+    "strong",
+    "strong",
+    "strong"
+   ]
+  },
+  "scribus": {
+   "success": 30,
+   "tasks": 30,
+   "steps": 36,
+   "verdicts": [
+    "strong",
+    "strong",
+    "strong"
+   ]
+  },
+  "blender": {
+   "success": 30,
+   "tasks": 30,
+   "steps": 34,
+   "verdicts": [
+    "strong",
+    "strong",
+    "strong"
+   ]
+  },
+  "gimp": {
+   "success": 30,
+   "tasks": 30,
+   "steps": 37,
+   "verdicts": [
+    "strong",
+    "strong",
+    "strong"
+   ]
+  }
+ },
+ "live_total": {
+  "success": 120,
+  "tasks": 120,
+  "steps": 150
+ },
+ "m416_cost": {
+  "gpu_batch1_median_ms": {
+   "inkscape_v7_m396": 0.3906,
+   "scribus_v1_m405": 0.4887,
+   "blender_v1_m412": 0.4566
+  },
+  "cpu_batch1_median_ms": {
+   "inkscape_v7_m396": 1.0563,
+   "scribus_v1_m405": 0.8396,
+   "blender_v1_m412": 0.8273
+  },
+  "condition": "M416 blocking-instrument local model-forward latency for three 127k pixel policies (Inkscape v7 M396, Scribus v1 M405, Blender v1 M412) on fixed real 392x248 batches; model forward only (no screenshot/action/verifier/app overhead); 0 train/0 collect"
+ },
+ "m426_cross_category": {
+  "within_mean_normalized_mae": 0.0001,
+  "cross_mean_normalized_mae": 1.6155,
+  "within_mean_dose_exact": 1.0,
+  "cross_mean_dose_exact": 0.1458,
+  "conclusion": "compare cross vs within normalized MAE and dose exact (category-specialized if cross degrades strongly)"
+ },
+ "m428_kicad_verdict": "probe-ok",
+ "m429_kicad_verdict": "calib-ok",
+ "m429_dose_detail": [
+  {
+   "delta_px": 20,
+   "dx_mm": 5.0,
+   "mm_per_px": 0.25,
+   "ok": true
+  },
+  {
+   "delta_px": 40,
+   "dx_mm": 10.5,
+   "mm_per_px": 0.2625,
+   "ok": true
+  },
+  {
+   "delta_px": 80,
+   "dx_mm": 21.0,
+   "mm_per_px": 0.2625,
+   "ok": true
+  }
+ ],
+ "verdict": "verification-ok"
+}
