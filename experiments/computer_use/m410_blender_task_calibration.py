@@ -161,47 +161,63 @@ def run_dose(d, qg_hwnd):
             return rec
         cx = vx + mag["x"] + mag["w"] // 2
         cy = vy + mag["y"] + mag["h"] // 2
-        pyautogui.click(cx, cy)
-        time.sleep(0.5)
-        rec["click"] = {"click": [cx, cy], "fg_ok": bool(int(win32gui.GetForegroundWindow()) == win["hwnd"])}
-        # G X d Enter (screenshots between keys to stabilize timing, same as M409 final)
-        pyautogui.press("g")
-        time.sleep(0.5)
-        pyautogui.screenshot(region=(vx, vy, vw, vh)).save(SCRATCH / "m410_g.png")
-        pyautogui.press("x")
-        time.sleep(0.5)
-        pyautogui.screenshot(region=(vx, vy, vw, vh)).save(SCRATCH / "m410_gx.png")
-        pyautogui.press(str(d))
-        time.sleep(0.7)
-        pyautogui.press("enter")
-        time.sleep(0.7)
-        pyautogui.screenshot(region=(vx, vy, vw, vh)).save(SCRATCH / f"m410_dose{d}_mid.png")
-        pyautogui.hotkey("ctrl", "s")
-        time.sleep(1.5)
-        rec["keys"] = ["g", "x", str(d), "enter"]
-        x1, rc1 = read_blend_x(blend)
+        attempts = []
+        x1 = None
+        for att in range(1, 4):
+            pyautogui.click(cx, cy)
+            time.sleep(0.8)
+            fg_after_click = bool(int(win32gui.GetForegroundWindow()) == win["hwnd"])
+            pyautogui.screenshot(region=(vx, vy, vw, vh)).save(SCRATCH / "m410_click.png")
+            pyautogui.press("g")
+            time.sleep(0.6)
+            pyautogui.screenshot(region=(vx, vy, vw, vh)).save(SCRATCH / "m410_g.png")
+            pyautogui.press("x")
+            time.sleep(0.6)
+            for ch in str(d):
+                pyautogui.press(ch)
+                time.sleep(0.5)
+            pyautogui.press("enter")
+            time.sleep(0.7)
+            pyautogui.screenshot(region=(vx, vy, vw, vh)).save(SCRATCH / f"m410_dose{d}_mid.png")
+            pyautogui.hotkey("ctrl", "s")
+            time.sleep(1.5)
+            x1, rc1 = read_blend_x(blend)
+            dx_now = round(x1 - x0, 4) if (x1 is not None and x0 is not None) else None
+            attempts.append({"attempt": att, "click": [cx, cy], "fg_ok": fg_after_click, "x_after": x1, "dx": dx_now})
+            if dx_now is not None and abs(dx_now - d) <= 0.01:
+                break
+        rec["click"] = {"click": [cx, cy], "attempts": attempts}
+        rec["keys"] = ["g", "x", *list(str(d)), "enter"]
         rec["x_after_dose"] = x1
         rec["dx"] = round(x1 - x0, 4) if (x1 is not None and x0 is not None) else None
         rec["sha_after"] = sha(blend)[:16]
         if d == 1:
             # selection verify: G X - 1 Enter -> back to 0
-            pyautogui.press("g")
-            time.sleep(0.5)
-            pyautogui.press("x")
-            time.sleep(0.5)
-            pyautogui.press("-")
-            time.sleep(0.4)
-            pyautogui.press("1")
-            time.sleep(0.7)
-            pyautogui.press("enter")
-            time.sleep(0.7)
-            pyautogui.hotkey("ctrl", "s")
-            time.sleep(1.5)
-            xb, rcb = read_blend_x(blend)
+            xb = None
+            back_attempts = []
+            for batt in range(1, 4):
+                pyautogui.press("g")
+                time.sleep(0.6)
+                pyautogui.press("x")
+                time.sleep(0.6)
+                pyautogui.press("-")
+                time.sleep(0.4)
+                pyautogui.press("1")
+                time.sleep(0.5)
+                pyautogui.press("enter")
+                time.sleep(0.7)
+                pyautogui.hotkey("ctrl", "s")
+                time.sleep(1.5)
+                xb, rcb = read_blend_x(blend)
+                dxb_now = round(xb - x0, 4) if (xb is not None and x0 is not None) else None
+                back_attempts.append({"attempt": batt, "x_after_back": xb, "dx_back": dxb_now})
+                if dxb_now is not None and abs(dxb_now) <= 0.01:
+                    break
             rec["x_after_back"] = xb
             rec["dx_back"] = round(xb - x0, 4) if (xb is not None and x0 is not None) else None
             rec["sha_after_back"] = sha(blend)[:16]
             rec["keys_back"] = ["g", "x", "-", "1", "enter"]
+            rec["back_attempts"] = back_attempts
         rec["render"] = render_stats(win["rect"])
     except Exception as e:
         rec["error"] = repr(e)
