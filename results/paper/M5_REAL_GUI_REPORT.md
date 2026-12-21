@@ -179,3 +179,4 @@
 | 2026-12-21 | v1.60 | §6.1 M5-V2 追加 M411 Blender 3D 像素任务 v1 采集 collected-ok 30/30（30 tasks seed16、32 步/32 张 392×248 唯一 PNG、dx 全部精确 == dose、labels 0、reset/品红/选中 30/30、无残留、QGIS canonical；1 次采集/0 训练） |
 | 2026-12-21 | v1.61 | §6.1 M5-V2 追加 M412 Blender 像素策略 v1 离线训练 learnable（298 训练对/68 留出对/6 截图；x MAE 0.0013 单位、dose exact 1.0、near_target_exact 1.0、no_op 1.0/1.0；GPU 39.94s 计 0.7 分钟；0 采集） |
 | 2026-12-21 | v1.62 | §6.1 M5-V2 追加 M413 Blender 策略 v1 live 像素-only 评测 strong 10/10（seed17，12 步、err 全 0.0；品红 10/10；选中 10/10；无残留；QGIS canonical）；三非地图类别 live 合计 70/70；0 训练/0 采集 |
+| 2026-12-21 | v1.63 | §6.1 M5-V2 追加 M414 Blender 策略 v1 live 复现 strong 10/10（seed18，11 步、err 全 0.0；品红 10/10；选中 10/10；无残留；QGIS canonical）；Blender 两次独立 live 20/20；三非地图类别 live 合计 80/80；0 训练/0 采集 |
