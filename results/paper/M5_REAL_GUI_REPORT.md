@@ -213,3 +213,4 @@
 | 2026-12-22 | v1.89 | §6.1 M5-V2 追加 M444 四类别 AdamW wd 0.1 多 seed 复现 444-ok（seed1/2 8 次训练 GPU 534.84s=8.91 分钟；GIMP near 0.9014±0.0/exact 0.9384±0.003、Blender 0.0006±0.0002、Inkscape 2.7907±0.3668、Scribus 0.1922±0.0119；GIMP/Blender 优于 Adam，Scribus 略逊；0 采集） |
 | 2026-12-22 | v1.90 | §6.1 M5-V2 追加 M445 四类别目标组成消融 445-ok（near-only vs old-only，8 次训练 GPU 270.12s=4.50 分钟；old-only 4/4 优于 near-only，两者均逊于 expanded；old 偏移是 dose 精度主要驱动；0 采集） |
 | 2026-12-22 | v1.91 | §6.1 M5-V2 追加 M446 四类别密集偏移扩展 446-ok（expanded vs dense，8 次训练 GPU 797.03s=13.28 分钟；dense 4/4 优于 expanded，Inkscape x MAE 2.0927 最佳、GIMP 0.1911/0.9363/0.9014；dense 训练约 2× 时间；0 采集） |
+| 2026-12-22 | v1.92 | §6.1 M5-V2 追加 M447 四类别 dense+AdamW wd 0.1 vs dense+Adam 447-ok（8 次训练 GPU 1059.95s=17.67 分钟；dense+wd01 GIMP 0.1254/1.0/1.0 完美、Scribus 0.1110/1.0/1.0、Inkscape 2.0318、Blender 0.0003；两收益可叠加；0 采集） |
