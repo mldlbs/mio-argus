@@ -200,3 +200,4 @@
 | 2026-12-21 | v1.77 | §6.1 M5-V2 追加 M428 第五非地图类别候选 KiCad 10 pcbnew 链路探针 probe-ok（headless pcbnew Python .kicad_pcb；红 pad area 2,941；选择菜单选 footprint + M 移动 +80px + Ctrl+S → footprint at 60→81mm Δ+21mm；无残留；QGIS canonical 精确核验）；0 训练/0 采集 |
 | 2026-12-21 | v1.78 | §6.1 M5-V2 追加 M429 KiCad 10 pcbnew 任务族标定 calib-ok（Δpx 20/40/80 → footprint dx +5.0/+10.5/+21.0mm ≈0.2625 mm/px；选择校验回 60.0mm；红 pad 过滤 + Esc/Home；无残留；QGIS canonical 精确核验；0 训练/0 采集；尚未建数据/策略/live） |
 | 2026-12-21 | v1.79 | M430 收口：新增 M5-17 行（KiCad 10 第五候选 probe-ok + calib-ok，Δpx 20/40/80 → dx +5.0/+10.5/+21.0mm ≈0.2625 mm/px，选择校验回 60.0mm；明确连续像素移动非离散键、尚未建数据/策略/live、不宣称第五类别 live）；0 训练/0 采集 |
+| 2026-12-21 | v1.80 | §6.1 M5-V2 追加 M433 可选第六候选 FreeCAD 26.3 链路探针 partial/blocker（headless .FCStd 生成成功、GUI 渲染 std 40.21/2337 色、首启对话框 Esc 关闭；点击中心+Right×5+Ctrl+S 与拖拽 +60px+Ctrl+S 均未改变 Document.xml Placement Px 0→0；无残留；QGIS canonical 精确；0 训练/0 采集） |
