@@ -1,18 +1,18 @@
 {
- "version": 659,
- "updated": "2026-12-21T21:40:08",
- "last_run": "2026-12-21T21:40:08",
+ "version": 660,
+ "updated": "2026-12-21T22:09:57",
+ "last_run": "2026-12-21T22:09:57",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M436-readonly-health-check-maintenance",
-  "what": "Write M436 prereg + run read-only health check/maintenance (0 train/0 collect; no GUI/network): QGIS bridge ping/canvas verify canonical scale 318059.1985124024 + extent canonical; check no leftover Inkscape/Scribus/Blender/GIMP/pcbnew/FreeCAD/KiCad processes; check git status/unpushed; save M436_RESULTS.md; 0 train/0 collect",
+  "id": "M437-readonly-health-check-maintenance",
+  "what": "Write M437 prereg + run read-only health check/maintenance (0 train/0 collect; no GUI/network): QGIS bridge ping/canvas verify canonical scale+extent; no leftover app processes; git status/unpushed; save M437_RESULTS.md; 0 train/0 collect",
   "moves": "M5-V maintenance: periodic read-only environment health check",
   "expected_delta": "QGIS canonical yes/no, leftover process list, git status/unpushed; MD; 0 train/0 collect",
   "stop_rule": "one read-only check <=5min, 0 train/0 collect; only read state and write results/state; no GUI/network/data changes; no Florence",
-  "why": "M5-V line complete and verified (M431) with canonical health checks (M432/M435); maintain read-only health monitoring",
+  "why": "M5-V line complete and verified; maintain read-only health monitoring",
   "cost": "<=5min read-only, 0 train, 0 collect; today train 3.1/600, collect 4 cap null"
  },
  "attempts": [
@@ -3305,6 +3305,11 @@
    "date": "2026-12-21",
    "action": "M435 read-only M5-V health check (QGIS canonical, leftover processes, git sync)",
    "result": "health-ok: QGIS canonical exact scale+extent; no leftover app processes; unpushed 0; git status 90 pre-existing unrelated dirty lines; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-21",
+   "action": "M436 read-only M5-V health check (QGIS canonical, leftover processes, git sync)",
+   "result": "health-ok: QGIS canonical exact; no leftover app processes; unpushed 0; 90 pre-existing unrelated dirty lines; 0 train/0 collect"
   }
  ],
  "blockers": [
@@ -4007,7 +4012,8 @@
   "m432_readonly_health_check_ok": "M432 read-only M5-V health check HEALTH-OK (0 train/0 collect; no GUI/network/changes): QGIS bridge ping ok (3.44.15-Solothurn pid 23908), canvas ok rect [300,123,1956,1241], scale 318059.1985124024, extent canonical exact [115.12303460969052, 39.40101687960277, 117.80195459767994, 41.09967699481202]; leftover app processes (Inkscape/Scribus/Blender/GIMP/pcbnew/FreeCAD/KiCad) 0; unpushed 0; git status --short 90 lines all pre-existing unrelated dirty files (not modified/committed). Saved m432 JSON + M432_RESULTS.md. Next M433: optional sixth candidate FreeCAD 26.3 link probe (blocking-instrument; 0 train/0 collect): headless freecadcmd Python generate minimal .FCStd (Part Box at x=start; verifier unzip .FCStd Document.xml read Placement Base x); GUI open, handle first-run modals, window render, pixel detect object, simple pixel/keyboard action, external Document.xml delta; probe-ok = render + pixel detect + action changes Document.xml + no leftover + QGIS canonical exact; record blocker if pixel move infeasible.",
   "m433_freecad_sixth_candidate_probe_partial_blocker": "M433 optional sixth candidate FreeCAD 26.3 link probe PARTIAL/BLOCKER (0 train/0 collect; ~25s): freecadcmd Python generated m433_probe.FCStd (Part::Box ProbeBox 10x10x10 Base 0,0,0; zip Document.xml + ProbeBox.Shape.brp; Placement Px=0.0). GUI freecad.exe opened; main window 'FreeCAD 26.3.0' Qt6113 rect [372,196,1816,1039]; first-run dialog 'FreeCAD' dismissed by Esc; focus fg_ok true; render mean 227.63 std 40.21 2337 colors. Actions: click 3D view center + Right x5 + Ctrl+S -> Document.xml Px 0.0->0.0; drag +60px + Ctrl+S -> Px 0.0->0.0; sha unchanged 1199354ea84aace3. cleanup remaining=[]; no FreeCAD leftover; QGIS minimized/restored True bridge win maximize+set_extent canonical verified scale 318059.20 extent exact. Verdict partial: FreeCAD 3D view has no simple arrow/drag object move link; record blocker, do not force sixth category. Saved M433_RESULTS.md + m433 JSON + probe shot. Docs GOAL_MILESTONES v1.52, M5_REAL_GUI_REPORT v1.80. Next M434: M5-V FreeCAD sixth candidate blocker/boundary consolidation (blocking-instrument docs/state; 0 train/0 collect): add M5-18 row to report + v1.81; GOAL v1.53; state M5_V_main detail/attention; check_status_numbers; no GUI/network.",
   "m434_freecad_sixth_candidate_blocker_consolidation_ok": "M434 M5-V FreeCAD sixth candidate blocker/boundary consolidation (blocking-instrument docs/state; 0 train/0 collect): M5_REAL_GUI_REPORT added M5-18 row (FreeCAD 26.3 probe partial/blocker: headless .FCStd generated, GUI render std 40.21/2337 colors, first-run dialog Esc; click center+Right x5+Ctrl+S and drag +60px+Ctrl+S did not change Document.xml Placement Px 0->0, sha unchanged; no simple pixel move link; no dataset/policy/live; not claimed sixth category); changelog v1.81; GOAL_MILESTONES v1.53; state M5_V_main detail/attention updated; check_status_numbers OK. Next M435: read-only health check/maintenance (QGIS canonical, leftover processes, git sync; 0 train/0 collect).",
-  "m435_readonly_health_check_ok": "M435 read-only M5-V health check HEALTH-OK (0 train/0 collect; no GUI/network/changes): QGIS bridge ping ok (3.44.15-Solothurn pid 23908), canvas ok rect [300,123,1956,1241], scale 318059.1985124024, extent canonical exact; leftover app processes (Inkscape/Scribus/Blender/GIMP/pcbnew/FreeCAD/KiCad) 0; unpushed 0; git status --short 90 lines all pre-existing unrelated dirty files. Saved m435 JSON + M435_RESULTS.md. Next M436: read-only health check/maintenance."
+  "m435_readonly_health_check_ok": "M435 read-only M5-V health check HEALTH-OK (0 train/0 collect; no GUI/network/changes): QGIS bridge ping ok (3.44.15-Solothurn pid 23908), canvas ok rect [300,123,1956,1241], scale 318059.1985124024, extent canonical exact; leftover app processes (Inkscape/Scribus/Blender/GIMP/pcbnew/FreeCAD/KiCad) 0; unpushed 0; git status --short 90 lines all pre-existing unrelated dirty files. Saved m435 JSON + M435_RESULTS.md. Next M436: read-only health check/maintenance.",
+  "m436_readonly_health_check_ok": "M436 read-only M5-V health check HEALTH-OK (0 train/0 collect; no GUI/network/changes): QGIS bridge ping ok pid 23908, canvas rect [300,123,1956,1241], scale 318059.1985124024, extent canonical exact; leftover app processes 0; unpushed 0; git status --short 90 lines all pre-existing unrelated dirty files. Saved m436 JSON + M436_RESULTS.md. Next M437: read-only health check/maintenance."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
