@@ -1,0 +1,587 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M426 cross-category zero-shot generalization probe: four 127k pixel policies evaluated on 8 real 392x248 PNGs from each category manifest; x MAE native/normalized, dose exact/hit+-1 vs within-category baseline; offline inference only; 0 train/0 collect",
+  "seconds": 0.4,
+  "device": "cuda",
+  "n_per_category": 8
+ },
+ "categories": [
+  {
+   "name": "inkscape_v7_m396",
+   "step": 2.0,
+   "max_keys": 15,
+   "x_range": 200.0,
+   "unit": "svg_units",
+   "ckpt": "artifacts/computer_use/m5v/sprint2_inkscape_fullscreen_v5/policy_single_head_v7_m396.pt",
+   "manifest": "artifacts/computer_use/m5v/sprint2_inkscape_fullscreen_v5/manifest.json"
+  },
+  {
+   "name": "scribus_v1_m405",
+   "step": 1.0,
+   "max_keys": 15,
+   "x_range": 204.0,
+   "unit": "pt",
+   "ckpt": "artifacts/computer_use/m5v/sprint3_scribus_v1/policy_scribus_v1_m405.pt",
+   "manifest": "artifacts/computer_use/m5v/sprint3_scribus_v1/manifest.json"
+  },
+  {
+   "name": "blender_v1_m412",
+   "step": 1.0,
+   "max_keys": 8,
+   "x_range": 16.0,
+   "unit": "units",
+   "ckpt": "artifacts/computer_use/m5v/sprint3_blender_v1/policy_blender_v1_m412.pt",
+   "manifest": "artifacts/computer_use/m5v/sprint3_blender_v1/manifest.json"
+  },
+  {
+   "name": "gimp_v1_m421",
+   "step": 1.0,
+   "max_keys": 15,
+   "x_range": 204.0,
+   "unit": "px",
+   "ckpt": "artifacts/computer_use/m5v/sprint3_gimp_v1/policy_gimp_v1_m421.pt",
+   "manifest": "artifacts/computer_use/m5v/sprint3_gimp_v1/manifest.json"
+  }
+ ],
+ "matrix": {
+  "inkscape_v7_m396": {
+   "inkscape_v7_m396": {
+    "n": 8,
+    "target_unit": "svg_units",
+    "x_mae_native_units": 0.0124,
+    "x_mae_normalized_by_range": 0.0001,
+    "dose_exact": 1.0,
+    "dose_hit1": 1.0,
+    "pred_x_head": [
+     126.988,
+     157.007,
+     187.007,
+     142.003
+    ],
+    "x_before_head": [
+     127.0,
+     157.0,
+     187.0,
+     142.0
+    ],
+    "target_x_head": [
+     191.0,
+     191.0,
+     191.0,
+     118.0
+    ]
+   },
+   "scribus_v1_m405": {
+    "n": 8,
+    "target_unit": "pt",
+    "x_mae_native_units": 75.8989,
+    "x_mae_normalized_by_range": 0.3721,
+    "dose_exact": 0.375,
+    "dose_hit1": 0.5,
+    "pred_x_head": [
+     65.291,
+     58.153,
+     57.72,
+     62.294
+    ],
+    "x_before_head": [
+     145.0,
+     60.0,
+     45.0,
+     119.0
+    ],
+    "target_x_head": [
+     159.0,
+     42.0,
+     42.0,
+     139.0
+    ]
+   },
+   "blender_v1_m412": {
+    "n": 8,
+    "target_unit": "units",
+    "x_mae_native_units": 64.9432,
+    "x_mae_normalized_by_range": 4.0589,
+    "dose_exact": 0.0,
+    "dose_hit1": 0.0,
+    "pred_x_head": [
+     65.998,
+     64.358,
+     64.357,
+     66.163
+    ],
+    "x_before_head": [
+     1.0,
+     4.0,
+     4.0,
+     -2.0
+    ],
+    "target_x_head": [
+     3.0,
+     -2.0,
+     -1.0,
+     4.0
+    ]
+   },
+   "gimp_v1_m421": {
+    "n": 8,
+    "target_unit": "px",
+    "x_mae_native_units": 28.7234,
+    "x_mae_normalized_by_range": 0.1408,
+    "dose_exact": 0.125,
+    "dose_hit1": 0.125,
+    "pred_x_head": [
+     63.37,
+     66.159,
+     64.914,
+     61.796
+    ],
+    "x_before_head": [
+     62.0,
+     107.0,
+     92.0,
+     30.0
+    ],
+    "target_x_head": [
+     48.0,
+     83.0,
+     83.0,
+     48.0
+    ]
+   }
+  },
+  "scribus_v1_m405": {
+   "inkscape_v7_m396": {
+    "n": 8,
+    "target_unit": "svg_units",
+    "x_mae_native_units": 272.7402,
+    "x_mae_normalized_by_range": 1.3637,
+    "dose_exact": 0.25,
+    "dose_hit1": 0.25,
+    "pred_x_head": [
+     424.165,
+     333.659,
+     241.605,
+     376.308
+    ],
+    "x_before_head": [
+     127.0,
+     157.0,
+     187.0,
+     142.0
+    ],
+    "target_x_head": [
+     191.0,
+     191.0,
+     191.0,
+     118.0
+    ]
+   },
+   "scribus_v1_m405": {
+    "n": 8,
+    "target_unit": "pt",
+    "x_mae_native_units": 0.0407,
+    "x_mae_normalized_by_range": 0.0002,
+    "dose_exact": 1.0,
+    "dose_hit1": 1.0,
+    "pred_x_head": [
+     144.964,
+     59.997,
+     44.955,
+     118.975
+    ],
+    "x_before_head": [
+     145.0,
+     60.0,
+     45.0,
+     119.0
+    ],
+    "target_x_head": [
+     159.0,
+     42.0,
+     42.0,
+     139.0
+    ]
+   },
+   "blender_v1_m412": {
+    "n": 8,
+    "target_unit": "units",
+    "x_mae_native_units": 112.3086,
+    "x_mae_normalized_by_range": 7.0193,
+    "dose_exact": 0.0,
+    "dose_hit1": 0.0,
+    "pred_x_head": [
+     114.753,
+     103.067,
+     103.078,
+     123.026
+    ],
+    "x_before_head": [
+     1.0,
+     4.0,
+     4.0,
+     -2.0
+    ],
+    "target_x_head": [
+     3.0,
+     -2.0,
+     -1.0,
+     4.0
+    ]
+   },
+   "gimp_v1_m421": {
+    "n": 8,
+    "target_unit": "px",
+    "x_mae_native_units": 43.2001,
+    "x_mae_normalized_by_range": 0.2118,
+    "dose_exact": 0.125,
+    "dose_hit1": 0.25,
+    "pred_x_head": [
+     118.857,
+     114.909,
+     116.248,
+     119.607
+    ],
+    "x_before_head": [
+     62.0,
+     107.0,
+     92.0,
+     30.0
+    ],
+    "target_x_head": [
+     48.0,
+     83.0,
+     83.0,
+     48.0
+    ]
+   }
+  },
+  "blender_v1_m412": {
+   "inkscape_v7_m396": {
+    "n": 8,
+    "target_unit": "svg_units",
+    "x_mae_native_units": 131.7058,
+    "x_mae_normalized_by_range": 0.6585,
+    "dose_exact": 0.0,
+    "dose_hit1": 0.0,
+    "pred_x_head": [
+     -8.873,
+     -8.851,
+     -8.662,
+     -8.145
+    ],
+    "x_before_head": [
+     127.0,
+     157.0,
+     187.0,
+     142.0
+    ],
+    "target_x_head": [
+     191.0,
+     191.0,
+     191.0,
+     118.0
+    ]
+   },
+   "scribus_v1_m405": {
+    "n": 8,
+    "target_unit": "pt",
+    "x_mae_native_units": 151.4531,
+    "x_mae_normalized_by_range": 0.7424,
+    "dose_exact": 0.0,
+    "dose_hit1": 0.0,
+    "pred_x_head": [
+     -14.708,
+     -14.323,
+     -14.106,
+     -14.646
+    ],
+    "x_before_head": [
+     145.0,
+     60.0,
+     45.0,
+     119.0
+    ],
+    "target_x_head": [
+     159.0,
+     42.0,
+     42.0,
+     139.0
+    ]
+   },
+   "blender_v1_m412": {
+    "n": 8,
+    "target_unit": "units",
+    "x_mae_native_units": 0.0011,
+    "x_mae_normalized_by_range": 0.0001,
+    "dose_exact": 1.0,
+    "dose_hit1": 1.0,
+    "pred_x_head": [
+     1.0,
+     4.002,
+     4.001,
+     -2.0
+    ],
+    "x_before_head": [
+     1.0,
+     4.0,
+     4.0,
+     -2.0
+    ],
+    "target_x_head": [
+     3.0,
+     -2.0,
+     -1.0,
+     4.0
+    ]
+   },
+   "gimp_v1_m421": {
+    "n": 8,
+    "target_unit": "px",
+    "x_mae_native_units": 70.578,
+    "x_mae_normalized_by_range": 0.346,
+    "dose_exact": 0.0,
+    "dose_hit1": 0.0,
+    "pred_x_head": [
+     4.917,
+     5.02,
+     5.002,
+     4.759
+    ],
+    "x_before_head": [
+     62.0,
+     107.0,
+     92.0,
+     30.0
+    ],
+    "target_x_head": [
+     48.0,
+     83.0,
+     83.0,
+     48.0
+    ]
+   }
+  },
+  "gimp_v1_m421": {
+   "inkscape_v7_m396": {
+    "n": 8,
+    "target_unit": "svg_units",
+    "x_mae_native_units": 53.0482,
+    "x_mae_normalized_by_range": 0.2652,
+    "dose_exact": 0.375,
+    "dose_hit1": 0.375,
+    "pred_x_head": [
+     95.22,
+     182.957,
+     300.914,
+     136.83
+    ],
+    "x_before_head": [
+     127.0,
+     157.0,
+     187.0,
+     142.0
+    ],
+    "target_x_head": [
+     191.0,
+     191.0,
+     191.0,
+     118.0
+    ]
+   },
+   "scribus_v1_m405": {
+    "n": 8,
+    "target_unit": "pt",
+    "x_mae_native_units": 64.7815,
+    "x_mae_normalized_by_range": 0.3176,
+    "dose_exact": 0.5,
+    "dose_hit1": 0.625,
+    "pred_x_head": [
+     99.218,
+     106.761,
+     110.367,
+     100.2
+    ],
+    "x_before_head": [
+     145.0,
+     60.0,
+     45.0,
+     119.0
+    ],
+    "target_x_head": [
+     159.0,
+     42.0,
+     42.0,
+     139.0
+    ]
+   },
+   "blender_v1_m412": {
+    "n": 8,
+    "target_unit": "units",
+    "x_mae_native_units": 62.2374,
+    "x_mae_normalized_by_range": 3.8898,
+    "dose_exact": 0.0,
+    "dose_hit1": 0.0,
+    "pred_x_head": [
+     50.347,
+     74.53,
+     74.529,
+     56.963
+    ],
+    "x_before_head": [
+     1.0,
+     4.0,
+     4.0,
+     -2.0
+    ],
+    "target_x_head": [
+     3.0,
+     -2.0,
+     -1.0,
+     4.0
+    ]
+   },
+   "gimp_v1_m421": {
+    "n": 8,
+    "target_unit": "px",
+    "x_mae_native_units": 0.0139,
+    "x_mae_normalized_by_range": 0.0001,
+    "dose_exact": 1.0,
+    "dose_hit1": 1.0,
+    "pred_x_head": [
+     62.02,
+     106.985,
+     91.995,
+     29.998
+    ],
+    "x_before_head": [
+     62.0,
+     107.0,
+     92.0,
+     30.0
+    ],
+    "target_x_head": [
+     48.0,
+     83.0,
+     83.0,
+     48.0
+    ]
+   }
+  }
+ },
+ "within_category": {
+  "inkscape_v7_m396": {
+   "n": 8,
+   "target_unit": "svg_units",
+   "x_mae_native_units": 0.0124,
+   "x_mae_normalized_by_range": 0.0001,
+   "dose_exact": 1.0,
+   "dose_hit1": 1.0,
+   "pred_x_head": [
+    126.988,
+    157.007,
+    187.007,
+    142.003
+   ],
+   "x_before_head": [
+    127.0,
+    157.0,
+    187.0,
+    142.0
+   ],
+   "target_x_head": [
+    191.0,
+    191.0,
+    191.0,
+    118.0
+   ]
+  },
+  "scribus_v1_m405": {
+   "n": 8,
+   "target_unit": "pt",
+   "x_mae_native_units": 0.0407,
+   "x_mae_normalized_by_range": 0.0002,
+   "dose_exact": 1.0,
+   "dose_hit1": 1.0,
+   "pred_x_head": [
+    144.964,
+    59.997,
+    44.955,
+    118.975
+   ],
+   "x_before_head": [
+    145.0,
+    60.0,
+    45.0,
+    119.0
+   ],
+   "target_x_head": [
+    159.0,
+    42.0,
+    42.0,
+    139.0
+   ]
+  },
+  "blender_v1_m412": {
+   "n": 8,
+   "target_unit": "units",
+   "x_mae_native_units": 0.0011,
+   "x_mae_normalized_by_range": 0.0001,
+   "dose_exact": 1.0,
+   "dose_hit1": 1.0,
+   "pred_x_head": [
+    1.0,
+    4.002,
+    4.001,
+    -2.0
+   ],
+   "x_before_head": [
+    1.0,
+    4.0,
+    4.0,
+    -2.0
+   ],
+   "target_x_head": [
+    3.0,
+    -2.0,
+    -1.0,
+    4.0
+   ]
+  },
+  "gimp_v1_m421": {
+   "n": 8,
+   "target_unit": "px",
+   "x_mae_native_units": 0.0139,
+   "x_mae_normalized_by_range": 0.0001,
+   "dose_exact": 1.0,
+   "dose_hit1": 1.0,
+   "pred_x_head": [
+    62.02,
+    106.985,
+    91.995,
+    29.998
+   ],
+   "x_before_head": [
+    62.0,
+    107.0,
+    92.0,
+    30.0
+   ],
+   "target_x_head": [
+    48.0,
+    83.0,
+    83.0,
+    48.0
+   ]
+  }
+ },
+ "summary": {
+  "within_mean_normalized_mae": 0.0001,
+  "cross_mean_normalized_mae": 1.6155,
+  "within_mean_dose_exact": 1.0,
+  "cross_mean_dose_exact": 0.1458,
+  "conclusion": "compare cross vs within normalized MAE and dose exact (category-specialized if cross degrades strongly)"
+ },
+ "verdict": "measurement-ok"
+}

@@ -193,3 +193,4 @@
 | 2026-12-21 | v1.72 | §6.1 M5-V2 追加 M423 GIMP 策略 v1 live 复现 strong 10/10（seed22，15 步、err 0–1；红域 10/10；选中 10/10；无残留；QGIS canonical）；GIMP 两次独立 live 20/20；四非地图类别 live 合计 110/110（145 步）；0 训练/0 采集 |
 | 2026-12-21 | v1.73 | §6.1 M5-V2 追加 M424 GIMP 策略 v1 near-target/小偏移 live strong 10/10（seed23，距离 1–5；5×0 步容差内 + 5×1 步精确；err 0–1；红域 10/10；选中 10/10；无残留；QGIS canonical）；GIMP 三次独立 live 30/30；四非地图类别 live 合计 120/120（150 步）；0 训练/0 采集 |
 | 2026-12-21 | v1.74 | M425 整合收口：M5-16 更新为四非地图类别 live 120/120（150 步，含 GIMP 30/30 与 M416 成本说明）；§4 边界第 10 条更新为四类别（容差/GIMP near 0 步/成本仅三类别测量/GIMP 2/10 弱截图）；状态 M5_V_main 更新为 achieved_four_non_map_categories_live_120_of_120_pixel_policies；0 训练/0 采集 |
+| 2026-12-21 | v1.75 | §6.1 M5-V2 追加 M426 跨类别零样本泛化探针 measurement-ok（within 归一化 x MAE 0.0001/dose exact 1.0 vs cross 1.6155/0.1458；策略类别专用、无零样本跨类别迁移；0 训练/0 采集） |
