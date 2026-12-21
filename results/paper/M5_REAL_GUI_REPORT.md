@@ -190,3 +190,4 @@
 | 2026-12-21 | v1.69 | §6.1 M5-V2 追加 M420 GIMP 3 像素任务 v1 采集 collected-ok 30/30（30 tasks seed20、46 步/46 张 392×248 唯一 PNG、dx 全部精确 == dose、final err 全 0.0、labels 0、reset/红域/选中 30/30、无残留、QGIS canonical；1 次采集/0 训练） |
 | 2026-12-21 | v1.70 | §6.1 M5-V2 追加 M421 GIMP 像素策略 v1 离线训练 learnable（551 训练对/157 留出对/10 截图；x MAE 0.3002 px、dose exact 0.879、near_target_exact 0.8028、no_op 1.0/0.8；8/10 截图全对、2/10 弱；GPU 73.37s 计 1.2 分钟；0 采集） |
 | 2026-12-21 | v1.71 | §6.1 M5-V2 追加 M422 GIMP 策略 v1 live 像素-only 评测 strong 10/10（seed21，17 步、err 0–1；红域 10/10；选中 10/10；无残留；QGIS canonical）；四非地图类别 live 合计 100/100；0 训练/0 采集 |
+| 2026-12-21 | v1.72 | §6.1 M5-V2 追加 M423 GIMP 策略 v1 live 复现 strong 10/10（seed22，15 步、err 0–1；红域 10/10；选中 10/10；无残留；QGIS canonical）；GIMP 两次独立 live 20/20；四非地图类别 live 合计 110/110（145 步）；0 训练/0 采集 |
