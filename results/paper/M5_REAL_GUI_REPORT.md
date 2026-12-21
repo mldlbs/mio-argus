@@ -177,3 +177,4 @@
 | 2026-12-21 | v1.58 | §6.1 M5-V2 追加 M409 第三非地图类别候选 Blender 3D 链路探针 probe-ok（draw.io 未安装转 Blender 5.3；品红 ProbeCube 检测 area 8,888；点击中心+G X 5 Enter+Ctrl+S → headless location.x 0→5.0；无残留；QGIS canonical）；0 训练/0 采集 |
 | 2026-12-21 | v1.59 | §6.1 M5-V2 追加 M410 Blender 3D 任务族标定 calib-ok（d∈{1,3,6,10} 全部精确 dx=+1/+3/+6/+10；d=1 选中校验 G X -1 Enter 回 0.0；品红 area 8,888；无残留；QGIS canonical；0 训练/0 采集） |
 | 2026-12-21 | v1.60 | §6.1 M5-V2 追加 M411 Blender 3D 像素任务 v1 采集 collected-ok 30/30（30 tasks seed16、32 步/32 张 392×248 唯一 PNG、dx 全部精确 == dose、labels 0、reset/品红/选中 30/30、无残留、QGIS canonical；1 次采集/0 训练） |
+| 2026-12-21 | v1.61 | §6.1 M5-V2 追加 M412 Blender 像素策略 v1 离线训练 learnable（298 训练对/68 留出对/6 截图；x MAE 0.0013 单位、dose exact 1.0、near_target_exact 1.0、no_op 1.0/1.0；GPU 39.94s 计 0.7 分钟；0 采集） |
