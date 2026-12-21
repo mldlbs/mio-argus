@@ -203,3 +203,4 @@
 | 2026-12-21 | v1.79 | M430 收口：新增 M5-17 行（KiCad 10 第五候选 probe-ok + calib-ok，Δpx 20/40/80 → dx +5.0/+10.5/+21.0mm ≈0.2625 mm/px，选择校验回 60.0mm；明确连续像素移动非离散键、尚未建数据/策略/live、不宣称第五类别 live）；0 训练/0 采集 |
 | 2026-12-21 | v1.80 | §6.1 M5-V2 追加 M433 可选第六候选 FreeCAD 26.3 链路探针 partial/blocker（headless .FCStd 生成成功、GUI 渲染 std 40.21/2337 色、首启对话框 Esc 关闭；点击中心+Right×5+Ctrl+S 与拖拽 +60px+Ctrl+S 均未改变 Document.xml Placement Px 0→0；无残留；QGIS canonical 精确；0 训练/0 采集） |
 | 2026-12-21 | v1.81 | M434 收口：新增 M5-18 行（FreeCAD 26.3 第六候选探针 partial/blocker：headless .FCStd + GUI 渲染 std 40.21/2337 色，但点击/方向键/拖拽均未改变 Document.xml Placement Px 0→0；无简单像素移动链路；未建数据/策略/live、不宣称第六类别）；0 训练/0 采集 |
+| 2026-12-21 | v1.82 | §6.1 M5-V2 追加 M437 四类别批量训练消融 437-ok（single vs dual × Inkscape/Scribus/Blender/GIMP，8 次训练 GPU 631.51s=10.53 分钟；single 3/4 占优，GIMP dual near 0.8873/no_op 0.9 vs single 0.8451/0.8 但 single x MAE 0.2292/hit1 1.0 更好；0 采集） |
