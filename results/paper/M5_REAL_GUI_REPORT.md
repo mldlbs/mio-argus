@@ -207,3 +207,4 @@
 | 2026-12-21 | v1.83 | §6.1 M5-V2 追加 M438 四类别 single-head 多 seed 复现 438-ok（seed1/2 8 次训练 GPU 534.43s=8.91 分钟；Scribus 0.180±0.004 pt exact 0.998±0.003 near 1.0；Blender 0.0008±0.0002 exact 1.0；GIMP 0.2235±0.0289 exact 0.909±0.023 near 0.850±0.040；Inkscape 2.946±0.550 exact 0.700±0.089 near 0.625±0.102；0 采集） |
 | 2026-12-22 | v1.84 | §6.1 M5-V2 追加 M439 四类别目标扩展消融 439-ok（expanded orig+old+near vs orig-only，8 次训练 GPU 287.20s=4.79 分钟；expanded 4/4 类别全面占优：x MAE 2.4856 vs 4.273 / 0.1606 vs 0.9012 / 0.0012 vs 0.172 / 0.1534 vs 1.2137；near 全面更高；0 采集） |
 | 2026-12-22 | v1.85 | §6.1 M5-V2 追加 M440 四类别轮数消融 440-ok（200 vs 800 epochs，8 次训练 GPU 668.98s=11.15 分钟；400 基线对 Scribus/GIMP 最优，Inkscape 200 epochs 2.3788/0.7132 最优且 42s，Blender 200 已 exact/near 1.0；0 采集） |
+| 2026-12-22 | v1.86 | §6.1 M5-V2 追加 M441 四类别学习率消融 441-ok（lr 1e-4 vs 1e-3，8 次训练 GPU 534.87s=8.91 分钟；1e-4 普遍更差，3e-4 对 Inkscape/Scribus 最优，1e-3 在 GIMP exact/near/no_op 提升且 Blender x MAE 0.0；0 采集） |
