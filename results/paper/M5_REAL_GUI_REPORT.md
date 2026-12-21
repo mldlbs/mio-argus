@@ -196,3 +196,4 @@
 | 2026-12-21 | v1.74 | M425 整合收口：M5-16 更新为四非地图类别 live 120/120（150 步，含 GIMP 30/30 与 M416 成本说明）；§4 边界第 10 条更新为四类别（容差/GIMP near 0 步/成本仅三类别测量/GIMP 2/10 弱截图）；状态 M5_V_main 更新为 achieved_four_non_map_categories_live_120_of_120_pixel_policies；0 训练/0 采集 |
 | 2026-12-21 | v1.75 | §6.1 M5-V2 追加 M426 跨类别零样本泛化探针 measurement-ok（within 归一化 x MAE 0.0001/dose exact 1.0 vs cross 1.6155/0.1458；策略类别专用、无零样本跨类别迁移；0 训练/0 采集） |
 | 2026-12-21 | v1.76 | M427 收口：§4 新增第 11 条 M5-V 跨类别边界（M426 4×4 矩阵 within 0.0001/1.0 vs cross 1.6155/0.1458；类别专用、无零样本跨类别迁移；within 训练截图 caveat）；0 训练/0 采集 |
+| 2026-12-21 | v1.77 | §6.1 M5-V2 追加 M428 第五非地图类别候选 KiCad 10 pcbnew 链路探针 probe-ok（headless pcbnew Python .kicad_pcb；红 pad area 2,941；选择菜单选 footprint + M 移动 +80px + Ctrl+S → footprint at 60→81mm Δ+21mm；无残留；QGIS canonical 精确核验）；0 训练/0 采集 |
