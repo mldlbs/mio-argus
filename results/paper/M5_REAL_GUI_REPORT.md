@@ -215,3 +215,4 @@
 | 2026-12-22 | v1.91 | §6.1 M5-V2 追加 M446 四类别密集偏移扩展 446-ok（expanded vs dense，8 次训练 GPU 797.03s=13.28 分钟；dense 4/4 优于 expanded，Inkscape x MAE 2.0927 最佳、GIMP 0.1911/0.9363/0.9014；dense 训练约 2× 时间；0 采集） |
 | 2026-12-22 | v1.92 | §6.1 M5-V2 追加 M447 四类别 dense+AdamW wd 0.1 vs dense+Adam 447-ok（8 次训练 GPU 1059.95s=17.67 分钟；dense+wd01 GIMP 0.1254/1.0/1.0 完美、Scribus 0.1110/1.0/1.0、Inkscape 2.0318、Blender 0.0003；两收益可叠加；0 采集） |
 | 2026-12-22 | v1.93 | §6.1 M5-V2 追加 M448 四类别 dense+AdamW wd 0.1 多 seed 448-ok（seed1/2 8 次训练 GPU 1060.05s=17.67 分钟；Inkscape 2.328±0.409、Scribus 0.142±0.031 exact/near 1.0、Blender 0.0005±0.0002、GIMP 0.201±0.057 near 0.934±0.047；综合最佳配方；0 采集） |
+| 2026-12-22 | v1.94 | §6.1 M5-V2 追加 M449 四类别 dense+wd01 lr 消融 449-ok（lr 1e-3 vs 3e-4，8 次训练 GPU 1059.48s=17.66 分钟；3e-4 最优 Inkscape 1.9956/Scribus 0.1098，1e-3 最优 GIMP 0.1172/1.0/1.0 完美；0 采集） |
