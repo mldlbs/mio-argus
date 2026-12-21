@@ -197,3 +197,4 @@
 | 2026-12-21 | v1.75 | §6.1 M5-V2 追加 M426 跨类别零样本泛化探针 measurement-ok（within 归一化 x MAE 0.0001/dose exact 1.0 vs cross 1.6155/0.1458；策略类别专用、无零样本跨类别迁移；0 训练/0 采集） |
 | 2026-12-21 | v1.76 | M427 收口：§4 新增第 11 条 M5-V 跨类别边界（M426 4×4 矩阵 within 0.0001/1.0 vs cross 1.6155/0.1458；类别专用、无零样本跨类别迁移；within 训练截图 caveat）；0 训练/0 采集 |
 | 2026-12-21 | v1.77 | §6.1 M5-V2 追加 M428 第五非地图类别候选 KiCad 10 pcbnew 链路探针 probe-ok（headless pcbnew Python .kicad_pcb；红 pad area 2,941；选择菜单选 footprint + M 移动 +80px + Ctrl+S → footprint at 60→81mm Δ+21mm；无残留；QGIS canonical 精确核验）；0 训练/0 采集 |
+| 2026-12-21 | v1.78 | §6.1 M5-V2 追加 M429 KiCad 10 pcbnew 任务族标定 calib-ok（Δpx 20/40/80 → footprint dx +5.0/+10.5/+21.0mm ≈0.2625 mm/px；选择校验回 60.0mm；红 pad 过滤 + Esc/Home；无残留；QGIS canonical 精确核验；0 训练/0 采集；尚未建数据/策略/live） |
