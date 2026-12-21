@@ -188,3 +188,4 @@
 | 2026-12-21 | v1.67 | §6.1 M5-V2 追加 M418 第四非地图类别候选 GIMP 3 光栅编辑链路探针 probe-ok（headless GIMP Python 生成 XCF；红域 area 21,004；像素点击 Move 工具图标 (32,103)+拖拽+60px+Ctrl+S → offsets x 60→115 Δ+55；无残留；QGIS canonical 精确核验）；0 训练/0 采集 |
 | 2026-12-21 | v1.68 | §6.1 M5-V2 追加 M419 GIMP 3 任务族标定 calib-ok（d∈{1,3,6,10} 全部精确 dx=+1/+3/+6/+10 px；d=1 选中校验 Left×1 回 60.0；红域 21,004；无残留；QGIS canonical 精确核验；0 训练/0 采集） |
 | 2026-12-21 | v1.69 | §6.1 M5-V2 追加 M420 GIMP 3 像素任务 v1 采集 collected-ok 30/30（30 tasks seed20、46 步/46 张 392×248 唯一 PNG、dx 全部精确 == dose、final err 全 0.0、labels 0、reset/红域/选中 30/30、无残留、QGIS canonical；1 次采集/0 训练） |
+| 2026-12-21 | v1.70 | §6.1 M5-V2 追加 M421 GIMP 像素策略 v1 离线训练 learnable（551 训练对/157 留出对/10 截图；x MAE 0.3002 px、dose exact 0.879、near_target_exact 0.8028、no_op 1.0/0.8；8/10 截图全对、2/10 弱；GPU 73.37s 计 1.2 分钟；0 采集） |
