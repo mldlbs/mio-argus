@@ -1,7 +1,7 @@
 {
- "version": 663,
- "updated": "2026-12-21T23:49:14",
- "last_run": "2026-12-21T23:49:14",
+ "version": 664,
+ "updated": "2026-12-22T00:10:10",
+ "last_run": "2026-12-22T00:10:10",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
@@ -3325,6 +3325,11 @@
    "date": "2026-12-21",
    "action": "M438 four-category single-head multi-seed replication (seeds 1,2; 8 training runs)",
    "result": "438-ok: GPU 534.43s=8.91 train min; Scribus 0.180+-0.004 pt exact 0.998+-0.003 near 1.0; Blender 0.0008+-0.0002 exact 1.0; GIMP 0.2235+-0.0289 exact 0.909+-0.023 near 0.850+-0.040; Inkscape 2.946+-0.550 exact 0.700+-0.089 near 0.625+-0.102; 0 collect"
+  },
+  {
+   "date": "2026-12-22",
+   "action": "Prepare M439 target-expansion ablation prereg + script (new day budget reset); anti-jitter <20min no training run",
+   "result": "prereg+script compiled; dry expanded vs origonly pair counts; 0 train/0 collect"
   }
  ],
  "blockers": [
@@ -3362,12 +3367,12 @@
   }
  ],
  "budget": {
-  "date": "2026-12-21",
-  "train_runs_today": 19,
-  "train_minutes_today": 22.5,
+  "date": "2026-12-22",
+  "train_runs_today": 0,
+  "train_minutes_today": 0,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
-  "collect_sessions_today": 4,
+  "collect_sessions_today": 0,
   "collect_cap": null,
   "collect_cap_note": "unlimited per user approval 2026-12-20 (docs/AUTONOMY.md v1.8)"
  },
@@ -4031,7 +4036,8 @@
   "m436_readonly_health_check_ok": "M436 read-only M5-V health check HEALTH-OK (0 train/0 collect; no GUI/network/changes): QGIS bridge ping ok pid 23908, canvas rect [300,123,1956,1241], scale 318059.1985124024, extent canonical exact; leftover app processes 0; unpushed 0; git status --short 90 lines all pre-existing unrelated dirty files. Saved m436 JSON + M436_RESULTS.md. Next M437: read-only health check/maintenance.",
   "m437_four_category_ablation_437_ok": "M437 batch training ablation sprint 437-OK (0 collection; 8 training runs; total GPU 631.51s = 10.53 train min; wall 637.8s): single-head PixelPolicyInkscapeXOnly 127,009 params loss 1000*MSE vs dual-head PixelPolicyInkscapeV2 129,024 params loss 1000*MSE+CE, across Inkscape v7/Scribus v1/Blender v1/GIMP v1 fixed task%5==0 holdouts, seed0 lr3e-4 cosine 400 epochs batch32 clip5 GPU. Results single vs dual: Inkscape x_mae 2.4712 vs 2.4717, exact 0.7054 both, near 0.625 both -> single (edge); Scribus x_mae 0.1832 vs 0.3279, exact 1.0 vs 0.8182, near 1.0 vs 0.7 -> single; Blender x_mae 0.001 vs 0.0073, exact 1.0 both, near 1.0 both -> single; GIMP x_mae 0.2292 vs 0.4045, exact 0.9108 vs 0.9172, hit1 1.0 vs 0.9363, near 0.8451 vs 0.8873, no_op 1.0/0.8 vs 0.9/0.9 -> dual by rule (near>=single) though single x MAE/hit1 better. Single preferred in 3/4 categories; retraining single differs slightly from earlier M405/M412/M421 numbers (CUDA nondeterminism/retrain). 8 checkpoints under artifacts/computer_use/m5v/sprint_m437_ablation/ + results/computer_use/m437_four_category_ablation.json + M437_RESULTS.md; today train 13.6/600, runs 11, collect 4 cap null. Docs GOAL_MILESTONES v1.54, M5_REAL_GUI_REPORT v1.82. Next M438: four-category single-head multi-seed replication seeds 1 and 2 (8 training runs, ~10-12 min GPU; same data/recipe; report seed0/1/2 mean+-std x MAE/dose exact/hit1/near/no_op; save checkpoints + m438 JSON + MD; 0 collect).",
   "m438_multi_seed_prereg_script_ready_wait_antijitter": "M438 four-category single-head multi-seed replication (seeds 1,2; 8 training runs) prereg (results/paper/M438_PREREG.md) + script (experiments/computer_use/m438_multi_seed_single.py) prepared/compiled; dry build_samples matches M437 pairs (Inkscape 637/129, Scribus 537/154, Blender 298/68, GIMP 551/157); seeds 1/2 x 4 categories, PixelPolicyInkscapeXOnly 127,009 params loss 1000*MSE(x/x_norm) lr3e-4 cosine 400 epochs batch32 clip5 GPU; seed0 from M437 reused; not executed this cycle due to anti-jitter last_run<20min; run next cycle. 0 train/0 collect this cycle; next_action remains M438.",
-  "m438_multi_seed_single_438_ok": "M438 four-category single-head multi-seed replication 438-OK (0 collection; 8 training runs seeds 1,2; GPU 534.43s = 8.91 train min; wall 538.3s): same M437 data/pairs/fixed holdouts; PixelPolicyInkscapeXOnly 127,009 params loss 1000*MSE(x/x_norm) seed1/2 lr3e-4 cosine 400 epochs batch32 clip5 GPU; seed0 from M437 reused. Results mean+-std across seeds 0/1/2: Inkscape x_mae 2.946+-0.550, dose_exact 0.700+-0.089, hit1 0.736+-0.099, near 0.625+-0.102, no_op 0.762/0.625; Scribus x_mae 0.180+-0.004, exact 0.998+-0.003, hit1 1.0, near 1.0, no_op 1.0/1.0; Blender x_mae 0.0008+-0.0002, exact 1.0, hit1 1.0, near 1.0, no_op 1.0/1.0; GIMP x_mae 0.2235+-0.0289, exact 0.909+-0.023, hit1 1.0, near 0.850+-0.040, no_op 1.0/0.833+-0.047. Scribus/Blender very stable, GIMP stable, Inkscape largest variance. 8 checkpoints under sprint_m437_ablation/{cat}_single_s{seed}_m438.pt + m438 JSON + M438_RESULTS.md; today train 22.5/600, runs 19, collect 4 cap null. Docs GOAL_MILESTONES v1.55, M5_REAL_GUI_REPORT v1.83. Next M439: four-category target-expansion ablation (expanded orig+old+near vs orig-only; single-head seed0; 8 training runs ~9 min; 0 collect)."
+  "m438_multi_seed_single_438_ok": "M438 four-category single-head multi-seed replication 438-OK (0 collection; 8 training runs seeds 1,2; GPU 534.43s = 8.91 train min; wall 538.3s): same M437 data/pairs/fixed holdouts; PixelPolicyInkscapeXOnly 127,009 params loss 1000*MSE(x/x_norm) seed1/2 lr3e-4 cosine 400 epochs batch32 clip5 GPU; seed0 from M437 reused. Results mean+-std across seeds 0/1/2: Inkscape x_mae 2.946+-0.550, dose_exact 0.700+-0.089, hit1 0.736+-0.099, near 0.625+-0.102, no_op 0.762/0.625; Scribus x_mae 0.180+-0.004, exact 0.998+-0.003, hit1 1.0, near 1.0, no_op 1.0/1.0; Blender x_mae 0.0008+-0.0002, exact 1.0, hit1 1.0, near 1.0, no_op 1.0/1.0; GIMP x_mae 0.2235+-0.0289, exact 0.909+-0.023, hit1 1.0, near 0.850+-0.040, no_op 1.0/0.833+-0.047. Scribus/Blender very stable, GIMP stable, Inkscape largest variance. 8 checkpoints under sprint_m437_ablation/{cat}_single_s{seed}_m438.pt + m438 JSON + M438_RESULTS.md; today train 22.5/600, runs 19, collect 4 cap null. Docs GOAL_MILESTONES v1.55, M5_REAL_GUI_REPORT v1.83. Next M439: four-category target-expansion ablation (expanded orig+old+near vs orig-only; single-head seed0; 8 training runs ~9 min; 0 collect).",
+  "m439_target_expansion_prereg_script_ready_wait_antijitter": "M439 four-category target-expansion ablation (expanded orig+old+near vs origonly task original target) prereg (results/paper/M439_PREREG.md) + script (experiments/computer_use/m439_target_expansion_ablation.py) prepared/compiled; dry pairs: expanded train 637/537/298/551 vs origonly 37/34/26/36, val same expanded 129/154/68/157; 8 training runs single-head 127,009 params seed0 lr3e-4 cosine 400 epochs batch32 clip5 GPU; not executed this cycle due to anti-jitter last_run<20min; run next cycle. New day budget reset (2026-12-22 train 0/collect 0 cap null). 0 train/0 collect this cycle; next_action remains M439."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
