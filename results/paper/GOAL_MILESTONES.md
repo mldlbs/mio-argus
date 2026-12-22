@@ -181,3 +181,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-22 | v1.90 | **旋转策略 v1（部分 learnable）**：M473 473-ok（训练完成；127,009 参数；345/80 对；x MAE 15.64°、exact 0.5125、hit±1 0.8375、near 0.6333、no_op 0.5/0.5；GPU 44.9s；疑因立方体 90° 对称不可观测；0 采集） |
 | 2026-12-22 | v1.91 | **旋转策略 live（partial）**：M474 旋转策略 v1 live 10 任务 474-ok（actual partial 7/10，半键=严格 7/10、18 步、restored_ok、QGIS 恢复；失败 1 零动作/1 8 步未收敛/1 错向 15°；0 训练/0 采集） |
 | 2026-12-23 | v1.92 | **第三任务类型收口**：M475 报告 §6.2.7（M471–M474 旋转：probe/collect/train 部分可学/live 7/10 partial；边界：立方体 90° 对称不可观测假设、小数据、15° 网格；平移模板完全可学 vs 旋转部分；只读文档；0 训练/0 采集） |
+| 2026-12-23 | v1.93 | **健康检查**：M476 只读健康检查 **health-ok**（QGIS canonical ok、无残留应用进程、unpushed 0、新日预算一致、证据 64/64；0 训练/0 采集） |
