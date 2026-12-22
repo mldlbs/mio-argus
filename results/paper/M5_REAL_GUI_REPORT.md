@@ -218,3 +218,4 @@
 | 2026-12-22 | v1.94 | §6.1 M5-V2 追加 M449 四类别 dense+wd01 lr 消融 449-ok（lr 1e-3 vs 3e-4，8 次训练 GPU 1059.48s=17.66 分钟；3e-4 最优 Inkscape 1.9956/Scribus 0.1098，1e-3 最优 GIMP 0.1172/1.0/1.0 完美；0 采集） |
 | 2026-12-22 | v1.95 | §6.1 M5-V2 追加 M450 四类别各自最佳配方多 seed 450-ok（seed1/2 8 次训练 GPU 1060.23s=17.67 分钟；GIMP lr1e-3 0.1163±0.0363 exact 0.981 near 0.967；Scribus/Blender 全 exact/near 1.0；Inkscape 2.689±0.565；0 采集） |
 | 2026-12-22 | v1.96 | §6.1 M5-V2 追加 M451 四类别最佳配方 batch 消融 451-ok（batch 64 vs 32，8 次训练 GPU 1013.01s=16.88 分钟；batch 32 最优 Inkscape 1.9165/Blender 0.0004；batch 64 更快且 Scribus 0.0931、GIMP exact/near 1.0；0 采集） |
+| 2026-12-22 | v1.97 | §6.1 M5-V2 追加 M452 四类别最佳配方轮数消融 452-ok（200 vs 800 epochs，8 次训练 GPU 1326.06s=22.10 分钟；Scribus 200 最佳 0.0982、Blender 200 已 1.0、Inkscape/GIMP 400 最佳；800 无稳定收益；0 采集） |

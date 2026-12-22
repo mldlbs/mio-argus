@@ -157,3 +157,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-22 | v1.66 | **dense+wd01 lr 消融**：M449 四类别 lr 1e-3 vs 3e-4 **449-ok**（8 次训练 GPU 1059.48s=17.66 分钟；3e-4 最优 Inkscape 1.9956 最低、Scribus 0.1098/1.0/1.0；1e-3 最优 GIMP 0.1172/1.0/1.0 完美；Blender 均 exact/near 1.0；0 采集） |
 | 2026-12-22 | v1.67 | **最佳配方多 seed**：M450 四类别每类别最佳 dense+wd0.1+lr 多 seed **450-ok**（seed1/2 8 次训练 GPU 1060.23s=17.67 分钟；GIMP lr1e-3 0.1163±0.0363 exact 0.981 near 0.967 最佳；Scribus 0.156±0.033 全 1.0；Blender 0.0007±0.0002 全 1.0；Inkscape 2.689±0.565 高方差；0 采集） |
 | 2026-12-22 | v1.68 | **最佳配方 batch 消融**：M451 四类别 batch 64 vs 32 **451-ok**（8 次训练 GPU 1013.01s=16.88 分钟；batch 32 最优 Inkscape 1.9165 最低/Blender 0.0004；batch 64 更快且 Scribus 0.0931 最低、GIMP exact/near 1.0；0 采集） |
+| 2026-12-22 | v1.69 | **最佳配方轮数消融**：M452 四类别 200 vs 800 epochs（400 基线）**452-ok**（8 次训练 GPU 1326.06s=22.10 分钟；Scribus 200 最佳 0.0982、Blender 200 已 1.0、Inkscape 400 最佳 1.9165、GIMP 400 最佳 0.1260；800 无稳定收益；0 采集） |
