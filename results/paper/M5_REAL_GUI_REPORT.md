@@ -306,3 +306,4 @@
 | 2026-12-22 | v2.14 | M469 多模板结果收口：新增 §6.2.6（M463 probe-ok → M464 collected-ok 30/30 → M465 z 策略离线 0.0004/exact 1.0 → M466 z live 10/10 strong → M467 x+z 联合单策略离线 x 0.0018/z 0.0061 exact/near/no_op 1.0 → M468 联合策略 live 20/20 strong；边界：同应用 Blender、两模板、每模板 10 任务、小样本、非跨应用；只读文档；0 训练/0 采集） |
 | 2026-12-22 | v2.15 | §6.2 追加 M470 只读健康检查 partial（QGIS canonical ok、无残留应用进程、预算一致、M454–M469 证据 47/47；仅 unpushed=1 待重试；0 训练/0 采集）；下一步 M471 Blender 旋转/缩放第三任务类型探针 |
 | 2026-12-22 | v2.16 | §6.2 追加 M471 Blender 非平移变换（旋转）第三任务类型探针 471-probe-ok（R Z 30° rotation_euler.z 0→0.5236→0，无残留、QGIS 恢复；墙钟 28.5s；0 训练/0 采集）；下一步 M472 旋转数据集采集 |
+| 2026-12-22 | v2.17 | §6.2 追加 M472 Blender 旋转（第三任务类型）数据集 v1 collected-ok（attempt1 初始角度缺失 fail→修复 attempt2 成功：30/30 任务、30 步/30 唯一 PNG、deg 全精确、QGIS canonical；1 次采集/0 训练，墙钟 955.8s）；下一步 M473 旋转策略 v1 训练 |

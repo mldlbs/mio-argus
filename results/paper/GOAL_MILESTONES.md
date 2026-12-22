@@ -177,3 +177,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-22 | v1.86 | **多模板收口**：M469 报告 §6.2.6（M463–M468：z 第二任务模板 probe/collect/train/live 10/10 + x+z 联合单策略离线 exact/near 1.0、live 20/20 strong；边界：同应用 Blender、两模板、小样本；只读文档；0 训练/0 采集） |
 | 2026-12-22 | v1.87 | **健康检查**：M470 只读检查 partial（QGIS canonical ok、无残留应用进程、预算一致、证据 47/47；仅 unpushed=1 push 间歇失败；0 训练/0 采集） |
 | 2026-12-22 | v1.88 | **第三任务类型探针**：M471 Blender 旋转（非平移变换）**471-probe-ok**（R Z 30° → rotation_euler.z 0→0.5236 → R Z −30° → 0.0；无残留、QGIS 恢复；墙钟 28.5s；0 训练/0 采集） |
+| 2026-12-22 | v1.89 | **第三任务类型数据集**：M472 Blender 旋转数据集 v1 **collected-ok**（attempt2 修复初始角度；30/30 任务、30 步/30 唯一 PNG、deg 全精确、QGIS canonical；1 次采集/0 训练，墙钟 955.8s） |
