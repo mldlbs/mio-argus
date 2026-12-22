@@ -127,6 +127,56 @@
 - **可逆状态控制（M244–M246/M287/M289/M291/M293/M295/M297/M299/M301/M303/M305/M307/M309/M311/M313/M315/M317）**：fresh QGIS pid10408/base_pool238/dd0 上 3 checkable actions ×2 复测 6/6 strong（M287）；两步顺序序列 6/6（M289）、3× 重复 18/18 strong（M291）；事件轮询版 M295 6/6、M297 3× 重复 18/18 strong（trial_seconds 中位 3.85s、step_wait 61.11ms）；Temporal Controller 组合 M299 6/6、M301 3× 重复 12/12 strong（trial_seconds 3.92s）；三动作固定 M293 fail 4/6 → 事件轮询 M303 6/6 → M305 3× 重复 12/12 strong（trial_seconds 5.66s、step_wait 62.26ms）；M307 Temporal 三动作 4/4 strong（trial_seconds 5.17s）→ M309 3× 重复 12/12 strong（72/72 步、restored 12/12、trial_seconds 中位 5.16s、step_wait 58.45ms、final symdiff 全 0）；M311 只读诊断 Temporal 关闭像素残差 animation-timing（+0.05/0.2s ≈0.17 → +0.5s 起 0.0015–0.0051，checked/sym 2/2 恢复）；M313 0.7s settle partial（final pd 0.0058/0.2831/0.0016/0.1696，2/4 >0.05）→ M315 2.0s settle 仍 partial（0.0538/0.1582/0.0081/0.0004，2/4 >0.05）→ settle 延长路线 stopped/blocker（连续 2 partial，§5），像素严格恢复主张放弃，checked-state 恢复 4/4 保留；**M317 只读定位诊断：dispersed（mean_abs 0.0529、1693 px >10、1691 >25、bbox 705×1347、质心 (1301,700)、动作控件矩形内 0%、restored/symdiff 0）——残差在画布/面板区域而非动作控件，具体来源未定位**；下一步候选 M319 Notepad 跨应用 M257 进程内对话框+Esc 复测（3 trials，验证 cross-app 稳定性；0 训练/0 采集待 M318 后）；不重训 Florence。
 - **跨应用/状态验证稳健性**：M248 Notepad 单菜单 6/6、M250 顺序 6 菜单 6/6、M251 新建标签页 3/3 strong 已完成；M253 关闭选项卡恢复 0/3 fail（会话标签累积 4→7，已停该配置）；M257 文件→页面设置主窗内嵌对话框→Esc 恢复 3/3 strong（仅打开/取消、无状态改变）→ **M319 新进程复测 3/3 strong（UIA +36、Esc 1、UIA 0/0、pd_restore 0.0011–0.0029、cleanup 3/3、trial_seconds 中位 8.04s）**；**M321 编辑→转到 对话框 3 trials partial：3/3 出现（UIA +12、pd2≈23.65），Esc ≤2 次 0/3 恢复，安全 `取消` 按钮 3/3 恢复（UIA 0/0、pd 0.0001–0.0014），cleanup 3/3 → Esc 恢复不普适、取消兜底有效**；不再重复 Notepad close-tab 配置；不再重训 Florence。
 
+## 6.2 M5-V 训练冲刺与纠偏验证综合（M437–M460，2026-12-22；含证据范围与诚实边界）
+
+> 口径：以下均为离线固定折/独立折结果 + live 校验 + 模型前向成本；**实际策略参数量为 127,009（~10⁵），不是 10⁸**；任务族为单一“水平 x 移动到目标”模板，不主张广泛桌面任务。
+
+### 6.2.1 训练冲刺规模（2026-12-22）
+- M437–M452：16 个消融实验 × 8 次训练 = **128 次训练**（single vs dual、多 seed、orig-only/expanded/near-only/old-only/dense、epochs 200/400/800、lr 1e-4/3e-4/1e-3、batch 16/32/64、AdamW wd 0/0.01/0.1、最佳配方多 seed/batch/epochs）；M459 独立折 4 次；当日合计 **116 次训练、187.9 GPU 分钟、0 采集**；`sprint_m437_ablation/` 检查点 132 个（128 冲刺 + 4 独立折）。
+- 汇总：`results/computer_use/m453_training_sprint_summary.json`、`M453_RESULTS.md`。
+
+### 6.2.2 推荐配方与折间范围（单一折0 极值不单独引用）
+| 类别 | 推荐配方（seed0，400 ep，bs32，dense+AdamW wd0.1） | 折0（task%5==0）x MAE | 折2（task%5==2，独立折重训）x MAE | 报告用折间范围 | 其他 best 检查点备注 |
+|---|---|---:|---:|---|---|
+| Inkscape v7 | dense + wd0.1 + lr 3e-4 + bs32 | 1.9165（exact 0.6977, near 0.625） | 0.5337（exact 0.8862, near 0.8571） | **0.53–1.92**（多 seed 均值 2.33–2.69，方差大） | M451 bs32 1.9165；M449 lr3e-4 1.9956 |
+| Scribus v1 | dense + wd0.1 + lr 3e-4（bs64 最佳 0.0931；bs32 0.1117） | 0.1117（exact 1.0, near 1.0；bs64 0.0931） | 0.3043（exact 0.7939, near 0.6769） | **0.09–0.30** | 多 seed 0.142±0.031（折0） |
+| Blender v1 | dense + wd0.1 + lr 3e-4 | 0.0004（exact/near 1.0；M447 0.0003） | 0.0005（exact/near 1.0） | **0.0003–0.0005** | 跨折最稳；多 seed 0.0005±0.0002 |
+| GIMP v1 | dense + wd0.1 + lr 1e-3 | 0.1260（exact 0.9427, near 0.9014；M450 seed2 0.0714 完美） | 0.2409（exact 0.8726, near 0.7887） | **0.07–0.24** | 多 seed 0.1163±0.0363（折0） |
+
+- 结论：推荐配方跨折不崩（4/4 可用，hit±1 基本 1.0），但 **折0 对 Scribus/GIMP 偏乐观**（折2 更差），Inkscape 折0 反而偏难（折2 更好）；报告一律给折间范围，不以折0 极值作卖点。
+- 独立折证据：`results/computer_use/m459_independent_fold_validation.json`、`M459_RESULTS.md`。
+
+### 6.2.3 Best 检查点 live 验证（4 类别 × 10 任务 = 40/40 strong，0 训练/0 采集）
+| 类别 | 实验 | 检查点 | live 结果 | 步数 | 备注 |
+|---|---|---|---|---:|---|
+| GIMP v1 | M454 | gimp_v1_dense_wd01_bestlr_s2_m450.pt | **10/10 strong** | 17 | 0 误差；restored_ok；QGIS 恢复 |
+| Scribus v1 | M455 | scribus_v1_dense_wd01_bestlr_bs64_m451.pt | **10/10 strong** | 14 | 0 误差；restored_ok |
+| Blender v1 | M457（重试） | blender_v1_dense_wd01_m447.pt | **10/10 strong** | 12 | M456 首次 fail（9/10，task2 选区点击交互失败）→ 修复选区（Esc/重检/hover/0.6s/≤5 次）后 10/10；0 误差 |
+| Inkscape v7 | M458 | inkscape_v7_dense_wd01_bestlr_bs32_m451.pt | **10/10 strong** | 18 | 5×0 误差 + 5×2.0（TOL=2.0 内） |
+
+- 合计 **40/40 strong、61 步**；旧 v1 检查点既有 120/120 strong（150 步，M397–M424）。M456 的 fail 如实记录为选区交互问题，不粉饰；M457 为第 1 次重试。
+- 证据：`m454_gimp_best_live_eval.json`、`m455_scribus_best_live_eval.json`、`m456_blender_best_live_eval.json`、`m457_blender_best_live_retry.json`、`m458_inkscape_best_live_eval.json` 及各自 `M45x_RESULTS.md`。
+
+### 6.2.4 最终推荐检查点本地推理成本（M460，模型前向 only，blocking-instrument）
+| 类别（检查点） | GPU batch1 median / p95 ms | CPU batch1 median ms | batch8/sample GPU ms | vs 8B slow-arm 19,089ms（GPU / CPU） |
+|---|---|---:|---:|---|
+| Inkscape（M451 bs32） | 0.3794 / 0.7810 | 0.8415 | 0.1024 | 50,314× / 22,684× |
+| Scribus（M451 bs64） | 0.4715 / 0.6308 | 0.8498 | 0.1024 | 40,486× / 22,463× |
+| Blender（M447） | 0.4853 / 0.9675 | 1.1016 | 0.1037 | 39,334× / 17,328× |
+| GIMP（M450 s2） | 0.4636 / 0.5368 | 0.8725 | 0.0990 | 41,176× / 21,879× |
+
+- 参数比 127,009 vs 8e9 = **1/62,988**；与 M416 旧检查点同量级（GPU 0.39–0.49ms）；**仅模型前向**（不含截图/键盘/验证/应用开销），不宣称端到端 1/100。
+- 证据：`results/computer_use/m460_final_inference_cost.json`、`M460_RESULTS.md`。
+
+### 6.2.5 本次明确边界（必须随证据一起引用）
+1. **任务族单一**：四类别均为单一对象水平 x 移动模板；不主张广泛“可判定桌面任务”；任务类型多样性仍弱。
+2. **折间/seed 方差**：Inkscape x MAE 折间 0.53–1.92、多 seed 均值 2.33–2.69；CUDA 重训非确定性可见（GIMP 同 seed0 0.1254 vs 0.1791）；不引用单 seed 完美值（如 GIMP 0.0714/1.0/1.0）作为可复现保证。
+3. **参数口径**：实际策略 **127,009 参数（~10⁵）**，不是“10⁸ 参数”；相对 8B 参数比 1/62,988，勿混用 10⁸ 措辞。
+4. **成本口径**：M460 为模型前向 only；不含系统/应用交互开销，不宣称端到端 1/100 或实时性。
+5. **跨类别零样本**：仍不成立（M426 边界第 11 条）；KiCad（M5-17）/FreeCAD（M5-18）仍为候选/阻塞；QGIS 跨 extent 泛化仍冻结。
+6. **live 样本**：best 检查点 live 为每类别 1×10 任务（seed4252/17/13/21），非 3×10；旧 v1 检查点为 3×10×4=120 任务 strong。
+7. **纠偏事实**：M437–M452 离线超参消融已在固定折0 上进行多轮搜索，后续通过 M459 独立折验证暴露乐观偏差并改用折间范围；不再增加离线超参消融。
+
 ## 7. 变更记录
 
 | 日期 | 版本 | 变更 |
@@ -227,3 +277,4 @@
 | 2026-12-22 | v2.03 | §6.1 M5-V2 追加 M458 Inkscape 最佳配方检查点 live 10 任务 458-ok（10/10 strong、18 步、0–2.0 误差、restored_ok；四类别 best 检查点 live 均 10/10：GIMP M454、Scribus M455、Blender M457、Inkscape M458；0 训练/0 采集） |
 | 2026-12-22 | v2.04 | §6.1 M5-V2 追加 M459 最佳配方独立折验证 459-ok（折2 task%5==2 重训 4 次 GPU 527.81s=8.80 分钟；Blender 稳定、Inkscape 折2 更好，Scribus/GIMP 折2 更差→单一折0 偏乐观，改用折间范围 Inkscape 0.53–1.92/Scribus 0.11–0.30/Blender 0.0004–0.0005/GIMP 0.13–0.24；0 采集） |
 | 2026-12-22 | v2.05 | §6.1 M5-V2 追加 M460 最终推荐检查点成本复测 measurement-ok（4 类别含 GIMP；GPU batch1 0.379–0.485ms、CPU 0.842–1.102ms；vs 8B 39,334–50,314× GPU、17,328–22,684× CPU；参数 127,009 = 1/62,988 of 8B；模型前向 only；0 训练/0 采集） |
+| 2026-12-22 | v2.06 | M461 纠偏后最终综合：新增 §6.2（M437–M460 训练冲刺 116 次/187.9 GPU 分钟；折间范围 Inkscape 0.53–1.92、Scribus 0.09–0.30、Blender 0.0003–0.0005、GIMP 0.07–0.24；best 检查点 live 40/40 strong 61 步；M460 成本 GPU 0.38–0.49ms/CPU 0.84–1.10ms、参数 127,009=1/62,988；边界：单一任务模板/Inkscape 方差/10⁵ 非 10⁸/前向 only/折0 选择偏差；0 训练/0 采集） |
