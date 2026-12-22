@@ -173,3 +173,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-22 | v1.82 | **第二任务模板策略**：M465 Blender z 轴策略 v1 **465-ok**（127,009 参数；训练对 307/留出 64；x MAE 0.0004、dose exact 1.0、hit1 1.0、near 1.0、no_op 1.0/1.0；GPU 40.1s=0.7 分钟；0 采集） |
 | 2026-12-22 | v1.83 | **第二任务模板 live**：M466 Blender z 轴策略 v1 live 10 任务 **466-ok**（10/10 strong、11 步、0 误差、restored_ok、QGIS 恢复；probe→collect→train→live 闭环；0 训练/0 采集） |
 | 2026-12-22 | v1.84 | **多模板联合单策略**：M467 Blender x+z 联合单策略 **467-ok**（127,009 参数；676 训练对；x 留出 0.0018、z 留出 0.0061，exact/hit1/near/no_op 全 1.0；GPU 88.1s=1.47 分钟；0 采集） |
+| 2026-12-22 | v1.85 | **联合策略 live 20/20**：M468 同一 127,009 参数 x+z 联合策略 live **468-ok**（x 10/10 12 步 + z 10/10 10 步，0 误差，restored_ok、QGIS 恢复；墙钟 653.7s；0 训练/0 采集） |
