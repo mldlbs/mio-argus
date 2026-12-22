@@ -1,0 +1,59 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M467 Blender x+z joint multi-template single-policy probe: one 127,009-param PixelPolicyInkscapeXOnly trained on merged dense train pairs from M411 x template and M464 z template; evaluated separately on each holdout task%5==0 expanded pairs; AdamW wd0.1 lr3e-4 cosine 400 epochs batch32 clip5 GPU seed0; 1 training run, 0 collection",
+  "seconds": 89.8,
+  "device": "cuda",
+  "x_train_pairs": 369,
+  "z_train_pairs": 307,
+  "merged_train_pairs": 676,
+  "x_val_pairs": 68,
+  "z_val_pairs": 64,
+  "epochs": 400,
+  "lr": 0.0003,
+  "weight_decay": 0.1,
+  "batch": 32,
+  "seed": 0
+ },
+ "x_holdout": {
+  "n_pairs": 68,
+  "x_mae": 0.0018,
+  "dose_exact": 1.0,
+  "dose_hit1": 1.0,
+  "near_target_n": 30,
+  "near_target_exact": 1.0,
+  "zero_true": 6,
+  "zero_pred": 6,
+  "no_op_precision": 1.0,
+  "no_op_recall": 1.0,
+  "params": 127009,
+  "train_seconds": 88.09
+ },
+ "z_holdout": {
+  "n_pairs": 64,
+  "x_mae": 0.0061,
+  "dose_exact": 1.0,
+  "dose_hit1": 1.0,
+  "near_target_n": 30,
+  "near_target_exact": 1.0,
+  "zero_true": 6,
+  "zero_pred": 6,
+  "no_op_precision": 1.0,
+  "no_op_recall": 1.0,
+  "params": 127009,
+  "train_seconds": 88.09
+ },
+ "separate_refs": {
+  "x_m447": {
+   "x_mae": 0.0003,
+   "dose_exact": 1.0,
+   "near_target_exact": 1.0
+  },
+  "z_m465": {
+   "x_mae": 0.0004,
+   "dose_exact": 1.0,
+   "near_target_exact": 1.0
+  }
+ },
+ "verdict": "467-ok"
+}
