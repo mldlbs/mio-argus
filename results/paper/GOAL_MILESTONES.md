@@ -160,3 +160,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-22 | v1.69 | **最佳配方轮数消融**：M452 四类别 200 vs 800 epochs（400 基线）**452-ok**（8 次训练 GPU 1326.06s=22.10 分钟；Scribus 200 最佳 0.0982、Blender 200 已 1.0、Inkscape 400 最佳 1.9165、GIMP 400 最佳 0.1260；800 无稳定收益；0 采集） |
 | 2026-12-22 | v1.70 | **训练冲刺收口**：M453 M437–M452 只读汇总与验证 **453-ok**（16 实验 × 8 训练 = 128 次训练；检查点 128/128 清点一致 + 4 推荐检查点存在；每类别推荐配方/检查点；0 训练/0 采集） |
 | 2026-12-22 | v1.71 | **GIMP 最佳检查点 live**：M454 GIMP dense+wd01+lr1e-3 seed2 检查点 live 10 任务 **454-ok**（10/10 strong、17 步、0 误差、restored_ok、QGIS 规范恢复；0 训练/0 采集） |
+| 2026-12-22 | v1.72 | **Scribus 最佳检查点 live**：M455 Scribus dense+wd01 bs64 检查点 live 10 任务 **455-ok**（10/10 strong、14 步、0 误差、restored_ok、QGIS 规范恢复；0 训练/0 采集） |
