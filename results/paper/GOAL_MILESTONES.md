@@ -175,3 +175,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-22 | v1.84 | **多模板联合单策略**：M467 Blender x+z 联合单策略 **467-ok**（127,009 参数；676 训练对；x 留出 0.0018、z 留出 0.0061，exact/hit1/near/no_op 全 1.0；GPU 88.1s=1.47 分钟；0 采集） |
 | 2026-12-22 | v1.85 | **联合策略 live 20/20**：M468 同一 127,009 参数 x+z 联合策略 live **468-ok**（x 10/10 12 步 + z 10/10 10 步，0 误差，restored_ok、QGIS 恢复；墙钟 653.7s；0 训练/0 采集） |
 | 2026-12-22 | v1.86 | **多模板收口**：M469 报告 §6.2.6（M463–M468：z 第二任务模板 probe/collect/train/live 10/10 + x+z 联合单策略离线 exact/near 1.0、live 20/20 strong；边界：同应用 Blender、两模板、小样本；只读文档；0 训练/0 采集） |
+| 2026-12-22 | v1.87 | **健康检查**：M470 只读检查 partial（QGIS canonical ok、无残留应用进程、预算一致、证据 47/47；仅 unpushed=1 push 间歇失败；0 训练/0 采集） |
