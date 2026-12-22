@@ -216,3 +216,4 @@
 | 2026-12-22 | v1.92 | §6.1 M5-V2 追加 M447 四类别 dense+AdamW wd 0.1 vs dense+Adam 447-ok（8 次训练 GPU 1059.95s=17.67 分钟；dense+wd01 GIMP 0.1254/1.0/1.0 完美、Scribus 0.1110/1.0/1.0、Inkscape 2.0318、Blender 0.0003；两收益可叠加；0 采集） |
 | 2026-12-22 | v1.93 | §6.1 M5-V2 追加 M448 四类别 dense+AdamW wd 0.1 多 seed 448-ok（seed1/2 8 次训练 GPU 1060.05s=17.67 分钟；Inkscape 2.328±0.409、Scribus 0.142±0.031 exact/near 1.0、Blender 0.0005±0.0002、GIMP 0.201±0.057 near 0.934±0.047；综合最佳配方；0 采集） |
 | 2026-12-22 | v1.94 | §6.1 M5-V2 追加 M449 四类别 dense+wd01 lr 消融 449-ok（lr 1e-3 vs 3e-4，8 次训练 GPU 1059.48s=17.66 分钟；3e-4 最优 Inkscape 1.9956/Scribus 0.1098，1e-3 最优 GIMP 0.1172/1.0/1.0 完美；0 采集） |
+| 2026-12-22 | v1.95 | §6.1 M5-V2 追加 M450 四类别各自最佳配方多 seed 450-ok（seed1/2 8 次训练 GPU 1060.23s=17.67 分钟；GIMP lr1e-3 0.1163±0.0363 exact 0.981 near 0.967；Scribus/Blender 全 exact/near 1.0；Inkscape 2.689±0.565；0 采集） |

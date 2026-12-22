@@ -1,0 +1,443 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M450 four-category per-category best-recipe multi-seed replication (seeds 1 and 2; 8 training runs) on same M446 dense pairs/fixed task%5==0 holdouts/expanded evaluation; PixelPolicyInkscapeXOnly 127,009 params loss 1000*MSE(x/x_norm) dense + AdamW wd0.1 + per-category lr (Inkscape/Scribus/Blender 3e-4, GIMP 1e-3) cosine 400 epochs batch32 clip5 GPU; seed0 from M449 reused; 0 collection",
+  "seconds": 1066.1,
+  "total_train_seconds": 1060.23,
+  "total_train_minutes": 17.67,
+  "device": "cuda",
+  "epochs": 400,
+  "batch": 32,
+  "weight_decay": 0.1,
+  "lr_per_category": {
+   "inkscape_v7": 0.0003,
+   "scribus_v1": 0.0003,
+   "blender_v1": 0.0003,
+   "gimp_v1": 0.001
+  },
+  "seeds_run": [
+   1,
+   2
+  ],
+  "n_runs": 8
+ },
+ "categories": {
+  "inkscape_v7": {
+   "manifest": "artifacts/computer_use/m5v/sprint2_inkscape_fullscreen_v5/manifest.json",
+   "unit": "svg_units",
+   "x_norm": 400.0,
+   "train_pairs": 1478,
+   "val_pairs": 129,
+   "lr": 0.0003,
+   "seeds": {
+    "0": {
+     "x_mae": 1.9956,
+     "dose_exact": 0.6977,
+     "dose_hit1": 0.8062,
+     "near_target_exact": 0.625,
+     "no_op_precision": 0.7143,
+     "no_op_recall": 0.625,
+     "params": 127009,
+     "train_seconds": 195.38
+    },
+    "1": {
+     "n_pairs": 129,
+     "x_mae": 3.3805,
+     "dose_exact": 0.5891,
+     "dose_hit1": 0.5969,
+     "near_target_n": 56,
+     "near_target_exact": 0.5,
+     "zero_true": 8,
+     "zero_pred": 7,
+     "no_op_precision": 0.5714,
+     "no_op_recall": 0.5,
+     "params": 127009,
+     "train_seconds": 194.71
+    },
+    "2": {
+     "n_pairs": 129,
+     "x_mae": 2.69,
+     "dose_exact": 0.8062,
+     "dose_hit1": 0.8062,
+     "near_target_n": 56,
+     "near_target_exact": 0.75,
+     "zero_true": 8,
+     "zero_pred": 6,
+     "no_op_precision": 1.0,
+     "no_op_recall": 0.75,
+     "params": 127009,
+     "train_seconds": 195.43
+    }
+   },
+   "seed_aggregate": {
+    "x_mae": {
+     "mean": 2.6887,
+     "std": 0.5654,
+     "values": [
+      1.9956,
+      3.3805,
+      2.69
+     ]
+    },
+    "dose_exact": {
+     "mean": 0.6977,
+     "std": 0.0886,
+     "values": [
+      0.6977,
+      0.5891,
+      0.8062
+     ]
+    },
+    "dose_hit1": {
+     "mean": 0.7364,
+     "std": 0.0987,
+     "values": [
+      0.8062,
+      0.5969,
+      0.8062
+     ]
+    },
+    "near_target_exact": {
+     "mean": 0.625,
+     "std": 0.1021,
+     "values": [
+      0.625,
+      0.5,
+      0.75
+     ]
+    },
+    "no_op_precision": {
+     "mean": 0.7619,
+     "std": 0.1782,
+     "values": [
+      0.7143,
+      0.5714,
+      1.0
+     ]
+    },
+    "no_op_recall": {
+     "mean": 0.625,
+     "std": 0.1021,
+     "values": [
+      0.625,
+      0.5,
+      0.75
+     ]
+    }
+   }
+  },
+  "scribus_v1": {
+   "manifest": "artifacts/computer_use/m5v/sprint3_scribus_v1/manifest.json",
+   "unit": "pt",
+   "x_norm": 400.0,
+   "train_pairs": 1066,
+   "val_pairs": 154,
+   "lr": 0.0003,
+   "seeds": {
+    "0": {
+     "x_mae": 0.1098,
+     "dose_exact": 1.0,
+     "dose_hit1": 1.0,
+     "near_target_exact": 1.0,
+     "no_op_precision": 1.0,
+     "no_op_recall": 1.0,
+     "params": 127009,
+     "train_seconds": 141.04
+    },
+    "1": {
+     "n_pairs": 154,
+     "x_mae": 0.1782,
+     "dose_exact": 1.0,
+     "dose_hit1": 1.0,
+     "near_target_n": 70,
+     "near_target_exact": 1.0,
+     "zero_true": 10,
+     "zero_pred": 10,
+     "no_op_precision": 1.0,
+     "no_op_recall": 1.0,
+     "params": 127009,
+     "train_seconds": 140.83
+    },
+    "2": {
+     "n_pairs": 154,
+     "x_mae": 0.1807,
+     "dose_exact": 1.0,
+     "dose_hit1": 1.0,
+     "near_target_n": 70,
+     "near_target_exact": 1.0,
+     "zero_true": 10,
+     "zero_pred": 10,
+     "no_op_precision": 1.0,
+     "no_op_recall": 1.0,
+     "params": 127009,
+     "train_seconds": 140.78
+    }
+   },
+   "seed_aggregate": {
+    "x_mae": {
+     "mean": 0.1562,
+     "std": 0.0328,
+     "values": [
+      0.1098,
+      0.1782,
+      0.1807
+     ]
+    },
+    "dose_exact": {
+     "mean": 1.0,
+     "std": 0.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "dose_hit1": {
+     "mean": 1.0,
+     "std": 0.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "near_target_exact": {
+     "mean": 1.0,
+     "std": 0.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "no_op_precision": {
+     "mean": 1.0,
+     "std": 0.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "no_op_recall": {
+     "mean": 1.0,
+     "std": 0.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "blender_v1": {
+   "manifest": "artifacts/computer_use/m5v/sprint3_blender_v1/manifest.json",
+   "unit": "units",
+   "x_norm": 20.0,
+   "train_pairs": 369,
+   "val_pairs": 68,
+   "lr": 0.0003,
+   "seeds": {
+    "0": {
+     "x_mae": 0.001,
+     "dose_exact": 1.0,
+     "dose_hit1": 1.0,
+     "near_target_exact": 1.0,
+     "no_op_precision": 1.0,
+     "no_op_recall": 1.0,
+     "params": 127009,
+     "train_seconds": 49.03
+    },
+    "1": {
+     "n_pairs": 68,
+     "x_mae": 0.0004,
+     "dose_exact": 1.0,
+     "dose_hit1": 1.0,
+     "near_target_n": 30,
+     "near_target_exact": 1.0,
+     "zero_true": 6,
+     "zero_pred": 6,
+     "no_op_precision": 1.0,
+     "no_op_recall": 1.0,
+     "params": 127009,
+     "train_seconds": 48.99
+    },
+    "2": {
+     "n_pairs": 68,
+     "x_mae": 0.0006,
+     "dose_exact": 1.0,
+     "dose_hit1": 1.0,
+     "near_target_n": 30,
+     "near_target_exact": 1.0,
+     "zero_true": 6,
+     "zero_pred": 6,
+     "no_op_precision": 1.0,
+     "no_op_recall": 1.0,
+     "params": 127009,
+     "train_seconds": 49.04
+    }
+   },
+   "seed_aggregate": {
+    "x_mae": {
+     "mean": 0.0007,
+     "std": 0.0002,
+     "values": [
+      0.001,
+      0.0004,
+      0.0006
+     ]
+    },
+    "dose_exact": {
+     "mean": 1.0,
+     "std": 0.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "dose_hit1": {
+     "mean": 1.0,
+     "std": 0.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "near_target_exact": {
+     "mean": 1.0,
+     "std": 0.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "no_op_precision": {
+     "mean": 1.0,
+     "std": 0.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "no_op_recall": {
+     "mean": 1.0,
+     "std": 0.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "gimp_v1": {
+   "manifest": "artifacts/computer_use/m5v/sprint3_gimp_v1/manifest.json",
+   "unit": "px",
+   "x_norm": 400.0,
+   "train_pairs": 1095,
+   "val_pairs": 157,
+   "lr": 0.001,
+   "seeds": {
+    "0": {
+     "x_mae": 0.1172,
+     "dose_exact": 1.0,
+     "dose_hit1": 1.0,
+     "near_target_exact": 1.0,
+     "no_op_precision": 1.0,
+     "no_op_recall": 1.0,
+     "params": 127009,
+     "train_seconds": 144.71
+    },
+    "1": {
+     "n_pairs": 157,
+     "x_mae": 0.1603,
+     "dose_exact": 0.9427,
+     "dose_hit1": 1.0,
+     "near_target_n": 71,
+     "near_target_exact": 0.9014,
+     "zero_true": 10,
+     "zero_pred": 9,
+     "no_op_precision": 1.0,
+     "no_op_recall": 0.9,
+     "params": 127009,
+     "train_seconds": 145.17
+    },
+    "2": {
+     "n_pairs": 157,
+     "x_mae": 0.0714,
+     "dose_exact": 1.0,
+     "dose_hit1": 1.0,
+     "near_target_n": 71,
+     "near_target_exact": 1.0,
+     "zero_true": 10,
+     "zero_pred": 10,
+     "no_op_precision": 1.0,
+     "no_op_recall": 1.0,
+     "params": 127009,
+     "train_seconds": 145.28
+    }
+   },
+   "seed_aggregate": {
+    "x_mae": {
+     "mean": 0.1163,
+     "std": 0.0363,
+     "values": [
+      0.1172,
+      0.1603,
+      0.0714
+     ]
+    },
+    "dose_exact": {
+     "mean": 0.9809,
+     "std": 0.027,
+     "values": [
+      1.0,
+      0.9427,
+      1.0
+     ]
+    },
+    "dose_hit1": {
+     "mean": 1.0,
+     "std": 0.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "near_target_exact": {
+     "mean": 0.9671,
+     "std": 0.0465,
+     "values": [
+      1.0,
+      0.9014,
+      1.0
+     ]
+    },
+    "no_op_precision": {
+     "mean": 1.0,
+     "std": 0.0,
+     "values": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "no_op_recall": {
+     "mean": 0.9667,
+     "std": 0.0471,
+     "values": [
+      1.0,
+      0.9,
+      1.0
+     ]
+    }
+   }
+  }
+ },
+ "verdict": "450-ok"
+}
