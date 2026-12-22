@@ -178,3 +178,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-22 | v1.87 | **健康检查**：M470 只读检查 partial（QGIS canonical ok、无残留应用进程、预算一致、证据 47/47；仅 unpushed=1 push 间歇失败；0 训练/0 采集） |
 | 2026-12-22 | v1.88 | **第三任务类型探针**：M471 Blender 旋转（非平移变换）**471-probe-ok**（R Z 30° → rotation_euler.z 0→0.5236 → R Z −30° → 0.0；无残留、QGIS 恢复；墙钟 28.5s；0 训练/0 采集） |
 | 2026-12-22 | v1.89 | **第三任务类型数据集**：M472 Blender 旋转数据集 v1 **collected-ok**（attempt2 修复初始角度；30/30 任务、30 步/30 唯一 PNG、deg 全精确、QGIS canonical；1 次采集/0 训练，墙钟 955.8s） |
+| 2026-12-22 | v1.90 | **旋转策略 v1（部分 learnable）**：M473 473-ok（训练完成；127,009 参数；345/80 对；x MAE 15.64°、exact 0.5125、hit±1 0.8375、near 0.6333、no_op 0.5/0.5；GPU 44.9s；疑因立方体 90° 对称不可观测；0 采集） |
