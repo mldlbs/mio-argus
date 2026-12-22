@@ -159,3 +159,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-22 | v1.68 | **最佳配方 batch 消融**：M451 四类别 batch 64 vs 32 **451-ok**（8 次训练 GPU 1013.01s=16.88 分钟；batch 32 最优 Inkscape 1.9165 最低/Blender 0.0004；batch 64 更快且 Scribus 0.0931 最低、GIMP exact/near 1.0；0 采集） |
 | 2026-12-22 | v1.69 | **最佳配方轮数消融**：M452 四类别 200 vs 800 epochs（400 基线）**452-ok**（8 次训练 GPU 1326.06s=22.10 分钟；Scribus 200 最佳 0.0982、Blender 200 已 1.0、Inkscape 400 最佳 1.9165、GIMP 400 最佳 0.1260；800 无稳定收益；0 采集） |
 | 2026-12-22 | v1.70 | **训练冲刺收口**：M453 M437–M452 只读汇总与验证 **453-ok**（16 实验 × 8 训练 = 128 次训练；检查点 128/128 清点一致 + 4 推荐检查点存在；每类别推荐配方/检查点；0 训练/0 采集） |
+| 2026-12-22 | v1.71 | **GIMP 最佳检查点 live**：M454 GIMP dense+wd01+lr1e-3 seed2 检查点 live 10 任务 **454-ok**（10/10 strong、17 步、0 误差、restored_ok、QGIS 规范恢复；0 训练/0 采集） |
