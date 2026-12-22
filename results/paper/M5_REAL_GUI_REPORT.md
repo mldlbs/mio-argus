@@ -219,3 +219,4 @@
 | 2026-12-22 | v1.95 | §6.1 M5-V2 追加 M450 四类别各自最佳配方多 seed 450-ok（seed1/2 8 次训练 GPU 1060.23s=17.67 分钟；GIMP lr1e-3 0.1163±0.0363 exact 0.981 near 0.967；Scribus/Blender 全 exact/near 1.0；Inkscape 2.689±0.565；0 采集） |
 | 2026-12-22 | v1.96 | §6.1 M5-V2 追加 M451 四类别最佳配方 batch 消融 451-ok（batch 64 vs 32，8 次训练 GPU 1013.01s=16.88 分钟；batch 32 最优 Inkscape 1.9165/Blender 0.0004；batch 64 更快且 Scribus 0.0931、GIMP exact/near 1.0；0 采集） |
 | 2026-12-22 | v1.97 | §6.1 M5-V2 追加 M452 四类别最佳配方轮数消融 452-ok（200 vs 800 epochs，8 次训练 GPU 1326.06s=22.10 分钟；Scribus 200 最佳 0.0982、Blender 200 已 1.0、Inkscape/GIMP 400 最佳；800 无稳定收益；0 采集） |
+| 2026-12-22 | v1.98 | §6.1 M5-V2 追加 M453 训练冲刺汇总与验证 453-ok（M437–M452 16 实验 128 次训练；检查点 128/128 清点一致；每类别推荐配方/检查点：Inkscape M451 bs32 1.9165、Scribus M451 bs64 0.0931、Blender M447 0.0003、GIMP M450 s2 0.0714；0 训练/0 采集） |
