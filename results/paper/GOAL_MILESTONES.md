@@ -170,3 +170,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-22 | v1.79 | **主表口径纠偏**：M462 M5-16 合并 v1 120/120 + best 40/40 + 折间范围 + M460 成本；边界 10⁸→127,009(~10⁵) 措辞修正；changelog v2.07；只读文档；0 训练/0 采集 |
 | 2026-12-22 | v1.80 | **第二任务类型探针**：M463 Blender 竖直 z 轴移动模板 **463-probe-ok**（G Z 2 → location.z 0→2.0 → G Z −2 → 0.0，x 不变、无残留、QGIS 恢复；墙钟 28s；0 训练/0 采集） |
 | 2026-12-22 | v1.81 | **第二任务模板数据集**：M464 Blender z 轴数据集 v1 **collected-ok**（30/30 任务、31 步/31 唯一 392×248 PNG、dz 全精确、无残留、QGIS canonical；1 次采集/0 训练，墙钟 949s） |
+| 2026-12-22 | v1.82 | **第二任务模板策略**：M465 Blender z 轴策略 v1 **465-ok**（127,009 参数；训练对 307/留出 64；x MAE 0.0004、dose exact 1.0、hit1 1.0、near 1.0、no_op 1.0/1.0；GPU 40.1s=0.7 分钟；0 采集） |
