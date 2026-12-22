@@ -224,3 +224,4 @@
 | 2026-12-22 | v2.00 | §6.1 M5-V2 追加 M455 Scribus 最佳配方检查点（dense+wd01+lr3e-4 bs64）live 10 任务 455-ok（10/10 strong、14 步、0 误差、restored_ok；0 训练/0 采集） |
 | 2026-12-22 | v2.01 | §6.1 M5-V2 追加 M456 Blender 最佳配方检查点（dense+wd01）live 10 任务 fail（预注册）：9/10 成功、策略 9/9 选中任务 0 误差 11 步；task2 选区交互失败 selection 9/10→restored_ok=false；QGIS 恢复/无残留通过；下一步 M457 修复选区点击重试 |
 | 2026-12-22 | v2.02 | §6.1 M5-V2 追加 M457 Blender 最佳配方检查点 live 重试 457-ok（选区修复后 10/10 strong、12 步、0 误差、restored_ok；0 训练/0 采集） |
+| 2026-12-22 | v2.03 | §6.1 M5-V2 追加 M458 Inkscape 最佳配方检查点 live 10 任务 458-ok（10/10 strong、18 步、0–2.0 误差、restored_ok；四类别 best 检查点 live 均 10/10：GIMP M454、Scribus M455、Blender M457、Inkscape M458；0 训练/0 采集） |
