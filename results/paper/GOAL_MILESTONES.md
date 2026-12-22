@@ -183,3 +183,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-23 | v1.92 | **第三任务类型收口**：M475 报告 §6.2.7（M471–M474 旋转：probe/collect/train 部分可学/live 7/10 partial；边界：立方体 90° 对称不可观测假设、小数据、15° 网格；平移模板完全可学 vs 旋转部分；只读文档；0 训练/0 采集） |
 | 2026-12-23 | v1.93 | **健康检查**：M476 只读健康检查 **health-ok**（QGIS canonical ok、无残留应用进程、unpushed 0、新日预算一致、证据 64/64；0 训练/0 采集） |
 | 2026-12-23 | v1.94 | **旋转对称性破缺探针**：M477 **477-probe-ok**（ProbeCube + 双蓝子标记；+30° rot 0.5236 与 A/B 世界坐标符合 cos/sin→回原；attempt1 点击选中子标记 partial→attempt2 修复；墙钟 24.7s；0 训练/0 采集） |
+| 2026-12-23 | v1.95 | **旋转 v2 非对称数据集**：M478 collected-ok（30/30 任务、30 步/30 唯一 PNG、deg 全精确、hide_select 标记一次选中、QGIS 恢复；1 次采集/0 训练，墙钟 958.9s） |
