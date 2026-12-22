@@ -185,3 +185,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-23 | v1.94 | **旋转对称性破缺探针**：M477 **477-probe-ok**（ProbeCube + 双蓝子标记；+30° rot 0.5236 与 A/B 世界坐标符合 cos/sin→回原；attempt1 点击选中子标记 partial→attempt2 修复；墙钟 24.7s；0 训练/0 采集） |
 | 2026-12-23 | v1.95 | **旋转 v2 非对称数据集**：M478 collected-ok（30/30 任务、30 步/30 唯一 PNG、deg 全精确、hide_select 标记一次选中、QGIS 恢复；1 次采集/0 训练，墙钟 958.9s） |
 | 2026-12-23 | v1.96 | **旋转 v2 非对称策略**：M479 479-ok（127,009 参数；364/82 对；训练 loss 0.00003 收敛；x MAE 11.40°、exact 0.6951、hit±1 0.8659、near 0.6667、no_op 0.667/0.667，全面优于 M473；GPU 47.55s=0.8 分钟；0 采集） |
+| 2026-12-23 | v1.97 | **旋转 v2 非对称 live strong**：M480 480-ok（9/10 strong，半键=严格 9/10、21 步、0 误差、restored_ok、QGIS 恢复；较 M474 原立方体 7/10 partial 改善；失败 task10 8 步 err 150°；0 训练/0 采集） |
