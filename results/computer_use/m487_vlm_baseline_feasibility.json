@@ -1,0 +1,59 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M487 read-only feasibility check for local Qwen3-VL-8B same-task baseline on M5-V screenshots; no model loaded/inference; 0 train/0 collect",
+  "seconds": 2.4
+ },
+ "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+ "hf_cache_bases": [
+  "C:\\Users\\gf191\\.cache\\huggingface\\hub"
+ ],
+ "model_dirs_found": [
+  {
+   "path": "C:\\Users\\gf191\\.cache\\huggingface\\hub\\models--Qwen--Qwen3-VL-8B-Instruct",
+   "name": "models--Qwen--Qwen3-VL-8B-Instruct",
+   "size_gb": 17.55
+  }
+ ],
+ "gpu": {
+  "torch": "2.11.0+cu128",
+  "cuda_available": true,
+  "device_name": "NVIDIA GeForce RTX 3060",
+  "total_memory_gb": 12.88,
+  "free_memory_gb": 11.79,
+  "mem_total_gb": 12.88
+ },
+ "nvidia_smi": {
+  "returncode": 0,
+  "stdout": [
+   "NVIDIA GeForce RTX 3060, 12288 MiB, 2100 MiB, 10016 MiB"
+  ]
+ },
+ "packages": {
+  "torch": "2.11.0+cu128",
+  "transformers": "4.51.3",
+  "bitsandbytes": "0.50.2",
+  "accelerate": "1.15.0",
+  "vllm": null,
+  "Pillow": "12.3.0"
+ },
+ "scripts": {
+  "experiments/computer_use/m226_teacher_server.py": true,
+  "experiments/computer_use/m223_fanout_v2_8b.py": true,
+  "experiments/computer_use/m226_8b_semantic_teacher.py": true
+ },
+ "disk": {
+  "C:\\": {
+   "free_gb": 118.91,
+   "total_gb": 486.96
+  },
+  "D:\\": {
+   "free_gb": 1816.73,
+   "total_gb": 4000.77
+  }
+ },
+ "issues": [],
+ "feasible_now": true,
+ "next_plan": "Use existing m226_teacher_server.py (Qwen3-VL-8B-Instruct 4-bit via transformers/bitsandbytes, TRANSFORMERS_OFFLINE=1) or a small script loading the same model to score M5-V task screenshots: for each category use fixed holdout/live PNGs (e.g., 2-4 task screenshots per category from M5-V manifests) with prompt 'red/magenta object x appears at ...; target is ...; output predicted x' -> parse numeric; report MAE/dose exact vs 127k policy. Run only if feasible_now true and budget/time allows.",
+ "verdict": "487-feasibility-ok"
+}
