@@ -165,3 +165,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-22 | v1.74 | **Blender 最佳检查点 live 重试**：M457 选区修复后 **457-ok**（10/10 strong、12 步、0 误差、restored_ok、QGIS 规范恢复；0 训练/0 采集） |
 | 2026-12-22 | v1.75 | **Inkscape 最佳检查点 live**：M458 四类别 best 检查点 live 全部完成（Inkscape 10/10 strong、18 步、0–2.0 误差、restored_ok；0 训练/0 采集） |
 | 2026-12-22 | v1.76 | **独立折验证（纠偏）**：M459 折2 task%5==2 重训 **459-ok**（4 次训练 GPU 527.81s=8.80 分钟；Blender 0.0005 稳定；Inkscape 折2 0.5337 优于折0 1.9165；Scribus 0.3043、GIMP 0.2409 劣于折0 → 折0 偏乐观，报告改用折间范围；0 采集） |
+| 2026-12-22 | v1.77 | **最终检查点成本复测**：M460 4 类别（含 GIMP）GPU batch1 0.379–0.485ms / CPU 0.842–1.102ms；vs 8B slow-arm 39,334–50,314× GPU、17,328–22,684× CPU；参数比 1/62,988；模型前向 only；measurement-ok |

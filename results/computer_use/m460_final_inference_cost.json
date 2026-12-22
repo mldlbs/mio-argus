@@ -1,0 +1,276 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M460 blocking-instrument local model-forward latency for the 4 final recommended 127k pixel policies (Inkscape M451 bs32, Scribus M451 bs64, Blender M447, GIMP M450 s2) on fixed real 392x248 batches; model forward only (no screenshot/action/verifier/app overhead); 0 train/0 collect",
+  "seconds": 4.1,
+  "torch": "2.11.0+cu128",
+  "cuda_available": true,
+  "cuda_device": "NVIDIA GeForce RTX 3060",
+  "warmup_batch1": 20,
+  "timed_batch1": 200,
+  "warmup_batch8": 10,
+  "timed_batch8": 50,
+  "m416_ref": {
+   "inkscape_v7_m396": [
+    0.3906,
+    1.0563
+   ],
+   "scribus_v1_m405": [
+    0.4887,
+    0.8396
+   ],
+   "blender_v1_m412": [
+    0.4566,
+    0.8273
+   ]
+  }
+ },
+ "baselines": {
+  "qwen3_vl_8b_slow_arm_median_ms_M135": 19089.0,
+  "m5_latency_8b_task_ms": 12500.0,
+  "params_8b": 8000000000.0
+ },
+ "policies": {
+  "inkscape_v7_m451_bs32": {
+   "ckpt": "artifacts/computer_use/m5v/sprint_m437_ablation/inkscape_v7_dense_wd01_bestlr_bs32_m451.pt",
+   "manifest": "artifacts/computer_use/m5v/sprint2_inkscape_fullscreen_v5/manifest.json",
+   "params": 127009,
+   "x_norm": 400.0,
+   "n_batch_imgs": 8,
+   "pngs_head": [
+    "artifacts/computer_use/m5v/sprint2_inkscape_fullscreen_v5/task01_step01.png",
+    "artifacts/computer_use/m5v/sprint2_inkscape_fullscreen_v5/task01_step02.png",
+    "artifacts/computer_use/m5v/sprint2_inkscape_fullscreen_v5/task01_step03.png"
+   ],
+   "batch1": {
+    "cuda": {
+     "device": "cuda",
+     "n": 200,
+     "median_ms": 0.3794,
+     "p95_ms": 0.781,
+     "mean_ms": 0.4464,
+     "min_ms": 0.356,
+     "max_ms": 1.0513
+    },
+    "cpu": {
+     "device": "cpu",
+     "n": 200,
+     "median_ms": 0.8415,
+     "p95_ms": 1.2861,
+     "mean_ms": 0.9599,
+     "min_ms": 0.7912,
+     "max_ms": 1.564
+    }
+   },
+   "batch8": {
+    "cuda": {
+     "batch_size": 8,
+     "n": 50,
+     "median_batch_ms": 0.8192,
+     "per_sample_ms": 0.1024
+    },
+    "cpu": {
+     "batch_size": 8,
+     "n": 50,
+     "median_batch_ms": 8.2623,
+     "per_sample_ms": 1.0328
+    }
+   },
+   "ratios": {
+    "cuda": {
+     "vs_8b_slow_arm_median_x": 50313.65,
+     "vs_8b_task_12_5s_x": 32946.76,
+     "inverse_speedup_1_over_x": 2e-05
+    },
+    "cpu": {
+     "vs_8b_slow_arm_median_x": 22684.49,
+     "vs_8b_task_12_5s_x": 14854.43,
+     "inverse_speedup_1_over_x": 4.4e-05
+    },
+    "param_ratio_127009_vs_8e9": 1.588e-05,
+    "param_inverse_8e9_over_127009": 62987.7
+   }
+  },
+  "scribus_v1_m451_bs64": {
+   "ckpt": "artifacts/computer_use/m5v/sprint_m437_ablation/scribus_v1_dense_wd01_bestlr_bs64_m451.pt",
+   "manifest": "artifacts/computer_use/m5v/sprint3_scribus_v1/manifest.json",
+   "params": 127009,
+   "x_norm": 400.0,
+   "n_batch_imgs": 8,
+   "pngs_head": [
+    "artifacts/computer_use/m5v/sprint3_scribus_v1/pngs/task01_step01.png",
+    "artifacts/computer_use/m5v/sprint3_scribus_v1/pngs/task02_step01.png",
+    "artifacts/computer_use/m5v/sprint3_scribus_v1/pngs/task02_step02.png"
+   ],
+   "batch1": {
+    "cuda": {
+     "device": "cuda",
+     "n": 200,
+     "median_ms": 0.4715,
+     "p95_ms": 0.6308,
+     "mean_ms": 0.4952,
+     "min_ms": 0.3835,
+     "max_ms": 0.9247
+    },
+    "cpu": {
+     "device": "cpu",
+     "n": 200,
+     "median_ms": 0.8498,
+     "p95_ms": 1.2826,
+     "mean_ms": 0.9559,
+     "min_ms": 0.7948,
+     "max_ms": 1.5545
+    }
+   },
+   "batch8": {
+    "cuda": {
+     "batch_size": 8,
+     "n": 50,
+     "median_batch_ms": 0.8193,
+     "per_sample_ms": 0.1024
+    },
+    "cpu": {
+     "batch_size": 8,
+     "n": 50,
+     "median_batch_ms": 9.547,
+     "per_sample_ms": 1.1934
+    }
+   },
+   "ratios": {
+    "cuda": {
+     "vs_8b_slow_arm_median_x": 40485.68,
+     "vs_8b_task_12_5s_x": 26511.13,
+     "inverse_speedup_1_over_x": 2.5e-05
+    },
+    "cpu": {
+     "vs_8b_slow_arm_median_x": 22462.93,
+     "vs_8b_task_12_5s_x": 14709.34,
+     "inverse_speedup_1_over_x": 4.5e-05
+    },
+    "param_ratio_127009_vs_8e9": 1.588e-05,
+    "param_inverse_8e9_over_127009": 62987.7
+   }
+  },
+  "blender_v1_m447": {
+   "ckpt": "artifacts/computer_use/m5v/sprint_m437_ablation/blender_v1_dense_wd01_m447.pt",
+   "manifest": "artifacts/computer_use/m5v/sprint3_blender_v1/manifest.json",
+   "params": 127009,
+   "x_norm": 20.0,
+   "n_batch_imgs": 8,
+   "pngs_head": [
+    "artifacts/computer_use/m5v/sprint3_blender_v1/pngs/task01_step01.png",
+    "artifacts/computer_use/m5v/sprint3_blender_v1/pngs/task02_step01.png",
+    "artifacts/computer_use/m5v/sprint3_blender_v1/pngs/task03_step01.png"
+   ],
+   "batch1": {
+    "cuda": {
+     "device": "cuda",
+     "n": 200,
+     "median_ms": 0.4853,
+     "p95_ms": 0.9675,
+     "mean_ms": 0.5284,
+     "min_ms": 0.3828,
+     "max_ms": 1.0187
+    },
+    "cpu": {
+     "device": "cpu",
+     "n": 200,
+     "median_ms": 1.1016,
+     "p95_ms": 1.3659,
+     "mean_ms": 1.0683,
+     "min_ms": 0.7902,
+     "max_ms": 1.7145
+    }
+   },
+   "batch8": {
+    "cuda": {
+     "batch_size": 8,
+     "n": 50,
+     "median_batch_ms": 0.8295,
+     "per_sample_ms": 0.1037
+    },
+    "cpu": {
+     "batch_size": 8,
+     "n": 50,
+     "median_batch_ms": 9.3168,
+     "per_sample_ms": 1.1646
+    }
+   },
+   "ratios": {
+    "cuda": {
+     "vs_8b_slow_arm_median_x": 39334.43,
+     "vs_8b_task_12_5s_x": 25757.26,
+     "inverse_speedup_1_over_x": 2.5e-05
+    },
+    "cpu": {
+     "vs_8b_slow_arm_median_x": 17328.43,
+     "vs_8b_task_12_5s_x": 11347.13,
+     "inverse_speedup_1_over_x": 5.8e-05
+    },
+    "param_ratio_127009_vs_8e9": 1.588e-05,
+    "param_inverse_8e9_over_127009": 62987.7
+   }
+  },
+  "gimp_v1_m450_s2": {
+   "ckpt": "artifacts/computer_use/m5v/sprint_m437_ablation/gimp_v1_dense_wd01_bestlr_s2_m450.pt",
+   "manifest": "artifacts/computer_use/m5v/sprint3_gimp_v1/manifest.json",
+   "params": 127009,
+   "x_norm": 400.0,
+   "n_batch_imgs": 8,
+   "pngs_head": [
+    "artifacts/computer_use/m5v/sprint3_gimp_v1/pngs/task01_step01.png",
+    "artifacts/computer_use/m5v/sprint3_gimp_v1/pngs/task02_step01.png",
+    "artifacts/computer_use/m5v/sprint3_gimp_v1/pngs/task02_step02.png"
+   ],
+   "batch1": {
+    "cuda": {
+     "device": "cuda",
+     "n": 200,
+     "median_ms": 0.4636,
+     "p95_ms": 0.5368,
+     "mean_ms": 0.4695,
+     "min_ms": 0.3811,
+     "max_ms": 0.8992
+    },
+    "cpu": {
+     "device": "cpu",
+     "n": 200,
+     "median_ms": 0.8725,
+     "p95_ms": 1.2653,
+     "mean_ms": 0.9771,
+     "min_ms": 0.7881,
+     "max_ms": 1.6098
+    }
+   },
+   "batch8": {
+    "cuda": {
+     "batch_size": 8,
+     "n": 50,
+     "median_batch_ms": 0.7924,
+     "per_sample_ms": 0.099
+    },
+    "cpu": {
+     "batch_size": 8,
+     "n": 50,
+     "median_batch_ms": 8.9841,
+     "per_sample_ms": 1.123
+    }
+   },
+   "ratios": {
+    "cuda": {
+     "vs_8b_slow_arm_median_x": 41175.58,
+     "vs_8b_task_12_5s_x": 26962.9,
+     "inverse_speedup_1_over_x": 2.4e-05
+    },
+    "cpu": {
+     "vs_8b_slow_arm_median_x": 21878.51,
+     "vs_8b_task_12_5s_x": 14326.65,
+     "inverse_speedup_1_over_x": 4.6e-05
+    },
+    "param_ratio_127009_vs_8e9": 1.588e-05,
+    "param_inverse_8e9_over_127009": 62987.7
+   }
+  }
+ },
+ "verdict": "measurement-ok"
+}

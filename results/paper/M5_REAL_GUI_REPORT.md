@@ -226,3 +226,4 @@
 | 2026-12-22 | v2.02 | §6.1 M5-V2 追加 M457 Blender 最佳配方检查点 live 重试 457-ok（选区修复后 10/10 strong、12 步、0 误差、restored_ok；0 训练/0 采集） |
 | 2026-12-22 | v2.03 | §6.1 M5-V2 追加 M458 Inkscape 最佳配方检查点 live 10 任务 458-ok（10/10 strong、18 步、0–2.0 误差、restored_ok；四类别 best 检查点 live 均 10/10：GIMP M454、Scribus M455、Blender M457、Inkscape M458；0 训练/0 采集） |
 | 2026-12-22 | v2.04 | §6.1 M5-V2 追加 M459 最佳配方独立折验证 459-ok（折2 task%5==2 重训 4 次 GPU 527.81s=8.80 分钟；Blender 稳定、Inkscape 折2 更好，Scribus/GIMP 折2 更差→单一折0 偏乐观，改用折间范围 Inkscape 0.53–1.92/Scribus 0.11–0.30/Blender 0.0004–0.0005/GIMP 0.13–0.24；0 采集） |
+| 2026-12-22 | v2.05 | §6.1 M5-V2 追加 M460 最终推荐检查点成本复测 measurement-ok（4 类别含 GIMP；GPU batch1 0.379–0.485ms、CPU 0.842–1.102ms；vs 8B 39,334–50,314× GPU、17,328–22,684× CPU；参数 127,009 = 1/62,988 of 8B；模型前向 only；0 训练/0 采集） |
