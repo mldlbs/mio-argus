@@ -1,0 +1,38 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M483 Blender rotation v2 asymmetric-object 5-deg grid pixel policy v1: 127,009 params single-head, dense train pairs / expanded holdout pairs task%5==0, AdamW wd0.1 lr3e-4 cosine 400 epochs batch32 clip5 GPU seed0; x_norm 180 step 5 deg max_keys 8 bounds [-150,150]; 1 training run, 0 collection",
+  "seconds": 80.1,
+  "device": "cuda",
+  "train_pairs": 606,
+  "val_pairs": 134,
+  "epochs": 400,
+  "lr": 0.0003,
+  "weight_decay": 0.1,
+  "batch": 32,
+  "seed": 0
+ },
+ "holdout": {
+  "n_pairs": 134,
+  "x_mae": 15.7532,
+  "dose_exact": 0.6866,
+  "dose_hit1": 0.6866,
+  "near_target_n": 45,
+  "near_target_exact": 0.6667,
+  "zero_true": 9,
+  "zero_pred": 7,
+  "no_op_precision": 0.8571,
+  "no_op_recall": 0.6667,
+  "params": 127009,
+  "train_seconds": 78.5
+ },
+ "m479_15deg_ref": {
+  "x_mae": 11.4045,
+  "dose_exact": 0.6951,
+  "dose_hit1": 0.8659,
+  "near_target_exact": 0.6667,
+  "no_op_precision": 0.667,
+  "no_op_recall": 0.667
+ },
+ "verdict": "483-ok"
+}

@@ -188,3 +188,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-23 | v1.97 | **旋转 v2 非对称 live strong**：M480 480-ok（9/10 strong，半键=严格 9/10、21 步、0 误差、restored_ok、QGIS 恢复；较 M474 原立方体 7/10 partial 改善；失败 task10 8 步 err 150°；0 训练/0 采集） |
 | 2026-12-23 | v1.98 | **旋转 v2 收口**：M481 报告 §6.2.8（M477–M480 非对称破缺：loss 收敛 0.00003、x MAE 11.40°、exact 0.6951、live 9/10 strong vs 原立方体 7/10 partial；边界：1/10 失败、小数据/15° 网格、Blender 内；只读文档；0 训练/0 采集） |
 | 2026-12-23 | v1.99 | **旋转 v2 5° 网格数据集**：M482 collected-ok（45/45 任务、45 步/45 唯一 PNG、deg 全精确、hide_select 一次选中、QGIS 恢复；1 次采集/0 训练，墙钟 1382.6s） |
+| 2026-12-23 | v2.00 | **旋转 5° 网格策略（未改善）**：M483 483-ok（127,009 参数；606/134 对；x MAE 15.75°、exact 0.6866、near 0.6667、no_op 0.857/0.667；对照 M479 11.40°/0.6951/0.6667 未改善；GPU 78.5s；0 采集） |
