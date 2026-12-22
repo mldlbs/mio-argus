@@ -164,3 +164,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-22 | v1.73 | **Blender 最佳检查点 live（fail 按预注册）**：M456 9/10 成功、策略 9/9 选中任务 0 误差 11 步；task2 选区交互失败 selection 9/10→restored_ok=false；QGIS 恢复/无残留通过；下一步 M457 修复点击重试 |
 | 2026-12-22 | v1.74 | **Blender 最佳检查点 live 重试**：M457 选区修复后 **457-ok**（10/10 strong、12 步、0 误差、restored_ok、QGIS 规范恢复；0 训练/0 采集） |
 | 2026-12-22 | v1.75 | **Inkscape 最佳检查点 live**：M458 四类别 best 检查点 live 全部完成（Inkscape 10/10 strong、18 步、0–2.0 误差、restored_ok；0 训练/0 采集） |
+| 2026-12-22 | v1.76 | **独立折验证（纠偏）**：M459 折2 task%5==2 重训 **459-ok**（4 次训练 GPU 527.81s=8.80 分钟；Blender 0.0005 稳定；Inkscape 折2 0.5337 优于折0 1.9165；Scribus 0.3043、GIMP 0.2409 劣于折0 → 折0 偏乐观，报告改用折间范围；0 采集） |
