@@ -162,3 +162,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-22 | v1.71 | **GIMP 最佳检查点 live**：M454 GIMP dense+wd01+lr1e-3 seed2 检查点 live 10 任务 **454-ok**（10/10 strong、17 步、0 误差、restored_ok、QGIS 规范恢复；0 训练/0 采集） |
 | 2026-12-22 | v1.72 | **Scribus 最佳检查点 live**：M455 Scribus dense+wd01 bs64 检查点 live 10 任务 **455-ok**（10/10 strong、14 步、0 误差、restored_ok、QGIS 规范恢复；0 训练/0 采集） |
 | 2026-12-22 | v1.73 | **Blender 最佳检查点 live（fail 按预注册）**：M456 9/10 成功、策略 9/9 选中任务 0 误差 11 步；task2 选区交互失败 selection 9/10→restored_ok=false；QGIS 恢复/无残留通过；下一步 M457 修复点击重试 |
+| 2026-12-22 | v1.74 | **Blender 最佳检查点 live 重试**：M457 选区修复后 **457-ok**（10/10 strong、12 步、0 误差、restored_ok、QGIS 规范恢复；0 训练/0 采集） |
