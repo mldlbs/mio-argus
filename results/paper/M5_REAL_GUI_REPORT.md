@@ -367,3 +367,4 @@
 | 2026-12-23 | v2.30 | §6.2 追加 M485 最终只读健康检查 health-ok（QGIS canonical ok、无残留应用进程、unpushed 0、预算一致、证据 89/89；0 训练/0 采集）；下一步 M486 主命题证据对照复核 |
 | 2026-12-23 | v2.31 | M486 主命题缺口分析 486-ok（M486_CLAIM_GAP_ANALYSIS.md：已达成 vs 缺口；P0 同任务大模型基线、P1 端到端成本、P2 泛化扩样、P3 论文口径收口；只读；0 训练/0 采集） |
 | 2026-12-23 | v2.32 | §6.2 追加 M487 同任务大 VLM 基线可行性检查 487-feasibility-ok（Qwen3-VL-8B-Instruct 4-bit 17.55GB 缓存、RTX 3060 空闲 11.79GB、依赖可用；feasible；只读；0 训练/0 采集）；下一步 M488 16 对零样本基线 |
+| 2026-12-23 | v2.33 | §6.2 追加 M488 同任务大 VLM 零样本基线 488-measurement-ok（Qwen3-VL-8B-Instruct 4-bit，16 对 M5-V 留出对；dose exact 0.0625、hit±1 0.125、MAE 13.0 键；Inkscape 18.5/Scribus 15.5/Blender 3.75/GIMP 14.25；零样本无标定/8B 非 10¹⁰ 边界；总 37.2s；0 训练/0 采集） |
