@@ -222,3 +222,4 @@
 | 2026-12-22 | v1.98 | §6.1 M5-V2 追加 M453 训练冲刺汇总与验证 453-ok（M437–M452 16 实验 128 次训练；检查点 128/128 清点一致；每类别推荐配方/检查点：Inkscape M451 bs32 1.9165、Scribus M451 bs64 0.0931、Blender M447 0.0003、GIMP M450 s2 0.0714；0 训练/0 采集） |
 | 2026-12-22 | v1.99 | §6.1 M5-V2 追加 M454 GIMP 最佳配方检查点（dense+wd01+lr1e-3 seed2）live 10 任务 454-ok（10/10 strong、17 步、0 误差、restored_ok；0 训练/0 采集） |
 | 2026-12-22 | v2.00 | §6.1 M5-V2 追加 M455 Scribus 最佳配方检查点（dense+wd01+lr3e-4 bs64）live 10 任务 455-ok（10/10 strong、14 步、0 误差、restored_ok；0 训练/0 采集） |
+| 2026-12-22 | v2.01 | §6.1 M5-V2 追加 M456 Blender 最佳配方检查点（dense+wd01）live 10 任务 fail（预注册）：9/10 成功、策略 9/9 选中任务 0 误差 11 步；task2 选区交互失败 selection 9/10→restored_ok=false；QGIS 恢复/无残留通过；下一步 M457 修复选区点击重试 |
