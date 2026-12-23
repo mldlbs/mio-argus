@@ -219,3 +219,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-23 | v2.28 | **入口文档指针同步**：M511 **511-ok**（README 综合报告段 + READER_MAP §8 顶部加入 M5 最新指针：127,009 参数、best live 120/120、端到端非 1/100、VLM 1/16 exact、Scribus 修复闭环；只读/最小编辑；0 训练/0 采集） |
 | 2026-12-23 | v2.29 | **指针同步后健康检查**：M512 只读 **health-ok**（QGIS canonical ok、无残留应用进程、unpushed 0、预算一致、证据 162/162；0 训练/0 采集） |
 | 2026-12-23 | v2.30 | **只读复现清单**：M513 **513-ok**（41/41 路径存在核验：5 检查点、5 manifest、11 脚本、14 结果 JSON、报告/缺口/GOAL 索引 + 命令样例；只读；0 训练/0 采集） |
+| 2026-12-23 | v2.31 | **复现清单后健康检查**：M514 只读 **health-ok**（QGIS canonical ok、无残留应用进程、unpushed 0、预算一致、证据 167/167；0 训练/0 采集） |
