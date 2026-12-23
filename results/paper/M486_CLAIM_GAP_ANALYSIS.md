@@ -51,3 +51,5 @@
 - **2026-12-23 M497/M498 P2 泛化扩样（live 小样本部分缓解）**：M497 只读选项评审推荐扩 live；M498 best 检查点四类各 20 新 seed 任务 78/80（Scribus 18/20 含 2 右边界过冲失败 task13/task18；Inkscape/Blender/GIMP 20/20；36.8 分钟；0 训练/0 采集），合并 best live **118/120**（Inkscape 30/30、Scribus 28/30、Blender 30/30、GIMP 30/30）。**P2 剩余**：Scribus 右边界/过冲恢复不稳（2 失败）、单模板、无跨类零样本、旋转残余/5° null、KiCad 仅 probe、FreeCAD blocker、QGIS cross-extent frozen、live 仍为 seed 生成小样本（报告 §6.2.11）。
 
 - **2026-12-23 M500/M501 显式标定对照**：prompt 给每类线性标定公式（非留出训练 PNG 拟合，R² 0.97–0.9998）后，Qwen3-VL-8B 4-bit 同 16 对 dose exact 仍 **0.0625**、hit±1 3/16（0.1875）、MAE 12.375 键（vs 零样本 13.0、few-shot 14.56）——exact 未改善，差距非简单缺示例/标定；**P0 本地 8B 级基线子线收口**；残余仍为 10¹⁰ 级（本地不可得）/更大样本/其他模型族（报告 §6.2.9）。
+
+- **2026-12-23 M502/M503 Scribus 失败诊断**：M502 只读离线诊断显示 best Scribus 策略在既有 collection 全部 46 步分布内 exact 1.0、x_MAE 0.039 pt、近右 6/6、past-target 20/20 符号正确、184 条合成探针全对；M498 2 次失败（start 209/212）更像 **x>203（训练 x_max≈203）域外外推** 而非分布内右边界系统偏差（未验证 live 截图，假设非因果）；修复方向（扩展右侧数据/外推样本）需先预注册并消耗采集/训练预算（报告 §6.2.12）。
