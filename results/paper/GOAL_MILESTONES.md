@@ -224,3 +224,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-23 | v2.33 | **审计后健康检查**：M516 只读 **health-ok**（QGIS canonical ok、无残留应用进程、unpushed 0、预算一致、证据 173/173；0 训练/0 采集） |
 | 2026-12-23 | v2.34 | **跨类零样本探针**：M517 **517-probe-ok**（12 跨类对 mean dose exact 0.1958、hit±1 0.1958、MAE 11.804、无任何对 ≥0.5；同类 sanity 4 对 mean exact 0.9062/MAE 0.156；16/16 对完成；只读离线；0 训练/0 采集） |
 | 2026-12-23 | v2.35 | **跨类零样本收口**：M518 报告 §6.2.14（M517 12 跨类对 mean exact 0.1958/MAE 11.804、0 对 ≥0.5；同类 sanity 0.9062/0.156）+ §1/M5-16/M486 §6 更新；只读文档；0 训练/0 采集 |
+| 2026-12-23 | v2.36 | **跨类收口后健康检查**：M519 只读 **health-ok**（QGIS canonical ok、无残留应用进程、unpushed 0、预算一致、证据 181/181；0 训练/0 采集） |
