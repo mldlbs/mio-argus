@@ -205,3 +205,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-23 | v2.14 | **P2 选项评审**：M497 只读 **497-ok**（A 扩 live 样本 40→120 推荐 / B 新任务类型备选 / C 跨类零样本低优先 / D 显式标定 VLM 基线次选 / E 论文收尾；0 训练/0 采集/0 推理） |
 | 2026-12-23 | v2.15 | **best live 扩样**：M498 **498-live-expansion-ok**（四类各 20 新任务 78/80：Scribus 18/20 含 2 右边界失败、Inkscape/Blender/GIMP 20/20；总 36.8 分钟；合并 best live 118/120；0 训练/0 采集） |
 | 2026-12-23 | v2.16 | **live 扩样收口**：M499 报告 §6.2.11（M498 四类各 20 新任务 78/80、Scribus 18/20、合并 best live 118/120、36.8 分钟、0 训练/0 采集）+ §1 摘要/M5-16 行/M486 P2 更新；只读文档 |
+| 2026-12-23 | v2.17 | **VLM 显式标定未解决**：M500 **500-measurement-ok**（Qwen3-VL-8B 4-bit 同 16 对 + 每类线性标定公式：exact 1/16=0.0625、hit±1 3/16=0.1875、MAE 12.375 vs 零样本 13.0/few-shot 14.56；差距非缺示例/标定；40.8s；0 训练/0 采集） |
