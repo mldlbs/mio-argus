@@ -551,3 +551,4 @@
 | 2026-12-24 | v2.77 | §6.2 追加 M532 例行只读健康检查 health-ok（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 215/215；0 训练/0 采集） |
 | 2026-12-24 | v2.78 | §6.2 追加 M533 例行只读健康检查 health-ok（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 217/217；0 训练/0 采集） |
 | 2026-12-24 | v2.79 | §6.2 追加 M534 例行只读健康检查 health-ok（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 219/219；0 训练/0 采集） |
+| 2026-12-24 | v2.80 | §6.2 追加 M535 例行只读健康检查 health-ok（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 221/221；0 训练/0 采集） |
