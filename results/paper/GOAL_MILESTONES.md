@@ -234,3 +234,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-24 | v2.43 | **例行健康检查**：M526 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 201/201；0 训练/0 采集） |
 | 2026-12-24 | v2.44 | **例行健康检查**：M527 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 204/204；0 训练/0 采集） |
 | 2026-12-24 | v2.45 | **例行健康检查**：M528 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 207/207；0 训练/0 采集） |
+| 2026-12-24 | v2.46 | **例行健康检查**：M529 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 209/209；0 训练/0 采集） |
