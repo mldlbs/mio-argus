@@ -210,3 +210,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-23 | v2.19 | **Scribus 失败诊断**：M502 只读 **502-diagnosis-ok**（分布内 46 步 exact 1.0/x_MAE 0.039、近右≥190 6/6、past-target 20/20 符号正确；合成探针 184 条全对；M498 2 失败更像 x>203 域外外推而非分布内右边界偏差；0 训练/0 采集） |
 | 2026-12-23 | v2.20 | **Scribus 诊断收口**：M503 报告 §6.2.12（M502 分布内 46 步 exact 1.0/近右 6/6/past-target 20/20 正确；M498 2 失败更像 x>203 域外外推）+ §1/M5-16/M486 P2 更新；只读文档；0 训练/0 采集 |
 | 2026-12-23 | v2.21 | **Scribus 诊断后健康检查**：M504 只读 **health-ok**（首次发现 QGIS canonical 漂移 scale 26438.9/窄 extent→bridge maximize+set_extent 恢复 canonical 后复检 ok；无残留应用进程、unpushed 0、预算一致、证据 141/141；0 训练/0 采集） |
+| 2026-12-23 | v2.22 | **Scribus 右侧采集**：M505 **505-collect-ok**（seed55 15/15 有效新任务 start 190–232、22 步/22 唯一 PNG、x 178–230 含 15 步 >203、dx_bad 0、无残留、QGIS canonical ok；189.3s；0 训练/1 采集） |
