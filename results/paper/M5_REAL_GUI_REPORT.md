@@ -390,3 +390,4 @@
 | 2026-12-23 | v2.32 | §6.2 追加 M487 同任务大 VLM 基线可行性检查 487-feasibility-ok（Qwen3-VL-8B-Instruct 4-bit 17.55GB 缓存、RTX 3060 空闲 11.79GB、依赖可用；feasible；只读；0 训练/0 采集）；下一步 M488 16 对零样本基线 |
 | 2026-12-23 | v2.33 | §6.2 追加 M488 同任务大 VLM 零样本基线 488-measurement-ok（Qwen3-VL-8B-Instruct 4-bit，16 对 M5-V 留出对；dose exact 0.0625、hit±1 0.125、MAE 13.0 键；Inkscape 18.5/Scribus 15.5/Blender 3.75/GIMP 14.25；零样本无标定/8B 非 10¹⁰ 边界；总 37.2s；0 训练/0 采集） |
 | 2026-12-23 | v2.34 | M489 同任务 VLM 基线收口：新增 §6.2.9（M488 Qwen3-VL-8B 4-bit 零样本 16 对 M5-V 留出对：dose exact 0.0625、hit±1 0.125、MAE 13.0 键；Inkscape 18.5/Scribus 15.5/Blender 3.75/GIMP 14.25；对照 127k 策略 0.70–1.0 exact 差距巨大；边界：零样本无标定、8B 非 10¹⁰、16 对、audit_env 4.51.3 不支持 Qwen3VL 改用系统 Python 5.15.1；只读文档；0 训练/0 采集） |
+| 2026-12-23 | v2.35 | §6.2.9 追加 M490 同任务 VLM few-shot 基线 490-measurement-ok（每类 2 worked examples，同 16 对：exact 0.0625、hit±1 0.125、MAE 14.56 键 vs 零样本 M488 13.0，未改善；43.2s；0 训练/0 采集） |
