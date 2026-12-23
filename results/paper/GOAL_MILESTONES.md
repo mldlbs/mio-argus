@@ -194,3 +194,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-23 | v2.03 | **主命题缺口分析**：M486 486-ok（已达成 120/120+40/40+20/20+9/10 live、前向成本 4–5 万×、参数 127,009=1/62,988；缺口：缺同任务 10¹⁰ 大模型基线、端到端成本未测、任务模板单一、~10⁵ 非 10⁸ 口径；只读；0 训练/0 采集） |
 | 2026-12-23 | v2.04 | **大 VLM 基线可行性**：M487 **487-feasibility-ok**（Qwen3-VL-8B-Instruct 4-bit 权重 17.55GB 本地缓存、RTX 3060 空闲 11.79GB、transformers 4.51.3/bitsandbytes 0.50.2/accelerate 1.15.0 可用；feasible；只读不加载；0 训练/0 采集） |
 | 2026-12-23 | v2.05 | **同任务 VLM 零样本基线**：M488 **488-measurement-ok**（Qwen3-VL-8B-Instruct 4-bit，16 对 M5-V 留出对；dose exact 1/16=0.0625、hit±1 2/16=0.125、MAE 13.0 键；对照 127k 策略差距巨大；零样本无标定边界；37.2s；0 训练/0 采集） |
+| 2026-12-23 | v2.06 | **VLM 基线收口**：M489 报告 §6.2.9 + M486 更新（M488 零样本 Qwen3-VL-8B 16 对 exact 0.0625/hit1 0.125/MAE 13.0 键；P0 第一步完成，剩余 10¹⁰ 级/标定 few-shot；只读文档；0 训练/0 采集） |
