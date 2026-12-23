@@ -213,3 +213,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-23 | v2.22 | **Scribus 右侧采集**：M505 **505-collect-ok**（seed55 15/15 有效新任务 start 190–232、22 步/22 唯一 PNG、x 178–230 含 15 步 >203、dx_bad 0、无残留、QGIS canonical ok；189.3s；0 训练/1 采集） |
 | 2026-12-23 | v2.23 | **Scribus 右侧修复训练**：M506 **506-train-ok**（组合数据 1714 对训练 127k 策略 280.87s；旧模型右侧 x>203 x_MAE 6.60/exact 0.267→新模型右侧 22/22 exact 1.0/x_MAE 0.021、原留出 157 对 exact 1.0/x_MAE 0.111；0 采集） |
 | 2026-12-23 | v2.24 | **Scribus 修复 live 复测**：M507 **507-live-ok**（同 M498 seed31 20 任务 20/20 strong、30 步、254.5s；task13/18 0 误差修复；合并 best-checkpoint live **120/120**；QGIS canonical ok/无残留；0 训练/0 采集） |
+| 2026-12-23 | v2.25 | **Scribus 修复闭环收口**：M508 报告 §6.2.13（M502 诊断→M505 采集 15 任务→M506 组合训练 280.87s 旧右 x>203 exact 0.267→新 exact 1.0→M507 同 20 任务 live 20/20 30 步 254.5s；合并 best live 120/120 四类各 30/30）+ §1/M5-16/M486 P2 更新；只读文档；0 训练/0 采集 |
