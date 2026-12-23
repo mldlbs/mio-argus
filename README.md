@@ -80,6 +80,8 @@ MioArgus 不追求与大 VLM 比规模。赌注是：**computer use 是一个窄
 
 **[docs/REPORT.md](docs/REPORT.md)** 把所有线收拢在一起。已测内容摘要：
 
+> **M5 真实 GUI 主报告（最新诚实口径）**：[results/paper/M5_REAL_GUI_REPORT.md](results/paper/M5_REAL_GUI_REPORT.md)（§1 顶部“诚实口径摘要”基于 M454–M507：127,009 参数专用像素策略、四类非地图应用 best/v1 双套 live 120/120、Scribus 域外失败经 M502→M507 闭环修复；模型前向 GPU 0.38–0.49ms 约 39k–50k×，但端到端 12.92–41.85s/task 与 8B 同量级、非 1/100；同任务 Qwen3-VL-8B 4-bit 零/few-shot/显式标定 exact 均 1/16；不宣称 10⁸/10¹⁰ 级或跨类别零样本）。缺口最终对账见 [results/paper/M486_CLAIM_GAP_ANALYSIS.md](results/paper/M486_CLAIM_GAP_ANALYSIS.md) §6；里程碑与状态见 [results/paper/GOAL_MILESTONES.md](results/paper/GOAL_MILESTONES.md)。
+
 | 假设 | 状态 | 关键数字 |
 |------|------|----------|
 | H1 重观察替代参数 | ✅ | 差距随 H 增大：0.29 → 0.65 → 0.92 |
