@@ -217,3 +217,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-23 | v2.26 | **修复闭环后健康检查**：M509 只读 **health-ok**（QGIS canonical ok、无残留应用进程、unpushed 0、预算一致、证据 155/155；0 训练/0 采集） |
 | 2026-12-23 | v2.27 | **最终缺口对账**：M510 **510-ok**（M486 §6 表：P0 本地 8B 完成/残余 10¹⁰；P1 端到端非 1/100；P2 best live 120/120 含 Scribus 修复；P3 摘要完成；只读文档；0 训练/0 采集） |
 | 2026-12-23 | v2.28 | **入口文档指针同步**：M511 **511-ok**（README 综合报告段 + READER_MAP §8 顶部加入 M5 最新指针：127,009 参数、best live 120/120、端到端非 1/100、VLM 1/16 exact、Scribus 修复闭环；只读/最小编辑；0 训练/0 采集） |
+| 2026-12-23 | v2.29 | **指针同步后健康检查**：M512 只读 **health-ok**（QGIS canonical ok、无残留应用进程、unpushed 0、预算一致、证据 162/162；0 训练/0 采集） |
