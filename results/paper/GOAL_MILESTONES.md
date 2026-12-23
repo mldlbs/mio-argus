@@ -229,3 +229,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-24 | v2.38 | **最终对账刷新 + 状态快照**：M521 **521-ok**（M486 §7 快照 M520 health-ok/184/184、best live 120/120、P0–P3/边界；§6 P2 含 M517 跨类量化；报告 §1 基准 M454–M520；预算跨日重置 2026-12-24；只读；0 训练/0 采集） |
 | 2026-12-24 | v2.39 | **新一天健康检查**：M522 只读 **health-ok**（预算 date 2026-12-24/计数 0 一致；QGIS canonical ok、无残留进程、unpushed 0、证据 189/189；0 训练/0 采集） |
 | 2026-12-24 | v2.40 | **例行健康检查**：M523 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 192/192；0 训练/0 采集） |
+| 2026-12-24 | v2.41 | **例行健康检查**：M524 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 195/195；0 训练/0 采集） |
