@@ -1,0 +1,296 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M492 read-only end-to-end live task cost decomposition from completed M454-M458 and M397-M424 live eval JSONs (meta.seconds / summary.n) + M460 forward-only medians; no new live runs, no model inference, 0 train/0 collect",
+  "source_note": "per-task seconds = whole live-eval script wall seconds / n tasks (includes generation, app launch, focus, screenshot capture, model forward, key actions, Ctrl+S waits, headless verification and cleanup); 8B baselines are from earlier different task/config (M5_LATENCY 12.5 s/task; M135 slow-arm 19,089 ms/call)"
+ },
+ "categories": {
+  "inkscape_v7": {
+   "best_checkpoint_live": [
+    {
+     "file": "results/computer_use/m458_inkscape_best_live_eval.json",
+     "tag": "m458",
+     "n": 10,
+     "seconds": 182.5,
+     "total_steps": 18,
+     "per_task_s": 18.25,
+     "per_step_s": 10.139,
+     "verdict": "strong",
+     "success": 10
+    }
+   ],
+   "v1_live": [
+    {
+     "file": "m397_live_v7_explicit_fullscreen_eval.json",
+     "n": 10,
+     "seconds": 171.9,
+     "total_steps": 17,
+     "per_task_s": 17.19,
+     "per_step_s": 10.112,
+     "verdict": "strong"
+    },
+    {
+     "file": "m398_live_v7_explicit_fullscreen_replication.json",
+     "n": 10,
+     "seconds": 173.7,
+     "total_steps": 16,
+     "per_task_s": 17.37,
+     "per_step_s": 10.856,
+     "verdict": "strong"
+    },
+    {
+     "file": "m399_live_v7_near_target_eval.json",
+     "n": 10,
+     "seconds": 137.2,
+     "total_steps": 10,
+     "per_task_s": 13.72,
+     "per_step_s": 13.72,
+     "verdict": "strong"
+    }
+   ],
+   "primary_best": {
+    "file": "results/computer_use/m458_inkscape_best_live_eval.json",
+    "tag": "m458",
+    "n": 10,
+    "seconds": 182.5,
+    "total_steps": 18,
+    "per_task_s": 18.25,
+    "per_step_s": 10.139,
+    "verdict": "strong",
+    "success": 10
+   },
+   "forward_gpu_median_ms": 0.3794,
+   "forward_per_task_ms_est": 0.6829,
+   "forward_share_pct_of_e2e": 0.00374
+  },
+  "scribus_v1": {
+   "best_checkpoint_live": [
+    {
+     "file": "results/computer_use/m455_scribus_best_live_eval.json",
+     "tag": "m455",
+     "n": 10,
+     "seconds": 129.2,
+     "total_steps": 14,
+     "per_task_s": 12.92,
+     "per_step_s": 9.229,
+     "verdict": "strong",
+     "success": 10
+    }
+   ],
+   "v1_live": [
+    {
+     "file": "m406_scribus_policy_v1_live_eval.json",
+     "n": 10,
+     "seconds": 119.7,
+     "total_steps": 14,
+     "per_task_s": 11.97,
+     "per_step_s": 8.55,
+     "verdict": "strong"
+    },
+    {
+     "file": "m407_scribus_policy_v1_near_target_live_eval.json",
+     "n": 10,
+     "seconds": 100.8,
+     "total_steps": 10,
+     "per_task_s": 10.08,
+     "per_step_s": 10.08,
+     "verdict": "strong"
+    },
+    {
+     "file": "m408_scribus_policy_v1_mixed_offset_live_replication.json",
+     "n": 10,
+     "seconds": 109.1,
+     "total_steps": 12,
+     "per_task_s": 10.91,
+     "per_step_s": 9.092,
+     "verdict": "strong"
+    }
+   ],
+   "primary_best": {
+    "file": "results/computer_use/m455_scribus_best_live_eval.json",
+    "tag": "m455",
+    "n": 10,
+    "seconds": 129.2,
+    "total_steps": 14,
+    "per_task_s": 12.92,
+    "per_step_s": 9.229,
+    "verdict": "strong",
+    "success": 10
+   },
+   "forward_gpu_median_ms": 0.4715,
+   "forward_per_task_ms_est": 0.6601,
+   "forward_share_pct_of_e2e": 0.00511
+  },
+  "blender_v1": {
+   "best_checkpoint_live": [
+    {
+     "file": "results/computer_use/m457_blender_best_live_retry.json",
+     "tag": "m457",
+     "n": 10,
+     "seconds": 342.3,
+     "total_steps": 12,
+     "per_task_s": 34.23,
+     "per_step_s": 28.525,
+     "verdict": "strong",
+     "success": 10
+    },
+    {
+     "file": "results/computer_use/m456_blender_best_live_eval.json",
+     "tag": "m456_fail",
+     "n": 10,
+     "seconds": 423.9,
+     "total_steps": 11,
+     "per_task_s": 42.39,
+     "per_step_s": 38.536,
+     "verdict": "fail",
+     "success": 9
+    }
+   ],
+   "v1_live": [
+    {
+     "file": "m413_blender_policy_v1_live_eval.json",
+     "n": 10,
+     "seconds": 356.3,
+     "total_steps": 12,
+     "per_task_s": 35.63,
+     "per_step_s": 29.692,
+     "verdict": "strong"
+    },
+    {
+     "file": "m414_blender_policy_v1_live_replication.json",
+     "n": 10,
+     "seconds": 351.3,
+     "total_steps": 11,
+     "per_task_s": 35.13,
+     "per_step_s": 31.936,
+     "verdict": "strong"
+    }
+   ],
+   "primary_best": {
+    "file": "results/computer_use/m457_blender_best_live_retry.json",
+    "tag": "m457",
+    "n": 10,
+    "seconds": 342.3,
+    "total_steps": 12,
+    "per_task_s": 34.23,
+    "per_step_s": 28.525,
+    "verdict": "strong",
+    "success": 10
+   },
+   "forward_gpu_median_ms": 0.4853,
+   "forward_per_task_ms_est": 0.5824,
+   "forward_share_pct_of_e2e": 0.0017
+  },
+  "gimp_v1": {
+   "best_checkpoint_live": [
+    {
+     "file": "results/computer_use/m454_gimp_best_live_eval.json",
+     "tag": "m454",
+     "n": 10,
+     "seconds": 418.5,
+     "total_steps": 17,
+     "per_task_s": 41.85,
+     "per_step_s": 24.618,
+     "verdict": "strong",
+     "success": 10
+    }
+   ],
+   "v1_live": [
+    {
+     "file": "m422_gimp_policy_v1_live_eval.json",
+     "n": 10,
+     "seconds": 410.9,
+     "total_steps": 17,
+     "per_task_s": 41.09,
+     "per_step_s": 24.171,
+     "verdict": "strong"
+    },
+    {
+     "file": "m423_gimp_policy_v1_live_replication.json",
+     "n": 10,
+     "seconds": 399.2,
+     "total_steps": 15,
+     "per_task_s": 39.92,
+     "per_step_s": 26.613,
+     "verdict": "strong"
+    },
+    {
+     "file": "m424_gimp_policy_v1_near_target_live.json",
+     "n": 10,
+     "seconds": 289.7,
+     "total_steps": 5,
+     "per_task_s": 28.97,
+     "per_step_s": 57.94,
+     "verdict": "strong"
+    }
+   ],
+   "primary_best": {
+    "file": "results/computer_use/m454_gimp_best_live_eval.json",
+    "tag": "m454",
+    "n": 10,
+    "seconds": 418.5,
+    "total_steps": 17,
+    "per_task_s": 41.85,
+    "per_step_s": 24.618,
+    "verdict": "strong",
+    "success": 10
+   },
+   "forward_gpu_median_ms": 0.4636,
+   "forward_per_task_ms_est": 0.7881,
+   "forward_share_pct_of_e2e": 0.00188
+  }
+ },
+ "summary": {
+  "best_ckpt_per_task_s": {
+   "inkscape_v7": 18.25,
+   "scribus_v1": 12.92,
+   "blender_v1": 34.23,
+   "gimp_v1": 41.85
+  },
+  "v1_per_task_s_by_category": {
+   "inkscape_v7": [
+    17.19,
+    17.37,
+    13.72
+   ],
+   "scribus_v1": [
+    11.97,
+    10.08,
+    10.91
+   ],
+   "blender_v1": [
+    35.63,
+    35.13
+   ],
+   "gimp_v1": [
+    41.09,
+    39.92,
+    28.97
+   ]
+  },
+  "forward_only_gpu_ms": {
+   "inkscape_v7_m451_bs32": 0.3794,
+   "scribus_v1_m451_bs64": 0.4715,
+   "blender_v1_m447": 0.4853,
+   "gimp_v1_m450_s2": 0.4636
+  },
+  "forward_share_pct_range": [
+   0.0017,
+   0.00511
+  ],
+  "vs_8b_task_12_5s_ratio": {
+   "inkscape_v7": 1.46,
+   "scribus_v1": 1.03,
+   "blender_v1": 2.74,
+   "gimp_v1": 3.35
+  },
+  "vs_8b_call_19_089s_ratio": {
+   "inkscape_v7": 0.96,
+   "scribus_v1": 0.68,
+   "blender_v1": 1.79,
+   "gimp_v1": 2.19
+  },
+  "conclusion": "End-to-end per-task wall costs 12.92-41.85s (best checkpoints) vs forward-only 0.38-0.49ms; forward is ~0.001-0.005% of end-to-end. Against 8B baselines (12.5s/task; 19.089s/call) end-to-end is same order (0.68-3.35x), NOT 1/100. The 39k-50k x advantage holds only for model forward, not end-to-end task time."
+ },
+ "verdict": "492-measurement-ok"
+}

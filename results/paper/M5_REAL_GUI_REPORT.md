@@ -397,3 +397,4 @@
 | 2026-12-23 | v2.34 | M489 同任务 VLM 基线收口：新增 §6.2.9（M488 Qwen3-VL-8B 4-bit 零样本 16 对 M5-V 留出对：dose exact 0.0625、hit±1 0.125、MAE 13.0 键；Inkscape 18.5/Scribus 15.5/Blender 3.75/GIMP 14.25；对照 127k 策略 0.70–1.0 exact 差距巨大；边界：零样本无标定、8B 非 10¹⁰、16 对、audit_env 4.51.3 不支持 Qwen3VL 改用系统 Python 5.15.1；只读文档；0 训练/0 采集） |
 | 2026-12-23 | v2.35 | §6.2.9 追加 M490 同任务 VLM few-shot 基线 490-measurement-ok（每类 2 worked examples，同 16 对：exact 0.0625、hit±1 0.125、MAE 14.56 键 vs 零样本 M488 13.0，未改善；43.2s；0 训练/0 采集） |
 | 2026-12-23 | v2.36 | M491 VLM few-shot 零结果收口：§6.2.9 追加 M490 对照（同 16 对每类 2 worked examples：exact 0.0625、hit±1 0.125、MAE 14.56 键 vs 零样本 13.0 未改善；Inkscape 20.0/Scribus 15.5/Blender 6.25/GIMP 16.5；43.2s；0 训练/0 采集）；M486 §5 更新 |
+| 2026-12-23 | v2.37 | §6.2 追加 M492 端到端 live 任务成本拆解 492-measurement-ok（best 检查点每任务 12.92–41.85s；前向仅 0.0017–0.0051%；vs 8B 12.5s/task 1.03–3.35×/19.089s 0.68–2.19×；前向 39k–50k× vs 端到端非 1/100；只读；0 训练/0 采集） |
