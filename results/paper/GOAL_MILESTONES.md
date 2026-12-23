@@ -196,3 +196,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-23 | v2.05 | **同任务 VLM 零样本基线**：M488 **488-measurement-ok**（Qwen3-VL-8B-Instruct 4-bit，16 对 M5-V 留出对；dose exact 1/16=0.0625、hit±1 2/16=0.125、MAE 13.0 键；对照 127k 策略差距巨大；零样本无标定边界；37.2s；0 训练/0 采集） |
 | 2026-12-23 | v2.06 | **VLM 基线收口**：M489 报告 §6.2.9 + M486 更新（M488 零样本 Qwen3-VL-8B 16 对 exact 0.0625/hit1 0.125/MAE 13.0 键；P0 第一步完成，剩余 10¹⁰ 级/标定 few-shot；只读文档；0 训练/0 采集） |
 | 2026-12-23 | v2.07 | **VLM few-shot 未改善**：M490 **490-measurement-ok**（Qwen3-VL-8B 每类 2 worked examples，同 16 对；exact 0.0625、hit±1 0.125、MAE 14.56 键 vs 零样本 13.0；差距非简单缺示例；43.2s；0 训练/0 采集） |
+| 2026-12-23 | v2.08 | **VLM few-shot 零结果收口**：M491 报告 §6.2.9 追加 M490（同 16 对每类 2 例 exact 0.0625/hit1 0.125/MAE 14.56 键 vs 零样本 13.0 未改善）+ M486 更新；只读文档；0 训练/0 采集 |

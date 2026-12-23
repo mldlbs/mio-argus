@@ -260,6 +260,11 @@
   3. 16 对小样本、单模型、单 prompt、无 few-shot 示例；
   4. 环境注记：audit_env transformers 4.51.3 不支持 Qwen3VL，实际使用系统 Python（transformers 5.15.1/torch 2.11.0+cu128/bitsandbytes 0.50.2）。
 - 证据：`results/computer_use/m488_vlm_same_task_baseline.json`、`M488_RESULTS.md`。
+- **M490 few-shot 对照（2026-12-23 追加）**：同 16 对 M5-V 留出对，每类别附 2 个 worked examples（非留出截图 + current x/target/step/正确 dose 与公式）：
+  - 总体：dose exact **0.0625（1/16）**、hit±1 **0.125（2/16）**、MAE **14.5625 键**（零样本 M488 为 13.0 → **未改善，略升**）；
+  - 分类 MAE：Inkscape 20.0、Scribus 15.5（exact 0.25）、Blender 6.25、GIMP 16.5；模型仍大量输出 −15/max_keys 端点；
+  - 结论：**差距不是简单缺示例/提示**；但本 few-shot 仍未给显式像素→单位标定公式（示例需模型自行从截图推断映射），且仍为 8B 级非 10¹⁰、16 对小样本；总耗时 43.2s（加载 16.8s）。
+  - 证据：`results/computer_use/m490_vlm_calibrated_baseline.json`、`M490_RESULTS.md`。
 
 ## 7. 变更记录
 
@@ -391,3 +396,4 @@
 | 2026-12-23 | v2.33 | §6.2 追加 M488 同任务大 VLM 零样本基线 488-measurement-ok（Qwen3-VL-8B-Instruct 4-bit，16 对 M5-V 留出对；dose exact 0.0625、hit±1 0.125、MAE 13.0 键；Inkscape 18.5/Scribus 15.5/Blender 3.75/GIMP 14.25；零样本无标定/8B 非 10¹⁰ 边界；总 37.2s；0 训练/0 采集） |
 | 2026-12-23 | v2.34 | M489 同任务 VLM 基线收口：新增 §6.2.9（M488 Qwen3-VL-8B 4-bit 零样本 16 对 M5-V 留出对：dose exact 0.0625、hit±1 0.125、MAE 13.0 键；Inkscape 18.5/Scribus 15.5/Blender 3.75/GIMP 14.25；对照 127k 策略 0.70–1.0 exact 差距巨大；边界：零样本无标定、8B 非 10¹⁰、16 对、audit_env 4.51.3 不支持 Qwen3VL 改用系统 Python 5.15.1；只读文档；0 训练/0 采集） |
 | 2026-12-23 | v2.35 | §6.2.9 追加 M490 同任务 VLM few-shot 基线 490-measurement-ok（每类 2 worked examples，同 16 对：exact 0.0625、hit±1 0.125、MAE 14.56 键 vs 零样本 M488 13.0，未改善；43.2s；0 训练/0 采集） |
+| 2026-12-23 | v2.36 | M491 VLM few-shot 零结果收口：§6.2.9 追加 M490 对照（同 16 对每类 2 worked examples：exact 0.0625、hit±1 0.125、MAE 14.56 键 vs 零样本 13.0 未改善；Inkscape 20.0/Scribus 15.5/Blender 6.25/GIMP 16.5；43.2s；0 训练/0 采集）；M486 §5 更新 |
