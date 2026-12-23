@@ -498,3 +498,4 @@
 | 2026-12-23 | v2.52 | §6.2 追加 M507 Scribus 修复 live 复测 507-live-ok（同 M498 seed31 20 任务 20/20 strong 30 步 254.5s；task13 1 步 exact、task18 2 步 exact；合并 best live 120/120；QGIS canonical ok/无残留；0 训练/0 采集） |
 | 2026-12-23 | v2.53 | M508 Scribus 修复闭环收口：新增 §6.2.13（M502 诊断→M505 采集 15 任务→M506 组合训练旧右 x>203 exact 0.267→新 exact 1.0→M507 同 20 任务 live 20/20；合并 best live 120/120）；§1 摘要/M5-16/M486 P2 更新；只读；0 训练/0 采集 |
 | 2026-12-23 | v2.54 | §6.2 追加 M509 Scribus 修复闭环后只读健康检查 health-ok（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 155/155；0 训练/0 采集） |
+| 2026-12-23 | v2.55 | M510 最终 claim–evidence 缺口对账（M486 §6 表：P0 本地 8B 子线完成/残余 10¹⁰；P1 端到端非 1/100；P2 best live 120/120 含 Scribus 修复/剩余边界；P3 摘要完成；只读；0 训练/0 采集） |

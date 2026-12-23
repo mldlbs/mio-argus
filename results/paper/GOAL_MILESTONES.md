@@ -215,3 +215,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-23 | v2.24 | **Scribus 修复 live 复测**：M507 **507-live-ok**（同 M498 seed31 20 任务 20/20 strong、30 步、254.5s；task13/18 0 误差修复；合并 best-checkpoint live **120/120**；QGIS canonical ok/无残留；0 训练/0 采集） |
 | 2026-12-23 | v2.25 | **Scribus 修复闭环收口**：M508 报告 §6.2.13（M502 诊断→M505 采集 15 任务→M506 组合训练 280.87s 旧右 x>203 exact 0.267→新 exact 1.0→M507 同 20 任务 live 20/20 30 步 254.5s；合并 best live 120/120 四类各 30/30）+ §1/M5-16/M486 P2 更新；只读文档；0 训练/0 采集 |
 | 2026-12-23 | v2.26 | **修复闭环后健康检查**：M509 只读 **health-ok**（QGIS canonical ok、无残留应用进程、unpushed 0、预算一致、证据 155/155；0 训练/0 采集） |
+| 2026-12-23 | v2.27 | **最终缺口对账**：M510 **510-ok**（M486 §6 表：P0 本地 8B 完成/残余 10¹⁰；P1 端到端非 1/100；P2 best live 120/120 含 Scribus 修复；P3 摘要完成；只读文档；0 训练/0 采集） |
