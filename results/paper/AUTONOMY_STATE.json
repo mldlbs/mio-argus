@@ -1,19 +1,19 @@
 {
- "version": 799,
- "updated": "2026-12-24T19:09:25",
- "last_run": "2026-12-24T19:09:25",
+ "version": 800,
+ "updated": "2026-12-24T19:40:12",
+ "last_run": "2026-12-24T19:40:12",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M561-generic-visual-feedback-controller-readonly-feasibility",
-  "what": "Write M561 prereg + read-only feasibility analysis for generic visual feedback controller (Option C): using M550 border-ignore generic detector + generic screenshot diff on existing Phase-1 frames (no live, no app launch, no training, no collection): quantify target center error |c_pre - c_template| normalized, required pixel shift, feasibility of measuring px/key via one-key probe (simulate using existing pre/post frames? for offline feasibility only report center detector accuracy on GIMP holdout pre/target and distribution of required pixel shifts vs one-key shift estimated from generic frames if available; do NOT use GIMP labels for tuning); specify live protocol prereg for later (20 GIMP holdout tasks: press one direction key probe, detect displacement via generic detector, compute remaining keys from target center difference, feedback loop cap steps, success via frozen generic detector+tol 0.004; no app-specific oracle in loop); write results/computer_use/m561_generic_visual_servoing_feasibility.json + M561_RESULTS.md; 561-ok = feasibility stats + live protocol written and check_status_numbers passes; 0 train/0 collect/0 inference/no app launches",
-  "moves": "H' Phase-2 Option C: read-only feasibility analysis and live protocol for generic visual feedback controller using existing frames and M550 detector (0 collection, 0 training)",
-  "expected_delta": "M561_RESULTS.md + feasibility JSON: GIMP holdout pre vs target center differences/required pixel shifts, detector decidability, calibration protocol; check_status_numbers passes; verdict 561-ok; 0 train/0 collect/0 inference",
-  "stop_rule": "read-only image/JSON statistics and docs only: 0 training, 0 collection, no model inference, no app launches; do NOT tune on GIMP (evaluation-only); do not alter existing result JSONs; no Florence; <=15min",
-  "why": "M560 recommended Option C as low-cost 0-training test of whether generic visual feedback suffices; verify detector/center/required-shift feasibility offline before any live probe",
-  "cost": "<=15min read-only; today train 6.36/600, collect 4 cap null"
+  "id": "M562-gimp-generic-visual-servoing-live",
+  "what": "Write M562 prereg + experiments/computer_use/m562_gimp_generic_visual_servoing_live.py: live evaluation (GIMP holdout 20 tasks seed60 already generated) of generic visual feedback controller: open XCF (m551 setup: dialog handling/window/focus/red detect/selection via arrow key once? selection verify can use pixel red detection + arrow keys without relying on headless oracle for feedback; headless read_offsets only final audit), feedback loop uses ONLY 392x248 screenshots + frozen M550 border-ignore detector + tol 0.004: compute c_cur, c_tgt; if |diff|<=tol success; else press 1 direction key probe -> screenshot -> c_after -> px_per_key=|c_after-c_cur|*392 (retry once if 0); remaining keys = clamp(round((c_tgt-c_after)*392/px_per_key), -15,15) -> press keys -> Ctrl+S -> screenshot -> repeat max 8 rounds; success = generic detector match <=0.004 (no headless XCF read in feedback; audit read at end only); record success/20, rounds, keys, px/key, seconds, remaining_pids, QGIS canonical; verdict 562-live-ok = 20 tasks executed and JSON saved (failures honest); 0 train/0 collect; <=20min live; cleanup own GIMP pid; save results/computer_use/m562_gimp_generic_visual_servoing_live.json + M562_RESULTS.md",
+  "moves": "H' Phase-2 Option C: live evaluation of generic visual feedback controller on held-out GIMP 20 tasks (0 collection, 0 training)",
+  "expected_delta": "live GIMP 20-task success/rounds/keys/px-per-key/seconds + audit XCF offsets; m562 JSON + M562_RESULTS.md; verdict 562-live-ok; 0 train/0 collect",
+  "stop_rule": "<=20min live, 0 train/0 collect, temp/scratch only artifacts/computer_use/m5v/, kill only own GIMP pids, restore/verify QGIS canonical, no Florence; feedback loop must not use headless XCF read or app-specific oracle; GIMP evaluation-only no tuning; save partial JSON if interrupted",
+  "why": "M561 offline simulation shows generic detector + one-key probe + visual servoing predicts dose exact 1.0 on GIMP holdout; live test confirms whether generic feedback solves Task A without training or per-app oracle",
+  "cost": "<=20min live evals (0 train/0 collect); today train 6.36/600, collect 4 cap null"
  },
  "attempts": [
   {
@@ -4005,6 +4005,11 @@
    "date": "2026-12-24",
    "action": "M560 H' Phase-2 options read-only review after Phase-1 closure",
    "result": "560-ok: options A-E table + recommendation (C read-only first then A data scale); check_status_numbers passes; 0 train/0 collect/0 inference"
+  },
+  {
+   "date": "2026-12-24",
+   "action": "M561 H' generic visual servoing offline feasibility + live protocol design (read-only)",
+   "result": "561-ok: all 80 tasks decidable; GIMP holdout simulated dose exact 1.0/MAE 0; px/key 0.211; single-round sim_success 0.85; live protocol/kill criteria written; 0 train/0 collect/0 inference"
   }
  ],
  "blockers": [
@@ -4846,7 +4851,8 @@
   "m557_qwen3vl_gimp_holdout_baseline_557_measurement_ok": "M557 same-protocol Qwen3-VL-8B 4-bit baseline on GIMP holdout 20 tasks 557-measurement-ok (blocking-instrument offline; 0 train/0 collect; 63.0s incl load 19.2s; alloc 6.4GB): input current pre screenshot + target_template screenshot (392x248), prompt only arrow keys + signed integer dose [-15,15], no app ID/coords/units; 20/20 valid parsed; dose exact 1/20=0.05, hit1 0.05, MAE 11.7 keys vs zero-dose baseline 11.4; predictions mostly -1 (16/20), few -15/0. M555 13.7M small policy exact 0.10/hit1 0.25/MAE 6.95 slightly better than 8B VLM but both weak on held-out app; 8B not 10^10; still does not support H'. Output m557 JSON + M557_RESULTS.md; GOAL v2.74 report v3.02.",
   "m558_phase1_full_result_consolidated_558_ok": "M558 Phase-1 full result consolidation 558-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.3 added (GIMP holdout 20 tasks same-protocol: M555 13.7M small policy exact 0.100/hit1 0.250/MAE 6.95 vs M557 Qwen3-VL-8B 4-bit exact 0.050/hit1 0.050/MAE 11.7 vs zero-dose 11.4; both weak on held-out app; still does not support H'; 8B not 10^10); M486 section 8 appended Phase-1 closure and next directions (larger cross-app data/more apps/versions/multi-task/better representation, no more tuning on 129-sample setup); GOAL v2.75 report v3.03.",
   "m559_health_check_after_phase1_closure_health_ok": "M559 read-only health check after H' Phase-1 closure health-OK (0 train/0 collect): QGIS canonical ok (scale 318059.1985124024, extent exact); leftovers []; git unpushed 0 (dirty 90 pre-existing unrelated + untracked step script); state/budget ok (v797, date 2026-12-24, train 2/6.36min cap 600, collect 4 cap null); evidence files 282/282 present; issues []; verdict health-ok. Output m559_health_check.json + M559_RESULTS.md; GOAL v2.76 report v3.04.",
-  "m560_phase2_options_review_560_ok": "M560 H' Phase-2 options read-only review 560-OK (0 train/0 collect/0 inference): summarized Phase-1 closure (13.7M M555 GIMP holdout exact 0.10/MAE 6.95; Qwen3-VL-8B M557 exact 0.05/MAE 11.7; zero-does 11.4; both weak; still does not support H'). Options table A-E with cost/budget/risk/kill criteria: A scale cross-app data (more tasks/app, more apps/versions); B representation/output (predict centers/pixel shift/action head); C generic visual feedback controller (M550 generic detector + screenshot-diff key-step probe + visual servoing, 0 training candidate); D GIMP live holdout + same-protocol VLM; E 10^10 availability boundary. Recommendation: M561 read-only C feasibility/protocol first, then A data scale. Output M560_RESULTS.md; GOAL v2.77 report v3.05."
+  "m560_phase2_options_review_560_ok": "M560 H' Phase-2 options read-only review 560-OK (0 train/0 collect/0 inference): summarized Phase-1 closure (13.7M M555 GIMP holdout exact 0.10/MAE 6.95; Qwen3-VL-8B M557 exact 0.05/MAE 11.7; zero-does 11.4; both weak; still does not support H'). Options table A-E with cost/budget/risk/kill criteria: A scale cross-app data (more tasks/app, more apps/versions); B representation/output (predict centers/pixel shift/action head); C generic visual feedback controller (M550 generic detector + screenshot-diff key-step probe + visual servoing, 0 training candidate); D GIMP live holdout + same-protocol VLM; E 10^10 availability boundary. Recommendation: M561 read-only C feasibility/protocol first, then A data scale. Output M560_RESULTS.md; GOAL v2.77 report v3.05.",
+  "m561_generic_visual_servoing_feasibility_561_ok": "M561 H' Phase-2 Option C generic visual feedback controller offline feasibility 561-OK (read-only stats; 0 train/0 collect/0 inference/no app launches): frozen M550 detector decidable 100% (80/80 tasks); simulated px/key median Scribus 0.296, Inkscape 1.096, Blender 3.537, GIMP 0.211; simulated dose exact Scribus 0.95, Inkscape/Blender/GIMP holdout 1.00 (GIMP MAE 0.00); single-round ±15 sim_success 0.85/0.80/1.00/0.85 with all misses requiring >15 keys (multi-round live can continue). Wrote live protocol + kill criteria (live GIMP success <10/20 -> boundary; no headless XCF read in feedback). Output m561 JSON + M561_RESULTS.md; GOAL v2.78 report v3.06."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -5441,6 +5447,44 @@
      "E 10^10 availability boundary review"
     ],
     "recommended_next": "C read-only feasibility/protocol (generic M550 detector + screenshot-diff probe + visual servoing), then A data scale"
+   },
+   "generic_visual_servoing_feasibility_m561": {
+    "date": "2026-12-24",
+    "status": "feasible_offline_ok",
+    "apps": {
+     "scribus_v1": {
+      "decidable": 1.0,
+      "px_per_key_median": 0.296,
+      "dose_exact": 0.95,
+      "dose_mae": 0.1,
+      "sim_success": 0.85
+     },
+     "inkscape_v7": {
+      "decidable": 1.0,
+      "px_per_key_median": 1.096,
+      "dose_exact": 1.0,
+      "dose_mae": 0.0,
+      "sim_success": 0.8
+     },
+     "blender_v1": {
+      "decidable": 1.0,
+      "px_per_key_median": 3.537,
+      "dose_exact": 1.0,
+      "dose_mae": 0.0,
+      "sim_success": 1.0
+     },
+     "gimp_v1_holdout": {
+      "decidable": 1.0,
+      "px_per_key_median": 0.211,
+      "dose_exact": 1.0,
+      "dose_mae": 0.0,
+      "sim_success": 0.85
+     }
+    },
+    "sim_failure_note": "single-round clamp ±15 fails only tasks needing >15 keys; live multi-round loop can continue",
+    "live_protocol": "M550 detector centers current/template + one-key probe px/key + multi-round visual servoing until |c_cur-c_tgt|<=0.004; no headless XCF read in feedback; audit only",
+    "kill_criteria": "live GIMP success <10/20 or detector undecidable >20% -> record boundary; do not tune on GIMP",
+    "note": "handcrafted visual servoing (not learned 10^7-10^8 policy) shows task/feedback itself is solvable generically"
    }
   }
  },
