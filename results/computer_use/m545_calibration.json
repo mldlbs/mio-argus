@@ -1,0 +1,87 @@
+{
+ "meta": {
+  "note": "M545 post-hoc offline calibration of generic success tolerance on captured Scribus Phase-1 frames; read-only; 0 train/0 collect/0 inference",
+  "n_success_tasks": 20,
+  "correct_abs_diff_max": 0.001276,
+  "correct_abs_diff_median": 0.00013,
+  "duplicate_groups_note": "all 20 duplicate groups are noop_01 == final post frame (expected identical no-op control)"
+ },
+ "threshold_table": [
+  {
+   "tol_norm_width": 0.0005,
+   "correct_rate": 0.75,
+   "wrong_all_pairs_fp": 3,
+   "wrong_all_pairs_n": 380,
+   "wrong_all_pairs_fpr": 0.0079,
+   "fpr_le_5pct": true
+  },
+  {
+   "tol_norm_width": 0.001,
+   "correct_rate": 0.75,
+   "wrong_all_pairs_fp": 3,
+   "wrong_all_pairs_n": 380,
+   "wrong_all_pairs_fpr": 0.0079,
+   "fpr_le_5pct": true
+  },
+  {
+   "tol_norm_width": 0.002,
+   "correct_rate": 1.0,
+   "wrong_all_pairs_fp": 6,
+   "wrong_all_pairs_n": 380,
+   "wrong_all_pairs_fpr": 0.0158,
+   "fpr_le_5pct": true
+  },
+  {
+   "tol_norm_width": 0.003,
+   "correct_rate": 1.0,
+   "wrong_all_pairs_fp": 12,
+   "wrong_all_pairs_n": 380,
+   "wrong_all_pairs_fpr": 0.0316,
+   "fpr_le_5pct": true
+  },
+  {
+   "tol_norm_width": 0.005,
+   "correct_rate": 1.0,
+   "wrong_all_pairs_fp": 16,
+   "wrong_all_pairs_n": 380,
+   "wrong_all_pairs_fpr": 0.0421,
+   "fpr_le_5pct": true
+  },
+  {
+   "tol_norm_width": 0.008,
+   "correct_rate": 1.0,
+   "wrong_all_pairs_fp": 41,
+   "wrong_all_pairs_n": 380,
+   "wrong_all_pairs_fpr": 0.1079,
+   "fpr_le_5pct": false
+  },
+  {
+   "tol_norm_width": 0.01,
+   "correct_rate": 1.0,
+   "wrong_all_pairs_fp": 42,
+   "wrong_all_pairs_n": 380,
+   "wrong_all_pairs_fpr": 0.1105,
+   "fpr_le_5pct": false
+  },
+  {
+   "tol_norm_width": 0.015,
+   "correct_rate": 1.0,
+   "wrong_all_pairs_fp": 70,
+   "wrong_all_pairs_n": 380,
+   "wrong_all_pairs_fpr": 0.1842,
+   "fpr_le_5pct": false
+  },
+  {
+   "tol_norm_width": 0.02,
+   "correct_rate": 1.0,
+   "wrong_all_pairs_fp": 96,
+   "wrong_all_pairs_n": 380,
+   "wrong_all_pairs_fpr": 0.2526,
+   "fpr_le_5pct": false
+  }
+ ],
+ "recommended": {
+  "tol_norm_width": 0.002,
+  "rationale": "correct 20/20 (max diff 0.00128) and all-pairs wrong-template FPR 1.58% <=5%; tol 0.02 has FPR 25.26%>"
+ }
+}

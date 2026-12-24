@@ -250,3 +250,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-24 | v2.59 | **H' Phase-0 璇婃柇**锛歁542 **542-ok**锛堥€氱敤楗卞拰鍓嶆櫙妫€娴嬪湪 191 甯? 妫€娴嬬巼 100%銆乧x vs x_before Spearman 0.9996鈥?.0锛涚浉閭诲彉鍖栧抚宸垎 MAD 0.294鈥?.384锛沴eave-one-app-out 鐣欏嚭 GIMP锛汸hase-1 棰勭畻/妯″瀷鍊欓€夛紱缂哄彛锛氭棤鏈彉鍖?undo/鐩爣妯℃澘甯э紱鍙 0 璁粌/0 閲囬泦/0 鎺ㄧ悊锛?|
 | 2026-12-24 | v2.60 | **H' Phase-1 协议设计**：M543 **543-ok**（视觉目标模板 Task A；纯截图 current+target 输入/统一按键；通用检测+目标匹配成功判定与校准；leave-one-app-out 留出 GIMP；10⁷–10⁸ 模型/同协议 8B+10¹⁰边界；采集/训练预算/kill criteria；只读设计 0 训练/0 采集/0 推理） |
 | 2026-12-24 | v2.61 | **H' Phase-1 采集脚本准备**：M544 **544-prep-ok**（编译+dry-run 4 应用各 20 任务 seed60 通过、GIMP 标 holdout、帧 schema pre/target_template/post/no-op/undo、通用像素 helper；不启动应用/0 训练/0 采集/0 推理） |
+| 2026-12-24 | v2.62 | **H' Phase-1 Scribus 采集**：M545 **partial**（20/20 有效、105 PNG/5 类帧齐全、无残留、QGIS canonical ok；dup=20 全为 noop==final post 有意相同；tol=0.02 wrong-template FPR 25.3% → 离线校准 tol=0.002 correct 20/20/FPR 1.58%；373.0s；0 训练/1 采集） |
