@@ -1,19 +1,19 @@
 {
- "version": 803,
- "updated": "2026-12-24T21:09:44",
- "last_run": "2026-12-24T21:09:44",
+ "version": 804,
+ "updated": "2026-12-24T21:49:49",
+ "last_run": "2026-12-24T21:49:49",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M565-gimp-robust-visual-servoing-live",
-  "what": "Write M565 prereg + experiments/computer_use/m565_gimp_robust_visual_servoing_live.py: live evaluation on GIMP holdout 20 tasks (fresh XCF seed60) of robust scale-invariant generic visual servoing: feedback loop ONLY screenshots + frozen M550 detector (border-ignore) + no headless oracle; protocol from M564: if |c_cur-c_tgt| <= 1.0*px_per_key/392? need probe first unless initially within tol? define px_per_key via k=5 key probe toward target -> d5=|c_after-c_cur|*392; if d5<0.6 image px press 5 more keys same dir -> d10 cumulative -> px_per_key=d10/10 else d5/5; success criterion = |c_cur-c_tgt| <= 1.0*(px_per_key/392) (also report <=0.5*px_per_key/392); servo remaining keys = clamp(round((c_tgt-c_cur)*392/px_per_key), -15,15) with <=15 keys/round max 8 rounds, Ctrl+S wait, recapture; if initial state already within strict criterion before probe mark success without action; record success/20 (scale-invariant), <=0.5-key count, audit XCF final error px (read_offsets audit only at end), probe px_per_key values/stability, rounds, seconds, remaining_pids, QGIS canonical; verdict 565-live-ok = 20 tasks executed and JSON saved; 0 train/0 collect; <=30min live",
-  "moves": "H' Phase-2 Option C: live evaluation of robust probe + scale-invariant generic success criterion on GIMP holdout 20 tasks (0 collection, 0 training)",
-  "expected_delta": "M565 live 20-task success under scale-invariant <=1 key criterion (compare M562 retrospective 2/20), <=0.5 key, audit px errors, probe px_per_key, rounds, seconds; m565 JSON + M565_RESULTS.md; verdict 565-live-ok; 0 train/0 collect",
-  "stop_rule": "<=30min live evals; 0 train/0 collect; temp scratch only artifacts/computer_use/m5v/; kill only own GIMP pids; restore/verify QGIS canonical; no Florence; feedback loop must not use headless XCF read/oracle; GIMP evaluation-only no tuning; save partial JSON if interrupted",
-  "why": "M564 defined scale-invariant success criterion and robust k=5/10 probe after M562 metric caveat; live retest tests whether robust probe achieves strict <=1-key success on held-out GIMP",
-  "cost": "<=30min live evals (0 train/0 collect); today train 6.36/600, collect 4 cap null"
+  "id": "M566-m565-result-consolidation",
+  "what": "Read-only docs update: append M565 robust visual servoing block to M5_REAL_GUI_REPORT section 6.3.5 (M562 vs M565 table: M562 fixed tol 20/20 but audit median 5.5px/max 8px, 1-key probe noisy 0.0085-0.4704; M565 robust k=5/10 probe + scale-invariant <=1 key 18/20=0.90, <=0.5 key 17/20=0.85, audit error median/max 1px, px/key 0.198-0.261 median 0.202; comparison with M555 small policy and M557 VLM; explicit boundary: handcrafted controller not 10^7-10^8 learned policy, single template, GIMP evaluation-only, 10^10 untested); update M486_CLAIM_GAP_ANALYSIS.md section 8 Option C conclusion/next (generic feedback makes Task A solvable; H' learned policy needs A data scale or B representation reconstitution); append changelog v3.11; GOAL v2.84; write results/computer_use/M566_RESULTS.md; 566-ok = docs updated and check_status_numbers passes; 0 train/0 collect",
+  "moves": "H' Phase-2 Option C wrap-up: consolidate M565 robust visual servoing result and its boundary vs learned H' (read-only docs)",
+  "expected_delta": "report section 6.3.5 + M486 section 8 update + changelog v3.11 + GOAL v2.84 + M566_RESULTS.md; check_status_numbers passes; verdict 566-ok; 0 train/0 collect",
+  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no Florence",
+  "why": "M565 achieved strict scale-invariant 18/20 live on held-out GIMP with generic feedback, closing Option C; record honestly including non-learned-controller boundary before next Phase-2 decision",
+  "cost": "<=10min read-only; today train 6.36/600, collect 4 cap null"
  },
  "attempts": [
   {
@@ -4025,6 +4025,11 @@
    "date": "2026-12-24",
    "action": "M564 scale-invariant success criterion + robust probe protocol design + M562 retrospective reanalysis (read-only)",
    "result": "564-ok: criterion <=1.0*px_per_key_norm; k=5/10 probe protocol; M562 retrospective strict <=1 key 2/20, <=0.5 key 1/20 vs original 20/20; 0 train/0 collect/0 inference"
+  },
+  {
+   "date": "2026-12-24",
+   "action": "M565 GIMP holdout live robust k=5/10 probe + scale-invariant criterion visual servoing",
+   "result": "565-live-ok: 20/20 executed; <=1 key 18/20=0.90, <=0.5 key 17/20=0.85; audit error median/max 1px; px/key 0.198-0.261; 542.2s; 0 train/0 collect"
   }
  ],
  "blockers": [
@@ -4870,7 +4875,8 @@
   "m561_generic_visual_servoing_feasibility_561_ok": "M561 H' Phase-2 Option C generic visual feedback controller offline feasibility 561-OK (read-only stats; 0 train/0 collect/0 inference/no app launches): frozen M550 detector decidable 100% (80/80 tasks); simulated px/key median Scribus 0.296, Inkscape 1.096, Blender 3.537, GIMP 0.211; simulated dose exact Scribus 0.95, Inkscape/Blender/GIMP holdout 1.00 (GIMP MAE 0.00); single-round ±15 sim_success 0.85/0.80/1.00/0.85 with all misses requiring >15 keys (multi-round live can continue). Wrote live protocol + kill criteria (live GIMP success <10/20 -> boundary; no headless XCF read in feedback). Output m561 JSON + M561_RESULTS.md; GOAL v2.78 report v3.06.",
   "m562_generic_visual_servoing_live_562_live_ok_metric_caveat": "M562 GIMP holdout live generic visual servoing 562-live-ok (1 live eval; 0 train/0 collect; 440.1s=7.34min): 20/20 tasks executed, remaining_pids [], QGIS canonical ok; frozen generic criterion tol=0.004 success 20/20. CRITICAL audit caveat: XCF ground-truth audit error median 5.5 px (mean 4.95, range 0-8); strict <=1px only 2/20 (task1 err1, task9 err0); 4 tasks (5/6/15/18) declared success with zero action (initial 6-8 px away); tol=0.004 in key equivalents ~7.4 keys GIMP / 5.3 Scribus / 1.4 Inkscape / 0.44 Blender -> not scale-invariant; 1-key probe px/key noisy 0.0085-0.4704 vs true ~0.211. Wide visual criterion reaches near target but strict precision unsupported; need scale-invariant generic success (<=0.5*probe px_per_key) and robust probe (e.g., 5-key probe) without GIMP tuning. Output m562 JSON + M562_RESULTS.md; GOAL v2.79 report v3.07.",
   "m563_m562_result_consolidated_563_ok": "M563 M562 live generic visual servoing result consolidation 563-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.4 added (20/20 executed; frozen tol 0.004 generic criterion 20/20 vs audit XCF error median 5.5px range 0-8, strict <=1px only 2/20, 4 zero-action tasks; tol key-equiv GIMP 7.4/Scribus 5.3/Inkscape 1.4/Blender 0.44 not scale-invariant; 1-key probe px/key 0.0085-0.4704 vs true ~0.211; conclusion wide criterion reaches near target but not exact success; need scale-invariant success <=0.5*probe px_per_key + robust probe; no GIMP tuning); M486 section 8 Option C updated; GOAL v2.80 report v3.08.",
-  "m564_strict_metric_redesign_564_ok": "M564 scale-invariant generic success criterion + robust probe design 564-OK (read-only stats/docs; 0 train/0 collect/0 inference): criterion success if |c_cur-c_tgt| <= 1.0*(px_per_key/392) (<=1 key, invariant across apps); optional stricter <=0.5 key; robust probe k=5 direction, if d5<0.6 image px add 5 more keys -> d10/10 with consistency check; servo remaining <=15 keys/round max 8 rounds; no headless oracle in feedback. M562 retrospective audit: error median 5.5px range 0-8; strict <=1 key success 2/20=0.10; <=0.5 key 1/20=0.05; original fixed tol 0.004 20/20 (not scale-invariant). Output m564 JSON + M564_RESULTS.md; GOAL v2.81 report v3.09."
+  "m564_strict_metric_redesign_564_ok": "M564 scale-invariant generic success criterion + robust probe design 564-OK (read-only stats/docs; 0 train/0 collect/0 inference): criterion success if |c_cur-c_tgt| <= 1.0*(px_per_key/392) (<=1 key, invariant across apps); optional stricter <=0.5 key; robust probe k=5 direction, if d5<0.6 image px add 5 more keys -> d10/10 with consistency check; servo remaining <=15 keys/round max 8 rounds; no headless oracle in feedback. M562 retrospective audit: error median 5.5px range 0-8; strict <=1 key success 2/20=0.10; <=0.5 key 1/20=0.05; original fixed tol 0.004 20/20 (not scale-invariant). Output m564 JSON + M564_RESULTS.md; GOAL v2.81 report v3.09.",
+  "m565_gimp_robust_visual_servoing_live_565_live_ok": "M565 GIMP holdout live robust k=5/10 probe + scale-invariant criterion 565-live-ok (1 live eval; 0 train/0 collect; 542.2s=9.04min): 20/20 tasks executed, remaining_pids [], QGIS canonical ok; success <=1 key criterion 18/20=0.90 (fails task1 final_err 0.0012 and task16 0.00093 due oscillation/rounding over 8 rounds, audit 1px each); <=0.5 key 17/20=0.85; audit XCF error median 1.0px max 1.0px (all <=1px); probe px/key median 0.202 range 0.198-0.261 (vs M562 1-key probe 0.0085-0.4704). Handcrafted generic visual servoing (no trained model, not 10^7-10^8 learned policy): shows Task A on held-out GIMP solvable with generic pixel detection + generic screenshot-diff feedback; M555/M557 learning weakness is data/learning-scale issue. Output m565 JSON + M565_RESULTS.md; GOAL v2.83 report v3.10."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -5566,6 +5572,27 @@
      "original_tol_0.004": "20/20"
     },
     "next": "M565 live GIMP 20-task robust probe + scale-invariant criterion"
+   },
+   "robust_visual_servoing_live_m565": {
+    "date": "2026-12-24",
+    "status": "live_ok_scale_invariant",
+    "n": 20,
+    "executed": 20,
+    "success_le1key_n": 18,
+    "success_le1key_rate": 0.9,
+    "success_halfkey_n": 17,
+    "success_halfkey_rate": 0.85,
+    "audit_error_px_median": 1.0,
+    "audit_error_px_max": 1.0,
+    "px_per_key_median": 0.202,
+    "px_per_key_min": 0.19839,
+    "px_per_key_max": 0.26087,
+    "seconds": 542.2,
+    "remaining_pids": [],
+    "qgis_ok": true,
+    "controller": "handcrafted generic visual servoing (no trained model); not a 10^7-10^8 learned policy",
+    "comparison": "M562 fixed tol 20/20 but audit median 5.5px max 8px; M565 robust probe + scale-invariant <=1 key 18/20 (90%) audit <=1px; M555 small policy GIMP holdout offline exact 2/20 MAE 6.95; M557 VLM exact 1/20 MAE 11.7",
+    "evidence": "m565_gimp_robust_visual_servoing_live.json, M565_RESULTS.md"
    }
   }
  },
