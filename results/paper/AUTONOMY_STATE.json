@@ -1,18 +1,18 @@
 {
- "version": 781,
- "updated": "2026-12-24T10:10:10",
- "last_run": "2026-12-24T10:10:10",
+ "version": 782,
+ "updated": "2026-12-24T10:39:28",
+ "last_run": "2026-12-24T10:39:28",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M543-phase1-benchmark-protocol-readonly",
-  "what": "Write M543 prereg + read-only Phase-1 benchmark/collection protocol design for H' (no collection/training): define unified task family with visual target template, shared action interface (screenshot-only input, generic OCR option), collection flow capturing pre-action + post-action + undo screenshots (no reliance on per-app headless oracle for feedback), generic success decision criterion (target template/object-position/pixel-diff thresholds) and miscalibration plan, leave-one-app-out split (hold out GIMP v1) + held-out version if available, 10^7-10^8 model plan (10-20M CNN or 22-32M ViT-S), same-protocol local Qwen3-VL-8B 4-bit baseline (explicit 10^10-unavailable boundary), budget/kill criteria; write results/computer_use/M543_RESULTS.md; 543-ok = protocol/budget/criteria written and check_status_numbers passes; 0 train/0 collect/0 inference",
-  "moves": "Main-claim correction: Phase-1 H' benchmark protocol and collection design (read-only; 0 collection, 0 training)",
-  "expected_delta": "M543_PREREG.md + M543_RESULTS.md: unified task spec/action/feedback/success criterion, collection capture plan & budget, holdout split, model and same-protocol baseline plan, kill criteria; check_status_numbers passes; verdict 543-ok; 0 train/0 collect/0 inference",
-  "stop_rule": "read-only design only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no Florence; <=15min",
-  "why": "M542 confirmed generic screenshot feedback is promising but existing data lacks post-action/unchanged/undo/target-template frames; Phase-1 protocol must specify those before spending collection/training budget",
+  "id": "M544-phase1-collection-script-prep-readonly",
+  "what": "Write M544 prereg + read-only Phase-1 collection script prep for H' (no app launches, no collection, no training): write experiments/computer_use/m544_phase1_collect_prep.py (adapt existing m404/m505-style setup protocol) defining capture flow per task: pre-action frame, target-template frame (object at target via setup script only for capture; manifest keeps x/target for audit only, not policy input), post-action frames per step, >=1 no-op/unchanged control frame, undo/back-action frame; generic success/diff/undo check using only pixels (no per-app headless oracle); dry-run task generation (e.g., 20 tasks/app seed) and compile check; write results/computer_use/M544_RESULTS.md; 544-prep-ok = script compiles + dry-run task generation + capture-plan checks pass and check_status_numbers passes; 0 train/0 collect/0 inference/no app launches",
+  "moves": "Main-claim correction: prepare Phase-1 H' collection script/protocol (read-only prep, no execution)",
+  "expected_delta": "M544_PREREG.md + m544_phase1_collect_prep.py + M544_RESULTS.md: dry-run task lists per app (20 tasks), frame capture plan (pre/target/post/no-op/undo), generic pixel-only evaluation helpers, no-app-launch check; check_status_numbers passes; verdict 544-prep-ok; 0 train/0 collect",
+  "stop_rule": "read-only script preparation only: no app launches, 0 training, 0 collection, no model inference; do not alter existing result JSONs; no Florence; <=15min",
+  "why": "M543 protocol requires new frame types (target template/post-action/no-op/undo) not in existing data; script must be ready and dry-run verified before M545 collection session",
   "cost": "<=15min read-only; today train 0/600, collect 0 cap null"
  },
  "attempts": [
@@ -3915,6 +3915,11 @@
    "date": "2026-12-24",
    "action": "M542 H' Phase-0 read-only generic screenshot-only feedback audit on existing 4-app PNG data",
    "result": "542-ok: generic detector 100% frames, Spearman 0.9996-1.0; diff MAD medians 0.294-4.384; leave-one-app-out holdout GIMP; gaps recorded; 0 train/0 collect/0 inference"
+  },
+  {
+   "date": "2026-12-24",
+   "action": "M543 H' Phase-1 benchmark/collection protocol read-only design",
+   "result": "543-ok: Task A visual-target spec, generic feedback success/calibration, leave-one-app-out GIMP, model/baseline/budget/kill criteria written; check_status_numbers passes; 0 train/0 collect/0 inference"
   }
  ],
  "blockers": [
@@ -4738,7 +4743,8 @@
   "push_resolved_via_system_proxy": "Manual retry succeeded using system HTTP proxy 127.0.0.1:7890 (git -c http.proxy=http://127.0.0.1:7890 push origin master); unpushed=0, commits M537-M539 pushed to origin/master (22af4af). Root cause: system proxy enabled (HKCU ProxyEnable=1 ProxyServer=127.0.0.1:7890) but git env proxy empty; direct github.com:443 blocked/timed out. Blocker cleared.",
   "m540_health_recheck_after_push_unblocked_health_ok": "M540 read-only health recheck after push blocker cleared health-OK (0 train/0 collect): git push resolved via system proxy http://127.0.0.1:7890; M537-M539 commits pushed, unpushed=0; QGIS canonical ok (scale 318059.1985124024, extent exact); leftovers []; state/budget ok (v778, date 2026-12-24, train 0/0.0min cap 600, collect 0 cap null); evidence files 231/231; issues []; verdict health-ok. Output m540_health_check.json + M540_RESULTS.md; GOAL v2.57 report v2.85. Note for future pushes: if direct github:443 fails, use git -c http.proxy=http://127.0.0.1:7890 push origin master.",
   "m541_goal_drift_correction_541_ok": "M541 goal drift correction 541-OK (read-only design/inventory; 0 train/0 collect/0 inference): user noted three drifts (M0-M4 synthetic Tk; M5-QGIS/Notepad env candidates; M5-V per-app 127,009-param policies + per-app external verifiers + single template). Frozen M5-V as per-app engineering evidence only; original H not tested (~1e5 not 1e7-1e8; no 10^10 same-protocol baseline; M517 cross-category 0.1958). New H': 10^7-10^8 policy, screenshot-only (generic OCR only), generic feedback (rescreenshot diff/reversibility), cross-app mixed training, leave-one-app-out whole-app holdout + held-out version, same-protocol comparison vs local Qwen3-VL-8B 4-bit (8B; 10^10 unavailable -> explicit boundary), kill criteria defined. Report section 6.3 added, GOAL v2.58, goal_metrics.general_gui_benchmark added.",
-  "m542_phase0_generic_feedback_audit_542_ok": "M542 H' Phase-0 read-only diagnostic 542-OK (0 train/0 collect/0 inference; 1.7s): generic saturated-foreground detector (HSV S>70 V>70 largest CC area>=20, no per-app parser) on existing 392x248 PNGs detects object in 100% frames (Inkscape 45, Scribus 46, Blender 32, GIMP 46, Scribus right 22) with Spearman(cx_norm, x_before) 0.9996-1.0; generic consecutive-frame MAD medians 4.384/0.548/1.202/0.294/0.566 (all changed pairs; no unchanged pairs -> false positive rate untested). Leave-one-app-out first split: hold out GIMP v1, train Inkscape/Scribus/Blender. Phase-1 plan estimates included (post-action/undo/target-template captures needed; collect ~15-25min; models 10-20M CNN or 22-32M ViT-S; baseline local Qwen3-VL-8B 4-bit not 10^10). Gaps recorded. Output m542_phase0_generic_feedback_audit.py + JSON + M542_RESULTS.md; GOAL v2.59 report v2.87."
+  "m542_phase0_generic_feedback_audit_542_ok": "M542 H' Phase-0 read-only diagnostic 542-OK (0 train/0 collect/0 inference; 1.7s): generic saturated-foreground detector (HSV S>70 V>70 largest CC area>=20, no per-app parser) on existing 392x248 PNGs detects object in 100% frames (Inkscape 45, Scribus 46, Blender 32, GIMP 46, Scribus right 22) with Spearman(cx_norm, x_before) 0.9996-1.0; generic consecutive-frame MAD medians 4.384/0.548/1.202/0.294/0.566 (all changed pairs; no unchanged pairs -> false positive rate untested). Leave-one-app-out first split: hold out GIMP v1, train Inkscape/Scribus/Blender. Phase-1 plan estimates included (post-action/undo/target-template captures needed; collect ~15-25min; models 10-20M CNN or 22-32M ViT-S; baseline local Qwen3-VL-8B 4-bit not 10^10). Gaps recorded. Output m542_phase0_generic_feedback_audit.py + JSON + M542_RESULTS.md; GOAL v2.59 report v2.87.",
+  "m543_phase1_protocol_design_543_ok": "M543 H' Phase-1 benchmark/collection protocol design 543-OK (read-only docs; 0 train/0 collect/0 inference): Task A move-to-visual-target (current screenshot + target template screenshot, unified left/right keys, no app ID/units/x), generic success criterion (generic saturated-foreground detector center match tol 0.02 norm width calibrated on train apps; FPR calibration with no-op/undo/wrong-template frames <=5%), leave-one-app-out holdout GIMP v1 vs train Inkscape/Scribus/Blender, 10^7-10^8 models (10-20M CNN or 22-32M ViT-S), same-protocol local Qwen3-VL-8B baseline (8B not 10^10), collection budget ~25-40min in 1-2 sessions, kill criteria. Output M543_PREREG.md + M543_RESULTS.md; GOAL v2.60 report v2.88."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -4943,6 +4949,17 @@
      "single template only; held-out version missing"
     ],
     "next": "M543 Phase-1 protocol/collection prereg (read-only)"
+   },
+   "phase1_protocol_m543": {
+    "date": "2026-12-24",
+    "status": "protocol_designed_readonly",
+    "task": "Task A move-to-visual-target: input current screenshot + target template screenshot (392x248); unified discrete action {left,right}; no app ID/units/native x input",
+    "success_criterion": "generic saturated-foreground detector center match |c_final-c_target|<=tol (init 0.02 norm width, calibrated on train apps); FPR calibration via no-op/undo/wrong-template frames; require FPR<=5%",
+    "split": "leave-one-app-out holdout GIMP v1 (zero contact in training/rules/tuning); train Inkscape v7 + Scribus v1 + Blender v1; held-out version unavailable boundary",
+    "models": "10^7-10^8: 10-20M CNN or 22-32M ViT-S/16; single training <=90min; same-protocol baseline local Qwen3-VL-8B 4-bit (8B; 10^10 unavailable boundary)",
+    "budget_estimates": "collection 20 tasks/app x 4 apps ~25-40min in 1-2 sessions; extra frames: target template, post-action, no-op, undo",
+    "kill_criteria": "holdout GIMP <= trivial baseline; generic feedback undecidable or FPR>5%; 8B >= small policy; 10^10 unavailable boundary; 3 consecutive failures -> section 5",
+    "next": "M544 Phase-1 collection script prep (read-only, no execution)"
    }
   }
  },
