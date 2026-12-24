@@ -1,0 +1,87 @@
+{
+ "meta": {
+  "note": "M552 H' Phase-1 training PREP dry-run only: architecture param count, data loader sample audit from 3 train apps; NO training, NO inference, NO app launches; GIMP holdout untouched",
+  "seed": 0,
+  "epochs": 80,
+  "batch": 16,
+  "lr": 0.0003,
+  "input_tensor": "[B, 6, 248, 392] (current RGB + target-template RGB)",
+  "output": "scalar signed dose in keys in [-15,15] (decomposed to uniform left/right key presses)",
+  "max_dose": 15
+ },
+ "model": {
+  "name": "Phase1DualFrameNet",
+  "n_params": 13699585,
+  "params_in_1e7_1e8": true
+ },
+ "data": {
+  "train_apps": [
+   "inkscape_v7",
+   "scribus_v1",
+   "blender_v1"
+  ],
+  "holdout_app_excluded": "gimp_v1",
+  "per_app_samples": {
+   "inkscape_v7": {
+    "n_pre": 20,
+    "n_post": 24,
+    "n_total": 44
+   },
+   "scribus_v1": {
+    "n_pre": 20,
+    "n_post": 25,
+    "n_total": 45
+   },
+   "blender_v1": {
+    "n_pre": 20,
+    "n_post": 20,
+    "n_total": 40
+   }
+  },
+  "n_samples_total": 129,
+  "dose_min": -15,
+  "dose_max": 15,
+  "n_gimp_refs_in_train_samples": 0,
+  "n_missing_pngs": 0,
+  "n_bad_dirs": 0,
+  "train_manifest_contains_gimp_path": false
+ },
+ "budget_plan": {
+  "single_run_cap_minutes": 90,
+  "estimated_epochs": 80,
+  "note": "80 epochs on ~130 samples (batch16, ~9 steps/epoch) with 13M model: estimate <=15min GPU; exact timing recorded when M553 training runs under separate prereg"
+ },
+ "same_protocol_baseline_plan": {
+  "model": "Qwen/Qwen3-VL-8B-Instruct 4-bit (local; 8B explicitly NOT 10^10)",
+  "input": "same current screenshot + target template screenshot (392x248) via prompt; unified signed dose answer",
+  "eval": "GIMP holdout 20 tasks pre frames vs target templates (offline; manifest x used only for scoring)",
+  "boundary": "10^10 unavailable locally -> explicit '10^10 untested' boundary; no GIMP tuning"
+ },
+ "sample_examples_head": [
+  {
+   "app": "inkscape_v7",
+   "task": 1,
+   "frame_kind": "pre",
+   "current_png": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/inkscape_v7/pngs/task01_pre.png",
+   "target_png": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/inkscape_v7/pngs/task01_target_template.png",
+   "dose": -14
+  },
+  {
+   "app": "inkscape_v7",
+   "task": 1,
+   "frame_kind": "post1",
+   "current_png": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/inkscape_v7/pngs/task01_step01_post.png",
+   "target_png": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/inkscape_v7/pngs/task01_target_template.png",
+   "dose": 0
+  },
+  {
+   "app": "inkscape_v7",
+   "task": 2,
+   "frame_kind": "pre",
+   "current_png": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/inkscape_v7/pngs/task02_pre.png",
+   "target_png": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/inkscape_v7/pngs/task02_target_template.png",
+   "dose": 12
+  }
+ ],
+ "prep_ok": true
+}

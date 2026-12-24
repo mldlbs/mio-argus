@@ -578,3 +578,4 @@
 | 2026-12-24 | v2.94 | §6.3 追加 M549 H' Phase-1 Blender Task A 采集 partial（20/20 有效、5 类帧、100 PNG/77 唯一、dup23=20 有意 noop==post + 3 有意 pre==undo；通用检测 19/20（task5 UI 元素竞争）、distinct-target FPR 0.83%；953.3s；0 训练/1 采集） |
 | 2026-12-24 | v2.95 | §6.3 追加 M550 H' 三应用通用检测修订校准 550-ok（忽略贴边连通块：Scribus 20/20 FPR 3.17%、Inkscape 20/20 FPR 1.86%、Blender 20/20 FPR 1.67%（task5 修复）；helper 更新+编译/dry-run；0 训练/0 采集/0 推理/不启动应用） |
 | 2026-12-24 | v2.96 | §6.3 追加 M551 H' Phase-1 GIMP 留出应用采集 collected-ok（20/20 有效、5 类帧、104 PNG/84 唯一、20 有意 dup、0 意外 dup、无残留、QGIS canonical ok；冻结留出评估 20/20 正确/FPR 5.00%；1146.6s；0 训练/1 采集） |
+| 2026-12-24 | v2.97 | §6.3 追加 M552 H' Phase-1 训练脚本准备 552-prep-ok（13,699,585 参数量 10⁷–10⁸ 双帧策略；三训练应用 129 样本；GIMP 引用 0；编译+dry-run；0 训练/0 采集/0 推理/不启动应用） |
