@@ -267,3 +267,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-24 | v2.76 | **Phase-1 结案后健康检查**：M559 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 282/282；0 训练/0 采集） |
 | 2026-12-24 | v2.77 | **H' Phase-2 选项评审**：M560 **560-ok**（A 扩跨应用数据/B 表示重构/C 通用视觉反馈控制器（0 训练，推荐先只读可行性+协议）/D GIMP live+同协议 VLM/E 10¹⁰ 边界；只读文档；0 训练/0 采集/0 推理） |
 | 2026-12-24 | v2.78 | **H' 通用视觉伺服可行性**：M561 **561-ok**（冻结 M550 检测器 100% 可判 80/80；模拟 px/key Scribus 0.296/Inkscape 1.096/Blender 3.537/GIMP 0.211；模拟 dose exact 0.95/1.0/1.0/**GIMP 留出 1.0**；单轮 sim_success 0.80–1.00（未过项均 >15 键需多轮）；live 协议/kill criteria；只读 0 训练/0 采集/0 推理） |
+| 2026-12-24 | v2.79 | **H' 通用视觉伺服 live**：M562 **562-live-ok**（GIMP 留出 20 任务执行；冻结 tol=0.004 通用判据 success 20/20，但审计 XCF 真值误差中位 5.5 px/0–8 px、严格≤1 px 仅 2/20、4 任务零动作、1 键探测 px/key 0.0085–0.4704 噪声大、tol 非尺度不变；440.1s；0 训练/0 采集） |
