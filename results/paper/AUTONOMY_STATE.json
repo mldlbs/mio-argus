@@ -1,19 +1,19 @@
 {
- "version": 818,
- "updated": "2026-12-25T05:40:22",
- "last_run": "2026-12-25T05:40:22",
+ "version": 819,
+ "updated": "2026-12-25T06:22:52",
+ "last_run": "2026-12-25T06:22:52",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M580-spatial-v2-linear-layernorm-joint-input",
-  "what": "Write M580 prereg + experiments/computer_use/m580_phase1_spatial_v2_policy.py: corrected coordinate-aware architecture Phase1SpatialNetV2 (10^7-10^8 params, ~34M): 6-channel joint input [B,6,248,392] (current+target concatenated, channels distinguish frames) through same conv trunk to 768x8x13 (no global avg pool), flatten 79,872 -> LayerNorm(79,872) -> FC256 ReLU -> FC1 LINEAR output (NO sigmoid) predicting d_norm*100; fixes M579 diagnosed collapse (sigmoid saturation, unnormalized high-norm features, frame ambiguity). Same combined seed60+61+62 387 samples (Scribus 132/Inkscape 135/Blender 120; GIMP NEVER in training, hard assert no gimp); same protocol seed0/Batch16/LR3e-4/400ep/MSE; 1 training run (~23min GPU), save policy_phase1_spatial_v2_m580.pt; evaluate GIMP holdout 20 tasks offline same metrics (visual px MAE/max, key-equivalent via M565 px_per_key, <=1 key rate, key MAE unclamped, clamp +/-15 exact/hit1/MAE) + train apps; compare M574 (1.015px/4.766 keys/<=1key 0.20/clamp MAE 3.55) and M578 collapse; gate nightly_audit --fast crop_fit+label_health PASS + prereg + no concurrent training; save results/computer_use/m580_phase1_spatial_v2_policy.json + M580_RESULTS.md; verdict 580-train-ok = train + checkpoint + GIMP eval complete + JSON/MD saved; 0 collect; wall <=45min",
-  "moves": "H' Phase-2 architecture fix: Phase1SpatialNetV2 linear-output LayerNorm spatial model on 387 samples, GIMP holdout eval (0 collection)",
-  "expected_delta": "m580 JSON + M580_RESULTS.md: GIMP holdout visual MAE/keys/<=1key/clamp metrics for corrected spatial V2 vs M574 (1.015px/4.766/0.20/3.55) and M578 collapse; verdict 580-train-ok; GOAL v2.98; changelog v3.25; 1 train ~23min, 0 collect",
-  "stop_rule": "wall <=45min, 1 GPU training run (~23min; single run <=90min), 0 collection, no app launches; gate nightly_audit --fast crop_fit+label_health PASS + prereg + no concurrent training; GIMP holdout evaluation-only no tuning; params assert 1e7-1e8; same 387-sample protocol no hyperparameter search; save JSON if interrupted; audit_env python",
-  "why": "M579 diagnosed M578 collapse as sigmoid saturation with unnormalized flat features and frame ambiguity; corrected architecture keeps spatial coordinates with linear output, LayerNorm, and 6ch joint input; tests whether spatial coordinate information can now improve on M574's 1.015px pixel error",
-  "cost": "~23min GPU (1 run), 0 collect; today 2026-12-25 train 5 runs/60.38min cap 600, collect 6 cap null"
+  "id": "M581-m580-consolidation-and-phase2-learned-policy-verdict",
+  "what": "Read-only docs update: append M580 spatial V2 negative result block to M5_REAL_GUI_REPORT section 6.3.11 (M574 13.7M global-pool 1.015px/4.766 keys/<=1key 0.20 vs M578 33.9M siamese collapse 2.849px/13.54/0 vs M580 34.1M V2 11.066px/53.186/0; M580 loss 13.09->0.125 no collapse, train apps 0.58-1.38px good, GIMP constant d_pred~-0.029 OOD overfit); update M486_CLAIM_GAP_ANALYSIS.md section 8 with Phase-2 learned-policy ledger: A data scale 129->253->387 diminishing/non-monotonic; B pixel-shift vs key-dose similar; C handcrafted generic feedback 18/20 (non-learned); D local Qwen3-VL-8B 4-bit 1/20; architectures (M578 collapse, M580 OOD overfit) failed; verdict: under current 3-app synthetic same-appearance data & from-scratch 10^7-10^8 tiny CNN, H' learned policy is NOT supported on held-out GIMP (best learned M574 <=1key 0.20, 1.015px; far from M565 18/20); remaining directions require new prereg: cross-app appearance/layout/color/size diversity collection or pretrained visual backbone / larger 10^8-class architecture; GIMP eval-only; 10^10 untested); append changelog v3.26; GOAL v2.99; write results/computer_use/M581_RESULTS.md; 581-ok = docs updated and check_status_numbers passes; 0 train/0 collect",
+  "moves": "H' Phase-2 wrap-up: consolidate M580 negative result and record honest Phase-2 learned-policy verdict (read-only docs)",
+  "expected_delta": "report section 6.3.11 + M486 section 8 Phase-2 ledger/verdict + changelog v3.26 + GOAL v2.99 + M581_RESULTS.md; check_status_numbers passes; verdict 581-ok; 0 train/0 collect",
+  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no Florence",
+  "why": "M580 V2 failed on held-out GIMP via severe OOD overfit despite good train-app fit; together with M555-M576 this closes the current Phase-2 learned-policy configuration honestly and sets conditions for any future attempt (appearance diversity or pretrained backbone)",
+  "cost": "<=10min read-only; today train 6 runs/72.62min cap 600, collect 6 cap null"
  },
  "attempts": [
   {
@@ -4100,6 +4100,11 @@
    "date": "2026-12-25",
    "action": "M579 M578 collapse consolidation + read-only diagnosis (forward-only on existing checkpoint/PNGs)",
    "result": "579-ok: sigmoid saturation logits -37..-146 x=0; frame cos 0.993-0.997; feat norm 74-84; zero-output MSE 5.95745=plateau; docs report 6.3.10 + M486 section 8 + diagnosis JSON; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-25",
+   "action": "M580 Phase1SpatialNetV2 corrected spatial architecture (6ch joint input + LayerNorm + linear output) train on 387 samples + GIMP holdout eval",
+   "result": "580-train-ok: loss 13.09->0.125 no collapse; train apps 0.58-1.38px good; GIMP OOD overfit constant d_pred~-0.029 -> visual 11.07px, keys 53.19, <=1key 0/20, clamp MAE 13.9; 12.24min 1 train 0 collect"
   }
  ],
  "blockers": [
@@ -4137,8 +4142,8 @@
  ],
  "budget": {
   "date": "2026-12-25",
-  "train_runs_today": 5,
-  "train_minutes_today": 60.38,
+  "train_runs_today": 6,
+  "train_minutes_today": 72.62,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 6,
@@ -4960,7 +4965,8 @@
   "m576_hybrid_live_576_live_ok": "M576 hybrid (frozen M574 pixel-shift learned initial displacement + M565 generic k=5/10 probe & scale-invariant feedback loop) live on GIMP holdout 20 tasks 576-LIVE-OK (0 train/0 collect; 587.2s=9.79min; remaining_pids [], QGIS canonical ok): <=1 key 18/20=0.90 (same as pure M565 18/20), <=0.5 key 16/20=0.80 (vs M565 17/20), audit available 19/19 <=1px median/max 1px; learned initial keys median 2/abs sum 166; hybrid rounds 28 vs M565 42 (-33%) but total keys 360 vs 308 (+17%), slower 587.2s vs 542.2s; task1 detector_undecidable_initial (no action; M565 task1 also failed via oscillation), task16 oscillation. Conclusion: no net success/efficiency gain from learned prior given M574 accuracy; generic feedback is main driver; learned 13.7M policy still far from H' goal; next cross-app appearance diversity or stronger backbone/architecture, GIMP evaluation-only. Output m576 JSON + M576_RESULTS.md; GOAL v2.94 report v3.21.",
   "m577_m576_hybrid_consolidated_577_ok": "M577 M576 hybrid live result consolidation 577-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.9 added (M565 pure generic vs M576 hybrid: <=1 key 18/20 both, <=0.5 key 16/20 vs 17/20, audit 19/19 <=1px, learned init keys median 2/sum 166, rounds 28 vs 42 -33% but total keys 360 vs 308 +17%, 587.2s vs 542.2s; task1 initial detector fail, task16 oscillation; learned M574 prior insufficient, generic feedback primary driver; hybrid not pure learned policy; 13.7M not 10^8/10^10); M486 section 8 updated (next spatial coordinate-aware architecture or cross-app appearance diversity; stop same-template seed scaling). GOAL v2.95 report v3.22.",
   "m578_spatial_coord_policy_578_train_ok_collapse": "M578 Phase1SpatialNet 578-TRAIN-OK but training collapsed (1 train run 1376.24s=22.94min, 0 collect): 33.95M params siamese shared conv trunk (no global avg pool) + flatten FC256->FC1 sigmoid x per frame, output (x_tgt-x_cur)*100; loss ep1 15.27 -> ep20 5.957 then flat 5.95745 through ep400; checkpoint predicts d_pred~0 (frame outputs collapse equal). GIMP holdout 20 tasks: visual MAE 2.849px max 5.243 (vs M574 1.015), key-equivalent 13.544 (=zero baseline), <=1 key 0/20, key MAE unclamped 13.0, clamp exact/hit1 0/0, clamp MAE 11.4 (=zero baseline). Train apps also worse (visual px 2.11/8.23/6.38). Negative result for this spatial arch; root-cause read-only diagnosis next. GIMP eval-only no tuning; 33.9M within 10^7-10^8, not 10^8/10^10. Output m578 JSON + M578_RESULTS.md; GOAL v2.96 report v3.23; budget today train 5 runs/60.38min.",
-  "m579_m578_collapse_diagnosed_579_ok": "M579 M578 collapse consolidation + read-only diagnosis 579-OK (0 train/0 collect/0 inference except forward diagnosis 1.59s): report section 6.3.10 added (M574 13.7M global-pool pixel-shift vs M578 33.9M spatial siamese flatten sigmoid: GIMP visual MAE 2.849px vs 1.015, key-equiv 13.544 vs 4.766, <=1 key 0 vs 0.20, clamp MAE 11.4 vs 3.55; train apps worse). Diagnosis on frozen checkpoint (10 train + 10 GIMP): logits train mean -70.47/-70.00 (range -145.8 to -37.9), GIMP -37.38/-37.39; sigmoid x_cur=x_tgt=0.0 exactly; feature norms 74-84 unnormalized; frame feature cosine 0.993-0.997; output 0 MSE=target variance 5.95745 equals plateau -> sigmoid saturation underflow + vanishing gradients. Fix conditions: linear output + LayerNorm + 6ch joint input distinguishing frames. M574 13.7M global-pool remains best learned policy. M486 section 8 updated. GOAL v2.97 report v3.24."
+  "m579_m578_collapse_diagnosed_579_ok": "M579 M578 collapse consolidation + read-only diagnosis 579-OK (0 train/0 collect/0 inference except forward diagnosis 1.59s): report section 6.3.10 added (M574 13.7M global-pool pixel-shift vs M578 33.9M spatial siamese flatten sigmoid: GIMP visual MAE 2.849px vs 1.015, key-equiv 13.544 vs 4.766, <=1 key 0 vs 0.20, clamp MAE 11.4 vs 3.55; train apps worse). Diagnosis on frozen checkpoint (10 train + 10 GIMP): logits train mean -70.47/-70.00 (range -145.8 to -37.9), GIMP -37.38/-37.39; sigmoid x_cur=x_tgt=0.0 exactly; feature norms 74-84 unnormalized; frame feature cosine 0.993-0.997; output 0 MSE=target variance 5.95745 equals plateau -> sigmoid saturation underflow + vanishing gradients. Fix conditions: linear output + LayerNorm + 6ch joint input distinguishing frames. M574 13.7M global-pool remains best learned policy. M486 section 8 updated. GOAL v2.97 report v3.24.",
+  "m580_spatial_v2_policy_580_train_ok_ood_overfit": "M580 Phase1SpatialNetV2 580-TRAIN-OK but severe OOD overfit (1 train run 734.66s=12.24min, 0 collect): 34.1M params 6ch joint input -> conv trunk 768x8x13 (no GAP) -> flatten 79,872 -> LayerNorm -> FC256 -> FC1 linear predicting d_norm*100. Loss 13.09 -> 0.431 (ep20) -> 0.099 (ep60) -> 0.125 (ep400): no saturation collapse, train apps good (visual MAE Scribus 0.993px / Inkscape 0.578px / Blender 1.378px). BUT GIMP holdout severe OOD overfit: predictions near-constant d_pred ~ -0.029 (~ -56 keys) regardless of target -> visual MAE 11.066px max 16.026, key-equivalent 53.186 (worse than zero baseline 13.544), <=1 key 0/20, key MAE unclamped 52.456, clamp exact 0.15/hit1 0.20/MAE 13.9 (coincidental negative clamp hits). Best learned remains M574 1.015px <=1key 0.20. Bottleneck likely pretrained visual representation / appearance diversity, not sample count. GIMP eval-only no tuning; 34M within 10^7-10^8 not 10^8/10^10. Output m580 JSON + M580_RESULTS.md; GOAL v2.98 report v3.25; budget today train 6 runs/72.62min."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -6122,6 +6128,57 @@
     "fix_conditions": "linear output (no sigmoid) + LayerNorm on flattened features + 6-channel joint input explicitly distinguishing current/target frames",
     "next": "M580 Phase1SpatialNetV2 fixed architecture (1 train ~23min, 0 collect)",
     "evidence": "m579_spatial_collapse_diagnosis.json, M579_RESULTS.md"
+   },
+   "spatial_v2_policy_m580": {
+    "date": "2026-12-25",
+    "status": "trained_ok_severe_ood_overfit_negative",
+    "arch": "Phase1SpatialNetV2: 6ch joint input -> conv trunk 768x8x13 (no GAP) -> flatten 79,872 -> LayerNorm -> FC256 -> FC1 linear (no sigmoid) predicting d_norm*100",
+    "params": 34109953,
+    "n_samples": 387,
+    "epochs": 400,
+    "train_seconds": 734.66,
+    "train_minutes": 12.24,
+    "elapsed_seconds": 742.1,
+    "final_loss": 0.125084,
+    "loss_note": "13.0886 (ep1) -> 0.4315 (ep20) -> 0.0994 (ep60) -> 0.1251 (ep400); no saturation collapse",
+    "holdout_gimp": {
+     "visual_err_px_mae": 11.0659,
+     "visual_err_px_max": 16.0263,
+     "visual_err_keys_mae": 53.186,
+     "le1key_rate": 0.0,
+     "key_mae_unclamped": 52.456,
+     "exact_clamped15": 0.15,
+     "hit1_clamped15": 0.2,
+     "key_mae_clamped15": 13.9,
+     "zero_baseline_clamp_mae": 11.4,
+     "d_pred_abs_median": 0.028832,
+     "note": "GIMP inputs mapped to near-constant d_pred ~ -0.029 (~ -56 keys) regardless of target sign/magnitude; severe OOD overfit; clamp exact/hit1 coincidental for negative tasks"
+    },
+    "train_apps": {
+     "scribus_v1": {
+      "n": 132,
+      "visual_px_mae": 0.993,
+      "err_keys": 3.355,
+      "le1key": 0.197,
+      "clamp_mae": 2.886
+     },
+     "inkscape_v7": {
+      "n": 135,
+      "visual_px_mae": 0.5776,
+      "err_keys": 0.527,
+      "le1key": 0.8074,
+      "clamp_mae": 0.563
+     },
+     "blender_v1": {
+      "n": 120,
+      "visual_px_mae": 1.3776,
+      "err_keys": 0.389,
+      "le1key": 0.9,
+      "clamp_mae": 0.658
+     }
+    },
+    "conclusion": "V2 fixes M578 saturation collapse (train apps 0.58-1.38px good) but 34M spatial flatten head severely overfits 3-app synthetic appearance; GIMP holdout constant output ~-0.029 -> 11.07px / 53.19 keys / <=1key 0/20 worse than zero baseline keys 13.54; best learned remains M574 1.015px <=1key 0.20; bottleneck pretraining/appearance diversity not sample count",
+    "evidence": "m580_phase1_spatial_v2_policy.json, M580_RESULTS.md"
    }
   }
  },
