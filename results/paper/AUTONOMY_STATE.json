@@ -1,19 +1,19 @@
 {
- "version": 812,
- "updated": "2026-12-25T02:41:36",
- "last_run": "2026-12-25T02:41:36",
+ "version": 813,
+ "updated": "2026-12-25T03:33:18",
+ "last_run": "2026-12-25T03:33:18",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M574-option-a-retrain-387-samples-both-representations",
-  "what": "Write M574 prereg + experiments/computer_use/m574_option_a_retrain_seed62.py: retrain both 13.7M Phase1DualFrameNet representations on combined seed60+seed61+seed62 data (387 samples: Scribus 45+41+46=132, Inkscape 44+43+48=135, Blender 40+40+40=120; valid tasks only; GIMP NEVER loaded in training, hard assert no gimp) with same protocol seed0/Batch16/LR3e-4/400ep/MSE (~11min each, total wall <=60min): (A) key-dose target (M555 protocol) and (B) pixel-shift d_c_norm*100 (M568 protocol, labels via frozen M550 border-ignore detector). Evaluate both on GIMP holdout 20 tasks offline with same M571 metrics (key-dose exact/hit1/MAE clamp +/-15 vs zero baseline 11.4; pixel-shift visual err px MAE/max, key-equivalent err via M565 per-task px_per_key, <=1 key rate, key MAE unclamped, clamp exact/hit1/MAE) + train-app combined metrics; compare trend vs M555 (0.10/0.25/6.95), M568 (2.64px/12.55/0.05/0.20/0.25/7.50), M571 253 samples (key 0.20/0.25/3.15; pix 1.03px/4.75/0.05/0.15/0.20/3.80) and M565 handcrafted 18/20. Gate nightly_audit --fast (crop_fit+label_health PASS) + prereg + no concurrent run before training; save results/computer_use/m574_option_a_retrain_seed62.json + M574_RESULTS.md; verdict 574-train-ok = both trainings + GIMP eval complete + JSON/MD saved; 0 collect; total wall <=60min",
-  "moves": "H' Phase-2 Option A data scale trend test: retrain both representations on 387 samples (seed60+61+62) and evaluate on held-out GIMP (0 collection)",
-  "expected_delta": "m574 JSON + M574_RESULTS.md: GIMP holdout metrics for key-dose and pixel-shift policies trained on 387 samples vs 253-sample M571 and seed60 baselines; trend check whether error continues decreasing toward <=1 key precision; verdict 574-train-ok; GOAL v2.92; changelog v3.19; 2 trainings ~22min, 0 collect",
-  "stop_rule": "total wall <=60min, <=2 GPU training runs (~11min each; single run <=90min), 0 collection, no app launches; gate nightly_audit --fast crop_fit+label_health PASS + prereg + no concurrent training; GIMP holdout evaluation-only no tuning; same protocol no hyperparameter search; save JSON if interrupted; audit_env python for training",
-  "why": "M571 showed ~2x data (129->253) reduced GIMP holdout error ~2.2-2.6x but strict precision still low; M573 added 134 more samples (combined 387) to test whether the data-scale trend continues toward strict <=1 key precision",
-  "cost": "~22min GPU (2 runs), 0 collect; today 2026-12-25 train 2 runs/14.78min cap 600, collect 6 cap null"
+  "id": "M575-m574-result-consolidation",
+  "what": "Read-only docs update: append M574 Option A trend test result block to M5_REAL_GUI_REPORT section 6.3.8 (M571 253 vs M574 387 samples: pixel-shift <=1 key 0.05->0.20 (4/20 tasks 7/12/13/20), hit1 0.20->0.25, clamp MAE 3.80->3.55, visual MAE 1.03->1.01px flat max worse 2.42->3.51, key-equivalent 4.75->4.77 flat; key-dose regressed exact 0.20->0.0/hit1 0.25->0.0/MAE 3.15->3.85 while train apps near-perfect exact 0.712/0.800/0.742 hit1 1.0 MAE 0.288/0.200/0.258 -> overfit/appearance domain gap; data trend not monotonic; still far from M565 18/20; GIMP eval-only no tuning; 13.7M not 10^8/10^10; not H' solved); update M486_CLAIM_GAP_ANALYSIS.md section 8 Option A conclusion/next (pure same-template seed scaling insufficient; next hybrid learned+generic visual feedback closed loop, or cross-app appearance/domain diversity collection); append changelog v3.20; GOAL v2.93; write results/computer_use/M575_RESULTS.md; 575-ok = docs updated and check_status_numbers passes; 0 train/0 collect",
+  "moves": "H' Phase-2 Option A wrap-up: consolidate M574 non-monotonic data-scale result and set next direction (read-only docs)",
+  "expected_delta": "report section 6.3.8 + M486 section 8 update + changelog v3.20 + GOAL v2.93 + M575_RESULTS.md; check_status_numbers passes; verdict 575-ok; 0 train/0 collect",
+  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no Florence",
+  "why": "M574 showed data scaling is not monotonic (key-dose GIMP regression, train-app overfit, pixel-shift flat visual error) - must consolidate honestly and pivot to hybrid feedback or diversity before spending more budget",
+  "cost": "<=10min read-only; today train 4 runs/37.44min cap 600, collect 6 cap null"
  },
  "attempts": [
   {
@@ -4070,6 +4070,11 @@
    "date": "2026-12-25",
    "action": "M573 Option A stage 2: collect seed62 20 tasks/app x 3 train apps (Scribus/Inkscape/Blender); 0 train",
    "result": "573-partial: 59/60 valid (Scribus 19/20 task1 red_not_detected, Inkscape 20/20, Blender 20/20), 134 new samples (combined 387); refined M550 59/59 tol; no leftovers QGIS ok; 1882.7s; 3 collect 0 train"
+  },
+  {
+   "date": "2026-12-25",
+   "action": "M574 Option A trend test: retrain key-dose + pixel-shift on combined 387 samples (seed60+61+62), GIMP holdout eval (2 train, 0 collect)",
+   "result": "574-train-ok: pixel <=1key 0.05->0.20, hit1 0.25, clamp MAE 3.55, visual 1.01px flat; key-dose regressed exact/hit 0/0 MAE 3.85 while train apps near-perfect -> overfit/domain gap; 22.66min 2 train 0 collect"
   }
  ],
  "blockers": [
@@ -4107,8 +4112,8 @@
  ],
  "budget": {
   "date": "2026-12-25",
-  "train_runs_today": 2,
-  "train_minutes_today": 14.78,
+  "train_runs_today": 4,
+  "train_minutes_today": 37.44,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 6,
@@ -4924,7 +4929,8 @@
   "m570_option_a_seed61_collection_570_partial": "M570 Option A data-scale seed61 collection 570-PARTIAL (3 live collect sessions 1774.6s=29.58min, 0 train; new dirs *_seed61 only, seed60/GIMP untouched): Scribus 19/20 valid (task1 red_not_detected), Inkscape 20/20, Blender 20/20 -> 59/60 valid tasks, 124 new pre+post samples (combined seed60 129 -> ~253). Frozen M550 border-ignore detector: Scribus 19/19, Inkscape 17/20 (max diff 0.00511, 3 tasks slightly >tol; 6 tasks final_x +/-2px quantization same as seed60), Blender 20/20 (max 0.0). Dups: intentional noop==post (19/20/20) and Blender 5 pre==undo reversibility identities (legacy script verdict partial due old dup identity logic and old generic_center baseline 19/20). Wrong-template FPR Scribus 7.65%/Inkscape 2.89%/Blender 1.10%. No leftover pids, QGIS canonical ok. Output m570 JSONs + M570_RESULTS.md + m570_seed61_collection_stats.json; GOAL v2.88 report v3.15; budget day reset 2026-12-25 train 0/600 collect 3 cap null.",
   "m571_option_a_retrain_571_train_ok": "M571 H' Phase-2 Option A data-scale test 571-TRAIN-OK (2 train runs 14.78min total, 0 collect): combined seed60+seed61 253 samples (Scribus 86/Inkscape 87/Blender 80; GIMP never in training); same 13.7M Phase1DualFrameNet 400ep protocol; trained key-dose and pixel-shift policies. GIMP holdout 20 tasks: key-dose exact 0.20/hit1 0.25/MAE 3.15 vs seed60 M555 0.10/0.25/6.95 (MAE -55%); pixel-shift visual MAE 1.031px (max 2.421) vs M568 2.643px, key-equivalent 4.754 vs 12.549, clamp exact 0.15/hit1 0.20/MAE 3.80 vs 0.20/0.25/7.50, <=1 key 0.05 unchanged. Train apps key MAE 0.919/0.736/0.212, exact 0.256/0.287/0.788. Data scale ~2x reduces errors ~2.2-2.6x -> direction valid but precision still low, far from M565 handcrafted 18/20; next more seeds and/or hybrid learned+generic feedback. Output m571 JSON + M571_RESULTS.md; GOAL v2.89 report v3.16; budget today train 2 runs/14.78min.",
   "m572_m571_result_consolidated_572_ok": "M572 M571 data-scale result consolidation 572-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.7 added (seed60 baselines M555/M568 vs M571 253 samples: key-dose exact 0.10->0.20/hit1 0.25/MAE 6.95->3.15; pixel-shift visual MAE 2.643->1.031px max 2.421, key-equivalent 12.549->4.754, clamp exact 0.20->0.15/hit1 0.25->0.20/MAE 7.50->3.80, <=1 key 0.05; train apps key MAE 0.919/0.736/0.212 exact 0.256/0.287/0.788; data scale ~2x reduces error ~2.2-2.6x direction valid but strict precision still low far from M565 18/20; GIMP no tuning; 13.7M not 10^8/10^10); M486 section 8 updated (next more seeds and/or hybrid learned+generic feedback). GOAL v2.90 report v3.17.",
-  "m573_option_a_seed62_collection_573_partial": "M573 Option A data-scale seed62 collection 573-PARTIAL (3 live collect sessions 1882.7s=31.38min, 0 train; new dirs *_seed62 only, seed60/seed61/GIMP untouched): Scribus 19/20 valid (task1 red_not_detected, same as seed61), Inkscape 20/20, Blender 20/20 -> 59/60 valid tasks, 134 new pre+post samples -> combined seed60 129 + seed61 124 + seed62 134 = 387 samples (Scribus 132/Inkscape 135/Blender 120). Frozen M550 border-ignore detector 59/59 tol 0.004 (Scribus max 0.00239, Inkscape max 0.00292, Blender 0.0); wrong-template FPR 5.88%/3.72%/1.14%. Dups intentional noop==post (19/20/20) + Blender 4 pre==undo reversibility identities (tasks 5/10/12/16; legacy script verdict partial). No leftover pids, QGIS canonical ok. Output m573 JSONs + M573_RESULTS.md + m573_seed62_collection_stats.json; GOAL v2.91 report v3.18; budget today train 2 runs/14.78min cap 600, collect 6 cap null."
+  "m573_option_a_seed62_collection_573_partial": "M573 Option A data-scale seed62 collection 573-PARTIAL (3 live collect sessions 1882.7s=31.38min, 0 train; new dirs *_seed62 only, seed60/seed61/GIMP untouched): Scribus 19/20 valid (task1 red_not_detected, same as seed61), Inkscape 20/20, Blender 20/20 -> 59/60 valid tasks, 134 new pre+post samples -> combined seed60 129 + seed61 124 + seed62 134 = 387 samples (Scribus 132/Inkscape 135/Blender 120). Frozen M550 border-ignore detector 59/59 tol 0.004 (Scribus max 0.00239, Inkscape max 0.00292, Blender 0.0); wrong-template FPR 5.88%/3.72%/1.14%. Dups intentional noop==post (19/20/20) + Blender 4 pre==undo reversibility identities (tasks 5/10/12/16; legacy script verdict partial). No leftover pids, QGIS canonical ok. Output m573 JSONs + M573_RESULTS.md + m573_seed62_collection_stats.json; GOAL v2.91 report v3.18; budget today train 2 runs/14.78min cap 600, collect 6 cap null.",
+  "m574_option_a_retrain_574_train_ok": "M574 H' Phase-2 Option A trend test 574-TRAIN-OK (2 train runs 22.66min total, 0 collect): combined seed60+61+62 387 samples (Scribus 132/Inkscape 135/Blender 120; GIMP never in training); same 13.7M Phase1DualFrameNet 400ep protocol; key-dose and pixel-shift policies. GIMP holdout 20 tasks: pixel-shift visual MAE 1.015px (max 3.509) flat vs M571 1.031, key-equivalent 4.766 flat, <=1 key 0.20 (4/20) vs 0.05, clamp exact 0.15/hit1 0.25/MAE 3.55 vs 0.15/0.20/3.80; key-dose regressed exact 0.0/hit1 0.0/MAE 3.85 vs M571 0.20/0.25/3.15 while train apps near-perfect exact 0.712/0.800/0.742 hit1 1.0/1.0/1.0 MAE 0.288/0.200/0.258 -> overfit/appearance domain gap; data trend not monotonic; still far from M565 18/20. Next hybrid learned+generic feedback or cross-app appearance diversity; GIMP no tuning. Output m574 JSON + M574_RESULTS.md; GOAL v2.92 report v3.19; budget today train 4 runs/37.44min."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -5890,6 +5896,79 @@
     "qgis_ok": true,
     "verdict": "573-partial (locked criterion required 20/20 each app; Scribus 19/20)",
     "evidence": "m573_*_seed62_collection.json, m573_seed62_collection_stats.json, M573_RESULTS.md"
+   },
+   "option_a_retrain_m574": {
+    "date": "2026-12-25",
+    "status": "trained_ok_trend_not_monotonic_overfit_domain_gap",
+    "params": 13699585,
+    "n_samples": 387,
+    "per_app_samples": {
+     "scribus_v1": 132,
+     "inkscape_v7": 135,
+     "blender_v1": 120
+    },
+    "epochs": 400,
+    "key_train_seconds": 678.76,
+    "key_train_minutes": 11.31,
+    "pix_train_seconds": 680.89,
+    "pix_train_minutes": 11.35,
+    "elapsed_seconds": 1370.3,
+    "key_final_loss": 0.001266,
+    "pix_final_loss": 0.058015,
+    "holdout_gimp": {
+     "key_dose": {
+      "exact": 0.0,
+      "hit1": 0.0,
+      "mae_keys": 3.85,
+      "vs_m571": "253 sample 0.20/0.25/3.15",
+      "note": "systematic shrinkage toward train-app mean; regression on GIMP despite near-perfect train apps"
+     },
+     "pixel_shift": {
+      "visual_err_px_mae": 1.0147,
+      "visual_err_px_max": 3.5094,
+      "visual_err_keys_mae": 4.766,
+      "le1key_rate": 0.2,
+      "key_mae_unclamped": 5.411,
+      "exact_clamped15": 0.15,
+      "hit1_clamped15": 0.25,
+      "key_mae_clamped15": 3.55,
+      "vs_m571": "visual 1.031px/4.754/0.05/0.15/0.20/3.80 -> <=1key 0.05->0.20, hit1 0.20->0.25, MAE 3.80->3.55, visual MAE flat, max worse"
+     }
+    },
+    "train_apps": {
+     "scribus_v1": {
+      "n": 132,
+      "key_exact": 0.7121,
+      "key_hit1": 1.0,
+      "key_mae": 0.288,
+      "pix_visual_px_mae": 0.5867,
+      "pix_err_keys_mae": 1.982,
+      "pix_le1key": 0.4621,
+      "pix_clamp_mae": 1.477
+     },
+     "inkscape_v7": {
+      "n": 135,
+      "key_exact": 0.8,
+      "key_hit1": 1.0,
+      "key_mae": 0.2,
+      "pix_visual_px_mae": 1.1495,
+      "pix_err_keys_mae": 1.049,
+      "pix_le1key": 0.563,
+      "pix_clamp_mae": 0.689
+     },
+     "blender_v1": {
+      "n": 120,
+      "key_exact": 0.7417,
+      "key_hit1": 1.0,
+      "key_mae": 0.258,
+      "pix_visual_px_mae": 0.302,
+      "pix_err_keys_mae": 0.085,
+      "pix_le1key": 1.0,
+      "pix_clamp_mae": 0.717
+     }
+    },
+    "conclusion": "Data scale trend NOT monotonic: 253->387 (+53%) pixel-shift strict <=1key 0.05->0.20 and clamp MAE 3.80->3.55 but visual MAE flat (1.03->1.01px, max worse 2.42->3.51); key-dose regressed on GIMP (exact/hit 0/0, MAE 3.15->3.85) while train apps near-perfect (exact 0.71-0.80, hit1 1.0, MAE 0.20-0.29) -> overfit/appearance domain gap rather than pure sample count; still far from M565 handcrafted 18/20; next: hybrid learned+generic feedback closed loop or cross-app appearance diversity; GIMP eval-only no tuning; 13.7M not 10^8/10^10",
+    "evidence": "m574_option_a_retrain_seed62.json, M574_RESULTS.md"
    }
   }
  },
