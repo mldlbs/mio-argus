@@ -1,19 +1,19 @@
 {
- "version": 806,
- "updated": "2026-12-24T22:40:27",
- "last_run": "2026-12-24T22:40:27",
+ "version": 807,
+ "updated": "2026-12-24T23:15:14",
+ "last_run": "2026-12-24T23:15:14",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M568-phase2-option-b-scale-invariant-pixel-shift-policy",
-  "what": "Write M568 prereg + experiments/computer_use/m568_phase1_pixel_shift_policy.py: Phase-2 Option B representation/action reconstitution on the SAME 129 Phase-1 samples (Inkscape 44/Scribus 45/Blender 40; GIMP holdout refs 0) with the same Phase1DualFrameNet architecture and 400 epochs, ONLY changing the target: instead of app-specific key dose, regress scale-invariant normalized target-center displacement d_c_norm = c_target - c_current (normalized by image width 392), where c_* are computed generically via the frozen M550 border-ignore detector on the current/target template frames (no labels/oracle). Train L1; evaluate on GIMP holdout 20 tasks offline: predicted d_c_norm vs true center diff in pixels/normalized width, convert to key error using generic M565 robust-probe px_per_key ~0.202 (generic probe, not GIMP tuning; also report raw pixel error and key-equivalent exact/hit1/MAE), compare with M555 key-dose policy (GIMP exact 2/20, hit1 5/20, MAE 6.95) and M565 handcrafted servoing (18/20 <=1 key). Run nightly_audit --fast gate (crop_fit+label_health PASS) first; GPU <=5min; 0 collection; verdict 568-ok = training + GIMP holdout eval completed and JSON/MD saved",
-  "moves": "H' Phase-2 Option B: scale-invariant pixel-shift/target-center representation trained on same 129 cross-app samples, evaluated on held-out GIMP (0 collection)",
-  "expected_delta": "M568 GIMP holdout offline metrics for pixel-shift policy (pixel MAE, key-equivalent exact/hit1/MAE) vs M555 key-dose policy and M565 hardcrafted 18/20; m568 JSON + M568_RESULTS.md; GOAL v2.86; changelog v3.13; verdict 568-ok; 0 collection; <=15min train",
-  "stop_rule": "<=15min GPU (single run <=90min), 0 collection, no app launches; GIMP holdout evaluation-only no tuning; audit gate crop_fit+label_health PASS + prereg + no concurrent run required before training; keep 129-sample protocol (no new hyperparameter search if underfit); save JSON/MD",
-  "why": "M565 showed generic feedback solves Task A on held-out GIMP (18/20 <=1 key) with generic pixel-space probe; M555 failed mainly because it regressed app-specific key dose; Option B predicts scale-invariant pixel displacement/target center, the natural learnable counterpart of the generic feedback controller",
-  "cost": "<=15min GPU train (today 2 runs/6.36min of 600min cap, weekday unlimited count), 0 collect"
+  "id": "M569-m568-result-consolidation",
+  "what": "Read-only docs update: append M568 pixel-shift policy result block to M5_REAL_GUI_REPORT section 6.3.6 (M555 vs M568 table: GIMP holdout visual MAE 2.64px ~12.55 keys, <=1 key 1/20, clamp exact 0.20/hit1 0.25/MAE 7.50 vs M555 0.10/0.25/6.95; train apps pixel errors Inkscape 0.77px/Scribus 2.72px/Blender 1.54px; honest conclusion: pixel representation makes cross-app error scale comparable but precision insufficient, representation change alone does not fix weak generalization, bottleneck data scale Option A; GIMP evaluation-only no tuning; 13.7M learned policy not 10^8/10^10; not H'); update M486_CLAIM_GAP_ANALYSIS.md section 8 Option B status/next (A data scale or hybrid learned+generic feedback); append changelog v3.14; GOAL v2.87; write results/computer_use/M569_RESULTS.md; 569-ok = docs updated and check_status_numbers passes; 0 train/0 collect",
+  "moves": "H' Phase-2 Option B wrap-up: consolidate M568 pixel-shift result and decision toward data scale A (read-only docs)",
+  "expected_delta": "report section 6.3.6 + M486 section 8 update + changelog v3.14 + GOAL v2.87 + M569_RESULTS.md; check_status_numbers passes; verdict 569-ok; 0 train/0 collect",
+  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no Florence",
+  "why": "M568 completed Option B (negative/weak result vs M555) and must be recorded honestly before choosing Option A data-scale expansion or hybrid route",
+  "cost": "<=10min read-only; today train 3 runs/10.15min cap 600, collect 4 cap null"
  },
  "attempts": [
   {
@@ -4040,6 +4040,11 @@
    "date": "2026-12-24",
    "action": "M567 read-only health check after M565/M566 closure",
    "result": "567-health-ok: qgis ok, no leftovers, unpushed 0, budget ok, evidence files 302/302; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-24",
+   "action": "M568 H' Phase-2 Option B scale-invariant pixel-shift policy training + GIMP holdout eval (1 train, 0 collect)",
+   "result": "568-ok: trained 13.7M 400ep 3.79min; GIMP holdout visual MAE 2.64px (~12.55 keys), <=1 key 1/20; clamp exact 0.20/hit1 0.25/MAE 7.50 vs M555 0.10/0.25/6.95; not better; bottleneck data scale A"
   }
  ],
  "blockers": [
@@ -4077,8 +4082,8 @@
  ],
  "budget": {
   "date": "2026-12-24",
-  "train_runs_today": 2,
-  "train_minutes_today": 6.36,
+  "train_runs_today": 3,
+  "train_minutes_today": 10.15,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 4,
@@ -4888,7 +4893,8 @@
   "m564_strict_metric_redesign_564_ok": "M564 scale-invariant generic success criterion + robust probe design 564-OK (read-only stats/docs; 0 train/0 collect/0 inference): criterion success if |c_cur-c_tgt| <= 1.0*(px_per_key/392) (<=1 key, invariant across apps); optional stricter <=0.5 key; robust probe k=5 direction, if d5<0.6 image px add 5 more keys -> d10/10 with consistency check; servo remaining <=15 keys/round max 8 rounds; no headless oracle in feedback. M562 retrospective audit: error median 5.5px range 0-8; strict <=1 key success 2/20=0.10; <=0.5 key 1/20=0.05; original fixed tol 0.004 20/20 (not scale-invariant). Output m564 JSON + M564_RESULTS.md; GOAL v2.81 report v3.09.",
   "m565_gimp_robust_visual_servoing_live_565_live_ok": "M565 GIMP holdout live robust k=5/10 probe + scale-invariant criterion 565-live-ok (1 live eval; 0 train/0 collect; 542.2s=9.04min): 20/20 tasks executed, remaining_pids [], QGIS canonical ok; success <=1 key criterion 18/20=0.90 (fails task1 final_err 0.0012 and task16 0.00093 due oscillation/rounding over 8 rounds, audit 1px each); <=0.5 key 17/20=0.85; audit XCF error median 1.0px max 1.0px (all <=1px); probe px/key median 0.202 range 0.198-0.261 (vs M562 1-key probe 0.0085-0.4704). Handcrafted generic visual servoing (no trained model, not 10^7-10^8 learned policy): shows Task A on held-out GIMP solvable with generic pixel detection + generic screenshot-diff feedback; M555/M557 learning weakness is data/learning-scale issue. Output m565 JSON + M565_RESULTS.md; GOAL v2.83 report v3.10.",
   "m566_m565_result_consolidated_566_ok": "M566 M565 robust visual servoing result consolidation 566-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.5 added (M562 fixed tol 20/20/audit median 5.5px/max 8px vs M565 k=5/10 robust probe + scale-invariant <=1 key 18/20=0.90, <=0.5 key 17/20=0.85, audit median/max 1px, px/key 0.198-0.261 median 0.202; failures task1/task16 oscillation/rounding; comparison M555 small policy 2/20, M557 VLM 1/20; handcrafted generic visual servoing not 10^7-10^8 learned policy); M486 section 8 updated (Option C conclusion: Task A on held-out GIMP solvable with generic pixel+diff feedback; H' learned policy needs A data scale or B representation reconstruction; GIMP no tuning; 10^10 untested). GOAL v2.84 report v3.11.",
-  "m567_health_check_567_health_ok": "M567 read-only health check after M565/M566 closure 567-HEALTH-OK (0 train/0 collect/0 inference): QGIS canonical ok, no leftover app processes, unpushed 0, budget consistent (train 2 runs/6.36min cap 600, collect 4 cap null), key evidence files 302/302 present, issues []. Pre-existing dirty working tree lines (AGENTS.md, duck_* etc.) untouched; only named M567 files committed. Output m567_health_check.json + M567_RESULTS.md; GOAL v2.85 report v3.12."
+  "m567_health_check_567_health_ok": "M567 read-only health check after M565/M566 closure 567-HEALTH-OK (0 train/0 collect/0 inference): QGIS canonical ok, no leftover app processes, unpushed 0, budget consistent (train 2 runs/6.36min cap 600, collect 4 cap null), key evidence files 302/302 present, issues []. Pre-existing dirty working tree lines (AGENTS.md, duck_* etc.) untouched; only named M567 files committed. Output m567_health_check.json + M567_RESULTS.md; GOAL v2.85 report v3.12.",
+  "m568_pixel_shift_policy_568_ok": "M568 H' Phase-2 Option B pixel-shift policy 568-OK (1 train run 227.64s=3.79min, 0 collect, no app launches): same 129-sample protocol + same 13.7M Phase1DualFrameNet, ONLY output changed to scale-invariant normalized target-center displacement d_c_norm (frozen M550 generic detector labels, no oracle); final loss 0.2895. GIMP holdout 20 tasks offline: visual error MAE 2.643px (max 5.223) ~ 12.55 keys, <=1 key 1/20=0.05, key MAE unclamped 11.818, clamp +/-15 exact 0.20/hit1 0.25/MAE 7.50 vs M555 0.10/0.25/6.95. Train apps visual MAE Inkscape 0.77px (0.70 keys), Blender 1.54px (0.435 keys), Scribus 2.72px (9.18 keys); pixel-space errors comparable across apps but precision far below M565 handcrafted 18/20 <=1 key. Representation change alone does not fix weak cross-app generalization; bottleneck points to data scale Option A. Output m568 JSON + M568_RESULTS.md; GOAL v2.86 report v3.13."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -5622,6 +5628,60 @@
     "unpushed": 0,
     "budget_ok": true,
     "dirty_lines_note": "pre-existing 89-90 dirty lines (AGENTS.md, docs/DUCK_EXEC_PROTOCOL.md, duck_* scripts, LEDGER) not from this step; untouched"
+   },
+   "pixel_shift_policy_m568": {
+    "date": "2026-12-24",
+    "status": "trained_ok_weak_generalization",
+    "params": 13699585,
+    "n_samples": 129,
+    "epochs": 400,
+    "train_seconds": 227.64,
+    "train_minutes": 3.79,
+    "final_loss": 0.289543,
+    "holdout_gimp": {
+     "n": 20,
+     "visual_err_px_mae": 2.6431,
+     "visual_err_px_max": 5.2226,
+     "visual_err_keys_mae": 12.549,
+     "visual_le1key_rate": 0.05,
+     "key_mae_unclamped": 11.818,
+     "key_dose_exact_clamped15": 0.2,
+     "key_dose_hit1_clamped15": 0.25,
+     "key_mae_clamped15": 7.5,
+     "zero_dose_baseline_mae_clamped15": 11.4,
+     "zero_visual_error_keys_mae": 13.544
+    },
+    "train_apps": {
+     "inkscape_v7": {
+      "n": 44,
+      "visual_err_px_mae": 0.772,
+      "visual_err_keys_mae": 0.704,
+      "le1key": 0.8182,
+      "key_mae_clamped15": 0.614,
+      "exact": 0.6136,
+      "hit1": 0.8864
+     },
+     "scribus_v1": {
+      "n": 45,
+      "visual_err_px_mae": 2.7186,
+      "visual_err_keys_mae": 9.184,
+      "le1key": 0.0,
+      "key_mae_clamped15": 7.133,
+      "exact": 0.1111,
+      "hit1": 0.1556
+     },
+     "blender_v1": {
+      "n": 40,
+      "visual_err_px_mae": 1.54,
+      "visual_err_keys_mae": 0.435,
+      "le1key": 0.9,
+      "key_mae_clamped15": 0.9,
+      "exact": 0.55,
+      "hit1": 0.8
+     }
+    },
+    "comparison": "M555 key-dose policy GIMP exact 0.10/hit1 0.25/MAE 6.95 vs M568 pixel-shift 0.20/0.25/7.50; visual pixel-space errors comparable across train apps (0.77-2.72px) and GIMP holdout (2.64px) but precision insufficient (2.64px ~ 12.55 GIMP keys; <=1 key only 1/20); representation change alone does not fix cross-app weak generalization; bottleneck points to data scale Option A",
+    "evidence": "m568_phase2_pixel_shift_policy.json, M568_RESULTS.md"
    }
   }
  },
