@@ -1,19 +1,19 @@
 {
- "version": 784,
- "updated": "2026-12-24T11:47:19",
- "last_run": "2026-12-24T11:47:19",
+ "version": 785,
+ "updated": "2026-12-24T12:09:27",
+ "last_run": "2026-12-24T12:09:27",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M546-calibration-acceptance-script-update",
-  "what": "Write M546 prereg + read-only acceptance/calibration update: update experiments/computer_use/m544_phase1_collect_prep.py generic_success default tol_norm_width 0.02 -> 0.002 and document that duplicate check must exclude intentional noop_01==final_post identity; write results/computer_use/M546_RESULTS.md summarizing M545 dataset acceptance (20/20 valid, 5 frame types, dup20 explained, calibrated tol 0.002 correct 20/20 FPR 1.58%, remaining calibration on other train apps); 546-ok = script compiles + dry-run still ok + docs written + check_status_numbers passes; 0 train/0 collect/0 inference/no app launches",
-  "moves": "Main-claim correction: accept M545 Phase-1 Scribus dataset under calibrated generic success tol and update helper defaults (read-only/script prep)",
-  "expected_delta": "m544 script tol default 0.002 + doc note on noop duplicate; M546_RESULTS acceptance/calibration summary; check_status_numbers passes; verdict 546-ok; 0 train/0 collect",
-  "stop_rule": "read-only docs/script edit/compile/dry-run only: no app launches, 0 train/0 collect, no model inference; do not alter existing result JSONs; no Florence; <=15min",
-  "why": "M545 calibrated tol shows old 0.02 FPR 25.3% fails <=5%; update generic_success default to 0.002 before collecting other apps and training evaluation",
-  "cost": "<=15min read-only; today train 0/600, collect 1 cap null"
+  "id": "M547-phase1-inkscape-collection",
+  "what": "Write M547 prereg + adapt M545 Scribus collection protocol to Inkscape v7 explicit fullscreen/'5' calibrated viewport (m395/m458 protocol: ensure fullscreen visible>=2500x1350, focus, blank click+'5', red area calibration [200000,350000], selection verify Right1(+2.0)/Left1 back, SVG rect@x parse); 20 tasks seed60 from m544 plan (start 16-196, target 10-210, step 2/key, excluding existing pairs); per task capture pre.png, target_template.png (open target_x SVG with same calibrated viewport, screenshot), stepXX_post.png, noop_01.png (same-state control), undo.png (reverse 1 key); manifest records x only for audit; generic pixel calibration tol=0.002 success/wrong-template FPR/noop diff/undo diff; 1 collection session <=30min; 0 train; keep QGIS canonical/cleanup own pids; 547-collect-ok = 20/20 valid + 5 frame types present (intentional noop==final post allowed) + no leftover pids + QGIS canonical ok; save artifacts/computer_use/m5v/phase1_screenshot_target_v1/inkscape_v7 + results/computer_use/m547_phase1_inkscape_collection.json + M547_RESULTS.md",
+  "moves": "H' Phase-1: collect Inkscape v7 Task A visual-target/pre-post-noop-undo frames (1 collection session, 0 training)",
+  "expected_delta": "Inkscape Phase-1 dataset (20 tasks x 5 frame types) + generic calibration stats; m547 JSON + M547_RESULTS.md; verdict 547-collect-ok; 1 collect session / 0 train",
+  "stop_rule": "<=30min single collection session; 0 training; own Inkscape/QGIS pids cleanup only; temp/data only under artifacts/computer_use/m5v/phase1_screenshot_target_v1; restore/verify QGIS canonical; no Florence; save partial manifest/JSON if interrupted",
+  "why": "M546 accepted Scribus frames and calibrated generic success tol=0.002; next train-app collection (Inkscape) needed to test calibration transfer across apps and build cross-app Phase-1 dataset (GIMP remains holdout)",
+  "cost": "<=30min collection (1 session, cap null); today train 0/600, collect 1 cap null"
  },
  "attempts": [
   {
@@ -3930,6 +3930,11 @@
    "date": "2026-12-24",
    "action": "M545 H' Phase-1 Scribus Task A collection (20 tasks seed60, pre/target_template/post/noop/undo frames) + generic calibration",
    "result": "partial: 20/20 valid, 105 PNG (dup20 intentional noop==post), 5 frame types ok, no leftovers/QGIS ok; tol 0.02 wrong FPR 25.3% -> calibrated tol 0.002 FPR 1.58% correct 20/20; 373s; 0 train/1 collect"
+  },
+  {
+   "date": "2026-12-24",
+   "action": "M546 calibration acceptance + m544 helper default tol update to 0.002 + dry-run verification",
+   "result": "546-ok: script compiles, dry-run prep_ok true, default tol 0.002 confirmed, M545 Scribus dataset accepted; 0 train/0 collect/0 inference"
   }
  ],
  "blockers": [
@@ -4756,7 +4761,8 @@
   "m542_phase0_generic_feedback_audit_542_ok": "M542 H' Phase-0 read-only diagnostic 542-OK (0 train/0 collect/0 inference; 1.7s): generic saturated-foreground detector (HSV S>70 V>70 largest CC area>=20, no per-app parser) on existing 392x248 PNGs detects object in 100% frames (Inkscape 45, Scribus 46, Blender 32, GIMP 46, Scribus right 22) with Spearman(cx_norm, x_before) 0.9996-1.0; generic consecutive-frame MAD medians 4.384/0.548/1.202/0.294/0.566 (all changed pairs; no unchanged pairs -> false positive rate untested). Leave-one-app-out first split: hold out GIMP v1, train Inkscape/Scribus/Blender. Phase-1 plan estimates included (post-action/undo/target-template captures needed; collect ~15-25min; models 10-20M CNN or 22-32M ViT-S; baseline local Qwen3-VL-8B 4-bit not 10^10). Gaps recorded. Output m542_phase0_generic_feedback_audit.py + JSON + M542_RESULTS.md; GOAL v2.59 report v2.87.",
   "m543_phase1_protocol_design_543_ok": "M543 H' Phase-1 benchmark/collection protocol design 543-OK (read-only docs; 0 train/0 collect/0 inference): Task A move-to-visual-target (current screenshot + target template screenshot, unified left/right keys, no app ID/units/x), generic success criterion (generic saturated-foreground detector center match tol 0.02 norm width calibrated on train apps; FPR calibration with no-op/undo/wrong-template frames <=5%), leave-one-app-out holdout GIMP v1 vs train Inkscape/Scribus/Blender, 10^7-10^8 models (10-20M CNN or 22-32M ViT-S), same-protocol local Qwen3-VL-8B baseline (8B not 10^10), collection budget ~25-40min in 1-2 sessions, kill criteria. Output M543_PREREG.md + M543_RESULTS.md; GOAL v2.60 report v2.88.",
   "m544_phase1_collect_prep_544_prep_ok": "M544 H' Phase-1 collection script prep 544-prep-ok (read-only prep; 0 train/0 collect/0 inference/no app launches): experiments/computer_use/m544_phase1_collect_prep.py compiles; dry-run seed60 20 tasks/app for 4 apps all validation_errors [] prep_ok true (Inkscape/Scribus/Blender train; GIMP holdout flag); frame schema pre/target_template/stepXX_post/noop_01/undo; generic pixel helpers generic_success (tol 0.02 norm width) + generic_diff defined (calibration pending actual capture). Output m544_phase1_plan_dry.json + M544_RESULTS.md; GOAL v2.61 report v2.89.",
-  "m545_phase1_scribus_collection_partial": "M545 H' Phase-1 Scribus Task A collection PARTIAL (1 collect session, 0 train; 373.0s=6.22min): 20/20 valid tasks, 25 steps, 105 PNGs (85 unique, 20 dup all intentional noop_01 == final post), 5 frame types pre/target_template/post/noop/undo all present, bad_png 0, remaining_pids [], QGIS canonical ok. Generic pixel calibration: correct final-vs-target center diff max 0.00128; noop diff 0/0; changed diff median 0.337; undo diff median 0.044; wrong-template FPR at old tol 0.02 = 96/380 (25.26% >5% fail); offline calibrated tol 0.002 -> correct 20/20, wrong FPR 6/380=1.58% <=5% (tol 0.001 correct 15/20). Script verdict partial due locked uniqueness rule (intentional noop dup). Output m545_phase1_scribus_collection.json + m545_calibration.json + M545_RESULTS.md; GOAL v2.62 report v2.90."
+  "m545_phase1_scribus_collection_partial": "M545 H' Phase-1 Scribus Task A collection PARTIAL (1 collect session, 0 train; 373.0s=6.22min): 20/20 valid tasks, 25 steps, 105 PNGs (85 unique, 20 dup all intentional noop_01 == final post), 5 frame types pre/target_template/post/noop/undo all present, bad_png 0, remaining_pids [], QGIS canonical ok. Generic pixel calibration: correct final-vs-target center diff max 0.00128; noop diff 0/0; changed diff median 0.337; undo diff median 0.044; wrong-template FPR at old tol 0.02 = 96/380 (25.26% >5% fail); offline calibrated tol 0.002 -> correct 20/20, wrong FPR 6/380=1.58% <=5% (tol 0.001 correct 15/20). Script verdict partial due locked uniqueness rule (intentional noop dup). Output m545_phase1_scribus_collection.json + m545_calibration.json + M545_RESULTS.md; GOAL v2.62 report v2.90.",
+  "m546_calibration_acceptance_546_ok": "M546 calibration acceptance + helper update 546-OK (read-only/script edit; 0 train/0 collect/0 inference/no app launch): m544_phase1_collect_prep.py generic_success default tol_norm_width changed 0.02 -> 0.002; docstring notes noop_01 == final_post intentional identical control must be excluded from duplicate check; py_compile OK + dry-run 4 apps x 20 tasks prep_ok true; signature verified default 0.002. M545 Scribus dataset accepted for train-app use (20/20 valid, 5 frame types, 105 PNG/85 unique, dup20 intentional noop==post; tol 0.002 correct 20/20, wrong-template FPR 1.58% <=5%). Output M546_RESULTS.md; GOAL v2.63 report v2.91."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -5023,6 +5029,19 @@
     },
     "data_dir": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/scribus_v1 (gitignored)",
     "evidence": "m545_phase1_scribus_collection.json, m545_calibration.json, M545_RESULTS.md"
+   },
+   "calibration_acceptance_m546": {
+    "date": "2026-12-24",
+    "status": "accepted_for_scribus",
+    "generic_success_default_tol": 0.002,
+    "scribus_calibration": {
+     "correct_rate": 1.0,
+     "wrong_fpr": 0.0158,
+     "n_wrong": 380,
+     "old_tol_0.02_fpr": 0.2526
+    },
+    "noop_dup_note": "noop_01 == final_post is intentional identity control; exclude from duplicate-frame error check",
+    "remaining": "recalibrate tol on Inkscape/Blender; GIMP holdout untouched"
    }
   }
  },
