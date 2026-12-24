@@ -1,0 +1,43 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M564 read-only scale-invariant success criterion + robust probe design + retrospective M562 audit reanalysis; 0 train/0 collect/0 inference"
+ },
+ "criterion": {
+  "definition": "success if |c_cur - c_tgt| <= 1.0 * px_per_key_norm where px_per_key_norm = measured_px_per_key / 392; equivalent to <=1 key, invariant to app px/key scaling",
+  "stricter_optional": "<=0.5 * px_per_key_norm (<=0.5 key)",
+  "no_fixed_image_tol": true,
+  "no_app_oracle_in_loop": true
+ },
+ "robust_probe_protocol": {
+  "name": "robust multi-key probe (generic screenshot diff)",
+  "protocol": [
+   "direction = sign(c_tgt - c_cur); press k=5 arrow keys in that direction; capture screenshot; measure displacement d5 = |c_after - c_before| * 392 via frozen generic detector",
+   "if d5 < 0.6 image px (low signal/noise), press another k=5 same direction; measure cumulative d10; px_per_key = d10/10; else px_per_key = d5/5",
+   "optional consistency check: if both 5-key and 10-key displacements available, require |d10 - 2*d5| <= max(0.3*2*d5, 0.4 image px) else mark probe_unstable and retry once",
+   "remaining = round((c_tgt - c_cur)*392 / px_per_key); press up to ±15 keys per round; Ctrl+S wait; recapture; repeat max 8 rounds; success by scale-invariant criterion; no headless oracle in loop"
+  ],
+  "budget_live": "20 GIMP holdout tasks ~8-12min live; 0 train/0 collect; kill criteria: success <10/20 or probe_unstable >30% -> record boundary; GIMP evaluation-only (no tuning)"
+ },
+ "m562_retrospective": {
+  "n_tasks": 20,
+  "audit_error_px": {
+   "min": 0.0,
+   "max": 8.0,
+   "median": 5.5,
+   "mean": 4.95
+  },
+  "retrospective_strict_le_1_key": {
+   "success_n": 2,
+   "rate": 0.1
+  },
+  "retrospective_stricter_le_0_5_key": {
+   "success_n": 1,
+   "rate": 0.05
+  },
+  "exact_zero_error_n": 1,
+  "original_m562_generic_tol_0.004": 1.0,
+  "note": "GIMP audit label (px=key) used ONLY for retrospective evaluation, not for tuning; no GIMP frames loaded/tuned; live robust-probe + scale-invariant criterion requires separate M565 prereg/run"
+ },
+ "verdict": "564-ok"
+}
