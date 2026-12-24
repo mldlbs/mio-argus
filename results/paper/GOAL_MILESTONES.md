@@ -275,3 +275,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-24 | v2.85 | **M565/M566 收口后健康检查**：M567 **567-health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据文件 302/302；0 训练/0 采集） |
 | 2026-12-24 | v2.86 | **H' Option B 像素位移策略**：M568 **568-ok**（同 129 样本/同 13.7M 双帧架构仅改输出为归一化目标中心位移 d_c_norm；400ep/3.79min；GIMP 留出视觉 MAE 2.64 px≈12.55 键、≤1 键 1/20、clamp exact 0.20/hit±1 0.25/MAE 7.50 vs M555 0.10/0.25/6.95；未优于 M555，瓶颈指向数据规模 A；1 训练 0 采集） |
 | 2026-12-24 | v2.87 | **M568 收口（Option B 结论）**：M569 报告 §6.3.6（像素位移表示跨应用误差同量级但精度不足：GIMP 视觉 MAE 2.64 px≈12.55 键、≤1 键 1/20、clamp exact 0.20/hit1 0.25/MAE 7.50 vs M555 0.10/0.25/6.95；未优于 M555，表示重构单独不足）+ M486 §8 更新（瓶颈指向选项 A 数据规模/混合方案）；只读文档；0 训练/0 采集 |
+| 2026-12-25 | v2.88 | **Option A seed61 采集**：M570 **570-partial**（Scribus 19/20（task1 red_not_detected）/Inkscape 20/20/Blender 20/20，共 59/60 valid、新样本 124、合并 ~253；冻结 M550 检测器 19/19、17/20、20/20；无残留/QGIS canonical ok；1774.6s；0 训练/3 采集） |
