@@ -265,3 +265,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-24 | v2.74 | **H' 同协议 8B 留出基线**：M557 **557-measurement-ok**（Qwen3-VL-8B 4-bit GIMP 留出 20 任务 current+target 双图输入：exact 1/20=0.05、hit±1 0.05、MAE 11.7 vs 零 dose 11.4；M555 小策略 2/20/6.95 略好但均弱；仍不支持 H'；63.0s；0 训练/0 采集） |
 | 2026-12-24 | v2.75 | **Phase-1 结案**：M558 **558-ok**（报告 §6.3.3 M557 Qwen3-VL-8B 4-bit GIMP 留出 exact 0.05/MAE 11.7 vs 零 dose 11.4；M555 小策略 0.10/6.95 略好但均弱；仍不支持 H'；8B 非 10¹⁰；后续需更大跨应用数据/多任务/更好表示；只读；0 训练/0 采集） |
 | 2026-12-24 | v2.76 | **Phase-1 结案后健康检查**：M559 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 282/282；0 训练/0 采集） |
+| 2026-12-24 | v2.77 | **H' Phase-2 选项评审**：M560 **560-ok**（A 扩跨应用数据/B 表示重构/C 通用视觉反馈控制器（0 训练，推荐先只读可行性+协议）/D GIMP live+同协议 VLM/E 10¹⁰ 边界；只读文档；0 训练/0 采集/0 推理） |

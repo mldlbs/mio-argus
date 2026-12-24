@@ -1,18 +1,18 @@
 {
- "version": 798,
- "updated": "2026-12-24T18:39:50",
- "last_run": "2026-12-24T18:39:50",
+ "version": 799,
+ "updated": "2026-12-24T19:09:25",
+ "last_run": "2026-12-24T19:09:25",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M560-phase2-options-review-readonly",
-  "what": "Write M560 prereg + read-only H' Phase-2 options review after Phase-1 closure: summarize Phase-1 result and comparison; produce options table (A scale cross-app data: more tasks/app, more apps, held-out version; B change representation/output: predict object centers/pixel displacement then convert to keys/generic actions instead of direct dose regression; C new task families: menu/toggle state changes with generic screenshot-diff feedback; D GIMP live holdout closed-loop + same-protocol VLM comparison; E 10^10 availability/boundary review); for each option list cost/budget/risk/expected evidence gain/kill criteria; recommend next step (e.g., B representation fix or A data scale before any new collection); write results/computer_use/M560_RESULTS.md; 560-ok = options table + recommendation written and check_status_numbers passes; 0 train/0 collect/0 inference",
-  "moves": "H' Phase-2 planning: read-only options review and recommendation after Phase-1 closure (0 collection)",
-  "expected_delta": "M560_RESULTS.md Phase-2 options table A-E with cost/budget/risk/kill criteria + recommendation; check_status_numbers passes; verdict 560-ok; 0 train/0 collect/0 inference",
-  "stop_rule": "read-only docs/analysis only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no Florence; <=15min",
-  "why": "Phase-1 closed with negative/weak result (both 13.7M policy and 8B VLM weak on held-out GIMP); need structured read-only decision on next concrete H' move without drifting into blind tuning",
+  "id": "M561-generic-visual-feedback-controller-readonly-feasibility",
+  "what": "Write M561 prereg + read-only feasibility analysis for generic visual feedback controller (Option C): using M550 border-ignore generic detector + generic screenshot diff on existing Phase-1 frames (no live, no app launch, no training, no collection): quantify target center error |c_pre - c_template| normalized, required pixel shift, feasibility of measuring px/key via one-key probe (simulate using existing pre/post frames? for offline feasibility only report center detector accuracy on GIMP holdout pre/target and distribution of required pixel shifts vs one-key shift estimated from generic frames if available; do NOT use GIMP labels for tuning); specify live protocol prereg for later (20 GIMP holdout tasks: press one direction key probe, detect displacement via generic detector, compute remaining keys from target center difference, feedback loop cap steps, success via frozen generic detector+tol 0.004; no app-specific oracle in loop); write results/computer_use/m561_generic_visual_servoing_feasibility.json + M561_RESULTS.md; 561-ok = feasibility stats + live protocol written and check_status_numbers passes; 0 train/0 collect/0 inference/no app launches",
+  "moves": "H' Phase-2 Option C: read-only feasibility analysis and live protocol for generic visual feedback controller using existing frames and M550 detector (0 collection, 0 training)",
+  "expected_delta": "M561_RESULTS.md + feasibility JSON: GIMP holdout pre vs target center differences/required pixel shifts, detector decidability, calibration protocol; check_status_numbers passes; verdict 561-ok; 0 train/0 collect/0 inference",
+  "stop_rule": "read-only image/JSON statistics and docs only: 0 training, 0 collection, no model inference, no app launches; do NOT tune on GIMP (evaluation-only); do not alter existing result JSONs; no Florence; <=15min",
+  "why": "M560 recommended Option C as low-cost 0-training test of whether generic visual feedback suffices; verify detector/center/required-shift feasibility offline before any live probe",
   "cost": "<=15min read-only; today train 6.36/600, collect 4 cap null"
  },
  "attempts": [
@@ -4000,6 +4000,11 @@
    "date": "2026-12-24",
    "action": "M559 read-only health check after H' Phase-1 closure",
    "result": "health-ok: qgis_ok true, leftovers [], unpushed 0, budget ok, files 282/282, issues []; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-24",
+   "action": "M560 H' Phase-2 options read-only review after Phase-1 closure",
+   "result": "560-ok: options A-E table + recommendation (C read-only first then A data scale); check_status_numbers passes; 0 train/0 collect/0 inference"
   }
  ],
  "blockers": [
@@ -4840,7 +4845,8 @@
   "m556_m555_result_consolidated_556_ok": "M556 M555 extended-training result consolidation 556-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.2 added (M553 80ep vs M555 400ep: GPU 64.64s->316.75s, loss 0.0222->0.0060; GIMP holdout exact 0->0.10, hit1 0->0.25, MAE 10.4->6.95 vs zero-dose 11.4; train apps Inkscape 0.45/0.75/0.80, Scribus 0.40/0.65/1.10, Blender 0.05/0.45/1.70; underfit partly improved but holdout still weak/data scale limit; no hyperparam search; still does not support H'); M486 section 8 updated; GOAL v2.73 report v3.01.",
   "m557_qwen3vl_gimp_holdout_baseline_557_measurement_ok": "M557 same-protocol Qwen3-VL-8B 4-bit baseline on GIMP holdout 20 tasks 557-measurement-ok (blocking-instrument offline; 0 train/0 collect; 63.0s incl load 19.2s; alloc 6.4GB): input current pre screenshot + target_template screenshot (392x248), prompt only arrow keys + signed integer dose [-15,15], no app ID/coords/units; 20/20 valid parsed; dose exact 1/20=0.05, hit1 0.05, MAE 11.7 keys vs zero-dose baseline 11.4; predictions mostly -1 (16/20), few -15/0. M555 13.7M small policy exact 0.10/hit1 0.25/MAE 6.95 slightly better than 8B VLM but both weak on held-out app; 8B not 10^10; still does not support H'. Output m557 JSON + M557_RESULTS.md; GOAL v2.74 report v3.02.",
   "m558_phase1_full_result_consolidated_558_ok": "M558 Phase-1 full result consolidation 558-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.3 added (GIMP holdout 20 tasks same-protocol: M555 13.7M small policy exact 0.100/hit1 0.250/MAE 6.95 vs M557 Qwen3-VL-8B 4-bit exact 0.050/hit1 0.050/MAE 11.7 vs zero-dose 11.4; both weak on held-out app; still does not support H'; 8B not 10^10); M486 section 8 appended Phase-1 closure and next directions (larger cross-app data/more apps/versions/multi-task/better representation, no more tuning on 129-sample setup); GOAL v2.75 report v3.03.",
-  "m559_health_check_after_phase1_closure_health_ok": "M559 read-only health check after H' Phase-1 closure health-OK (0 train/0 collect): QGIS canonical ok (scale 318059.1985124024, extent exact); leftovers []; git unpushed 0 (dirty 90 pre-existing unrelated + untracked step script); state/budget ok (v797, date 2026-12-24, train 2/6.36min cap 600, collect 4 cap null); evidence files 282/282 present; issues []; verdict health-ok. Output m559_health_check.json + M559_RESULTS.md; GOAL v2.76 report v3.04."
+  "m559_health_check_after_phase1_closure_health_ok": "M559 read-only health check after H' Phase-1 closure health-OK (0 train/0 collect): QGIS canonical ok (scale 318059.1985124024, extent exact); leftovers []; git unpushed 0 (dirty 90 pre-existing unrelated + untracked step script); state/budget ok (v797, date 2026-12-24, train 2/6.36min cap 600, collect 4 cap null); evidence files 282/282 present; issues []; verdict health-ok. Output m559_health_check.json + M559_RESULTS.md; GOAL v2.76 report v3.04.",
+  "m560_phase2_options_review_560_ok": "M560 H' Phase-2 options read-only review 560-OK (0 train/0 collect/0 inference): summarized Phase-1 closure (13.7M M555 GIMP holdout exact 0.10/MAE 6.95; Qwen3-VL-8B M557 exact 0.05/MAE 11.7; zero-does 11.4; both weak; still does not support H'). Options table A-E with cost/budget/risk/kill criteria: A scale cross-app data (more tasks/app, more apps/versions); B representation/output (predict centers/pixel shift/action head); C generic visual feedback controller (M550 generic detector + screenshot-diff key-step probe + visual servoing, 0 training candidate); D GIMP live holdout + same-protocol VLM; E 10^10 availability boundary. Recommendation: M561 read-only C feasibility/protocol first, then A data scale. Output M560_RESULTS.md; GOAL v2.77 report v3.05."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -5423,6 +5429,18 @@
     "status": "health_ok",
     "files": "282/282",
     "unpushed": 0
+   },
+   "phase2_options_m560": {
+    "date": "2026-12-24",
+    "status": "reviewed",
+    "options": [
+     "A scale cross-app data",
+     "B representation/output reconstruction",
+     "C generic visual feedback controller (0 training candidate)",
+     "D GIMP live holdout + same-protocol VLM",
+     "E 10^10 availability boundary review"
+    ],
+    "recommended_next": "C read-only feasibility/protocol (generic M550 detector + screenshot-diff probe + visual servoing), then A data scale"
    }
   }
  },
