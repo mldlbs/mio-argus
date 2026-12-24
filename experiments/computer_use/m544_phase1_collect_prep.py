@@ -9,6 +9,9 @@ FPR 1.58% <=5%; old 0.02 had 25.3% FPR). Duplicate-frame checks should exclude t
 noop_01 == final_post frame pair (same-state no-action control), which is expected to be pixel-identical.
 M548 update: joint calibration on Scribus (M545) + Inkscape (M547) selects shared tol_norm_width=0.004:
 Scribus correct 20/20, wrong FPR 3.68%; Inkscape correct 20/20, wrong FPR 2.89% (both <=5%). GIMP holdout untouched.
+M550 update: generic _generic_center ignores border-touching saturated components (fallback to all if none): on
+Scribus/Inkscape/Blender frames refined detector gives correct 20/20 each at tol=0.004 and distinct-target
+wrong-template FPR <=3.17% (fixes Blender task5 UI element competition). No app/color-specific logic.
 """
 import argparse
 import json
@@ -112,21 +115,32 @@ def validate_plans(plans):
 
 
 def _generic_center(path):
-    """Pixel-only generic object center using saturated foreground largest component (no app parser)."""
+    """Pixel-only generic object center: largest saturated foreground CC ignoring border-touching components."""
     import cv2
     import numpy as np
     img = cv2.imread(str(path))
     if img is None:
         return None
+    h, w = img.shape[:2]
     hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
     mask = ((hsv[..., 1] > 70) & (hsv[..., 2] > 70)).astype(np.uint8)
     n, labels, stats, cents = cv2.connectedComponentsWithStats(mask, connectivity=8)
     if n <= 1:
         return None
-    k = int(np.argmax(stats[1:, cv2.CC_STAT_AREA])) + 1
-    if int(stats[k, cv2.CC_STAT_AREA]) < 20:
+    cands = []
+    for k in range(1, n):
+        area = int(stats[k, cv2.CC_STAT_AREA])
+        if area < 20:
+            continue
+        x, y, ww, hh = [int(stats[k, i]) for i in range(4)]
+        touches = bool(x <= 0 or y <= 0 or x + ww >= w or y + hh >= h)
+        cands.append((k, area, touches))
+    if not cands:
         return None
-    return float(cents[k][0] / img.shape[1])
+    interior = [c for c in cands if not c[2]]
+    pool = interior if interior else cands
+    k = max(pool, key=lambda c: c[1])[0]
+    return float(cents[k][0] / w)
 
 
 def generic_success(current_png, target_template_png, tol_norm_width=0.004):

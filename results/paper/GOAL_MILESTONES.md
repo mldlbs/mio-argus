@@ -255,3 +255,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-24 | v2.64 | **H' Phase-1 Inkscape 采集**：M547 **collected-ok**（20/20 有效、104 PNG/84 唯一、dup20 有意 noop==final post、0 意外 dup、无残留、QGIS canonical ok；tol=0.002 correct 17/20 → tol=0.004 20/20/FPR 2.89%；485.8s；0 训练/1 采集） |
 | 2026-12-24 | v2.65 | **H' 跨应用联合校准**：M548 **548-ok**（Scribus+Inkscape 联合选定共享 tol=0.004：Scribus 20/20/FPR 3.68%、Inkscape 20/20/FPR 2.89%、pooled 1.0/3.29%；helper 默认 0.004；编译/dry-run；0 训练/0 采集/0 推理/不启动应用） |
 | 2026-12-24 | v2.66 | **H' Phase-1 Blender 采集**：M549 **partial**（20/20 有效、100 PNG/77 唯一、dup23=20 有意 noop==post + 3 有意 pre==undo；5 类帧齐全、无残留、QGIS canonical ok；通用检测 19/20（task5 右侧 UI 元素抢占）、distinct-target wrong FPR 0.83%；953.3s；0 训练/1 采集） |
+| 2026-12-24 | v2.67 | **H' 三应用检测修订校准**：M550 **550-ok**（忽略贴边饱和连通块：Scribus 20/20/FPR 3.17%、Inkscape 20/20/FPR 1.86%、Blender 20/20/FPR 1.67%（task5 修复）；helper 更新+编译/dry-run；0 训练/0 采集/0 推理/不启动应用） |
