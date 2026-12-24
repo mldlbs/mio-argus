@@ -1,19 +1,19 @@
 {
- "version": 793,
- "updated": "2026-12-24T16:09:47",
- "last_run": "2026-12-24T16:09:47",
+ "version": 794,
+ "updated": "2026-12-24T16:45:13",
+ "last_run": "2026-12-24T16:45:13",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M555-phase1-extended-training-convergence",
-  "what": "Write M555 prereg + experiments/computer_use/m555_phase1_train_400ep.py (reuse m552/m553 pipeline; same 13.7M Phase1DualFrameNet, same 129 samples from Inkscape/Scribus/Blender only, same seed0 batch16 lr3e-4 Adam MSE(dose/15); ONLY change epochs 80 -> 400 as single convergence extension (no hyperparameter search); GPU 1 training run <=90min expected ~5-6min; 0 collection; DO NOT load GIMP during training; save checkpoint artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_phase1_dualnet_m555.pt; record train_seconds/final loss/loss history; post-training offline eval on GIMP holdout 20 tasks (dose exact/hit1/MAE + zero-dose baseline) and train apps sanity; write results/computer_use/m555_phase1_train_400ep.json + M555_RESULTS.md; 555-train-ok = 1 training run completed + checkpoint + GIMP holdout metrics written",
-  "moves": "H' Phase-1: single extended training run (epochs 80->400, same arch/data/seed) to test whether underfitting explains M553 negative result (1 run, 0 collection)",
-  "expected_delta": "400-epoch checkpoint + train loss convergence check + GIMP holdout 20-task exact/hit1/MAE vs M553; m555 JSON + M555_RESULTS.md; verdict 555-train-ok; 1 train run / 0 collect",
-  "stop_rule": "single training run <=90min; 0 collection; only allowed change vs M553 is epochs 80->400; do not load/use GIMP in training or tuning; offline GIMP eval after training only; local GPU/CPU only, no network/model download, no Florence; do not alter existing result JSONs; save partial JSON if interrupted",
-  "why": "M553 loss 0.3326->0.0222 still decreasing after only 64.6s and train-app accuracy weak indicates underfitting; one longer same-config run tests whether convergence alone fixes it before considering data scale changes",
-  "cost": "<=90min cap, expected ~5-6min GPU (1 run); 0 collect; today train 1.08/600, collect 4 cap null"
+  "id": "M556-m555-negative-result-consolidation",
+  "what": "Read-only docs update: append M555 extended-training comparison block to M5_REAL_GUI_REPORT section 6.3.2 (M553 vs M555 table: epochs 80->400, GPU 316.75s, loss 0.0222->0.0060, GIMP holdout exact 0->0.10/hit1 0->0.25/MAE 10.4->6.95 vs zero-dose 11.4, train apps exact 0.40-0.45/MAE 0.8-1.7; conclusion: underfit partly improved but cross-app holdout still weak, data scale/generalization limit, no more hyperparameter search, still does not support H'); update M486_CLAIM_GAP_ANALYSIS.md section 8 H' status; append changelog v3.01; GOAL v2.73; write results/computer_use/M556_RESULTS.md; 556-ok = docs updated and check_status_numbers passes; 0 train/0 collect",
+  "moves": "H' Phase-1 wrap-up: consolidate M555 extended training partial-improvement result and update gap analysis (read-only docs)",
+  "expected_delta": "report section 6.3.2 comparison block + M486 section 8 update + changelog v3.01 + GOAL v2.73 + M556_RESULTS.md; check_status_numbers passes; verdict 556-ok; 0 train/0 collect",
+  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no Florence",
+  "why": "M555 resolved underfit question (training favored longer training) but holdout remains weak; record accurately before final same-protocol VLM comparison",
+  "cost": "<=10min read-only; today train 6.36/600, collect 4 cap null"
  },
  "attempts": [
   {
@@ -3975,6 +3975,11 @@
    "date": "2026-12-24",
    "action": "M554 M553 negative result consolidation report 6.3.1 + M486 section 8 H' status update (read-only docs)",
    "result": "554-ok: report 6.3.1 + M486 section 8 + GOAL v2.71 + changelog v2.99; check_status_numbers passes; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-24",
+   "action": "M555 H' Phase-1 extended training 400 epochs (same arch/data/seed) + offline GIMP holdout eval",
+   "result": "555-train-ok: train 316.75s loss 0.006; GIMP holdout exact 0.10/hit1 0.25/MAE 6.95 vs zero 11.4 (improved but still weak); train apps exact 0.40-0.45/MAE 0.8-1.7; 0 collect"
   }
  ],
  "blockers": [
@@ -4012,8 +4017,8 @@
  ],
  "budget": {
   "date": "2026-12-24",
-  "train_runs_today": 1,
-  "train_minutes_today": 1.08,
+  "train_runs_today": 2,
+  "train_minutes_today": 6.36,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 4,
@@ -4810,7 +4815,8 @@
   "m551_phase1_gimp_holdout_collection_collected_ok": "M551 H' Phase-1 GIMP v1 HOLDOUT Task A collection collected-OK (1 collect session, 0 train; 1146.6s=19.11min): 20/20 valid tasks, 24 steps, 104 PNGs (84 unique; 20 dups all intentional noop==final post; 0 accidental), 5 frame types ok, bad_png 0, remaining_pids [], QGIS canonical ok. Frozen holdout eval with M550 border-ignore detector + tol=0.004 (no GIMP tuning): success 20/20=1.0, abs center diff max 0.0009, wrong-template FPR 19/380=5.00% (boundary <=5%), noop diff 0.0, changed diff 0.152, undo diff 0.029. All 4 Phase-1 datasets now collected (train Inkscape/Scribus/Blender x20; holdout GIMP x20). Output m551 JSON + M551_RESULTS.md; GOAL v2.68 report v2.96.",
   "m552_phase1_train_prep_552_prep_ok": "M552 H' Phase-1 training script prep 552-prep-ok (read-only script/dry-run; 0 train/0 collect/0 inference/no app launches): Phase1DualFrameNet 6x248x392 dual-frame CNN has 13,699,585 params (1.37e7 within 10^7-10^8); 129 training samples from 3 train apps only (Inkscape 44, Scribus 45, Blender 40 pre+post states); GIMP refs in train samples 0, missing_pngs 0, bad_dirs 0; config seed0 epochs80 batch16 lr3e-4; same-protocol Qwen3-VL-8B baseline plan noted (8B not 10^10); py_compile OK + dry-run prep_ok true. Output m552_train_prep_dry.json + M552_RESULTS.md; GOAL v2.69 report v2.97.",
   "m553_phase1_train_553_train_ok_underfit_negative": "M553 H' Phase-1 training run 553-train-ok (1 train run, 0 collect; cuda; train 64.64s=1.08min; elapsed 79.5s): Phase1DualFrameNet 13,699,585 params trained on 129 samples from Inkscape/Scribus/Blender only (GIMP freeze). loss 0.332635 ep1 -> 0.022222 ep80 still decreasing (undertrained); output magnitude only ±0.06 (~±1 key). Offline holdout GIMP 20 tasks: dose exact 0/20, hit1 0/20, MAE 10.4 keys vs zero-dose baseline 11.4 (weak). Train-app sanity: Inkscape exact 0.05/hit1 0.15/MAE 2.85; Scribus 0.10/0.25/2.35; Blender 0.10/0.30/2.85. Honest negative/weak result: underfit/small-data config does not support H'; not evidence against larger-scale H'. Checkpoint saved. Output m553_phase1_train.json + M553_RESULTS.md; GOAL v2.70 report v2.98; today train 1 run/1.08min.",
-  "m554_m553_negative_result_consolidated_554_ok": "M554 M553 negative result consolidation 554-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.1 added (M553 13.7M dual-frame policy 129 samples GPU 64.64s/80 epochs; loss 0.3326->0.0222 still decreasing (underfit); GIMP holdout dose exact 0/20 MAE 10.4 vs zero-dose 11.4; train apps MAE 2.35-2.85; honest negative result, not evidence against larger-scale H'; boundaries small data/single template/10^10 untested/offline); M486 section 8 H' status added (M541 correction, M542-M551 Task A data + generic detector/tol calibration, M552-M553 first 10^7 training negative; next M555 extended training epochs 80->400 single convergence check, then GIMP live holdout + same-protocol Qwen3-VL-8B). Report v2.99 GOAL v2.71 check_status_numbers OK."
+  "m554_m553_negative_result_consolidated_554_ok": "M554 M553 negative result consolidation 554-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.1 added (M553 13.7M dual-frame policy 129 samples GPU 64.64s/80 epochs; loss 0.3326->0.0222 still decreasing (underfit); GIMP holdout dose exact 0/20 MAE 10.4 vs zero-dose 11.4; train apps MAE 2.35-2.85; honest negative result, not evidence against larger-scale H'; boundaries small data/single template/10^10 untested/offline); M486 section 8 H' status added (M541 correction, M542-M551 Task A data + generic detector/tol calibration, M552-M553 first 10^7 training negative; next M555 extended training epochs 80->400 single convergence check, then GIMP live holdout + same-protocol Qwen3-VL-8B). Report v2.99 GOAL v2.71 check_status_numbers OK.",
+  "m555_extended_training_555_train_ok_weak": "M555 H' Phase-1 extended training (only change vs M553: epochs 80->400) 555-train-ok (1 train run, 0 collect): train 316.75s=5.28min cuda; final loss 0.005974; train apps improved (Inkscape exact 0.45/hit1 0.75/MAE 0.80; Scribus 0.40/0.65/1.10; Blender 0.05/0.45/1.70); GIMP holdout 20 tasks dose exact 0.10 (2/20), hit1 0.25 (5/20), MAE 6.95 vs zero-dose 11.4 (M553 was 0.0/0.0/10.4). Still far weaker than train apps -> data scale / cross-app generalization limit; per prereg no hyperparameter search; still does not support H' at this scale. Checkpoint m555.pt. Output m555 JSON + M555_RESULTS.md; GOAL v2.72 report v3.00."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -5303,6 +5309,44 @@
     "report": "section 6.3.1 M553 negative result",
     "gap_analysis": "section 8 H' status M541-M554",
     "next": "M555 extended training convergence check (epochs 80->400, same arch/data/seed, single run)"
+   },
+   "phase1_train_m555": {
+    "date": "2026-12-24",
+    "status": "train_ok_partial_improvement_but_holdout_weak",
+    "only_change_vs_m553": "epochs 80 -> 400",
+    "n_params": 13699585,
+    "n_samples": 129,
+    "device": "cuda",
+    "train_seconds": 316.75,
+    "train_minutes": 5.28,
+    "final_loss": 0.005974,
+    "holdout_gimp": {
+     "n": 20,
+     "dose_exact": 0.1,
+     "dose_hit1": 0.25,
+     "mae_keys": 6.95,
+     "zero_dose_baseline_mae_keys": 11.4
+    },
+    "train_apps": {
+     "inkscape_v7": {
+      "dose_exact": 0.45,
+      "hit1": 0.75,
+      "mae": 0.8
+     },
+     "scribus_v1": {
+      "dose_exact": 0.4,
+      "hit1": 0.65,
+      "mae": 1.1
+     },
+     "blender_v1": {
+      "dose_exact": 0.05,
+      "hit1": 0.45,
+      "mae": 1.7
+     }
+    },
+    "interpretation": "Extended training improved underfit (train apps exact 0.40-0.45, MAE 0.8-1.7) but GIMP holdout remains weak (exact 0.10/hit1 0.25/MAE 6.95 vs zero 11.4); data scale/cross-app generalization limit; per prereg no more hyperparameter search; still does not support H'",
+    "checkpoint": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_phase1_dualnet_m555.pt",
+    "evidence": "m555_phase1_train_400ep.json, M555_RESULTS.md"
    }
   }
  },
