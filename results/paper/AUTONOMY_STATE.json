@@ -1,19 +1,19 @@
 {
- "version": 816,
- "updated": "2026-12-25T04:39:33",
- "last_run": "2026-12-25T04:39:33",
+ "version": 817,
+ "updated": "2026-12-25T05:34:13",
+ "last_run": "2026-12-25T05:34:13",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M578-spatial-coordinate-aware-policy",
-  "what": "Write M578 prereg + experiments/computer_use/m578_phase1_spatial_coord_policy.py: architecture fix for H' learned policy: Phase1DualFrameNet currently uses global average pooling (discards spatial coordinates); build coordinate-aware Phase1SpatialNet with 10^7-10^8 params (conv trunk on 6x248x392 dual-frame -> 256x8x13, concatenate normalized x/y coordinate channels + 3x3 conv -> 128x8x13, then spatial soft-argmax over x or flatten head predicting scalar d_c_norm; target y=d_norm*100, MSE); same combined seed60+61+62 387 samples (Scribus 132/Inkscape/Blender 120; GIMP NEVER in training, hard assert no gimp); same protocol seed0/Batch16/LR3e-4/400ep; 1 training run (~12min GPU), save policy_phase1_spatial_m578.pt; evaluate GIMP holdout 20 tasks offline with same M574 metrics (visual err px MAE/max, key-equivalent via M565 px_per_key, <=1 key rate, key MAE unclamped, clamp +/-15 exact/hit1/MAE) + train apps; compare M574 (1.01px/4.77 keys/<=1key 0.20/clamp MAE 3.55) and M565 18/20; gate nightly_audit --fast crop_fit+label_health PASS + prereg + no concurrent training; save results/computer_use/m578_phase1_spatial_coord_policy.json + M578_RESULTS.md; verdict 578-train-ok = train + checkpoint + GIMP eval complete + JSON/MD saved; 0 collect; wall <=30min",
-  "moves": "H' Phase-2 architecture: coordinate-aware spatial model (replace global average pooling) on 387 samples, evaluate on held-out GIMP (0 collection)",
-  "expected_delta": "m578 JSON + M578_RESULTS.md: GIMP holdout metrics for coordinate-aware Phase1SpatialNet vs M574 (visual 1.01px, keys 4.77, <=1key 0.20, clamp MAE 3.55) and M565 18/20; verdict 578-train-ok; GOAL v2.96; changelog v3.23; 1 train ~12min, 0 collect",
-  "stop_rule": "wall <=30min, 1 GPU training run (~12min; single run <=90min), 0 collection, no app launches; gate nightly_audit --fast crop_fit+label_health PASS + prereg + no concurrent training; GIMP holdout evaluation-only no tuning; param count must be 10^7-10^8; same 387-sample protocol no extra hyperparameter search; save JSON if interrupted; audit_env python",
-  "why": "M576 showed learned M574 prior adds no gain because policy accuracy is insufficient; the current architecture global-average-pools conv features, discarding spatial location needed to regress target-center displacement; coordinate-aware spatial head is a targeted architectural fix within 10^7-10^8 params",
-  "cost": "~12min GPU (1 run), 0 collect; today 2026-12-25 train 4 runs/37.44min cap 600, collect 6 cap null"
+  "id": "M579-m578-collapse-consolidation-and-readonly-diagnosis",
+  "what": "Write M579 prereg + read-only diagnosis + docs: (a) append M578 spatial-architecture negative result block to M5_REAL_GUI_REPORT section 6.3.10 (M574 13.7M global-pool pixel-shift vs M578 33.9M siamese flatten spatial head: loss plateau 5.95745 ep20-400, d_pred~0; GIMP visual MAE 2.85 vs 1.01px, keys 13.54 vs 4.77 (=zero), <=1 key 0 vs 0.20, clamp MAE 11.4 vs 3.55; train apps worse; conclusion architecture collapsed, negative result); update M486_CLAIM_GAP_ANALYSIS.md section 8; (b) read-only diagnosis script experiments/computer_use/m579_spatial_collapse_diagnosis.py: load policy_phase1_spatial_m578.pt (audit_env torch), forward on 10 train samples + 10 GIMP tasks recording x_cur/x_tgt (pre-sigmoid logits or sigmoid coords), |x_tgt-x_cur|, feature norms; verify collapse symmetric outputs; output results/computer_use/m579_spatial_collapse_diagnosis.json + M579_RESULTS.md; changelog v3.24; GOAL v2.97; verdict 579-ok = docs + diagnosis JSON + check_status_numbers pass; 0 train/0 collect/0 app launches",
+  "moves": "H' Phase-2 M578 wrap-up + root-cause read-only diagnosis of spatial architecture optimization collapse",
+  "expected_delta": "report section 6.3.10 + M486 section 8 + m579 diagnosis JSON (x_cur/x_tgt equality, d_pred distribution, feature stats) + changelog v3.24 + GOAL v2.97 + M579_RESULTS.md; check_status_numbers passes; verdict 579-ok; 0 train/0 collect",
+  "stop_rule": "read-only docs/inference only: 0 training, 0 collection, no app launches; do not alter existing result JSONs; diagnosis uses existing checkpoint/PNG frames only; no Florence",
+  "why": "M578 spatial architecture collapsed to zero-difference output (loss plateau), negative result; must consolidate and diagnose root cause (shared head gradient cancellation vs sigmoid saturation) before deciding whether a corrected non-shared spatial head is worth another training run",
+  "cost": "<=15min read-only; today train 5 runs/60.38min cap 600, collect 6 cap null"
  },
  "attempts": [
   {
@@ -4090,6 +4090,11 @@
    "date": "2026-12-25",
    "action": "M577 M576 hybrid live result consolidation report 6.3.9 + M486 section 8 update (read-only docs)",
    "result": "577-ok: report 6.3.9 + M486 section 8 + GOAL v2.95 + changelog v3.22; check_status_numbers passes; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-25",
+   "action": "M578 coordinate-aware Phase1SpatialNet (33.9M siamese flatten sigmoid head) train on 387 samples + GIMP holdout eval",
+   "result": "578-train-ok but training collapse: loss flat 5.95745 ep20-400, d_pred~0; GIMP visual 2.85px, keys 13.54 (=zero), <=1key 0/20, clamp MAE 11.4; train apps worse; 22.94min 1 train 0 collect"
   }
  ],
  "blockers": [
@@ -4127,8 +4132,8 @@
  ],
  "budget": {
   "date": "2026-12-25",
-  "train_runs_today": 4,
-  "train_minutes_today": 37.44,
+  "train_runs_today": 5,
+  "train_minutes_today": 60.38,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 6,
@@ -4948,7 +4953,8 @@
   "m574_option_a_retrain_574_train_ok": "M574 H' Phase-2 Option A trend test 574-TRAIN-OK (2 train runs 22.66min total, 0 collect): combined seed60+61+62 387 samples (Scribus 132/Inkscape 135/Blender 120; GIMP never in training); same 13.7M Phase1DualFrameNet 400ep protocol; key-dose and pixel-shift policies. GIMP holdout 20 tasks: pixel-shift visual MAE 1.015px (max 3.509) flat vs M571 1.031, key-equivalent 4.766 flat, <=1 key 0.20 (4/20) vs 0.05, clamp exact 0.15/hit1 0.25/MAE 3.55 vs 0.15/0.20/3.80; key-dose regressed exact 0.0/hit1 0.0/MAE 3.85 vs M571 0.20/0.25/3.15 while train apps near-perfect exact 0.712/0.800/0.742 hit1 1.0/1.0/1.0 MAE 0.288/0.200/0.258 -> overfit/appearance domain gap; data trend not monotonic; still far from M565 18/20. Next hybrid learned+generic feedback or cross-app appearance diversity; GIMP no tuning. Output m574 JSON + M574_RESULTS.md; GOAL v2.92 report v3.19; budget today train 4 runs/37.44min.",
   "m575_m574_result_consolidated_575_ok": "M575 M574 data-scale trend consolidation 575-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.8 added (M571 253 vs M574 387: pixel <=1key 0.05->0.20 4/20 tasks 7/12/13/20, hit1 0.20->0.25, clamp MAE 3.80->3.55, visual MAE 1.031->1.015px max 2.421->3.509 worse, key-equiv 4.754->4.766; key-dose regressed exact 0.20->0.0/hit1 0.25->0.0/MAE 3.15->3.85 while train apps near-perfect exact 0.712/0.800/0.742 hit1 1.0 MAE 0.288/0.200/0.258 -> overfit/appearance domain gap, trend not monotonic; still far from M565 18/20; GIMP no tuning; 13.7M not 10^8/10^10); M486 section 8 updated (next hybrid learned+generic feedback closed loop or appearance diversity). GOAL v2.93 report v3.20.",
   "m576_hybrid_live_576_live_ok": "M576 hybrid (frozen M574 pixel-shift learned initial displacement + M565 generic k=5/10 probe & scale-invariant feedback loop) live on GIMP holdout 20 tasks 576-LIVE-OK (0 train/0 collect; 587.2s=9.79min; remaining_pids [], QGIS canonical ok): <=1 key 18/20=0.90 (same as pure M565 18/20), <=0.5 key 16/20=0.80 (vs M565 17/20), audit available 19/19 <=1px median/max 1px; learned initial keys median 2/abs sum 166; hybrid rounds 28 vs M565 42 (-33%) but total keys 360 vs 308 (+17%), slower 587.2s vs 542.2s; task1 detector_undecidable_initial (no action; M565 task1 also failed via oscillation), task16 oscillation. Conclusion: no net success/efficiency gain from learned prior given M574 accuracy; generic feedback is main driver; learned 13.7M policy still far from H' goal; next cross-app appearance diversity or stronger backbone/architecture, GIMP evaluation-only. Output m576 JSON + M576_RESULTS.md; GOAL v2.94 report v3.21.",
-  "m577_m576_hybrid_consolidated_577_ok": "M577 M576 hybrid live result consolidation 577-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.9 added (M565 pure generic vs M576 hybrid: <=1 key 18/20 both, <=0.5 key 16/20 vs 17/20, audit 19/19 <=1px, learned init keys median 2/sum 166, rounds 28 vs 42 -33% but total keys 360 vs 308 +17%, 587.2s vs 542.2s; task1 initial detector fail, task16 oscillation; learned M574 prior insufficient, generic feedback primary driver; hybrid not pure learned policy; 13.7M not 10^8/10^10); M486 section 8 updated (next spatial coordinate-aware architecture or cross-app appearance diversity; stop same-template seed scaling). GOAL v2.95 report v3.22."
+  "m577_m576_hybrid_consolidated_577_ok": "M577 M576 hybrid live result consolidation 577-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.9 added (M565 pure generic vs M576 hybrid: <=1 key 18/20 both, <=0.5 key 16/20 vs 17/20, audit 19/19 <=1px, learned init keys median 2/sum 166, rounds 28 vs 42 -33% but total keys 360 vs 308 +17%, 587.2s vs 542.2s; task1 initial detector fail, task16 oscillation; learned M574 prior insufficient, generic feedback primary driver; hybrid not pure learned policy; 13.7M not 10^8/10^10); M486 section 8 updated (next spatial coordinate-aware architecture or cross-app appearance diversity; stop same-template seed scaling). GOAL v2.95 report v3.22.",
+  "m578_spatial_coord_policy_578_train_ok_collapse": "M578 Phase1SpatialNet 578-TRAIN-OK but training collapsed (1 train run 1376.24s=22.94min, 0 collect): 33.95M params siamese shared conv trunk (no global avg pool) + flatten FC256->FC1 sigmoid x per frame, output (x_tgt-x_cur)*100; loss ep1 15.27 -> ep20 5.957 then flat 5.95745 through ep400; checkpoint predicts d_pred~0 (frame outputs collapse equal). GIMP holdout 20 tasks: visual MAE 2.849px max 5.243 (vs M574 1.015), key-equivalent 13.544 (=zero baseline), <=1 key 0/20, key MAE unclamped 13.0, clamp exact/hit1 0/0, clamp MAE 11.4 (=zero baseline). Train apps also worse (visual px 2.11/8.23/6.38). Negative result for this spatial arch; root-cause read-only diagnosis next. GIMP eval-only no tuning; 33.9M within 10^7-10^8, not 10^8/10^10. Output m578 JSON + M578_RESULTS.md; GOAL v2.96 report v3.23; budget today train 5 runs/60.38min."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -6029,6 +6035,56 @@
     "report": "section 6.3.9 M565 pure generic vs M576 hybrid live comparison",
     "gap_analysis": "section 8 M576-M577 hybrid conclusion/next (spatial coord-aware architecture or appearance diversity)",
     "next": "M578 spatial coord-aware Phase1SpatialNet on 387 samples, GIMP holdout eval (1 train ~12min, 0 collect)"
+   },
+   "spatial_coord_policy_m578": {
+    "date": "2026-12-25",
+    "status": "trained_ok_optimization_collapse_negative",
+    "arch": "Phase1SpatialNet siamese shared conv trunk (no global avg pool) + flatten FC256->FC1 sigmoid x per frame, output (x_tgt-x_cur)*100",
+    "params": 33948481,
+    "n_samples": 387,
+    "epochs": 400,
+    "train_seconds": 1376.24,
+    "train_minutes": 22.94,
+    "elapsed_seconds": 1384.4,
+    "final_loss": 5.95745,
+    "loss_note": "ep1 15.272 -> ep20 5.957 then flat 5.95745 through ep400",
+    "holdout_gimp": {
+     "visual_err_px_mae": 2.8492,
+     "visual_err_px_max": 5.2426,
+     "visual_err_keys_mae": 13.544,
+     "le1key_rate": 0.0,
+     "key_mae_unclamped": 13.0,
+     "exact_clamped15": 0.0,
+     "hit1_clamped15": 0.0,
+     "key_mae_clamped15": 11.4,
+     "zero_baseline_clamp_mae": 11.4,
+     "note": "d_pred ~0 (sigmoid x outputs collapse equal for both frames); all metrics = zero baseline"
+    },
+    "train_apps": {
+     "scribus_v1": {
+      "n": 132,
+      "visual_px_mae": 2.1077,
+      "err_keys": 7.12,
+      "le1key": 0.3409,
+      "clamp_mae": 6.288
+     },
+     "inkscape_v7": {
+      "n": 135,
+      "visual_px_mae": 8.2259,
+      "err_keys": 7.505,
+      "le1key": 0.3926,
+      "clamp_mae": 6.193
+     },
+     "blender_v1": {
+      "n": 120,
+      "visual_px_mae": 6.378,
+      "err_keys": 1.803,
+      "le1key": 0.5583,
+      "clamp_mae": 1.5
+     }
+    },
+    "conclusion": "Spatial coordinate-aware siamese architecture with shared head collapsed (zero-difference output, plateau loss); does not support H' architectural improvement; likely shared head gradient cancellation/sigmoid saturation; next read-only diagnosis then possible non-shared spatial head fix",
+    "evidence": "m578_phase1_spatial_coord_policy.json, M578_RESULTS.md"
    }
   }
  },
