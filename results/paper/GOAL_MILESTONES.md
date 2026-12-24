@@ -1,16 +1,16 @@
-# 里程碑（机器可查）
+﻿# 閲岀▼纰戯紙鏈哄櫒鍙煡锛?
 
-> 配套 `docs/AUTONOMY.md`。每级必须有**可复现命令**与**判据文件**，否则不算达成。
+> 閰嶅 `docs/AUTONOMY.md`銆傛瘡绾у繀椤绘湁**鍙鐜板懡浠?*涓?*鍒ゆ嵁鏂囦欢**锛屽惁鍒欎笉绠楄揪鎴愩€?
 
-| 级别 | 判据 | 现状 | 证据 |
+| 绾у埆 | 鍒ゆ嵁 | 鐜扮姸 | 璇佹嵁 |
 |---|---|---|---|
-| **M0** 单步定位 ≥ 2B | 216 清单「按目标」≥ UGround 42.1% | ✅ **47.8%** | `run a2_p3_768` + `score_by_target.py` |
-| **M1** 指令条件化 | P5 口径 follow_rate ≥ 15%（**可见标签子集**） | **部分**：11 指令 47.1% / 53 指令 **19.3%** | `M1B_RESULTS.md` / `M1D_RESULTS.md` |
-| **M2** 多步闭环 | 单应用、H=5、成功率 > 0（有真值验证） | ✅ **达成**：脚本 3/3；232M 微调 12/12（2px，离线）；真闭环 **24/24**（seeds 21–24，不重试）；**H=6 两批合计 21/24 = 88%**（步级 98%，0.45–0.56 s/步，`M15_DEMO.md`）；窗口平移 9/12 | `M2S_RESULTS.md` / `M2T_RESULTS.md` / `M15_DEMO.md` / `M2U_RESULTS.md` |
-| **M3** 规模对照 | 10⁸ vs 10⁹–10¹⁰ 臂，同任务同判据 | **部分达成**：10⁸ 在 Tk 上 12/12（2px）> 2B/8B（7px）；**真实 GUI 上 10⁸ 0/192（结构性关闭）**；**(c) 成立但有条件**：12 标签（每步 92–94%）232M 33/34/34 vs 8B@512 23/11/9；旧 30 标签每步 65% 系坏仪器；干净重采后 H=20 步级 **99.6%**（`M97`）；能力带 **12 标签 92–100% / 30 标签 99.4–100%**（干净重采；确定性基线 distinct 99.4%、wide 98.9–100%：`M102`/`M103`） | `M3H_RESULTS.md` / `M5C_RESULTS.md` / `M7_RESULTS.md` / `CLAIMS_v2.md` C12–C13 |
-| **M4** 终极 | 5 应用 / 20 步 / ≥ 大模型 80% / 成本 1/100 / 离线 | **5/5 应用（严格）✅**——五个程序：`m2_app`（原生控件 3 套皮肤）、`m2b_app`（Canvas 自绘）、`m2c_app`（非网格：工具栏 + 缩进树 + 键值详情 + 状态栏）。**后两个从未训练**，用第一个的 ckpt 零样本各 **24/24 = 100%**，且 m2c 四个视觉角色全对；第四个程序是**流动文字里的词 24/24**；第五个程序在干扰中需要**视觉可区分性**才能用（62.5% → **96%**）；新词表 `fresh12` **12/12**，见 `M30_RESULTS.md`、`M29_RESULTS.md`、`M28B_RESULTS.md`、`APPS_COUNT_CORRECTION.md`；30 标签 ckpt 也跨程序（`m2b` 零样本 **12/12**，`M95_RESULTS.md`）；**20/20 步**（口径已补全：**20 个不同目标**、零样本、5×4/110px 的 `third20` 上 **23/24 = 96%**，步级 99.8%，n=24；另有一次 `--seq-repeat` 的 12 个不同目标 H=20 = 96%，两版一致，见 `M39_RESULTS.md`；另一次干净 30 标签 ckpt H=20 = **11/12 = 92%**、步级 **222/223 = 99.6%**，`M97_RESULTS.md`）；相对 8B **108/100/86%** ✅；成本 **✅ ~1/112**（2026-12-16 `M135` 达成：恢复 BitBlt 口径 + GPU 预处理 + cudnn.benchmark + warmup；H=20/6-trial **6/6、120/120 步**，`step_ms` 中位 **170.0 ms**；同会话 8B 4-bit 慢臂 **19,089 ms** ⇒ **19,089/170.0 = 112.3**；`M133`/`M134` 因误用 `--capture full` 失败并留档；见 `M134`/`M135` 与 `M40`/`M41`）；离线 ✅；**M4 5/5 达成（2026-12-16）** | `M29_RESULTS.md`、`M28B_RESULTS.md`、`M27_H20_RESULTS.md`、`APPS_COUNT_CORRECTION.md`、`M14_RESULTS.md` |
+| **M0** 鍗曟瀹氫綅 鈮?2B | 216 娓呭崟銆屾寜鐩爣銆嶁墺 UGround 42.1% | 鉁?**47.8%** | `run a2_p3_768` + `score_by_target.py` |
+| **M1** 鎸囦护鏉′欢鍖?| P5 鍙ｅ緞 follow_rate 鈮?15%锛?*鍙鏍囩瀛愰泦**锛?| **閮ㄥ垎**锛?1 鎸囦护 47.1% / 53 鎸囦护 **19.3%** | `M1B_RESULTS.md` / `M1D_RESULTS.md` |
+| **M2** 澶氭闂幆 | 鍗曞簲鐢ㄣ€丠=5銆佹垚鍔熺巼 > 0锛堟湁鐪熷€奸獙璇侊級 | 鉁?**杈炬垚**锛氳剼鏈?3/3锛?32M 寰皟 12/12锛?px锛岀绾匡級锛涚湡闂幆 **24/24**锛坰eeds 21鈥?4锛屼笉閲嶈瘯锛夛紱**H=6 涓ゆ壒鍚堣 21/24 = 88%**锛堟绾?98%锛?.45鈥?.56 s/姝ワ紝`M15_DEMO.md`锛夛紱绐楀彛骞崇Щ 9/12 | `M2S_RESULTS.md` / `M2T_RESULTS.md` / `M15_DEMO.md` / `M2U_RESULTS.md` |
+| **M3** 瑙勬ā瀵圭収 | 10鈦?vs 10鈦光€?0鹿鈦?鑷傦紝鍚屼换鍔″悓鍒ゆ嵁 | **閮ㄥ垎杈炬垚**锛?0鈦?鍦?Tk 涓?12/12锛?px锛? 2B/8B锛?px锛夛紱**鐪熷疄 GUI 涓?10鈦?0/192锛堢粨鏋勬€у叧闂級**锛?*(c) 鎴愮珛浣嗘湁鏉′欢**锛?2 鏍囩锛堟瘡姝?92鈥?4%锛?32M 33/34/34 vs 8B@512 23/11/9锛涙棫 30 鏍囩姣忔 65% 绯诲潖浠櫒锛涘共鍑€閲嶉噰鍚?H=20 姝ョ骇 **99.6%**锛坄M97`锛夛紱鑳藉姏甯?**12 鏍囩 92鈥?00% / 30 鏍囩 99.4鈥?00%**锛堝共鍑€閲嶉噰锛涚‘瀹氭€у熀绾?distinct 99.4%銆亀ide 98.9鈥?00%锛歚M102`/`M103`锛?| `M3H_RESULTS.md` / `M5C_RESULTS.md` / `M7_RESULTS.md` / `CLAIMS_v2.md` C12鈥揅13 |
+| **M4** 缁堟瀬 | 5 搴旂敤 / 20 姝?/ 鈮?澶фā鍨?80% / 鎴愭湰 1/100 / 绂荤嚎 | **5/5 搴旂敤锛堜弗鏍硷級鉁?*鈥斺€斾簲涓▼搴忥細`m2_app`锛堝師鐢熸帶浠?3 濂楃毊鑲わ級銆乣m2b_app`锛圕anvas 鑷粯锛夈€乣m2c_app`锛堥潪缃戞牸锛氬伐鍏锋爮 + 缂╄繘鏍?+ 閿€艰鎯?+ 鐘舵€佹爮锛夈€?*鍚庝袱涓粠鏈缁?*锛岀敤绗竴涓殑 ckpt 闆舵牱鏈悇 **24/24 = 100%**锛屼笖 m2c 鍥涗釜瑙嗚瑙掕壊鍏ㄥ锛涚鍥涗釜绋嬪簭鏄?*娴佸姩鏂囧瓧閲岀殑璇?24/24**锛涚浜斾釜绋嬪簭鍦ㄥ共鎵颁腑闇€瑕?*瑙嗚鍙尯鍒嗘€?*鎵嶈兘鐢紙62.5% 鈫?**96%**锛夛紱鏂拌瘝琛?`fresh12` **12/12**锛岃 `M30_RESULTS.md`銆乣M29_RESULTS.md`銆乣M28B_RESULTS.md`銆乣APPS_COUNT_CORRECTION.md`锛?0 鏍囩 ckpt 涔熻法绋嬪簭锛坄m2b` 闆舵牱鏈?**12/12**锛宍M95_RESULTS.md`锛夛紱**20/20 姝?*锛堝彛寰勫凡琛ュ叏锛?*20 涓笉鍚岀洰鏍?*銆侀浂鏍锋湰銆?脳4/110px 鐨?`third20` 涓?**23/24 = 96%**锛屾绾?99.8%锛宯=24锛涘彟鏈変竴娆?`--seq-repeat` 鐨?12 涓笉鍚岀洰鏍?H=20 = 96%锛屼袱鐗堜竴鑷达紝瑙?`M39_RESULTS.md`锛涘彟涓€娆″共鍑€ 30 鏍囩 ckpt H=20 = **11/12 = 92%**銆佹绾?**222/223 = 99.6%**锛宍M97_RESULTS.md`锛夛紱鐩稿 8B **108/100/86%** 鉁咃紱鎴愭湰 **鉁?~1/112**锛?026-12-16 `M135` 杈炬垚锛氭仮澶?BitBlt 鍙ｅ緞 + GPU 棰勫鐞?+ cudnn.benchmark + warmup锛汬=20/6-trial **6/6銆?20/120 姝?*锛宍step_ms` 涓綅 **170.0 ms**锛涘悓浼氳瘽 8B 4-bit 鎱㈣噦 **19,089 ms** 鈬?**19,089/170.0 = 112.3**锛沗M133`/`M134` 鍥犺鐢?`--capture full` 澶辫触骞剁暀妗ｏ紱瑙?`M134`/`M135` 涓?`M40`/`M41`锛夛紱绂荤嚎 鉁咃紱**M4 5/5 杈炬垚锛?026-12-16锛?* | `M29_RESULTS.md`銆乣M28B_RESULTS.md`銆乣M27_H20_RESULTS.md`銆乣APPS_COUNT_CORRECTION.md`銆乣M14_RESULTS.md` |
 
-## 判定命令（可复制）
+## 鍒ゅ畾鍛戒护锛堝彲澶嶅埗锛?
 
 ```powershell
 # M0
@@ -24,226 +24,227 @@ python experiments/computer_use/eval_instruction_pairs.py `
   --ckpt <ckpt> --head patch --res 768 --out results/computer_use/instruction_pairs_<tag>.json
 ```
 
-## 每级的前置
+## 姣忕骇鐨勫墠缃?
 
-| 级别 | 前置 |
+| 绾у埆 | 鍓嶇疆 |
 |---|---|
-| M1 | 足够大的「同屏多目标、文本可区分」数据（≥1000 对 / ≥50 屏），或换成指令可判的任务族 |
-| M2 | 真值验证器（终局状态可机械判定）+ 多步 runner |
-| M3 | 一个能出坐标的 10⁹–10¹⁰ 臂 |
-| M4 | M1–M3 全绿 + 部署封装 |
+| M1 | 瓒冲澶х殑銆屽悓灞忓鐩爣銆佹枃鏈彲鍖哄垎銆嶆暟鎹紙鈮?000 瀵?/ 鈮?0 灞忥級锛屾垨鎹㈡垚鎸囦护鍙垽鐨勪换鍔℃棌 |
+| M2 | 鐪熷€奸獙璇佸櫒锛堢粓灞€鐘舵€佸彲鏈烘鍒ゅ畾锛? 澶氭 runner |
+| M3 | 涓€涓兘鍑哄潗鏍囩殑 10鈦光€?0鹿鈦?鑷?|
+| M4 | M1鈥揗3 鍏ㄧ豢 + 閮ㄧ讲灏佽 |
 
 
-## 2026-12-11 状态对账（E17）
+## 2026-12-11 鐘舵€佸璐︼紙E17锛?
 
-**被取代的数字（不要再引用）**
+**琚彇浠ｇ殑鏁板瓧锛堜笉瑕佸啀寮曠敤锛?*
 
-| 旧说法 | 出处 | 现在 |
+| 鏃ц娉?| 鍑哄 | 鐜板湪 |
 |---|---|---|
-| 30 标签离线 "64–71%" | C13 早期 | **100%（n=360，12 布局）**——修好采集后同配方重训 **360/360**、中位 2px（`M89`）；旧 76.7% 是画布裁切所致，已作废 |
-| "固定种子后训练稳定，H=1 极差 8pt / H=4 59pt" | `M3Q_RESULTS.md` | 那批是在**坏仪器**上量的；修好后极差 **6.1pt** ⇒ 旧的高方差主要是错标 |
-| "小模型在长序列里掉得比大模型慢" | C12.3 原句 | 改为**每步 ≳90% 才保得住**；30 标签每步 65% ⇒ H=4 25% vs 8B 75%（`M5C_RESULTS.md`） |
-| "按置信度路由" | `HYBRID_GUIDE` v1.0 | 单域内 AUROC 仅 0.79；**按步长切换**，或阈值重标到 −0.60 |
+| 30 鏍囩绂荤嚎 "64鈥?1%" | C13 鏃╂湡 | **100%锛坣=360锛?2 甯冨眬锛?*鈥斺€斾慨濂介噰闆嗗悗鍚岄厤鏂归噸璁?**360/360**銆佷腑浣?2px锛坄M89`锛夛紱鏃?76.7% 鏄敾甯冭鍒囨墍鑷达紝宸蹭綔搴?|
+| "鍥哄畾绉嶅瓙鍚庤缁冪ǔ瀹氾紝H=1 鏋佸樊 8pt / H=4 59pt" | `M3Q_RESULTS.md` | 閭ｆ壒鏄湪**鍧忎华鍣?*涓婇噺鐨勶紱淇ソ鍚庢瀬宸?**6.1pt** 鈬?鏃х殑楂樻柟宸富瑕佹槸閿欐爣 |
+| "灏忔ā鍨嬪湪闀垮簭鍒楅噷鎺夊緱姣斿ぇ妯″瀷鎱? | C12.3 鍘熷彞 | 鏀逛负**姣忔 鈮?0% 鎵嶄繚寰椾綇**锛?0 鏍囩姣忔 65% 鈬?H=4 25% vs 8B 75%锛坄M5C_RESULTS.md`锛?|
+| "鎸夌疆淇″害璺敱" | `HYBRID_GUIDE` v1.0 | 鍗曞煙鍐?AUROC 浠?0.79锛?*鎸夋闀垮垏鎹?*锛屾垨闃堝€奸噸鏍囧埌 鈭?.60 |
 
-**仍然成立**
+**浠嶇劧鎴愮珛**
 
-| 项 | 数字 |
+| 椤?| 鏁板瓧 |
 |---|---|
-| M0 / M1 / M2 | 不变（47.8% / 19–47% / 24/24 真闭环） |
-| (a) 精度 | 受控界面 12/12、2px |
-| (b) 成本 | 训练 20–27 分钟；单步 0.37–0.44 s vs 8B 12.5–20.6 s |
-| (c) 有条件 | 12 标签每步 92–94% ⇒ 长任务 94%；30 标签每步 65% ⇒ 25% |
-| 能力带 | 12 标签 **92–100%** vs 30 标签 **100%（n=360）** ⇒ 差 **0pt**（12 标签 100% 与之持平；旧写的 15–23pt 来自被污染数据） |
-| 真实 GUI | ❌ 结构性关闭（裁剪上限 1.17× < 1.4×） |
-| 混合成本 | 分解式 **1.6 s/步 @ 81.6%** vs 纯 8B 12.5 s @ 85.5%（`M5_LATENCY.md`） |
+| M0 / M1 / M2 | 涓嶅彉锛?7.8% / 19鈥?7% / 24/24 鐪熼棴鐜級 |
+| (a) 绮惧害 | 鍙楁帶鐣岄潰 12/12銆?px |
+| (b) 鎴愭湰 | 璁粌 20鈥?7 鍒嗛挓锛涘崟姝?0.37鈥?.44 s vs 8B 12.5鈥?0.6 s |
+| (c) 鏈夋潯浠?| 12 鏍囩姣忔 92鈥?4% 鈬?闀夸换鍔?94%锛?0 鏍囩姣忔 65% 鈬?25% |
+| 鑳藉姏甯?| 12 鏍囩 **92鈥?00%** vs 30 鏍囩 **100%锛坣=360锛?* 鈬?宸?**0pt**锛?2 鏍囩 100% 涓庝箣鎸佸钩锛涙棫鍐欑殑 15鈥?3pt 鏉ヨ嚜琚薄鏌撴暟鎹級 |
+| 鐪熷疄 GUI | 鉂?缁撴瀯鎬у叧闂紙瑁佸壀涓婇檺 1.17脳 < 1.4脳锛?|
+| 娣峰悎鎴愭湰 | 鍒嗚В寮?**1.6 s/姝?@ 81.6%** vs 绾?8B 12.5 s @ 85.5%锛坄M5_LATENCY.md`锛?|
 
-**下一步三件事**
+**涓嬩竴姝ヤ笁浠朵簨**
 
-1. `M5b`：一次**端到端**混合延迟（需第二张卡或按需加载；单卡共驻会让慢臂慢 5 倍）——**当前被硬件阻塞**；
-2. 把 30 标签每步从 65% 往上推：唯一没被证伪的候选是"每图标签数/候选结构"（`M3W` 的稀疏路线失败，需换设计）；
-3. 交付侧：`HYBRID_GUIDE` 与 `mio_click` 的服务化封装（按步长切换的规则已定）。
+1. `M5b`锛氫竴娆?*绔埌绔?*娣峰悎寤惰繜锛堥渶绗簩寮犲崱鎴栨寜闇€鍔犺浇锛涘崟鍗″叡椹讳細璁╂參鑷傛參 5 鍊嶏級鈥斺€?*褰撳墠琚‖浠堕樆濉?*锛?
+2. 鎶?30 鏍囩姣忔浠?65% 寰€涓婃帹锛氬敮涓€娌¤璇佷吉鐨勫€欓€夋槸"姣忓浘鏍囩鏁?鍊欓€夌粨鏋?锛坄M3W` 鐨勭█鐤忚矾绾垮け璐ワ紝闇€鎹㈣璁★級锛?
+3. 浜や粯渚э細`HYBRID_GUIDE` 涓?`mio_click` 鐨勬湇鍔″寲灏佽锛堟寜姝ラ暱鍒囨崲鐨勮鍒欏凡瀹氾級銆?
 
-## M5 真实 GUI（2026-12-19 重新评估；**主场景：不依赖 UIA 的应用 M5-V（像素为主）；UIA 可访问名环境反馈线 M5-A 为辅助**）
+## M5 鐪熷疄 GUI锛?026-12-19 閲嶆柊璇勪及锛?*涓诲満鏅細涓嶄緷璧?UIA 鐨勫簲鐢?M5-V锛堝儚绱犱负涓伙級锛沀IA 鍙闂悕鐜鍙嶉绾?M5-A 涓鸿緟鍔?*锛?
 
-> 详细评估与停止/启动规则见 `results/paper/M5_TRAINING_GOAL_REASSESSMENT.md`；证据表见 `results/paper/M5_REAL_GUI_REPORT.md`。M5 不替换 M0–M4 判据。
-> **主场景定义（2026-12-19 v1.2 修正）**：主场景 = **不依赖 UIA/可访问树的应用**（无 UIA、UIA 不完整/不可靠或策略不允许使用 UIA；含自绘/画布、游戏/OpenGL/WebGL、Electron/WebView 等），策略观测以像素/截图为主；独立终局验证器（文件/API/DOM/CDP 状态）不算策略输入。下表 G1–G7 是有辅助功能树的 UIA 辅助线（M5-A）记分板，不能替代主场景主张；主场景现有证据仅 M4 `m2b_app` Canvas 自绘（合成 Tk，零样本 24/24），真实非 UIA 应用尚未成立（Florence-2 裁剪上限 1.17×<1.4× 阻塞）。
+> 璇︾粏璇勪及涓庡仠姝?鍚姩瑙勫垯瑙?`results/paper/M5_TRAINING_GOAL_REASSESSMENT.md`锛涜瘉鎹〃瑙?`results/paper/M5_REAL_GUI_REPORT.md`銆侻5 涓嶆浛鎹?M0鈥揗4 鍒ゆ嵁銆?
+> **涓诲満鏅畾涔夛紙2026-12-19 v1.2 淇锛?*锛氫富鍦烘櫙 = **涓嶄緷璧?UIA/鍙闂爲鐨勫簲鐢?*锛堟棤 UIA銆乁IA 涓嶅畬鏁?涓嶅彲闈犳垨绛栫暐涓嶅厑璁镐娇鐢?UIA锛涘惈鑷粯/鐢诲竷銆佹父鎴?OpenGL/WebGL銆丒lectron/WebView 绛夛級锛岀瓥鐣ヨ娴嬩互鍍忕礌/鎴浘涓轰富锛涚嫭绔嬬粓灞€楠岃瘉鍣紙鏂囦欢/API/DOM/CDP 鐘舵€侊級涓嶇畻绛栫暐杈撳叆銆備笅琛?G1鈥揋7 鏄湁杈呭姪鍔熻兘鏍戠殑 UIA 杈呭姪绾匡紙M5-A锛夎鍒嗘澘锛屼笉鑳芥浛浠ｄ富鍦烘櫙涓诲紶锛涗富鍦烘櫙鐜版湁璇佹嵁浠?M4 `m2b_app` Canvas 鑷粯锛堝悎鎴?Tk锛岄浂鏍锋湰 24/24锛夛紝鐪熷疄闈?UIA 搴旂敤灏氭湭鎴愮珛锛團lorence-2 瑁佸壀涓婇檺 1.17脳<1.4脳 闃诲锛夈€?
 
-| M5-V 主线（不依赖 UIA 的应用，像素为主） | 判据 | 现状 | 状态 | 证据 |
+| M5-V 涓荤嚎锛堜笉渚濊禆 UIA 鐨勫簲鐢紝鍍忕礌涓轰富锛?| 鍒ゆ嵁 | 鐜扮姸 | 鐘舵€?| 璇佹嵁 |
 |---|---|---|---|---|
-| **M5-V1** 真实非 UIA 应用终局验证任务 | 策略仅像素输入 + 机械终局验证 + 小视觉策略（允许分块/动态分辨率）成功 ≥80% 且成本有界 | **QGIS 画布缩放（单任务族）已成立**：M350 `policy_v1`（127,984 参数）live 像素-only 闭环 canonical 基线 **10/10** unseen targets（±3%，10/10 恢复，mean 1.8 步）；跨 extent 泛化 v5 partial（离线留出 E4 log MAE 0.0614/hit±2 0.76，live 6/10 M361）后 v6/v7/v8 连续 3 次 fail（M362–M364）按 §5 冻结（E12 极端中心数据污染、扩容/高分辨率无效）。**Sprint 2 非地图/非 Electron（Inkscape 对象水平位置控制）**：M365–M368 完成标定（文档窗渲染、像素点击选中 rect→方向键精确 2.0 SVG 单位/键、Ctrl+S→SVG `rect@x` 外部校验、d=1/3/6/10 剂量-响应 4/4 误差 0）；M369 采集（collected-ok 29/30、45 步）→ M370 v1 离线 partial（x MAE 2.48）→ M371 live fail 4/10（dose=0 死区/越界）；M372 Scribus 第二候选窗标定 doc-window-ok；M373–M375 重采迭代（v2 fail 16/30、v3 fail 20/30、**v4 collected-ok 27/30、38 步 392×248 PNG、固定 `5` Zoom Page 全屏视口**）；M376 v2 fail（x MAE 9.86）→ M377 v3 partial（归一化 x/400、285 样本、lr 3e-4 余弦 400ep：held-out x MAE **1.7658** 单位、dose exact 0.733/hit±1 0.819）→ M378 live partial 7/10（有效策略 episode 7/8）→ **M379 live 像素-only strong 8/10**（10 新任务 seed4244；392×248 输入；固定 `5` 视口；强化前台聚焦 fg_ok 10/10；成功 1–2 步、final err 0–2；19 步；10/10 reset/清理；QGIS canonical；失败 task3 reset selection_failed、task4 dose=0 死区 err4；0 训练/0 采集）；**M381 live 复现 strong 8/10**（seed4245；成功 1–2 步、20 步；10/10 reset/清理；fg_ok 10/10；失败 task1 dose=0 死区 err4、task4 reset selection_failed；评测时 QGIS 进程不在→已重启 pid23908 核验 canonical）；**Sprint 3 数据引擎升级**：M383 审计（v4 38 独立截图/390 配对、near-zero 覆盖 0、双头一致率 ~22%）→ M384 near-target 扩展 3b-ok（v4 配对 390→652，zero/±1/±2/±3 各 38，0 合成图像）→ M385 单/双头消融 3c-ok（single-head 127,009 参数偏好：x MAE 1.3047 vs 1.4858，hit±1 0.925 vs 0.844；near_exact 0.5）→ M386 动作前后截图闭环转移采集 partial 24/30（28 动作+27 no-op=55 对 pre/post，110 PNG，dx exact/pre-post 完整）→ **M387 3E live strong 8/10**（single-head 策略、seed4246、有效策略 episode **8/8 全成功**、13 步、0 dose 死区；失败仅 2 例 reset selection_failed；10/10 reset/清理、QGIS canonical；0 训练/0 采集）；**M389 v6 联合训练**（M375 扩展配对 479 + M386 闭环 pre/post 795 = 1274 对；127,009 参数）：固定 M375 留出 x MAE **0.4061**、dose exact 0.925、hit±1 1.0、near_target_exact **0.90**、no_op_precision/recall **0.90**（v5 1.3047/0.5）；**M390 3E live 复测 strong 9/10**（seed4247，有效策略 episode **9/9 全成功**、11 步、err 0–2；唯一失败 task3 reset selection_failed；10/10 reset/清理、QGIS canonical；0 训练/0 采集）；**M394 复现 strong 8/10**（seed4251，同 M390 训练一致几何协议；有效策略 episode 8/9、17 步；失败 task1 pred_x 振荡 err18、task3 reset selection_failed；M390+M394 合计 17/20；M391–M393 强制全屏/改视口失配已定位并记录）；**M395 显式全屏+`5` 视口校准 v5 采集 collected-ok 30/30**（45 步/45 张 392×248 PNG；red_area 231,951–307,800 校准 30/30；选中 30/30 首次；dx exact 100%）→ M396 v7 离线 partial（x MAE 2.1576、dose exact 0.705/hit±1 0.806、near_exact 0.625、no_op 0.714/0.625）→ **M397 显式视口 v7 live strong 10/10**（10 新任务 seed4252；全部 1–2 步、17 步、err 0–2；视口校准 10/10；选中 10/10 首次；无 reset/死区失败；QGIS canonical；0 训练/0 采集）；**M398 复现 strong 10/10**（seed4253；全部 1–2 步、16 步、err 0–2；校准 10/10 red 232,401–307,800；选中 10/10 首次；无 reset/死区；QGIS canonical；0 训练/0 采集；M397+M398 合计 **20/20**；**M399 near-target/小偏移 live strong 10/10**（seed4254，k±{2,3,4,6,8} 距离4–16单位；全部 1 步、总10步、err 0–2；校准 10/10；选中 10/10 首次；无 reset/死区；QGIS canonical；0 训练/0 采集；显式视口三次 live 合计 **30/30**） | **部分成立/扩展**：QGIS canonical 10/10 strong（M350）；跨 extent 冻结；**Inkscape 非地图/非 Electron 单任务族 live strong 8/10（M379）**；仍限单应用/单任务族/10 tasks/特权像素 reset/固定 `5` 视口，无跨应用/8B/成本主张 | `M350_RESULTS.md`、`M361_RESULTS.md`、`M364_RESULTS.md`、`M365_RESULTS.md`–`M379_RESULTS.md`、`M5_TRAINING_GOAL_REASSESSMENT.md` |
+| **M5-V1** 鐪熷疄闈?UIA 搴旂敤缁堝眬楠岃瘉浠诲姟 | 绛栫暐浠呭儚绱犺緭鍏?+ 鏈烘缁堝眬楠岃瘉 + 灏忚瑙夌瓥鐣ワ紙鍏佽鍒嗗潡/鍔ㄦ€佸垎杈ㄧ巼锛夋垚鍔?鈮?0% 涓旀垚鏈湁鐣?| **QGIS 鐢诲竷缂╂斁锛堝崟浠诲姟鏃忥級宸叉垚绔?*锛歁350 `policy_v1`锛?27,984 鍙傛暟锛塴ive 鍍忕礌-only 闂幆 canonical 鍩虹嚎 **10/10** unseen targets锛埪?%锛?0/10 鎭㈠锛宮ean 1.8 姝ワ級锛涜法 extent 娉涘寲 v5 partial锛堢绾跨暀鍑?E4 log MAE 0.0614/hit卤2 0.76锛宭ive 6/10 M361锛夊悗 v6/v7/v8 杩炵画 3 娆?fail锛圡362鈥揗364锛夋寜 搂5 鍐荤粨锛圗12 鏋佺涓績鏁版嵁姹℃煋銆佹墿瀹?楂樺垎杈ㄧ巼鏃犳晥锛夈€?*Sprint 2 闈炲湴鍥?闈?Electron锛圛nkscape 瀵硅薄姘村钩浣嶇疆鎺у埗锛?*锛歁365鈥揗368 瀹屾垚鏍囧畾锛堟枃妗ｇ獥娓叉煋銆佸儚绱犵偣鍑婚€変腑 rect鈫掓柟鍚戦敭绮剧‘ 2.0 SVG 鍗曚綅/閿€丆trl+S鈫扴VG `rect@x` 澶栭儴鏍￠獙銆乨=1/3/6/10 鍓傞噺-鍝嶅簲 4/4 璇樊 0锛夛紱M369 閲囬泦锛坈ollected-ok 29/30銆?5 姝ワ級鈫?M370 v1 绂荤嚎 partial锛坸 MAE 2.48锛夆啋 M371 live fail 4/10锛坉ose=0 姝诲尯/瓒婄晫锛夛紱M372 Scribus 绗簩鍊欓€夌獥鏍囧畾 doc-window-ok锛汳373鈥揗375 閲嶉噰杩唬锛坴2 fail 16/30銆乿3 fail 20/30銆?*v4 collected-ok 27/30銆?8 姝?392脳248 PNG銆佸浐瀹?`5` Zoom Page 鍏ㄥ睆瑙嗗彛**锛夛紱M376 v2 fail锛坸 MAE 9.86锛夆啋 M377 v3 partial锛堝綊涓€鍖?x/400銆?85 鏍锋湰銆乴r 3e-4 浣欏鸡 400ep锛歨eld-out x MAE **1.7658** 鍗曚綅銆乨ose exact 0.733/hit卤1 0.819锛夆啋 M378 live partial 7/10锛堟湁鏁堢瓥鐣?episode 7/8锛夆啋 **M379 live 鍍忕礌-only strong 8/10**锛?0 鏂颁换鍔?seed4244锛?92脳248 杈撳叆锛涘浐瀹?`5` 瑙嗗彛锛涘己鍖栧墠鍙拌仛鐒?fg_ok 10/10锛涙垚鍔?1鈥? 姝ャ€乫inal err 0鈥?锛?9 姝ワ紱10/10 reset/娓呯悊锛決GIS canonical锛涘け璐?task3 reset selection_failed銆乼ask4 dose=0 姝诲尯 err4锛? 璁粌/0 閲囬泦锛夛紱**M381 live 澶嶇幇 strong 8/10**锛坰eed4245锛涙垚鍔?1鈥? 姝ャ€?0 姝ワ紱10/10 reset/娓呯悊锛沠g_ok 10/10锛涘け璐?task1 dose=0 姝诲尯 err4銆乼ask4 reset selection_failed锛涜瘎娴嬫椂 QGIS 杩涚▼涓嶅湪鈫掑凡閲嶅惎 pid23908 鏍搁獙 canonical锛夛紱**Sprint 3 鏁版嵁寮曟搸鍗囩骇**锛歁383 瀹¤锛坴4 38 鐙珛鎴浘/390 閰嶅銆乶ear-zero 瑕嗙洊 0銆佸弻澶翠竴鑷寸巼 ~22%锛夆啋 M384 near-target 鎵╁睍 3b-ok锛坴4 閰嶅 390鈫?52锛寊ero/卤1/卤2/卤3 鍚?38锛? 鍚堟垚鍥惧儚锛夆啋 M385 鍗?鍙屽ご娑堣瀺 3c-ok锛坰ingle-head 127,009 鍙傛暟鍋忓ソ锛歺 MAE 1.3047 vs 1.4858锛宧it卤1 0.925 vs 0.844锛沶ear_exact 0.5锛夆啋 M386 鍔ㄤ綔鍓嶅悗鎴浘闂幆杞Щ閲囬泦 partial 24/30锛?8 鍔ㄤ綔+27 no-op=55 瀵?pre/post锛?10 PNG锛宒x exact/pre-post 瀹屾暣锛夆啋 **M387 3E live strong 8/10**锛坰ingle-head 绛栫暐銆乻eed4246銆佹湁鏁堢瓥鐣?episode **8/8 鍏ㄦ垚鍔?*銆?3 姝ャ€? dose 姝诲尯锛涘け璐ヤ粎 2 渚?reset selection_failed锛?0/10 reset/娓呯悊銆丵GIS canonical锛? 璁粌/0 閲囬泦锛夛紱**M389 v6 鑱斿悎璁粌**锛圡375 鎵╁睍閰嶅 479 + M386 闂幆 pre/post 795 = 1274 瀵癸紱127,009 鍙傛暟锛夛細鍥哄畾 M375 鐣欏嚭 x MAE **0.4061**銆乨ose exact 0.925銆乭it卤1 1.0銆乶ear_target_exact **0.90**銆乶o_op_precision/recall **0.90**锛坴5 1.3047/0.5锛夛紱**M390 3E live 澶嶆祴 strong 9/10**锛坰eed4247锛屾湁鏁堢瓥鐣?episode **9/9 鍏ㄦ垚鍔?*銆?1 姝ャ€乪rr 0鈥?锛涘敮涓€澶辫触 task3 reset selection_failed锛?0/10 reset/娓呯悊銆丵GIS canonical锛? 璁粌/0 閲囬泦锛夛紱**M394 澶嶇幇 strong 8/10**锛坰eed4251锛屽悓 M390 璁粌涓€鑷村嚑浣曞崗璁紱鏈夋晥绛栫暐 episode 8/9銆?7 姝ワ紱澶辫触 task1 pred_x 鎸崱 err18銆乼ask3 reset selection_failed锛汳390+M394 鍚堣 17/20锛汳391鈥揗393 寮哄埗鍏ㄥ睆/鏀硅鍙ｅけ閰嶅凡瀹氫綅骞惰褰曪級锛?*M395 鏄惧紡鍏ㄥ睆+`5` 瑙嗗彛鏍″噯 v5 閲囬泦 collected-ok 30/30**锛?5 姝?45 寮?392脳248 PNG锛況ed_area 231,951鈥?07,800 鏍″噯 30/30锛涢€変腑 30/30 棣栨锛沝x exact 100%锛夆啋 M396 v7 绂荤嚎 partial锛坸 MAE 2.1576銆乨ose exact 0.705/hit卤1 0.806銆乶ear_exact 0.625銆乶o_op 0.714/0.625锛夆啋 **M397 鏄惧紡瑙嗗彛 v7 live strong 10/10**锛?0 鏂颁换鍔?seed4252锛涘叏閮?1鈥? 姝ャ€?7 姝ャ€乪rr 0鈥?锛涜鍙ｆ牎鍑?10/10锛涢€変腑 10/10 棣栨锛涙棤 reset/姝诲尯澶辫触锛決GIS canonical锛? 璁粌/0 閲囬泦锛夛紱**M398 澶嶇幇 strong 10/10**锛坰eed4253锛涘叏閮?1鈥? 姝ャ€?6 姝ャ€乪rr 0鈥?锛涙牎鍑?10/10 red 232,401鈥?07,800锛涢€変腑 10/10 棣栨锛涙棤 reset/姝诲尯锛決GIS canonical锛? 璁粌/0 閲囬泦锛汳397+M398 鍚堣 **20/20**锛?*M399 near-target/灏忓亸绉?live strong 10/10**锛坰eed4254锛宬卤{2,3,4,6,8} 璺濈4鈥?6鍗曚綅锛涘叏閮?1 姝ャ€佹€?0姝ャ€乪rr 0鈥?锛涙牎鍑?10/10锛涢€変腑 10/10 棣栨锛涙棤 reset/姝诲尯锛決GIS canonical锛? 璁粌/0 閲囬泦锛涙樉寮忚鍙ｄ笁娆?live 鍚堣 **30/30**锛?| **閮ㄥ垎鎴愮珛/鎵╁睍**锛歈GIS canonical 10/10 strong锛圡350锛夛紱璺?extent 鍐荤粨锛?*Inkscape 闈炲湴鍥?闈?Electron 鍗曚换鍔℃棌 live strong 8/10锛圡379锛?*锛涗粛闄愬崟搴旂敤/鍗曚换鍔℃棌/10 tasks/鐗规潈鍍忕礌 reset/鍥哄畾 `5` 瑙嗗彛锛屾棤璺ㄥ簲鐢?8B/鎴愭湰涓诲紶 | `M350_RESULTS.md`銆乣M361_RESULTS.md`銆乣M364_RESULTS.md`銆乣M365_RESULTS.md`鈥揱M379_RESULTS.md`銆乣M5_TRAINING_GOAL_REASSESSMENT.md` |
 
-| M5-A 辅助线（UIA 可访问名，G1–G7；非主场景） | 判据 | 现状 | 状态 | 证据 |
+| M5-A 杈呭姪绾匡紙UIA 鍙闂悕锛孏1鈥揋7锛涢潪涓诲満鏅級 | 鍒ゆ嵁 | 鐜扮姸 | 鐘舵€?| 璇佹嵁 |
 |---|---|---|---|---|
-| **G1** 真实应用多步安全闭环 | ≥2 真实应用、≥9 安全任务 strong + 恢复/清理 100% | QGIS 9 任务 9/9 strong；Notepad 菜单/对话框 3/3 strong×2（Esc 非普适） | **达成（有限任务/安全操作）** | `M279_RESULTS.md`、`M257_RESULTS.md`、`M319_RESULTS.md`、`M321_RESULTS.md` |
-| **G2** QGIS 可逆状态序列 | 3 动作正/反向 3× 复现 strong、restored 100% | 三动作 12/12 strong（M305）；Temporal 三动作 12/12 strong（M309） | **达成（QGIS 单应用、4 动作以内）** | `M305_RESULTS.md`、`M309_RESULTS.md` |
-| **G3** 语义指令泛化 | held-out 低词面重叠改写 ≥80% | 0/10（M225–M228 共 4 次） | **阻塞/需新路线** | `M225_RESULTS.md`–`M228_RESULTS.md` |
-| **G4** 跨应用可逆状态 | Notepad 状态改变可逆 ≥2/3 | 关闭标签 0/3、会话标签累积 4→7 | **未达成/已停** | `M253_RESULTS.md` |
-| **G5** 成本 1/100 | 声明观测配置 active ≤25.575ms 且报告未缓存对照 | 缓存摊销 22.58ms=113.26×（M331，前向 3 动作）；未缓存 258.26ms=9.90×（M323）、受限逐帧 85.89ms=29.78×（M327） | **条件达成/边界明确** | `M331_RESULTS.md`、`M323_RESULTS.md`、`M327_RESULTS.md`、`M329_RESULTS.md` |
-| **G6** 像素严格恢复 | 序列后 final pd ≤0.05 全 trial | 0.7s/2.0s settle 均 partial；残差 dispersed | **不主张/blocker** | `M313_RESULTS.md`、`M315_RESULTS.md`、`M317_RESULTS.md` |
-| **G7 / M5-T1** 目标/长序列状态控制泛化 | 4 个 checkable 动作（含 Filter）8 步正/反向 6 trials/48 步，strong=6/6 且 48/48 步 checked、restored 6/6；缺口才启动采集/训练 | 未测（下一步 M334 零样本基线） | **下一训练目标** | `M5_TRAINING_GOAL_REASSESSMENT.md` |
+| **G1** 鐪熷疄搴旂敤澶氭瀹夊叏闂幆 | 鈮? 鐪熷疄搴旂敤銆佲墺9 瀹夊叏浠诲姟 strong + 鎭㈠/娓呯悊 100% | QGIS 9 浠诲姟 9/9 strong锛汵otepad 鑿滃崟/瀵硅瘽妗?3/3 strong脳2锛圗sc 闈炴櫘閫傦級 | **杈炬垚锛堟湁闄愪换鍔?瀹夊叏鎿嶄綔锛?* | `M279_RESULTS.md`銆乣M257_RESULTS.md`銆乣M319_RESULTS.md`銆乣M321_RESULTS.md` |
+| **G2** QGIS 鍙€嗙姸鎬佸簭鍒?| 3 鍔ㄤ綔姝?鍙嶅悜 3脳 澶嶇幇 strong銆乺estored 100% | 涓夊姩浣?12/12 strong锛圡305锛夛紱Temporal 涓夊姩浣?12/12 strong锛圡309锛?| **杈炬垚锛圦GIS 鍗曞簲鐢ㄣ€? 鍔ㄤ綔浠ュ唴锛?* | `M305_RESULTS.md`銆乣M309_RESULTS.md` |
+| **G3** 璇箟鎸囦护娉涘寲 | held-out 浣庤瘝闈㈤噸鍙犳敼鍐?鈮?0% | 0/10锛圡225鈥揗228 鍏?4 娆★級 | **闃诲/闇€鏂拌矾绾?* | `M225_RESULTS.md`鈥揱M228_RESULTS.md` |
+| **G4** 璺ㄥ簲鐢ㄥ彲閫嗙姸鎬?| Notepad 鐘舵€佹敼鍙樺彲閫?鈮?/3 | 鍏抽棴鏍囩 0/3銆佷細璇濇爣绛剧疮绉?4鈫? | **鏈揪鎴?宸插仠** | `M253_RESULTS.md` |
+| **G5** 鎴愭湰 1/100 | 澹版槑瑙傛祴閰嶇疆 active 鈮?5.575ms 涓旀姤鍛婃湭缂撳瓨瀵圭収 | 缂撳瓨鎽婇攢 22.58ms=113.26脳锛圡331锛屽墠鍚?3 鍔ㄤ綔锛夛紱鏈紦瀛?258.26ms=9.90脳锛圡323锛夈€佸彈闄愰€愬抚 85.89ms=29.78脳锛圡327锛?| **鏉′欢杈炬垚/杈圭晫鏄庣‘** | `M331_RESULTS.md`銆乣M323_RESULTS.md`銆乣M327_RESULTS.md`銆乣M329_RESULTS.md` |
+| **G6** 鍍忕礌涓ユ牸鎭㈠ | 搴忓垪鍚?final pd 鈮?.05 鍏?trial | 0.7s/2.0s settle 鍧?partial锛涙畫宸?dispersed | **涓嶄富寮?blocker** | `M313_RESULTS.md`銆乣M315_RESULTS.md`銆乣M317_RESULTS.md` |
+| **G7 / M5-T1** 鐩爣/闀垮簭鍒楃姸鎬佹帶鍒舵硾鍖?| 4 涓?checkable 鍔ㄤ綔锛堝惈 Filter锛? 姝ユ/鍙嶅悜 6 trials/48 姝ワ紝strong=6/6 涓?48/48 姝?checked銆乺estored 6/6锛涚己鍙ｆ墠鍚姩閲囬泦/璁粌 | 鏈祴锛堜笅涓€姝?M334 闆舵牱鏈熀绾匡級 | **涓嬩竴璁粌鐩爣** | `M5_TRAINING_GOAL_REASSESSMENT.md` |
 
-- M4 5/5（合成 Tk）**冻结**，不再占用训练/评测预算；评估型 M220 refit 不计入 capability-target 训练；capability-target 计数自 2026-12-19 按主线 M5-V 重新开始（M334 的 UIA 辅助线基线已准备但暂缓不执行）。
+- M4 5/5锛堝悎鎴?Tk锛?*鍐荤粨**锛屼笉鍐嶅崰鐢ㄨ缁?璇勬祴棰勭畻锛涜瘎浼板瀷 M220 refit 涓嶈鍏?capability-target 璁粌锛沜apability-target 璁℃暟鑷?2026-12-19 鎸変富绾?M5-V 閲嶆柊寮€濮嬶紙M334 鐨?UIA 杈呭姪绾垮熀绾垮凡鍑嗗浣嗘殏缂撲笉鎵ц锛夈€?
 
-## 变更记录
+## 鍙樻洿璁板綍
 
-| 日期 | 版本 | 变更 |
+| 鏃ユ湡 | 鐗堟湰 | 鍙樻洿 |
 |---|---|---|
-| 2026-12-02 | v1.0 | 五级里程碑与判定命令；M0 已达成、M1 阻塞在数据 |
-| 2026-12-06 | v1.1 | M2 达成（真闭环 24/24、H=1..6 全对）；M3 改为「Tk 上成立、真实 GUI 不成立、(c) 倾向不成立」；M4 指向 0.77B rung |
-| 2026-12-08 | v1.3 | M3 更新：(c) 成立（裁剪+抖动，33/36 vs 23/36 等，比值 1.43→3.78）；能力带 12→30 标签由 92–94% 降到 42%；真实 GUI 结构性关闭 |
-| 2026-12-07 | v1.2 | M4 改为混合配置（10⁸ 高置信 + UGround 回退）；C11 记录 AUROC 1.00 的分域路由 |
-| 2026-12-11 | v1.4 | E17 对账：能力带改 73.5% ± 3.0；判 M3Q 高方差系错标；(c) 改为每步 ≳90%；路由改按步长；列出三件下一步 |
-| 2026-12-12 | v1.5 | E21 一致性收口：能力带统一为 **留出 76.7% / eval30 40.6%**（留出早停）；旧 73.5% ± 3.0 只保留在历史行。**2026-12-14 注：此行的 76.7%/40.6% 已作废（越界采集 + 跨词表），见 `M73`/`M78`** |
-| 2026-12-12 | v1.6 | E24：M2 的 H=6 改为两批合计 **88%**（原「H=1/2/4/6 全对」是单批）；M3 的交叉点引用 M14 的 9pt；ROADMAP 补 (b′) 长任务行 |
-| 2026-12-15 | v1.7 | 干净重采后更新 M3 能力带为 99.4–100%（确定性基线 `M102`/`M103`）；M4 行补 H=20 第二次确认（`M97`）与 30 标签跨程序（`M95`）；cost ~1/90 为唯一 open cell |
-| 2026-12-15 | v1.8 | 成本格终局（`M109`–`M111`）：预处理快路径在线 172.5 ms ≈1/98，未过判据按预注册永久关闭；M4 最终 4/5 |
-| 2026-12-16 | v1.9 | `M133`–`M135`：恢复 BitBlt 口径 + 组合优化，成本 **~1/112**，**M4 5/5 达成** |
-| 2026-12-19 | v1.10 | 训练目标重新评估（`M5_TRAINING_GOAL_REASSESSMENT.md`）：M4 冻结；M5 正式化 G1–G7 记分板（G1/G2 达成有界，G3 阻塞，G4 停产，G5 条件达成，G6 不主张）；新训练目标 M5-T1（4 动作 8 步状态控制泛化，M334 零样本基线）；重置 capability-target 计数 |
-| 2026-12-19 | v1.11 | **主场景修正**：自绘/像素真实 GUI（M5-V）列为**主线**（真实自绘 GUI 尚未成立，Florence-2 裁剪 1.17×<1.4× 阻塞；下一步 M335 只读可行性探针）；原 G1–G7 与 M5-T1（M334）降为 **M5-A 辅助线**（有 UIA 可访问名软件），M334 已准备但暂缓不执行；M4 `m2b_app` Canvas 自绘 24/24 为唯一自绘证据（合成 Tk） |
-| 2026-12-20 | v1.12 | **M5-V1 部分成立**：QGIS 画布缩放 M350 pixel-only canonical 10/10 strong；跨 extent v5 partial（离线 0.0614/0.76、live 6/10 M361）后 v6/v7/v8 连续 3 fail（M362–M364）冻结。Sprint 2 非地图/非 Electron **Inkscape 对象位置控制**：M365–M368 链路标定完成（像素点击→方向键 2.0 单位/键→SVG `rect@x` 外部校验；剂量-响应 4/4）；M369 采集脚本就绪但 2026-12-20 采集额度 2/2 满延期 2026-12-21；M370 训练与 M371 live 评测脚本已备 |
-| 2026-12-20 | v1.13 | **M5-V 扩展**：Sprint 2 Inkscape 完成 M369–M379 闭环——采集迭代至 v4 collected-ok 27/30（38 步 392×248 PNG、固定 `5` 视口）；策略 v3（129,024 参数、归一化 x/400、285 样本、lr 3e-4 余弦 400ep）离线 partial x MAE 1.7658 单位；**M379 live 像素-only strong 8/10**（10 新任务、1–2 步成功、10/10 reset/清理、QGIS canonical；失败 1 reset + 1 dose=0 死区）；Scribus 第二候选窗标定 doc-window-ok（M372）；边界：单应用/单任务族/10 tasks/特权像素 reset/固定视口，无跨应用/8B/成本主张 |
-| 2026-12-20 | v1.14 | **M5-V 复现**：M381 以同策略/协议在 10 新任务 seed4245 复现 Inkscape 像素策略 v3 live strong **8/10**（两次独立 live strong 8/10；合计 16/20，有效策略 episode 16/18=88.9%）；失败模式一致（1 reset 选中失败 + 1 dose=0 死区 err4）；QGIS 评测时不在，已重启 pid23908 核验 canonical；边界同 v1.13 |
-| 2026-12-20 | v1.15 | **Sprint 3 完成**：3A 审计 → 3B near-target 3b-ok（zero/±1/±2/±3 各 38）→ 3C 单/双头 3c-ok（single-head 127,009 偏好，x MAE 1.3047）→ 3D 闭环转移采集 partial 24/30（55 对 pre/post）→ **3E M387 live strong 8/10（single-head，有效策略 episode 8/8、13 步、无 dose 死区；失败仅 2 例 reset selection_failed）**；live 单独报告；边界单应用/单任务族/10 tasks/特权 reset/固定视口 |
-| 2026-12-20 | v1.16 | **v6 + 3E 复测**：M389 single-head v6 联合 M375(479)+M386(795)=1274 对训练，固定 M375 留出 x MAE 0.4061/near_exact 0.90/no_op 0.90；**M390 live strong 9/10**（seed4247，有效策略 episode 9/9 全成功、11 步、无 dose 死区；唯一失败 1 例 reset selection_failed）；边界单应用/单任务族/10 tasks/特权 reset/固定视口 |
-| 2026-12-20 | v1.17 | **v6 复现 + 几何诊断**：M394 回退 M390 同几何协议 v6 live strong 8/10（seed4251，有效策略 episode 8/9，17 步；失败 1 pred_x 振荡 err18 + 1 reset selection_failed）；M390+M394 合计 17/20；定位 M391–M393 失败根因为训练/M390 实际为 996×1250 小窗默认缩放（red 22k–79k，PNG 3:1 拉伸），强制全屏+`5` 得 red 247k–283k 失配；下一步 M395 显式全屏+`5` 视口校准重采 v5 |
-| 2026-12-21 | v1.18 | **显式视口闭环**：M395 显式全屏+`5`+red_area 校准 v5 采集 collected-ok 30/30（45 步/45 PNG，校准 30/30，选中 30/30 首次，dx exact 100%）→ M396 v7 partial（x MAE 2.1576、dose exact 0.705/hit±1 0.806、near 0.625、no_op 0.714/0.625）→ **M397 live strong 10/10**（seed4252，1–2 步/17 步，err 0–2，视口校准 10/10，选中 10/10 首次，无 reset/死区失败；QGIS canonical；0 训练/0 采集） |
-| 2026-12-21 | v1.19 | **显式视口 v7 复现**：M398 以同策略/同 M397 协议在 10 新任务 seed4253 复现 live strong **10/10**（全部 1–2 步、16 步、err 0–2；视口校准 10/10；选中 10/10 首次；无 reset/死区）；M397+M398 合计 20/20；0 训练/0 采集 |
-| 2026-12-21 | v1.20 | **near-target live 验证**：M399 显式视口 v7 near-target/小偏移 live strong 10/10（seed4254，k±{2,3,4,6,8}，距离4–16单位/dose 2–8；全部 1 步、总10步、err 0–2；校准 10/10；选中 10/10 首次；无 reset/死区）；M397+M398+M399 三次独立显式视口 live 合计 30/30；0 训练/0 采集 |
-| 2026-12-21 | v1.21 | **第二类别探针**：M400 Scribus DTP 链路探针 **probe-ok**（UIA 按钮 rect 点击关闭 `警告` 模态；主窗渲染 std 32.09/1505 色；SLA 23 页/22 对象可解析；无残留；QGIS canonical；像素动作→SLA 因 fg_ok=false 未确认，下一步 M401 置前重测）；0 训练/0 采集 |
-| 2026-12-21 | v1.22 | **第二类别链路确认**：M401 Scribus 像素动作→SLA 外部校验 **link-ok**（处理 `警告`→`替换字体`确认(O)→字体提示三模态；加载 0.15s；白页 bbox 653×981 aspect 0.666；点击页 0 对象中心+Right×5+Ctrl+S → SLA XPOS 589.6008→594.6008 = +5.0 pt（**1.0 pt/键**），sha 变化；无残留；QGIS canonical；0 训练/0 采集） |
-| 2026-12-21 | v1.23 | **第二类别标定**：M402 Scribus 任务族标定 **calib-ok**（4 个全新模板副本 d∈{1,3,6,10}：模态 确定/确认(O)/确定；白页 bbox 653×981 aspect 0.666 加载 0.14–0.16s；d=1 选中校验 Right1 +1.0→Left1 回起点；剂量 dx=+1/+3/+6/+10 pt 全部精确 == d×1.0（1.0 pt/键）；fg_ok=true；无残留；QGIS canonical；0 训练/0 采集；59.6s） |
-| 2026-12-21 | v1.24 | **第二类别干净文档**：M403 Scribus 最小单红矩形任务文档 + 端到端像素链路 **probe-ok**（headless Scribus Scripter `-g -py` 生成 1 页 1 红矩形 SLA；无模态加载 0.14s；白页 bbox 654×981；红域 area 48,060；点击红域中心+Right×5+Ctrl+S → SLA 页内 x 60→65 = +5.0 pt；无残留；QGIS canonical；0 训练/0 采集） |
-| 2026-12-21 | v1.25 | **第二类别数据 v1**：M404 Scribus 像素任务 v1 采集 **collected-ok 30/30**（attempt1 partial 29/30 task1 red_not_detected → attempt2 红域重试：30 tasks seed12、46 步/46 张 392×248 唯一 PNG、dx 全部精确 == dose×1.0 pt、labels 0、选中 30/30 首次、无残留、QGIS canonical；2 次采集/0 训练） |
-| 2026-12-21 | v1.26 | **第二类别策略 v1 离线**：M405 Scribus 像素策略 v1 训练 **learnable**（551 训练对/157 留出对/10 截图；127,009 参数；GPU 73.23s 计 1.2 分钟；0 采集）——x MAE 0.1479 pt、dose exact 1.0、hit±1 1.0、near_target_exact 1.0、no_op_precision/recall 1.0/1.0；逐截图/逐 task/距离分桶全部 1.0 |
-| 2026-12-21 | v1.27 | **第二类别策略 live**：M406 Scribus 策略 v1 live 像素-only 评测 **strong 10/10**（attempt1 fail 9/10 task1 red_not_detected → attempt2 修复 focus 标题栏坐标+红域 12 次重试：10 新任务 seed13 全部成功、14 步、err 0–1、选中 10/10 首次、红域 10/10、无残留、QGIS canonical；0 训练/0 采集） |
-| 2026-12-21 | v1.28 | **第二类别 near-target live**：M407 Scribus 策略 v1 near-target/小偏移 live **strong 10/10**（seed14，距离 3–8 pt；全部 1 步、总 10 步、err 全 0.0；红域 10/10；选中 10/10 首次；无残留；QGIS canonical；0 训练/0 采集）；M406+M407 Scribus 合计 20/20 |
-| 2026-12-21 | v1.29 | **第二类别三次 live**：M408 Scribus 策略 v1 混合偏移 live 复现 **strong 10/10**（seed15，距离 2–24 pt；12 步、err 0–1；选中 10/10 首次；无残留；QGIS canonical；0 训练/0 采集）；Scribus 三次独立 live（M406+M407+M408）合计 30/30；M5-V 双非地图类别 live 合计 60/60（Inkscape 30/30 + Scribus 30/30） |
-| 2026-12-21 | v1.30 | **第三类别链路探针**：M409 Blender 3D 链路探针 **probe-ok**（draw.io 未安装转 Blender 5.3；headless 生成品红 ProbeCube .blend；GUI 关闭启动页、品红检测 area 8,888、点击中心 + G X 5 Enter + Ctrl+S → headless 校验 location.x 0→5.0；无残留；QGIS canonical；0 训练/0 采集） |
-| 2026-12-21 | v1.31 | **第三类别标定**：M410 Blender 3D 任务族标定 **calib-ok**（4 个全新 .blend d∈{1,3,6,10}：品红 area 8,888、点击中心+G X d Enter+Ctrl+S → headless location.x dx=+1/+3/+6/+10 全部精确；d=1 选中校验 G X -1 Enter 回 0.0；首轮按键偶发未注册→重试≤3 稳定；无残留；QGIS canonical；0 训练/0 采集；99.6s） |
-| 2026-12-21 | v1.32 | **第三类别数据 v1**：M411 Blender 3D 像素任务 v1 采集 **collected-ok 30/30**（30 tasks seed16、32 步/32 张 392×248 唯一 PNG、dx 全部精确 == dose、labels 0、reset/品红/选中 30/30、无残留、QGIS canonical；1 次采集/0 训练；1054.0s） |
-| 2026-12-21 | v1.33 | **第三类别策略 v1 离线**：M412 Blender 像素策略 v1 训练 **learnable**（298 训练对/68 留出对/6 截图；127,009 参数；GPU 39.94s 计 0.7 分钟；0 采集）——x MAE 0.0013 单位、dose exact 1.0、hit±1 1.0、near_target_exact 1.0、no_op_precision/recall 1.0/1.0；逐截图/逐 task/距离分桶全部 1.0 |
-| 2026-12-21 | v1.34 | **第三类别策略 live**：M413 Blender 策略 v1 live 像素-only 评测 **strong 10/10**（seed17，10 新任务；12 步、err 全 0.0；品红 10/10；选中 10/10；无残留；QGIS canonical；0 训练/0 采集）；M5-V 三非地图类别 live 合计 70/70（Inkscape 30 + Scribus 30 + Blender 10） |
-| 2026-12-21 | v1.35 | **第三类别复现**：M414 Blender 策略 v1 live 复现 **strong 10/10**（seed18，距离 3–10；11 步、err 全 0.0；品红 10/10；选中 10/10；无残留；QGIS canonical；0 训练/0 采集）；Blender 两次独立 live 合计 20/20；三非地图类别 live 合计 80/80 |
-| 2026-12-21 | v1.36 | **第三类别 near-target live**：M415 Blender 策略 v1 near-target/小偏移 live **strong 10/10**（seed19，距离 1–5；11 步、err 全 0.0；品红 10/10；选中 10/10；无残留；QGIS canonical；0 训练/0 采集）；Blender 三次独立 live 合计 30/30；三非地图类别 live 合计 **90/90**（113 步） |
-| 2026-12-21 | v1.37 | **推理成本测量**：M416 三类别 127k 像素策略本地前向 **measurement-ok**（GPU batch1 median 0.39–0.49 ms、CPU 0.83–1.06 ms；vs 8B slow-arm 19,089 ms 快 18,000–49,000×；参数量比 1/62,988；仅模型前向，不含截图/动作/校验/应用开销；0 训练/0 采集） |
-| 2026-12-21 | v1.38 | **M5-V 三类别整合**：三非地图类别 live **90/90**（Inkscape 30/30 + Scribus 30/30 + Blender 30/30，113 步，均 127,009 参数像素策略 + 外部校验反馈）+ M416 本地前向 GPU 0.39–0.49 ms / CPU 0.83–1.06 ms（仅模型前向）；状态 M5_V_main 更新为 achieved_three_non_map_categories_live_90_of_90_pixel_policies；0 训练/0 采集 |
-| 2026-12-21 | v1.39 | **第四类别链路探针**：M418 GIMP 3 光栅编辑链路探针 **probe-ok**（headless GIMP Python 生成 XCF 白底+红层 probe_red @ (60,60)；GUI 排除 splash、像素检测红域 area 21,004、像素点击 Move 工具图标 (32,103) + 拖拽 +60px + Ctrl+S → headless offsets x 60→115 Δ+55；无残留；QGIS canonical 精确核验；0 训练/0 采集） |
-| 2026-12-21 | v1.40 | **第四类别标定**：M419 GIMP 3 任务族标定 **calib-ok**（4 个全新 .xcf d∈{1,3,6,10}：Move 工具像素点击 (32,103) + 方向键 Right×d + Ctrl+S → headless offsets dx=+1/+3/+6/+10 全部精确；d=1 选中校验 Left×1 回 60.0；红域 21,004；无残留；QGIS canonical 精确核验；0 训练/0 采集；105.7s） |
-| 2026-12-21 | v1.41 | **第四类别数据 v1**：M420 GIMP 3 像素任务 v1 采集 **collected-ok 30/30**（30 tasks seed20、46 步/46 张 392×248 唯一 PNG、dx 全部精确 == dose、final err 全 0.0、labels 0、reset/红域/选中 30/30、无残留、QGIS canonical；1 次采集/0 训练；1156.8s） |
-| 2026-12-21 | v1.42 | **第四类别策略 v1 离线**：M421 GIMP 像素策略 v1 训练 **learnable**（551 训练对/157 留出对/10 截图；127,009 参数；GPU 73.37s 计 1.2 分钟；0 采集）——x MAE 0.3002 px、dose exact 0.879、hit±1 1.0、near_target_exact 0.8028、no_op 1.0/0.8；8/10 截图全对、2/10 弱（t20_s02/t30_s01 near 0） |
-| 2026-12-21 | v1.43 | **第四类别策略 live**：M422 GIMP 策略 v1 live 像素-only 评测 **strong 10/10**（seed21，10 新任务；17 步、err 0–1；红域 10/10；选中 10/10；无残留；QGIS canonical；0 训练/0 采集）；M5-V 四非地图类别 live 合计 100/100（Inkscape 30 + Scribus 30 + Blender 30 + GIMP 10） |
-| 2026-12-21 | v1.44 | **第四类别复现**：M423 GIMP 策略 v1 live 复现 **strong 10/10**（seed22，距离 12–28；15 步、err 0–1；红域 10/10；选中 10/10；无残留；QGIS canonical；0 训练/0 采集）；GIMP 两次独立 live 合计 20/20；四非地图类别 live 合计 110/110（145 步） |
-| 2026-12-21 | v1.45 | **第四类别 near-target live**：M424 GIMP 策略 v1 near-target/小偏移 live **strong 10/10**（seed23，距离 1–5；5×0 步容差内 + 5×1 步精确 = 5 步；err 0–1；红域 10/10；选中 10/10；无残留；QGIS canonical；0 训练/0 采集）；GIMP 三次独立 live 合计 30/30；四非地图类别 live 合计 **120/120**（150 步） |
-| 2026-12-21 | v1.46 | **M5-V 四类别整合**：四非地图类别 live **120/120**（Inkscape 30/30 + Scribus 30/30 + Blender 30/30 + GIMP 30/30，150 步，均 127,009 参数像素策略 + 外部校验反馈）+ M416 本地前向 GPU 0.39–0.49 ms / CPU 0.83–1.06 ms（仅模型前向，三类别测量）；状态 M5_V_main 更新为 achieved_four_non_map_categories_live_120_of_120_pixel_policies；0 训练/0 采集 |
-| 2026-12-21 | v1.47 | **跨类别泛化探针**：M426 四类别 127k 像素策略跨类别零样本 **measurement-ok**（4×4 矩阵：within 归一化 x MAE 0.0001 / dose exact 1.0 vs cross 1.6155 / exact 0.1458；结论策略类别专用、无零样本跨类别迁移；0 训练/0 采集） |
-| 2026-12-21 | v1.48 | **M5-V 跨类别边界**：M427 收口 M426 跨类别零样本结论（四类别 127k 策略类别专用；within 归一化 x MAE 0.0001 / dose exact 1.0 vs cross 1.6155 / exact 0.1458；无零样本跨类别迁移；within 基线用训练截图 caveat）；报告 §4 第 11 条 + v1.76；0 训练/0 采集 |
-| 2026-12-21 | v1.49 | **第五类别链路探针**：M428 KiCad 10 pcbnew 链路探针 **probe-ok**（headless pcbnew Python 生成 .kicad_pcb footprint+pad @ (60,60)mm；GUI 配置向导处理、红 pad area 2,941、pad/footprint 选择菜单选 footprint、M 移动 +80px 点击 + Ctrl+S → footprint (at 60 60)→(at 81 60) Δ+21mm；无残留；QGIS canonical 精确核验；0 训练/0 采集） |
-| 2026-12-21 | v1.50 | **第五候选标定**：M429 KiCad 10 pcbnew 任务族标定 **calib-ok**（像素移动 Δpx 20/40/80 → footprint dx +5.0/+10.5/+21.0mm ≈0.2625 mm/px；选择校验 +40→−40 回 60.0mm；红 pad aspect 过滤 + Esc/Home 稳定；无残留；QGIS canonical 精确核验；0 训练/0 采集；尚未建 KiCad 数据/策略/live） |
-| 2026-12-21 | v1.51 | **M5-V 第五候选边界**：M430 收口 M428/M429 KiCad 10 第五候选结论（probe-ok + calib-ok：Δpx 20/40/80 → dx +5.0/+10.5/+21.0mm ≈0.2625 mm/px；选择校验回 60.0mm；连续像素移动非离散方向键；尚未建数据/策略/live，不宣称第五类别 live）；报告 M5-17 行 + v1.79；0 训练/0 采集 |
-| 2026-12-21 | v1.52 | **第六候选 blocker**：M433 FreeCAD 26.3 链路探针 **partial/blocker**（headless .FCStd 生成成功、GUI 渲染 std 40.21/2337 色、首启对话框 Esc；点击中心+Right×5+Ctrl+S 与拖拽 +60px+Ctrl+S 均未改变 Document.xml Placement Px 0→0；无残留；QGIS canonical 精确；0 训练/0 采集） |
-| 2026-12-21 | v1.53 | **M5-V 第六候选 blocker**：M434 收口 M433 FreeCAD 26.3 探针 partial/blocker（headless .FCStd 生成成功、GUI 渲染 std 40.21/2337 色、首启对话框 Esc；点击/方向键/拖拽均未改变 Document.xml Placement Px 0→0；无简单像素移动链路；未建数据/策略/live，不宣称第六类别）；报告 M5-18 行 + v1.81；0 训练/0 采集 |
-| 2026-12-21 | v1.54 | **批量训练消融**：M437 四类别 single vs dual head **437-ok**（8 次训练，GPU 总 631.51s=10.53 分钟；single 在 Inkscape/Scribus/Blender 3/4 占优，GIMP 规则下 dual near/no_op 略优但 single x MAE/hit1 更好；0 采集） |
-| 2026-12-21 | v1.55 | **多 seed 复现**：M438 四类别 single-head 多 seed **438-ok**（seed1/2 共 8 次训练，GPU 534.43s=8.91 分钟；Scribus 0.180±0.004 pt/exact 0.998±0.003/near 1.0；Blender 0.0008±0.0002/exact 1.0；GIMP 0.2235±0.0289/exact 0.909±0.023/near 0.850±0.040；Inkscape 2.946±0.550/exact 0.700±0.089/near 0.625±0.102；0 采集） |
-| 2026-12-22 | v1.56 | **目标扩展消融**：M439 四类别 expanded vs orig-only **439-ok**（8 次训练 GPU 287.20s=4.79 分钟；expanded 4/4 类别全面占优：Inkscape x MAE 2.4856 vs 4.273、Scribus 0.1606 vs 0.9012、Blender 0.0012 vs 0.172、GIMP 0.1534 vs 1.2137；near 全面更高；0 采集） |
-| 2026-12-22 | v1.57 | **轮数消融**：M440 四类别 200 vs 800 epochs（400 基线）**440-ok**（8 次训练 GPU 668.98s=11.15 分钟；400 epochs 对 Scribus 0.1832/1.0/1.0、GIMP 0.2292/0.9108/0.8451 最优；Inkscape 200 epochs 2.3788/0.7132 最优且 42s；Blender 200 已 exact/near 1.0、800 x MAE 0.0006 但 4× 时间；0 采集） |
-| 2026-12-22 | v1.58 | **学习率消融**：M441 四类别 lr 1e-4 vs 1e-3（3e-4 基线）**441-ok**（8 次训练 GPU 534.87s=8.91 分钟；1e-4 普遍更差；3e-4 对 Inkscape 2.4712/0.7054 最优、Scribus 0.1832/1.0/1.0 最优；1e-3 在 GIMP 0.2483/0.9363/0.9014 提升、Blender x MAE 0.0；0 采集） |
-| 2026-12-22 | v1.59 | **batch size 消融**：M442 四类别 batch 16 vs 64（基线 32）**442-ok**（8 次训练 GPU 529.86s=8.83 分钟；batch 16 在 Scribus 0.1788/Blender 0.0003/GIMP x MAE 0.2025/Inkscape 2.4588 最优；batch 64 更快且 Inkscape exact 0.8062/near 0.75、GIMP exact 0.9363/near 0.9014 最高；0 采集） |
-| 2026-12-22 | v1.60 | **权重衰减消融**：M443 四类别 AdamW wd 0.01 vs 0.1（基线 Adam wd=0）**443-ok**（8 次训练 GPU 535.48s=8.92 分钟；wd 0.1 在 GIMP 0.1875/0.9363/0.9014、Scribus 0.1772/1.0/1.0、Blender 0.0007/1.0/1.0 最优；wd 0.01 在 Inkscape 2.3700 最优但 GIMP 变差；0 采集） |
-| 2026-12-22 | v1.61 | **wd 0.1 多 seed 复现**：M444 四类别 AdamW wd 0.1 多 seed **444-ok**（seed1/2 8 次训练 GPU 534.84s=8.91 分钟；Inkscape 2.7907±0.3668、Scribus 0.1922±0.0119、Blender 0.0006±0.0002、GIMP 0.1867±0.0474 exact 0.9384±0.003 near 0.9014±0.0；GIMP/Blender 优于 Adam，Scribus 略逊；0 采集） |
-| 2026-12-22 | v1.62 | **目标组成消融**：M445 四类别 near-only vs old-only **445-ok**（8 次训练 GPU 270.12s=4.50 分钟；old-only 4/4 类别优于 near-only：Inkscape 2.4354 vs 2.6469、Scribus 0.2077/1.0/1.0 vs 0.5679、Blender 0.0006 vs 0.0113、GIMP 0.3116/0.9427/0.9014 vs 0.6069；两者均逊于 expanded；0 采集） |
-| 2026-12-22 | v1.63 | **密集偏移扩展**：M446 四类别 expanded vs dense **446-ok**（8 次训练 GPU 797.03s=13.28 分钟；dense 4/4 优于 expanded：Inkscape 2.0927 vs 2.4713、Scribus 0.1150 vs 0.1158、Blender 0.0005 vs 0.0016、GIMP 0.1911/0.9363/0.9014 vs 0.2841/0.879/0.8028；dense 训练约 2× 时间；0 采集） |
-| 2026-12-22 | v1.64 | **dense+wd01 组合**：M447 四类别 dense+AdamW wd 0.1 vs dense+Adam **447-ok**（8 次训练 GPU 1059.95s=17.67 分钟；dense+wd01 GIMP 0.1254/1.0/1.0/no_op 1.0/1.0 完美、Scribus 0.1110/1.0/1.0、Inkscape 2.0318、Blender 0.0003/1.0/1.0；两收益可叠加；0 采集） |
-| 2026-12-22 | v1.65 | **dense+wd01 多 seed**：M448 四类别 dense+AdamW wd 0.1 多 seed **448-ok**（seed1/2 8 次训练 GPU 1060.05s=17.67 分钟；Inkscape 2.328±0.409、Scribus 0.142±0.031 exact/near 1.0、Blender 0.0005±0.0002、GIMP 0.201±0.057 exact 0.955±0.032 near 0.934±0.047；综合最佳配方；0 采集） |
-| 2026-12-22 | v1.66 | **dense+wd01 lr 消融**：M449 四类别 lr 1e-3 vs 3e-4 **449-ok**（8 次训练 GPU 1059.48s=17.66 分钟；3e-4 最优 Inkscape 1.9956 最低、Scribus 0.1098/1.0/1.0；1e-3 最优 GIMP 0.1172/1.0/1.0 完美；Blender 均 exact/near 1.0；0 采集） |
-| 2026-12-22 | v1.67 | **最佳配方多 seed**：M450 四类别每类别最佳 dense+wd0.1+lr 多 seed **450-ok**（seed1/2 8 次训练 GPU 1060.23s=17.67 分钟；GIMP lr1e-3 0.1163±0.0363 exact 0.981 near 0.967 最佳；Scribus 0.156±0.033 全 1.0；Blender 0.0007±0.0002 全 1.0；Inkscape 2.689±0.565 高方差；0 采集） |
-| 2026-12-22 | v1.68 | **最佳配方 batch 消融**：M451 四类别 batch 64 vs 32 **451-ok**（8 次训练 GPU 1013.01s=16.88 分钟；batch 32 最优 Inkscape 1.9165 最低/Blender 0.0004；batch 64 更快且 Scribus 0.0931 最低、GIMP exact/near 1.0；0 采集） |
-| 2026-12-22 | v1.69 | **最佳配方轮数消融**：M452 四类别 200 vs 800 epochs（400 基线）**452-ok**（8 次训练 GPU 1326.06s=22.10 分钟；Scribus 200 最佳 0.0982、Blender 200 已 1.0、Inkscape 400 最佳 1.9165、GIMP 400 最佳 0.1260；800 无稳定收益；0 采集） |
-| 2026-12-22 | v1.70 | **训练冲刺收口**：M453 M437–M452 只读汇总与验证 **453-ok**（16 实验 × 8 训练 = 128 次训练；检查点 128/128 清点一致 + 4 推荐检查点存在；每类别推荐配方/检查点；0 训练/0 采集） |
-| 2026-12-22 | v1.71 | **GIMP 最佳检查点 live**：M454 GIMP dense+wd01+lr1e-3 seed2 检查点 live 10 任务 **454-ok**（10/10 strong、17 步、0 误差、restored_ok、QGIS 规范恢复；0 训练/0 采集） |
-| 2026-12-22 | v1.72 | **Scribus 最佳检查点 live**：M455 Scribus dense+wd01 bs64 检查点 live 10 任务 **455-ok**（10/10 strong、14 步、0 误差、restored_ok、QGIS 规范恢复；0 训练/0 采集） |
-| 2026-12-22 | v1.73 | **Blender 最佳检查点 live（fail 按预注册）**：M456 9/10 成功、策略 9/9 选中任务 0 误差 11 步；task2 选区交互失败 selection 9/10→restored_ok=false；QGIS 恢复/无残留通过；下一步 M457 修复点击重试 |
-| 2026-12-22 | v1.74 | **Blender 最佳检查点 live 重试**：M457 选区修复后 **457-ok**（10/10 strong、12 步、0 误差、restored_ok、QGIS 规范恢复；0 训练/0 采集） |
-| 2026-12-22 | v1.75 | **Inkscape 最佳检查点 live**：M458 四类别 best 检查点 live 全部完成（Inkscape 10/10 strong、18 步、0–2.0 误差、restored_ok；0 训练/0 采集） |
-| 2026-12-22 | v1.76 | **独立折验证（纠偏）**：M459 折2 task%5==2 重训 **459-ok**（4 次训练 GPU 527.81s=8.80 分钟；Blender 0.0005 稳定；Inkscape 折2 0.5337 优于折0 1.9165；Scribus 0.3043、GIMP 0.2409 劣于折0 → 折0 偏乐观，报告改用折间范围；0 采集） |
-| 2026-12-22 | v1.77 | **最终检查点成本复测**：M460 4 类别（含 GIMP）GPU batch1 0.379–0.485ms / CPU 0.842–1.102ms；vs 8B slow-arm 39,334–50,314× GPU、17,328–22,684× CPU；参数比 1/62,988；模型前向 only；measurement-ok |
-| 2026-12-22 | v1.78 | **纠偏后最终综合**：M461 报告 §6.2（M437–M460：116 次训练/187.9 GPU 分钟；折间范围；best 检查点 live 40/40 strong 61 步；最终成本 GPU 0.38–0.49ms / CPU 0.84–1.10ms；明确 127,009 参数非 10⁸、单一任务模板、前向 only、折0 选择偏差；0 训练/0 采集） |
-| 2026-12-22 | v1.79 | **主表口径纠偏**：M462 M5-16 合并 v1 120/120 + best 40/40 + 折间范围 + M460 成本；边界 10⁸→127,009(~10⁵) 措辞修正；changelog v2.07；只读文档；0 训练/0 采集 |
-| 2026-12-22 | v1.80 | **第二任务类型探针**：M463 Blender 竖直 z 轴移动模板 **463-probe-ok**（G Z 2 → location.z 0→2.0 → G Z −2 → 0.0，x 不变、无残留、QGIS 恢复；墙钟 28s；0 训练/0 采集） |
-| 2026-12-22 | v1.81 | **第二任务模板数据集**：M464 Blender z 轴数据集 v1 **collected-ok**（30/30 任务、31 步/31 唯一 392×248 PNG、dz 全精确、无残留、QGIS canonical；1 次采集/0 训练，墙钟 949s） |
-| 2026-12-22 | v1.82 | **第二任务模板策略**：M465 Blender z 轴策略 v1 **465-ok**（127,009 参数；训练对 307/留出 64；x MAE 0.0004、dose exact 1.0、hit1 1.0、near 1.0、no_op 1.0/1.0；GPU 40.1s=0.7 分钟；0 采集） |
-| 2026-12-22 | v1.83 | **第二任务模板 live**：M466 Blender z 轴策略 v1 live 10 任务 **466-ok**（10/10 strong、11 步、0 误差、restored_ok、QGIS 恢复；probe→collect→train→live 闭环；0 训练/0 采集） |
-| 2026-12-22 | v1.84 | **多模板联合单策略**：M467 Blender x+z 联合单策略 **467-ok**（127,009 参数；676 训练对；x 留出 0.0018、z 留出 0.0061，exact/hit1/near/no_op 全 1.0；GPU 88.1s=1.47 分钟；0 采集） |
-| 2026-12-22 | v1.85 | **联合策略 live 20/20**：M468 同一 127,009 参数 x+z 联合策略 live **468-ok**（x 10/10 12 步 + z 10/10 10 步，0 误差，restored_ok、QGIS 恢复；墙钟 653.7s；0 训练/0 采集） |
-| 2026-12-22 | v1.86 | **多模板收口**：M469 报告 §6.2.6（M463–M468：z 第二任务模板 probe/collect/train/live 10/10 + x+z 联合单策略离线 exact/near 1.0、live 20/20 strong；边界：同应用 Blender、两模板、小样本；只读文档；0 训练/0 采集） |
-| 2026-12-22 | v1.87 | **健康检查**：M470 只读检查 partial（QGIS canonical ok、无残留应用进程、预算一致、证据 47/47；仅 unpushed=1 push 间歇失败；0 训练/0 采集） |
-| 2026-12-22 | v1.88 | **第三任务类型探针**：M471 Blender 旋转（非平移变换）**471-probe-ok**（R Z 30° → rotation_euler.z 0→0.5236 → R Z −30° → 0.0；无残留、QGIS 恢复；墙钟 28.5s；0 训练/0 采集） |
-| 2026-12-22 | v1.89 | **第三任务类型数据集**：M472 Blender 旋转数据集 v1 **collected-ok**（attempt2 修复初始角度；30/30 任务、30 步/30 唯一 PNG、deg 全精确、QGIS canonical；1 次采集/0 训练，墙钟 955.8s） |
-| 2026-12-22 | v1.90 | **旋转策略 v1（部分 learnable）**：M473 473-ok（训练完成；127,009 参数；345/80 对；x MAE 15.64°、exact 0.5125、hit±1 0.8375、near 0.6333、no_op 0.5/0.5；GPU 44.9s；疑因立方体 90° 对称不可观测；0 采集） |
-| 2026-12-22 | v1.91 | **旋转策略 live（partial）**：M474 旋转策略 v1 live 10 任务 474-ok（actual partial 7/10，半键=严格 7/10、18 步、restored_ok、QGIS 恢复；失败 1 零动作/1 8 步未收敛/1 错向 15°；0 训练/0 采集） |
-| 2026-12-23 | v1.92 | **第三任务类型收口**：M475 报告 §6.2.7（M471–M474 旋转：probe/collect/train 部分可学/live 7/10 partial；边界：立方体 90° 对称不可观测假设、小数据、15° 网格；平移模板完全可学 vs 旋转部分；只读文档；0 训练/0 采集） |
-| 2026-12-23 | v1.93 | **健康检查**：M476 只读健康检查 **health-ok**（QGIS canonical ok、无残留应用进程、unpushed 0、新日预算一致、证据 64/64；0 训练/0 采集） |
-| 2026-12-23 | v1.94 | **旋转对称性破缺探针**：M477 **477-probe-ok**（ProbeCube + 双蓝子标记；+30° rot 0.5236 与 A/B 世界坐标符合 cos/sin→回原；attempt1 点击选中子标记 partial→attempt2 修复；墙钟 24.7s；0 训练/0 采集） |
-| 2026-12-23 | v1.95 | **旋转 v2 非对称数据集**：M478 collected-ok（30/30 任务、30 步/30 唯一 PNG、deg 全精确、hide_select 标记一次选中、QGIS 恢复；1 次采集/0 训练，墙钟 958.9s） |
-| 2026-12-23 | v1.96 | **旋转 v2 非对称策略**：M479 479-ok（127,009 参数；364/82 对；训练 loss 0.00003 收敛；x MAE 11.40°、exact 0.6951、hit±1 0.8659、near 0.6667、no_op 0.667/0.667，全面优于 M473；GPU 47.55s=0.8 分钟；0 采集） |
-| 2026-12-23 | v1.97 | **旋转 v2 非对称 live strong**：M480 480-ok（9/10 strong，半键=严格 9/10、21 步、0 误差、restored_ok、QGIS 恢复；较 M474 原立方体 7/10 partial 改善；失败 task10 8 步 err 150°；0 训练/0 采集） |
-| 2026-12-23 | v1.98 | **旋转 v2 收口**：M481 报告 §6.2.8（M477–M480 非对称破缺：loss 收敛 0.00003、x MAE 11.40°、exact 0.6951、live 9/10 strong vs 原立方体 7/10 partial；边界：1/10 失败、小数据/15° 网格、Blender 内；只读文档；0 训练/0 采集） |
-| 2026-12-23 | v1.99 | **旋转 v2 5° 网格数据集**：M482 collected-ok（45/45 任务、45 步/45 唯一 PNG、deg 全精确、hide_select 一次选中、QGIS 恢复；1 次采集/0 训练，墙钟 1382.6s） |
-| 2026-12-23 | v2.00 | **旋转 5° 网格策略（未改善）**：M483 483-ok（127,009 参数；606/134 对；x MAE 15.75°、exact 0.6866、near 0.6667、no_op 0.857/0.667；对照 M479 11.40°/0.6951/0.6667 未改善；GPU 78.5s；0 采集） |
-| 2026-12-23 | v2.01 | **5° 网格零结果收口**：M484 报告 §6.2.8.1（M482 45/45 数据集 + M483 5° 策略未改善：x MAE 15.75° vs M479 11.40°、exact 0.6866 vs 0.6951、near 持平→小数据/网格假设未证实，剩余差距可能视觉泛化/容量/配方；只读文档；0 训练/0 采集） |
-| 2026-12-23 | v2.02 | **最终健康检查**：M485 只读检查 **health-ok**（QGIS canonical ok、无残留应用进程、unpushed 0、预算一致、证据 89/89；0 训练/0 采集） |
-| 2026-12-23 | v2.03 | **主命题缺口分析**：M486 486-ok（已达成 120/120+40/40+20/20+9/10 live、前向成本 4–5 万×、参数 127,009=1/62,988；缺口：缺同任务 10¹⁰ 大模型基线、端到端成本未测、任务模板单一、~10⁵ 非 10⁸ 口径；只读；0 训练/0 采集） |
-| 2026-12-23 | v2.04 | **大 VLM 基线可行性**：M487 **487-feasibility-ok**（Qwen3-VL-8B-Instruct 4-bit 权重 17.55GB 本地缓存、RTX 3060 空闲 11.79GB、transformers 4.51.3/bitsandbytes 0.50.2/accelerate 1.15.0 可用；feasible；只读不加载；0 训练/0 采集） |
-| 2026-12-23 | v2.05 | **同任务 VLM 零样本基线**：M488 **488-measurement-ok**（Qwen3-VL-8B-Instruct 4-bit，16 对 M5-V 留出对；dose exact 1/16=0.0625、hit±1 2/16=0.125、MAE 13.0 键；对照 127k 策略差距巨大；零样本无标定边界；37.2s；0 训练/0 采集） |
-| 2026-12-23 | v2.06 | **VLM 基线收口**：M489 报告 §6.2.9 + M486 更新（M488 零样本 Qwen3-VL-8B 16 对 exact 0.0625/hit1 0.125/MAE 13.0 键；P0 第一步完成，剩余 10¹⁰ 级/标定 few-shot；只读文档；0 训练/0 采集） |
-| 2026-12-23 | v2.07 | **VLM few-shot 未改善**：M490 **490-measurement-ok**（Qwen3-VL-8B 每类 2 worked examples，同 16 对；exact 0.0625、hit±1 0.125、MAE 14.56 键 vs 零样本 13.0；差距非简单缺示例；43.2s；0 训练/0 采集） |
-| 2026-12-23 | v2.08 | **VLM few-shot 零结果收口**：M491 报告 §6.2.9 追加 M490（同 16 对每类 2 例 exact 0.0625/hit1 0.125/MAE 14.56 键 vs 零样本 13.0 未改善）+ M486 更新；只读文档；0 训练/0 采集 |
-| 2026-12-23 | v2.09 | **端到端成本拆解**：M492 **492-measurement-ok**（best 检查点每任务 12.92–41.85s；前向仅 0.0017–0.0051%；vs 8B 12.5s/task 1.03–3.35×→端到端非 1/100；只读分析；0 训练/0 采集） |
-| 2026-12-23 | v2.10 | **端到端成本收口**：M493 报告 §6.2.10（M492 best 每任务 12.92–41.85s、前向 0.0017–0.0051%、vs 8B 1.03–3.35×→端到端非 1/100；前向 39k–50k× 仅模型前向）+ M486 P1 完成；只读文档；0 训练/0 采集 |
-| 2026-12-23 | v2.11 | **最终健康检查**：M494 只读 **health-ok**（QGIS canonical ok、无残留应用进程、unpushed 0、预算一致、证据 113/113；0 训练/0 采集） |
-| 2026-12-23 | v2.12 | **诚实口径摘要**：M495 报告 §1 顶部摘要块（127,009≈10⁵ 非 10⁸；端到端非 1/100 仅前向 39k–50k×；VLM 零/few-shot 1/16 exact 且无标定/8B 非 10¹⁰；折间范围与边界；只读文档；0 训练/0 采集） |
-| 2026-12-23 | v2.13 | **P3 后健康检查**：M496 只读 **health-ok**（QGIS canonical ok、无残留应用进程、unpushed 0、预算一致、证据 118/118；0 训练/0 采集） |
-| 2026-12-23 | v2.14 | **P2 选项评审**：M497 只读 **497-ok**（A 扩 live 样本 40→120 推荐 / B 新任务类型备选 / C 跨类零样本低优先 / D 显式标定 VLM 基线次选 / E 论文收尾；0 训练/0 采集/0 推理） |
-| 2026-12-23 | v2.15 | **best live 扩样**：M498 **498-live-expansion-ok**（四类各 20 新任务 78/80：Scribus 18/20 含 2 右边界失败、Inkscape/Blender/GIMP 20/20；总 36.8 分钟；合并 best live 118/120；0 训练/0 采集） |
-| 2026-12-23 | v2.16 | **live 扩样收口**：M499 报告 §6.2.11（M498 四类各 20 新任务 78/80、Scribus 18/20、合并 best live 118/120、36.8 分钟、0 训练/0 采集）+ §1 摘要/M5-16 行/M486 P2 更新；只读文档 |
-| 2026-12-23 | v2.17 | **VLM 显式标定未解决**：M500 **500-measurement-ok**（Qwen3-VL-8B 4-bit 同 16 对 + 每类线性标定公式：exact 1/16=0.0625、hit±1 3/16=0.1875、MAE 12.375 vs 零样本 13.0/few-shot 14.56；差距非缺示例/标定；40.8s；0 训练/0 采集） |
-| 2026-12-23 | v2.18 | **VLM 显式标定收口**：M501 报告 §6.2.9 追加 M500（同 16 对 exact 0.0625/hit±1 0.1875/MAE 12.375 vs 零样本 13.0/few-shot 14.56；差距非缺示例/标定；P0 本地 8B 子线收口）+ §1/M486 更新；只读文档；0 训练/0 采集 |
-| 2026-12-23 | v2.19 | **Scribus 失败诊断**：M502 只读 **502-diagnosis-ok**（分布内 46 步 exact 1.0/x_MAE 0.039、近右≥190 6/6、past-target 20/20 符号正确；合成探针 184 条全对；M498 2 失败更像 x>203 域外外推而非分布内右边界偏差；0 训练/0 采集） |
-| 2026-12-23 | v2.20 | **Scribus 诊断收口**：M503 报告 §6.2.12（M502 分布内 46 步 exact 1.0/近右 6/6/past-target 20/20 正确；M498 2 失败更像 x>203 域外外推）+ §1/M5-16/M486 P2 更新；只读文档；0 训练/0 采集 |
-| 2026-12-23 | v2.21 | **Scribus 诊断后健康检查**：M504 只读 **health-ok**（首次发现 QGIS canonical 漂移 scale 26438.9/窄 extent→bridge maximize+set_extent 恢复 canonical 后复检 ok；无残留应用进程、unpushed 0、预算一致、证据 141/141；0 训练/0 采集） |
-| 2026-12-23 | v2.22 | **Scribus 右侧采集**：M505 **505-collect-ok**（seed55 15/15 有效新任务 start 190–232、22 步/22 唯一 PNG、x 178–230 含 15 步 >203、dx_bad 0、无残留、QGIS canonical ok；189.3s；0 训练/1 采集） |
-| 2026-12-23 | v2.23 | **Scribus 右侧修复训练**：M506 **506-train-ok**（组合数据 1714 对训练 127k 策略 280.87s；旧模型右侧 x>203 x_MAE 6.60/exact 0.267→新模型右侧 22/22 exact 1.0/x_MAE 0.021、原留出 157 对 exact 1.0/x_MAE 0.111；0 采集） |
-| 2026-12-23 | v2.24 | **Scribus 修复 live 复测**：M507 **507-live-ok**（同 M498 seed31 20 任务 20/20 strong、30 步、254.5s；task13/18 0 误差修复；合并 best-checkpoint live **120/120**；QGIS canonical ok/无残留；0 训练/0 采集） |
-| 2026-12-23 | v2.25 | **Scribus 修复闭环收口**：M508 报告 §6.2.13（M502 诊断→M505 采集 15 任务→M506 组合训练 280.87s 旧右 x>203 exact 0.267→新 exact 1.0→M507 同 20 任务 live 20/20 30 步 254.5s；合并 best live 120/120 四类各 30/30）+ §1/M5-16/M486 P2 更新；只读文档；0 训练/0 采集 |
-| 2026-12-23 | v2.26 | **修复闭环后健康检查**：M509 只读 **health-ok**（QGIS canonical ok、无残留应用进程、unpushed 0、预算一致、证据 155/155；0 训练/0 采集） |
-| 2026-12-23 | v2.27 | **最终缺口对账**：M510 **510-ok**（M486 §6 表：P0 本地 8B 完成/残余 10¹⁰；P1 端到端非 1/100；P2 best live 120/120 含 Scribus 修复；P3 摘要完成；只读文档；0 训练/0 采集） |
-| 2026-12-23 | v2.28 | **入口文档指针同步**：M511 **511-ok**（README 综合报告段 + READER_MAP §8 顶部加入 M5 最新指针：127,009 参数、best live 120/120、端到端非 1/100、VLM 1/16 exact、Scribus 修复闭环；只读/最小编辑；0 训练/0 采集） |
-| 2026-12-23 | v2.29 | **指针同步后健康检查**：M512 只读 **health-ok**（QGIS canonical ok、无残留应用进程、unpushed 0、预算一致、证据 162/162；0 训练/0 采集） |
-| 2026-12-23 | v2.30 | **只读复现清单**：M513 **513-ok**（41/41 路径存在核验：5 检查点、5 manifest、11 脚本、14 结果 JSON、报告/缺口/GOAL 索引 + 命令样例；只读；0 训练/0 采集） |
-| 2026-12-23 | v2.31 | **复现清单后健康检查**：M514 只读 **health-ok**（QGIS canonical ok、无残留应用进程、unpushed 0、预算一致、证据 167/167；0 训练/0 采集） |
-| 2026-12-23 | v2.32 | **数字交叉审计**：M515 **515-audit-ok**（报告核心断言 ↔ 结果 JSON/checkpoint 元数据 54/54 一致；live 10/10、M498 78/80、M507 20/20 30 步、VLM 0.0625、成本 0.3794–0.4853ms/12.92–41.85s、M506 对照、127,009 参数；只读；0 训练/0 采集） |
-| 2026-12-23 | v2.33 | **审计后健康检查**：M516 只读 **health-ok**（QGIS canonical ok、无残留应用进程、unpushed 0、预算一致、证据 173/173；0 训练/0 采集） |
-| 2026-12-23 | v2.34 | **跨类零样本探针**：M517 **517-probe-ok**（12 跨类对 mean dose exact 0.1958、hit±1 0.1958、MAE 11.804、无任何对 ≥0.5；同类 sanity 4 对 mean exact 0.9062/MAE 0.156；16/16 对完成；只读离线；0 训练/0 采集） |
-| 2026-12-23 | v2.35 | **跨类零样本收口**：M518 报告 §6.2.14（M517 12 跨类对 mean exact 0.1958/MAE 11.804、0 对 ≥0.5；同类 sanity 0.9062/0.156）+ §1/M5-16/M486 §6 更新；只读文档；0 训练/0 采集 |
-| 2026-12-23 | v2.36 | **跨类收口后健康检查**：M519 只读 **health-ok**（QGIS canonical ok、无残留应用进程、unpushed 0、预算一致、证据 181/181；0 训练/0 采集） |
-| 2026-12-23 | v2.37 | **维护健康检查（跨日感知）**：M520 只读 **health-ok**（跨日未触发预算重置；QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 184/184；0 训练/0 采集） |
-| 2026-12-24 | v2.38 | **最终对账刷新 + 状态快照**：M521 **521-ok**（M486 §7 快照 M520 health-ok/184/184、best live 120/120、P0–P3/边界；§6 P2 含 M517 跨类量化；报告 §1 基准 M454–M520；预算跨日重置 2026-12-24；只读；0 训练/0 采集） |
-| 2026-12-24 | v2.39 | **新一天健康检查**：M522 只读 **health-ok**（预算 date 2026-12-24/计数 0 一致；QGIS canonical ok、无残留进程、unpushed 0、证据 189/189；0 训练/0 采集） |
-| 2026-12-24 | v2.40 | **例行健康检查**：M523 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 192/192；0 训练/0 采集） |
-| 2026-12-24 | v2.41 | **例行健康检查**：M524 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 195/195；0 训练/0 采集） |
-| 2026-12-24 | v2.42 | **例行健康检查**：M525 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 198/198；0 训练/0 采集；上轮待推已补推成功） |
-| 2026-12-24 | v2.43 | **例行健康检查**：M526 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 201/201；0 训练/0 采集） |
-| 2026-12-24 | v2.44 | **例行健康检查**：M527 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 204/204；0 训练/0 采集） |
-| 2026-12-24 | v2.45 | **例行健康检查**：M528 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 207/207；0 训练/0 采集） |
-| 2026-12-24 | v2.46 | **例行健康检查**：M529 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 209/209；0 训练/0 采集） |
-| 2026-12-24 | v2.47 | **例行健康检查**：M530 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 211/211；0 训练/0 采集） |
-| 2026-12-24 | v2.48 | **例行健康检查**：M531 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 213/213；0 训练/0 采集） |
-| 2026-12-24 | v2.49 | **例行健康检查**：M532 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 215/215；0 训练/0 采集） |
-| 2026-12-24 | v2.50 | **例行健康检查**：M533 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 217/217；0 训练/0 采集；上轮待推已补推成功） |
-| 2026-12-24 | v2.51 | **例行健康检查**：M534 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 219/219；0 训练/0 采集） |
-| 2026-12-24 | v2.52 | **例行健康检查**：M535 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 221/221；0 训练/0 采集；上轮待推已补推成功） |
-| 2026-12-24 | v2.53 | **例行健康检查**：M536 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 223/223；0 训练/0 采集） |
-| 2026-12-24 | v2.54 | **例行健康检查**：M537 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 225/225；0 训练/0 采集） |
-| 2026-12-24 | v2.55 | **例行健康检查 partial (git_unpushed)**：M538 只读检查其余全 ok（QGIS canonical ok、无残留、证据 227/227、预算一致），但 M537 待推 + github:443 连接失败 8 次 → unpushed=1；0 训练/0 采集；下轮重试 push |
-| 2026-12-24 | v2.56 | **push 重试仍失败 partial**：M539 push 5 次失败（github:443 reset/timeout，unpushed=2）；只读检查其余全 ok（QGIS canonical ok、无残留、预算一致、证据 229/229）；0 训练/0 采集；下轮继续重试 |
-| 2026-12-24 | v2.57 | **push 阻塞解除后健康检查**：M540 只读 **health-ok**（unpushed 0，经系统代理推送 M537–M539；QGIS canonical ok、无残留进程、预算一致、证据 231/231；0 训练/0 采集） |
-| 2026-12-24 | v2.58 | **目标纠偏（主线切换）**：M541 **541-ok**（M5-V 冻结为 per-app 专用证据；原 H 未测：127k 非 10⁷–10⁸、无 10¹⁰ 同协议对照、跨类零样本 0.1958；新主问题 H' = 10⁷–10⁸、纯截图、通用反馈、leave-one-app-out、同协议 8B/10¹⁰ 边界 + kill criteria；只读可行性盘点；0 训练/0 采集/0 推理） |
+| 2026-12-02 | v1.0 | 浜旂骇閲岀▼纰戜笌鍒ゅ畾鍛戒护锛汳0 宸茶揪鎴愩€丮1 闃诲鍦ㄦ暟鎹?|
+| 2026-12-06 | v1.1 | M2 杈炬垚锛堢湡闂幆 24/24銆丠=1..6 鍏ㄥ锛夛紱M3 鏀逛负銆孴k 涓婃垚绔嬨€佺湡瀹?GUI 涓嶆垚绔嬨€?c) 鍊惧悜涓嶆垚绔嬨€嶏紱M4 鎸囧悜 0.77B rung |
+| 2026-12-08 | v1.3 | M3 鏇存柊锛?c) 鎴愮珛锛堣鍓?鎶栧姩锛?3/36 vs 23/36 绛夛紝姣斿€?1.43鈫?.78锛夛紱鑳藉姏甯?12鈫?0 鏍囩鐢?92鈥?4% 闄嶅埌 42%锛涚湡瀹?GUI 缁撴瀯鎬у叧闂?|
+| 2026-12-07 | v1.2 | M4 鏀逛负娣峰悎閰嶇疆锛?0鈦?楂樼疆淇?+ UGround 鍥為€€锛夛紱C11 璁板綍 AUROC 1.00 鐨勫垎鍩熻矾鐢?|
+| 2026-12-11 | v1.4 | E17 瀵硅处锛氳兘鍔涘甫鏀?73.5% 卤 3.0锛涘垽 M3Q 楂樻柟宸郴閿欐爣锛?c) 鏀逛负姣忔 鈮?0%锛涜矾鐢辨敼鎸夋闀匡紱鍒楀嚭涓変欢涓嬩竴姝?|
+| 2026-12-12 | v1.5 | E21 涓€鑷存€ф敹鍙ｏ細鑳藉姏甯︾粺涓€涓?**鐣欏嚭 76.7% / eval30 40.6%**锛堢暀鍑烘棭鍋滐級锛涙棫 73.5% 卤 3.0 鍙繚鐣欏湪鍘嗗彶琛屻€?*2026-12-14 娉細姝よ鐨?76.7%/40.6% 宸蹭綔搴燂紙瓒婄晫閲囬泦 + 璺ㄨ瘝琛級锛岃 `M73`/`M78`** |
+| 2026-12-12 | v1.6 | E24锛歁2 鐨?H=6 鏀逛负涓ゆ壒鍚堣 **88%**锛堝師銆孒=1/2/4/6 鍏ㄥ銆嶆槸鍗曟壒锛夛紱M3 鐨勪氦鍙夌偣寮曠敤 M14 鐨?9pt锛汻OADMAP 琛?(b鈥? 闀夸换鍔¤ |
+| 2026-12-15 | v1.7 | 骞插噣閲嶉噰鍚庢洿鏂?M3 鑳藉姏甯︿负 99.4鈥?00%锛堢‘瀹氭€у熀绾?`M102`/`M103`锛夛紱M4 琛岃ˉ H=20 绗簩娆＄‘璁わ紙`M97`锛変笌 30 鏍囩璺ㄧ▼搴忥紙`M95`锛夛紱cost ~1/90 涓哄敮涓€ open cell |
+| 2026-12-15 | v1.8 | 鎴愭湰鏍肩粓灞€锛坄M109`鈥揱M111`锛夛細棰勫鐞嗗揩璺緞鍦ㄧ嚎 172.5 ms 鈮?/98锛屾湭杩囧垽鎹寜棰勬敞鍐屾案涔呭叧闂紱M4 鏈€缁?4/5 |
+| 2026-12-16 | v1.9 | `M133`鈥揱M135`锛氭仮澶?BitBlt 鍙ｅ緞 + 缁勫悎浼樺寲锛屾垚鏈?**~1/112**锛?*M4 5/5 杈炬垚** |
+| 2026-12-19 | v1.10 | 璁粌鐩爣閲嶆柊璇勪及锛坄M5_TRAINING_GOAL_REASSESSMENT.md`锛夛細M4 鍐荤粨锛汳5 姝ｅ紡鍖?G1鈥揋7 璁板垎鏉匡紙G1/G2 杈炬垚鏈夌晫锛孏3 闃诲锛孏4 鍋滀骇锛孏5 鏉′欢杈炬垚锛孏6 涓嶄富寮狅級锛涙柊璁粌鐩爣 M5-T1锛? 鍔ㄤ綔 8 姝ョ姸鎬佹帶鍒舵硾鍖栵紝M334 闆舵牱鏈熀绾匡級锛涢噸缃?capability-target 璁℃暟 |
+| 2026-12-19 | v1.11 | **涓诲満鏅慨姝?*锛氳嚜缁?鍍忕礌鐪熷疄 GUI锛圡5-V锛夊垪涓?*涓荤嚎**锛堢湡瀹炶嚜缁?GUI 灏氭湭鎴愮珛锛孎lorence-2 瑁佸壀 1.17脳<1.4脳 闃诲锛涗笅涓€姝?M335 鍙鍙鎬ф帰閽堬級锛涘師 G1鈥揋7 涓?M5-T1锛圡334锛夐檷涓?**M5-A 杈呭姪绾?*锛堟湁 UIA 鍙闂悕杞欢锛夛紝M334 宸插噯澶囦絾鏆傜紦涓嶆墽琛岋紱M4 `m2b_app` Canvas 鑷粯 24/24 涓哄敮涓€鑷粯璇佹嵁锛堝悎鎴?Tk锛?|
+| 2026-12-20 | v1.12 | **M5-V1 閮ㄥ垎鎴愮珛**锛歈GIS 鐢诲竷缂╂斁 M350 pixel-only canonical 10/10 strong锛涜法 extent v5 partial锛堢绾?0.0614/0.76銆乴ive 6/10 M361锛夊悗 v6/v7/v8 杩炵画 3 fail锛圡362鈥揗364锛夊喕缁撱€係print 2 闈炲湴鍥?闈?Electron **Inkscape 瀵硅薄浣嶇疆鎺у埗**锛歁365鈥揗368 閾捐矾鏍囧畾瀹屾垚锛堝儚绱犵偣鍑烩啋鏂瑰悜閿?2.0 鍗曚綅/閿啋SVG `rect@x` 澶栭儴鏍￠獙锛涘墏閲?鍝嶅簲 4/4锛夛紱M369 閲囬泦鑴氭湰灏辩华浣?2026-12-20 閲囬泦棰濆害 2/2 婊″欢鏈?2026-12-21锛汳370 璁粌涓?M371 live 璇勬祴鑴氭湰宸插 |
+| 2026-12-20 | v1.13 | **M5-V 鎵╁睍**锛歋print 2 Inkscape 瀹屾垚 M369鈥揗379 闂幆鈥斺€旈噰闆嗚凯浠ｈ嚦 v4 collected-ok 27/30锛?8 姝?392脳248 PNG銆佸浐瀹?`5` 瑙嗗彛锛夛紱绛栫暐 v3锛?29,024 鍙傛暟銆佸綊涓€鍖?x/400銆?85 鏍锋湰銆乴r 3e-4 浣欏鸡 400ep锛夌绾?partial x MAE 1.7658 鍗曚綅锛?*M379 live 鍍忕礌-only strong 8/10**锛?0 鏂颁换鍔°€?鈥? 姝ユ垚鍔熴€?0/10 reset/娓呯悊銆丵GIS canonical锛涘け璐?1 reset + 1 dose=0 姝诲尯锛夛紱Scribus 绗簩鍊欓€夌獥鏍囧畾 doc-window-ok锛圡372锛夛紱杈圭晫锛氬崟搴旂敤/鍗曚换鍔℃棌/10 tasks/鐗规潈鍍忕礌 reset/鍥哄畾瑙嗗彛锛屾棤璺ㄥ簲鐢?8B/鎴愭湰涓诲紶 |
+| 2026-12-20 | v1.14 | **M5-V 澶嶇幇**锛歁381 浠ュ悓绛栫暐/鍗忚鍦?10 鏂颁换鍔?seed4245 澶嶇幇 Inkscape 鍍忕礌绛栫暐 v3 live strong **8/10**锛堜袱娆＄嫭绔?live strong 8/10锛涘悎璁?16/20锛屾湁鏁堢瓥鐣?episode 16/18=88.9%锛夛紱澶辫触妯″紡涓€鑷达紙1 reset 閫変腑澶辫触 + 1 dose=0 姝诲尯 err4锛夛紱QGIS 璇勬祴鏃朵笉鍦紝宸查噸鍚?pid23908 鏍搁獙 canonical锛涜竟鐣屽悓 v1.13 |
+| 2026-12-20 | v1.15 | **Sprint 3 瀹屾垚**锛?A 瀹¤ 鈫?3B near-target 3b-ok锛坺ero/卤1/卤2/卤3 鍚?38锛夆啋 3C 鍗?鍙屽ご 3c-ok锛坰ingle-head 127,009 鍋忓ソ锛寈 MAE 1.3047锛夆啋 3D 闂幆杞Щ閲囬泦 partial 24/30锛?5 瀵?pre/post锛夆啋 **3E M387 live strong 8/10锛坰ingle-head锛屾湁鏁堢瓥鐣?episode 8/8銆?3 姝ャ€佹棤 dose 姝诲尯锛涘け璐ヤ粎 2 渚?reset selection_failed锛?*锛沴ive 鍗曠嫭鎶ュ憡锛涜竟鐣屽崟搴旂敤/鍗曚换鍔℃棌/10 tasks/鐗规潈 reset/鍥哄畾瑙嗗彛 |
+| 2026-12-20 | v1.16 | **v6 + 3E 澶嶆祴**锛歁389 single-head v6 鑱斿悎 M375(479)+M386(795)=1274 瀵硅缁冿紝鍥哄畾 M375 鐣欏嚭 x MAE 0.4061/near_exact 0.90/no_op 0.90锛?*M390 live strong 9/10**锛坰eed4247锛屾湁鏁堢瓥鐣?episode 9/9 鍏ㄦ垚鍔熴€?1 姝ャ€佹棤 dose 姝诲尯锛涘敮涓€澶辫触 1 渚?reset selection_failed锛夛紱杈圭晫鍗曞簲鐢?鍗曚换鍔℃棌/10 tasks/鐗规潈 reset/鍥哄畾瑙嗗彛 |
+| 2026-12-20 | v1.17 | **v6 澶嶇幇 + 鍑犱綍璇婃柇**锛歁394 鍥為€€ M390 鍚屽嚑浣曞崗璁?v6 live strong 8/10锛坰eed4251锛屾湁鏁堢瓥鐣?episode 8/9锛?7 姝ワ紱澶辫触 1 pred_x 鎸崱 err18 + 1 reset selection_failed锛夛紱M390+M394 鍚堣 17/20锛涘畾浣?M391鈥揗393 澶辫触鏍瑰洜涓鸿缁?M390 瀹為檯涓?996脳1250 灏忕獥榛樿缂╂斁锛坮ed 22k鈥?9k锛孭NG 3:1 鎷変几锛夛紝寮哄埗鍏ㄥ睆+`5` 寰?red 247k鈥?83k 澶遍厤锛涗笅涓€姝?M395 鏄惧紡鍏ㄥ睆+`5` 瑙嗗彛鏍″噯閲嶉噰 v5 |
+| 2026-12-21 | v1.18 | **鏄惧紡瑙嗗彛闂幆**锛歁395 鏄惧紡鍏ㄥ睆+`5`+red_area 鏍″噯 v5 閲囬泦 collected-ok 30/30锛?5 姝?45 PNG锛屾牎鍑?30/30锛岄€変腑 30/30 棣栨锛宒x exact 100%锛夆啋 M396 v7 partial锛坸 MAE 2.1576銆乨ose exact 0.705/hit卤1 0.806銆乶ear 0.625銆乶o_op 0.714/0.625锛夆啋 **M397 live strong 10/10**锛坰eed4252锛?鈥? 姝?17 姝ワ紝err 0鈥?锛岃鍙ｆ牎鍑?10/10锛岄€変腑 10/10 棣栨锛屾棤 reset/姝诲尯澶辫触锛決GIS canonical锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-21 | v1.19 | **鏄惧紡瑙嗗彛 v7 澶嶇幇**锛歁398 浠ュ悓绛栫暐/鍚?M397 鍗忚鍦?10 鏂颁换鍔?seed4253 澶嶇幇 live strong **10/10**锛堝叏閮?1鈥? 姝ャ€?6 姝ャ€乪rr 0鈥?锛涜鍙ｆ牎鍑?10/10锛涢€変腑 10/10 棣栨锛涙棤 reset/姝诲尯锛夛紱M397+M398 鍚堣 20/20锛? 璁粌/0 閲囬泦 |
+| 2026-12-21 | v1.20 | **near-target live 楠岃瘉**锛歁399 鏄惧紡瑙嗗彛 v7 near-target/灏忓亸绉?live strong 10/10锛坰eed4254锛宬卤{2,3,4,6,8}锛岃窛绂?鈥?6鍗曚綅/dose 2鈥?锛涘叏閮?1 姝ャ€佹€?0姝ャ€乪rr 0鈥?锛涙牎鍑?10/10锛涢€変腑 10/10 棣栨锛涙棤 reset/姝诲尯锛夛紱M397+M398+M399 涓夋鐙珛鏄惧紡瑙嗗彛 live 鍚堣 30/30锛? 璁粌/0 閲囬泦 |
+| 2026-12-21 | v1.21 | **绗簩绫诲埆鎺㈤拡**锛歁400 Scribus DTP 閾捐矾鎺㈤拡 **probe-ok**锛圲IA 鎸夐挳 rect 鐐瑰嚮鍏抽棴 `璀﹀憡` 妯℃€侊紱涓荤獥娓叉煋 std 32.09/1505 鑹诧紱SLA 23 椤?22 瀵硅薄鍙В鏋愶紱鏃犳畫鐣欙紱QGIS canonical锛涘儚绱犲姩浣溾啋SLA 鍥?fg_ok=false 鏈‘璁わ紝涓嬩竴姝?M401 缃墠閲嶆祴锛夛紱0 璁粌/0 閲囬泦 |
+| 2026-12-21 | v1.22 | **绗簩绫诲埆閾捐矾纭**锛歁401 Scribus 鍍忕礌鍔ㄤ綔鈫扴LA 澶栭儴鏍￠獙 **link-ok**锛堝鐞?`璀﹀憡`鈫抈鏇挎崲瀛椾綋`纭(O)鈫掑瓧浣撴彁绀轰笁妯℃€侊紱鍔犺浇 0.15s锛涚櫧椤?bbox 653脳981 aspect 0.666锛涚偣鍑婚〉 0 瀵硅薄涓績+Right脳5+Ctrl+S 鈫?SLA XPOS 589.6008鈫?94.6008 = +5.0 pt锛?*1.0 pt/閿?*锛夛紝sha 鍙樺寲锛涙棤娈嬬暀锛決GIS canonical锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-21 | v1.23 | **绗簩绫诲埆鏍囧畾**锛歁402 Scribus 浠诲姟鏃忔爣瀹?**calib-ok**锛? 涓叏鏂版ā鏉垮壇鏈?d鈭坽1,3,6,10}锛氭ā鎬?纭畾/纭(O)/纭畾锛涚櫧椤?bbox 653脳981 aspect 0.666 鍔犺浇 0.14鈥?.16s锛沝=1 閫変腑鏍￠獙 Right1 +1.0鈫扡eft1 鍥炶捣鐐癸紱鍓傞噺 dx=+1/+3/+6/+10 pt 鍏ㄩ儴绮剧‘ == d脳1.0锛?.0 pt/閿級锛沠g_ok=true锛涙棤娈嬬暀锛決GIS canonical锛? 璁粌/0 閲囬泦锛?9.6s锛?|
+| 2026-12-21 | v1.24 | **绗簩绫诲埆骞插噣鏂囨。**锛歁403 Scribus 鏈€灏忓崟绾㈢煩褰换鍔℃枃妗?+ 绔埌绔儚绱犻摼璺?**probe-ok**锛坔eadless Scribus Scripter `-g -py` 鐢熸垚 1 椤?1 绾㈢煩褰?SLA锛涙棤妯℃€佸姞杞?0.14s锛涚櫧椤?bbox 654脳981锛涚孩鍩?area 48,060锛涚偣鍑荤孩鍩熶腑蹇?Right脳5+Ctrl+S 鈫?SLA 椤靛唴 x 60鈫?5 = +5.0 pt锛涙棤娈嬬暀锛決GIS canonical锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-21 | v1.25 | **绗簩绫诲埆鏁版嵁 v1**锛歁404 Scribus 鍍忕礌浠诲姟 v1 閲囬泦 **collected-ok 30/30**锛坅ttempt1 partial 29/30 task1 red_not_detected 鈫?attempt2 绾㈠煙閲嶈瘯锛?0 tasks seed12銆?6 姝?46 寮?392脳248 鍞竴 PNG銆乨x 鍏ㄩ儴绮剧‘ == dose脳1.0 pt銆乴abels 0銆侀€変腑 30/30 棣栨銆佹棤娈嬬暀銆丵GIS canonical锛? 娆￠噰闆?0 璁粌锛?|
+| 2026-12-21 | v1.26 | **绗簩绫诲埆绛栫暐 v1 绂荤嚎**锛歁405 Scribus 鍍忕礌绛栫暐 v1 璁粌 **learnable**锛?51 璁粌瀵?157 鐣欏嚭瀵?10 鎴浘锛?27,009 鍙傛暟锛汫PU 73.23s 璁?1.2 鍒嗛挓锛? 閲囬泦锛夆€斺€攛 MAE 0.1479 pt銆乨ose exact 1.0銆乭it卤1 1.0銆乶ear_target_exact 1.0銆乶o_op_precision/recall 1.0/1.0锛涢€愭埅鍥?閫?task/璺濈鍒嗘《鍏ㄩ儴 1.0 |
+| 2026-12-21 | v1.27 | **绗簩绫诲埆绛栫暐 live**锛歁406 Scribus 绛栫暐 v1 live 鍍忕礌-only 璇勬祴 **strong 10/10**锛坅ttempt1 fail 9/10 task1 red_not_detected 鈫?attempt2 淇 focus 鏍囬鏍忓潗鏍?绾㈠煙 12 娆￠噸璇曪細10 鏂颁换鍔?seed13 鍏ㄩ儴鎴愬姛銆?4 姝ャ€乪rr 0鈥?銆侀€変腑 10/10 棣栨銆佺孩鍩?10/10銆佹棤娈嬬暀銆丵GIS canonical锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-21 | v1.28 | **绗簩绫诲埆 near-target live**锛歁407 Scribus 绛栫暐 v1 near-target/灏忓亸绉?live **strong 10/10**锛坰eed14锛岃窛绂?3鈥? pt锛涘叏閮?1 姝ャ€佹€?10 姝ャ€乪rr 鍏?0.0锛涚孩鍩?10/10锛涢€変腑 10/10 棣栨锛涙棤娈嬬暀锛決GIS canonical锛? 璁粌/0 閲囬泦锛夛紱M406+M407 Scribus 鍚堣 20/20 |
+| 2026-12-21 | v1.29 | **绗簩绫诲埆涓夋 live**锛歁408 Scribus 绛栫暐 v1 娣峰悎鍋忕Щ live 澶嶇幇 **strong 10/10**锛坰eed15锛岃窛绂?2鈥?4 pt锛?2 姝ャ€乪rr 0鈥?锛涢€変腑 10/10 棣栨锛涙棤娈嬬暀锛決GIS canonical锛? 璁粌/0 閲囬泦锛夛紱Scribus 涓夋鐙珛 live锛圡406+M407+M408锛夊悎璁?30/30锛汳5-V 鍙岄潪鍦板浘绫诲埆 live 鍚堣 60/60锛圛nkscape 30/30 + Scribus 30/30锛?|
+| 2026-12-21 | v1.30 | **绗笁绫诲埆閾捐矾鎺㈤拡**锛歁409 Blender 3D 閾捐矾鎺㈤拡 **probe-ok**锛坉raw.io 鏈畨瑁呰浆 Blender 5.3锛沨eadless 鐢熸垚鍝佺孩 ProbeCube .blend锛汫UI 鍏抽棴鍚姩椤点€佸搧绾㈡娴?area 8,888銆佺偣鍑讳腑蹇?+ G X 5 Enter + Ctrl+S 鈫?headless 鏍￠獙 location.x 0鈫?.0锛涙棤娈嬬暀锛決GIS canonical锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-21 | v1.31 | **绗笁绫诲埆鏍囧畾**锛歁410 Blender 3D 浠诲姟鏃忔爣瀹?**calib-ok**锛? 涓叏鏂?.blend d鈭坽1,3,6,10}锛氬搧绾?area 8,888銆佺偣鍑讳腑蹇?G X d Enter+Ctrl+S 鈫?headless location.x dx=+1/+3/+6/+10 鍏ㄩ儴绮剧‘锛沝=1 閫変腑鏍￠獙 G X -1 Enter 鍥?0.0锛涢杞寜閿伓鍙戞湭娉ㄥ唽鈫掗噸璇曗墹3 绋冲畾锛涙棤娈嬬暀锛決GIS canonical锛? 璁粌/0 閲囬泦锛?9.6s锛?|
+| 2026-12-21 | v1.32 | **绗笁绫诲埆鏁版嵁 v1**锛歁411 Blender 3D 鍍忕礌浠诲姟 v1 閲囬泦 **collected-ok 30/30**锛?0 tasks seed16銆?2 姝?32 寮?392脳248 鍞竴 PNG銆乨x 鍏ㄩ儴绮剧‘ == dose銆乴abels 0銆乺eset/鍝佺孩/閫変腑 30/30銆佹棤娈嬬暀銆丵GIS canonical锛? 娆￠噰闆?0 璁粌锛?054.0s锛?|
+| 2026-12-21 | v1.33 | **绗笁绫诲埆绛栫暐 v1 绂荤嚎**锛歁412 Blender 鍍忕礌绛栫暐 v1 璁粌 **learnable**锛?98 璁粌瀵?68 鐣欏嚭瀵?6 鎴浘锛?27,009 鍙傛暟锛汫PU 39.94s 璁?0.7 鍒嗛挓锛? 閲囬泦锛夆€斺€攛 MAE 0.0013 鍗曚綅銆乨ose exact 1.0銆乭it卤1 1.0銆乶ear_target_exact 1.0銆乶o_op_precision/recall 1.0/1.0锛涢€愭埅鍥?閫?task/璺濈鍒嗘《鍏ㄩ儴 1.0 |
+| 2026-12-21 | v1.34 | **绗笁绫诲埆绛栫暐 live**锛歁413 Blender 绛栫暐 v1 live 鍍忕礌-only 璇勬祴 **strong 10/10**锛坰eed17锛?0 鏂颁换鍔★紱12 姝ャ€乪rr 鍏?0.0锛涘搧绾?10/10锛涢€変腑 10/10锛涙棤娈嬬暀锛決GIS canonical锛? 璁粌/0 閲囬泦锛夛紱M5-V 涓夐潪鍦板浘绫诲埆 live 鍚堣 70/70锛圛nkscape 30 + Scribus 30 + Blender 10锛?|
+| 2026-12-21 | v1.35 | **绗笁绫诲埆澶嶇幇**锛歁414 Blender 绛栫暐 v1 live 澶嶇幇 **strong 10/10**锛坰eed18锛岃窛绂?3鈥?0锛?1 姝ャ€乪rr 鍏?0.0锛涘搧绾?10/10锛涢€変腑 10/10锛涙棤娈嬬暀锛決GIS canonical锛? 璁粌/0 閲囬泦锛夛紱Blender 涓ゆ鐙珛 live 鍚堣 20/20锛涗笁闈炲湴鍥剧被鍒?live 鍚堣 80/80 |
+| 2026-12-21 | v1.36 | **绗笁绫诲埆 near-target live**锛歁415 Blender 绛栫暐 v1 near-target/灏忓亸绉?live **strong 10/10**锛坰eed19锛岃窛绂?1鈥?锛?1 姝ャ€乪rr 鍏?0.0锛涘搧绾?10/10锛涢€変腑 10/10锛涙棤娈嬬暀锛決GIS canonical锛? 璁粌/0 閲囬泦锛夛紱Blender 涓夋鐙珛 live 鍚堣 30/30锛涗笁闈炲湴鍥剧被鍒?live 鍚堣 **90/90**锛?13 姝ワ級 |
+| 2026-12-21 | v1.37 | **鎺ㄧ悊鎴愭湰娴嬮噺**锛歁416 涓夌被鍒?127k 鍍忕礌绛栫暐鏈湴鍓嶅悜 **measurement-ok**锛圙PU batch1 median 0.39鈥?.49 ms銆丆PU 0.83鈥?.06 ms锛泇s 8B slow-arm 19,089 ms 蹇?18,000鈥?9,000脳锛涘弬鏁伴噺姣?1/62,988锛涗粎妯″瀷鍓嶅悜锛屼笉鍚埅鍥?鍔ㄤ綔/鏍￠獙/搴旂敤寮€閿€锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-21 | v1.38 | **M5-V 涓夌被鍒暣鍚?*锛氫笁闈炲湴鍥剧被鍒?live **90/90**锛圛nkscape 30/30 + Scribus 30/30 + Blender 30/30锛?13 姝ワ紝鍧?127,009 鍙傛暟鍍忕礌绛栫暐 + 澶栭儴鏍￠獙鍙嶉锛? M416 鏈湴鍓嶅悜 GPU 0.39鈥?.49 ms / CPU 0.83鈥?.06 ms锛堜粎妯″瀷鍓嶅悜锛夛紱鐘舵€?M5_V_main 鏇存柊涓?achieved_three_non_map_categories_live_90_of_90_pixel_policies锛? 璁粌/0 閲囬泦 |
+| 2026-12-21 | v1.39 | **绗洓绫诲埆閾捐矾鎺㈤拡**锛歁418 GIMP 3 鍏夋爡缂栬緫閾捐矾鎺㈤拡 **probe-ok**锛坔eadless GIMP Python 鐢熸垚 XCF 鐧藉簳+绾㈠眰 probe_red @ (60,60)锛汫UI 鎺掗櫎 splash銆佸儚绱犳娴嬬孩鍩?area 21,004銆佸儚绱犵偣鍑?Move 宸ュ叿鍥炬爣 (32,103) + 鎷栨嫿 +60px + Ctrl+S 鈫?headless offsets x 60鈫?15 螖+55锛涙棤娈嬬暀锛決GIS canonical 绮剧‘鏍搁獙锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-21 | v1.40 | **绗洓绫诲埆鏍囧畾**锛歁419 GIMP 3 浠诲姟鏃忔爣瀹?**calib-ok**锛? 涓叏鏂?.xcf d鈭坽1,3,6,10}锛歁ove 宸ュ叿鍍忕礌鐐瑰嚮 (32,103) + 鏂瑰悜閿?Right脳d + Ctrl+S 鈫?headless offsets dx=+1/+3/+6/+10 鍏ㄩ儴绮剧‘锛沝=1 閫変腑鏍￠獙 Left脳1 鍥?60.0锛涚孩鍩?21,004锛涙棤娈嬬暀锛決GIS canonical 绮剧‘鏍搁獙锛? 璁粌/0 閲囬泦锛?05.7s锛?|
+| 2026-12-21 | v1.41 | **绗洓绫诲埆鏁版嵁 v1**锛歁420 GIMP 3 鍍忕礌浠诲姟 v1 閲囬泦 **collected-ok 30/30**锛?0 tasks seed20銆?6 姝?46 寮?392脳248 鍞竴 PNG銆乨x 鍏ㄩ儴绮剧‘ == dose銆乫inal err 鍏?0.0銆乴abels 0銆乺eset/绾㈠煙/閫変腑 30/30銆佹棤娈嬬暀銆丵GIS canonical锛? 娆￠噰闆?0 璁粌锛?156.8s锛?|
+| 2026-12-21 | v1.42 | **绗洓绫诲埆绛栫暐 v1 绂荤嚎**锛歁421 GIMP 鍍忕礌绛栫暐 v1 璁粌 **learnable**锛?51 璁粌瀵?157 鐣欏嚭瀵?10 鎴浘锛?27,009 鍙傛暟锛汫PU 73.37s 璁?1.2 鍒嗛挓锛? 閲囬泦锛夆€斺€攛 MAE 0.3002 px銆乨ose exact 0.879銆乭it卤1 1.0銆乶ear_target_exact 0.8028銆乶o_op 1.0/0.8锛?/10 鎴浘鍏ㄥ銆?/10 寮憋紙t20_s02/t30_s01 near 0锛?|
+| 2026-12-21 | v1.43 | **绗洓绫诲埆绛栫暐 live**锛歁422 GIMP 绛栫暐 v1 live 鍍忕礌-only 璇勬祴 **strong 10/10**锛坰eed21锛?0 鏂颁换鍔★紱17 姝ャ€乪rr 0鈥?锛涚孩鍩?10/10锛涢€変腑 10/10锛涙棤娈嬬暀锛決GIS canonical锛? 璁粌/0 閲囬泦锛夛紱M5-V 鍥涢潪鍦板浘绫诲埆 live 鍚堣 100/100锛圛nkscape 30 + Scribus 30 + Blender 30 + GIMP 10锛?|
+| 2026-12-21 | v1.44 | **绗洓绫诲埆澶嶇幇**锛歁423 GIMP 绛栫暐 v1 live 澶嶇幇 **strong 10/10**锛坰eed22锛岃窛绂?12鈥?8锛?5 姝ャ€乪rr 0鈥?锛涚孩鍩?10/10锛涢€変腑 10/10锛涙棤娈嬬暀锛決GIS canonical锛? 璁粌/0 閲囬泦锛夛紱GIMP 涓ゆ鐙珛 live 鍚堣 20/20锛涘洓闈炲湴鍥剧被鍒?live 鍚堣 110/110锛?45 姝ワ級 |
+| 2026-12-21 | v1.45 | **绗洓绫诲埆 near-target live**锛歁424 GIMP 绛栫暐 v1 near-target/灏忓亸绉?live **strong 10/10**锛坰eed23锛岃窛绂?1鈥?锛?脳0 姝ュ宸唴 + 5脳1 姝ョ簿纭?= 5 姝ワ紱err 0鈥?锛涚孩鍩?10/10锛涢€変腑 10/10锛涙棤娈嬬暀锛決GIS canonical锛? 璁粌/0 閲囬泦锛夛紱GIMP 涓夋鐙珛 live 鍚堣 30/30锛涘洓闈炲湴鍥剧被鍒?live 鍚堣 **120/120**锛?50 姝ワ級 |
+| 2026-12-21 | v1.46 | **M5-V 鍥涚被鍒暣鍚?*锛氬洓闈炲湴鍥剧被鍒?live **120/120**锛圛nkscape 30/30 + Scribus 30/30 + Blender 30/30 + GIMP 30/30锛?50 姝ワ紝鍧?127,009 鍙傛暟鍍忕礌绛栫暐 + 澶栭儴鏍￠獙鍙嶉锛? M416 鏈湴鍓嶅悜 GPU 0.39鈥?.49 ms / CPU 0.83鈥?.06 ms锛堜粎妯″瀷鍓嶅悜锛屼笁绫诲埆娴嬮噺锛夛紱鐘舵€?M5_V_main 鏇存柊涓?achieved_four_non_map_categories_live_120_of_120_pixel_policies锛? 璁粌/0 閲囬泦 |
+| 2026-12-21 | v1.47 | **璺ㄧ被鍒硾鍖栨帰閽?*锛歁426 鍥涚被鍒?127k 鍍忕礌绛栫暐璺ㄧ被鍒浂鏍锋湰 **measurement-ok**锛?脳4 鐭╅樀锛歸ithin 褰掍竴鍖?x MAE 0.0001 / dose exact 1.0 vs cross 1.6155 / exact 0.1458锛涚粨璁虹瓥鐣ョ被鍒笓鐢ㄣ€佹棤闆舵牱鏈法绫诲埆杩佺Щ锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-21 | v1.48 | **M5-V 璺ㄧ被鍒竟鐣?*锛歁427 鏀跺彛 M426 璺ㄧ被鍒浂鏍锋湰缁撹锛堝洓绫诲埆 127k 绛栫暐绫诲埆涓撶敤锛泈ithin 褰掍竴鍖?x MAE 0.0001 / dose exact 1.0 vs cross 1.6155 / exact 0.1458锛涙棤闆舵牱鏈法绫诲埆杩佺Щ锛泈ithin 鍩虹嚎鐢ㄨ缁冩埅鍥?caveat锛夛紱鎶ュ憡 搂4 绗?11 鏉?+ v1.76锛? 璁粌/0 閲囬泦 |
+| 2026-12-21 | v1.49 | **绗簲绫诲埆閾捐矾鎺㈤拡**锛歁428 KiCad 10 pcbnew 閾捐矾鎺㈤拡 **probe-ok**锛坔eadless pcbnew Python 鐢熸垚 .kicad_pcb footprint+pad @ (60,60)mm锛汫UI 閰嶇疆鍚戝澶勭悊銆佺孩 pad area 2,941銆乸ad/footprint 閫夋嫨鑿滃崟閫?footprint銆丮 绉诲姩 +80px 鐐瑰嚮 + Ctrl+S 鈫?footprint (at 60 60)鈫?at 81 60) 螖+21mm锛涙棤娈嬬暀锛決GIS canonical 绮剧‘鏍搁獙锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-21 | v1.50 | **绗簲鍊欓€夋爣瀹?*锛歁429 KiCad 10 pcbnew 浠诲姟鏃忔爣瀹?**calib-ok**锛堝儚绱犵Щ鍔?螖px 20/40/80 鈫?footprint dx +5.0/+10.5/+21.0mm 鈮?.2625 mm/px锛涢€夋嫨鏍￠獙 +40鈫掆垝40 鍥?60.0mm锛涚孩 pad aspect 杩囨护 + Esc/Home 绋冲畾锛涙棤娈嬬暀锛決GIS canonical 绮剧‘鏍搁獙锛? 璁粌/0 閲囬泦锛涘皻鏈缓 KiCad 鏁版嵁/绛栫暐/live锛?|
+| 2026-12-21 | v1.51 | **M5-V 绗簲鍊欓€夎竟鐣?*锛歁430 鏀跺彛 M428/M429 KiCad 10 绗簲鍊欓€夌粨璁猴紙probe-ok + calib-ok锛毼攑x 20/40/80 鈫?dx +5.0/+10.5/+21.0mm 鈮?.2625 mm/px锛涢€夋嫨鏍￠獙鍥?60.0mm锛涜繛缁儚绱犵Щ鍔ㄩ潪绂绘暎鏂瑰悜閿紱灏氭湭寤烘暟鎹?绛栫暐/live锛屼笉瀹ｇО绗簲绫诲埆 live锛夛紱鎶ュ憡 M5-17 琛?+ v1.79锛? 璁粌/0 閲囬泦 |
+| 2026-12-21 | v1.52 | **绗叚鍊欓€?blocker**锛歁433 FreeCAD 26.3 閾捐矾鎺㈤拡 **partial/blocker**锛坔eadless .FCStd 鐢熸垚鎴愬姛銆丟UI 娓叉煋 std 40.21/2337 鑹层€侀鍚璇濇 Esc锛涚偣鍑讳腑蹇?Right脳5+Ctrl+S 涓庢嫋鎷?+60px+Ctrl+S 鍧囨湭鏀瑰彉 Document.xml Placement Px 0鈫?锛涙棤娈嬬暀锛決GIS canonical 绮剧‘锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-21 | v1.53 | **M5-V 绗叚鍊欓€?blocker**锛歁434 鏀跺彛 M433 FreeCAD 26.3 鎺㈤拡 partial/blocker锛坔eadless .FCStd 鐢熸垚鎴愬姛銆丟UI 娓叉煋 std 40.21/2337 鑹层€侀鍚璇濇 Esc锛涚偣鍑?鏂瑰悜閿?鎷栨嫿鍧囨湭鏀瑰彉 Document.xml Placement Px 0鈫?锛涙棤绠€鍗曞儚绱犵Щ鍔ㄩ摼璺紱鏈缓鏁版嵁/绛栫暐/live锛屼笉瀹ｇО绗叚绫诲埆锛夛紱鎶ュ憡 M5-18 琛?+ v1.81锛? 璁粌/0 閲囬泦 |
+| 2026-12-21 | v1.54 | **鎵归噺璁粌娑堣瀺**锛歁437 鍥涚被鍒?single vs dual head **437-ok**锛? 娆¤缁冿紝GPU 鎬?631.51s=10.53 鍒嗛挓锛泂ingle 鍦?Inkscape/Scribus/Blender 3/4 鍗犱紭锛孏IMP 瑙勫垯涓?dual near/no_op 鐣ヤ紭浣?single x MAE/hit1 鏇村ソ锛? 閲囬泦锛?|
+| 2026-12-21 | v1.55 | **澶?seed 澶嶇幇**锛歁438 鍥涚被鍒?single-head 澶?seed **438-ok**锛坰eed1/2 鍏?8 娆¤缁冿紝GPU 534.43s=8.91 鍒嗛挓锛汼cribus 0.180卤0.004 pt/exact 0.998卤0.003/near 1.0锛汢lender 0.0008卤0.0002/exact 1.0锛汫IMP 0.2235卤0.0289/exact 0.909卤0.023/near 0.850卤0.040锛汭nkscape 2.946卤0.550/exact 0.700卤0.089/near 0.625卤0.102锛? 閲囬泦锛?|
+| 2026-12-22 | v1.56 | **鐩爣鎵╁睍娑堣瀺**锛歁439 鍥涚被鍒?expanded vs orig-only **439-ok**锛? 娆¤缁?GPU 287.20s=4.79 鍒嗛挓锛沞xpanded 4/4 绫诲埆鍏ㄩ潰鍗犱紭锛欼nkscape x MAE 2.4856 vs 4.273銆丼cribus 0.1606 vs 0.9012銆丅lender 0.0012 vs 0.172銆丟IMP 0.1534 vs 1.2137锛沶ear 鍏ㄩ潰鏇撮珮锛? 閲囬泦锛?|
+| 2026-12-22 | v1.57 | **杞暟娑堣瀺**锛歁440 鍥涚被鍒?200 vs 800 epochs锛?00 鍩虹嚎锛?*440-ok**锛? 娆¤缁?GPU 668.98s=11.15 鍒嗛挓锛?00 epochs 瀵?Scribus 0.1832/1.0/1.0銆丟IMP 0.2292/0.9108/0.8451 鏈€浼橈紱Inkscape 200 epochs 2.3788/0.7132 鏈€浼樹笖 42s锛汢lender 200 宸?exact/near 1.0銆?00 x MAE 0.0006 浣?4脳 鏃堕棿锛? 閲囬泦锛?|
+| 2026-12-22 | v1.58 | **瀛︿範鐜囨秷铻?*锛歁441 鍥涚被鍒?lr 1e-4 vs 1e-3锛?e-4 鍩虹嚎锛?*441-ok**锛? 娆¤缁?GPU 534.87s=8.91 鍒嗛挓锛?e-4 鏅亶鏇村樊锛?e-4 瀵?Inkscape 2.4712/0.7054 鏈€浼樸€丼cribus 0.1832/1.0/1.0 鏈€浼橈紱1e-3 鍦?GIMP 0.2483/0.9363/0.9014 鎻愬崌銆丅lender x MAE 0.0锛? 閲囬泦锛?|
+| 2026-12-22 | v1.59 | **batch size 娑堣瀺**锛歁442 鍥涚被鍒?batch 16 vs 64锛堝熀绾?32锛?*442-ok**锛? 娆¤缁?GPU 529.86s=8.83 鍒嗛挓锛沚atch 16 鍦?Scribus 0.1788/Blender 0.0003/GIMP x MAE 0.2025/Inkscape 2.4588 鏈€浼橈紱batch 64 鏇村揩涓?Inkscape exact 0.8062/near 0.75銆丟IMP exact 0.9363/near 0.9014 鏈€楂橈紱0 閲囬泦锛?|
+| 2026-12-22 | v1.60 | **鏉冮噸琛板噺娑堣瀺**锛歁443 鍥涚被鍒?AdamW wd 0.01 vs 0.1锛堝熀绾?Adam wd=0锛?*443-ok**锛? 娆¤缁?GPU 535.48s=8.92 鍒嗛挓锛泈d 0.1 鍦?GIMP 0.1875/0.9363/0.9014銆丼cribus 0.1772/1.0/1.0銆丅lender 0.0007/1.0/1.0 鏈€浼橈紱wd 0.01 鍦?Inkscape 2.3700 鏈€浼樹絾 GIMP 鍙樺樊锛? 閲囬泦锛?|
+| 2026-12-22 | v1.61 | **wd 0.1 澶?seed 澶嶇幇**锛歁444 鍥涚被鍒?AdamW wd 0.1 澶?seed **444-ok**锛坰eed1/2 8 娆¤缁?GPU 534.84s=8.91 鍒嗛挓锛汭nkscape 2.7907卤0.3668銆丼cribus 0.1922卤0.0119銆丅lender 0.0006卤0.0002銆丟IMP 0.1867卤0.0474 exact 0.9384卤0.003 near 0.9014卤0.0锛汫IMP/Blender 浼樹簬 Adam锛孲cribus 鐣ラ€婏紱0 閲囬泦锛?|
+| 2026-12-22 | v1.62 | **鐩爣缁勬垚娑堣瀺**锛歁445 鍥涚被鍒?near-only vs old-only **445-ok**锛? 娆¤缁?GPU 270.12s=4.50 鍒嗛挓锛沷ld-only 4/4 绫诲埆浼樹簬 near-only锛欼nkscape 2.4354 vs 2.6469銆丼cribus 0.2077/1.0/1.0 vs 0.5679銆丅lender 0.0006 vs 0.0113銆丟IMP 0.3116/0.9427/0.9014 vs 0.6069锛涗袱鑰呭潎閫婁簬 expanded锛? 閲囬泦锛?|
+| 2026-12-22 | v1.63 | **瀵嗛泦鍋忕Щ鎵╁睍**锛歁446 鍥涚被鍒?expanded vs dense **446-ok**锛? 娆¤缁?GPU 797.03s=13.28 鍒嗛挓锛沝ense 4/4 浼樹簬 expanded锛欼nkscape 2.0927 vs 2.4713銆丼cribus 0.1150 vs 0.1158銆丅lender 0.0005 vs 0.0016銆丟IMP 0.1911/0.9363/0.9014 vs 0.2841/0.879/0.8028锛沝ense 璁粌绾?2脳 鏃堕棿锛? 閲囬泦锛?|
+| 2026-12-22 | v1.64 | **dense+wd01 缁勫悎**锛歁447 鍥涚被鍒?dense+AdamW wd 0.1 vs dense+Adam **447-ok**锛? 娆¤缁?GPU 1059.95s=17.67 鍒嗛挓锛沝ense+wd01 GIMP 0.1254/1.0/1.0/no_op 1.0/1.0 瀹岀編銆丼cribus 0.1110/1.0/1.0銆両nkscape 2.0318銆丅lender 0.0003/1.0/1.0锛涗袱鏀剁泭鍙彔鍔狅紱0 閲囬泦锛?|
+| 2026-12-22 | v1.65 | **dense+wd01 澶?seed**锛歁448 鍥涚被鍒?dense+AdamW wd 0.1 澶?seed **448-ok**锛坰eed1/2 8 娆¤缁?GPU 1060.05s=17.67 鍒嗛挓锛汭nkscape 2.328卤0.409銆丼cribus 0.142卤0.031 exact/near 1.0銆丅lender 0.0005卤0.0002銆丟IMP 0.201卤0.057 exact 0.955卤0.032 near 0.934卤0.047锛涚患鍚堟渶浣抽厤鏂癸紱0 閲囬泦锛?|
+| 2026-12-22 | v1.66 | **dense+wd01 lr 娑堣瀺**锛歁449 鍥涚被鍒?lr 1e-3 vs 3e-4 **449-ok**锛? 娆¤缁?GPU 1059.48s=17.66 鍒嗛挓锛?e-4 鏈€浼?Inkscape 1.9956 鏈€浣庛€丼cribus 0.1098/1.0/1.0锛?e-3 鏈€浼?GIMP 0.1172/1.0/1.0 瀹岀編锛汢lender 鍧?exact/near 1.0锛? 閲囬泦锛?|
+| 2026-12-22 | v1.67 | **鏈€浣抽厤鏂瑰 seed**锛歁450 鍥涚被鍒瘡绫诲埆鏈€浣?dense+wd0.1+lr 澶?seed **450-ok**锛坰eed1/2 8 娆¤缁?GPU 1060.23s=17.67 鍒嗛挓锛汫IMP lr1e-3 0.1163卤0.0363 exact 0.981 near 0.967 鏈€浣筹紱Scribus 0.156卤0.033 鍏?1.0锛汢lender 0.0007卤0.0002 鍏?1.0锛汭nkscape 2.689卤0.565 楂樻柟宸紱0 閲囬泦锛?|
+| 2026-12-22 | v1.68 | **鏈€浣抽厤鏂?batch 娑堣瀺**锛歁451 鍥涚被鍒?batch 64 vs 32 **451-ok**锛? 娆¤缁?GPU 1013.01s=16.88 鍒嗛挓锛沚atch 32 鏈€浼?Inkscape 1.9165 鏈€浣?Blender 0.0004锛沚atch 64 鏇村揩涓?Scribus 0.0931 鏈€浣庛€丟IMP exact/near 1.0锛? 閲囬泦锛?|
+| 2026-12-22 | v1.69 | **鏈€浣抽厤鏂硅疆鏁版秷铻?*锛歁452 鍥涚被鍒?200 vs 800 epochs锛?00 鍩虹嚎锛?*452-ok**锛? 娆¤缁?GPU 1326.06s=22.10 鍒嗛挓锛汼cribus 200 鏈€浣?0.0982銆丅lender 200 宸?1.0銆両nkscape 400 鏈€浣?1.9165銆丟IMP 400 鏈€浣?0.1260锛?00 鏃犵ǔ瀹氭敹鐩婏紱0 閲囬泦锛?|
+| 2026-12-22 | v1.70 | **璁粌鍐插埡鏀跺彛**锛歁453 M437鈥揗452 鍙姹囨€讳笌楠岃瘉 **453-ok**锛?6 瀹為獙 脳 8 璁粌 = 128 娆¤缁冿紱妫€鏌ョ偣 128/128 娓呯偣涓€鑷?+ 4 鎺ㄨ崘妫€鏌ョ偣瀛樺湪锛涙瘡绫诲埆鎺ㄨ崘閰嶆柟/妫€鏌ョ偣锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-22 | v1.71 | **GIMP 鏈€浣虫鏌ョ偣 live**锛歁454 GIMP dense+wd01+lr1e-3 seed2 妫€鏌ョ偣 live 10 浠诲姟 **454-ok**锛?0/10 strong銆?7 姝ャ€? 璇樊銆乺estored_ok銆丵GIS 瑙勮寖鎭㈠锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-22 | v1.72 | **Scribus 鏈€浣虫鏌ョ偣 live**锛歁455 Scribus dense+wd01 bs64 妫€鏌ョ偣 live 10 浠诲姟 **455-ok**锛?0/10 strong銆?4 姝ャ€? 璇樊銆乺estored_ok銆丵GIS 瑙勮寖鎭㈠锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-22 | v1.73 | **Blender 鏈€浣虫鏌ョ偣 live锛坒ail 鎸夐娉ㄥ唽锛?*锛歁456 9/10 鎴愬姛銆佺瓥鐣?9/9 閫変腑浠诲姟 0 璇樊 11 姝ワ紱task2 閫夊尯浜や簰澶辫触 selection 9/10鈫抮estored_ok=false锛決GIS 鎭㈠/鏃犳畫鐣欓€氳繃锛涗笅涓€姝?M457 淇鐐瑰嚮閲嶈瘯 |
+| 2026-12-22 | v1.74 | **Blender 鏈€浣虫鏌ョ偣 live 閲嶈瘯**锛歁457 閫夊尯淇鍚?**457-ok**锛?0/10 strong銆?2 姝ャ€? 璇樊銆乺estored_ok銆丵GIS 瑙勮寖鎭㈠锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-22 | v1.75 | **Inkscape 鏈€浣虫鏌ョ偣 live**锛歁458 鍥涚被鍒?best 妫€鏌ョ偣 live 鍏ㄩ儴瀹屾垚锛圛nkscape 10/10 strong銆?8 姝ャ€?鈥?.0 璇樊銆乺estored_ok锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-22 | v1.76 | **鐙珛鎶橀獙璇侊紙绾犲亸锛?*锛歁459 鎶? task%5==2 閲嶈 **459-ok**锛? 娆¤缁?GPU 527.81s=8.80 鍒嗛挓锛汢lender 0.0005 绋冲畾锛汭nkscape 鎶? 0.5337 浼樹簬鎶? 1.9165锛汼cribus 0.3043銆丟IMP 0.2409 鍔ｄ簬鎶? 鈫?鎶? 鍋忎箰瑙傦紝鎶ュ憡鏀圭敤鎶橀棿鑼冨洿锛? 閲囬泦锛?|
+| 2026-12-22 | v1.77 | **鏈€缁堟鏌ョ偣鎴愭湰澶嶆祴**锛歁460 4 绫诲埆锛堝惈 GIMP锛塆PU batch1 0.379鈥?.485ms / CPU 0.842鈥?.102ms锛泇s 8B slow-arm 39,334鈥?0,314脳 GPU銆?7,328鈥?2,684脳 CPU锛涘弬鏁版瘮 1/62,988锛涙ā鍨嬪墠鍚?only锛沵easurement-ok |
+| 2026-12-22 | v1.78 | **绾犲亸鍚庢渶缁堢患鍚?*锛歁461 鎶ュ憡 搂6.2锛圡437鈥揗460锛?16 娆¤缁?187.9 GPU 鍒嗛挓锛涙姌闂磋寖鍥达紱best 妫€鏌ョ偣 live 40/40 strong 61 姝ワ紱鏈€缁堟垚鏈?GPU 0.38鈥?.49ms / CPU 0.84鈥?.10ms锛涙槑纭?127,009 鍙傛暟闈?10鈦搞€佸崟涓€浠诲姟妯℃澘銆佸墠鍚?only銆佹姌0 閫夋嫨鍋忓樊锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-22 | v1.79 | **涓昏〃鍙ｅ緞绾犲亸**锛歁462 M5-16 鍚堝苟 v1 120/120 + best 40/40 + 鎶橀棿鑼冨洿 + M460 鎴愭湰锛涜竟鐣?10鈦糕啋127,009(~10鈦? 鎺緸淇锛沜hangelog v2.07锛涘彧璇绘枃妗ｏ紱0 璁粌/0 閲囬泦 |
+| 2026-12-22 | v1.80 | **绗簩浠诲姟绫诲瀷鎺㈤拡**锛歁463 Blender 绔栫洿 z 杞寸Щ鍔ㄦā鏉?**463-probe-ok**锛圙 Z 2 鈫?location.z 0鈫?.0 鈫?G Z 鈭? 鈫?0.0锛寈 涓嶅彉銆佹棤娈嬬暀銆丵GIS 鎭㈠锛涘閽?28s锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-22 | v1.81 | **绗簩浠诲姟妯℃澘鏁版嵁闆?*锛歁464 Blender z 杞存暟鎹泦 v1 **collected-ok**锛?0/30 浠诲姟銆?1 姝?31 鍞竴 392脳248 PNG銆乨z 鍏ㄧ簿纭€佹棤娈嬬暀銆丵GIS canonical锛? 娆￠噰闆?0 璁粌锛屽閽?949s锛?|
+| 2026-12-22 | v1.82 | **绗簩浠诲姟妯℃澘绛栫暐**锛歁465 Blender z 杞寸瓥鐣?v1 **465-ok**锛?27,009 鍙傛暟锛涜缁冨 307/鐣欏嚭 64锛泋 MAE 0.0004銆乨ose exact 1.0銆乭it1 1.0銆乶ear 1.0銆乶o_op 1.0/1.0锛汫PU 40.1s=0.7 鍒嗛挓锛? 閲囬泦锛?|
+| 2026-12-22 | v1.83 | **绗簩浠诲姟妯℃澘 live**锛歁466 Blender z 杞寸瓥鐣?v1 live 10 浠诲姟 **466-ok**锛?0/10 strong銆?1 姝ャ€? 璇樊銆乺estored_ok銆丵GIS 鎭㈠锛沺robe鈫抍ollect鈫抰rain鈫抣ive 闂幆锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-22 | v1.84 | **澶氭ā鏉胯仈鍚堝崟绛栫暐**锛歁467 Blender x+z 鑱斿悎鍗曠瓥鐣?**467-ok**锛?27,009 鍙傛暟锛?76 璁粌瀵癸紱x 鐣欏嚭 0.0018銆亃 鐣欏嚭 0.0061锛宔xact/hit1/near/no_op 鍏?1.0锛汫PU 88.1s=1.47 鍒嗛挓锛? 閲囬泦锛?|
+| 2026-12-22 | v1.85 | **鑱斿悎绛栫暐 live 20/20**锛歁468 鍚屼竴 127,009 鍙傛暟 x+z 鑱斿悎绛栫暐 live **468-ok**锛坸 10/10 12 姝?+ z 10/10 10 姝ワ紝0 璇樊锛宺estored_ok銆丵GIS 鎭㈠锛涘閽?653.7s锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-22 | v1.86 | **澶氭ā鏉挎敹鍙?*锛歁469 鎶ュ憡 搂6.2.6锛圡463鈥揗468锛歾 绗簩浠诲姟妯℃澘 probe/collect/train/live 10/10 + x+z 鑱斿悎鍗曠瓥鐣ョ绾?exact/near 1.0銆乴ive 20/20 strong锛涜竟鐣岋細鍚屽簲鐢?Blender銆佷袱妯℃澘銆佸皬鏍锋湰锛涘彧璇绘枃妗ｏ紱0 璁粌/0 閲囬泦锛?|
+| 2026-12-22 | v1.87 | **鍋ュ悍妫€鏌?*锛歁470 鍙妫€鏌?partial锛圦GIS canonical ok銆佹棤娈嬬暀搴旂敤杩涚▼銆侀绠椾竴鑷淬€佽瘉鎹?47/47锛涗粎 unpushed=1 push 闂存瓏澶辫触锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-22 | v1.88 | **绗笁浠诲姟绫诲瀷鎺㈤拡**锛歁471 Blender 鏃嬭浆锛堥潪骞崇Щ鍙樻崲锛?*471-probe-ok**锛圧 Z 30掳 鈫?rotation_euler.z 0鈫?.5236 鈫?R Z 鈭?0掳 鈫?0.0锛涙棤娈嬬暀銆丵GIS 鎭㈠锛涘閽?28.5s锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-22 | v1.89 | **绗笁浠诲姟绫诲瀷鏁版嵁闆?*锛歁472 Blender 鏃嬭浆鏁版嵁闆?v1 **collected-ok**锛坅ttempt2 淇鍒濆瑙掑害锛?0/30 浠诲姟銆?0 姝?30 鍞竴 PNG銆乨eg 鍏ㄧ簿纭€丵GIS canonical锛? 娆￠噰闆?0 璁粌锛屽閽?955.8s锛?|
+| 2026-12-22 | v1.90 | **鏃嬭浆绛栫暐 v1锛堥儴鍒?learnable锛?*锛歁473 473-ok锛堣缁冨畬鎴愶紱127,009 鍙傛暟锛?45/80 瀵癸紱x MAE 15.64掳銆乪xact 0.5125銆乭it卤1 0.8375銆乶ear 0.6333銆乶o_op 0.5/0.5锛汫PU 44.9s锛涚枒鍥犵珛鏂逛綋 90掳 瀵圭О涓嶅彲瑙傛祴锛? 閲囬泦锛?|
+| 2026-12-22 | v1.91 | **鏃嬭浆绛栫暐 live锛坧artial锛?*锛歁474 鏃嬭浆绛栫暐 v1 live 10 浠诲姟 474-ok锛坅ctual partial 7/10锛屽崐閿?涓ユ牸 7/10銆?8 姝ャ€乺estored_ok銆丵GIS 鎭㈠锛涘け璐?1 闆跺姩浣?1 8 姝ユ湭鏀舵暃/1 閿欏悜 15掳锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v1.92 | **绗笁浠诲姟绫诲瀷鏀跺彛**锛歁475 鎶ュ憡 搂6.2.7锛圡471鈥揗474 鏃嬭浆锛歱robe/collect/train 閮ㄥ垎鍙/live 7/10 partial锛涜竟鐣岋細绔嬫柟浣?90掳 瀵圭О涓嶅彲瑙傛祴鍋囪銆佸皬鏁版嵁銆?5掳 缃戞牸锛涘钩绉绘ā鏉垮畬鍏ㄥ彲瀛?vs 鏃嬭浆閮ㄥ垎锛涘彧璇绘枃妗ｏ紱0 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v1.93 | **鍋ュ悍妫€鏌?*锛歁476 鍙鍋ュ悍妫€鏌?**health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀搴旂敤杩涚▼銆乽npushed 0銆佹柊鏃ラ绠椾竴鑷淬€佽瘉鎹?64/64锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v1.94 | **鏃嬭浆瀵圭О鎬х牬缂烘帰閽?*锛歁477 **477-probe-ok**锛圥robeCube + 鍙岃摑瀛愭爣璁帮紱+30掳 rot 0.5236 涓?A/B 涓栫晫鍧愭爣绗﹀悎 cos/sin鈫掑洖鍘燂紱attempt1 鐐瑰嚮閫変腑瀛愭爣璁?partial鈫抋ttempt2 淇锛涘閽?24.7s锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v1.95 | **鏃嬭浆 v2 闈炲绉版暟鎹泦**锛歁478 collected-ok锛?0/30 浠诲姟銆?0 姝?30 鍞竴 PNG銆乨eg 鍏ㄧ簿纭€乭ide_select 鏍囪涓€娆￠€変腑銆丵GIS 鎭㈠锛? 娆￠噰闆?0 璁粌锛屽閽?958.9s锛?|
+| 2026-12-23 | v1.96 | **鏃嬭浆 v2 闈炲绉扮瓥鐣?*锛歁479 479-ok锛?27,009 鍙傛暟锛?64/82 瀵癸紱璁粌 loss 0.00003 鏀舵暃锛泋 MAE 11.40掳銆乪xact 0.6951銆乭it卤1 0.8659銆乶ear 0.6667銆乶o_op 0.667/0.667锛屽叏闈紭浜?M473锛汫PU 47.55s=0.8 鍒嗛挓锛? 閲囬泦锛?|
+| 2026-12-23 | v1.97 | **鏃嬭浆 v2 闈炲绉?live strong**锛歁480 480-ok锛?/10 strong锛屽崐閿?涓ユ牸 9/10銆?1 姝ャ€? 璇樊銆乺estored_ok銆丵GIS 鎭㈠锛涜緝 M474 鍘熺珛鏂逛綋 7/10 partial 鏀瑰杽锛涘け璐?task10 8 姝?err 150掳锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v1.98 | **鏃嬭浆 v2 鏀跺彛**锛歁481 鎶ュ憡 搂6.2.8锛圡477鈥揗480 闈炲绉扮牬缂猴細loss 鏀舵暃 0.00003銆亁 MAE 11.40掳銆乪xact 0.6951銆乴ive 9/10 strong vs 鍘熺珛鏂逛綋 7/10 partial锛涜竟鐣岋細1/10 澶辫触銆佸皬鏁版嵁/15掳 缃戞牸銆丅lender 鍐咃紱鍙鏂囨。锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v1.99 | **鏃嬭浆 v2 5掳 缃戞牸鏁版嵁闆?*锛歁482 collected-ok锛?5/45 浠诲姟銆?5 姝?45 鍞竴 PNG銆乨eg 鍏ㄧ簿纭€乭ide_select 涓€娆￠€変腑銆丵GIS 鎭㈠锛? 娆￠噰闆?0 璁粌锛屽閽?1382.6s锛?|
+| 2026-12-23 | v2.00 | **鏃嬭浆 5掳 缃戞牸绛栫暐锛堟湭鏀瑰杽锛?*锛歁483 483-ok锛?27,009 鍙傛暟锛?06/134 瀵癸紱x MAE 15.75掳銆乪xact 0.6866銆乶ear 0.6667銆乶o_op 0.857/0.667锛涘鐓?M479 11.40掳/0.6951/0.6667 鏈敼鍠勶紱GPU 78.5s锛? 閲囬泦锛?|
+| 2026-12-23 | v2.01 | **5掳 缃戞牸闆剁粨鏋滄敹鍙?*锛歁484 鎶ュ憡 搂6.2.8.1锛圡482 45/45 鏁版嵁闆?+ M483 5掳 绛栫暐鏈敼鍠勶細x MAE 15.75掳 vs M479 11.40掳銆乪xact 0.6866 vs 0.6951銆乶ear 鎸佸钩鈫掑皬鏁版嵁/缃戞牸鍋囪鏈瘉瀹烇紝鍓╀綑宸窛鍙兘瑙嗚娉涘寲/瀹归噺/閰嶆柟锛涘彧璇绘枃妗ｏ紱0 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.02 | **鏈€缁堝仴搴锋鏌?*锛歁485 鍙妫€鏌?**health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀搴旂敤杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?89/89锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.03 | **涓诲懡棰樼己鍙ｅ垎鏋?*锛歁486 486-ok锛堝凡杈炬垚 120/120+40/40+20/20+9/10 live銆佸墠鍚戞垚鏈?4鈥? 涓嚸椼€佸弬鏁?127,009=1/62,988锛涚己鍙ｏ細缂哄悓浠诲姟 10鹿鈦?澶фā鍨嬪熀绾裤€佺鍒扮鎴愭湰鏈祴銆佷换鍔℃ā鏉垮崟涓€銆亊10鈦?闈?10鈦?鍙ｅ緞锛涘彧璇伙紱0 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.04 | **澶?VLM 鍩虹嚎鍙鎬?*锛歁487 **487-feasibility-ok**锛圦wen3-VL-8B-Instruct 4-bit 鏉冮噸 17.55GB 鏈湴缂撳瓨銆丷TX 3060 绌洪棽 11.79GB銆乼ransformers 4.51.3/bitsandbytes 0.50.2/accelerate 1.15.0 鍙敤锛沠easible锛涘彧璇讳笉鍔犺浇锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.05 | **鍚屼换鍔?VLM 闆舵牱鏈熀绾?*锛歁488 **488-measurement-ok**锛圦wen3-VL-8B-Instruct 4-bit锛?6 瀵?M5-V 鐣欏嚭瀵癸紱dose exact 1/16=0.0625銆乭it卤1 2/16=0.125銆丮AE 13.0 閿紱瀵圭収 127k 绛栫暐宸窛宸ㄥぇ锛涢浂鏍锋湰鏃犳爣瀹氳竟鐣岋紱37.2s锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.06 | **VLM 鍩虹嚎鏀跺彛**锛歁489 鎶ュ憡 搂6.2.9 + M486 鏇存柊锛圡488 闆舵牱鏈?Qwen3-VL-8B 16 瀵?exact 0.0625/hit1 0.125/MAE 13.0 閿紱P0 绗竴姝ュ畬鎴愶紝鍓╀綑 10鹿鈦?绾?鏍囧畾 few-shot锛涘彧璇绘枃妗ｏ紱0 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.07 | **VLM few-shot 鏈敼鍠?*锛歁490 **490-measurement-ok**锛圦wen3-VL-8B 姣忕被 2 worked examples锛屽悓 16 瀵癸紱exact 0.0625銆乭it卤1 0.125銆丮AE 14.56 閿?vs 闆舵牱鏈?13.0锛涘樊璺濋潪绠€鍗曠己绀轰緥锛?3.2s锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.08 | **VLM few-shot 闆剁粨鏋滄敹鍙?*锛歁491 鎶ュ憡 搂6.2.9 杩藉姞 M490锛堝悓 16 瀵规瘡绫?2 渚?exact 0.0625/hit1 0.125/MAE 14.56 閿?vs 闆舵牱鏈?13.0 鏈敼鍠勶級+ M486 鏇存柊锛涘彧璇绘枃妗ｏ紱0 璁粌/0 閲囬泦 |
+| 2026-12-23 | v2.09 | **绔埌绔垚鏈媶瑙?*锛歁492 **492-measurement-ok**锛坆est 妫€鏌ョ偣姣忎换鍔?12.92鈥?1.85s锛涘墠鍚戜粎 0.0017鈥?.0051%锛泇s 8B 12.5s/task 1.03鈥?.35脳鈫掔鍒扮闈?1/100锛涘彧璇诲垎鏋愶紱0 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.10 | **绔埌绔垚鏈敹鍙?*锛歁493 鎶ュ憡 搂6.2.10锛圡492 best 姣忎换鍔?12.92鈥?1.85s銆佸墠鍚?0.0017鈥?.0051%銆乿s 8B 1.03鈥?.35脳鈫掔鍒扮闈?1/100锛涘墠鍚?39k鈥?0k脳 浠呮ā鍨嬪墠鍚戯級+ M486 P1 瀹屾垚锛涘彧璇绘枃妗ｏ紱0 璁粌/0 閲囬泦 |
+| 2026-12-23 | v2.11 | **鏈€缁堝仴搴锋鏌?*锛歁494 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀搴旂敤杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?113/113锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.12 | **璇氬疄鍙ｅ緞鎽樿**锛歁495 鎶ュ憡 搂1 椤堕儴鎽樿鍧楋紙127,009鈮?0鈦?闈?10鈦革紱绔埌绔潪 1/100 浠呭墠鍚?39k鈥?0k脳锛沄LM 闆?few-shot 1/16 exact 涓旀棤鏍囧畾/8B 闈?10鹿鈦帮紱鎶橀棿鑼冨洿涓庤竟鐣岋紱鍙鏂囨。锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.13 | **P3 鍚庡仴搴锋鏌?*锛歁496 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀搴旂敤杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?118/118锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.14 | **P2 閫夐」璇勫**锛歁497 鍙 **497-ok**锛圓 鎵?live 鏍锋湰 40鈫?20 鎺ㄨ崘 / B 鏂颁换鍔＄被鍨嬪閫?/ C 璺ㄧ被闆舵牱鏈綆浼樺厛 / D 鏄惧紡鏍囧畾 VLM 鍩虹嚎娆￠€?/ E 璁烘枃鏀跺熬锛? 璁粌/0 閲囬泦/0 鎺ㄧ悊锛?|
+| 2026-12-23 | v2.15 | **best live 鎵╂牱**锛歁498 **498-live-expansion-ok**锛堝洓绫诲悇 20 鏂颁换鍔?78/80锛歋cribus 18/20 鍚?2 鍙宠竟鐣屽け璐ャ€両nkscape/Blender/GIMP 20/20锛涙€?36.8 鍒嗛挓锛涘悎骞?best live 118/120锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.16 | **live 鎵╂牱鏀跺彛**锛歁499 鎶ュ憡 搂6.2.11锛圡498 鍥涚被鍚?20 鏂颁换鍔?78/80銆丼cribus 18/20銆佸悎骞?best live 118/120銆?6.8 鍒嗛挓銆? 璁粌/0 閲囬泦锛? 搂1 鎽樿/M5-16 琛?M486 P2 鏇存柊锛涘彧璇绘枃妗?|
+| 2026-12-23 | v2.17 | **VLM 鏄惧紡鏍囧畾鏈В鍐?*锛歁500 **500-measurement-ok**锛圦wen3-VL-8B 4-bit 鍚?16 瀵?+ 姣忕被绾挎€ф爣瀹氬叕寮忥細exact 1/16=0.0625銆乭it卤1 3/16=0.1875銆丮AE 12.375 vs 闆舵牱鏈?13.0/few-shot 14.56锛涘樊璺濋潪缂虹ず渚?鏍囧畾锛?0.8s锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.18 | **VLM 鏄惧紡鏍囧畾鏀跺彛**锛歁501 鎶ュ憡 搂6.2.9 杩藉姞 M500锛堝悓 16 瀵?exact 0.0625/hit卤1 0.1875/MAE 12.375 vs 闆舵牱鏈?13.0/few-shot 14.56锛涘樊璺濋潪缂虹ず渚?鏍囧畾锛汸0 鏈湴 8B 瀛愮嚎鏀跺彛锛? 搂1/M486 鏇存柊锛涘彧璇绘枃妗ｏ紱0 璁粌/0 閲囬泦 |
+| 2026-12-23 | v2.19 | **Scribus 澶辫触璇婃柇**锛歁502 鍙 **502-diagnosis-ok**锛堝垎甯冨唴 46 姝?exact 1.0/x_MAE 0.039銆佽繎鍙斥墺190 6/6銆乸ast-target 20/20 绗﹀彿姝ｇ‘锛涘悎鎴愭帰閽?184 鏉″叏瀵癸紱M498 2 澶辫触鏇村儚 x>203 鍩熷澶栨帹鑰岄潪鍒嗗竷鍐呭彸杈圭晫鍋忓樊锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.20 | **Scribus 璇婃柇鏀跺彛**锛歁503 鎶ュ憡 搂6.2.12锛圡502 鍒嗗竷鍐?46 姝?exact 1.0/杩戝彸 6/6/past-target 20/20 姝ｇ‘锛汳498 2 澶辫触鏇村儚 x>203 鍩熷澶栨帹锛? 搂1/M5-16/M486 P2 鏇存柊锛涘彧璇绘枃妗ｏ紱0 璁粌/0 閲囬泦 |
+| 2026-12-23 | v2.21 | **Scribus 璇婃柇鍚庡仴搴锋鏌?*锛歁504 鍙 **health-ok**锛堥娆″彂鐜?QGIS canonical 婕傜Щ scale 26438.9/绐?extent鈫抌ridge maximize+set_extent 鎭㈠ canonical 鍚庡妫€ ok锛涙棤娈嬬暀搴旂敤杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?141/141锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.22 | **Scribus 鍙充晶閲囬泦**锛歁505 **505-collect-ok**锛坰eed55 15/15 鏈夋晥鏂颁换鍔?start 190鈥?32銆?2 姝?22 鍞竴 PNG銆亁 178鈥?30 鍚?15 姝?>203銆乨x_bad 0銆佹棤娈嬬暀銆丵GIS canonical ok锛?89.3s锛? 璁粌/1 閲囬泦锛?|
+| 2026-12-23 | v2.23 | **Scribus 鍙充晶淇璁粌**锛歁506 **506-train-ok**锛堢粍鍚堟暟鎹?1714 瀵硅缁?127k 绛栫暐 280.87s锛涙棫妯″瀷鍙充晶 x>203 x_MAE 6.60/exact 0.267鈫掓柊妯″瀷鍙充晶 22/22 exact 1.0/x_MAE 0.021銆佸師鐣欏嚭 157 瀵?exact 1.0/x_MAE 0.111锛? 閲囬泦锛?|
+| 2026-12-23 | v2.24 | **Scribus 淇 live 澶嶆祴**锛歁507 **507-live-ok**锛堝悓 M498 seed31 20 浠诲姟 20/20 strong銆?0 姝ャ€?54.5s锛泃ask13/18 0 璇樊淇锛涘悎骞?best-checkpoint live **120/120**锛決GIS canonical ok/鏃犳畫鐣欙紱0 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.25 | **Scribus 淇闂幆鏀跺彛**锛歁508 鎶ュ憡 搂6.2.13锛圡502 璇婃柇鈫扢505 閲囬泦 15 浠诲姟鈫扢506 缁勫悎璁粌 280.87s 鏃у彸 x>203 exact 0.267鈫掓柊 exact 1.0鈫扢507 鍚?20 浠诲姟 live 20/20 30 姝?254.5s锛涘悎骞?best live 120/120 鍥涚被鍚?30/30锛? 搂1/M5-16/M486 P2 鏇存柊锛涘彧璇绘枃妗ｏ紱0 璁粌/0 閲囬泦 |
+| 2026-12-23 | v2.26 | **淇闂幆鍚庡仴搴锋鏌?*锛歁509 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀搴旂敤杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?155/155锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.27 | **鏈€缁堢己鍙ｅ璐?*锛歁510 **510-ok**锛圡486 搂6 琛細P0 鏈湴 8B 瀹屾垚/娈嬩綑 10鹿鈦帮紱P1 绔埌绔潪 1/100锛汸2 best live 120/120 鍚?Scribus 淇锛汸3 鎽樿瀹屾垚锛涘彧璇绘枃妗ｏ紱0 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.28 | **鍏ュ彛鏂囨。鎸囬拡鍚屾**锛歁511 **511-ok**锛圧EADME 缁煎悎鎶ュ憡娈?+ READER_MAP 搂8 椤堕儴鍔犲叆 M5 鏈€鏂版寚閽堬細127,009 鍙傛暟銆乥est live 120/120銆佺鍒扮闈?1/100銆乂LM 1/16 exact銆丼cribus 淇闂幆锛涘彧璇?鏈€灏忕紪杈戯紱0 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.29 | **鎸囬拡鍚屾鍚庡仴搴锋鏌?*锛歁512 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀搴旂敤杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?162/162锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.30 | **鍙澶嶇幇娓呭崟**锛歁513 **513-ok**锛?1/41 璺緞瀛樺湪鏍搁獙锛? 妫€鏌ョ偣銆? manifest銆?1 鑴氭湰銆?4 缁撴灉 JSON銆佹姤鍛?缂哄彛/GOAL 绱㈠紩 + 鍛戒护鏍蜂緥锛涘彧璇伙紱0 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.31 | **澶嶇幇娓呭崟鍚庡仴搴锋鏌?*锛歁514 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀搴旂敤杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?167/167锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.32 | **鏁板瓧浜ゅ弶瀹¤**锛歁515 **515-audit-ok**锛堟姤鍛婃牳蹇冩柇瑷€ 鈫?缁撴灉 JSON/checkpoint 鍏冩暟鎹?54/54 涓€鑷达紱live 10/10銆丮498 78/80銆丮507 20/20 30 姝ャ€乂LM 0.0625銆佹垚鏈?0.3794鈥?.4853ms/12.92鈥?1.85s銆丮506 瀵圭収銆?27,009 鍙傛暟锛涘彧璇伙紱0 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.33 | **瀹¤鍚庡仴搴锋鏌?*锛歁516 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀搴旂敤杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?173/173锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.34 | **璺ㄧ被闆舵牱鏈帰閽?*锛歁517 **517-probe-ok**锛?2 璺ㄧ被瀵?mean dose exact 0.1958銆乭it卤1 0.1958銆丮AE 11.804銆佹棤浠讳綍瀵?鈮?.5锛涘悓绫?sanity 4 瀵?mean exact 0.9062/MAE 0.156锛?6/16 瀵瑰畬鎴愶紱鍙绂荤嚎锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.35 | **璺ㄧ被闆舵牱鏈敹鍙?*锛歁518 鎶ュ憡 搂6.2.14锛圡517 12 璺ㄧ被瀵?mean exact 0.1958/MAE 11.804銆? 瀵?鈮?.5锛涘悓绫?sanity 0.9062/0.156锛? 搂1/M5-16/M486 搂6 鏇存柊锛涘彧璇绘枃妗ｏ紱0 璁粌/0 閲囬泦 |
+| 2026-12-23 | v2.36 | **璺ㄧ被鏀跺彛鍚庡仴搴锋鏌?*锛歁519 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀搴旂敤杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?181/181锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-23 | v2.37 | **缁存姢鍋ュ悍妫€鏌ワ紙璺ㄦ棩鎰熺煡锛?*锛歁520 鍙 **health-ok**锛堣法鏃ユ湭瑙﹀彂棰勭畻閲嶇疆锛決GIS canonical ok銆佹棤娈嬬暀杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?184/184锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-24 | v2.38 | **鏈€缁堝璐﹀埛鏂?+ 鐘舵€佸揩鐓?*锛歁521 **521-ok**锛圡486 搂7 蹇収 M520 health-ok/184/184銆乥est live 120/120銆丳0鈥揚3/杈圭晫锛浡? P2 鍚?M517 璺ㄧ被閲忓寲锛涙姤鍛?搂1 鍩哄噯 M454鈥揗520锛涢绠楄法鏃ラ噸缃?2026-12-24锛涘彧璇伙紱0 璁粌/0 閲囬泦锛?|
+| 2026-12-24 | v2.39 | **鏂颁竴澶╁仴搴锋鏌?*锛歁522 鍙 **health-ok**锛堥绠?date 2026-12-24/璁℃暟 0 涓€鑷达紱QGIS canonical ok銆佹棤娈嬬暀杩涚▼銆乽npushed 0銆佽瘉鎹?189/189锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-24 | v2.40 | **渚嬭鍋ュ悍妫€鏌?*锛歁523 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?192/192锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-24 | v2.41 | **渚嬭鍋ュ悍妫€鏌?*锛歁524 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?195/195锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-24 | v2.42 | **渚嬭鍋ュ悍妫€鏌?*锛歁525 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?198/198锛? 璁粌/0 閲囬泦锛涗笂杞緟鎺ㄥ凡琛ユ帹鎴愬姛锛?|
+| 2026-12-24 | v2.43 | **渚嬭鍋ュ悍妫€鏌?*锛歁526 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?201/201锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-24 | v2.44 | **渚嬭鍋ュ悍妫€鏌?*锛歁527 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?204/204锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-24 | v2.45 | **渚嬭鍋ュ悍妫€鏌?*锛歁528 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?207/207锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-24 | v2.46 | **渚嬭鍋ュ悍妫€鏌?*锛歁529 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?209/209锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-24 | v2.47 | **渚嬭鍋ュ悍妫€鏌?*锛歁530 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?211/211锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-24 | v2.48 | **渚嬭鍋ュ悍妫€鏌?*锛歁531 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?213/213锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-24 | v2.49 | **渚嬭鍋ュ悍妫€鏌?*锛歁532 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?215/215锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-24 | v2.50 | **渚嬭鍋ュ悍妫€鏌?*锛歁533 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?217/217锛? 璁粌/0 閲囬泦锛涗笂杞緟鎺ㄥ凡琛ユ帹鎴愬姛锛?|
+| 2026-12-24 | v2.51 | **渚嬭鍋ュ悍妫€鏌?*锛歁534 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?219/219锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-24 | v2.52 | **渚嬭鍋ュ悍妫€鏌?*锛歁535 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?221/221锛? 璁粌/0 閲囬泦锛涗笂杞緟鎺ㄥ凡琛ユ帹鎴愬姛锛?|
+| 2026-12-24 | v2.53 | **渚嬭鍋ュ悍妫€鏌?*锛歁536 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?223/223锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-24 | v2.54 | **渚嬭鍋ュ悍妫€鏌?*锛歁537 鍙 **health-ok**锛圦GIS canonical ok銆佹棤娈嬬暀杩涚▼銆乽npushed 0銆侀绠椾竴鑷淬€佽瘉鎹?225/225锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-24 | v2.55 | **渚嬭鍋ュ悍妫€鏌?partial (git_unpushed)**锛歁538 鍙妫€鏌ュ叾浣欏叏 ok锛圦GIS canonical ok銆佹棤娈嬬暀銆佽瘉鎹?227/227銆侀绠椾竴鑷达級锛屼絾 M537 寰呮帹 + github:443 杩炴帴澶辫触 8 娆?鈫?unpushed=1锛? 璁粌/0 閲囬泦锛涗笅杞噸璇?push |
+| 2026-12-24 | v2.56 | **push 閲嶈瘯浠嶅け璐?partial**锛歁539 push 5 娆″け璐ワ紙github:443 reset/timeout锛寀npushed=2锛夛紱鍙妫€鏌ュ叾浣欏叏 ok锛圦GIS canonical ok銆佹棤娈嬬暀銆侀绠椾竴鑷淬€佽瘉鎹?229/229锛夛紱0 璁粌/0 閲囬泦锛涗笅杞户缁噸璇?|
+| 2026-12-24 | v2.57 | **push 闃诲瑙ｉ櫎鍚庡仴搴锋鏌?*锛歁540 鍙 **health-ok**锛坲npushed 0锛岀粡绯荤粺浠ｇ悊鎺ㄩ€?M537鈥揗539锛決GIS canonical ok銆佹棤娈嬬暀杩涚▼銆侀绠椾竴鑷淬€佽瘉鎹?231/231锛? 璁粌/0 閲囬泦锛?|
+| 2026-12-24 | v2.58 | **鐩爣绾犲亸锛堜富绾垮垏鎹級**锛歁541 **541-ok**锛圡5-V 鍐荤粨涓?per-app 涓撶敤璇佹嵁锛涘師 H 鏈祴锛?27k 闈?10鈦封€?0鈦搞€佹棤 10鹿鈦?鍚屽崗璁鐓с€佽法绫婚浂鏍锋湰 0.1958锛涙柊涓婚棶棰?H' = 10鈦封€?0鈦搞€佺函鎴浘銆侀€氱敤鍙嶉銆乴eave-one-app-out銆佸悓鍗忚 8B/10鹿鈦?杈圭晫 + kill criteria锛涘彧璇诲彲琛屾€х洏鐐癸紱0 璁粌/0 閲囬泦/0 鎺ㄧ悊锛?|
+| 2026-12-24 | v2.59 | **H' Phase-0 璇婃柇**锛歁542 **542-ok**锛堥€氱敤楗卞拰鍓嶆櫙妫€娴嬪湪 191 甯? 妫€娴嬬巼 100%銆乧x vs x_before Spearman 0.9996鈥?.0锛涚浉閭诲彉鍖栧抚宸垎 MAD 0.294鈥?.384锛沴eave-one-app-out 鐣欏嚭 GIMP锛汸hase-1 棰勭畻/妯″瀷鍊欓€夛紱缂哄彛锛氭棤鏈彉鍖?undo/鐩爣妯℃澘甯э紱鍙 0 璁粌/0 閲囬泦/0 鎺ㄧ悊锛?|

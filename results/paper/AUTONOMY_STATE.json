@@ -1,18 +1,18 @@
 {
- "version": 780,
- "updated": "2026-12-24T09:47:00",
- "last_run": "2026-12-24T09:47:00",
+ "version": 781,
+ "updated": "2026-12-24T10:10:10",
+ "last_run": "2026-12-24T10:10:10",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M542-phase0-generic-feedback-readonly-diagnostic",
-  "what": "Write M542 prereg + read-only Phase-0 diagnostic protocol for H': audit existing 4-app data (392x248 PNGs + manifests) under screenshot-only input + generic feedback: design a unified visual target-template/pixel-diff success criterion (no per-app headless parser) and offline-check decidability/false-positive rate on existing frames; define leave-one-app-out split (e.g. hold out GIMP, train on other 3) and document app/unit differences; list Phase-1 minimal collection/training budget and 10^7-10^8 param model candidates; write results/computer_use/M542_RESULTS.md (and results/paper/M542_PREREG.md); 542-ok = diagnostic protocol + stats written and check_status_numbers passes; 0 train/0 collect/0 inference (only read images/JSON/statistics)",
-  "moves": "Main-claim correction: Phase-0 read-only design/verification of screenshot-only generic-feedback benchmark for H' (0 collection, 0 training)",
-  "expected_delta": "M542_RESULTS.md: generic screenshot-diff decision criterion stats (decidable rate/false positives on existing PNGs), leave-one-app-out split definition, Phase-1 budget/model-candidate table; check_status_numbers passes; verdict 542-ok; 0 train/0 collect",
-  "stop_rule": "read-only image/JSON/statistics analysis only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no Florence; <=15min",
-  "why": "After M541 goal correction, need a verified generic-feedback success criterion and leave-one-app-out split before spending collection/training budget on H'",
+  "id": "M543-phase1-benchmark-protocol-readonly",
+  "what": "Write M543 prereg + read-only Phase-1 benchmark/collection protocol design for H' (no collection/training): define unified task family with visual target template, shared action interface (screenshot-only input, generic OCR option), collection flow capturing pre-action + post-action + undo screenshots (no reliance on per-app headless oracle for feedback), generic success decision criterion (target template/object-position/pixel-diff thresholds) and miscalibration plan, leave-one-app-out split (hold out GIMP v1) + held-out version if available, 10^7-10^8 model plan (10-20M CNN or 22-32M ViT-S), same-protocol local Qwen3-VL-8B 4-bit baseline (explicit 10^10-unavailable boundary), budget/kill criteria; write results/computer_use/M543_RESULTS.md; 543-ok = protocol/budget/criteria written and check_status_numbers passes; 0 train/0 collect/0 inference",
+  "moves": "Main-claim correction: Phase-1 H' benchmark protocol and collection design (read-only; 0 collection, 0 training)",
+  "expected_delta": "M543_PREREG.md + M543_RESULTS.md: unified task spec/action/feedback/success criterion, collection capture plan & budget, holdout split, model and same-protocol baseline plan, kill criteria; check_status_numbers passes; verdict 543-ok; 0 train/0 collect/0 inference",
+  "stop_rule": "read-only design only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no Florence; <=15min",
+  "why": "M542 confirmed generic screenshot feedback is promising but existing data lacks post-action/unchanged/undo/target-template frames; Phase-1 protocol must specify those before spending collection/training budget",
   "cost": "<=15min read-only; today train 0/600, collect 0 cap null"
  },
  "attempts": [
@@ -3910,6 +3910,11 @@
    "date": "2026-12-24",
    "action": "M541 goal drift correction: freeze M5-V as per-app evidence; define H' arbitrary-interface benchmark spec + read-only feasibility inventory",
    "result": "541-ok: report 6.3 correction block + H' spec/kill criteria + feasibility inventory + state general_gui_benchmark; GOAL v2.58; check_status_numbers passes; 0 train/0 collect/0 inference"
+  },
+  {
+   "date": "2026-12-24",
+   "action": "M542 H' Phase-0 read-only generic screenshot-only feedback audit on existing 4-app PNG data",
+   "result": "542-ok: generic detector 100% frames, Spearman 0.9996-1.0; diff MAD medians 0.294-4.384; leave-one-app-out holdout GIMP; gaps recorded; 0 train/0 collect/0 inference"
   }
  ],
  "blockers": [
@@ -4732,7 +4737,8 @@
   "m539_push_retry_and_health_recheck_partial": "M539 push retry + health recheck PARTIAL (0 train/0 collect): git push retried 5 times all failed (Recv failure: Connection was reset / Failed to connect to github.com port 443); unpushed=2 (M537, M538 commits pending); QGIS canonical ok (scale 318059.1985124024, extent exact); leftovers []; state/budget ok (v776, date 2026-12-24, train 0/600, collect 0 cap null); evidence files 229/229; issues ['git_unpushed']; verdict partial. Output m539_health_check.json + M539_RESULTS.md; GOAL v2.56 report v2.84.",
   "push_resolved_via_system_proxy": "Manual retry succeeded using system HTTP proxy 127.0.0.1:7890 (git -c http.proxy=http://127.0.0.1:7890 push origin master); unpushed=0, commits M537-M539 pushed to origin/master (22af4af). Root cause: system proxy enabled (HKCU ProxyEnable=1 ProxyServer=127.0.0.1:7890) but git env proxy empty; direct github.com:443 blocked/timed out. Blocker cleared.",
   "m540_health_recheck_after_push_unblocked_health_ok": "M540 read-only health recheck after push blocker cleared health-OK (0 train/0 collect): git push resolved via system proxy http://127.0.0.1:7890; M537-M539 commits pushed, unpushed=0; QGIS canonical ok (scale 318059.1985124024, extent exact); leftovers []; state/budget ok (v778, date 2026-12-24, train 0/0.0min cap 600, collect 0 cap null); evidence files 231/231; issues []; verdict health-ok. Output m540_health_check.json + M540_RESULTS.md; GOAL v2.57 report v2.85. Note for future pushes: if direct github:443 fails, use git -c http.proxy=http://127.0.0.1:7890 push origin master.",
-  "m541_goal_drift_correction_541_ok": "M541 goal drift correction 541-OK (read-only design/inventory; 0 train/0 collect/0 inference): user noted three drifts (M0-M4 synthetic Tk; M5-QGIS/Notepad env candidates; M5-V per-app 127,009-param policies + per-app external verifiers + single template). Frozen M5-V as per-app engineering evidence only; original H not tested (~1e5 not 1e7-1e8; no 10^10 same-protocol baseline; M517 cross-category 0.1958). New H': 10^7-10^8 policy, screenshot-only (generic OCR only), generic feedback (rescreenshot diff/reversibility), cross-app mixed training, leave-one-app-out whole-app holdout + held-out version, same-protocol comparison vs local Qwen3-VL-8B 4-bit (8B; 10^10 unavailable -> explicit boundary), kill criteria defined. Report section 6.3 added, GOAL v2.58, goal_metrics.general_gui_benchmark added."
+  "m541_goal_drift_correction_541_ok": "M541 goal drift correction 541-OK (read-only design/inventory; 0 train/0 collect/0 inference): user noted three drifts (M0-M4 synthetic Tk; M5-QGIS/Notepad env candidates; M5-V per-app 127,009-param policies + per-app external verifiers + single template). Frozen M5-V as per-app engineering evidence only; original H not tested (~1e5 not 1e7-1e8; no 10^10 same-protocol baseline; M517 cross-category 0.1958). New H': 10^7-10^8 policy, screenshot-only (generic OCR only), generic feedback (rescreenshot diff/reversibility), cross-app mixed training, leave-one-app-out whole-app holdout + held-out version, same-protocol comparison vs local Qwen3-VL-8B 4-bit (8B; 10^10 unavailable -> explicit boundary), kill criteria defined. Report section 6.3 added, GOAL v2.58, goal_metrics.general_gui_benchmark added.",
+  "m542_phase0_generic_feedback_audit_542_ok": "M542 H' Phase-0 read-only diagnostic 542-OK (0 train/0 collect/0 inference; 1.7s): generic saturated-foreground detector (HSV S>70 V>70 largest CC area>=20, no per-app parser) on existing 392x248 PNGs detects object in 100% frames (Inkscape 45, Scribus 46, Blender 32, GIMP 46, Scribus right 22) with Spearman(cx_norm, x_before) 0.9996-1.0; generic consecutive-frame MAD medians 4.384/0.548/1.202/0.294/0.566 (all changed pairs; no unchanged pairs -> false positive rate untested). Leave-one-app-out first split: hold out GIMP v1, train Inkscape/Scribus/Blender. Phase-1 plan estimates included (post-action/undo/target-template captures needed; collect ~15-25min; models 10-20M CNN or 22-32M ViT-S; baseline local Qwen3-VL-8B 4-bit not 10^10). Gaps recorded. Output m542_phase0_generic_feedback_audit.py + JSON + M542_RESULTS.md; GOAL v2.59 report v2.87."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -4896,7 +4902,48 @@
    "old_m5v_status": "frozen_as_per_app_engineering_evidence",
    "hypothesis_H_prime": "10^7-10^8 grounded policy, screenshot-only input (generic OCR only), generic feedback (rescreenshot diff/reversibility), cross-app mixed training, leave-one-app-out whole-app holdout (+ held-out version), same-input/protocol comparison vs local Qwen3-VL-8B 4-bit (8B; 10^10 unavailable boundary)",
    "kill_criteria": "held-out app <= trivial baseline or ~0; generic feedback cannot decide success; 8B >= small policy; 10^10 unavailable -> boundary only; 3 consecutive failures per section 5",
-   "evidence": "results/paper/M541_PREREG.md, results/computer_use/M541_RESULTS.md, report section 6.3"
+   "evidence": "results/paper/M541_PREREG.md, results/computer_use/M541_RESULTS.md, report section 6.3",
+   "phase0_m542": {
+    "date": "2026-12-24",
+    "status": "phase0_readonly_ok",
+    "generic_detector": "HSV S>70 & V>70 largest connected component area>=20; no per-app parser",
+    "detect_rate": {
+     "inkscape_v7": 1.0,
+     "scribus_v1": 1.0,
+     "blender_v1": 1.0,
+     "gimp_v1": 1.0,
+     "scribus_right_v1": 1.0
+    },
+    "spearman_cx_vs_xbefore": {
+     "inkscape_v7": 1.0,
+     "scribus_v1": 1.0,
+     "blender_v1": 1.0,
+     "gimp_v1": 0.9996,
+     "scribus_right_v1": 1.0
+    },
+    "consecutive_diff_mad_median": {
+     "inkscape_v7": 4.384,
+     "scribus_v1": 0.548,
+     "blender_v1": 1.202,
+     "gimp_v1": 0.294,
+     "scribus_right_v1": 0.566
+    },
+    "leave_one_app_out": {
+     "holdout": "gimp_v1",
+     "train": [
+      "inkscape_v7",
+      "scribus_v1",
+      "blender_v1"
+     ]
+    },
+    "gaps": [
+     "no unchanged frame pairs -> change-detector false positive rate untested",
+     "no undo screenshots -> reversibility unaudited",
+     "no target template frames -> generic success criterion only indirect",
+     "single template only; held-out version missing"
+    ],
+    "next": "M543 Phase-1 protocol/collection prereg (read-only)"
+   }
   }
  },
  "milestone_state_note": "2026-12-19 scene correction: M4 frozen; primary training target changed from UIA M5-T1 to M5-V (self-drawn/pixel real GUI); M334 deferred; M335 feasibility probe is next_action; capability-target tracking now points to M5-V1.",
