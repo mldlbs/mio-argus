@@ -1,19 +1,19 @@
 {
- "version": 820,
- "updated": "2026-12-25T06:39:39",
- "last_run": "2026-12-25T06:39:39",
+ "version": 821,
+ "updated": "2026-12-25T07:10:35",
+ "last_run": "2026-12-25T07:10:35",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M582-next-route-feasibility-scan-readonly",
-  "what": "Write M582 prereg + read-only experiments/computer_use/m582_next_route_feasibility_scan.py (0 train/0 collect/no app launches/no downloads): (1) scan locally available pretrained vision backbones (torchvision/timm installed versions; cached weights under C:/Users/gf191/.cache/torch/hub/checkpoints and ~/.cache/huggingface/hub; offline availability only); (2) inspect existing Task A collection scripts (m545/m547/m549 and m570/m573 copies) to assess parameterization feasibility for cross-app appearance diversity (object color/size, background, position range) and list files/lines depending on fixed red/magenta saturated color; (3) summarize next-route candidates: A pretrained backbone fine-tune offline, B appearance-diversity collection generator changes + new seeds, C boundary if neither available; output results/computer_use/m582_next_route_feasibility_scan.json + M582_RESULTS.md; verdict 582-ok = scan JSON + docs + check_status_numbers pass; 0 train/0 collect",
-  "moves": "H' next-route planning: read-only feasibility scan for pretrained vision backbone availability and appearance-diversity collection extension (0 collection)",
-  "expected_delta": "m582 JSON + M582_RESULTS.md: list of local pretrained backbone availability and appearance-diversity script change points + recommended next route; GOAL v3.00; changelog v3.27; verdict 582-ok; 0 train/0 collect",
-  "stop_rule": "read-only scan only: 0 training, 0 collection, no model downloads, no app launches; do not alter existing result JSONs or datasets/scripts; <=15min; report honestly if neither pretrained weights nor diversity extension is feasible",
-  "why": "M581 verdict says bottleneck is pretrained representation and/or appearance diversity, not sample count; before committing budget, a read-only scan checks what is actually feasible offline on this machine",
-  "cost": "<=15min read-only; today train 6 runs/72.62min cap 600, collect 6 cap null"
+  "id": "M583-inkscape-color-diverse-prep-and-detector-validation",
+  "what": "Write M583 prereg + experiments/computer_use/m583_inkscape_color_diverse_prep.py (prep + read-only validation, NO live collection/no app launches/no training): (1) create parameterized Inkscape color-diverse collection script based on m547/m570 copy (new output names m583_* / data dir inkscape_v7_colordiverse_seed60_pilot or future; do not modify existing scripts/data) that varies object fill color per task from fixed saturated palette (e.g., red #d33a3a, blue #3366cc, green #2e8b57, orange #e07b00, purple #8e44ad) while keeping geometry/position protocol unchanged, and replaces central_red_component with a hue-agnostic saturated-foreground interior component detector matching M550 logic; (2) read-only validation: run new detector on all existing Inkscape seed60/seed62 screenshots+target templates and confirm exact equivalence with M550 generic_center (max abs diff <=1e-9 normalized); synthetic color swatch test for 5 palette colors (draw saturated rects on dark background in temp, detector center matches expected); (3) --dry-run print 20-task palette assignment and position/geometry plan (no Inkscape launch); save results/computer_use/m583_inkscape_color_diverse_prep.json + M583_RESULTS.md; verdict 583-prep-ok = detector equivalence + synthetic palette test + compile/dry-run pass + JSON/MD + check_status_numbers; 0 train/0 collect; wall <=20min",
+  "moves": "H' next route B preparation: parameterize Inkscape object color diversity + hue-agnostic detector and validate read-only on existing frames (0 collection)",
+  "expected_delta": "m583 prep JSON + M583_RESULTS.md: detector equivalence stats on existing Inkscape frames, 5-color synthetic validation, 20-task color plan dry-run; GOAL v3.01; changelog v3.28; verdict 583-prep-ok; 0 train/0 collect",
+  "stop_rule": "prep/read-only validation only: 0 training, 0 collection, no app launches; do not modify existing scripts/datasets/results; temp synthetic swatches under artifacts/computer_use/m5v/ or session temp only; <=20min; if detector equivalence fails record honestly and do not live collect",
+  "why": "M582 found Route A blocked offline and Route B appearance diversity feasible; before spending live collection budget, prepare and validate the hue-agnostic detection and color palette generator read-only against existing Inkscape frames",
+  "cost": "<=20min read-only prep; today train 6 runs/72.62min cap 600, collect 6 cap null"
  },
  "attempts": [
   {
@@ -4110,6 +4110,11 @@
    "date": "2026-12-25",
    "action": "M581 M580 wrap-up + H' Phase-2 learned-policy verdict (read-only docs)",
    "result": "581-ok: report 6.3.11 + M486 section 8 + GOAL v2.99 + changelog v3.26; check_status_numbers passes; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-25",
+   "action": "M582 read-only next-route feasibility scan (local pretrained backbone caches + appearance-diversity script change points)",
+   "result": "582-ok: route A blocked offline (no 10^7-10^8 pretrained weights; only Florence-2-base 0.23B/Qwen3-VL-8B 8B); route B feasible with red/magenta script refactor; recommend Inkscape color pilot; 0 train/0 collect"
   }
  ],
  "blockers": [
@@ -4972,7 +4977,8 @@
   "m578_spatial_coord_policy_578_train_ok_collapse": "M578 Phase1SpatialNet 578-TRAIN-OK but training collapsed (1 train run 1376.24s=22.94min, 0 collect): 33.95M params siamese shared conv trunk (no global avg pool) + flatten FC256->FC1 sigmoid x per frame, output (x_tgt-x_cur)*100; loss ep1 15.27 -> ep20 5.957 then flat 5.95745 through ep400; checkpoint predicts d_pred~0 (frame outputs collapse equal). GIMP holdout 20 tasks: visual MAE 2.849px max 5.243 (vs M574 1.015), key-equivalent 13.544 (=zero baseline), <=1 key 0/20, key MAE unclamped 13.0, clamp exact/hit1 0/0, clamp MAE 11.4 (=zero baseline). Train apps also worse (visual px 2.11/8.23/6.38). Negative result for this spatial arch; root-cause read-only diagnosis next. GIMP eval-only no tuning; 33.9M within 10^7-10^8, not 10^8/10^10. Output m578 JSON + M578_RESULTS.md; GOAL v2.96 report v3.23; budget today train 5 runs/60.38min.",
   "m579_m578_collapse_diagnosed_579_ok": "M579 M578 collapse consolidation + read-only diagnosis 579-OK (0 train/0 collect/0 inference except forward diagnosis 1.59s): report section 6.3.10 added (M574 13.7M global-pool pixel-shift vs M578 33.9M spatial siamese flatten sigmoid: GIMP visual MAE 2.849px vs 1.015, key-equiv 13.544 vs 4.766, <=1 key 0 vs 0.20, clamp MAE 11.4 vs 3.55; train apps worse). Diagnosis on frozen checkpoint (10 train + 10 GIMP): logits train mean -70.47/-70.00 (range -145.8 to -37.9), GIMP -37.38/-37.39; sigmoid x_cur=x_tgt=0.0 exactly; feature norms 74-84 unnormalized; frame feature cosine 0.993-0.997; output 0 MSE=target variance 5.95745 equals plateau -> sigmoid saturation underflow + vanishing gradients. Fix conditions: linear output + LayerNorm + 6ch joint input distinguishing frames. M574 13.7M global-pool remains best learned policy. M486 section 8 updated. GOAL v2.97 report v3.24.",
   "m580_spatial_v2_policy_580_train_ok_ood_overfit": "M580 Phase1SpatialNetV2 580-TRAIN-OK but severe OOD overfit (1 train run 734.66s=12.24min, 0 collect): 34.1M params 6ch joint input -> conv trunk 768x8x13 (no GAP) -> flatten 79,872 -> LayerNorm -> FC256 -> FC1 linear predicting d_norm*100. Loss 13.09 -> 0.431 (ep20) -> 0.099 (ep60) -> 0.125 (ep400): no saturation collapse, train apps good (visual MAE Scribus 0.993px / Inkscape 0.578px / Blender 1.378px). BUT GIMP holdout severe OOD overfit: predictions near-constant d_pred ~ -0.029 (~ -56 keys) regardless of target -> visual MAE 11.066px max 16.026, key-equivalent 53.186 (worse than zero baseline 13.544), <=1 key 0/20, key MAE unclamped 52.456, clamp exact 0.15/hit1 0.20/MAE 13.9 (coincidental negative clamp hits). Best learned remains M574 1.015px <=1key 0.20. Bottleneck likely pretrained visual representation / appearance diversity, not sample count. GIMP eval-only no tuning; 34M within 10^7-10^8 not 10^8/10^10. Output m580 JSON + M580_RESULTS.md; GOAL v2.98 report v3.25; budget today train 6 runs/72.62min.",
-  "m581_phase2_verdict_581_ok": "M581 M580 wrap-up + H' Phase-2 learned-policy verdict 581-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.11 added (M574 13.7M best learned GIMP 1.015px/4.766 keys/<=1key 0.20/clamp MAE 3.55; M578 33.9M collapse; M580 34.1M V2 train good loss 13.09->0.125 train apps 0.58-1.38px but GIMP OOD overfit 11.066px/53.186 keys/<=1key 0). Phase-2 ledger: data scale 129->253->387 diminishing/non-monotonic; representation minor; spatial architectures failed; handcrafted generic feedback M565 18/20 non-learned; hybrid M576 no gain; local VLM 8B 1/20; 10^10 untested. Verdict: current config H' learned policy NOT supported; next routes need new prereg: pretrained visual backbone/10^8 model or cross-app appearance diversity collection. GIMP no tuning; 13.7-34.1M not 10^8/10^10. GOAL v2.99 report v3.26."
+  "m581_phase2_verdict_581_ok": "M581 M580 wrap-up + H' Phase-2 learned-policy verdict 581-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.11 added (M574 13.7M best learned GIMP 1.015px/4.766 keys/<=1key 0.20/clamp MAE 3.55; M578 33.9M collapse; M580 34.1M V2 train good loss 13.09->0.125 train apps 0.58-1.38px but GIMP OOD overfit 11.066px/53.186 keys/<=1key 0). Phase-2 ledger: data scale 129->253->387 diminishing/non-monotonic; representation minor; spatial architectures failed; handcrafted generic feedback M565 18/20 non-learned; hybrid M576 no gain; local VLM 8B 1/20; 10^10 untested. Verdict: current config H' learned policy NOT supported; next routes need new prereg: pretrained visual backbone/10^8 model or cross-app appearance diversity collection. GIMP no tuning; 13.7-34.1M not 10^8/10^10. GOAL v2.99 report v3.26.",
+  "m582_feasibility_scan_582_ok": "M582 next-route read-only feasibility scan 582-OK (0 train/0 collect/no downloads/no app launches; 0.07s): installed torch 2.11/torchvision 0.26.0/transformers 4.51.3; timm/open_clip absent; HF cache only Florence-2-base 930MB (~0.23B >1e8, prior line closed M216) and Qwen3-VL-8B 17.5GB (8B); no torchvision weight cache. Route A pretrained backbone BLOCKED offline. Route B appearance diversity feasible but refactor needed: Scribus ProbeRed RGB(211,58,58)+detect_red, Inkscape SVG fill #d33a3a+central_red_component, Blender wait_magenta+m411; fixed position ranges in m544 APPS. Recommended Inkscape color-diversity pilot with hue-agnostic detector validation first. GOAL v3.00 report v3.27."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -6216,6 +6222,27 @@
      "cross-app appearance/layout/color/size diversity collection"
     ],
     "conclusion": "Under current 3-app synthetic same-appearance data + from-scratch 10^7-10^8 tiny CNN, H' learned policy is NOT supported on held-out GIMP; bottleneck pretrained representation and/or appearance diversity, not sample count alone; GIMP eval-only no tuning; 10^10 untested"
+   },
+   "next_route_feasibility_scan_m582": {
+    "date": "2026-12-25",
+    "status": "scan_ok_route_a_blocked_offline_route_b_feasible",
+    "packages": {
+     "torch": "2.11.0+cu128",
+     "torchvision": "0.26.0+cu128",
+     "transformers": "4.51.3",
+     "timm": null,
+     "open_clip": null,
+     "clip": null
+    },
+    "local_hf_models": {
+     "Florence-2-base": "930.3MB (~0.23B params, >1e8, prior line closed M216)",
+     "Qwen3-VL-8B-Instruct": "17545.9MB (8B baseline/teacher)"
+    },
+    "torchvision_weights_cached": false,
+    "route_A_pretrained_offline": "blocked: no 10^7-10^8 pretrained weights cached; requires download or >1e8 boundary",
+    "route_B_appearance_diversity": "feasible_with_script_refactor: red/magenta hardcoded in Scribus ProbeRed RGB(211,58,58)+detect_red; Inkscape SVG fill #d33a3a + central_red_component; Blender wait_magenta + m411 generator; GIMP generic_center hue-agnostic S>70,V>70; fixed position ranges in m544 APPS",
+    "recommended": "Route B pilot: Inkscape SVG color-diversity parameterized collection + hue-agnostic saturated detector (validated on existing frames), new prereg before live collection",
+    "evidence": "m582_next_route_feasibility_scan.json, M582_RESULTS.md"
    }
   }
  },

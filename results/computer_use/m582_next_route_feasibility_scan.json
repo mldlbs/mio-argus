@@ -1,0 +1,811 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M582 read-only next-route feasibility scan: local pretrained vision backbone caches and appearance-diversity change points in Task A collection scripts; 0 train/0 collect/no downloads/no app launches",
+  "seconds": 0.07
+ },
+ "packages": {
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "transformers": "4.51.3",
+  "timm": null,
+  "open_clip": null,
+  "clip": null,
+  "diffusers": null
+ },
+ "hf_hub_dir": "C:\\Users\\gf191\\.cache\\huggingface\\hub",
+ "local_hf_models": [
+  {
+   "dir": "models--microsoft--Florence-2-base",
+   "total_mb": 930.3,
+   "big_files": [
+    {
+     "file": "snapshots/5ca5edf5bd017b9919c05d08aebef5e4c7ac3bac/model.safetensors",
+     "mb": 463.2
+    },
+    {
+     "file": "snapshots/5ca5edf5bd017b9919c05d08aebef5e4c7ac3bac/pytorch_model.bin",
+     "mb": 464.4
+    }
+   ]
+  },
+  {
+   "dir": "models--Qwen--Qwen3-VL-8B-Instruct",
+   "total_mb": 17545.9,
+   "big_files": [
+    {
+     "file": "snapshots/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/model-00001-of-00004.safetensors",
+     "mb": 4902.3
+    },
+    {
+     "file": "snapshots/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/model-00002-of-00004.safetensors",
+     "mb": 4916.0
+    },
+    {
+     "file": "snapshots/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/model-00003-of-00004.safetensors",
+     "mb": 4999.8
+    },
+    {
+     "file": "snapshots/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b/model-00004-of-00004.safetensors",
+     "mb": 2716.3
+    }
+   ]
+  }
+ ],
+ "torch_hub": [
+  {
+   "dir": "C:\\Users\\gf191\\.cache\\torch\\hub\\checkpoints",
+   "exists": false
+  },
+  {
+   "dir": "C:\\Users\\gf191\\.cache\\torch\\hub",
+   "exists": true,
+   "files": [
+    {
+     "name": "trusted_list",
+     "mb": 0.0
+    }
+   ]
+  },
+  {
+   "dir": "C:\\Users\\gf191\\AppData\\Local\\torch\\hub\\checkpoints",
+   "exists": false
+  }
+ ],
+ "pretrained_backbone": {
+  "florence2_base_cached": true,
+  "florence2_base_total_mb": 930.3,
+  "qwen3vl_8b_cached": true,
+  "qwen3vl_8b_total_mb": 17545.9,
+  "torchvision_weights_cached": false,
+  "timm_installed": false,
+  "open_clip_installed": false,
+  "usable_10e7_10e8_pretrained_backbone_offline": false,
+  "note": "Offline caches contain only Florence-2-base (~0.23B params, exceeds 1e8; prior Florence line closed at M216) and Qwen3-VL-8B-Instruct (~8B, baseline/teacher); no torchvision/timm/open_clip 10^7-10^8 weight cache; pretrained-backbone route requires new downloads or >1e8 boundary."
+ },
+ "appearance_diversity_scan": {
+  "experiments/computer_use/m544_phase1_collect_prep.py": {
+   "exists": true,
+   "n_hits": 13,
+   "key_hits": [
+    {
+     "line": 29,
+     "text": "\"start_range\": [16, 196], \"target_bounds\": [10, 210], \"step\": 2.0, \"k_choices\": [6, 8, 10, 12, 14, 16, 18, 20, 22, 24],"
+    },
+    {
+     "line": 32,
+     "text": "\"start_range\": [24, 216], \"target_bounds\": [12, 236], \"step\": 1.0, \"k_choices\": [6, 8, 10, 12, 14, 16, 18, 20, 22, 24],"
+    },
+    {
+     "line": 35,
+     "text": "\"start_range\": [-6, 6], \"target_bounds\": [-8, 8], \"step\": 1.0, \"k_choices\": [1, 2, 3, 4, 5, 6],"
+    },
+    {
+     "line": 38,
+     "text": "\"start_range\": [24, 196], \"target_bounds\": [12, 216], \"step\": 1.0, \"k_choices\": [6, 8, 10, 12, 14, 16, 18, 20, 22, 24],"
+    },
+    {
+     "line": 60,
+     "text": "lo, hi = app[\"start_range\"]"
+    },
+    {
+     "line": 61,
+     "text": "tlo, thi = app[\"target_bounds\"]"
+    },
+    {
+     "line": 67,
+     "text": "k = rng.choice(app[\"k_choices\"]) * rng.choice([-1, 1])"
+    },
+    {
+     "line": 108,
+     "text": "if not (app[\"target_bounds\"][0] <= t[\"target_x\"] <= app[\"target_bounds\"][1]):"
+    },
+    {
+     "line": 125,
+     "text": "hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)"
+    },
+    {
+     "line": 126,
+     "text": "mask = ((hsv[..., 1] > 70) & (hsv[..., 2] > 70)).astype(np.uint8)"
+    },
+    {
+     "line": 176,
+     "text": "\"task_range\": {\"start\": [app[\"start_range\"][0], app[\"start_range\"][1]],"
+    },
+    {
+     "line": 177,
+     "text": "\"target_bounds\": app[\"target_bounds\"]},"
+    }
+   ],
+   "all_hit_lines": [
+    10,
+    29,
+    32,
+    35,
+    38,
+    60,
+    61,
+    67,
+    108,
+    125,
+    126,
+    176,
+    177
+   ]
+  },
+  "experiments/computer_use/m545_phase1_scribus_collect.py": {
+   "exists": true,
+   "n_hits": 23,
+   "key_hits": [
+    {
+     "line": 28,
+     "text": "from m403_scribus_minimal_red_rect_probe import detect_red  # noqa: E402"
+    },
+    {
+     "line": 66,
+     "text": "\"            scribus.defineColorRGB('ProbeRed', 211, 58, 58)\\n\""
+    },
+    {
+     "line": 67,
+     "text": "\"            scribus.setFillColor('ProbeRed', r)\\n\""
+    },
+    {
+     "line": 69,
+     "text": "\"            scribus.setFillColor('Red', r)\\n\""
+    },
+    {
+     "line": 129,
+     "text": "red, _ = detect_red(shot)"
+    },
+    {
+     "line": 184,
+     "text": "red, _ = detect_red(shot)"
+    },
+    {
+     "line": 278,
+     "text": "hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)"
+    },
+    {
+     "line": 279,
+     "text": "mask = ((hsv[..., 1] > 70) & (hsv[..., 2] > 70)).astype(np.uint8)"
+    }
+   ],
+   "all_hit_lines": [
+    28,
+    66,
+    67,
+    69,
+    126,
+    129,
+    130,
+    133,
+    134,
+    135,
+    152,
+    176,
+    177,
+    184,
+    185,
+    187,
+    188,
+    278,
+    279,
+    317,
+    337,
+    355,
+    432
+   ]
+  },
+  "experiments/computer_use/m547_phase1_inkscape_collect.py": {
+   "exists": true,
+   "n_hits": 15,
+   "key_hits": [
+    {
+     "line": 26,
+     "text": "from m374_inkscape_v3_collection import central_red_component  # noqa: E402"
+    },
+    {
+     "line": 51,
+     "text": "<rect id=\"probe_rect\" x=\"{x}\" y=\"40\" width=\"180\" height=\"120\" fill=\"#d33a3a\" stroke=\"#222\" stroke-width=\"4\"/>"
+    },
+    {
+     "line": 52,
+     "text": "<circle id=\"probe_circle\" cx=\"280\" cy=\"180\" r=\"70\" fill=\"#3366cc\" stroke=\"#111\" stroke-width=\"4\"/>"
+    },
+    {
+     "line": 172,
+     "text": "cand, _ = central_red_component(win[\"rect\"])"
+    },
+    {
+     "line": 243,
+     "text": "cand, _ = central_red_component(win[\"rect\"])"
+    },
+    {
+     "line": 350,
+     "text": "hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)"
+    },
+    {
+     "line": 351,
+     "text": "mask = ((hsv[..., 1] > 70) & (hsv[..., 2] > 70)).astype(np.uint8)"
+    }
+   ],
+   "all_hit_lines": [
+    26,
+    51,
+    52,
+    172,
+    206,
+    217,
+    229,
+    234,
+    243,
+    350,
+    351,
+    389,
+    409,
+    426,
+    503
+   ]
+  },
+  "experiments/computer_use/m549_phase1_blender_collect.py": {
+   "exists": true,
+   "n_hits": 10,
+   "key_hits": [
+    {
+     "line": 28,
+     "text": "from m411_blender_v1_collection import generate_all_blends, wait_magenta  # noqa: E402"
+    },
+    {
+     "line": 91,
+     "text": "mag, _ = wait_magenta(vx, vy, vw, vh, 10)"
+    },
+    {
+     "line": 93,
+     "text": "return win, None, \"magenta_not_detected\""
+    },
+    {
+     "line": 109,
+     "text": "\"magenta_area\": mag.get(\"area\") if mag else None}"
+    },
+    {
+     "line": 202,
+     "text": "hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)"
+    },
+    {
+     "line": 203,
+     "text": "mask = ((hsv[..., 1] > 70) & (hsv[..., 2] > 70)).astype(np.uint8)"
+    }
+   ],
+   "all_hit_lines": [
+    28,
+    91,
+    93,
+    109,
+    202,
+    203,
+    242,
+    262,
+    279,
+    354
+   ]
+  },
+  "experiments/computer_use/m570_scribus_seed61_collect.py": {
+   "exists": true,
+   "n_hits": 23,
+   "key_hits": [
+    {
+     "line": 28,
+     "text": "from m403_scribus_minimal_red_rect_probe import detect_red  # noqa: E402"
+    },
+    {
+     "line": 66,
+     "text": "\"            scribus.defineColorRGB('ProbeRed', 211, 58, 58)\\n\""
+    },
+    {
+     "line": 67,
+     "text": "\"            scribus.setFillColor('ProbeRed', r)\\n\""
+    },
+    {
+     "line": 69,
+     "text": "\"            scribus.setFillColor('Red', r)\\n\""
+    },
+    {
+     "line": 129,
+     "text": "red, _ = detect_red(shot)"
+    },
+    {
+     "line": 184,
+     "text": "red, _ = detect_red(shot)"
+    },
+    {
+     "line": 278,
+     "text": "hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)"
+    },
+    {
+     "line": 279,
+     "text": "mask = ((hsv[..., 1] > 70) & (hsv[..., 2] > 70)).astype(np.uint8)"
+    }
+   ],
+   "all_hit_lines": [
+    28,
+    66,
+    67,
+    69,
+    126,
+    129,
+    130,
+    133,
+    134,
+    135,
+    152,
+    176,
+    177,
+    184,
+    185,
+    187,
+    188,
+    278,
+    279,
+    317,
+    337,
+    355,
+    432
+   ]
+  },
+  "experiments/computer_use/m570_inkscape_seed61_collect.py": {
+   "exists": true,
+   "n_hits": 15,
+   "key_hits": [
+    {
+     "line": 26,
+     "text": "from m374_inkscape_v3_collection import central_red_component  # noqa: E402"
+    },
+    {
+     "line": 51,
+     "text": "<rect id=\"probe_rect\" x=\"{x}\" y=\"40\" width=\"180\" height=\"120\" fill=\"#d33a3a\" stroke=\"#222\" stroke-width=\"4\"/>"
+    },
+    {
+     "line": 52,
+     "text": "<circle id=\"probe_circle\" cx=\"280\" cy=\"180\" r=\"70\" fill=\"#3366cc\" stroke=\"#111\" stroke-width=\"4\"/>"
+    },
+    {
+     "line": 172,
+     "text": "cand, _ = central_red_component(win[\"rect\"])"
+    },
+    {
+     "line": 243,
+     "text": "cand, _ = central_red_component(win[\"rect\"])"
+    },
+    {
+     "line": 350,
+     "text": "hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)"
+    },
+    {
+     "line": 351,
+     "text": "mask = ((hsv[..., 1] > 70) & (hsv[..., 2] > 70)).astype(np.uint8)"
+    }
+   ],
+   "all_hit_lines": [
+    26,
+    51,
+    52,
+    172,
+    206,
+    217,
+    229,
+    234,
+    243,
+    350,
+    351,
+    389,
+    409,
+    426,
+    503
+   ]
+  },
+  "experiments/computer_use/m570_blender_seed61_collect.py": {
+   "exists": true,
+   "n_hits": 10,
+   "key_hits": [
+    {
+     "line": 28,
+     "text": "from m411_blender_v1_collection import generate_all_blends, wait_magenta  # noqa: E402"
+    },
+    {
+     "line": 91,
+     "text": "mag, _ = wait_magenta(vx, vy, vw, vh, 10)"
+    },
+    {
+     "line": 93,
+     "text": "return win, None, \"magenta_not_detected\""
+    },
+    {
+     "line": 109,
+     "text": "\"magenta_area\": mag.get(\"area\") if mag else None}"
+    },
+    {
+     "line": 202,
+     "text": "hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)"
+    },
+    {
+     "line": 203,
+     "text": "mask = ((hsv[..., 1] > 70) & (hsv[..., 2] > 70)).astype(np.uint8)"
+    }
+   ],
+   "all_hit_lines": [
+    28,
+    91,
+    93,
+    109,
+    202,
+    203,
+    242,
+    262,
+    279,
+    354
+   ]
+  },
+  "experiments/computer_use/m411_blender_v1_collection.py": {
+   "exists": true,
+   "n_hits": 22,
+   "key_hits": [
+    {
+     "line": 4,
+     "text": "Generates 30 fresh .blend files via single headless Blender run (magenta ProbeCube size2.0 at start_x), then"
+    },
+    {
+     "line": 6,
+     "text": "detects magenta cube, clicks center, verifies selection (G X 1 Enter -> +1, G X -1 Enter -> back), runs oracle"
+    },
+    {
+     "line": 32,
+     "text": "BLENDER, SCRATCH, focus_fixed, detect_magenta, read_blend_x, kill_own,"
+    },
+    {
+     "line": 82,
+     "text": "\"        mat = bpy.data.materials.new('ProbeMagentaMat')\\n\""
+    },
+    {
+     "line": 84,
+     "text": "\"        mat.diffuse_color = (0.9, 0.1, 0.9, 1.0)\\n\""
+    },
+    {
+     "line": 94,
+     "text": "\"        cube.data.materials.append(mat)\\n\""
+    },
+    {
+     "line": 127,
+     "text": "def wait_magenta(vx, vy, vw, vh, tries=10):"
+    },
+    {
+     "line": 131,
+     "text": "mag, _ = detect_magenta(shot)"
+    },
+    {
+     "line": 160,
+     "text": "mag, _ = wait_magenta(vx, vy, vw, vh, 6)"
+    },
+    {
+     "line": 162,
+     "text": "attempts.append({\"attempt\": att, \"error\": \"magenta_not_detected\"})"
+    },
+    {
+     "line": 184,
+     "text": "\"reset_x\": None, \"reset_ok\": False, \"window\": None, \"focus\": {}, \"magenta\": None,"
+    },
+    {
+     "line": 231,
+     "text": "mag, shot = wait_magenta(vx, vy, vw, vh, 10)"
+    },
+    {
+     "line": 232,
+     "text": "row[\"magenta\"] = mag"
+    },
+    {
+     "line": 234,
+     "text": "row[\"error\"] = \"magenta_not_detected\""
+    },
+    {
+     "line": 307,
+     "text": "print(f\"[task {r['task']:02d}/30] reset={r['reset_ok']} mag={bool(r['magenta'])} \""
+    },
+    {
+     "line": 348,
+     "text": "n_valid = sum(1 for r in rows if r[\"reset_ok\"] and r[\"magenta\"] and r[\"selection\"][\"selected\"]"
+    },
+    {
+     "line": 366,
+     "text": "\"target_x; magenta cube x control via G X <int> Enter (1 unit/digit); headless .blend \""
+    },
+    {
+     "line": 370,
+     "text": "\"k_choices\": K_CHOICES, \"seconds\": round(time.time() - t_all, 1)},"
+    }
+   ],
+   "all_hit_lines": [
+    4,
+    6,
+    32,
+    82,
+    84,
+    94,
+    127,
+    131,
+    160,
+    162,
+    184,
+    231,
+    232,
+    234,
+    307,
+    311,
+    319,
+    331,
+    348,
+    363,
+    366,
+    370
+   ]
+  },
+  "experiments/computer_use/m457_blender_best_live_retry.py": {
+   "exists": true,
+   "n_hits": 25,
+   "key_hits": [
+    {
+     "line": 4,
+     "text": "Selection-stage fix vs M456: per attempt press esc to clear modes, fresh magenta detect, hover 0.3s then click,"
+    },
+    {
+     "line": 6,
+     "text": "Same protocol as M413/M411: single headless Blender generates 10 fresh .blend (magenta ProbeCube at start_x);"
+    },
+    {
+     "line": 7,
+     "text": "per task launch GUI, MoveWindow [120,80,1800,1050], focus, click empty to dismiss splash, magenta detect, click"
+    },
+    {
+     "line": 35,
+     "text": "BLENDER, SCRATCH, focus_fixed, detect_magenta, read_blend_x, kill_own,"
+    },
+    {
+     "line": 38,
+     "text": "K_CHOICES, generate_all_blends, wait_magenta, move_delta,"
+    },
+    {
+     "line": 110,
+     "text": "mag, _ = wait_magenta(vx, vy, vw, vh, 10)"
+    },
+    {
+     "line": 112,
+     "text": "attempts.append({\"attempt\": att, \"error\": \"magenta_not_detected\"})"
+    },
+    {
+     "line": 184,
+     "text": "\"window\": None, \"focus\": {}, \"magenta\": None,"
+    },
+    {
+     "line": 229,
+     "text": "mag, _ = wait_magenta(vx, vy, vw, vh, 10)"
+    },
+    {
+     "line": 230,
+     "text": "row[\"magenta\"] = mag"
+    },
+    {
+     "line": 232,
+     "text": "row[\"error\"] = \"magenta_not_detected\""
+    },
+    {
+     "line": 277,
+     "text": "print(f\"[task {tid:02d}/10] reset={row['reset_ok']} mag={bool(row['magenta'])} \""
+    },
+    {
+     "line": 323,
+     "text": "\"fresh magenta detect, hover 0.3s, click, wait 0.6s, max 5 attempts; 0 train/0 collect \""
+    }
+   ],
+   "all_hit_lines": [
+    4,
+    6,
+    7,
+    9,
+    35,
+    38,
+    110,
+    112,
+    184,
+    229,
+    230,
+    232,
+    253,
+    254,
+    256,
+    277,
+    281,
+    289,
+    305,
+    308,
+    309,
+    311,
+    316,
+    323,
+    326
+   ]
+  },
+  "experiments/computer_use/m403_scribus_minimal_red_rect_probe.py": {
+   "exists": true,
+   "n_hits": 28,
+   "key_hits": [
+    {
+     "line": 57,
+     "text": "scribus.defineColorRGB(\"ProbeRed\", 211, 58, 58)"
+    },
+    {
+     "line": 58,
+     "text": "scribus.setFillColor(\"ProbeRed\", r)"
+    },
+    {
+     "line": 60,
+     "text": "scribus.setFillColor(\"Red\", r)"
+    },
+    {
+     "line": 95,
+     "text": "def detect_red(shot_rgb):"
+    },
+    {
+     "line": 177,
+     "text": "red, red_comps = detect_red(shot)"
+    }
+   ],
+   "all_hit_lines": [
+    1,
+    4,
+    5,
+    6,
+    37,
+    50,
+    57,
+    58,
+    60,
+    95,
+    137,
+    177,
+    178,
+    179,
+    180,
+    181,
+    213,
+    221,
+    233,
+    239,
+    242,
+    250,
+    251,
+    263,
+    273,
+    276,
+    285,
+    288
+   ]
+  },
+  "experiments/computer_use/m374_inkscape_v3_collection.py": {
+   "exists": true,
+   "n_hits": 21,
+   "key_hits": [
+    {
+     "line": 47,
+     "text": "<rect id=\"probe_rect\" x=\"{x}\" y=\"40\" width=\"180\" height=\"120\" fill=\"#d33a3a\" stroke=\"#222\" stroke-width=\"4\"/>"
+    },
+    {
+     "line": 48,
+     "text": "<circle id=\"probe_circle\" cx=\"280\" cy=\"180\" r=\"70\" fill=\"#3366cc\" stroke=\"#111\" stroke-width=\"4\"/>"
+    },
+    {
+     "line": 124,
+     "text": "def central_red_component(win_rect):"
+    },
+    {
+     "line": 289,
+     "text": "info, _ = central_red_component(win[\"rect\"])"
+    }
+   ],
+   "all_hit_lines": [
+    1,
+    4,
+    47,
+    48,
+    124,
+    125,
+    137,
+    203,
+    204,
+    224,
+    235,
+    284,
+    289,
+    294,
+    296,
+    329,
+    395,
+    405,
+    423,
+    425,
+    429
+   ]
+  },
+  "experiments/computer_use/m551_phase1_gimp_collect.py": {
+   "exists": true,
+   "n_hits": 14,
+   "key_hits": [
+    {
+     "line": 244,
+     "text": "hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)"
+    },
+    {
+     "line": 245,
+     "text": "mask = ((hsv[..., 1] > 70) & (hsv[..., 2] > 70)).astype(np.uint8)"
+    }
+   ],
+   "all_hit_lines": [
+    26,
+    130,
+    131,
+    132,
+    133,
+    143,
+    148,
+    172,
+    244,
+    245,
+    294,
+    314,
+    331,
+    410
+   ]
+  }
+ },
+ "route_assessment": {
+  "route_A_pretrained_backbone": {
+   "status": "blocked_offline",
+   "reasons": [
+    "No cached torchvision/timm/open_clip ImageNet/CLIP weights (timm/open_clip not installed; torch hub checkpoints absent).",
+    "Only Florence-2-base (~930MB, ~0.23B params) and Qwen3-VL-8B (~17.5GB, 8B) cached; both exceed 10^7-10^8 H' policy parameter boundary; Florence prior GUI line closed (M215/M216).",
+    "Would require network download or relaxing backbone param boundary; not done in read-only scan."
+   ]
+  },
+  "route_B_appearance_diversity": {
+   "status": "feasible_with_script_refactor",
+   "reasons": [
+    "Task A object appearance is hard-coded red/magenta per app: Scribus ProbeRed RGB(211,58,58) + detect_red; Inkscape SVG rect fill #d33a3a + central_red_component; Blender wait_magenta + m411 blend/material; GIMP m551 generic_center hue-agnostic (S>70,V>70) but collection setup uses red.",
+    "Position/action ranges are fixed in m544 APPS (start_range/target_bounds/k_choices); only seed changes across seed60/61/62.",
+    "Varying color/size/background requires parameterizing generator constants and screenshot detectors (detect_red/central_red_component/wait_magenta) consistently across 3 apps + calibration; medium-high refactor, new prereg + verification required (no download needed)."
+   ]
+  },
+  "route_C_boundary": {
+   "status": "if_A_and_B_not_pursued",
+   "note": "Record H' Phase-2 negative closure under current data/architecture and wait for pretrained backbone availability/download decision or diversity refactor approval."
+  },
+  "recommended": "B (appearance-diversity collection refactor) is the only offline-feasible next route; start with one app (Inkscape SVG) color/size variation as pilot under new prereg; A blocked offline; do not reuse Florence."
+ },
+ "verdict": "582-ok"
+}
