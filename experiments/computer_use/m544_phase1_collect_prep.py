@@ -7,6 +7,8 @@ Policy input/success feedback must use ONLY pixels (current screenshot + target 
 M546 update: generic_success default tol_norm_width=0.002 (calibrated on M545 Scribus: correct 20/20, wrong-template
 FPR 1.58% <=5%; old 0.02 had 25.3% FPR). Duplicate-frame checks should exclude the intentional identity
 noop_01 == final_post frame pair (same-state no-action control), which is expected to be pixel-identical.
+M548 update: joint calibration on Scribus (M545) + Inkscape (M547) selects shared tol_norm_width=0.004:
+Scribus correct 20/20, wrong FPR 3.68%; Inkscape correct 20/20, wrong FPR 2.89% (both <=5%). GIMP holdout untouched.
 """
 import argparse
 import json
@@ -127,8 +129,8 @@ def _generic_center(path):
     return float(cents[k][0] / img.shape[1])
 
 
-def generic_success(current_png, target_template_png, tol_norm_width=0.002):
-    """Task A generic success: |c_final - c_target| <= tol (M546 default 0.002 calibrated on M545 Scribus; recheck other train apps)."""
+def generic_success(current_png, target_template_png, tol_norm_width=0.004):
+    """Task A generic success: |c_final - c_target| <= tol (M548 joint calibration Scribus+Inkscape tol 0.004; recheck Blender)."""
     c1 = _generic_center(current_png)
     c2 = _generic_center(target_template_png)
     if c1 is None or c2 is None:

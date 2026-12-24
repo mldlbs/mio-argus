@@ -253,3 +253,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-24 | v2.62 | **H' Phase-1 Scribus 采集**：M545 **partial**（20/20 有效、105 PNG/5 类帧齐全、无残留、QGIS canonical ok；dup=20 全为 noop==final post 有意相同；tol=0.02 wrong-template FPR 25.3% → 离线校准 tol=0.002 correct 20/20/FPR 1.58%；373.0s；0 训练/1 采集） |
 | 2026-12-24 | v2.63 | **M545 校准接受/helper 修订**：M546 **546-ok**（generic_success 默认 tol 0.02→**0.002**、注明 noop==final post 有意相同；编译+dry-run prep_ok；Scribus 20/20 接受；0 训练/0 采集/0 推理/不启动应用） |
 | 2026-12-24 | v2.64 | **H' Phase-1 Inkscape 采集**：M547 **collected-ok**（20/20 有效、104 PNG/84 唯一、dup20 有意 noop==final post、0 意外 dup、无残留、QGIS canonical ok；tol=0.002 correct 17/20 → tol=0.004 20/20/FPR 2.89%；485.8s；0 训练/1 采集） |
+| 2026-12-24 | v2.65 | **H' 跨应用联合校准**：M548 **548-ok**（Scribus+Inkscape 联合选定共享 tol=0.004：Scribus 20/20/FPR 3.68%、Inkscape 20/20/FPR 2.89%、pooled 1.0/3.29%；helper 默认 0.004；编译/dry-run；0 训练/0 采集/0 推理/不启动应用） |
