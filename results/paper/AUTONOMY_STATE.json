@@ -1,7 +1,7 @@
 {
- "version": 777,
- "updated": "2026-12-24T09:11:45",
- "last_run": "2026-12-24T09:11:45",
+ "version": 778,
+ "updated": "2026-12-24T09:34:29",
+ "last_run": "2026-12-24T09:34:29",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
@@ -3895,6 +3895,11 @@
    "date": "2026-12-24",
    "action": "M539 push retry (5 attempts) + read-only health recheck",
    "result": "partial (git_unpushed=2): github unreachable 5 attempts; qgis_ok true, leftovers [], budget ok, files 229/229; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-24",
+   "action": "Retry git push using system proxy 127.0.0.1:7890",
+   "result": "PUSH OK: unpushed=0 (M537-M539 commits pushed); github blocker cleared"
   }
  ],
  "blockers": [
@@ -3928,8 +3933,7 @@
    "id": "settle-pixel-restoration",
    "date": "2026-12-19",
    "summary": "Pixel-exact restoration after multi-toggle Temporal sequences not achieved by settle waiting: M313 0.7s settle partial (final pd max 0.2831, 2/4 >0.05) and M315 2.0s settle partial (final pd max 0.1582, 2/4 >0.05) while checked/symdiff restored 4/4; route stopped after 2 partials per section 5; do not repeat same pixel criterion; checked-state restoration remains primary evidence."
-  },
-  "github.com:443 unreachable (Connection reset/timeout): unpushed=2 (M537,M538 commits pending), retry next run"
+  }
  ],
  "budget": {
   "date": "2026-12-24",
@@ -4715,7 +4719,8 @@
   "m536_maintenance_health_check_health_ok": "M536 routine read-only maintenance health check health-OK (0 train/0 collect): QGIS canonical ok (scale 318059.1985124024, extent exact); leftovers []; git unpushed 0 (dirty 89 pre-existing unrelated); state/budget ok (v773, date 2026-12-24, train 0/0.0min cap 600, collect 0 cap null); evidence files 223/223 present; issues []; verdict health-ok. Output m536_health_check.json + M536_RESULTS.md; GOAL v2.53 report v2.81.",
   "m537_maintenance_health_check_health_ok": "M537 routine read-only maintenance health check health-OK (0 train/0 collect): QGIS canonical ok (scale 318059.1985124024, extent exact); leftovers []; git unpushed 0 (dirty 89 pre-existing unrelated); state/budget ok (v774, date 2026-12-24, train 0/0.0min cap 600, collect 0 cap null); evidence files 225/225 present; issues []; verdict health-ok. Output m537_health_check.json + M537_RESULTS.md; GOAL v2.54 report v2.82.",
   "m538_maintenance_health_check_partial_git_unpushed": "M538 routine read-only maintenance health check PARTIAL (0 train/0 collect): QGIS canonical ok (scale 318059.1985124024, extent exact); leftovers []; state/budget ok (v775, date 2026-12-24, train 0/0.0min cap 600, collect 0 cap null); evidence files 227/227 present; issues ['git_unpushed']; unpushed=1 (M537 commit pending) push retried 8 times all failed 'Failed to connect to github.com port 443'. No other issue; blocker recorded; next run retry push + recheck. Output m538_health_check.json + M538_RESULTS.md; GOAL v2.55 report v2.83.",
-  "m539_push_retry_and_health_recheck_partial": "M539 push retry + health recheck PARTIAL (0 train/0 collect): git push retried 5 times all failed (Recv failure: Connection was reset / Failed to connect to github.com port 443); unpushed=2 (M537, M538 commits pending); QGIS canonical ok (scale 318059.1985124024, extent exact); leftovers []; state/budget ok (v776, date 2026-12-24, train 0/600, collect 0 cap null); evidence files 229/229; issues ['git_unpushed']; verdict partial. Output m539_health_check.json + M539_RESULTS.md; GOAL v2.56 report v2.84."
+  "m539_push_retry_and_health_recheck_partial": "M539 push retry + health recheck PARTIAL (0 train/0 collect): git push retried 5 times all failed (Recv failure: Connection was reset / Failed to connect to github.com port 443); unpushed=2 (M537, M538 commits pending); QGIS canonical ok (scale 318059.1985124024, extent exact); leftovers []; state/budget ok (v776, date 2026-12-24, train 0/600, collect 0 cap null); evidence files 229/229; issues ['git_unpushed']; verdict partial. Output m539_health_check.json + M539_RESULTS.md; GOAL v2.56 report v2.84.",
+  "push_resolved_via_system_proxy": "Manual retry succeeded using system HTTP proxy 127.0.0.1:7890 (git -c http.proxy=http://127.0.0.1:7890 push origin master); unpushed=0, commits M537-M539 pushed to origin/master (22af4af). Root cause: system proxy enabled (HKCU ProxyEnable=1 ProxyServer=127.0.0.1:7890) but git env proxy empty; direct github.com:443 blocked/timed out. Blocker cleared."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
