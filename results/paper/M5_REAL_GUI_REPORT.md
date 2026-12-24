@@ -556,3 +556,4 @@
 | 2026-12-24 | v2.82 | §6.2 追加 M537 例行只读健康检查 health-ok（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 225/225；0 训练/0 采集） |
 | 2026-12-24 | v2.83 | §6.2 追加 M538 例行只读健康检查 partial（git_unpushed=1，github 连接失败 8 次；其余 QGIS canonical ok、无残留、预算一致、证据 227/227；0 训练/0 采集） |
 | 2026-12-24 | v2.84 | §6.2 追加 M539 push 重试 + 健康复核 partial（git_unpushed=2，github:443 不可达 5 次；其余 QGIS canonical ok、无残留、预算一致、证据 229/229；0 训练/0 采集） |
+| 2026-12-24 | v2.85 | §6.2 追加 M540 push 阻塞解除后只读健康检查 health-ok（unpushed 0，经系统代理推送；QGIS canonical ok、无残留进程、预算一致、证据 231/231；0 训练/0 采集） |
