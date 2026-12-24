@@ -575,3 +575,4 @@
 | 2026-12-24 | v2.91 | §6.3 追加 M546 M545 校准接受/helper 修订 546-ok（generic_success 默认 tol 0.002、noop==final post 有意相同说明；编译+dry-run prep_ok；Scribus 20/20 接受；0 训练/0 采集/0 推理/不启动应用） |
 | 2026-12-24 | v2.92 | §6.3 追加 M547 H' Phase-1 Inkscape Task A 采集 collected-ok（20/20 有效、5 类帧、104 PNG/84 唯一、dup20 有意 noop==post；tol=0.002 correct 17/20 max diff 0.0036 → tol=0.004 correct 20/20 FPR 2.89%；485.8s；0 训练/1 采集） |
 | 2026-12-24 | v2.93 | §6.3 追加 M548 Scribus+Inkscape 跨应用联合校准 548-ok（共享 tol=0.004：Scribus 20/20 FPR 3.68%、Inkscape 20/20 FPR 2.89%、pooled 1.0/3.29%；helper 默认 0.004；编译/dry-run；0 训练/0 采集/0 推理/不启动应用） |
+| 2026-12-24 | v2.94 | §6.3 追加 M549 H' Phase-1 Blender Task A 采集 partial（20/20 有效、5 类帧、100 PNG/77 唯一、dup23=20 有意 noop==post + 3 有意 pre==undo；通用检测 19/20（task5 UI 元素竞争）、distinct-target FPR 0.83%；953.3s；0 训练/1 采集） |

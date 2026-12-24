@@ -1,19 +1,19 @@
 {
- "version": 787,
- "updated": "2026-12-24T13:09:43",
- "last_run": "2026-12-24T13:09:43",
+ "version": 788,
+ "updated": "2026-12-24T13:56:38",
+ "last_run": "2026-12-24T13:56:38",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M549-phase1-blender-collection",
-  "what": "Write M549 prereg + adapt M545/M547 Phase-1 collection protocol to Blender v1 (reference m411/m457: headless generate .blend with magenta cube, GUI open, detect magenta/object, selection verify, arrow-key movement, parse .blend x headless for audit only); 20 tasks seed60 from m544 plan (start -6..6, target -8..8, step 1/key, excluding existing pairs); per task capture pre.png, target_template.png (open target_x .blend screenshot), stepXX_post.png, noop_01.png, undo.png; manifest records x only for audit; generic pixel calibration with shared tol=0.004 (success/wrong-template FPR/noop diff/undo diff); 1 collection session <=30min; 0 train; keep QGIS canonical/cleanup own pids; 549-collect-ok = 20/20 valid + 5 frame types present (intentional noop==final post allowed) + no accidental dup/bad png + no leftover pids + QGIS canonical ok; save artifacts/computer_use/m5v/phase1_screenshot_target_v1/blender_v1 + results/computer_use/m549_phase1_blender_collection.json + M549_RESULTS.md",
-  "moves": "H' Phase-1: collect Blender v1 Task A visual-target/pre-post-noop-undo frames (1 collection session, 0 training)",
-  "expected_delta": "Blender Phase-1 dataset (20 tasks x 5 frame types) + generic calibration stats (tol 0.004); m549 JSON + M549_RESULTS.md; verdict 549-collect-ok; 1 collect session / 0 train",
-  "stop_rule": "<=30min single collection session; 0 training; own Blender/QGIS pids cleanup only; temp/data only under artifacts/computer_use/m5v/phase1_screenshot_target_v1; restore/verify QGIS canonical; no Florence; save partial manifest/JSON if interrupted",
-  "why": "M548 fixed shared tol 0.004 on Scribus+Inkscape; Blender is third train app needed before Phase-1 model training and leave-one-app-out GIMP evaluation (GIMP remains untouched holdout)",
-  "cost": "<=30min collection (1 session, cap null); today train 0/600, collect 2 cap null"
+  "id": "M550-three-app-generic-detector-calibration",
+  "what": "Write M550 prereg + read-only calibration script on M545 Scribus + M547 Inkscape + M549 Blender frames: test generic saturated-foreground detector refinement (ignore components touching image border AND/OR pick component most similar to target template's object; no app-specific color/parser), recompute success tol=0.004 (correct rate), distinct-target all-pairs wrong-template FPR (exclude same-target pairs), noop/undo diff stats; if all 3 apps correct 20/20 and FPR<=5%, update m544_phase1_collect_prep.py center/success helpers to refined generic rule; write results/computer_use/m550_detector_calibration.json + M550_RESULTS.md; 550-ok = 3-app table + refined detector results + helper update (or truthful failure) + check_status_numbers passes; 0 train/0 collect/0 inference/no app launches",
+  "moves": "H' Phase-1: refine generic screenshot detector and recalibrate across 3 train apps (read-only/script prep)",
+  "expected_delta": "m550_detector_calibration.json 3-app detector results (correct 20/20 each, distinct-target FPR<=5%), helper update, M550_RESULTS.md; check_status_numbers passes; verdict 550-ok; 0 train/0 collect",
+  "stop_rule": "read-only image/JSON stats + script edit/compile/dry-run only: no app launches, 0 train/0 collect, no model inference; GIMP holdout untouched; do not alter existing result JSONs; no Florence; <=15min",
+  "why": "M549 partial: generic largest-saturated-component detector lost task5 to UI element; all three train apps need a robust generic rule before GIMP holdout collection/training evaluation",
+  "cost": "<=15min read-only; today train 0/600, collect 3 cap null"
  },
  "attempts": [
   {
@@ -3945,6 +3945,11 @@
    "date": "2026-12-24",
    "action": "M548 Scribus+Inkscape joint tolerance calibration + helper default tol update to 0.004",
    "result": "548-ok: chosen shared tol 0.004, Scribus 20/20 FPR 3.68%, Inkscape 20/20 FPR 2.89%, pooled 1.0/3.29%; compile+dry-run pass; 0 train/0 collect/0 inference"
+  },
+  {
+   "date": "2026-12-24",
+   "action": "M549 H' Phase-1 Blender v1 Task A collection (20 tasks seed60, pre/target_template/post/noop/undo frames) + generic calibration",
+   "result": "partial: 20/20 valid, 100 PNG (dup23=20 intentional noop==post + 3 intentional pre==undo), 5 frame types ok, no leftovers/QGIS ok; detector 19/20 (task5 UI compete), distinct-target wrong FPR 0.83%; 953.3s; 0 train/1 collect"
   }
  ],
  "blockers": [
@@ -3986,7 +3991,7 @@
   "train_minutes_today": 0.0,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
-  "collect_sessions_today": 2,
+  "collect_sessions_today": 3,
   "collect_cap": null,
   "collect_cap_note": "unlimited per user approval 2026-12-20 (docs/AUTONOMY.md v1.8)"
  },
@@ -4774,7 +4779,8 @@
   "m545_phase1_scribus_collection_partial": "M545 H' Phase-1 Scribus Task A collection PARTIAL (1 collect session, 0 train; 373.0s=6.22min): 20/20 valid tasks, 25 steps, 105 PNGs (85 unique, 20 dup all intentional noop_01 == final post), 5 frame types pre/target_template/post/noop/undo all present, bad_png 0, remaining_pids [], QGIS canonical ok. Generic pixel calibration: correct final-vs-target center diff max 0.00128; noop diff 0/0; changed diff median 0.337; undo diff median 0.044; wrong-template FPR at old tol 0.02 = 96/380 (25.26% >5% fail); offline calibrated tol 0.002 -> correct 20/20, wrong FPR 6/380=1.58% <=5% (tol 0.001 correct 15/20). Script verdict partial due locked uniqueness rule (intentional noop dup). Output m545_phase1_scribus_collection.json + m545_calibration.json + M545_RESULTS.md; GOAL v2.62 report v2.90.",
   "m546_calibration_acceptance_546_ok": "M546 calibration acceptance + helper update 546-OK (read-only/script edit; 0 train/0 collect/0 inference/no app launch): m544_phase1_collect_prep.py generic_success default tol_norm_width changed 0.02 -> 0.002; docstring notes noop_01 == final_post intentional identical control must be excluded from duplicate check; py_compile OK + dry-run 4 apps x 20 tasks prep_ok true; signature verified default 0.002. M545 Scribus dataset accepted for train-app use (20/20 valid, 5 frame types, 105 PNG/85 unique, dup20 intentional noop==post; tol 0.002 correct 20/20, wrong-template FPR 1.58% <=5%). Output M546_RESULTS.md; GOAL v2.63 report v2.91.",
   "m547_phase1_inkscape_collection_collected_ok": "M547 H' Phase-1 Inkscape v7 Task A collection collected-OK (1 collect session, 0 train; 485.8s=8.10min): 20/20 valid tasks, 24 steps, 104 PNGs (84 unique; 20 dups all intentional noop==final post, 0 accidental), 5 frame types pre/target_template/post/noop/undo ok, bad_png 0, remaining_pids [], QGIS canonical ok. Calibration: final-vs-target center diff median 0 max 0.00361; shared tol=0.002 correct 17/20=0.85 (3 miss), wrong-template FPR 7/380=1.84%; tol=0.004 -> correct 20/20=1.0, wrong FPR 11/380=2.89% <=5%; noop diff 0.0; changed diff median 2.28; undo diff median 0.574. Need joint Scribus+Inkscape tol=0.004 check before helper default update. Output m547 JSON + M547_RESULTS.md; GOAL v2.64 report v2.92.",
-  "m548_joint_calibration_548_ok": "M548 Scribus+Inkscape joint calibration 548-OK (read-only stats + script edit; 0 train/0 collect/0 inference/no app launches): shared tol=0.004 selected; Scribus correct 20/20 wrong-template FPR 3.68% (tol 0.002 was 1.58%); Inkscape correct 20/20 FPR 2.89% (tol 0.002 was 17/20); pooled correct 1.0 FPR 3.29% <=5%; updated m544_phase1_collect_prep.py generic_success default tol_norm_width=0.004; py_compile OK + dry-run prep_ok true; signature verified 0.004. Output m548_joint_calibration.json + M548_RESULTS.md; GOAL v2.65 report v2.93."
+  "m548_joint_calibration_548_ok": "M548 Scribus+Inkscape joint calibration 548-OK (read-only stats + script edit; 0 train/0 collect/0 inference/no app launches): shared tol=0.004 selected; Scribus correct 20/20 wrong-template FPR 3.68% (tol 0.002 was 1.58%); Inkscape correct 20/20 FPR 2.89% (tol 0.002 was 17/20); pooled correct 1.0 FPR 3.29% <=5%; updated m544_phase1_collect_prep.py generic_success default tol_norm_width=0.004; py_compile OK + dry-run prep_ok true; signature verified 0.004. Output m548_joint_calibration.json + M548_RESULTS.md; GOAL v2.65 report v2.93.",
+  "m549_phase1_blender_collection_partial": "M549 H' Phase-1 Blender v1 Task A collection PARTIAL (1 collect session, 0 train; 953.3s=15.89min): 20/20 valid tasks, 20 steps, 100 PNGs (77 unique; dup23 = 20 intentional noop==final post + 3 intentional pre==undo reversibility identity on tasks 04/16/20; 0 accidental), 5 frame types ok, bad_png 0, remaining_pids [], QGIS canonical ok. Generic calibration tol=0.004: success 19/20 (task5 outlier: largest saturated CC right UI element 792px beats cube 775px; in target template UI was 472px); all-pairs wrong FPR 6.05% but 20 pairs are same-target duplicates; distinct-target wrong FPR 3/360=0.83% <=5%; noop diff 0; undo diff median 0.317; changed diff null (all 1-step tasks). Next M550 read-only generic detector refinement (ignore border-touching components / target-template matching) recheck 3 apps. Output m549 JSON + M549_RESULTS.md; GOAL v2.66 report v2.94."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -5102,6 +5108,37 @@
     },
     "helper_default_updated": "m544_phase1_collect_prep.generic_success tol_norm_width=0.004",
     "note": "GIMP holdout untouched; Blender pending recheck"
+   },
+   "phase1_blender_collection_m549": {
+    "date": "2026-12-24",
+    "status": "partial_collected",
+    "n_valid": 20,
+    "n_tasks": 20,
+    "n_steps": 20,
+    "n_pngs": 100,
+    "n_unique_pngs": 77,
+    "duplicate_groups_total": 23,
+    "intentional_noop_post_dups": 20,
+    "intentional_pre_undo_dups": 3,
+    "accidental_dup_groups": 0,
+    "bad_png": 0,
+    "frame_types_ok": true,
+    "remaining_pids": [],
+    "qgis_ok": true,
+    "seconds": 953.3,
+    "calibration": {
+     "success_tol0004_rate": 0.95,
+     "outlier_task": 5,
+     "outlier_cause": "largest saturated component picked right UI element (792px) over cube (775px); target template UI component smaller 472px",
+     "all_pairs_wrong_fpr": 0.0605,
+     "same_target_pairs": 20,
+     "distinct_target_wrong_fpr": 0.0083,
+     "noop_diff_median": 0.0,
+     "undo_diff_median": 0.317,
+     "changed_diff_median": null
+    },
+    "data_dir": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/blender_v1 (gitignored)",
+    "evidence": "m549_phase1_blender_collection.json, M549_RESULTS.md"
    }
   }
  },
