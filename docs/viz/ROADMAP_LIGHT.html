@@ -228,25 +228,25 @@
 
 <div class="wrap">
   <header class="hero">
-    <div class="kicker">MioArgus · 2026-11-19 → 2026-12-22</div>
-    <h1>项目<em>路线图</em><br/>33 天，44 个里程碑</h1>
+    <div class="kicker">MioArgus · 2026-11-19 → 2026-12-24</div>
+    <h1>项目<em>路线图</em><br/>35 天，50 个里程碑</h1>
     <p class="lede">
-      验证一个 10⁸ 参数的接地策略能否在长任务上替代通用大模型。合成 Tk 记分板 5/5 之后转向真实 GUI：
-      候选排序 97.71%，像素策略在四类自绘应用上 live 40/40（127,009 参数，单步前向 0.38–0.49 ms）。
+      验证专用像素策略 + 环境反馈能否在真实 GUI 任务上匹配通用大模型、成本低两个数量级。
+      四类非地图应用 best live 120/120（127,009 参数，~10⁵ 非 10⁸）；同任务 8B 零样本 exact 1/16；端到端 12.9–41.9 s/task。
     </p>
     <div class="chips">
-      <div class="chip"><b>33</b> 天</div>
-      <div class="chip"><b>44</b> 个里程碑</div>
-      <div class="chip"><b>11</b> 个押注（6 弃 / 5 通）</div>
-      <div class="chip ok">合成记分板 <b>5 / 5</b></div>
-      <div class="chip">真实 GUI <b>97.71%</b></div>
-      <div class="chip">像素策略 <b>40 / 40</b></div>
+      <div class="chip"><b>35</b> 天</div>
+      <div class="chip"><b>50</b> 个里程碑</div>
+      <div class="chip"><b>12</b> 个押注（7 弃 / 5 通）</div>
+      <div class="chip ok">像素 live <b>120 / 120</b></div>
+      <div class="chip">8B 同任务 <b>1/16</b></div>
+      <div class="chip bad">端到端 <b>非 1/100</b></div>
     </div>
     <p class="xlink"><a href="/argus/">← 项目介绍：一次训练到底跑了什么</a> · <a href="/argus/#usage">使用教程</a></p>
   </header>
 
   <section id="timeline">
-    <div class="sec-head"><h2>时间轴</h2><span class="rule"></span><span class="range">九个阶段 · 左侧虚线为押注，可点开</span></div>
+    <div class="sec-head"><h2>时间轴</h2><span class="rule"></span><span class="range">十个阶段 · 左侧虚线为押注，可点开</span></div>
 
     <div class="sec-head"><h2>一 · 立项</h2><span class="rule"></span><span class="range">11-19 → 12-04 · 建立可测指标</span></div>
     <div id="g1"></div>
@@ -274,21 +274,24 @@
 
     <div class="sec-head"><h2>九 · 像素策略</h2><span class="rule"></span><span class="range">12-20 → 12-22 · 四类应用、训练冲刺、折间验证、成本、第二模板</span></div>
     <div id="g9"></div>
+
+    <div class="sec-head"><h2>十 · 泛化与基线</h2><span class="rule"></span><span class="range">12-22 → 12-24 · 旋转任务、8B 基线、端到端成本、跨类零样本</span></div>
+    <div id="g10"></div>
   </section>
 
   <div class="sec-head"><h2>项目结论</h2><span class="rule"></span><span class="range">三条，均附条件</span></div>
   <div class="grid3">
     <div class="panel">
-      <h4>合成 Tk：记分板 5 / 5</h4>
-      <p>apps 5/5 · steps 20/20 · vs 8B 108/100/86% · cost <span style="color:#e6f2ff">1/112</span> · offline ✓（2026-12-16 冻结）。</p>
+      <h4>像素策略：四类 best live 120/120</h4>
+      <p>Inkscape / Scribus / Blender / GIMP 各 30/30（含 Scribus 修复闭环）；x+z 联合 20/20；旋转 9/10。</p>
     </div>
     <div class="panel">
-      <h4>真实 GUI：候选排序</h4>
-      <p>7,745 参数排序器 top1 <span style="color:#e6f2ff">97.71%</span>（175 行）vs 8B 截图零样本 29.14%；输入不对称，属辅助线（M5-A）。</p>
+      <h4>同任务大模型基线</h4>
+      <p>Qwen3-VL-8B 4-bit 零样本 exact <span style="color:#e6f2ff">1/16</span>、MAE 13.0 键；few-shot / 显式标定未改善；8B 非 10¹⁰。</p>
     </div>
     <div class="panel">
-      <h4>像素策略：四类应用 40/40</h4>
-      <p>Inkscape / Scribus / Blender / GIMP：v1 120/120、best <span style="color:#e6f2ff">40/40</span>；127,009 参数；前向 0.38–0.49 ms。</p>
+      <h4>三条硬边界</h4>
+      <p>端到端 <span style="color:#e6f2ff">12.9–41.9 s</span>（1.03–3.35×，非 1/100）；参数 <span style="color:#e6f2ff">127,009</span>（~10⁵ 非 10⁸）；跨类零样本 0.196 不成立。</p>
     </div>
   </div>
 
@@ -296,18 +299,18 @@
   <div class="grid3">
     <div class="panel">
       <h4>可以说</h4>
-      <div class="big" style="color:var(--ok)">40 / 40</div>
-      <p>四类自绘应用像素策略（矢量 / 排版 / 3D / 光栅），127,009 参数，单任务模板。</p>
+      <div class="big" style="color:var(--ok)">120 / 120</div>
+      <p>四类非地图应用像素策略（127,009 参数，外部校验），同任务 8B 零样本 1/16。</p>
     </div>
     <div class="panel">
       <h4>不能说</h4>
-      <div class="big" style="color:var(--bad)">通用 GUI</div>
-      <p>跨类别零样本不成立；任务模板单一；折间方差；成本仅前向；参数约 10⁵ 不是 10⁸。</p>
+      <div class="big" style="color:var(--bad)">1/100</div>
+      <p>端到端 1.03–3.35× 同量级；参数 ~10⁵ 非 10⁸；跨类零样本不成立；单任务模板。</p>
     </div>
     <div class="panel">
       <h4>下一步</h4>
-      <div class="big">第二模板</div>
-      <p>z 轴已验证（live 20/20）；下一步更多任务类型与应用，KiCad 标定已通过。</p>
+      <div class="big">缺口</div>
+      <p>同任务 10¹⁰ 级基线、端到端提速、更多任务模板与应用（KiCad 标定已通过）。</p>
     </div>
   </div>
 
@@ -340,7 +343,7 @@
   </ol>
 
   <footer>
-    数据源：results/paper/ROADMAP.md · CLAIMS_v2.md（C1–C17）· M4_ACHIEVED_1216.md · M5_REAL_GUI_REPORT.md · GOAL_MILESTONES.md
+    数据源：results/paper/ROADMAP.md · CLAIMS_v2.md（C1–C17）· M4_ACHIEVED_1216.md · M5_REAL_GUI_REPORT.md · M486_CLAIM_GAP_ANALYSIS.md · GOAL_MILESTONES.md
   </footer>
 </div>
 
@@ -527,7 +530,32 @@
 
     {g:9,id:"P43",t:"候选扩展：KiCad 标定通过，FreeCAD 无像素链路",s:"第五 / 第六候选应用探针。",
      note:"KiCad pcbnew 连续像素移动约 0.2625 mm/px，标定通过，尚未建数据 / 策略 / live；FreeCAD 3D 视图无方向键 / 拖拽移动，判 blocker。",
-     kv:[["KiCad","标定通过"],["FreeCAD","blocker"]],tag:"warn",ev:"M428 / M429 / M433_RESULTS"}
+     kv:[["KiCad","标定通过"],["FreeCAD","blocker"]],tag:"warn",ev:"M428 / M429 / M433_RESULTS"},
+
+    // ---------------------------------------------------------------- 幕十 泛化与基线
+    {g:10,id:"P44",t:"第三任务类型：旋转（Blender）",s:"立方体 90° 对称 → 加非对称标记 v2；5° 网格未改善。",
+     note:"v1 7/10 partial（MAE 15.64°）；非对称 v2 loss 0.00003、MAE 11.40°、live 9/10 strong；5° 网格 45 任务未改善（15.75°）。",
+     kv:[["v2 live","9/10"],["MAE","11.40°"]],tag:"ok",ev:"M471–M484_RESULTS"},
+
+    {g:10,id:"P45",t:"主命题缺口对账",s:"已达成 vs 主命题还差什么：大模型基线、端到端成本、参数口径。",
+     note:"实际策略 127,009 参数（~10⁵，不是 10⁸；8B 的 1/62,988）；缺同任务 10¹⁰ 基线、端到端成本未测、任务模板单一。",
+     kv:[["参数","127,009"],["参数比","1/62,988"]],tag:"warn",ev:"M486_CLAIM_GAP_ANALYSIS"},
+
+    {g:10,id:"P46",t:"同任务 VLM 基线：8B 零样本 exact 1/16",s:"本地 Qwen3-VL-8B-Instruct 4-bit，16 对同任务留出对。",
+     note:"零样本 1/16、hit±1 2/16、MAE 13.0 键；每类 2 个示例 few-shot 未改善（14.56）；显式线性标定仍 1/16、hit±1 3/16。边界：8B 非 10¹⁰、16 对小样本。",
+     kv:[["exact","1/16"],["MAE","13.0 键"]],tag:"warn",ev:"M488 / M490 / M500_RESULTS"},
+
+    {g:10,id:"P47",t:"端到端成本：每任务 12.9–41.9 s",s:"前向只占 0.0017–0.0051%，瓶颈在应用启动 / 等待 / 校验 / 清理。",
+     note:"best 检查点每任务 12.92–41.85 s，vs 8B 12.5 s/task 为 1.03–3.35×：端到端同量级，不是 1/100；前向 39,334–50,314× 仅模型前向。",
+     kv:[["端到端","12.9–41.9 s"],["vs 8B","1.03–3.35×"]],tag:"bad",ev:"M492 / M493_RESULTS"},
+
+    {g:10,id:"P48",t:"best live 扩样 + Scribus 修复闭环",s:"四类各 20 个新任务 → 78/80（Scribus 18/20），诊断 x>203 域外外推。",
+     note:"补采右侧 15 任务 → 组合训练 280.87 s → 同 20 任务 live 20/20；合并 best 检查点 live 120/120（四类各 30/30）。",
+     kv:[["扩样","78/80"],["合并","120/120"]],tag:"ok",ev:"M498–M508_RESULTS"},
+
+    {g:10,id:"P49",t:"跨类零样本：0.196，不成立",s:"一类的策略直接用到另一类，12 个跨类对。",
+     note:"mean dose exact 0.1958、MAE 11.804，无一对 ≥0.5；同类 sanity 0.9062 / 0.156。",
+     kv:[["跨类 exact","0.196"],["同类 sanity","0.906"]],tag:"bad",ev:"M517 / M518_RESULTS"}
   ];
 
   // 支路：从主轨分出去、然后熄掉的路线（dead）与仍然通着的支路（live）
@@ -607,7 +635,14 @@
      verdict:"成立：live 40/40",
      kv:[["应用类别","4"],["best live","40/40"]],
      why:"同一套 127,009 参数单头像素策略 + 外部校验，在矢量 / 排版 / 3D / 光栅四类各 30 任务上 v1 120/120、best 40/40。边界：单任务模板、跨类别零样本不成立。",
-     ev:"M395–M461_RESULTS"}
+     ev:"M395–M461_RESULTS"},
+
+    {from:47, dx:-176, dy:-42, label:"押注 · 端到端 1/100", short:"1.03–3.35×", tone:"dead",
+     title:"押注：端到端也能 1/100",
+     verdict:"不成立：端到端 1.03–3.35×",
+     kv:[["前向","39–50k×"],["端到端","12.9–41.9 s"]],
+     why:"前向只占 0.0017–0.0051%，瓶颈在应用启动 / 等待 / 校验 / 清理；相对 8B 12.5 s/task 为 1.03–3.35×，同量级。",
+     ev:"M492 / M493_RESULTS"}
   ];
 
   var BR_GEO = [];
