@@ -573,3 +573,4 @@
 | 2026-12-24 | v2.89 | §6.3 追加 M544 H' Phase-1 采集脚本准备 544-prep-ok（编译+dry-run 4 应用各 20 任务 seed60 通过、GIMP holdout 标记；帧 schema + 通用像素 helper；0 训练/0 采集/0 推理/不启动应用） |
 | 2026-12-24 | v2.90 | §6.3 追加 M545 H' Phase-1 Scribus Task A 采集 partial（20/20 有效、5 类帧 pre/target_template/post/noop/undo、105 PNG；dup=20 全为有意 noop==final post；通用校准 tol=0.02 FPR 25.3% → tol=0.002 correct 20/20/FPR 1.58%；373.0s；0 训练/1 采集） |
 | 2026-12-24 | v2.91 | §6.3 追加 M546 M545 校准接受/helper 修订 546-ok（generic_success 默认 tol 0.002、noop==final post 有意相同说明；编译+dry-run prep_ok；Scribus 20/20 接受；0 训练/0 采集/0 推理/不启动应用） |
+| 2026-12-24 | v2.92 | §6.3 追加 M547 H' Phase-1 Inkscape Task A 采集 collected-ok（20/20 有效、5 类帧、104 PNG/84 唯一、dup20 有意 noop==post；tol=0.002 correct 17/20 max diff 0.0036 → tol=0.004 correct 20/20 FPR 2.89%；485.8s；0 训练/1 采集） |
