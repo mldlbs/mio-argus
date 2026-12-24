@@ -261,3 +261,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-24 | v2.70 | **H' Phase-1 正式训练（欠拟合负结果）**：M553 **553-train-ok**（13.7M 双帧策略 129 样本 GPU 64.64s；loss 0.3326→0.0222 未收敛；GIMP 留出 exact 0/20、MAE 10.4 vs 零 dose 11.4；训练应用 MAE 2.35–2.85/exact 0.05–0.10；0 采集） |
 | 2026-12-24 | v2.71 | **M553 负结果收口**：M554 报告 §6.3.1（M553 13.7M 双帧策略欠拟合负结果：GIMP 留出 exact 0/20/MAE 10.4 vs 零 dose 11.4；训练应用 MAE 2.35–2.85）+ M486 §8 H' 状态（M541–M554、剩余 live/同协议 8B/延长训练）+ changelog v2.99；只读文档；0 训练/0 采集 |
 | 2026-12-24 | v2.72 | **H' 延长训练（仍弱）**：M555 **555-train-ok**（epochs 80→400；GPU 316.75s；loss 0.023→0.006；GIMP 留出 exact 2/20/hit1 5/20/MAE 6.95 vs 零 dose 11.4；训练应用 exact 0.40–0.45/MAE 0.8–1.7；数据规模/跨应用限制，仍不支持 H'；0 采集） |
+| 2026-12-24 | v2.73 | **M555 延长训练收口**：M556 报告 §6.3.2（M553 vs M555：400ep GPU 316.75s loss 0.006；GIMP 留出 exact 0.10/hit1 0.25/MAE 6.95 vs 零 dose 11.4；训练应用 exact 0.40–0.45/MAE 0.8–1.1；欠拟合部分改善但留出仍弱/数据规模限制，仍不支持 H'）+ M486 §8 更新 + changelog v3.01；只读文档；0 训练/0 采集 |
