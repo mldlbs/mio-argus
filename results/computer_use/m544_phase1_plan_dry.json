@@ -1,0 +1,965 @@
+{
+ "summary": {
+  "meta": {
+   "note": "M544 Phase-1 collection PREP dry-run only: task generation + frame plan schema; no app launches, 0 collection, 0 training, 0 inference",
+   "seed": 60,
+   "n_tasks_per_app": 20,
+   "holdout_app": "gimp_v1",
+   "n_apps": 4
+  },
+  "apps": {
+   "inkscape_v7": {
+    "n_tasks": 20,
+    "holdout_app": false,
+    "x_range": {
+     "start": [
+      16,
+      196
+     ],
+     "target_bounds": [
+      10,
+      210
+     ]
+    },
+    "first_task": {
+     "task": 1,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 94.0,
+     "target_x": 66.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    "frame_plan_sample": {
+     "pre": "inkscape_v7/task01/pre.png",
+     "target_template": "inkscape_v7/task01/target_template.png",
+     "step_post_pattern": "inkscape_v7/task01/step{st:02d}_post.png",
+     "noop": "inkscape_v7/task01/noop_01.png",
+     "undo": "inkscape_v7/task01/undo.png"
+    }
+   },
+   "scribus_v1": {
+    "n_tasks": 20,
+    "holdout_app": false,
+    "x_range": {
+     "start": [
+      24,
+      216
+     ],
+     "target_bounds": [
+      12,
+      236
+     ]
+    },
+    "first_task": {
+     "task": 1,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 102.0,
+     "target_x": 88.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    "frame_plan_sample": {
+     "pre": "scribus_v1/task01/pre.png",
+     "target_template": "scribus_v1/task01/target_template.png",
+     "step_post_pattern": "scribus_v1/task01/step{st:02d}_post.png",
+     "noop": "scribus_v1/task01/noop_01.png",
+     "undo": "scribus_v1/task01/undo.png"
+    }
+   },
+   "blender_v1": {
+    "n_tasks": 20,
+    "holdout_app": false,
+    "x_range": {
+     "start": [
+      -6,
+      6
+     ],
+     "target_bounds": [
+      -8,
+      8
+     ]
+    },
+    "first_task": {
+     "task": 1,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": -2.0,
+     "target_x": -5.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    "frame_plan_sample": {
+     "pre": "blender_v1/task01/pre.png",
+     "target_template": "blender_v1/task01/target_template.png",
+     "step_post_pattern": "blender_v1/task01/step{st:02d}_post.png",
+     "noop": "blender_v1/task01/noop_01.png",
+     "undo": "blender_v1/task01/undo.png"
+    }
+   },
+   "gimp_v1": {
+    "n_tasks": 20,
+    "holdout_app": true,
+    "x_range": {
+     "start": [
+      24,
+      196
+     ],
+     "target_bounds": [
+      12,
+      216
+     ]
+    },
+    "first_task": {
+     "task": 1,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 102.0,
+     "target_x": 88.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    "frame_plan_sample": {
+     "pre": "gimp_v1/task01/pre.png",
+     "target_template": "gimp_v1/task01/target_template.png",
+     "step_post_pattern": "gimp_v1/task01/step{st:02d}_post.png",
+     "noop": "gimp_v1/task01/noop_01.png",
+     "undo": "gimp_v1/task01/undo.png"
+    }
+   }
+  },
+  "validation_errors": [],
+  "generic_helpers": [
+   "generic_success(current_png, target_template_png, tol_norm_width)",
+   "generic_diff(png_a, png_b)"
+  ],
+  "prep_ok": true
+ },
+ "plans": {
+  "inkscape_v7": {
+   "app": "inkscape_v7",
+   "unit": "svg_units",
+   "step_per_key": 2.0,
+   "holdout_app": false,
+   "n_tasks": 20,
+   "task_range": {
+    "start": [
+     16,
+     196
+    ],
+    "target_bounds": [
+     10,
+     210
+    ]
+   },
+   "tasks": [
+    {
+     "task": 1,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 94.0,
+     "target_x": 66.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 2,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 83.0,
+     "target_x": 107.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 3,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 135.0,
+     "target_x": 103.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 4,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 39.0,
+     "target_x": 19.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 5,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 115.0,
+     "target_x": 103.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 6,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 179.0,
+     "target_x": 191.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 7,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 58.0,
+     "target_x": 78.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 8,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 175.0,
+     "target_x": 155.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 9,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 169.0,
+     "target_x": 121.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 10,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 93.0,
+     "target_x": 73.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 11,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 161.0,
+     "target_x": 185.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 12,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 77.0,
+     "target_x": 121.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 13,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 81.0,
+     "target_x": 57.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 14,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 164.0,
+     "target_x": 180.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 15,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 142.0,
+     "target_x": 174.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 16,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 24.0,
+     "target_x": 12.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 17,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 36.0,
+     "target_x": 56.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 18,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 115.0,
+     "target_x": 71.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 19,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 102.0,
+     "target_x": 134.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    },
+    {
+     "task": 20,
+     "app": "inkscape_v7",
+     "holdout_app": false,
+     "start_x": 35.0,
+     "target_x": 79.0,
+     "unit": "svg_units",
+     "step_per_key": 2.0
+    }
+   ],
+   "frame_plan_sample": {
+    "pre": "inkscape_v7/task01/pre.png",
+    "target_template": "inkscape_v7/task01/target_template.png",
+    "step_post_pattern": "inkscape_v7/task01/step{st:02d}_post.png",
+    "noop": "inkscape_v7/task01/noop_01.png",
+    "undo": "inkscape_v7/task01/undo.png"
+   }
+  },
+  "scribus_v1": {
+   "app": "scribus_v1",
+   "unit": "pt",
+   "step_per_key": 1.0,
+   "holdout_app": false,
+   "n_tasks": 20,
+   "task_range": {
+    "start": [
+     24,
+     216
+    ],
+    "target_bounds": [
+     12,
+     236
+    ]
+   },
+   "tasks": [
+    {
+     "task": 1,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 102.0,
+     "target_x": 88.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 2,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 91.0,
+     "target_x": 103.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 3,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 143.0,
+     "target_x": 127.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 4,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 47.0,
+     "target_x": 37.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 5,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 123.0,
+     "target_x": 117.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 6,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 187.0,
+     "target_x": 193.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 7,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 209.0,
+     "target_x": 199.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 8,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 102.0,
+     "target_x": 78.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 9,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 155.0,
+     "target_x": 131.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 10,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 177.0,
+     "target_x": 153.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 11,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 101.0,
+     "target_x": 91.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 12,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 169.0,
+     "target_x": 181.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 13,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 85.0,
+     "target_x": 107.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 14,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 40.0,
+     "target_x": 28.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 15,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 205.0,
+     "target_x": 191.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 16,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 211.0,
+     "target_x": 199.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 17,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 152.0,
+     "target_x": 168.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 18,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 117.0,
+     "target_x": 99.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 19,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 158.0,
+     "target_x": 150.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 20,
+     "app": "scribus_v1",
+     "holdout_app": false,
+     "start_x": 44.0,
+     "target_x": 54.0,
+     "unit": "pt",
+     "step_per_key": 1.0
+    }
+   ],
+   "frame_plan_sample": {
+    "pre": "scribus_v1/task01/pre.png",
+    "target_template": "scribus_v1/task01/target_template.png",
+    "step_post_pattern": "scribus_v1/task01/step{st:02d}_post.png",
+    "noop": "scribus_v1/task01/noop_01.png",
+    "undo": "scribus_v1/task01/undo.png"
+   }
+  },
+  "blender_v1": {
+   "app": "blender_v1",
+   "unit": "units",
+   "step_per_key": 1.0,
+   "holdout_app": false,
+   "n_tasks": 20,
+   "task_range": {
+    "start": [
+     -6,
+     6
+    ],
+    "target_bounds": [
+     -8,
+     8
+    ]
+   },
+   "tasks": [
+    {
+     "task": 1,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": -2.0,
+     "target_x": -5.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 2,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": -2.0,
+     "target_x": 0.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 3,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": 1.0,
+     "target_x": -2.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 4,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": 6.0,
+     "target_x": 5.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 5,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": -4.0,
+     "target_x": -8.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 6,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": 0.0,
+     "target_x": -6.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 7,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": -4.0,
+     "target_x": -7.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 8,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": 3.0,
+     "target_x": -2.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 9,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": -2.0,
+     "target_x": -4.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 10,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": 6.0,
+     "target_x": 8.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 11,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": -5.0,
+     "target_x": -7.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 12,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": 5.0,
+     "target_x": 3.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 13,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": 2.0,
+     "target_x": 5.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 14,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": -1.0,
+     "target_x": -5.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 15,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": 2.0,
+     "target_x": -4.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 16,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": -6.0,
+     "target_x": -7.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 17,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": 5.0,
+     "target_x": 8.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 18,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": 5.0,
+     "target_x": 1.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 19,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": -1.0,
+     "target_x": 5.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 20,
+     "app": "blender_v1",
+     "holdout_app": false,
+     "start_x": 1.0,
+     "target_x": 2.0,
+     "unit": "units",
+     "step_per_key": 1.0
+    }
+   ],
+   "frame_plan_sample": {
+    "pre": "blender_v1/task01/pre.png",
+    "target_template": "blender_v1/task01/target_template.png",
+    "step_post_pattern": "blender_v1/task01/step{st:02d}_post.png",
+    "noop": "blender_v1/task01/noop_01.png",
+    "undo": "blender_v1/task01/undo.png"
+   }
+  },
+  "gimp_v1": {
+   "app": "gimp_v1",
+   "unit": "px",
+   "step_per_key": 1.0,
+   "holdout_app": true,
+   "n_tasks": 20,
+   "task_range": {
+    "start": [
+     24,
+     196
+    ],
+    "target_bounds": [
+     12,
+     216
+    ]
+   },
+   "tasks": [
+    {
+     "task": 1,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 102.0,
+     "target_x": 88.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 2,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 91.0,
+     "target_x": 103.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 3,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 143.0,
+     "target_x": 127.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 4,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 47.0,
+     "target_x": 37.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 5,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 123.0,
+     "target_x": 117.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 6,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 187.0,
+     "target_x": 193.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 7,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 66.0,
+     "target_x": 76.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 8,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 183.0,
+     "target_x": 173.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 9,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 177.0,
+     "target_x": 153.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 10,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 101.0,
+     "target_x": 91.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 11,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 169.0,
+     "target_x": 181.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 12,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 85.0,
+     "target_x": 107.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 13,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 40.0,
+     "target_x": 28.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 14,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 89.0,
+     "target_x": 77.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 15,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 172.0,
+     "target_x": 180.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 16,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 150.0,
+     "target_x": 166.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 17,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 46.0,
+     "target_x": 24.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 18,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 32.0,
+     "target_x": 26.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 19,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 44.0,
+     "target_x": 54.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    },
+    {
+     "task": 20,
+     "app": "gimp_v1",
+     "holdout_app": true,
+     "start_x": 104.0,
+     "target_x": 126.0,
+     "unit": "px",
+     "step_per_key": 1.0
+    }
+   ],
+   "frame_plan_sample": {
+    "pre": "gimp_v1/task01/pre.png",
+    "target_template": "gimp_v1/task01/target_template.png",
+    "step_post_pattern": "gimp_v1/task01/step{st:02d}_post.png",
+    "noop": "gimp_v1/task01/noop_01.png",
+    "undo": "gimp_v1/task01/undo.png"
+   }
+  }
+ }
+}
