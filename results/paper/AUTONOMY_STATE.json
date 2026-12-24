@@ -1,19 +1,19 @@
 {
- "version": 795,
- "updated": "2026-12-24T17:09:20",
- "last_run": "2026-12-24T17:09:20",
+ "version": 796,
+ "updated": "2026-12-24T17:40:51",
+ "last_run": "2026-12-24T17:40:51",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M557-qwen3vl-8b-gimp-holdout-same-protocol-baseline",
-  "what": "Write M557 prereg + script (system python, TRANSFORMERS_OFFLINE=1/HF_HUB_OFFLINE=1, Qwen/Qwen3-VL-8B-Instruct 4-bit already cached) evaluating 20 held-out GIMP Phase-1 tasks: input two 392x248 images (current pre screenshot + target_template screenshot), prompt only says first image current, second target template with object at desired position, arrow keys move object horizontally, reply ONLY signed integer number of key presses in [-15,15] (no app ID/numeric coords/units/step info, same input protocol as small policy); parse integer, clamp ±15; compute dose exact/hit±1/MAE vs true dose from GIMP audit labels (scoring only) and zero-dose baseline 11.4 and M555 small-policy result (exact 0.10/hit1 0.25/MAE 6.95); 0 train/0 collect; blocking-instrument offline ~1min; save results/computer_use/m557_qwen3vl_gimp_holdout_baseline.json + M557_RESULTS.md; 557-measurement-ok = all 20 inferred and saved",
-  "moves": "H' Phase-1: same-protocol local Qwen3-VL-8B 4-bit baseline on held-out GIMP 20 tasks (0 collection, 0 training; blocking-instrument offline)",
-  "expected_delta": "20-pair VLM dose predictions + exact/hit1/MAE vs small policy M555 and zero-dose baseline; m557 JSON + M557_RESULTS.md; verdict 557-measurement-ok; 0 train/0 collect",
-  "stop_rule": "<=25min offline inference; 0 train/0 collect; local model only (Qwen3-VL-8B cached, TRANSFORMERS_OFFLINE=1), no network, no Florence; save partial JSON if interrupted; GIMP used only for this frozen evaluation",
-  "why": "Complete H' Phase-1 comparison under same image-only input protocol: M555 small 13.7M policy vs local Qwen3-VL-8B (8B not 10^10) on held-out GIMP tasks",
-  "cost": "<=25min offline blocking-instrument; today train 6.36/600, collect 4 cap null"
+  "id": "M558-phase1-full-result-consolidation",
+  "what": "Read-only docs update: append M557 comparison block to M5_REAL_GUI_REPORT section 6.3.3 (same-protocol table: M555 13.7M small policy exact 0.10/hit1 0.25/MAE 6.95 vs Qwen3-VL-8B 4-bit M557 exact 0.05/hit1 0.05/MAE 11.7 vs zero-dose baseline 11.4; both weak on held-out GIMP; 8B not 10^10; still does not support H'); update M486_CLAIM_GAP_ANALYSIS.md section 8 H' status (Phase-1 closure: both models weak; next direction requires larger cross-app data/multi-task/more apps/held-out version and better representation, NOT more tuning on same 129-sample setup; 10^10 untested); append changelog v3.03; GOAL v2.75; write results/computer_use/M558_RESULTS.md; 558-ok = docs updated and check_status_numbers passes; 0 train/0 collect",
+  "moves": "H' Phase-1 wrap-up: consolidate same-protocol VLM comparison and close Phase-1 with honest negative/weak conclusion (read-only docs)",
+  "expected_delta": "report section 6.3.3 + M486 section 8 H' closure update + changelog v3.03 + GOAL v2.75 + M558_RESULTS.md; check_status_numbers passes; verdict 558-ok; 0 train/0 collect",
+  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no Florence",
+  "why": "M557 completes the same-protocol 8B comparison; both models weak on held-out GIMP under small-data Phase-1; record closure and remaining boundaries honestly",
+  "cost": "<=10min read-only; today train 6.36/600, collect 4 cap null"
  },
  "attempts": [
   {
@@ -3985,6 +3985,11 @@
    "date": "2026-12-24",
    "action": "M556 M555 extended-training result consolidation report 6.3.2 + M486 section 8 update (read-only docs)",
    "result": "556-ok: report 6.3.2 + M486 section 8 + GOAL v2.73 + changelog v3.01; check_status_numbers passes; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-24",
+   "action": "M557 same-protocol Qwen3-VL-8B 4-bit GIMP holdout 20-task offline baseline",
+   "result": "557-measurement-ok: 20/20 valid; exact 0.05 (1/20), hit1 0.05, MAE 11.7 vs zero-dose 11.4; M555 small policy 2/20/6.95 slightly better but both weak; 63.0s; 0 train/0 collect"
   }
  ],
  "blockers": [
@@ -4822,7 +4827,8 @@
   "m553_phase1_train_553_train_ok_underfit_negative": "M553 H' Phase-1 training run 553-train-ok (1 train run, 0 collect; cuda; train 64.64s=1.08min; elapsed 79.5s): Phase1DualFrameNet 13,699,585 params trained on 129 samples from Inkscape/Scribus/Blender only (GIMP freeze). loss 0.332635 ep1 -> 0.022222 ep80 still decreasing (undertrained); output magnitude only ±0.06 (~±1 key). Offline holdout GIMP 20 tasks: dose exact 0/20, hit1 0/20, MAE 10.4 keys vs zero-dose baseline 11.4 (weak). Train-app sanity: Inkscape exact 0.05/hit1 0.15/MAE 2.85; Scribus 0.10/0.25/2.35; Blender 0.10/0.30/2.85. Honest negative/weak result: underfit/small-data config does not support H'; not evidence against larger-scale H'. Checkpoint saved. Output m553_phase1_train.json + M553_RESULTS.md; GOAL v2.70 report v2.98; today train 1 run/1.08min.",
   "m554_m553_negative_result_consolidated_554_ok": "M554 M553 negative result consolidation 554-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.1 added (M553 13.7M dual-frame policy 129 samples GPU 64.64s/80 epochs; loss 0.3326->0.0222 still decreasing (underfit); GIMP holdout dose exact 0/20 MAE 10.4 vs zero-dose 11.4; train apps MAE 2.35-2.85; honest negative result, not evidence against larger-scale H'; boundaries small data/single template/10^10 untested/offline); M486 section 8 H' status added (M541 correction, M542-M551 Task A data + generic detector/tol calibration, M552-M553 first 10^7 training negative; next M555 extended training epochs 80->400 single convergence check, then GIMP live holdout + same-protocol Qwen3-VL-8B). Report v2.99 GOAL v2.71 check_status_numbers OK.",
   "m555_extended_training_555_train_ok_weak": "M555 H' Phase-1 extended training (only change vs M553: epochs 80->400) 555-train-ok (1 train run, 0 collect): train 316.75s=5.28min cuda; final loss 0.005974; train apps improved (Inkscape exact 0.45/hit1 0.75/MAE 0.80; Scribus 0.40/0.65/1.10; Blender 0.05/0.45/1.70); GIMP holdout 20 tasks dose exact 0.10 (2/20), hit1 0.25 (5/20), MAE 6.95 vs zero-dose 11.4 (M553 was 0.0/0.0/10.4). Still far weaker than train apps -> data scale / cross-app generalization limit; per prereg no hyperparameter search; still does not support H' at this scale. Checkpoint m555.pt. Output m555 JSON + M555_RESULTS.md; GOAL v2.72 report v3.00.",
-  "m556_m555_result_consolidated_556_ok": "M556 M555 extended-training result consolidation 556-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.2 added (M553 80ep vs M555 400ep: GPU 64.64s->316.75s, loss 0.0222->0.0060; GIMP holdout exact 0->0.10, hit1 0->0.25, MAE 10.4->6.95 vs zero-dose 11.4; train apps Inkscape 0.45/0.75/0.80, Scribus 0.40/0.65/1.10, Blender 0.05/0.45/1.70; underfit partly improved but holdout still weak/data scale limit; no hyperparam search; still does not support H'); M486 section 8 updated; GOAL v2.73 report v3.01."
+  "m556_m555_result_consolidated_556_ok": "M556 M555 extended-training result consolidation 556-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.2 added (M553 80ep vs M555 400ep: GPU 64.64s->316.75s, loss 0.0222->0.0060; GIMP holdout exact 0->0.10, hit1 0->0.25, MAE 10.4->6.95 vs zero-dose 11.4; train apps Inkscape 0.45/0.75/0.80, Scribus 0.40/0.65/1.10, Blender 0.05/0.45/1.70; underfit partly improved but holdout still weak/data scale limit; no hyperparam search; still does not support H'); M486 section 8 updated; GOAL v2.73 report v3.01.",
+  "m557_qwen3vl_gimp_holdout_baseline_557_measurement_ok": "M557 same-protocol Qwen3-VL-8B 4-bit baseline on GIMP holdout 20 tasks 557-measurement-ok (blocking-instrument offline; 0 train/0 collect; 63.0s incl load 19.2s; alloc 6.4GB): input current pre screenshot + target_template screenshot (392x248), prompt only arrow keys + signed integer dose [-15,15], no app ID/coords/units; 20/20 valid parsed; dose exact 1/20=0.05, hit1 0.05, MAE 11.7 keys vs zero-dose baseline 11.4; predictions mostly -1 (16/20), few -15/0. M555 13.7M small policy exact 0.10/hit1 0.25/MAE 6.95 slightly better than 8B VLM but both weak on held-out app; 8B not 10^10; still does not support H'. Output m557 JSON + M557_RESULTS.md; GOAL v2.74 report v3.02."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -5360,6 +5366,27 @@
     "report": "section 6.3.2 M553 vs M555 comparison",
     "gap_analysis": "section 8 H' status updated",
     "next": "M557 same-protocol Qwen3-VL-8B 4-bit GIMP holdout 20-task baseline"
+   },
+   "qwen3vl_gimp_holdout_baseline_m557": {
+    "date": "2026-12-24",
+    "status": "measurement_ok",
+    "model": "Qwen/Qwen3-VL-8B-Instruct 4-bit (system python transformers 5.15.1, offline)",
+    "n": 20,
+    "valid": 20,
+    "dose_exact": 0.05,
+    "dose_hit1": 0.05,
+    "mae_keys": 11.7,
+    "zero_dose_baseline_mae_keys": 11.4,
+    "seconds": 63.0,
+    "load_seconds": 19.2,
+    "mem_alloc_gb": 6.4,
+    "small_policy_m555": {
+     "dose_exact": 0.1,
+     "dose_hit1": 0.25,
+     "mae_keys": 6.95
+    },
+    "comparison": "both weak on held-out GIMP; small 13.7M slightly better than 8B VLM (2/20 vs 1/20 exact, MAE 6.95 vs 11.7); 8B not 10^10; still does not support H'",
+    "evidence": "m557_qwen3vl_gimp_holdout_baseline.json, M557_RESULTS.md"
    }
   }
  },
