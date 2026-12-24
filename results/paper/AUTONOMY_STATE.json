@@ -1,19 +1,19 @@
 {
- "version": 815,
- "updated": "2026-12-25T04:20:39",
- "last_run": "2026-12-25T04:20:39",
+ "version": 816,
+ "updated": "2026-12-25T04:39:33",
+ "last_run": "2026-12-25T04:39:33",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M577-m576-hybrid-result-consolidation",
-  "what": "Read-only docs update: append M576 hybrid live result block to M5_REAL_GUI_REPORT section 6.3.9 (M565 pure generic vs M576 hybrid: <=1 key 18/20 both, <=0.5 key 16/20 vs 17/20, audit 19/19 <=1px median/max 1px vs M565 20/20, learned initial keys median 2/abs sum 166, rounds 28 vs 42 (-33%) but total keys 360 vs 308 (+17%), 587.2s vs 542.2s; task1 detector_undecidable_initial and task16 oscillation; conclusion learned M574 prior gives no net gain, generic feedback is primary driver; hybrid not pure learned policy; 13.7M not 10^8/10^10; GIMP eval-only no tuning; not H' solved); update M486_CLAIM_GAP_ANALYSIS.md section 8 with hybrid conclusion and next direction (cross-app appearance/layout diversity collection or stronger pretrained vision backbone/architecture; stop same-template seed scaling); append changelog v3.22; GOAL v2.95; write results/computer_use/M577_RESULTS.md; 577-ok = docs updated and check_status_numbers passes; 0 train/0 collect",
-  "moves": "H' Phase-2 hybrid wrap-up: consolidate M576 result and set next direction (read-only docs)",
-  "expected_delta": "report section 6.3.9 + M486 section 8 update + changelog v3.22 + GOAL v2.95 + M577_RESULTS.md; check_status_numbers passes; verdict 577-ok; 0 train/0 collect",
-  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no Florence",
-  "why": "M576 hybrid live result shows no net success/efficiency gain over pure generic feedback; must consolidate honestly before selecting next route (appearance diversity or stronger architecture)",
-  "cost": "<=10min read-only; today train 4 runs/37.44min cap 600, collect 6 cap null"
+  "id": "M578-spatial-coordinate-aware-policy",
+  "what": "Write M578 prereg + experiments/computer_use/m578_phase1_spatial_coord_policy.py: architecture fix for H' learned policy: Phase1DualFrameNet currently uses global average pooling (discards spatial coordinates); build coordinate-aware Phase1SpatialNet with 10^7-10^8 params (conv trunk on 6x248x392 dual-frame -> 256x8x13, concatenate normalized x/y coordinate channels + 3x3 conv -> 128x8x13, then spatial soft-argmax over x or flatten head predicting scalar d_c_norm; target y=d_norm*100, MSE); same combined seed60+61+62 387 samples (Scribus 132/Inkscape/Blender 120; GIMP NEVER in training, hard assert no gimp); same protocol seed0/Batch16/LR3e-4/400ep; 1 training run (~12min GPU), save policy_phase1_spatial_m578.pt; evaluate GIMP holdout 20 tasks offline with same M574 metrics (visual err px MAE/max, key-equivalent via M565 px_per_key, <=1 key rate, key MAE unclamped, clamp +/-15 exact/hit1/MAE) + train apps; compare M574 (1.01px/4.77 keys/<=1key 0.20/clamp MAE 3.55) and M565 18/20; gate nightly_audit --fast crop_fit+label_health PASS + prereg + no concurrent training; save results/computer_use/m578_phase1_spatial_coord_policy.json + M578_RESULTS.md; verdict 578-train-ok = train + checkpoint + GIMP eval complete + JSON/MD saved; 0 collect; wall <=30min",
+  "moves": "H' Phase-2 architecture: coordinate-aware spatial model (replace global average pooling) on 387 samples, evaluate on held-out GIMP (0 collection)",
+  "expected_delta": "m578 JSON + M578_RESULTS.md: GIMP holdout metrics for coordinate-aware Phase1SpatialNet vs M574 (visual 1.01px, keys 4.77, <=1key 0.20, clamp MAE 3.55) and M565 18/20; verdict 578-train-ok; GOAL v2.96; changelog v3.23; 1 train ~12min, 0 collect",
+  "stop_rule": "wall <=30min, 1 GPU training run (~12min; single run <=90min), 0 collection, no app launches; gate nightly_audit --fast crop_fit+label_health PASS + prereg + no concurrent training; GIMP holdout evaluation-only no tuning; param count must be 10^7-10^8; same 387-sample protocol no extra hyperparameter search; save JSON if interrupted; audit_env python",
+  "why": "M576 showed learned M574 prior adds no gain because policy accuracy is insufficient; the current architecture global-average-pools conv features, discarding spatial location needed to regress target-center displacement; coordinate-aware spatial head is a targeted architectural fix within 10^7-10^8 params",
+  "cost": "~12min GPU (1 run), 0 collect; today 2026-12-25 train 4 runs/37.44min cap 600, collect 6 cap null"
  },
  "attempts": [
   {
@@ -4085,6 +4085,11 @@
    "date": "2026-12-25",
    "action": "M576 hybrid live eval on GIMP holdout 20 tasks (frozen M574 learned prior + M565 generic feedback loop)",
    "result": "576-live-ok: 20 rows; <=1key 18/20=0.90 (same M565), <=0.5key 16/20; audit 19/19 <=1px; init keys median 2/sum166; rounds 28 vs 42, total keys 360 vs 308; task1 initial detector fail, task16 oscillation; 587.2s; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-25",
+   "action": "M577 M576 hybrid live result consolidation report 6.3.9 + M486 section 8 update (read-only docs)",
+   "result": "577-ok: report 6.3.9 + M486 section 8 + GOAL v2.95 + changelog v3.22; check_status_numbers passes; 0 train/0 collect"
   }
  ],
  "blockers": [
@@ -4942,7 +4947,8 @@
   "m573_option_a_seed62_collection_573_partial": "M573 Option A data-scale seed62 collection 573-PARTIAL (3 live collect sessions 1882.7s=31.38min, 0 train; new dirs *_seed62 only, seed60/seed61/GIMP untouched): Scribus 19/20 valid (task1 red_not_detected, same as seed61), Inkscape 20/20, Blender 20/20 -> 59/60 valid tasks, 134 new pre+post samples -> combined seed60 129 + seed61 124 + seed62 134 = 387 samples (Scribus 132/Inkscape 135/Blender 120). Frozen M550 border-ignore detector 59/59 tol 0.004 (Scribus max 0.00239, Inkscape max 0.00292, Blender 0.0); wrong-template FPR 5.88%/3.72%/1.14%. Dups intentional noop==post (19/20/20) + Blender 4 pre==undo reversibility identities (tasks 5/10/12/16; legacy script verdict partial). No leftover pids, QGIS canonical ok. Output m573 JSONs + M573_RESULTS.md + m573_seed62_collection_stats.json; GOAL v2.91 report v3.18; budget today train 2 runs/14.78min cap 600, collect 6 cap null.",
   "m574_option_a_retrain_574_train_ok": "M574 H' Phase-2 Option A trend test 574-TRAIN-OK (2 train runs 22.66min total, 0 collect): combined seed60+61+62 387 samples (Scribus 132/Inkscape 135/Blender 120; GIMP never in training); same 13.7M Phase1DualFrameNet 400ep protocol; key-dose and pixel-shift policies. GIMP holdout 20 tasks: pixel-shift visual MAE 1.015px (max 3.509) flat vs M571 1.031, key-equivalent 4.766 flat, <=1 key 0.20 (4/20) vs 0.05, clamp exact 0.15/hit1 0.25/MAE 3.55 vs 0.15/0.20/3.80; key-dose regressed exact 0.0/hit1 0.0/MAE 3.85 vs M571 0.20/0.25/3.15 while train apps near-perfect exact 0.712/0.800/0.742 hit1 1.0/1.0/1.0 MAE 0.288/0.200/0.258 -> overfit/appearance domain gap; data trend not monotonic; still far from M565 18/20. Next hybrid learned+generic feedback or cross-app appearance diversity; GIMP no tuning. Output m574 JSON + M574_RESULTS.md; GOAL v2.92 report v3.19; budget today train 4 runs/37.44min.",
   "m575_m574_result_consolidated_575_ok": "M575 M574 data-scale trend consolidation 575-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.8 added (M571 253 vs M574 387: pixel <=1key 0.05->0.20 4/20 tasks 7/12/13/20, hit1 0.20->0.25, clamp MAE 3.80->3.55, visual MAE 1.031->1.015px max 2.421->3.509 worse, key-equiv 4.754->4.766; key-dose regressed exact 0.20->0.0/hit1 0.25->0.0/MAE 3.15->3.85 while train apps near-perfect exact 0.712/0.800/0.742 hit1 1.0 MAE 0.288/0.200/0.258 -> overfit/appearance domain gap, trend not monotonic; still far from M565 18/20; GIMP no tuning; 13.7M not 10^8/10^10); M486 section 8 updated (next hybrid learned+generic feedback closed loop or appearance diversity). GOAL v2.93 report v3.20.",
-  "m576_hybrid_live_576_live_ok": "M576 hybrid (frozen M574 pixel-shift learned initial displacement + M565 generic k=5/10 probe & scale-invariant feedback loop) live on GIMP holdout 20 tasks 576-LIVE-OK (0 train/0 collect; 587.2s=9.79min; remaining_pids [], QGIS canonical ok): <=1 key 18/20=0.90 (same as pure M565 18/20), <=0.5 key 16/20=0.80 (vs M565 17/20), audit available 19/19 <=1px median/max 1px; learned initial keys median 2/abs sum 166; hybrid rounds 28 vs M565 42 (-33%) but total keys 360 vs 308 (+17%), slower 587.2s vs 542.2s; task1 detector_undecidable_initial (no action; M565 task1 also failed via oscillation), task16 oscillation. Conclusion: no net success/efficiency gain from learned prior given M574 accuracy; generic feedback is main driver; learned 13.7M policy still far from H' goal; next cross-app appearance diversity or stronger backbone/architecture, GIMP evaluation-only. Output m576 JSON + M576_RESULTS.md; GOAL v2.94 report v3.21."
+  "m576_hybrid_live_576_live_ok": "M576 hybrid (frozen M574 pixel-shift learned initial displacement + M565 generic k=5/10 probe & scale-invariant feedback loop) live on GIMP holdout 20 tasks 576-LIVE-OK (0 train/0 collect; 587.2s=9.79min; remaining_pids [], QGIS canonical ok): <=1 key 18/20=0.90 (same as pure M565 18/20), <=0.5 key 16/20=0.80 (vs M565 17/20), audit available 19/19 <=1px median/max 1px; learned initial keys median 2/abs sum 166; hybrid rounds 28 vs M565 42 (-33%) but total keys 360 vs 308 (+17%), slower 587.2s vs 542.2s; task1 detector_undecidable_initial (no action; M565 task1 also failed via oscillation), task16 oscillation. Conclusion: no net success/efficiency gain from learned prior given M574 accuracy; generic feedback is main driver; learned 13.7M policy still far from H' goal; next cross-app appearance diversity or stronger backbone/architecture, GIMP evaluation-only. Output m576 JSON + M576_RESULTS.md; GOAL v2.94 report v3.21.",
+  "m577_m576_hybrid_consolidated_577_ok": "M577 M576 hybrid live result consolidation 577-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.9 added (M565 pure generic vs M576 hybrid: <=1 key 18/20 both, <=0.5 key 16/20 vs 17/20, audit 19/19 <=1px, learned init keys median 2/sum 166, rounds 28 vs 42 -33% but total keys 360 vs 308 +17%, 587.2s vs 542.2s; task1 initial detector fail, task16 oscillation; learned M574 prior insufficient, generic feedback primary driver; hybrid not pure learned policy; 13.7M not 10^8/10^10); M486 section 8 updated (next spatial coordinate-aware architecture or cross-app appearance diversity; stop same-template seed scaling). GOAL v2.95 report v3.22."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -6016,6 +6022,13 @@
     "comparison": "pure M565 18/20 <=1key, 17/20 <=0.5key, audit median/max 1px, 42 rounds, 308 total keys, 542.2s; hybrid same <=1key 18/20, half 16/20, rounds -33% but total keys +17% (360 vs 308), slower 587.2s; learned prior (M574) no net efficiency/success gain; generic feedback is main capability driver",
     "controller": "hybrid frozen M574 pixel-shift policy prior + M565 generic visual feedback; not pure learned policy; 13.7M not 10^8/10^10; 10^10 untested",
     "evidence": "m576_gimp_hybrid_policy_feedback_live.json, M576_RESULTS.md"
+   },
+   "m577_consolidation": {
+    "date": "2026-12-25",
+    "status": "consolidated_hybrid_no_net_gain",
+    "report": "section 6.3.9 M565 pure generic vs M576 hybrid live comparison",
+    "gap_analysis": "section 8 M576-M577 hybrid conclusion/next (spatial coord-aware architecture or appearance diversity)",
+    "next": "M578 spatial coord-aware Phase1SpatialNet on 387 samples, GIMP holdout eval (1 train ~12min, 0 collect)"
    }
   }
  },
