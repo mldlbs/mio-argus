@@ -243,3 +243,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-24 | v2.52 | **例行健康检查**：M535 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 221/221；0 训练/0 采集；上轮待推已补推成功） |
 | 2026-12-24 | v2.53 | **例行健康检查**：M536 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 223/223；0 训练/0 采集） |
 | 2026-12-24 | v2.54 | **例行健康检查**：M537 只读 **health-ok**（QGIS canonical ok、无残留进程、unpushed 0、预算一致、证据 225/225；0 训练/0 采集） |
+| 2026-12-24 | v2.55 | **例行健康检查 partial (git_unpushed)**：M538 只读检查其余全 ok（QGIS canonical ok、无残留、证据 227/227、预算一致），但 M537 待推 + github:443 连接失败 8 次 → unpushed=1；0 训练/0 采集；下轮重试 push |
