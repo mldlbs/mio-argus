@@ -259,3 +259,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-24 | v2.68 | **H' Phase-1 GIMP 留出采集**：M551 **collected-ok**（GIMP 留出 20/20 有效、5 类帧、104 PNG/84 唯一、20 有意 dup、0 意外 dup、无残留、QGIS canonical ok；冻结留出评估 20/20 正确/FPR 5.00%；1146.6s；0 训练/1 采集） |
 | 2026-12-24 | v2.69 | **H' Phase-1 训练脚本准备**：M552 **552-prep-ok**（13,699,585 参数双帧策略落 10⁷–10⁸；三训练应用 129 样本 pre+post；训练 manifest GIMP 引用 0；编译+dry-run；0 训练/0 采集/0 推理/不启动应用） |
 | 2026-12-24 | v2.70 | **H' Phase-1 正式训练（欠拟合负结果）**：M553 **553-train-ok**（13.7M 双帧策略 129 样本 GPU 64.64s；loss 0.3326→0.0222 未收敛；GIMP 留出 exact 0/20、MAE 10.4 vs 零 dose 11.4；训练应用 MAE 2.35–2.85/exact 0.05–0.10；0 采集） |
+| 2026-12-24 | v2.71 | **M553 负结果收口**：M554 报告 §6.3.1（M553 13.7M 双帧策略欠拟合负结果：GIMP 留出 exact 0/20/MAE 10.4 vs 零 dose 11.4；训练应用 MAE 2.35–2.85）+ M486 §8 H' 状态（M541–M554、剩余 live/同协议 8B/延长训练）+ changelog v2.99；只读文档；0 训练/0 采集 |
