@@ -1,20 +1,19 @@
 {
- "version": 855,
- "updated": "2026-12-26T00:39:31",
- "last_run": "2026-12-26T00:39:31",
+ "version": 856,
+ "updated": "2026-12-26T01:17:43",
+ "last_run": "2026-12-26T01:17:43",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M617-gimp-five-seed-ensemble-live-pure-feedforward",
-  "what": "Write M617 prereg + experiments/computer_use/m617_gimp_five_seed_ensemble_live.py: live pure feedforward eval on GIMP holdout 20 tasks (fresh XCF seed60, evaluation-only) of pre-registered main M615 five-seed TTA policy (checkpoints: M574 seed0 + m609 seed1/2 + m615 seed3/4; 5x13.7M=68.5M); per task: initial screenshot + target_template -> frozen M550 detector centers; generic robust k=5/10 probe px_per_key (screenshots only, no headless oracle in loop); 5 models predict d_norm with flip TTA 0.5*(f(x)-f(flip(x))) averaged; keys = clamp(round(d_pred*392/px_per_key), +/-30); apply keys ONCE (pure feedforward, no multi-round correction/retry) -> Ctrl+S -> recapture; success = scale-invariant |c_cur-c_tgt| <= 1.0*px_per_key/392 (<=1 key, report <=0.5 key); headless XCF read audit ONLY at end; record success/20, <=0.5 key, audit error px median/max, px_per_key/pred_keys/total keys/seconds remaining pids/QGIS canonical; compare M611 triple-TTA live (5/20, audit median 3px, 297 keys, 455.8s) and offline five 7/20=0.35; kill criteria success <5/20 record boundary no GIMP tuning; verdict 617-live-ok = 20 tasks executed and JSON/MD saved; 0 train/0 collect; <=30min live",
-  "moves": "H' end-to-end live: pre-registered main five-seed flip-equivariant ensemble pure feedforward eval on held-out GIMP 20 tasks (0 collection, 0 training)",
-  "expected_delta": "m617 JSON + M617_RESULTS.md: live GIMP 5-seed TTA success <=1key/<=0.5key, audit error px, keys/seconds vs M611 triple 5/20/median 3px; verdict 617-live-ok; GOAL v3.35; changelog v3.62; 0 train/0 collect ~8-10min",
-  "stop_rule": "<=30min live; 0 training, 0 collection; temp/scratch only artifacts/computer_use/m5v/; kill only own GIMP pids; restore/verify QGIS canonical; no Florence; feedback uses screenshots + frozen M550 detector only, headless XCF read audit only at end; GIMP evaluation-only no tuning; save partial JSON if interrupted; desktop session must be available",
-  "why": "M615 main five-seed TTA improved offline continuous error and clamp metrics vs triple TTA; live pure feedforward evaluation tests whether this translation improves M611 live 5/20 without GIMP tuning",
-  "cost": "~10min live eval (0 train/0 collect); today 2026-12-26 train 2 runs/22.99min non-workday cap 3, collect 0 cap null",
-  "needs_desktop": true
+  "id": "M618-m617-wrapup-and-learned-route-decision",
+  "what": "Read-only docs update: append M617 block to M5_REAL_GUI_REPORT section 6.3.19 (table M617 five-seed TTA live <=1key 6/20=0.30 tasks 2/3/5/10/14/20, <=0.5key 5/20, audit median 2/max 4px <=1px 6/20, 275 keys, 452.1s vs M611 triple 5/20/median 3px/297 keys/455.8s vs offline five 7/20=0.35 vs M565 handcrafted 18/20=0.90; conclusion small consistent live improvement, bottleneck open-loop 1-3 key rounding/boundary; H' not achieved; 68.5M in 10^7-10^8; 10^10 untested; GIMP no tuning); update M486_CLAIM_GAP_ANALYSIS.md section 8 with M609-M617 Route A ledger and next options (A1 further ensemble seeds up to 7x13.7M=95.9M within 1e8 but diminishing returns; A2 training precision/regularization; B pretrained backbone download/>1e8; C new task family/appearance diversity; D record boundary); append changelog v3.63; GOAL v3.36; write results/computer_use/M618_RESULTS.md; 618-ok = docs updated and check_status_numbers passes; 0 train/0 collect",
+  "moves": "H' wrap-up: consolidate M617 live five-seed TTA result and decide next learned-policy route (read-only docs)",
+  "expected_delta": "report section 6.3.19 + M486 section 8 update + changelog v3.63 + GOAL v3.36 + M618_RESULTS.md; check_status_numbers passes; verdict 618-ok; 0 train/0 collect",
+  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no GIMP tuning; no Florence",
+  "why": "M617 five-seed live improves modestly over triple but remains 6/20 vs handcrafted 18/20; record honestly and decide whether further ensemble seeds/precision training or external routes are justified",
+  "cost": "<=10min read-only; today 2026-12-26 train 2/3 runs/22.99min non-workday, collect 0 cap null"
  },
  "attempts": [
   {
@@ -4286,6 +4285,11 @@
    "date": "2026-12-26",
    "action": "M616 M615 Route A wrap-up + docs (report 6.3.18 + M486 section 8)",
    "result": "616-ok: report 6.3.18 + M486 section 8 + GOAL v3.34 + changelog v3.61; check_status_numbers passes; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-26",
+   "action": "M617 live pure feedforward eval of M615 five-seed flip-equivariant ensemble+TTA on GIMP holdout 20 tasks",
+   "result": "617-live-ok: <=1key 6/20=0.30 (M611 5/20), half 5/20, audit median 2 max 4px, <=1px 6/20, 275 keys 452.1s; offline 7/20; M565 18/20; 0 train/0 collect"
   }
  ],
  "blockers": [
@@ -5184,7 +5188,8 @@
   "m613_hybrid_live_613_live_ok": "M613 hybrid live (M609 triple-TTA learned initial action clamp +/-15 + M565 generic feedback closed loop) on GIMP holdout 20 tasks 613-LIVE-OK (0 train/0 collect; 570.1s=9.50min; remaining_pids [], QGIS canonical ok): <=1 key 18/20=0.90 (same as pure generic M565 18/20 and M576 18/20), <=0.5 key 17/20=0.85 (same as M565, above M576 16/20), audit XCF error median 0px max 3px (<=1px 19/20), learned initial keys median 1/abs sum 182, feedback rounds 32 vs M565 42 (-24%) but total keys 371 vs 308 (+20%), 570.1s vs 542.2s. Failures task2 (8-round oscillation audit 3px) and task16 (8-round oscillation audit 1px). M611 pure learned feedforward was 5/20/297 keys/455.8s. Conclusion: feedback closure is dominant; stronger learned prior gives no net success/efficiency gain; hybrid not pure learned; H' learned policy goal not achieved; 41.1M in 10^7-10^8; 10^10 untested. Output m613 JSON + M613_RESULTS.md; GOAL v3.31 report v3.58.",
   "m614_consolidation_route_decision_614_ok": "M614 M613 hybrid live wrap-up + learned-route decision 614-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.17 added (M613 M609 triple-TTA prior + M565 feedback: <=1key 18/20=0.90 same as M565/M576, <=0.5key 17/20=0.85 same M565, audit median 0/max 3px <=1px 19/20, initial keys median 1/sum 182, rounds 32 vs 42 but total keys 371 vs 308 +20%, 570.1s; failures task2/task16 oscillation; M611 pure learned feedforward 5/20/297 keys/455.8s). Conclusion: feedback closure dominant, learned prior no net gain; H' not achieved; 41.1M in 10^7-10^8; 10^10 untested. M486 section 8 updated with route decision A: enlarge equivariant ensemble 5x13.7M=68.5M (train seed3/4 flip-aug) GIMP holdout eval; if no gain -> pretrained backbone/new task family/boundary. GOAL v3.32 report v3.59.",
   "m615_five_seed_flip_ensemble_615_ok": "M615 Route A enlarged flip-equivariant ensemble 615-OK (2 train runs 22.99min total, 0 collect; new day 2026-12-26 Saturday non-workday 2/3 runs): trained seed3/seed4 (loss 0.0572/0.0717) on same 387 samples with M609 flip augmentation; 5x13.7M=68.5M params <1e8. GIMP holdout 20 tasks: main five_01234_tta visual MAE 0.388px max 1.153, key-equiv 1.894, <=1key 7/20=0.35, key MAE unclamped 2.020, clamp exact 0.25/hit1 0.70/MAE 1.35 (vs triple 0.556px/2.686/le1 0.40/0.55/1.90): continuous error improved ~30%, <=1key slightly down. Large seed variance: seed3 TTA 0.243px/1.179/le1 0.50/hit1 0.80/MAE 0.70; seed4 TTA 0.999px; quad 1234 TTA 0.294px/1.445/le1 0.40/hit1 0.70/MAE 0.95; quad 0123 TTA 0.417px/le1 0.45/clamp MAE 1.55. Post-hoc GIMP observations not used for model selection; still far below M565 18/20=0.90; GIMP eval-only no tuning; 68.5M in 10^7-10^8; 10^10 untested. Output m615 JSON + M615_RESULTS.md; GOAL v3.33 report v3.60.",
-  "m616_route_a_consolidated_616_ok": "M616 M615 Route A wrap-up 616-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.18 added (M615 5-seed flip-equivariant ensemble 5x13.7M=68.5M: main five_01234_tta GIMP visual 0.388px max 1.153, key-equiv 1.894, <=1key 0.35, clamp hit1 0.70/MAE 1.35 vs triple 0.556/2.686/0.40/0.55/1.90; continuous error -30% but <=1key flat; seed variance large: seed3 TTA 0.243px/le1 0.50/MAE 0.70, seed4 0.999px, quad 1234 0.294px/le1 0.40/MAE 0.95; post-hoc GIMP observations not for selection; still far below M565 18/20=0.90; 68.5M in 10^7-10^8; 10^10 untested). M486 section 8 updated (next M617 live pure feedforward eval of main five TTA). GOAL v3.34 report v3.61."
+  "m616_route_a_consolidated_616_ok": "M616 M615 Route A wrap-up 616-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.18 added (M615 5-seed flip-equivariant ensemble 5x13.7M=68.5M: main five_01234_tta GIMP visual 0.388px max 1.153, key-equiv 1.894, <=1key 0.35, clamp hit1 0.70/MAE 1.35 vs triple 0.556/2.686/0.40/0.55/1.90; continuous error -30% but <=1key flat; seed variance large: seed3 TTA 0.243px/le1 0.50/MAE 0.70, seed4 0.999px, quad 1234 0.294px/le1 0.40/MAE 0.95; post-hoc GIMP observations not for selection; still far below M565 18/20=0.90; 68.5M in 10^7-10^8; 10^10 untested). M486 section 8 updated (next M617 live pure feedforward eval of main five TTA). GOAL v3.34 report v3.61.",
+  "m617_five_seed_ensemble_live_617_live_ok": "M617 live pure feedforward eval of pre-registered M615 five-seed flip-equivariant ensemble+TTA (5x13.7M=68.5M) on GIMP holdout 20 tasks 617-LIVE-OK (0 train/0 collect; 452.1s=7.54min; remaining_pids [], QGIS canonical ok): <=1key 6/20=0.30 (tasks 2/3/5/10/14/20; M611 triple 5/20=0.25), <=0.5key 5/20=0.25 (M611 4/20), audit XCF error median 2.0px max 4.0px (M611 median 3/max 6), audit <=1px 6/20 (M611 5), total keys 275 (M611 297), px_per_key median 0.20197 range 0.198-0.261, 0 errors. Offline five 7/20=0.35; M565 handcrafted generic feedback 18/20=0.90. Small consistent live improvement over triple; bottleneck open-loop 1-3 key rounding/boundary; H' learned policy goal not achieved; 68.5M in 10^7-10^8; 10^10 untested. Output m617 JSON + M617_RESULTS.md; GOAL v3.35 report v3.62."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -7398,6 +7403,38 @@
     "main_config": "five_01234_tta visual 0.388px/keys 1.894/le1 0.35/clamp hit1 0.70/MAE 1.35 vs triple 0.556/2.686/0.40/0.55/1.90",
     "seed_variance": "seed3 TTA 0.243px/le1 0.50/MAE 0.70; seed4 TTA 0.999px; quad1234 0.294px/le1 0.40/MAE 0.95 (post-hoc GIMP, not for selection)",
     "next": "M617 live pure feedforward eval of pre-registered main five_01234_tta on GIMP holdout 20 tasks"
+   },
+   "five_seed_ensemble_live_m617": {
+    "date": "2026-12-26",
+    "status": "live_ok_pure_feedforward_small_improvement",
+    "n": 20,
+    "executed": 20,
+    "success_le1key_n": 6,
+    "success_le1key_rate": 0.3,
+    "success_halfkey_n": 5,
+    "success_halfkey_rate": 0.25,
+    "success_tasks": [
+     2,
+     3,
+     5,
+     10,
+     14,
+     20
+    ],
+    "audit_error_px_median": 2.0,
+    "audit_error_px_max": 4.0,
+    "audit_le1px_n": 6,
+    "px_per_key_median": 0.20197,
+    "px_per_key_min": 0.19839,
+    "px_per_key_max": 0.26087,
+    "total_keys_sum": 275,
+    "seconds": 452.1,
+    "remaining_pids": [],
+    "qgis_ok": true,
+    "controller": "M615 pre-registered five-seed flip-equivariant ensemble (5x13.7M=68.5M) + flip TTA, pure feedforward one-shot after generic k=5/10 probe",
+    "comparison": "M611 triple-TTA live 5/20=0.25 half 4/20 audit median 3/max 6px <=1px 5/20 297 keys 455.8s; M617 five-seed 6/20=0.30 half 5/20 audit median 2/max 4px <=1px 6/20 275 keys 452.1s; offline five 7/20=0.35; M565 handcrafted generic feedback 18/20=0.90; small consistent improvement but still far below feedback closure",
+    "conclusion": "five-seed ensemble+TTA modest live gain over triple; bottleneck open-loop 1-3 key rounding/boundary error; H' learned policy goal not achieved; 68.5M in 10^7-10^8; 10^10 untested; GIMP eval-only no tuning",
+    "evidence": "m617_gimp_five_seed_ensemble_live.json, M617_RESULTS.md"
    }
   }
  },
