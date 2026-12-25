@@ -312,3 +312,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-25 | v3.22 | **维护模式只读周期检查**：M604 **604-maintenance-ok**（QGIS ok、无残留、unpushed 0、预算一致、证据 405/405、check_status_numbers OK；0 训练/0 采集；等待新路线授权） |
 | 2026-12-25 | v3.23 | **维护模式只读周期检查**：M605 **605-maintenance-ok**（QGIS ok、无残留、unpushed 0、预算一致、证据 408/408、check_status_numbers OK；0 训练/0 采集；等待新路线授权） |
 | 2026-12-25 | v3.24 | **维护模式只读周期检查**：M606 **606-maintenance-ok**（QGIS ok、无残留、unpushed 0、预算一致、证据 411/411、check_status_numbers OK；0 训练/0 采集；等待新路线授权） |
+| 2026-12-25 | v3.25 | **维护模式只读周期检查**：M607 **607-maintenance-ok**（QGIS ok、无残留、unpushed 0、预算一致、证据 414/414、check_status_numbers OK；0 训练/0 采集；等待新路线授权） |
