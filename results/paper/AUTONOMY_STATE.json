@@ -1,19 +1,19 @@
 {
- "version": 831,
- "updated": "2026-12-25T12:43:44",
- "last_run": "2026-12-25T12:43:44",
+ "version": 832,
+ "updated": "2026-12-25T13:09:39",
+ "last_run": "2026-12-25T13:09:39",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M593-m592-wrap-up-route-b-closed-h-negative-boundary-final",
-  "what": "Read-only docs update: append M592 failure + Route B closure block to M5_REAL_GUI_REPORT section 6.3.14 (M592 diag: 2 tasks 0/2 valid selection_failed; diag_log large saturated regions 419382 bbox 892x735 and 24812 bbox 1072x735 even with central crop; viewport crop did not fix; Blender material/background/pick redesign needed -> Route B Blender closed per prereg; color-diverse usable data Inkscape 49 + Scribus 44 only; H' Phase-2 final negative boundary: best learned M574 1.015px/4.766 keys/<=1 key 0.20/clamp MAE 3.55, far below M565 handcrafted generic 18/20 non-learned; 13.7M not 10^8/10^10; 10^10 untested; future directions require new prereg: pretrained backbone with downloads/>1e8 boundary or new task family/data); update M486_CLAIM_GAP_ANALYSIS.md section 8 (Route B closed / boundary); append changelog v3.38; GOAL v3.11; write results/computer_use/M593_RESULTS.md; 593-ok = docs updated and check_status_numbers passes; 0 train/0 collect",
-  "moves": "H' Phase-2 final wrap-up: M592 consolidation, Route B closed, H' negative boundary recorded (read-only docs)",
-  "expected_delta": "report section 6.3.14 + M486 section 8 update + changelog v3.38 + GOAL v3.11 + M593_RESULTS.md; check_status_numbers passes; verdict 593-ok; 0 train/0 collect",
-  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no Florence",
-  "why": "M592 viewport-crop diagnostic failed 0/2; Route B Blender closed per prereg; record final H' Phase-2 negative boundary honestly before any future new prereg",
-  "cost": "<=10min read-only; today train 7 runs/85.36min cap 600, collect 9 cap null"
+  "id": "M594-maintenance-health-check-after-phase2-closure",
+  "what": "Read-only maintenance health check after H' Phase-2 closure: write M594 prereg + run/update health check (QGIS canonical read-only, leftover app processes, git unpushed, budget/state consistency, key evidence files M454-M593) + run maintenance trio experiments/paper/nightly_audit.py, check_status_numbers.py, check_deliverable.py (read-only; 0 train/0 collect/no app launches except QGIS canvas read); output results/computer_use/m594_health_check.json + M594_RESULTS.md; verdict 594-health-ok = health ok + check_status_numbers pass; then stay in maintenance mode until a new route is authorized (pretrained backbone download / new task family) - no training or collection without new prereg",
+  "moves": "Maintenance: post-Phase-2-closure read-only health check and deliverable/nightly audit verification",
+  "expected_delta": "m594_health_check.json + M594_RESULTS.md health status + audit results; GOAL v3.12; changelog v3.39; verdict 594-health-ok; 0 train/0 collect",
+  "stop_rule": "read-only health/maintenance checks only: 0 training, 0 collection, no app launches (QGIS canvas read only); do not alter existing result JSONs; no Florence; <=15min",
+  "why": "H' Phase-2 closed with negative boundary and Route B closed; verify environment/state/evidence and deliverable audits clean before entering maintenance mode",
+  "cost": "<=15min read-only; today train 7 runs/85.36min cap 600, collect 9 cap null"
  },
  "attempts": [
   {
@@ -4165,6 +4165,11 @@
    "date": "2026-12-25",
    "action": "M592 Blender viewport-crop detector diagnostic + 2-task pilot (blocking-instrument, 0 train)",
    "result": "592-diag-ok but 0/2 valid selection_failed; diag log large saturated regions 419k/24.8k; viewport crop did not fix; Route B Blender closed; 189.5s live 0 train"
+  },
+  {
+   "date": "2026-12-25",
+   "action": "M593 M592 wrap-up + Route B closed + H' Phase-2 negative boundary final summary (read-only docs)",
+   "result": "593-ok: report 6.3.14 + M486 section 8 + GOAL v3.11 + changelog v3.38; check_status_numbers passes; 0 train/0 collect"
   }
  ],
  "blockers": [
@@ -5038,7 +5043,8 @@
   "m589_blender_color_prep_589_prep_ok": "M589 Blender color-diversity pilot prep 589-PREP-OK (0 train/0 collect/no Blender launch; 1.31s): created parameterized m589_blender_colordiverse_collect.py (SEED=63, 20 tasks, 5-color palette per task (task-1)%5; generate_all_blends passes linear RGB per task into material diffuse_color + Principled BSDF Base/Emission Color emission strength 1.0; wait_magenta and move_delta_retry magenta detection replaced by hue-agnostic detect_saturated/wait_saturated HSV S>70 & V>70 area>=3000; new output names only, existing scripts/data untouched). Read-only validation: hue-agnostic detector on 300 existing Blender seed60/61/62 frames vs frozen M550 generic_center: 0 None, max abs diff 0.0; 5-color synthetic swatches 5/5 passed; seed63 20-task palette/linear RGB dry-run valid (4 per color). First prep run partial due arbitrary too-strict linear max>=0.4 threshold (green 0.258); relaxed to >=0.25+range>=0.2 and documented. Output prep JSON + M589_RESULTS.md; GOAL v3.07 report v3.34.",
   "m590_blender_color_collection_590_fail": "M590 Blender color-diversity live collection FAILED 590-FAIL (1 collect attempt 1721.0s=28.68min, 0 train; new dir blender_v1_colordiverse_seed63 only): 0/20 valid, all 20 tasks selection_failed (move_delta_retry G X 1/-1 left blend x unchanged after 5+5 attempts; e.g., task1 start 1.0 -> 1.0/1.0); only 20 target_template PNGs captured (n_pngs=20, n_unique=20, n_steps=0). Target templates show render colors detectable (single saturated component resized area 529-2096). Read-only diagnosis: full-window hue-agnostic wait_saturated likely picks Blender UI saturated small components (full-res area >3000, resized <500) or click focus issue; fixed magenta detector previously avoided UI. No leftovers, QGIS canonical ok. Current color-diverse usable data: Inkscape 49 + Scribus 44 = 93 (Blender 0; base 387 -> 480 incomplete 3-app pilot). Do not repeat same config per section 5; Route B appearance-diversity pilot paused / boundary. Output collection JSON + M590_RESULTS.md; GOAL v3.08 report v3.35; budget collect 9.",
   "m591_m590_consolidated_health_ok": "M591 M590 failure consolidation + Route B pause + read-only health check 591-OK / 591-HEALTH-OK (0 train/0 collect): report section 6.3.13 added (M590 Blender color-diverse 590-fail: 0/20 valid all selection_failed, only 20 target_template PNG, target template colors detectable but full-window hue-agnostic detector likely UI interference/click focus; 1721.0s; no leftovers QGIS ok). Route B status: usable color-diverse data Inkscape 49 + Scribus 44 (Blender 0; 480 incomplete 3-app); M585 single-app pilot hurt GIMP; Route B paused, do not repeat same config; H' Phase-2 negative boundary (best learned M574 1.015px/4.766/<=1key 0.20/clamp 3.55; handcrafted generic M565 18/20 non-learned). Health: QGIS canonical ok, no leftovers, unpushed 0, budget consistent, evidence files 367/367. M486 section 8 updated. GOAL v3.09 report v3.36.",
-  "m592_blender_viewport_crop_diag_failed": "M592 Blender color-diverse viewport-crop detector diagnostic + 2-task pilot 592-DIAG-OK executed but FAILED (0 train, 189.5s=3.16min live; new dir blender_v1_colordiverse_seed63_diag2 only): 0/2 valid, both tasks selection_failed (task1 start 1.0 -> x_plus1 1.0/x_back 1.0; task2 start -2.0 -> -2.0/-2.0; G X 1/-1 left blend x unchanged after 5+5 attempts). Only 2 target_template PNG (full-res areas 37539 red / 13717 blue). diag_log (26 entries): even with central crop x/y 15-85%, large saturated regions detected (area 419382 bbox 892x735 center 1115.6,553.5; stable 24812 bbox 1072x735 center 782.2,521.7) whose click center misses cube -> not just toolbar UI interference; needs material/background/pick redesign (not pursued). No leftovers, QGIS canonical ok. Per prereg failure branch: Blender color-diversity Route B CLOSED; usable color-diverse data Inkscape 49 + Scribus 44 only; H' Phase-2 negative boundary stands (best learned M574 1.015px/4.766/<=1key 0.20; handcrafted generic M565 18/20 non-learned). Output diag JSON + M592_RESULTS.md; GOAL v3.10 report v3.37."
+  "m592_blender_viewport_crop_diag_failed": "M592 Blender color-diverse viewport-crop detector diagnostic + 2-task pilot 592-DIAG-OK executed but FAILED (0 train, 189.5s=3.16min live; new dir blender_v1_colordiverse_seed63_diag2 only): 0/2 valid, both tasks selection_failed (task1 start 1.0 -> x_plus1 1.0/x_back 1.0; task2 start -2.0 -> -2.0/-2.0; G X 1/-1 left blend x unchanged after 5+5 attempts). Only 2 target_template PNG (full-res areas 37539 red / 13717 blue). diag_log (26 entries): even with central crop x/y 15-85%, large saturated regions detected (area 419382 bbox 892x735 center 1115.6,553.5; stable 24812 bbox 1072x735 center 782.2,521.7) whose click center misses cube -> not just toolbar UI interference; needs material/background/pick redesign (not pursued). No leftovers, QGIS canonical ok. Per prereg failure branch: Blender color-diversity Route B CLOSED; usable color-diverse data Inkscape 49 + Scribus 44 only; H' Phase-2 negative boundary stands (best learned M574 1.015px/4.766/<=1key 0.20; handcrafted generic M565 18/20 non-learned). Output diag JSON + M592_RESULTS.md; GOAL v3.10 report v3.37.",
+  "m593_final_h_boundary_593_ok": "M593 M592 wrap-up + Route B closed + H' Phase-2 negative boundary 593-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.14 added (M592 diag 0/2 selection_failed with large saturated regions 419382/24812 even with central crop -> Blender Route B closed; Route B usable color-diverse data Inkscape 49 + Scribus 44 only; H' Phase-2 comprehensive table M555/M568/M571/M574/M576/M578/M580/M585/M557/M565; best learned M574 1.015px/4.766 keys/<=1key 0.20/clamp MAE 3.55 vs handcrafted generic M565 18/20 non-learned; local VLM 8B 1/20; 10^10 untested; future conditions require pretrained backbone download/>1e8 boundary, new task family/appearance diversity, or stronger architecture+regularization). M486 section 8 updated. GOAL v3.11 report v3.38."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -6653,6 +6659,40 @@
     "minutes": 3.16,
     "decision": "Route B Blender closed per prereg failure branch; do not repeat Blender config; color-diverse usable data Inkscape 49 + Scribus 44 only; H' negative boundary stands",
     "evidence": "m592_blender_color_pilot_diag.json, M592_RESULTS.md"
+   },
+   "m593_final_h_boundary": {
+    "date": "2026-12-25",
+    "status": "h_phase2_negative_boundary_route_b_closed",
+    "report": "section 6.3.14 M592 diag + Route B closed + H' Phase-2 summary table",
+    "best_learned_gimp": {
+     "M574_pixel_shift_387": {
+      "visual_px_mae": 1.015,
+      "visual_err_keys_mae": 4.766,
+      "le1key_rate": 0.2,
+      "clamp_mae": 3.55,
+      "exact": 0.15,
+      "hit1": 0.25
+     }
+    },
+    "handcrafted_generic": {
+     "M565_live": "18/20 <=1key, audit median/max 1px (non-learned)"
+    },
+    "local_vlm_baseline": {
+     "M557_Qwen3VL_8B_4bit": "exact 1/20=0.05, MAE 11.7 (8B not 10^10)"
+    },
+    "failed_routes": [
+     "M578 spatial collapse",
+     "M580 spatial V2 OOD overfit",
+     "M585 color-diversity single-app GIMP regression",
+     "M590/M592 Blender color collection selection_failed -> Route B Blender closed"
+    ],
+    "future_conditions": [
+     "pretrained vision backbone 10^7-10^8 (requires download or relaxed >1e8 boundary; no Florence)",
+     "new task family / real multi-app appearance diversity redesign",
+     "stronger architecture with regularization/stabilized training"
+    ],
+    "boundary": "H' learned policy NOT supported under current offline 3-app synthetic data + from-scratch 10^7-10^8 CNN; 10^10 untested; GIMP eval-only no tuning",
+    "next": "M594 maintenance health check after Phase-2 closure"
    }
   }
  },
