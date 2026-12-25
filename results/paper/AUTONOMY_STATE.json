@@ -1,19 +1,19 @@
 {
- "version": 862,
- "updated": "2026-12-26T04:27:30",
- "last_run": "2026-12-26T04:27:30",
+ "version": 863,
+ "updated": "2026-12-26T04:39:33",
+ "last_run": "2026-12-26T04:39:33",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M624-gimp-seed61-frozen-offline-eval",
-  "what": "Write M624_PREREG.md then run experiments/computer_use/m624_gimp_seed61_eval_frozen_configs.py (already drafted): load six checkpoints seed0..5 (M574/M609/M615/M621; 6x13.7M=82.2M <1e8); on M623 GIMP seed61 20-task eval-only holdout: pre_png+target_template_png -> frozen M550 generic_center d_true; px_per_key estimated from collection pre->final center shift/total dose; TTA=0.5*(f(x)-f(flip(x))); evaluate pre-registered configs triple_012, five_01234, five_12345, six_012345, quad_1234, quad_2345, seed5 TTA: visual px MAE/max, key-equiv, <=1key rate, key MAE unclamped, clamp +/-15 exact/hit1/MAE; compare seed60 five 0.388px/le1 0.35, six 0.355px/0.30, post-hoc five12345 0.280px/0.50; report all configs in parallel (no selection on eval set); verdict 624-ok = n>=15 evaluated + JSON/MD + check_status_numbers; 0 train 0 collect; <=10min",
-  "moves": "H' evaluation integrity: frozen offline evaluation of pre-registered learned configs on fresh independent GIMP seed61 eval-only holdout (0 train, 0 collect)",
-  "expected_delta": "m624 JSON + M624_RESULTS.md: seed61 metrics per config (triple/five/six/quads) vs seed60 numbers; verdict 624-ok; GOAL v3.42; changelog v3.69; 0 train 0 collect ~2min",
-  "stop_rule": "<=10min offline GPU/CPU; 0 training, 0 collection, no app launches; do not modify M623 collection or seed60 data; no GIMP tuning/model selection; save JSON; GIMP seed61 eval-only",
-  "why": "M621 post-hoc five_12345 TTA (0.280px/le1 0.50) looked much stronger than pre-registered six (0.355px/le1 0.30) on seed60; frozen eval on fresh independent seed61 holdout resolves whether gains generalize without winner's curse",
-  "cost": "~2min offline (0 train/0 collect); today 2026-12-26 train 3/3 runs/34.46min non-workday cap reached, collect 1 cap null"
+  "id": "M625-m624-wrapup-and-next-route",
+  "what": "Read-only docs update: append M623+M624 block to M5_REAL_GUI_REPORT section 6.3.22 (seed61 fresh eval-only collection 20/20 valid + M624 frozen eval table: five_12345 TTA replicates 0.263px/1.224 keys/le1 0.50/hit1 0.85/MAE 0.50; six pre-reg main 0.365px/1.695/0.35/0.80/0.70; five_01234 0.425/1.983/0.25/0.75/1.00; triple 0.614px/0.10/1.45; quads; seed60 comparisons; conclusion seed0 weak member observation post-hoc not tuned, parallel report, still below M565 18/20=0.90; 82.2M 10^7-10^8; 10^10 untested; GIMP eval-only no tuning); update M486_CLAIM_GAP_ANALYSIS.md section 8 (Route A new independent evidence: five_12345 combination generalizes; next M626 pre-register live two-pass pure learned closed loop using five_12345 TTA (seeds1-5, 68.5M) on GIMP holdout 20 tasks fresh XCF via M619 protocol (0 train/0 collect ~8min), compare M619 five_01234 live 8/20/audit median2/max3px/282keys/467.5s; if still far below M565 18/20 record boundary and await pretrained backbone/new task family); append changelog v3.70; GOAL v3.43; write results/computer_use/M625_RESULTS.md; 625-ok = docs updated and check_status_numbers passes; 0 train/0 collect",
+  "moves": "H' wrap-up: consolidate seed61 independent eval evidence and decide next live validation route (read-only docs)",
+  "expected_delta": "report section 6.3.22 + M486 section 8 update + changelog v3.70 + GOAL v3.43 + M625_RESULTS.md; check_status_numbers passes; verdict 625-ok; 0 train/0 collect",
+  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no GIMP tuning/selection; no Florence",
+  "why": "fresh independent GIMP seed61 eval confirms five_12345 TTA advantage is not seed60 artifact; record honestly and test whether the stronger frozen ensemble improves live two-pass learned control",
+  "cost": "<=10min read-only; today 2026-12-26 train 3/3 runs/34.46min non-workday cap reached, collect 1 cap null"
  },
  "attempts": [
   {
@@ -4320,6 +4320,11 @@
    "date": "2026-12-26",
    "action": "M623 collect fresh GIMP seed61 eval-only holdout 20 tasks (parameterized from m551; 0 train)",
    "result": "623-collect-ok: 20/20 valid, 106 pngs/86 unique, 0 accidental dup, M550 detector 20/20 match, remaining [], QGIS ok, 1073.7s; 1 collect 0 train"
+  },
+  {
+   "date": "2026-12-26",
+   "action": "M624 frozen offline eval of pre-registered learned configs on fresh GIMP seed61 eval-only holdout",
+   "result": "624-ok: five_12345 TTA best 0.263px/1.224 keys/le1 0.50/hit1 0.85/MAE 0.50 replicating seed60; six main 0.365px/1.695/0.35/0.70; triple 0.614px/0.10; 0 train/0 collect 1.9s"
   }
  ],
  "blockers": [
@@ -5225,7 +5230,8 @@
   "m620_m619_consolidated_620_ok": "M620 M619 wrap-up + learned-route decision 620-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.20 added (M619 two-pass pure learned loop live <=1key 8/20=0.40 tasks 1/2/3/5/10/14/18/20, <=0.5key 8/20=0.40, audit median 2/max 3px <=1px 8/20, pass2 used 13/20, 282 keys 467.5s vs M617 single-pass 6/20/5/20/2/4px/6/20/275keys/452.1s; offline five 7/20=0.35; M613 hybrid 18/20; M565 handcrafted 18/20=0.90; two-pass improves significantly but still far below feedback closure; H' not achieved; 68.5M in 10^7-10^8; 10^10 untested). M486 section 8 updated: next M621 train seed5 for 6-seed flip-equivariant ensemble (6x13.7M=82.2M <1e8) GIMP holdout offline eval (non-workday 3rd run today). GOAL v3.38 report v3.65.",
   "m621_six_seed_flip_ensemble_621_ok": "M621 Route A 6-seed flip-equivariant ensemble 621-OK (1 train run 11.47min, 0 collect; non-workday 3/3 cap reached today): trained seed5 (loss 0.0603) on same 387 samples; 6x13.7M=82.2M <1e8. GIMP holdout 20 tasks: main six_012345 TTA visual MAE 0.355px max 1.105, key-equiv 1.715, <=1key 6/20=0.30, key MAE unclamped 1.756, clamp exact 0.40/hit1 0.65/MAE 1.10 vs five_01234 0.388px/1.894/0.35/0.70/1.35: continuous slightly improved, threshold <=1key lower. Seed variance huge: seed5 TTA 0.485px/le1 0.35; post-hoc five_12345 TTA (seeds1-5) 0.280px/1.358/le1 0.50/hit1 0.80/MAE 0.70 best; quad2345 0.295px/le1 0.45/MAE 0.90; post-hoc GIMP observations not used for selection/tuning; main remains pre-reg six. Still far below M565 18/20=0.90; 82.2M in 10^7-10^8; 10^10 untested. Output m621 JSON + M621_RESULTS.md; GOAL v3.39 report v3.66; today train 3/3 runs/34.46min, collect 0.",
   "m622_m621_consolidated_622_ok": "M622 M621 six-seed ensemble wrap-up + Route A conclusion 622-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.21 added (M621 main six_012345 TTA GIMP visual 0.355px max 1.105, key-equiv 1.715, <=1key 0.30, clamp hit1 0.65/MAE 1.10 vs five 0.388/1.894/0.35/0.70/1.35; post-hoc five_12345 TTA 0.280px/1.358/le1 0.50/hit1 0.80/MAE 0.70 best but cannot select on GIMP; quad2345 0.295px/le1 0.45/MAE 0.90; route A 3->5->6 continuous 0.556->0.388->0.355px but <=1key 0.40->0.35->0.30; live single 5/20->6/20, two-pass 8/20; still far below M565 18/20=0.90; 82.2M in 10^7-10^8; 10^10 untested). M486 section 8 updated: next M623 collect fresh GIMP seed61 eval-only 20 tasks (not training/tuning) to remove seed60 winner's curse, M624 frozen eval of pre-registered configs. GOAL v3.40 report v3.67.",
-  "m623_gimp_seed61_eval_collected_623_collect_ok": "M623 GIMP seed61 fresh eval-only holdout collection 623-COLLECT-OK (0 train, 1 collect session 1073.7s=17.9min; remaining_pids [], QGIS canonical ok): 20/20 tasks valid (reset/selection/success/target_template), 26 steps, 106 pngs/86 unique (20 intentional identity dups, 0 accidental dup, 0 bad png), frame_types_ok; frozen M550 detector tol 0.004 20/20 match (center diff 0.0); noop diff 0.0, changed 0.092, undo 0.029; wrong-appearance FP 48/380=0.1263 (eval stats only); data in gimp_v1_seed61_eval (eval-only, NOT training/tuning; seed60 unchanged). Next M624 frozen offline eval of pre-registered configs (triple012/five01234/five12345/six012345/quads) on seed61; script prepared."
+  "m623_gimp_seed61_eval_collected_623_collect_ok": "M623 GIMP seed61 fresh eval-only holdout collection 623-COLLECT-OK (0 train, 1 collect session 1073.7s=17.9min; remaining_pids [], QGIS canonical ok): 20/20 tasks valid (reset/selection/success/target_template), 26 steps, 106 pngs/86 unique (20 intentional identity dups, 0 accidental dup, 0 bad png), frame_types_ok; frozen M550 detector tol 0.004 20/20 match (center diff 0.0); noop diff 0.0, changed 0.092, undo 0.029; wrong-appearance FP 48/380=0.1263 (eval stats only); data in gimp_v1_seed61_eval (eval-only, NOT training/tuning; seed60 unchanged). Next M624 frozen offline eval of pre-registered configs (triple012/five01234/five12345/six012345/quads) on seed61; script prepared.",
+  "m624_gimp_seed61_frozen_eval_624_ok": "M624 frozen offline eval of pre-registered configs on NEW GIMP seed61 eval-only holdout (M623 collection; 20 tasks; 0 train/0 collect; 1.9s GPU): five_12345 TTA replicates best 0.263px max 0.873/1.224 keys/<=1key 10/20=0.50/clamp exact .65/hit1 .85/MAE .50 (seed60 post-hoc 0.280/0.50/0.70 -> not winner's curse artifact); pre-reg main six_012345 0.365px/1.695/<=1key 7/20=0.35/hit1 0.80/MAE 0.70 (improves vs five_01234 0.425px/le1 0.25/hit1 0.75/MAE 1.00); triple_012 weak 0.614px/le1 0.10/MAE 1.45; quad1234 0.316px/le1 0.30/MAE 0.65; quad2345 0.329px/le1 0.40/MAE 0.85; seed5 TTA 0.417px/le1 0.30/MAE 0.90. Parallel report no selection/tuning on seed61; still far below M565 18/20=0.90; 82.2M<1e8; 10^10 untested. GOAL v3.42 report v3.69; next M625 wrap-up + M626 five_12345 two-pass live eval."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -7631,6 +7637,79 @@
     "verdict": "collected-ok",
     "note": "fresh GIMP seed61 eval-only holdout 20 tasks; never used for training/tuning; seed60 untouched",
     "evidence": "m623_gimp_seed61_eval_collection.json, M623_RESULTS.md"
+   },
+   "gimp_seed61_frozen_eval_m624": {
+    "date": "2026-12-26",
+    "status": "ok_five12345_replicates_best_six_improves_triple_weak",
+    "n": 20,
+    "params_per_model": 13699585,
+    "ensemble_params_6": 82197510,
+    "px_per_key_median": 0.21445,
+    "px_per_key_min": 0.16815,
+    "px_per_key_max": 0.24548,
+    "elapsed_seconds": 1.9,
+    "variants": {
+     "triple_012_tta": {
+      "px": 0.6138,
+      "px_max": 1.3695,
+      "keys": 2.898,
+      "le1": 0.1,
+      "hit1": 0.65,
+      "clamp_mae": 1.45
+     },
+     "five_01234_tta": {
+      "px": 0.4246,
+      "px_max": 1.2131,
+      "keys": 1.983,
+      "le1": 0.25,
+      "hit1": 0.75,
+      "clamp_mae": 1.0
+     },
+     "five_12345_tta": {
+      "px": 0.2631,
+      "px_max": 0.8732,
+      "keys": 1.224,
+      "le1": 0.5,
+      "exact": 0.65,
+      "hit1": 0.85,
+      "clamp_mae": 0.5
+     },
+     "six_012345_tta": {
+      "px": 0.3651,
+      "px_max": 1.1584,
+      "keys": 1.695,
+      "le1": 0.35,
+      "exact": 0.55,
+      "hit1": 0.8,
+      "clamp_mae": 0.7
+     },
+     "quad_1234_tta": {
+      "px": 0.3163,
+      "px_max": 0.8703,
+      "keys": 1.487,
+      "le1": 0.3,
+      "hit1": 0.85,
+      "clamp_mae": 0.65
+     },
+     "quad_2345_tta": {
+      "px": 0.3286,
+      "px_max": 0.6446,
+      "keys": 1.564,
+      "le1": 0.4,
+      "hit1": 0.8,
+      "clamp_mae": 0.85
+     },
+     "seed5_tta": {
+      "px": 0.4165,
+      "px_max": 1.1314,
+      "keys": 1.899,
+      "le1": 0.3,
+      "hit1": 0.65,
+      "clamp_mae": 0.9
+     }
+    },
+    "conclusion": "On fresh independent GIMP seed61 eval-only holdout, seed60 post-hoc five_12345 TTA advantage replicates (0.263px/1.224 keys/le1 0.50/hit1 0.85/MAE 0.50 vs seed60 0.280/0.50/0.70 -> not seed60 artifact). Pre-registered main six_012345 improves over five_01234 on seed61 (0.425->0.365px, le1 0.25->0.35, hit1 0.75->0.80, MAE 1.00->0.70) but is below five_12345; triple clearly weaker (0.614px/le1 0.10). Parallel report, no selection on seed61/no tuning. Still far below M565 handcrafted live 18/20=0.90 and M613 hybrid 18/20; 82.2M in 10^7-10^8; 10^10 untested; GIMP no training/tuning.",
+    "evidence": "m624_gimp_seed61_eval_frozen_configs.json, M624_RESULTS.md"
    }
   }
  },
