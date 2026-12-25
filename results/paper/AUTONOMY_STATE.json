@@ -1,19 +1,20 @@
 {
- "version": 867,
- "updated": "2026-12-26T06:47:48",
- "last_run": "2026-12-26T06:47:48",
+ "version": 868,
+ "updated": "2026-12-26T07:09:12",
+ "last_run": "2026-12-26T07:09:12",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M629-m628-wrapup-and-next-route",
-  "what": "Read-only docs update: append M628 block to M5_REAL_GUI_REPORT section 6.3.24 (M628 five_12345 three-pass live <=1key 12/20=0.60 same as M626 no new success, <=0.5key 11/20, audit median 1.0/max 2.0px, <=1px 12/20 (M626 13/20), pass3 used 8/20 saturates 6 zero + task13 -1->0 + task16 +1 worse 1->2px, total keys 276, seconds 474.7 vs M626 275/470.5; still below M565 18/20=0.90; conclusion two-pass optimal stopping for frozen five_12345 residual predictions saturate ~0 at 1-2 key boundary; 68.5M in 10^7-10^8; 10^10 untested; GIMP no tuning); update M486_CLAIM_GAP_ANALYSIS.md section 8 (Route A conclusion: two-pass optimal for frozen five_12345; next M630 pre-register live two-pass five_12345 pure learned loop on fresh XCF generated from M623 GIMP seed61 task specs (independent live task set generalization, 20 tasks, 0 train/0 collect ~8min); next non-workday training slot consider seed6/7 up to 7x13.7M=95.9M <1e8 or record boundary/await pretrained backbone/new task family); append changelog v3.74; GOAL v3.47; write results/computer_use/M629_RESULTS.md; 629-ok = docs updated and check_status_numbers passes; 0 train/0 collect",
-  "moves": "H' wrap-up: consolidate M628 three-pass saturation and decide independent-task live validation route (read-only docs)",
-  "expected_delta": "report section 6.3.24 + M486 section 8 update + changelog v3.74 + GOAL v3.47 + M629_RESULTS.md; check_status_numbers passes; verdict 629-ok; 0 train/0 collect",
-  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no GIMP tuning/selection; no Florence",
-  "why": "M628 shows third pass gives no gain and degrades one task; record two-pass as optimal stopping for frozen five_12345 and plan independent-task live replication",
-  "cost": "<=10min read-only; today 2026-12-26 train 3/3 runs/34.46min non-workday cap reached, collect 1 cap null"
+  "id": "M630-gimp-seed61-tasks-two-pass-live",
+  "what": "Write M630 prereg + experiments/computer_use/m630_gimp_seed61_tasks_two_pass_live.py (based on m626, only task specs source changed to results/computer_use/m623_gimp_seed61_eval_collection.json 20 successful tasks start_x/target_x, target_template = seed61 collected taskXX_target_template.png, fresh XCF regenerated from these specs into scratch m630_live_xcf; same M626 protocol: frozen five_12345 flip TTA (seeds1-5, 68.5M), generic k=5/10 probe px_per_key, Pass1 clamp +/-30 -> Ctrl+S -> recapture; if not <=1 key Pass2 same five_12345 TTA residual clamp +/-15 -> Ctrl+S -> recapture; max 2 learned passes, no handcrafted feedback rules, no headless oracle in loop, read_offsets audit only at end; new OUT m630_gimp_seed61_tasks_two_pass_live.json; record success/20, <=0.5 key, audit px median/max, <=1px n, pass2 used, total keys, px_per_key, seconds, remaining pids, QGIS canonical; compare M626 seed60 tasks 12/20=0.60/audit median 1 max 2px/275 keys/470.5s and M565 18/20; verdict 630-live-ok = 20 tasks executed and JSON/MD saved; 0 train/0 collect ~8min",
+  "moves": "H' learned controller live generalization: frozen five_12345 ensemble+TTA (68.5M) two-pass pure learned iterative closed loop on independent seed61 task specs (fresh XCF, 20 tasks; 0 collect, 0 training)",
+  "expected_delta": "m630 JSON + M630_RESULTS.md: independent-task live two-pass success <=1key/<=0.5key, audit error, pass2 used, total keys, seconds vs M626 12/20=0.60/median1max2px/275keys/470.5s; verdict 630-live-ok; GOAL v3.48; changelog v3.75; 0 train/0 collect ~8min",
+  "stop_rule": "<=30min live; 0 training, 0 collection; temp/scratch only artifacts/computer_use/m5v/; kill only own GIMP pids; restore/verify QGIS canonical; no Florence; feedback uses screenshots + frozen M550 detector only (no headless XCF read in loop), headless XCF read audit only at end; GIMP eval-only no tuning; save partial JSON if interrupted; desktop session must be available",
+  "why": "M626 five_12345 two-pass reached 12/20=0.60 on seed60 task specs; test live generalization on independent seed61 task specs (fresh XCF) before deciding next-day training vs boundary",
+  "cost": "~8min live eval (0 train/0 collect); today 2026-12-26 train 3/3 runs/34.46min non-workday cap reached, collect 1 cap null",
+  "needs_desktop": true
  },
  "attempts": [
   {
@@ -4345,6 +4346,11 @@
    "date": "2026-12-26",
    "action": "M628 live pure learned 3-pass iterative closed loop with frozen five_12345 TTA on GIMP holdout 20 tasks",
    "result": "628-live-ok: <=1key 12/20=0.60 (same M626), half 11/20, audit median 1 max 2px, <=1px 12/20, pass3 8/20 no gain (task16 worse), 276 keys 474.7s; M565 18/20; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-26",
+   "action": "M629 M628 wrap-up + learned route decision (read-only docs)",
+   "result": "629-ok: report 6.3.24 + M486 section 8 + GOAL v3.47 + changelog v3.74; next M630 seed61-task live two-pass; 0 train/0 collect"
   }
  ],
  "blockers": [
@@ -5255,7 +5261,8 @@
   "m625_m623_m624_consolidated_625_ok": "M625 M623/M624 seed61 independent holdout wrap-up + route decision 625-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.22 added (M623 collection 20/20 valid 106 pngs/86 unique M550 detector 20/20 match wrong-appearance FPR 0.1263 1073.7s; M624 frozen eval on seed61: five_12345 TTA 0.263px/1.224 keys/le1 0.50/hit1 0.85/MAE 0.50 replicates seed60; six pre-reg main 0.365px/1.695/0.35/0.80/0.70; five_01234 0.425/1.983/0.25/0.75/1.00; triple 0.614/0.10/1.45; quads; parallel report no selection/tuning; still below M565 18/20=0.90; 82.2M<1e8; 10^10 untested). M486 section 8 updated: next M626 live two-pass pure learned loop with frozen five_12345 TTA on GIMP holdout 20 tasks (same M619 protocol, 0 train/0 collect ~8min). GOAL v3.43 report v3.70.",
   "m626_five12345_two_pass_live_626_live_ok": "M626 live pure learned 2-pass iterative closed loop with frozen five_12345 flip TTA (seeds1-5, 68.5M) on GIMP holdout 20 tasks 626-LIVE-OK (0 train/0 collect; 470.5s=7.84min; remaining [], QGIS canonical ok): <=1key 12/20=0.60 (tasks 1,2,3,5,6,10,11,12,14,17,18,20; M619 five_01234 8/20=0.40; +4 new 6/11/12/17 no losses), <=0.5key 11/20=0.55 (M619 8/20), audit XCF error median 1.0 max 2.0px (M619 2/3px), audit <=1px 13/20 (M619 8/20), pass2 used 13/20, total keys 275 (M619 282), seconds 470.5 (M619 467.5); failures 4/7/8/9/13/15/16/19 all 1-2 key boundary residuals (Pass2 predicted 0 keys on 5, -1/-2 on 3). Matches seed61 offline five_12345 0.50/clamp MAE 0.50; still below M565 handcrafted 18/20=0.90 and M613 hybrid 18/20; first learned live 0.60; H' not fully achieved; 68.5M in 10^7-10^8; 10^10 untested. Verdict label corrected 619->626-live-ok in script/JSON (metrics unchanged). GOAL v3.44 report v3.71.",
   "m627_m626_consolidated_627_ok": "M627 M626 wrap-up + learned route decision 627-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.23 added (M626 five_12345 TTA two-pass pure learned live <=1key 12/20=0.60 tasks 1/2/3/5/6/10/11/12/14/17/18/20, <=0.5key 11/20=0.55, audit median 1.0/max 2.0px <=1px 13/20, pass2 13/20, 275 keys 470.5s vs M619 five_01234 8/20/8/20/2/3px/8/20/282keys/467.5s; failures 4/7/8/9/13/15/16/19 1-2 key boundary; matches seed61 offline five_12345 0.50; still below M565 18/20=0.90; 68.5M<1e8; 10^10 untested). M486 section 8 updated: next M628 live pure learned 3-pass iterative closed loop with frozen five_12345 TTA (pass3 clamp +/-5 keys, same protocol, 0 train/0 collect ~8min). GOAL v3.45 report v3.72.",
-  "m628_three_pass_live_628_live_ok": "M628 live pure learned 3-pass iterative closed loop with frozen five_12345 flip TTA (seeds1-5, 68.5M) on GIMP holdout 20 tasks 628-LIVE-OK (0 train/0 collect; 474.7s=7.91min; remaining [], QGIS canonical ok): <=1key 12/20=0.60 (same as M626 two-pass, no new success), <=0.5key 11/20=0.55, audit median 1.0/max 2.0px, <=1px 12/20 (M626 13/20), pass2 13/20, pass3 8/20, passes_total 39, total keys 276 (M626 275), seconds 474.7 (M626 470.5). Pass3 only on 8 remaining failures (4/7/8/9/13/15/16/19): 6 predicted 0 keys, task13 -1->0, task16 +1 key made audit 1->2px worse; no task converted. Residual predictions saturate ~0 at 1-2 key boundary; two-pass optimal stopping for frozen policy. Still below M565 18/20=0.90; H' not fully achieved; 68.5M in 10^7-10^8; 10^10 untested. GOAL v3.46 report v3.73."
+  "m628_three_pass_live_628_live_ok": "M628 live pure learned 3-pass iterative closed loop with frozen five_12345 flip TTA (seeds1-5, 68.5M) on GIMP holdout 20 tasks 628-LIVE-OK (0 train/0 collect; 474.7s=7.91min; remaining [], QGIS canonical ok): <=1key 12/20=0.60 (same as M626 two-pass, no new success), <=0.5key 11/20=0.55, audit median 1.0/max 2.0px, <=1px 12/20 (M626 13/20), pass2 13/20, pass3 8/20, passes_total 39, total keys 276 (M626 275), seconds 474.7 (M626 470.5). Pass3 only on 8 remaining failures (4/7/8/9/13/15/16/19): 6 predicted 0 keys, task13 -1->0, task16 +1 key made audit 1->2px worse; no task converted. Residual predictions saturate ~0 at 1-2 key boundary; two-pass optimal stopping for frozen policy. Still below M565 18/20=0.90; H' not fully achieved; 68.5M in 10^7-10^8; 10^10 untested. GOAL v3.46 report v3.73.",
+  "m629_m628_consolidated_629_ok": "M629 M628 wrap-up + learned route decision 629-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.24 added (M628 five_12345 three-pass live <=1key 12/20=0.60 same as M626 no new success, <=0.5key 11/20, audit median 1.0/max 2.0px, <=1px 12/20, pass2 13/20 pass3 8/20 passes 39, 276 keys 474.7s; pass3 saturates ~0 at 1-2 key boundary, task16 worse; two-pass optimal stopping for frozen policy; still below M565 18/20=0.90; 68.5M<1e8; 10^10 untested). M486 section 8 updated: next M630 live two-pass five_12345 pure learned loop on independent seed61 task specs fresh XCF 20 tasks (0 train/0 collect ~8min). GOAL v3.47 report v3.74."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -7839,6 +7846,13 @@
     "comparison": "M626 two-pass 12/20=0.60 half 11/20 audit median 1 max 2px <=1px 13/20 275 keys 470.5s; M628 three-pass 12/20=0.60 (no new success) half 11/20 audit median 1 max 2px <=1px 12/20 (task16 worse 1->2px) 276 keys 474.7s; M565 handcrafted 18/20",
     "conclusion": "Third learned pass brings no success gain: pass3 used on 8 remaining failures, 6 predicted 0 keys, one -1->0, one +1 (task16 audit 1->2px worse); residual predictions saturate ~0 at 1-2 key boundary; two-pass is optimal stopping for frozen five_12345. Still below M565 18/20; H' not fully achieved; 68.5M in 10^7-10^8; 10^10 untested; GIMP no training/tuning",
     "evidence": "m628_gimp_five12345_three_pass_live.json, M628_RESULTS.md"
+   },
+   "m629_consolidation_m628_route": {
+    "date": "2026-12-26",
+    "status": "consolidated_three_pass_no_gain_two_pass_optimal_next_seed61_live",
+    "report_section": "6.3.24",
+    "m628_three_pass": "12/20=0.60 same as M626; pass3 8/20 no gain task16 worse; two-pass optimal stopping for frozen five_12345",
+    "next": "M630 live two-pass five_12345 pure learned loop on independent seed61 task specs fresh XCF 20 tasks"
    }
   }
  },
