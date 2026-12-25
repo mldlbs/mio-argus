@@ -1,0 +1,1180 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M626 live pure learned 2-pass iterative closed loop on GIMP holdout 20 tasks (fresh XCF; five_12345 flip TTA (seeds1-5), 5x13.7M=68.5M): PASS1 predicted keys clamp +/-30 -> recapture; if not <=1 key, PASS2 same learned policy predicts residual from new screenshot and applies clamp +/-15 keys; no handcrafted generic feedback round rule, no headless oracle in loop; headless XCF read audit only at end; 0 train/0 collect; eval-only no tuning",
+  "checkpoints": [
+   "artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_phase1_pixelshift_flip_m609_seed1.pt",
+   "artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_phase1_pixelshift_flip_m609_seed2.pt",
+   "artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_phase1_pixelshift_flip_m615_seed3.pt",
+   "artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_phase1_pixelshift_flip_m615_seed4.pt",
+   "artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_phase1_pixelshift_flip_m621_seed5.pt"
+  ],
+  "n_models": 5,
+  "params_per_model": 13699585,
+  "ensemble_params": 68497925,
+  "device": "cuda",
+  "verdict_note": "summary.verdict label corrected from copied template 619-live-ok to 626-live-ok; all metrics unchanged"
+ },
+ "summary": {
+  "n": 20,
+  "success_le1key_n": 12,
+  "success_le1key_rate": 0.6,
+  "success_halfkey_n": 11,
+  "success_halfkey_rate": 0.55,
+  "audit_error_px_median": 1.0,
+  "audit_error_px_max": 2.0,
+  "audit_le1px_n": 13,
+  "px_per_key_median": 0.20197,
+  "px_per_key_min": 0.19839,
+  "px_per_key_max": 0.26087,
+  "pass2_used_n": 13,
+  "passes_total": 31,
+  "total_keys_sum": 275,
+  "remaining_pids": [],
+  "qgis_ok": true,
+  "qgis_minimized": false,
+  "qgis_restored": false,
+  "seconds": 470.5,
+  "verdict": "626-live-ok"
+ },
+ "tasks": [
+  {
+   "task": 1,
+   "start_x": 102.0,
+   "target_x": 88.0,
+   "c_target": 0.4681,
+   "probe": {
+    "direction": -1,
+    "d5": 1.0096,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.20192
+   },
+   "px_per_key": 0.20192,
+   "passes": [
+    {
+     "pass": 1,
+     "d_pred": -0.005327,
+     "member_preds": [
+      -0.003627,
+      -0.009028,
+      -0.005175,
+      -0.004798,
+      -0.004007
+     ],
+     "keys": -10,
+     "c_before": 0.4732,
+     "action": {
+      "ok": true,
+      "keys": 10,
+      "key": "left"
+     },
+     "c_after": 0.4673,
+     "err_after": 0.00084
+    },
+    {
+     "pass": 2,
+     "d_pred": 0.000275,
+     "member_preds": [
+      0.000234,
+      0.00029,
+      0.0006,
+      -0.000361,
+      0.00061
+     ],
+     "keys": 1,
+     "c_before": 0.4673,
+     "action": {
+      "ok": true,
+      "keys": 1,
+      "key": "right"
+     },
+     "c_after": 0.4681,
+     "err_after": 0.0
+    }
+   ],
+   "tol_le1key": 0.000515,
+   "final_c": 0.4681,
+   "final_err_norm": 0.0,
+   "success_le1key": true,
+   "success_halfkey": true,
+   "total_keys": 16,
+   "audit_final_x": 88.0,
+   "audit_final_err": 0.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 2,
+   "start_x": 91.0,
+   "target_x": 103.0,
+   "c_target": 0.477,
+   "probe": {
+    "direction": 1,
+    "d5": 1.0098,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.20197
+   },
+   "px_per_key": 0.20197,
+   "passes": [
+    {
+     "pass": 1,
+     "d_pred": 0.003913,
+     "member_preds": [
+      0.003106,
+      0.006939,
+      0.003668,
+      0.002982,
+      0.002872
+     ],
+     "keys": 8,
+     "c_before": 0.472,
+     "action": {
+      "ok": true,
+      "keys": 8,
+      "key": "right"
+     },
+     "c_after": 0.4771,
+     "err_after": 4e-05
+    }
+   ],
+   "tol_le1key": 0.000515,
+   "final_c": 0.4771,
+   "final_err_norm": 4e-05,
+   "success_le1key": true,
+   "success_halfkey": true,
+   "total_keys": 13,
+   "audit_final_x": 104.0,
+   "audit_final_err": 1.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 3,
+   "start_x": 143.0,
+   "target_x": 127.0,
+   "c_target": 0.4898,
+   "probe": {
+    "direction": -1,
+    "d5": 1.0096,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.20192
+   },
+   "px_per_key": 0.20192,
+   "passes": [
+    {
+     "pass": 1,
+     "d_pred": -0.005578,
+     "member_preds": [
+      -0.004267,
+      -0.007722,
+      -0.006908,
+      -0.003628,
+      -0.005363
+     ],
+     "keys": -11,
+     "c_before": 0.4962,
+     "action": {
+      "ok": true,
+      "keys": 11,
+      "key": "left"
+     },
+     "c_after": 0.4898,
+     "err_after": 0.0
+    }
+   ],
+   "tol_le1key": 0.000515,
+   "final_c": 0.4898,
+   "final_err_norm": 0.0,
+   "success_le1key": true,
+   "success_halfkey": true,
+   "total_keys": 16,
+   "audit_final_x": 127.0,
+   "audit_final_err": 0.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 4,
+   "start_x": 47.0,
+   "target_x": 37.0,
+   "c_target": 0.44,
+   "probe": {
+    "direction": -1,
+    "d5": 1.0257,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.20514
+   },
+   "px_per_key": 0.20514,
+   "passes": [
+    {
+     "pass": 1,
+     "d_pred": -0.003584,
+     "member_preds": [
+      -0.001896,
+      -0.009019,
+      -0.002726,
+      -0.002371,
+      -0.00191
+     ],
+     "keys": -7,
+     "c_before": 0.4426,
+     "action": {
+      "ok": true,
+      "keys": 7,
+      "key": "left"
+     },
+     "c_after": 0.4388,
+     "err_after": 0.00129
+    },
+    {
+     "pass": 2,
+     "d_pred": -2.7e-05,
+     "member_preds": [
+      0.000829,
+      -0.00223,
+      0.000569,
+      0.000388,
+      0.000311
+     ],
+     "keys": 0,
+     "c_before": 0.4388,
+     "action": {
+      "ok": true,
+      "keys": 0,
+      "note": "predicted zero keys"
+     },
+     "c_after": 0.4388,
+     "err_after": 0.00129
+    }
+   ],
+   "tol_le1key": 0.000523,
+   "final_c": 0.4388,
+   "final_err_norm": 0.00129,
+   "success_le1key": false,
+   "success_halfkey": false,
+   "total_keys": 12,
+   "audit_final_x": 35.0,
+   "audit_final_err": 2.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 5,
+   "start_x": 123.0,
+   "target_x": 117.0,
+   "c_target": 0.4847,
+   "probe": {
+    "direction": -1,
+    "d5": 1.0089,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.20178
+   },
+   "px_per_key": 0.20178,
+   "passes": [],
+   "tol_le1key": 0.000515,
+   "final_c": 0.4847,
+   "final_err_norm": 0.0,
+   "success_le1key": true,
+   "success_halfkey": true,
+   "total_keys": 5,
+   "audit_final_x": 118.0,
+   "audit_final_err": 1.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 6,
+   "start_x": 187.0,
+   "target_x": 193.0,
+   "c_target": 0.5267,
+   "probe": {
+    "direction": 1,
+    "d5": 1.0107,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.20214
+   },
+   "px_per_key": 0.20214,
+   "passes": [
+    {
+     "pass": 1,
+     "d_pred": 0.001351,
+     "member_preds": [
+      -0.000128,
+      0.005818,
+      0.000475,
+      0.000817,
+      -0.000227
+     ],
+     "keys": 3,
+     "c_before": 0.5255,
+     "action": {
+      "ok": true,
+      "keys": 3,
+      "key": "right"
+     },
+     "c_after": 0.528,
+     "err_after": 0.00133
+    },
+    {
+     "pass": 2,
+     "d_pred": -0.000275,
+     "member_preds": [
+      -0.001493,
+      0.002883,
+      -0.001171,
+      -0.000645,
+      -0.00095
+     ],
+     "keys": -1,
+     "c_before": 0.528,
+     "action": {
+      "ok": true,
+      "keys": 1,
+      "key": "left"
+     },
+     "c_after": 0.5269,
+     "err_after": 0.00022
+    }
+   ],
+   "tol_le1key": 0.000516,
+   "final_c": 0.5269,
+   "final_err_norm": 0.00022,
+   "success_le1key": true,
+   "success_halfkey": true,
+   "total_keys": 9,
+   "audit_final_x": 194.0,
+   "audit_final_err": 1.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 7,
+   "start_x": 66.0,
+   "target_x": 76.0,
+   "c_target": 0.4618,
+   "probe": {
+    "direction": 1,
+    "d5": 1.0277,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.20554
+   },
+   "px_per_key": 0.20554,
+   "passes": [
+    {
+     "pass": 1,
+     "d_pred": 0.002296,
+     "member_preds": [
+      0.002377,
+      0.002447,
+      0.002661,
+      0.001786,
+      0.00221
+     ],
+     "keys": 4,
+     "c_before": 0.4592,
+     "action": {
+      "ok": true,
+      "keys": 4,
+      "key": "right"
+     },
+     "c_after": 0.4611,
+     "err_after": 0.00063
+    },
+    {
+     "pass": 2,
+     "d_pred": -5.1e-05,
+     "member_preds": [
+      0.000231,
+      -0.001439,
+      0.000829,
+      -0.000507,
+      0.000631
+     ],
+     "keys": 0,
+     "c_before": 0.4611,
+     "action": {
+      "ok": true,
+      "keys": 0,
+      "note": "predicted zero keys"
+     },
+     "c_after": 0.4611,
+     "err_after": 0.00063
+    }
+   ],
+   "tol_le1key": 0.000524,
+   "final_c": 0.4611,
+   "final_err_norm": 0.00063,
+   "success_le1key": false,
+   "success_halfkey": false,
+   "total_keys": 9,
+   "audit_final_x": 75.0,
+   "audit_final_err": 1.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 8,
+   "start_x": 183.0,
+   "target_x": 173.0,
+   "c_target": 0.5153,
+   "probe": {
+    "direction": -1,
+    "d5": 1.0098,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.20197
+   },
+   "px_per_key": 0.20197,
+   "passes": [
+    {
+     "pass": 1,
+     "d_pred": -0.001615,
+     "member_preds": [
+      -0.00192,
+      0.000134,
+      -0.002675,
+      -0.001191,
+      -0.002424
+     ],
+     "keys": -3,
+     "c_before": 0.5179,
+     "action": {
+      "ok": true,
+      "keys": 3,
+      "key": "left"
+     },
+     "c_after": 0.5166,
+     "err_after": 0.00133
+    },
+    {
+     "pass": 2,
+     "d_pred": -0.000101,
+     "member_preds": [
+      -0.000791,
+      0.003005,
+      -0.001532,
+      -4.6e-05,
+      -0.001139
+     ],
+     "keys": 0,
+     "c_before": 0.5166,
+     "action": {
+      "ok": true,
+      "keys": 0,
+      "note": "predicted zero keys"
+     },
+     "c_after": 0.5166,
+     "err_after": 0.00133
+    }
+   ],
+   "tol_le1key": 0.000515,
+   "final_c": 0.5166,
+   "final_err_norm": 0.00133,
+   "success_le1key": false,
+   "success_halfkey": false,
+   "total_keys": 8,
+   "audit_final_x": 175.0,
+   "audit_final_err": 2.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 9,
+   "start_x": 177.0,
+   "target_x": 153.0,
+   "c_target": 0.5045,
+   "probe": {
+    "direction": -1,
+    "d5": 0.992,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.19839
+   },
+   "px_per_key": 0.19839,
+   "passes": [
+    {
+     "pass": 1,
+     "d_pred": -0.0092,
+     "member_preds": [
+      -0.006876,
+      -0.012239,
+      -0.012108,
+      -0.005228,
+      -0.009547
+     ],
+     "keys": -18,
+     "c_before": 0.5153,
+     "action": {
+      "ok": true,
+      "keys": 18,
+      "key": "left"
+     },
+     "c_after": 0.505,
+     "err_after": 0.00058
+    },
+    {
+     "pass": 2,
+     "d_pred": 0.000492,
+     "member_preds": [
+      -0.000265,
+      0.002981,
+      -0.00063,
+      0.000952,
+      -0.000579
+     ],
+     "keys": 1,
+     "c_before": 0.505,
+     "action": {
+      "ok": true,
+      "keys": 1,
+      "key": "right"
+     },
+     "c_after": 0.5051,
+     "err_after": 0.00063
+    }
+   ],
+   "tol_le1key": 0.000506,
+   "final_c": 0.5051,
+   "final_err_norm": 0.00063,
+   "success_le1key": false,
+   "success_halfkey": false,
+   "total_keys": 24,
+   "audit_final_x": 155.0,
+   "audit_final_err": 2.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 10,
+   "start_x": 101.0,
+   "target_x": 91.0,
+   "c_target": 0.4694,
+   "probe": {
+    "direction": -1,
+    "d5": 1.2915,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.2583
+   },
+   "px_per_key": 0.2583,
+   "passes": [
+    {
+     "pass": 1,
+     "d_pred": -0.002955,
+     "member_preds": [
+      -0.002607,
+      -0.004857,
+      -0.002539,
+      -0.003134,
+      -0.001637
+     ],
+     "keys": -4,
+     "c_before": 0.472,
+     "action": {
+      "ok": true,
+      "keys": 4,
+      "key": "left"
+     },
+     "c_after": 0.4705,
+     "err_after": 0.00111
+    },
+    {
+     "pass": 2,
+     "d_pred": -0.000659,
+     "member_preds": [
+      -0.000504,
+      -0.001249,
+      -0.000614,
+      -0.001024,
+      9.6e-05
+     ],
+     "keys": -1,
+     "c_before": 0.4705,
+     "action": {
+      "ok": true,
+      "keys": 1,
+      "key": "left"
+     },
+     "c_after": 0.4694,
+     "err_after": 0.0
+    }
+   ],
+   "tol_le1key": 0.000659,
+   "final_c": 0.4694,
+   "final_err_norm": 0.0,
+   "success_le1key": true,
+   "success_halfkey": true,
+   "total_keys": 10,
+   "audit_final_x": 91.0,
+   "audit_final_err": 0.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 11,
+   "start_x": 169.0,
+   "target_x": 181.0,
+   "c_target": 0.5204,
+   "probe": {
+    "direction": 1,
+    "d5": 1.0089,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.20179
+   },
+   "px_per_key": 0.20179,
+   "passes": [
+    {
+     "pass": 1,
+     "d_pred": 0.004447,
+     "member_preds": [
+      0.002121,
+      0.010729,
+      0.003201,
+      0.003136,
+      0.003049
+     ],
+     "keys": 9,
+     "c_before": 0.5153,
+     "action": {
+      "ok": true,
+      "keys": 9,
+      "key": "right"
+     },
+     "c_after": 0.5205,
+     "err_after": 4e-05
+    }
+   ],
+   "tol_le1key": 0.000515,
+   "final_c": 0.5205,
+   "final_err_norm": 4e-05,
+   "success_le1key": true,
+   "success_halfkey": true,
+   "total_keys": 14,
+   "audit_final_x": 183.0,
+   "audit_final_err": 2.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 12,
+   "start_x": 85.0,
+   "target_x": 107.0,
+   "c_target": 0.4789,
+   "probe": {
+    "direction": 1,
+    "d5": 0.992,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.19839
+   },
+   "px_per_key": 0.19839,
+   "passes": [
+    {
+     "pass": 1,
+     "d_pred": 0.008755,
+     "member_preds": [
+      0.006495,
+      0.013472,
+      0.00991,
+      0.006305,
+      0.007591
+     ],
+     "keys": 17,
+     "c_before": 0.4693,
+     "action": {
+      "ok": true,
+      "keys": 17,
+      "key": "right"
+     },
+     "c_after": 0.4789,
+     "err_after": 0.0
+    }
+   ],
+   "tol_le1key": 0.000506,
+   "final_c": 0.4789,
+   "final_err_norm": 0.0,
+   "success_le1key": true,
+   "success_halfkey": true,
+   "total_keys": 22,
+   "audit_final_x": 107.0,
+   "audit_final_err": 0.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 13,
+   "start_x": 40.0,
+   "target_x": 28.0,
+   "c_target": 0.4349,
+   "probe": {
+    "direction": -1,
+    "d5": 1.0268,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.20536
+   },
+   "px_per_key": 0.20536,
+   "passes": [
+    {
+     "pass": 1,
+     "d_pred": -0.004381,
+     "member_preds": [
+      -0.001729,
+      -0.011043,
+      -0.003844,
+      -0.001833,
+      -0.003456
+     ],
+     "keys": -8,
+     "c_before": 0.4388,
+     "action": {
+      "ok": true,
+      "keys": 8,
+      "key": "left"
+     },
+     "c_after": 0.4337,
+     "err_after": 0.00125
+    },
+    {
+     "pass": 2,
+     "d_pred": -0.000548,
+     "member_preds": [
+      0.000901,
+      -0.003411,
+      -0.0003,
+      0.000409,
+      -0.000339
+     ],
+     "keys": -1,
+     "c_before": 0.4337,
+     "action": {
+      "ok": true,
+      "keys": 1,
+      "key": "left"
+     },
+     "c_after": 0.4336,
+     "err_after": 0.00129
+    }
+   ],
+   "tol_le1key": 0.000524,
+   "final_c": 0.4336,
+   "final_err_norm": 0.00129,
+   "success_le1key": false,
+   "success_halfkey": false,
+   "total_keys": 14,
+   "audit_final_x": 26.0,
+   "audit_final_err": 2.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 14,
+   "start_x": 89.0,
+   "target_x": 77.0,
+   "c_target": 0.4618,
+   "probe": {
+    "direction": -1,
+    "d5": 1.2903,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.25805
+   },
+   "px_per_key": 0.25805,
+   "passes": [
+    {
+     "pass": 1,
+     "d_pred": -0.004259,
+     "member_preds": [
+      -0.003034,
+      -0.008063,
+      -0.003413,
+      -0.004056,
+      -0.002728
+     ],
+     "keys": -6,
+     "c_before": 0.4661,
+     "action": {
+      "ok": true,
+      "keys": 6,
+      "key": "left"
+     },
+     "c_after": 0.4625,
+     "err_after": 0.00072
+    },
+    {
+     "pass": 2,
+     "d_pred": -0.001142,
+     "member_preds": [
+      -0.000525,
+      -0.003227,
+      -0.000411,
+      -0.001523,
+      -2.3e-05
+     ],
+     "keys": -2,
+     "c_before": 0.4625,
+     "action": {
+      "ok": true,
+      "keys": 2,
+      "key": "left"
+     },
+     "c_after": 0.4618,
+     "err_after": 0.0
+    }
+   ],
+   "tol_le1key": 0.000658,
+   "final_c": 0.4618,
+   "final_err_norm": 0.0,
+   "success_le1key": true,
+   "success_halfkey": true,
+   "total_keys": 13,
+   "audit_final_x": 76.0,
+   "audit_final_err": 1.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 15,
+   "start_x": 172.0,
+   "target_x": 180.0,
+   "c_target": 0.5191,
+   "probe": {
+    "direction": 1,
+    "d5": 0.992,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.19839
+   },
+   "px_per_key": 0.19839,
+   "passes": [
+    {
+     "pass": 1,
+     "d_pred": 0.002338,
+     "member_preds": [
+      0.000558,
+      0.007938,
+      0.00108,
+      0.001596,
+      0.000516
+     ],
+     "keys": 5,
+     "c_before": 0.5178,
+     "action": {
+      "ok": true,
+      "keys": 5,
+      "key": "right"
+     },
+     "c_after": 0.5204,
+     "err_after": 0.00129
+    },
+    {
+     "pass": 2,
+     "d_pred": -5e-05,
+     "member_preds": [
+      -0.000384,
+      0.001934,
+      -0.000992,
+      0.000188,
+      -0.000996
+     ],
+     "keys": 0,
+     "c_before": 0.5204,
+     "action": {
+      "ok": true,
+      "keys": 0,
+      "note": "predicted zero keys"
+     },
+     "c_after": 0.5204,
+     "err_after": 0.00129
+    }
+   ],
+   "tol_le1key": 0.000506,
+   "final_c": 0.5204,
+   "final_err_norm": 0.00129,
+   "success_le1key": false,
+   "success_halfkey": false,
+   "total_keys": 10,
+   "audit_final_x": 182.0,
+   "audit_final_err": 2.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 16,
+   "start_x": 150.0,
+   "target_x": 166.0,
+   "c_target": 0.5115,
+   "probe": {
+    "direction": 1,
+    "d5": 1.0089,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.20178
+   },
+   "px_per_key": 0.20178,
+   "passes": [
+    {
+     "pass": 1,
+     "d_pred": 0.00718,
+     "member_preds": [
+      0.003675,
+      0.014186,
+      0.007032,
+      0.005219,
+      0.00579
+     ],
+     "keys": 14,
+     "c_before": 0.5051,
+     "action": {
+      "ok": true,
+      "keys": 14,
+      "key": "right"
+     },
+     "c_after": 0.5128,
+     "err_after": 0.00129
+    },
+    {
+     "pass": 2,
+     "d_pred": -0.000801,
+     "member_preds": [
+      -0.001745,
+      0.001307,
+      -0.001895,
+      -0.000449,
+      -0.001222
+     ],
+     "keys": -2,
+     "c_before": 0.5128,
+     "action": {
+      "ok": true,
+      "keys": 2,
+      "key": "left"
+     },
+     "c_after": 0.5126,
+     "err_after": 0.00106
+    }
+   ],
+   "tol_le1key": 0.000515,
+   "final_c": 0.5126,
+   "final_err_norm": 0.00106,
+   "success_le1key": false,
+   "success_halfkey": false,
+   "total_keys": 21,
+   "audit_final_x": 167.0,
+   "audit_final_err": 1.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 17,
+   "start_x": 46.0,
+   "target_x": 24.0,
+   "c_target": 0.4324,
+   "probe": {
+    "direction": -1,
+    "d5": 1.3043,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.26087
+   },
+   "px_per_key": 0.26087,
+   "passes": [
+    {
+     "pass": 1,
+     "d_pred": -0.00966,
+     "member_preds": [
+      -0.005631,
+      -0.018367,
+      -0.010082,
+      -0.006185,
+      -0.008038
+     ],
+     "keys": -15,
+     "c_before": 0.4416,
+     "action": {
+      "ok": true,
+      "keys": 15,
+      "key": "left"
+     },
+     "c_after": 0.4336,
+     "err_after": 0.0012
+    },
+    {
+     "pass": 2,
+     "d_pred": -0.001805,
+     "member_preds": [
+      -0.000282,
+      -0.006081,
+      -0.00129,
+      -0.000284,
+      -0.001089
+     ],
+     "keys": -3,
+     "c_before": 0.4336,
+     "action": {
+      "ok": true,
+      "keys": 3,
+      "key": "left"
+     },
+     "c_after": 0.4321,
+     "err_after": 0.00039
+    }
+   ],
+   "tol_le1key": 0.000665,
+   "final_c": 0.4321,
+   "final_err_norm": 0.00039,
+   "success_le1key": true,
+   "success_halfkey": false,
+   "total_keys": 23,
+   "audit_final_x": 23.0,
+   "audit_final_err": 1.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 18,
+   "start_x": 32.0,
+   "target_x": 26.0,
+   "c_target": 0.4336,
+   "probe": {
+    "direction": -1,
+    "d5": 1.2568,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.25135
+   },
+   "px_per_key": 0.25135,
+   "passes": [],
+   "tol_le1key": 0.000641,
+   "final_c": 0.4337,
+   "final_err_norm": 4e-05,
+   "success_le1key": true,
+   "success_halfkey": true,
+   "total_keys": 5,
+   "audit_final_x": 27.0,
+   "audit_final_err": 1.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 19,
+   "start_x": 44.0,
+   "target_x": 54.0,
+   "c_target": 0.449,
+   "probe": {
+    "direction": 1,
+    "d5": 0.992,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.19839
+   },
+   "px_per_key": 0.19839,
+   "passes": [
+    {
+     "pass": 1,
+     "d_pred": 0.001652,
+     "member_preds": [
+      0.001424,
+      0.001875,
+      0.002282,
+      0.00109,
+      0.001592
+     ],
+     "keys": 3,
+     "c_before": 0.4464,
+     "action": {
+      "ok": true,
+      "keys": 3,
+      "key": "right"
+     },
+     "c_after": 0.4484,
+     "err_after": 0.00058
+    },
+    {
+     "pass": 2,
+     "d_pred": 0.000184,
+     "member_preds": [
+      0.000658,
+      -0.00088,
+      0.000853,
+      -9.6e-05,
+      0.000386
+     ],
+     "keys": 0,
+     "c_before": 0.4484,
+     "action": {
+      "ok": true,
+      "keys": 0,
+      "note": "predicted zero keys"
+     },
+     "c_after": 0.4484,
+     "err_after": 0.00058
+    }
+   ],
+   "tol_le1key": 0.000506,
+   "final_c": 0.4484,
+   "final_err_norm": 0.00058,
+   "success_le1key": false,
+   "success_halfkey": false,
+   "total_keys": 8,
+   "audit_final_x": 52.0,
+   "audit_final_err": 2.0,
+   "error": null,
+   "remaining_pids": []
+  },
+  {
+   "task": 20,
+   "start_x": 104.0,
+   "target_x": 126.0,
+   "c_target": 0.4898,
+   "probe": {
+    "direction": 1,
+    "d5": 0.992,
+    "d10": null,
+    "probe_keys": 5,
+    "px_per_key": 0.19839
+   },
+   "px_per_key": 0.19839,
+   "passes": [
+    {
+     "pass": 1,
+     "d_pred": 0.009222,
+     "member_preds": [
+      0.006064,
+      0.014638,
+      0.011333,
+      0.005942,
+      0.008132
+     ],
+     "keys": 18,
+     "c_before": 0.4796,
+     "action": {
+      "ok": true,
+      "keys": 18,
+      "key": "right"
+     },
+     "c_after": 0.4898,
+     "err_after": 4e-05
+    }
+   ],
+   "tol_le1key": 0.000506,
+   "final_c": 0.4898,
+   "final_err_norm": 4e-05,
+   "success_le1key": true,
+   "success_halfkey": true,
+   "total_keys": 23,
+   "audit_final_x": 127.0,
+   "audit_final_err": 1.0,
+   "error": null,
+   "remaining_pids": []
+  }
+ ]
+}
