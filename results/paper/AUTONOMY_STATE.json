@@ -1,20 +1,19 @@
 {
- "version": 828,
- "updated": "2026-12-25T10:43:09",
- "last_run": "2026-12-25T10:43:09",
+ "version": 829,
+ "updated": "2026-12-25T11:39:21",
+ "last_run": "2026-12-25T11:39:21",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M590-blender-color-diverse-collection-live",
-  "what": "Write M590 prereg + run experiments/computer_use/m589_blender_colordiverse_collect.py live (1 collection session, ~15-17min; SEED=63, 20 tasks, 5 colors): preflight desktop session ok, no leftover app processes, QGIS canonical; collect 20 Blender seed63 tasks per-task palette color into new dir artifacts/computer_use/m5v/phase1_screenshot_target_v1/blender_v1_colordiverse_seed63 (do NOT modify existing data or GIMP holdout); record valid/20, per-color tasks (4 each expected), frame counts/duplicates (intentional noop==post and pre==undo excluded), frozen M550 detector tol 0.004 match per color, seconds, remaining pids (kill own Blender pid only), QGIS canonical; output results/computer_use/m589_blender_colordiverse_collection.json + M590_RESULTS.md; verdict 590-collect-ok = 20/20 valid + JSON + no leftovers + QGIS ok (else partial honestly); 0 train; live collection only; abort if desktop unavailable",
-  "moves": "H' Route B stage 3 appearance diversity: live collect 20 Blender seed63 tasks with 5 object colors (0 train)",
-  "expected_delta": "m589 Blender color-diverse collection JSON + M590_RESULTS.md: valid 20/20, per-color detector match, seconds, env checks; GOAL v3.08; changelog v3.35; verdict 590-collect-ok; 0 train",
-  "stop_rule": "<=60min live; 0 training; new data only in blender_v1_colordiverse_seed63; do not modify existing seed60/61/62 data or GIMP holdout/scripts; kill only own Blender pid; restore/verify QGIS canonical; save partial JSON if interrupted; do not loop retries beyond one pass per app (per §5)",
-  "why": "M586 Route B requires full 3-app appearance diversity; Inkscape and Scribus color-diverse data collected (49+44 samples); Blender collector prepared/validated at M589; M590 collects final third-app color-diverse pilot data before merged 3-app retrain test",
-  "cost": "~17min live collection (1 session, 0 train); today 2026-12-25 train 7 runs/85.36min cap 600, collect 8 cap null",
-  "needs_desktop": true
+  "id": "M591-m590-failure-consolidation-route-b-pause-and-health-check",
+  "what": "Write M591 prereg + read-only docs + health check: (a) append M590 failure block to M5_REAL_GUI_REPORT section 6.3.13 (0/20 valid all selection_failed, target_template colors detectable, full-window hue-agnostic detector likely UI-component interference/click focus issue, 1721.0s; Route B appearance diversity status: Inkscape 49 + Scribus 44 usable, Blender 0; M585 single-app pilot already hurt GIMP; pause Route B; remaining options: H' negative boundary record, future prereg viewport-crop detector diagnostic + 2-task pilot, or network pretrained backbone boundary); update M486_CLAIM_GAP_ANALYSIS.md section 8 (M590 failure / Route B paused / boundary); (b) read-only health check script/results (QGIS canonical read-only, leftover app processes, git unpushed after push, budget/state consistency, key evidence files M560-M590) -> results/computer_use/m591_health_check.json + M591_RESULTS.md; changelog v3.36; GOAL v3.09; verdict 591-ok = docs updated + health ok + check_status_numbers pass; 0 train/0 collect/no app launches",
+  "moves": "H' Phase-2 wrap-up: consolidate M590 Blender failure, pause Route B appearance diversity, run read-only health check (0 collection)",
+  "expected_delta": "report section 6.3.13 + M486 section 8 update + m591 health check JSON + changelog v3.36 + GOAL v3.09 + M591_RESULTS.md; check_status_numbers passes; verdict 591-ok; 0 train/0 collect",
+  "stop_rule": "read-only docs/health check only: 0 training, 0 collection, no app launches (QGIS canvas read only); do not alter existing result JSONs; no Florence; <=15min",
+  "why": "M590 failed 0/20 with selection_failed (likely full-window hue-agnostic detector UI interference); combined with M585 negative single-app color pilot, Route B should be paused and environment/state verified before any further decision",
+  "cost": "<=15min read-only; today train 7 runs/85.36min cap 600, collect 9 cap null"
  },
  "attempts": [
   {
@@ -4151,6 +4150,11 @@
    "date": "2026-12-25",
    "action": "M589 Blender color-diverse pilot prep + read-only detector equivalence validation",
    "result": "589-prep-ok: m589 collector + hue-agnostic detector; 300 existing frames max diff 0.0; 5-color synthetic pass; 20-task palette/linear RGB dry-run; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-25",
+   "action": "M590 Blender color-diverse pilot live collection (seed63 20 tasks, 5 colors); 0 train",
+   "result": "590-fail: 0/20 valid all selection_failed, only 20 target_template PNG; no leftovers QGIS ok; 1721.0s 1 collect attempt 0 train"
   }
  ],
  "blockers": [
@@ -4192,7 +4196,7 @@
   "train_minutes_today": 85.36,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
-  "collect_sessions_today": 8,
+  "collect_sessions_today": 9,
   "collect_cap": null,
   "collect_cap_note": "unlimited per user approval 2026-12-20 (docs/AUTONOMY.md v1.8)"
  },
@@ -5021,7 +5025,8 @@
   "m586_color_pilot_consolidated_586_ok": "M586 M585 color-diversity pilot wrap-up 586-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.12 added (M574 387 samples GIMP 1.015px/4.766 keys/<=1key 0.20/clamp MAE 3.55 vs M585 436 samples incl 5-color Inkscape 49: train apps 0.557/0.507/0.378px, 5 colors 0.400-0.807px learned color-invariant, BUT GIMP regressed 3.183px max 8.212/14.723 keys/<=1key 0/20/clamp MAE 10.35 systematic positive bias). Route B verdict: single-app/single-seed color pilot insufficient and perturbs OOD; GIMP gap not just color coverage; M574 remains best learned policy; next full 3-app appearance diversity + stabilised training or pretrained backbone/ boundary; GIMP no tuning; 13.7M not 10^8/10^10. M486 section 8 updated. GOAL v3.04 report v3.31.",
   "m587_scribus_color_prep_587_prep_ok": "M587 Scribus color-diversity pilot prep 587-PREP-OK (0 train/0 collect/no Scribus launch; 1.17s): created parameterized m587_scribus_colordiverse_collect.py (SEED=63, 20 tasks, 5-color palette same as M583 per task (task-1)%5; gen_slas passes RGB to defineColorRGB('ProbeColor')+setFillColor; red-only detect_red replaced by hue-agnostic detect_saturated HSV S>70 & V>70; new output names only, existing scripts/data untouched). Read-only validation: hue-agnostic detector on 306 existing Scribus seed60/61/62 frames vs frozen M550 generic_center: 0 None, max abs diff 0.0; 5-color synthetic swatches 5/5 passed; seed63 20-task palette dry-run valid (4 tasks per color). Output prep JSON + M587_RESULTS.md; GOAL v3.05 report v3.32.",
   "m588_scribus_color_collection_588_partial": "M588 Scribus color-diversity pilot live collection 588-PARTIAL (1 collect session 354.3s=5.91min, 0 train; new dir scribus_v1_colordiverse_seed63 only; first launch failed before Scribus due spec unpack bug, fixed for *_, p in specs then completed): seed63 20 tasks, 5 colors; 19/20 valid (task1 red_not_detected recurring Scribus task1 issue; red 3 valid, blue/green/orange/purple 4 each); 102 PNG/83 unique, 19 intentional noop==post dups, 0 accidental; new samples 44 (19 pre + 25 post) -> cumulative 480 samples (base 387 + Inkscape color 49 + Scribus color 44). Frozen M550 detector tol 0.004: 19/19 max diff 0.00131. No leftover pids, QGIS canonical ok. Output collection JSON + M588_RESULTS.md; GOAL v3.06 report v3.33; budget collect 8.",
-  "m589_blender_color_prep_589_prep_ok": "M589 Blender color-diversity pilot prep 589-PREP-OK (0 train/0 collect/no Blender launch; 1.31s): created parameterized m589_blender_colordiverse_collect.py (SEED=63, 20 tasks, 5-color palette per task (task-1)%5; generate_all_blends passes linear RGB per task into material diffuse_color + Principled BSDF Base/Emission Color emission strength 1.0; wait_magenta and move_delta_retry magenta detection replaced by hue-agnostic detect_saturated/wait_saturated HSV S>70 & V>70 area>=3000; new output names only, existing scripts/data untouched). Read-only validation: hue-agnostic detector on 300 existing Blender seed60/61/62 frames vs frozen M550 generic_center: 0 None, max abs diff 0.0; 5-color synthetic swatches 5/5 passed; seed63 20-task palette/linear RGB dry-run valid (4 per color). First prep run partial due arbitrary too-strict linear max>=0.4 threshold (green 0.258); relaxed to >=0.25+range>=0.2 and documented. Output prep JSON + M589_RESULTS.md; GOAL v3.07 report v3.34."
+  "m589_blender_color_prep_589_prep_ok": "M589 Blender color-diversity pilot prep 589-PREP-OK (0 train/0 collect/no Blender launch; 1.31s): created parameterized m589_blender_colordiverse_collect.py (SEED=63, 20 tasks, 5-color palette per task (task-1)%5; generate_all_blends passes linear RGB per task into material diffuse_color + Principled BSDF Base/Emission Color emission strength 1.0; wait_magenta and move_delta_retry magenta detection replaced by hue-agnostic detect_saturated/wait_saturated HSV S>70 & V>70 area>=3000; new output names only, existing scripts/data untouched). Read-only validation: hue-agnostic detector on 300 existing Blender seed60/61/62 frames vs frozen M550 generic_center: 0 None, max abs diff 0.0; 5-color synthetic swatches 5/5 passed; seed63 20-task palette/linear RGB dry-run valid (4 per color). First prep run partial due arbitrary too-strict linear max>=0.4 threshold (green 0.258); relaxed to >=0.25+range>=0.2 and documented. Output prep JSON + M589_RESULTS.md; GOAL v3.07 report v3.34.",
+  "m590_blender_color_collection_590_fail": "M590 Blender color-diversity live collection FAILED 590-FAIL (1 collect attempt 1721.0s=28.68min, 0 train; new dir blender_v1_colordiverse_seed63 only): 0/20 valid, all 20 tasks selection_failed (move_delta_retry G X 1/-1 left blend x unchanged after 5+5 attempts; e.g., task1 start 1.0 -> 1.0/1.0); only 20 target_template PNGs captured (n_pngs=20, n_unique=20, n_steps=0). Target templates show render colors detectable (single saturated component resized area 529-2096). Read-only diagnosis: full-window hue-agnostic wait_saturated likely picks Blender UI saturated small components (full-res area >3000, resized <500) or click focus issue; fixed magenta detector previously avoided UI. No leftovers, QGIS canonical ok. Current color-diverse usable data: Inkscape 49 + Scribus 44 = 93 (Blender 0; base 387 -> 480 incomplete 3-app pilot). Do not repeat same config per section 5; Route B appearance-diversity pilot paused / boundary. Output collection JSON + M590_RESULTS.md; GOAL v3.08 report v3.35; budget collect 9."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -6553,6 +6558,29 @@
     },
     "note": "first prep run partial due overly strict arbitrary linear max threshold 0.4 (green 0.258); relaxed to >=0.25 with range>=0.2 (green sRGB #2e8b57 is high-saturation), documented honestly",
     "evidence": "m589_blender_color_diverse_prep.json, M589_RESULTS.md"
+   },
+   "color_diverse_collection_blender_m590": {
+    "date": "2026-12-25",
+    "status": "fail_zero_valid",
+    "app": "blender_v1",
+    "seed": 63,
+    "n_tasks": 20,
+    "n_valid": 0,
+    "error": "selection_failed on 20/20 tasks (move_delta_retry x_plus1/x_back unchanged from start_x after 5+5 attempts)",
+    "artifacts": "only 20 target_template PNG captured (n_pngs=20, n_unique=20, n_steps=0); target_templates detectable single saturated component area 529-2096 resized",
+    "diagnosis_readonly": "render target_template saturated detector works, but full-window hue-agnostic wait_saturated/detect_saturated likely picks Blender UI saturated small components (area >3000 full-res) or click/selection focus issue; fixed color magenta previously avoided UI; needs viewport crop/small pilot diagnostic before retry, not done in M590",
+    "remaining_pids": [],
+    "qgis_ok": true,
+    "seconds": 1721.0,
+    "minutes": 28.68,
+    "color_diverse_available": {
+     "inkscape_seed63_samples": 49,
+     "scribus_seed63_samples": 44,
+     "blender_seed63_samples": 0,
+     "total_usable_480_incomplete": "480 (387+49+44) incomplete 3-app pilot"
+    },
+    "verdict": "590-fail",
+    "evidence": "m589_blender_colordiverse_collection.json, M590_RESULTS.md"
    }
   }
  },

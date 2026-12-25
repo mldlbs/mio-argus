@@ -798,3 +798,4 @@
 | 2026-12-25 | v3.32 | M587 Scribus 颜色多样性试点准备 587-prep-ok（5 色板；色相无关检测器 306 帧 vs M550 max diff 0.0；5 色合成通过；seed63 20 任务 dry-run；0 训练/0 采集） |
 | 2026-12-25 | v3.33 | §6.3 追加 M588 Scribus 颜色多样性采集 588-partial（19/20 valid、新样本 44→累计 480、M550 检测器 19/19、无残留/QGIS ok；354.3s；0 训练/1 采集） |
 | 2026-12-25 | v3.34 | M589 Blender 颜色多样性试点准备 589-prep-ok（5 色板；色相无关检测器 300 帧 vs M550 max diff 0.0；5 色合成通过；seed63 20 任务色板/linear RGB dry-run 通过；0 训练/0 采集） |
+| 2026-12-25 | v3.35 | §6.3 追加 M590 Blender 颜色多样性采集 590-fail（0/20 valid selection_failed，仅 20 target_template PNG，疑似全窗口色相检测 UI 干扰/聚焦问题；无残留/QGIS ok；1721.0s；0 训练/1 采集尝试） |
