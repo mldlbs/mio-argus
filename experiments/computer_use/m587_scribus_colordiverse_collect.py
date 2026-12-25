@@ -106,7 +106,7 @@ def gen_slas(tasks, sla_dir, use_target=False):
     GEN_PY.parent.mkdir(parents=True, exist_ok=True)
     GEN_PY.write_text(code, encoding="utf-8")
     r = subprocess.run([str(EXE), "-g", "-py", str(GEN_PY)], capture_output=True, text=True, timeout=120)
-    missing = [p for _, _, p in specs if not Path(p).exists()]
+    missing = [p for *_, p in specs if not Path(p).exists()]
     if r.returncode != 0 or missing:
         raise SystemExit(f"SLA generation failed rc={r.returncode} missing={len(missing)} out={r.stdout[-300:]} err={r.stderr[-300:]}")
     return len(specs)
