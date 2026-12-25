@@ -840,3 +840,4 @@
 | 2026-12-25 | v3.39 | M594 Phase-2 关闭后维护只读健康检查 594-health-ok（QGIS ok、无残留、unpushed 0、预算一致、证据 375/375；nightly_audit 0 FAIL、check_status_numbers OK、check_deliverable OK；0 训练/0 采集） |
 | 2026-12-25 | v3.40 | M595 维护模式只读周期检查 595-maintenance-ok（QGIS ok、无残留、unpushed 0、预算一致、证据 378/378、check_status_numbers OK；0 训练/0 采集） |
 | 2026-12-25 | v3.41 | M596 维护只读周期检查 596-maintenance-ok（QGIS ok、无残留、unpushed 0、预算一致、证据 381/381；0 训练/0 采集） |
+| 2026-12-25 | v3.42 | M597 维护只读周期检查 597-maintenance-ok（QGIS ok、无残留、unpushed 0、预算一致、证据 384/384；0 训练/0 采集） |

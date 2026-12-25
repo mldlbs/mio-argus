@@ -302,3 +302,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-25 | v3.12 | **Phase-2 关闭后维护健康检查**：M594 **594-health-ok**（QGIS canonical ok、无残留、unpushed 0、预算一致、证据 375/375；nightly_audit 0 FAIL、check_status_numbers OK、check_deliverable OK；0 训练/0 采集；维护模式等待新路线授权） |
 | 2026-12-25 | v3.13 | **维护模式只读周期检查**：M595 **595-maintenance-ok**（QGIS ok、无残留、unpushed 0、预算一致、证据 378/378、check_status_numbers OK；0 训练/0 采集；等待新路线授权） |
 | 2026-12-25 | v3.14 | **维护模式只读周期检查**：M596 **596-maintenance-ok**（QGIS ok、无残留、unpushed 0、预算一致、证据 381/381、check_status_numbers OK；0 训练/0 采集；等待新路线授权） |
+| 2026-12-25 | v3.15 | **维护模式只读周期检查**：M597 **597-maintenance-ok**（QGIS ok、无残留、unpushed 0、预算一致、证据 384/384、check_status_numbers OK；0 训练/0 采集；等待新路线授权） |
