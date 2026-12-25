@@ -839,3 +839,4 @@
 | 2026-12-25 | v3.38 | M593 M592 收口 + 路线 B 关闭 + H' Phase-2 负边界总表：§6.3.14（M592 0/2 selection_failed、大饱和区域 419k/24.8k、裁剪未修复→Blender 路线 B 关闭；M555–M585/M557/M565 综合表；最佳学习 M574 1.015px/4.766 键/≤1 键 0.20/clamp 3.55 vs 手工 M565 18/20；未来条件）；只读；0 训练/0 采集 |
 | 2026-12-25 | v3.39 | M594 Phase-2 关闭后维护只读健康检查 594-health-ok（QGIS ok、无残留、unpushed 0、预算一致、证据 375/375；nightly_audit 0 FAIL、check_status_numbers OK、check_deliverable OK；0 训练/0 采集） |
 | 2026-12-25 | v3.40 | M595 维护模式只读周期检查 595-maintenance-ok（QGIS ok、无残留、unpushed 0、预算一致、证据 378/378、check_status_numbers OK；0 训练/0 采集） |
+| 2026-12-25 | v3.41 | M596 维护只读周期检查 596-maintenance-ok（QGIS ok、无残留、unpushed 0、预算一致、证据 381/381；0 训练/0 采集） |

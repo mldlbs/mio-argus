@@ -1,16 +1,16 @@
 {
- "version": 834,
- "updated": "2026-12-25T14:09:41",
- "last_run": "2026-12-25T14:09:41",
+ "version": 835,
+ "updated": "2026-12-25T14:39:58",
+ "last_run": "2026-12-25T14:39:58",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M596-maintenance-readonly-cycle-awaiting-new-route",
-  "what": "Maintenance mode read-only cycle: write M596 prereg + verify QGIS canonical (read-only), no leftover app processes, unpushed 0, budget/state consistency, key evidence files; run check_status_numbers.py; DO NOT launch training/collection without a newly authorized route (pretrained backbone download/>1e8 boundary, new task family/appearance diversity redesign, stronger architecture+regularization); output results/computer_use/m596_maintenance.json + M596_RESULTS.md; verdict 596-maintenance-ok = checks pass; 0 train/0 collect; avoid repeating closed configs M555-M592",
+  "id": "M597-maintenance-readonly-cycle-awaiting-new-route",
+  "what": "Maintenance mode read-only cycle: write M597 prereg + verify QGIS canonical, no leftover processes, unpushed 0, budget/state consistency, key evidence files; run check_status_numbers.py; no training/collection without newly authorized route; output results/computer_use/m597_maintenance.json + M597_RESULTS.md; verdict 597-maintenance-ok = checks pass; 0 train/0 collect",
   "moves": "Maintenance: readonly cycle awaiting new route authorization (0 collection)",
-  "expected_delta": "m596_maintenance.json + M596_RESULTS.md maintenance status; GOAL v3.14; changelog v3.41; verdict 596-maintenance-ok; 0 train/0 collect",
+  "expected_delta": "m597_maintenance.json + M597_RESULTS.md maintenance status; GOAL v3.15; changelog v3.42; verdict 597-maintenance-ok; 0 train/0 collect",
   "stop_rule": "read-only maintenance only: 0 training, 0 collection, no app launches (QGIS canvas read only); do not alter existing result JSONs; no Florence; <=10min; no repeat of closed Route B/architecture configs",
   "why": "Post-Phase-2 negative boundary stands; no offline-feasible new route remains without external input; maintain integrity while awaiting new route authorization",
   "cost": "<=10min read-only; today train 7 runs/85.36min cap 600, collect 9 cap null"
@@ -4180,6 +4180,11 @@
    "date": "2026-12-25",
    "action": "M595 maintenance-mode read-only cycle check",
    "result": "595-maintenance-ok: QGIS ok no leftovers unpushed 0 budget ok evidence 378/378 check_status_numbers OK; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-25",
+   "action": "M596 maintenance-mode read-only cycle check",
+   "result": "596-maintenance-ok: QGIS ok no leftovers unpushed 0 budget ok evidence 381/381 check_status_numbers OK; 0 train/0 collect"
   }
  ],
  "blockers": [
@@ -5056,7 +5061,8 @@
   "m592_blender_viewport_crop_diag_failed": "M592 Blender color-diverse viewport-crop detector diagnostic + 2-task pilot 592-DIAG-OK executed but FAILED (0 train, 189.5s=3.16min live; new dir blender_v1_colordiverse_seed63_diag2 only): 0/2 valid, both tasks selection_failed (task1 start 1.0 -> x_plus1 1.0/x_back 1.0; task2 start -2.0 -> -2.0/-2.0; G X 1/-1 left blend x unchanged after 5+5 attempts). Only 2 target_template PNG (full-res areas 37539 red / 13717 blue). diag_log (26 entries): even with central crop x/y 15-85%, large saturated regions detected (area 419382 bbox 892x735 center 1115.6,553.5; stable 24812 bbox 1072x735 center 782.2,521.7) whose click center misses cube -> not just toolbar UI interference; needs material/background/pick redesign (not pursued). No leftovers, QGIS canonical ok. Per prereg failure branch: Blender color-diversity Route B CLOSED; usable color-diverse data Inkscape 49 + Scribus 44 only; H' Phase-2 negative boundary stands (best learned M574 1.015px/4.766/<=1key 0.20; handcrafted generic M565 18/20 non-learned). Output diag JSON + M592_RESULTS.md; GOAL v3.10 report v3.37.",
   "m593_final_h_boundary_593_ok": "M593 M592 wrap-up + Route B closed + H' Phase-2 negative boundary 593-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.14 added (M592 diag 0/2 selection_failed with large saturated regions 419382/24812 even with central crop -> Blender Route B closed; Route B usable color-diverse data Inkscape 49 + Scribus 44 only; H' Phase-2 comprehensive table M555/M568/M571/M574/M576/M578/M580/M585/M557/M565; best learned M574 1.015px/4.766 keys/<=1key 0.20/clamp MAE 3.55 vs handcrafted generic M565 18/20 non-learned; local VLM 8B 1/20; 10^10 untested; future conditions require pretrained backbone download/>1e8 boundary, new task family/appearance diversity, or stronger architecture+regularization). M486 section 8 updated. GOAL v3.11 report v3.38.",
   "m594_health_check_594_health_ok": "M594 post-Phase-2-closure maintenance health check 594-HEALTH-OK (0 train/0 collect): QGIS canonical ok, no leftover app processes, unpushed 0, budget consistent (train 7 runs/85.36min cap 600, collect 9 cap null), key evidence files 375/375, issues []. Maintenance trio: nightly_audit 0 FAIL (data_leak ACK historic, tests SKIP parse note), check_status_numbers OK 19 numbers/files, check_deliverable DELIVERABLE OK. H' Phase-2 negative boundary and Route B closed unchanged (best learned M574 1.015px/4.766/<=1key 0.20/clamp 3.55; handcrafted generic M565 18/20). Output m594_health_check.json + M594_RESULTS.md; GOAL v3.12 report v3.39. Entering maintenance mode awaiting new route authorization (pretrained backbone/new task family) - no old config repeat.",
-  "m595_maintenance_595_ok": "M595 maintenance-mode read-only cycle 595-MAINTENANCE-OK (0 train/0 collect): QGIS canonical ok, no leftover app processes, unpushed 0, budget consistent, evidence files 378/378, issues [], check_status_numbers OK 19 numbers/files. H' Phase-2 negative boundary and Route B closed unchanged; maintenance mode awaiting new route authorization (pretrained backbone download/>1e8 boundary, new task family/appearance diversity, stronger architecture+regularization); no repeat of closed configs. Output m595_maintenance.json + M595_RESULTS.md; GOAL v3.13 report v3.40."
+  "m595_maintenance_595_ok": "M595 maintenance-mode read-only cycle 595-MAINTENANCE-OK (0 train/0 collect): QGIS canonical ok, no leftover app processes, unpushed 0, budget consistent, evidence files 378/378, issues [], check_status_numbers OK 19 numbers/files. H' Phase-2 negative boundary and Route B closed unchanged; maintenance mode awaiting new route authorization (pretrained backbone download/>1e8 boundary, new task family/appearance diversity, stronger architecture+regularization); no repeat of closed configs. Output m595_maintenance.json + M595_RESULTS.md; GOAL v3.13 report v3.40.",
+  "m596_maintenance_596_ok": "M596 maintenance read-only cycle 596-MAINTENANCE-OK (0 train/0 collect): QGIS canonical ok, no leftovers, unpushed 0, budget ok, evidence 381/381, check_status_numbers OK. H' negative boundary/Route B closed unchanged; awaiting new route authorization. Output m596_maintenance.json + M596_RESULTS.md; GOAL v3.14 report v3.41."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -6730,6 +6736,16 @@
     "unpushed": 0,
     "budget_ok": true,
     "check_status_numbers": "OK 19 numbers/files"
+   },
+   "maintenance_m596": {
+    "date": "2026-12-25",
+    "status": "maintenance_ok",
+    "verdict": "596-maintenance-ok",
+    "files": "381/381",
+    "qgis_ok": true,
+    "leftovers": [],
+    "unpushed": 0,
+    "budget_ok": true
    }
   }
  },
