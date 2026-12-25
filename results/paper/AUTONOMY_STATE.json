@@ -1,20 +1,19 @@
 {
- "version": 822,
- "updated": "2026-12-25T07:41:07",
- "last_run": "2026-12-25T07:41:07",
+ "version": 823,
+ "updated": "2026-12-25T08:18:36",
+ "last_run": "2026-12-25T08:18:36",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M584-inkscape-color-diverse-collection-live",
-  "what": "Write M584 prereg + run experiments/computer_use/m583_inkscape_colordiverse_collect.py live (1 collection session, ~9-10min; SEED=63, 20 tasks, 5-color palette): preflight desktop session ok, no leftover app processes, QGIS canonical checked; collect 20 Inkscape seed63 tasks with per-task palette color into artifacts/computer_use/m5v/phase1_screenshot_target_v1/inkscape_v7_colordiverse_seed63 (new dir; do NOT modify existing seed60/61/62 data or GIMP holdout); record valid/20, per-color task counts (4 each expected), frame counts/duplicates (intentional noop==post excluded), frozen M550 detector tol 0.004 match rate overall and per color, seconds, remaining pids (kill own pids only), QGIS canonical; output results/computer_use/m583_inkscape_colordiverse_collection.json + M584_RESULTS.md; verdict 584-collect-ok = 20/20 valid + JSON + no leftovers + QGIS ok (else partial honestly); 0 train; live collection only; if desktop unavailable abort and record needs_desktop",
-  "moves": "H' Option B appearance diversity: live collect 20 Inkscape seed63 tasks with 5 object colors (0 train)",
-  "expected_delta": "m583 color-diverse collection JSON + M584_RESULTS.md: valid 20/20, per-color detector match, seconds, environment checks; GOAL v3.02; changelog v3.29; verdict 584-collect-ok; 0 train",
-  "stop_rule": "<=60min live collection; 0 training; new data only in inkscape_v7_colordiverse_seed63 dir; do not modify existing seed60/61/62 data or GIMP holdout/scripts; kill only own Inkscape pid; restore/verify QGIS canonical; save partial JSON if interrupted; if script fails validation repeatedly record partial and do not loop retries (per §5)",
-  "why": "M582 route B appearance diversity is the only offline-feasible next step; M583 validated hue-agnostic detector and palette plan; M584 collects the first color-diverse Inkscape pilot data to test whether appearance diversity improves held-out GIMP generalization",
-  "cost": "~10min live collection (1 session, 0 train); today 2026-12-25 train 6 runs/72.62min cap 600, collect 6 cap null",
-  "needs_desktop": true
+  "id": "M585-color-diverse-retrain-pixel-policy",
+  "what": "Write M585 prereg + experiments/computer_use/m585_color_diverse_retrain_pixel_policy.py: retrain M574 best 13.7M global-pool pixel-shift policy (Phase1DualFrameNet output d_c_norm*100) on combined 436 samples = seed60+61+62 387 + color-diverse Inkscape seed63 49 (add 4th source results/computer_use/m583_inkscape_colordiverse_collection.json valid tasks pre+post; expected Scribus 132/Inkscape 184/Blender 120 = 436; GIMP NEVER in training hard assert no gimp); same protocol seed0/Batch16/LR3e-4/400ep/MSE; 1 training run (~13min GPU), save policy_phase1_pixelshift_colordiverse_m585.pt; evaluate GIMP holdout 20 tasks offline same M574 metrics (visual px MAE/max, key-equivalent via M565 px_per_key, <=1 key rate, key MAE unclamped, clamp +/-15 exact/hit1/MAE) + train apps eval including per-color Inkscape breakdown (red vs 4 other colors); compare M574 (387 samples: 1.015px/4.766 keys/<=1key 0.20/clamp MAE 3.55); gate nightly_audit --fast crop_fit+label_health PASS + prereg + no concurrent training; save results/computer_use/m585_color_diverse_retrain_pixel_policy.json + M585_RESULTS.md; verdict 585-train-ok = train + checkpoint + GIMP eval complete + JSON/MD saved; 0 collect; wall <=35min",
+  "moves": "H' Option B appearance diversity test: retrain best pixel-shift policy on 436 samples including color-diverse Inkscape seed63 data, evaluate on held-out GIMP (0 collection)",
+  "expected_delta": "m585 JSON + M585_RESULTS.md: GIMP holdout metrics vs M574 (1.015px/4.766/0.20/3.55) and per-color Inkscape train metrics; verdict 585-train-ok; GOAL v3.03; changelog v3.30; 1 train ~13min, 0 collect",
+  "stop_rule": "wall <=35min, 1 GPU training run (~13min; single run <=90min), 0 collection, no app launches; gate nightly_audit --fast crop_fit+label_health PASS + prereg + no concurrent training; GIMP holdout evaluation-only no tuning; same protocol no hyperparameter search; save JSON if interrupted; audit_env python",
+  "why": "M584 collected the first color-diverse Inkscape pilot data (49 samples, 5 colors); M585 tests whether adding appearance-diverse data to the best learned policy improves held-out GIMP generalization beyond the 387-sample M574 baseline",
+  "cost": "~13min GPU (1 run), 0 collect; today 2026-12-25 train 6 runs/72.62min cap 600, collect 7 cap null"
  },
  "attempts": [
   {
@@ -4121,6 +4120,11 @@
    "date": "2026-12-25",
    "action": "M583 Inkscape color-diverse pilot prep + read-only detector equivalence validation",
    "result": "583-prep-ok: new parameterized collector + hue-agnostic detector; 315 existing frames max diff 0.0; 5-color synthetic pass; 20-task palette dry-run 4/color; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-25",
+   "action": "M584 Inkscape color-diverse pilot live collection (seed63 20 tasks, 5 colors); 0 train",
+   "result": "584-collect-ok: 20/20 valid, 4 tasks/color, 49 new samples (cumulative 436), 109 PNG/89 unique, M550 tol 0.004 18/20, no leftovers QGIS ok, 509.8s; 1 collect 0 train"
   }
  ],
  "blockers": [
@@ -4162,7 +4166,7 @@
   "train_minutes_today": 72.62,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
-  "collect_sessions_today": 6,
+  "collect_sessions_today": 7,
   "collect_cap": null,
   "collect_cap_note": "unlimited per user approval 2026-12-20 (docs/AUTONOMY.md v1.8)"
  },
@@ -4985,7 +4989,8 @@
   "m580_spatial_v2_policy_580_train_ok_ood_overfit": "M580 Phase1SpatialNetV2 580-TRAIN-OK but severe OOD overfit (1 train run 734.66s=12.24min, 0 collect): 34.1M params 6ch joint input -> conv trunk 768x8x13 (no GAP) -> flatten 79,872 -> LayerNorm -> FC256 -> FC1 linear predicting d_norm*100. Loss 13.09 -> 0.431 (ep20) -> 0.099 (ep60) -> 0.125 (ep400): no saturation collapse, train apps good (visual MAE Scribus 0.993px / Inkscape 0.578px / Blender 1.378px). BUT GIMP holdout severe OOD overfit: predictions near-constant d_pred ~ -0.029 (~ -56 keys) regardless of target -> visual MAE 11.066px max 16.026, key-equivalent 53.186 (worse than zero baseline 13.544), <=1 key 0/20, key MAE unclamped 52.456, clamp exact 0.15/hit1 0.20/MAE 13.9 (coincidental negative clamp hits). Best learned remains M574 1.015px <=1key 0.20. Bottleneck likely pretrained visual representation / appearance diversity, not sample count. GIMP eval-only no tuning; 34M within 10^7-10^8 not 10^8/10^10. Output m580 JSON + M580_RESULTS.md; GOAL v2.98 report v3.25; budget today train 6 runs/72.62min.",
   "m581_phase2_verdict_581_ok": "M581 M580 wrap-up + H' Phase-2 learned-policy verdict 581-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.11 added (M574 13.7M best learned GIMP 1.015px/4.766 keys/<=1key 0.20/clamp MAE 3.55; M578 33.9M collapse; M580 34.1M V2 train good loss 13.09->0.125 train apps 0.58-1.38px but GIMP OOD overfit 11.066px/53.186 keys/<=1key 0). Phase-2 ledger: data scale 129->253->387 diminishing/non-monotonic; representation minor; spatial architectures failed; handcrafted generic feedback M565 18/20 non-learned; hybrid M576 no gain; local VLM 8B 1/20; 10^10 untested. Verdict: current config H' learned policy NOT supported; next routes need new prereg: pretrained visual backbone/10^8 model or cross-app appearance diversity collection. GIMP no tuning; 13.7-34.1M not 10^8/10^10. GOAL v2.99 report v3.26.",
   "m582_feasibility_scan_582_ok": "M582 next-route read-only feasibility scan 582-OK (0 train/0 collect/no downloads/no app launches; 0.07s): installed torch 2.11/torchvision 0.26.0/transformers 4.51.3; timm/open_clip absent; HF cache only Florence-2-base 930MB (~0.23B >1e8, prior line closed M216) and Qwen3-VL-8B 17.5GB (8B); no torchvision weight cache. Route A pretrained backbone BLOCKED offline. Route B appearance diversity feasible but refactor needed: Scribus ProbeRed RGB(211,58,58)+detect_red, Inkscape SVG fill #d33a3a+central_red_component, Blender wait_magenta+m411; fixed position ranges in m544 APPS. Recommended Inkscape color-diversity pilot with hue-agnostic detector validation first. GOAL v3.00 report v3.27.",
-  "m583_color_diverse_prep_583_prep_ok": "M583 Inkscape color-diversity pilot prep 583-PREP-OK (0 train/0 collect/no app launches; 1.29s): created parameterized m583_inkscape_colordiverse_collect.py (SEED=63, 20 tasks, 5-color palette #d33a3a/#3366cc/#2e8b57/#e07b00/#8e44ad per task (task-1)%5, gray distractor circle #808080, hue-agnostic central_saturated_component HSV S>70 & V>70 replacing red-only detector; new output names only, existing scripts/data untouched). Read-only validation: hue-agnostic detector on 315 existing Inkscape seed60/61/62 frames vs frozen M550 generic_center: 0 None, max abs diff 0.0; 5-color synthetic swatches 5/5 passed; seed63 20-task palette dry-run valid (4 tasks per color). Output prep JSON + M583_RESULTS.md; GOAL v3.01 report v3.28."
+  "m583_color_diverse_prep_583_prep_ok": "M583 Inkscape color-diversity pilot prep 583-PREP-OK (0 train/0 collect/no app launches; 1.29s): created parameterized m583_inkscape_colordiverse_collect.py (SEED=63, 20 tasks, 5-color palette #d33a3a/#3366cc/#2e8b57/#e07b00/#8e44ad per task (task-1)%5, gray distractor circle #808080, hue-agnostic central_saturated_component HSV S>70 & V>70 replacing red-only detector; new output names only, existing scripts/data untouched). Read-only validation: hue-agnostic detector on 315 existing Inkscape seed60/61/62 frames vs frozen M550 generic_center: 0 None, max abs diff 0.0; 5-color synthetic swatches 5/5 passed; seed63 20-task palette dry-run valid (4 tasks per color). Output prep JSON + M583_RESULTS.md; GOAL v3.01 report v3.28.",
+  "m584_color_diverse_collection_584_collect_ok": "M584 Inkscape color-diversity pilot live collection 584-COLLECT-OK (1 collect session 509.8s=8.50min, 0 train; new dir inkscape_v7_colordiverse_seed63 only): seed63 20 tasks, 5 colors x 4 tasks each (#d33a3a/#3366cc/#2e8b57/#e07b00/#8e44ad), 20/20 valid, 109 PNG/89 unique, 20 intentional noop==post dups, 0 accidental, new samples 49 (20 pre + 29 post) -> cumulative 436 samples (Scribus 132/Inkscape 184/Blender 120). Frozen M550 detector tol 0.004 18/20 (red 3/4 blue 4/4 green 3/4 orange 4/4 purple 4/4; max diff 0.00578; fails task8 green/task11 red = Inkscape +/-2px quantization). Wrong-template FPR 1.32%. No leftover pids, QGIS canonical ok. Output collection JSON + M584_RESULTS.md; GOAL v3.02 report v3.29; budget collect 7 cap null."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -6277,6 +6282,53 @@
      "position_valid": true
     },
     "evidence": "m583_inkscape_color_diverse_prep.json, M583_RESULTS.md"
+   },
+   "color_diverse_collection_m584": {
+    "date": "2026-12-25",
+    "status": "collected_ok",
+    "app": "inkscape_v7",
+    "seed": 63,
+    "n_tasks": 20,
+    "n_valid": 20,
+    "palette": [
+     "#d33a3a",
+     "#3366cc",
+     "#2e8b57",
+     "#e07b00",
+     "#8e44ad"
+    ],
+    "per_color_tasks": 4,
+    "n_pngs": 109,
+    "n_unique_pngs": 89,
+    "intentional_noop_post_dups": 20,
+    "accidental_dup_groups": 0,
+    "new_samples_pre_post": 49,
+    "per_color_samples": {
+     "#d33a3a": 10,
+     "#3366cc": 11,
+     "#2e8b57": 8,
+     "#e07b00": 10,
+     "#8e44ad": 10
+    },
+    "refined_m550_detector_tol0004": "18/20 (max diff 0.00578; fails task8 green 0.00578, task11 red 0.00408 = Inkscape +/-2px quantization)",
+    "per_color_match": {
+     "#d33a3a": "3/4",
+     "#3366cc": "4/4",
+     "#2e8b57": "3/4",
+     "#e07b00": "4/4",
+     "#8e44ad": "4/4"
+    },
+    "wrong_template_fpr_tol0002": 0.0132,
+    "remaining_pids": [],
+    "qgis_ok": true,
+    "seconds": 509.8,
+    "cumulative_samples": 436,
+    "per_app_combined": {
+     "scribus_v1": 132,
+     "inkscape_v7": 184,
+     "blender_v1": 120
+    },
+    "evidence": "m583_inkscape_colordiverse_collection.json, M584_RESULTS.md"
    }
   }
  },
