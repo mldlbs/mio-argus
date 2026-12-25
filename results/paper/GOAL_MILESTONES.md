@@ -315,3 +315,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-25 | v3.25 | **维护模式只读周期检查**：M607 **607-maintenance-ok**（QGIS ok、无残留、unpushed 0、预算一致、证据 414/414、check_status_numbers OK；0 训练/0 采集；等待新路线授权） |
 | 2026-12-25 | v3.26 | **维护模式只读周期检查**：M608 **608-maintenance-ok**（QGIS ok、无残留、unpushed 0、预算一致、证据 417/417、check_status_numbers OK；0 训练/0 采集；等待新路线授权） |
 | 2026-12-25 | v3.27 | **H' 真实推进（翻转等变+集成+TTA）**：M609 **609-ok**（387 样本；3-seed 集成+翻转 TTA GIMP 留出视觉 0.556 px/键 2.686/≤1 键 8/20=0.40/clamp hit±1 0.55/MAE 1.90 vs M574 1.015/4.766/0.20/0.25/3.55；仍低于手工 M565 18/20；41.1M 10⁷–10⁸ 内；2 训练 35.37min、0 采集） |
+| 2026-12-25 | v3.28 | **M609 收口 + seed-wise TTA 消融**：M610 **610-ok**（报告 §6.3.15：3-seed 集成+翻转 TTA GIMP 0.556 px/2.686 键/≤1 键 0.40/clamp hit1 0.55/MAE 1.90 vs M574 1.015/4.766/0.20/0.25/3.55；TTA 关键 seed1 6.45→1.07/seed2 3.52→1.92；pair 1+2 TTA 0.572px/hit1 0.60/MAE 1.70；仍低于 M565 0.90；只读消融+文档，0 训练/0 采集） |

@@ -1,19 +1,20 @@
 {
- "version": 848,
- "updated": "2026-12-25T21:24:27",
- "last_run": "2026-12-25T21:24:27",
+ "version": 849,
+ "updated": "2026-12-25T21:40:32",
+ "last_run": "2026-12-25T21:40:32",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M610-m609-wrapup-seedwise-tta-ablation",
-  "what": "Read-only wrap-up + seed-wise TTA/ensemble ablation: (a) append M609 positive-progress block to M5_REAL_GUI_REPORT section 6.3.15 (table of seed0 plain/TTA, seed1, seed2, ensemble3 plain, ensemble3 TTA; GIMP 0.556px/2.686/<=1key 0.40/clamp hit1 0.55/MAE 1.90 vs M574 1.015/4.766/0.20/0.25/3.55; still below handcrafted M565 18/20; equivariant TTA key mechanism; 41.1M in 10^7-10^8; GIMP no tuning); update M486_CLAIM_GAP_ANALYSIS.md section 8 with M609 first positive learned progress; (b) write experiments/computer_use/m610_seedwise_tta_ablation.py (read-only eval, 0 train/0 collect): using existing checkpoints seed0/seed1/seed2, evaluate GIMP holdout offline for each seed plain and TTA individually, pairwise TTA ensembles (0+1, 0+2, 1+2), 3-seed TTA, and maybe seed0 TTA + seed2 TTA; report visual px MAE/max, key-equivalent MAE, <=1key, clamp exact/hit1/MAE, per-task; identify lowest-cost configuration reaching best accuracy (no GIMP tuning, only ablation); output results/computer_use/m610_seedwise_tta_ablation.json + M610_RESULTS.md; changelog v3.55; GOAL v3.28; verdict 610-ok = ablation JSON + docs + check_status_numbers pass; 0 train/0 collect",
-  "moves": "H' wrap-up + mechanism analysis: seed-wise TTA/pairwise ensemble ablation read-only on existing checkpoints (0 collection, 0 training)",
-  "expected_delta": "report section 6.3.15 + M486 section 8 update + m610 seed-wise TTA ablation JSON + changelog v3.55 + GOAL v3.28 + M610_RESULTS.md; check_status_numbers passes; verdict 610-ok; 0 train/0 collect",
-  "stop_rule": "read-only docs + inference on existing checkpoints/PNGs only: 0 training, 0 collection, no app launches; do not alter existing result JSONs; no GIMP tuning (evaluation only); <=15min",
-  "why": "M609 achieved first clear learned-policy progress on held-out GIMP (0.556px, <=1key 0.40) but still below M565 0.90; seed-wise/pairwise TTA ablation clarifies mechanism and minimal-cost configuration before next live/improvement step",
-  "cost": "<=15min read-only inference/docs; today train 9 runs/120.73min cap 600, collect 9 cap null"
+  "id": "M611-gimp-learned-ensemble-triple-tta-live",
+  "what": "Write M611 prereg + experiments/computer_use/m611_gimp_learned_ensemble_live.py: live eval on GIMP holdout 20 tasks (fresh XCF seed60, evaluation-only) of M609 triple-TTA learned feedforward policy: load 3 checkpoints (seed0 M574, seed1/seed2 m609); per task: screenshot + target_template -> frozen M550 border-ignore detector c_cur/c_tgt; generic robust k=5/10 probe gives px_per_key (M565 protocol, screenshots only, no headless oracle in loop); each model predicts d_norm with flip TTA 0.5*(f(x)-f(flip(x))) averaged across 3 models; keys = clamp(round(d_pred*392/px_per_key), +/-30); apply keys once (feedforward, no multi-round feedback correction/retry) -> Ctrl+S -> recapture; success criterion = scale-invariant |c_cur-c_tgt| <= 1.0*px_per_key/392 (<=1 key) and report <=0.5 key; headless read_offsets audit ONLY at end; record success/20, <=0.5 key, audit error px median/max, pred_keys/px_per_key/seconds/remaining pids/QGIS canonical; kill criteria: success <5/20 -> record boundary without GIMP tuning; verdict 611-live-ok = 20 tasks executed and JSON/MD saved; 0 train/0 collect; <=30min live",
+  "moves": "H' end-to-end live evaluation of best learned M609 ensemble+TTA policy on held-out GIMP 20 tasks (0 collection, 0 training)",
+  "expected_delta": "m611 JSON + M611_RESULTS.md: live GIMP 20-task triple-TTA feedforward success <=1 key vs offline 0.40 and handcrafted M565 18/20, audit error px, pred keys, seconds, env; verdict 611-live-ok; GOAL v3.29; changelog v3.56; 0 train/0 collect ~10min",
+  "stop_rule": "<=30min live; 0 training, 0 collection; temp/scratch only artifacts/computer_use/m5v/; kill only own GIMP pids; restore/verify QGIS canonical; no Florence; feedback loop uses screenshots + frozen M550 detector only, headless XCF read audit only at end; GIMP evaluation-only no tuning; save partial JSON if interrupted; desktop session must be available",
+  "why": "M609/M610 achieved the best learned policy so far (GIMP offline visual 0.556px, <=1 key 0.40, clamp MAE 1.90) via triple-seed flip TTA; live feedforward evaluation tests whether this translates to end-to-end held-out GIMP execution under the generic probe/scale-invariant criterion",
+  "cost": "~10min live eval (0 train/0 collect); today 2026-12-25 train 9 runs/120.73min cap 600, collect 9 cap null",
+  "needs_desktop": true
  },
  "attempts": [
   {
@@ -4250,6 +4251,11 @@
    "date": "2026-12-25",
    "action": "M609 flip-equivariant augmentation + 3-seed ensemble + TTA pixel-shift policy (387 samples, 2 new seeds, GIMP holdout eval)",
    "result": "609-ok positive: ensemble3+TTA GIMP visual 0.556px/2.686 keys/<=1key 0.40/clamp hit1 0.55/MAE 1.90 vs M574 1.015/4.766/0.20/0.25/3.55; still below M565 0.90; 35.37min 2 train 0 collect"
+  },
+  {
+   "date": "2026-12-25",
+   "action": "M610 M609 wrap-up + seed-wise TTA/pairwise ensemble ablation (read-only inference)",
+   "result": "610-ok: triple_tta reproduces 0.556px/2.686/<=1key 0.40/MAE 1.90; TTA key (seed1 6.45->1.07, seed2 3.52->1.92); pair 1+2 0.572px/hit1 0.60/MAE 1.70; docs report 6.3.15 + M486 section 8; 0 train/0 collect"
   }
  ],
  "blockers": [
@@ -5140,7 +5146,8 @@
   "m606_maintenance_606_ok": "M606 maintenance read-only cycle 606-MAINTENANCE-OK (0 train/0 collect): QGIS canonical ok, no leftovers, unpushed 0, budget ok, evidence 411/411, check_status_numbers OK. H' negative boundary/Route B closed unchanged; awaiting new route authorization. Output m606_maintenance.json + M606_RESULTS.md; GOAL v3.24 report v3.51.",
   "m607_maintenance_607_ok": "M607 maintenance read-only cycle 607-MAINTENANCE-OK (0 train/0 collect): QGIS canonical ok, no leftovers, unpushed 0, budget ok, evidence 414/414, check_status_numbers OK. H' negative boundary/Route B closed unchanged; awaiting new route authorization. Output m607_maintenance.json + M607_RESULTS.md; GOAL v3.25 report v3.52.",
   "m608_maintenance_608_ok": "M608 maintenance read-only cycle 608-MAINTENANCE-OK (0 train/0 collect): QGIS canonical ok, no leftovers, unpushed 0, budget ok, evidence 417/417, check_status_numbers OK. H' negative boundary/Route B closed unchanged; awaiting new route authorization. Output m608_maintenance.json + M608_RESULTS.md; GOAL v3.26 report v3.53.",
-  "m609_equivariant_ensemble_609_ok_positive": "M609 H' real experiment 609-OK POSITIVE PROGRESS (2 new train runs 35.37min, 0 collect): 387 samples, Phase1DualFrameNet 13.7M pixel-shift, member0 existing M574 checkpoint, seeds1/2 trained with on-the-fly horizontal flip equivariant augmentation (p=0.5, label negated); ensemble3 41.1M params. GIMP holdout 20 tasks: seed0 M574 plain 1.015px/4.766 keys/le1key 0.20/clamp MAE 3.55; seed0 flip TTA 0.815px/3.929/0.20/hit1 0.40/MAE 2.70; seed1/seed2 single plain poor 6.45/3.52px, plain ensemble3 2.953px; BUT ensemble3+flip TTA (0.5*(f(x)-f(flip(x))) averaged): visual MAE 0.556px max 1.365, key-equiv 2.686, <=1key 8/20=0.40 (tasks 2/5/7/10/12/14/17/20), key MAE unclamped 2.966, clamp exact 0.40/hit1 0.55/MAE 1.90. Still below handcrafted M565 18/20=0.90; equivariant symmetrization key; first clear learned-policy progress; GIMP eval-only no tuning; 41.1M in 10^7-10^8; 10^10 untested. Output m609 JSON + M609_RESULTS.md; GOAL v3.27 report v3.54; budget today train 9 runs/120.73min."
+  "m609_equivariant_ensemble_609_ok_positive": "M609 H' real experiment 609-OK POSITIVE PROGRESS (2 new train runs 35.37min, 0 collect): 387 samples, Phase1DualFrameNet 13.7M pixel-shift, member0 existing M574 checkpoint, seeds1/2 trained with on-the-fly horizontal flip equivariant augmentation (p=0.5, label negated); ensemble3 41.1M params. GIMP holdout 20 tasks: seed0 M574 plain 1.015px/4.766 keys/le1key 0.20/clamp MAE 3.55; seed0 flip TTA 0.815px/3.929/0.20/hit1 0.40/MAE 2.70; seed1/seed2 single plain poor 6.45/3.52px, plain ensemble3 2.953px; BUT ensemble3+flip TTA (0.5*(f(x)-f(flip(x))) averaged): visual MAE 0.556px max 1.365, key-equiv 2.686, <=1key 8/20=0.40 (tasks 2/5/7/10/12/14/17/20), key MAE unclamped 2.966, clamp exact 0.40/hit1 0.55/MAE 1.90. Still below handcrafted M565 18/20=0.90; equivariant symmetrization key; first clear learned-policy progress; GIMP eval-only no tuning; 41.1M in 10^7-10^8; 10^10 untested. Output m609 JSON + M609_RESULTS.md; GOAL v3.27 report v3.54; budget today train 9 runs/120.73min.",
+  "m610_seedwise_tta_ablation_610_ok": "M610 M609 wrap-up + seed-wise TTA ablation 610-OK (read-only inference 1.20s, 0 train/0 collect): report section 6.3.15 added (M609 flip-equivariant seeds1/2 + M574 seed0 3-seed ensemble: GIMP holdout visual MAE 0.556px max 1.365, key-equiv 2.686, <=1key 8/20=0.40, key MAE unclamped 2.966, clamp exact 0.40/hit1 0.55/MAE 1.90 vs M574 1.015/4.766/0.20/0.25/3.55; still below handcrafted M565 18/20=0.90). Ablation: TTA key (seed1 6.45->1.07px, seed2 3.52->1.92px, seed0 1.015->0.815px); pair 1+2 TTA 0.572px/2.705/le1 0.20/hit1 0.60/MAE 1.70 (27.4M, 4 forwards); triple TTA reproduces 0.5563 exactly. GIMP eval-only no tuning; 41.1M in 10^7-10^8; 10^10 untested; first clear learned-policy progress. M486 section 8 updated. GOAL v3.28 report v3.55."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -7044,6 +7051,78 @@
     },
     "conclusion": "Positive progress: flip-equivariant augmentation + 3-seed ensemble + flip TTA cuts GIMP holdout visual error 1.015->0.556px, key MAE 4.766->2.686, doubles <=1key 0.20->0.40, clamp hit1 0.25->0.55, clamp MAE 3.55->1.90; still below handcrafted M565 18/20=0.90; TTA/equivariant symmetrization is key (plain ensemble poor 2.95px, new seeds alone poor but TTA cancels bias); 41.1M ensemble within 10^7-10^8; GIMP eval-only no tuning; 10^10 untested",
     "evidence": "m609_equivariant_ensemble_policy.json, M609_RESULTS.md"
+   },
+   "m610_seedwise_tta_ablation": {
+    "date": "2026-12-25",
+    "status": "ablation_ok",
+    "repro_triple_tta_visual_px_mae": 0.5563,
+    "key_variants": {
+     "seed0_plain": {
+      "px": 1.0147,
+      "keys": 4.766,
+      "le1": 0.2,
+      "clamp_mae": 3.55
+     },
+     "seed0_tta": {
+      "px": 0.8148,
+      "keys": 3.929,
+      "le1": 0.2,
+      "hit1": 0.4,
+      "clamp_mae": 2.7
+     },
+     "seed1_plain": {
+      "px": 6.4495,
+      "keys": 30.892,
+      "le1": 0.0,
+      "clamp_mae": 13.9
+     },
+     "seed1_tta": {
+      "px": 1.0706,
+      "keys": 5.073,
+      "le1": 0.05,
+      "clamp_mae": 2.85
+     },
+     "seed2_plain": {
+      "px": 3.5179,
+      "keys": 16.228,
+      "le1": 0.0,
+      "clamp_mae": 4.7
+     },
+     "seed2_tta": {
+      "px": 1.9222,
+      "keys": 9.024,
+      "le1": 0.05,
+      "clamp_mae": 2.6
+     },
+     "pair_0_1_tta": {
+      "px": 0.7486,
+      "keys": 3.57,
+      "le1": 0.15,
+      "clamp_mae": 1.65
+     },
+     "pair_0_2_tta": {
+      "px": 1.0698,
+      "keys": 5.064,
+      "le1": 0.05,
+      "clamp_mae": 2.45
+     },
+     "pair_1_2_tta": {
+      "px": 0.5717,
+      "keys": 2.705,
+      "le1": 0.2,
+      "hit1": 0.6,
+      "clamp_mae": 1.7
+     },
+     "triple_tta": {
+      "px": 0.5563,
+      "keys": 2.686,
+      "le1": 0.4,
+      "hit1": 0.55,
+      "clamp_mae": 1.9
+     }
+    },
+    "conclusion": "TTA/equivariant symmetrization is key (new flip-aug seeds plain poor, TTA fixes bias); triple TTA best <=1key 0.40; pair 1+2 TTA strong low-cost candidate 0.572px/2.705/le1 0.20/hit1 0.60/MAE 1.70 (27.4M, 4 forwards); still below handcrafted M565 18/20=0.90; GIMP eval-only no tuning; 41.1M in 10^7-10^8; 10^10 untested",
+    "evidence": "m610_seedwise_tta_ablation.json, M610_RESULTS.md"
    }
   }
  },
