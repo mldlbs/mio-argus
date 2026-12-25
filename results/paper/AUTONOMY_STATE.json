@@ -1,16 +1,16 @@
 {
- "version": 844,
- "updated": "2026-12-25T19:10:10",
- "last_run": "2026-12-25T19:10:10",
+ "version": 845,
+ "updated": "2026-12-25T19:40:31",
+ "last_run": "2026-12-25T19:40:31",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M606-maintenance-readonly-cycle-awaiting-new-route",
-  "what": "Maintenance mode read-only cycle: write M606 prereg + verify QGIS canonical, no leftover processes, unpushed 0, budget/state consistency, key evidence files; run check_status_numbers.py; no training/collection without newly authorized route; output results/computer_use/m606_maintenance.json + M606_RESULTS.md; verdict 606-maintenance-ok = checks pass; 0 train/0 collect",
+  "id": "M607-maintenance-readonly-cycle-awaiting-new-route",
+  "what": "Maintenance mode read-only cycle: write M607 prereg + verify QGIS canonical, no leftover processes, unpushed 0, budget/state consistency, key evidence files; run check_status_numbers.py; no training/collection without newly authorized route; output results/computer_use/m607_maintenance.json + M607_RESULTS.md; verdict 607-maintenance-ok = checks pass; 0 train/0 collect",
   "moves": "Maintenance: readonly cycle awaiting new route authorization (0 collection)",
-  "expected_delta": "m606_maintenance.json + M606_RESULTS.md maintenance status; GOAL v3.24; changelog v3.51; verdict 606-maintenance-ok; 0 train/0 collect",
+  "expected_delta": "m607_maintenance.json + M607_RESULTS.md maintenance status; GOAL v3.25; changelog v3.52; verdict 607-maintenance-ok; 0 train/0 collect",
   "stop_rule": "read-only maintenance only: 0 training, 0 collection, no app launches (QGIS canvas read only); do not alter existing result JSONs; no Florence; <=10min; no repeat of closed Route B/architecture configs",
   "why": "Post-Phase-2 negative boundary stands; no offline-feasible new route remains without external input; maintain integrity while awaiting new route authorization",
   "cost": "<=10min read-only; today train 7 runs/85.36min cap 600, collect 9 cap null"
@@ -4230,6 +4230,11 @@
    "date": "2026-12-25",
    "action": "M605 maintenance-mode read-only cycle check",
    "result": "605-maintenance-ok: QGIS ok no leftovers unpushed 0 budget ok evidence 408/408 check_status_numbers OK; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-25",
+   "action": "M606 maintenance-mode read-only cycle check",
+   "result": "606-maintenance-ok: QGIS ok no leftovers unpushed 0 budget ok evidence 411/411 check_status_numbers OK; 0 train/0 collect"
   }
  ],
  "blockers": [
@@ -5116,7 +5121,8 @@
   "m602_maintenance_602_ok": "M602 maintenance read-only cycle 602-MAINTENANCE-OK (0 train/0 collect): QGIS canonical ok, no leftovers, unpushed 0, budget ok, evidence 399/399, check_status_numbers OK. H' negative boundary/Route B closed unchanged; awaiting new route authorization. Output m602_maintenance.json + M602_RESULTS.md; GOAL v3.20 report v3.47.",
   "m603_maintenance_603_ok": "M603 maintenance read-only cycle 603-MAINTENANCE-OK (0 train/0 collect): QGIS canonical ok, no leftovers, unpushed 0, budget ok, evidence 402/402, check_status_numbers OK. H' negative boundary/Route B closed unchanged; awaiting new route authorization. Output m603_maintenance.json + M603_RESULTS.md; GOAL v3.21 report v3.48.",
   "m604_maintenance_604_ok": "M604 maintenance read-only cycle 604-MAINTENANCE-OK (0 train/0 collect): QGIS canonical ok, no leftovers, unpushed 0, budget ok, evidence 405/405, check_status_numbers OK. H' negative boundary/Route B closed unchanged; awaiting new route authorization. Output m604_maintenance.json + M604_RESULTS.md; GOAL v3.22 report v3.49.",
-  "m605_maintenance_605_ok": "M605 maintenance read-only cycle 605-MAINTENANCE-OK (0 train/0 collect): QGIS canonical ok, no leftovers, unpushed 0, budget ok, evidence 408/408, check_status_numbers OK. H' negative boundary/Route B closed unchanged; awaiting new route authorization. Output m605_maintenance.json + M605_RESULTS.md; GOAL v3.23 report v3.50."
+  "m605_maintenance_605_ok": "M605 maintenance read-only cycle 605-MAINTENANCE-OK (0 train/0 collect): QGIS canonical ok, no leftovers, unpushed 0, budget ok, evidence 408/408, check_status_numbers OK. H' negative boundary/Route B closed unchanged; awaiting new route authorization. Output m605_maintenance.json + M605_RESULTS.md; GOAL v3.23 report v3.50.",
+  "m606_maintenance_606_ok": "M606 maintenance read-only cycle 606-MAINTENANCE-OK (0 train/0 collect): QGIS canonical ok, no leftovers, unpushed 0, budget ok, evidence 411/411, check_status_numbers OK. H' negative boundary/Route B closed unchanged; awaiting new route authorization. Output m606_maintenance.json + M606_RESULTS.md; GOAL v3.24 report v3.51."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -6886,6 +6892,16 @@
     "status": "maintenance_ok",
     "verdict": "605-maintenance-ok",
     "files": "408/408",
+    "qgis_ok": true,
+    "leftovers": [],
+    "unpushed": 0,
+    "budget_ok": true
+   },
+   "maintenance_m606": {
+    "date": "2026-12-25",
+    "status": "maintenance_ok",
+    "verdict": "606-maintenance-ok",
+    "files": "411/411",
     "qgis_ok": true,
     "leftovers": [],
     "unpushed": 0,
