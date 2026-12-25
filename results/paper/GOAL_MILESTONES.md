@@ -297,3 +297,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-25 | v3.07 | **Blender 颜色多样性准备**：M589 **589-prep-ok**（m589 参数化采集脚本 + 色相无关检测器；300 既有 Blender 帧 vs M550 max diff 0.0；5 色合成通过；seed63 20 任务色板/linear RGB dry-run 每色 4；0 训练/0 采集） |
 | 2026-12-25 | v3.08 | **Blender 颜色多样性采集失败**：M590 **590-fail**（seed63 5 色×20；0/20 valid 全部 selection_failed，仅 20 target_template PNG；无残留/QGIS ok；1721.0s/28.68min；0 训练/1 采集尝试） |
 | 2026-12-25 | v3.09 | **M590 收口 + 路线 B 暂停 + 健康检查**：M591 **591-ok / 591-health-ok**（报告 §6.3.13：Blender 颜色采集 0/20 selection_failed、仅 20 target_template、疑似 UI 干扰；Inkscape 49+Scribus 44 可用；路线 B 暂停、H' 当前负边界；QGIS ok/无残留/unpushed 0/预算一致/证据 367/367；0 训练/0 采集） |
+| 2026-12-25 | v3.10 | **Blender 视口裁剪诊断失败**：M592 **592-diag-ok**（2 任务试采 0/2 valid 仍 selection_failed；裁剪后仍检出超大饱和区域 419k/24.8k；未修复→按预注册关闭 Blender 路线 B；0 训练/189.5s live） |

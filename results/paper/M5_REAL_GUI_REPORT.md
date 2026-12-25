@@ -810,3 +810,4 @@
 | 2026-12-25 | v3.34 | M589 Blender 颜色多样性试点准备 589-prep-ok（5 色板；色相无关检测器 300 帧 vs M550 max diff 0.0；5 色合成通过；seed63 20 任务色板/linear RGB dry-run 通过；0 训练/0 采集） |
 | 2026-12-25 | v3.35 | §6.3 追加 M590 Blender 颜色多样性采集 590-fail（0/20 valid selection_failed，仅 20 target_template PNG，疑似全窗口色相检测 UI 干扰/聚焦问题；无残留/QGIS ok；1721.0s；0 训练/1 采集尝试） |
 | 2026-12-25 | v3.36 | M591 M590 收口 + 路线 B 暂停 + 健康检查：§6.3.13（Blender 颜色采集 0/20 selection_failed、仅 20 target_template、疑似全窗口色相检测 UI 干扰/聚焦；Inkscape 49+Scribus 44 可用 Blender 0；路线 B 暂停；H' 当前负边界；健康检查 591-health-ok 证据 367/367）；M486 §8 更新；只读 0 训练/0 采集 |
+| 2026-12-25 | v3.37 | §6.3 追加 M592 Blender 视口裁剪诊断 592-diag-ok（2 任务 0/2 valid selection_failed；diag_log 大饱和区域 419k/24.8k；裁剪未修复；关闭 Blender 路线 B；0 训练/189.5s live） |
