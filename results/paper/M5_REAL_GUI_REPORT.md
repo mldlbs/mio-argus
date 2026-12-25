@@ -837,3 +837,4 @@
 | 2026-12-25 | v3.36 | M591 M590 收口 + 路线 B 暂停 + 健康检查：§6.3.13（Blender 颜色采集 0/20 selection_failed、仅 20 target_template、疑似全窗口色相检测 UI 干扰/聚焦；Inkscape 49+Scribus 44 可用 Blender 0；路线 B 暂停；H' 当前负边界；健康检查 591-health-ok 证据 367/367）；M486 §8 更新；只读 0 训练/0 采集 |
 | 2026-12-25 | v3.37 | §6.3 追加 M592 Blender 视口裁剪诊断 592-diag-ok（2 任务 0/2 valid selection_failed；diag_log 大饱和区域 419k/24.8k；裁剪未修复；关闭 Blender 路线 B；0 训练/189.5s live） |
 | 2026-12-25 | v3.38 | M593 M592 收口 + 路线 B 关闭 + H' Phase-2 负边界总表：§6.3.14（M592 0/2 selection_failed、大饱和区域 419k/24.8k、裁剪未修复→Blender 路线 B 关闭；M555–M585/M557/M565 综合表；最佳学习 M574 1.015px/4.766 键/≤1 键 0.20/clamp 3.55 vs 手工 M565 18/20；未来条件）；只读；0 训练/0 采集 |
+| 2026-12-25 | v3.39 | M594 Phase-2 关闭后维护只读健康检查 594-health-ok（QGIS ok、无残留、unpushed 0、预算一致、证据 375/375；nightly_audit 0 FAIL、check_status_numbers OK、check_deliverable OK；0 训练/0 采集） |

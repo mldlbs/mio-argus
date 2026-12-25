@@ -299,3 +299,4 @@ python experiments/computer_use/eval_instruction_pairs.py `
 | 2026-12-25 | v3.09 | **M590 收口 + 路线 B 暂停 + 健康检查**：M591 **591-ok / 591-health-ok**（报告 §6.3.13：Blender 颜色采集 0/20 selection_failed、仅 20 target_template、疑似 UI 干扰；Inkscape 49+Scribus 44 可用；路线 B 暂停、H' 当前负边界；QGIS ok/无残留/unpushed 0/预算一致/证据 367/367；0 训练/0 采集） |
 | 2026-12-25 | v3.10 | **Blender 视口裁剪诊断失败**：M592 **592-diag-ok**（2 任务试采 0/2 valid 仍 selection_failed；裁剪后仍检出超大饱和区域 419k/24.8k；未修复→按预注册关闭 Blender 路线 B；0 训练/189.5s live） |
 | 2026-12-25 | v3.11 | **M592 收口 + 路线 B 关闭 + H' 负边界**：M593 报告 §6.3.14（M592 0/2 selection_failed、大饱和区域 419k/24.8k、Blender 路线 B 关闭；H' 总表：最佳学习 M574 1.015px/4.766 键/≤1 键 0.20/clamp 3.55 vs 手工 M565 18/20；M555–M585/M557 均未支持 H'；未来条件预训练骨干/新任务族/更强架构）+ M486 §8 更新；只读；0 训练/0 采集 |
+| 2026-12-25 | v3.12 | **Phase-2 关闭后维护健康检查**：M594 **594-health-ok**（QGIS canonical ok、无残留、unpushed 0、预算一致、证据 375/375；nightly_audit 0 FAIL、check_status_numbers OK、check_deliverable OK；0 训练/0 采集；维护模式等待新路线授权） |
