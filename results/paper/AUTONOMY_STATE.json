@@ -1,19 +1,19 @@
 {
- "version": 823,
- "updated": "2026-12-25T08:18:36",
- "last_run": "2026-12-25T08:18:36",
+ "version": 824,
+ "updated": "2026-12-25T08:53:38",
+ "last_run": "2026-12-25T08:53:38",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M585-color-diverse-retrain-pixel-policy",
-  "what": "Write M585 prereg + experiments/computer_use/m585_color_diverse_retrain_pixel_policy.py: retrain M574 best 13.7M global-pool pixel-shift policy (Phase1DualFrameNet output d_c_norm*100) on combined 436 samples = seed60+61+62 387 + color-diverse Inkscape seed63 49 (add 4th source results/computer_use/m583_inkscape_colordiverse_collection.json valid tasks pre+post; expected Scribus 132/Inkscape 184/Blender 120 = 436; GIMP NEVER in training hard assert no gimp); same protocol seed0/Batch16/LR3e-4/400ep/MSE; 1 training run (~13min GPU), save policy_phase1_pixelshift_colordiverse_m585.pt; evaluate GIMP holdout 20 tasks offline same M574 metrics (visual px MAE/max, key-equivalent via M565 px_per_key, <=1 key rate, key MAE unclamped, clamp +/-15 exact/hit1/MAE) + train apps eval including per-color Inkscape breakdown (red vs 4 other colors); compare M574 (387 samples: 1.015px/4.766 keys/<=1key 0.20/clamp MAE 3.55); gate nightly_audit --fast crop_fit+label_health PASS + prereg + no concurrent training; save results/computer_use/m585_color_diverse_retrain_pixel_policy.json + M585_RESULTS.md; verdict 585-train-ok = train + checkpoint + GIMP eval complete + JSON/MD saved; 0 collect; wall <=35min",
-  "moves": "H' Option B appearance diversity test: retrain best pixel-shift policy on 436 samples including color-diverse Inkscape seed63 data, evaluate on held-out GIMP (0 collection)",
-  "expected_delta": "m585 JSON + M585_RESULTS.md: GIMP holdout metrics vs M574 (1.015px/4.766/0.20/3.55) and per-color Inkscape train metrics; verdict 585-train-ok; GOAL v3.03; changelog v3.30; 1 train ~13min, 0 collect",
-  "stop_rule": "wall <=35min, 1 GPU training run (~13min; single run <=90min), 0 collection, no app launches; gate nightly_audit --fast crop_fit+label_health PASS + prereg + no concurrent training; GIMP holdout evaluation-only no tuning; same protocol no hyperparameter search; save JSON if interrupted; audit_env python",
-  "why": "M584 collected the first color-diverse Inkscape pilot data (49 samples, 5 colors); M585 tests whether adding appearance-diverse data to the best learned policy improves held-out GIMP generalization beyond the 387-sample M574 baseline",
-  "cost": "~13min GPU (1 run), 0 collect; today 2026-12-25 train 6 runs/72.62min cap 600, collect 7 cap null"
+  "id": "M586-m585-color-pilot-consolidation-and-route-b-verdict",
+  "what": "Read-only docs update: append M585 color-diversity negative result block to M5_REAL_GUI_REPORT section 6.3.12 (M574 387 samples 1.015px/4.766 keys/<=1key 0.20/clamp MAE 3.55 vs M585 436 samples with 5-color Inkscape 49: train apps 0.557/0.507/0.378px, 5 colors 0.40-0.81px learned color-invariant, but GIMP regressed 3.183px max 8.212/14.723 keys/<=1key 0/20/clamp MAE 10.35 with systematic positive bias; single-app/single-seed pilot insufficient and destabilizes OOD); update M486_CLAIM_GAP_ANALYSIS.md section 8 Route B verdict (limited color-diversity pilot alone does not improve held-out GIMP and hurts; further learning-policy attempts require full 3-app color/size/background diversity with stabilized training/regularization or pretrained backbone with downloads; otherwise record H' current negative boundary; M574 remains best learned; GIMP eval-only; 13.7M not 10^8/10^10; 10^10 untested); append changelog v3.31; GOAL v3.04; write results/computer_use/M586_RESULTS.md; 586-ok = docs updated and check_status_numbers passes; 0 train/0 collect",
+  "moves": "H' Phase-2 Route B wrap-up: consolidate M585 negative color-diversity result and record boundary/next conditions (read-only docs)",
+  "expected_delta": "report section 6.3.12 + M486 section 8 update + changelog v3.31 + GOAL v3.04 + M586_RESULTS.md; check_status_numbers passes; verdict 586-ok; 0 train/0 collect",
+  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no Florence",
+  "why": "M585 shows single-app color-diversity pilot does not fix GIMP OOD gap and destabilizes learned regression; must record honestly and decide whether further diversity/pretrained routes are worth budget or H' boundary stays closed",
+  "cost": "<=10min read-only; today train 7 runs/85.36min cap 600, collect 7 cap null"
  },
  "attempts": [
   {
@@ -4125,6 +4125,11 @@
    "date": "2026-12-25",
    "action": "M584 Inkscape color-diverse pilot live collection (seed63 20 tasks, 5 colors); 0 train",
    "result": "584-collect-ok: 20/20 valid, 4 tasks/color, 49 new samples (cumulative 436), 109 PNG/89 unique, M550 tol 0.004 18/20, no leftovers QGIS ok, 509.8s; 1 collect 0 train"
+  },
+  {
+   "date": "2026-12-25",
+   "action": "M585 color-diversity retrain pixel-shift policy on 436 samples (387 + 49 color-diverse Inkscape), GIMP holdout eval",
+   "result": "585-train-ok negative: train apps 0.38-0.56px 5 colors good, but GIMP regressed visual 3.18px/keys 14.72/<=1key 0/20/clamp MAE 10.35 vs M574 1.015/4.766/0.20/3.55; 12.74min 1 train 0 collect"
   }
  ],
  "blockers": [
@@ -4162,8 +4167,8 @@
  ],
  "budget": {
   "date": "2026-12-25",
-  "train_runs_today": 6,
-  "train_minutes_today": 72.62,
+  "train_runs_today": 7,
+  "train_minutes_today": 85.36,
   "train_minutes_cap": 600,
   "cap_basis": "workday minutes (<=300/day, single run <=90); gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 7,
@@ -4990,7 +4995,8 @@
   "m581_phase2_verdict_581_ok": "M581 M580 wrap-up + H' Phase-2 learned-policy verdict 581-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.11 added (M574 13.7M best learned GIMP 1.015px/4.766 keys/<=1key 0.20/clamp MAE 3.55; M578 33.9M collapse; M580 34.1M V2 train good loss 13.09->0.125 train apps 0.58-1.38px but GIMP OOD overfit 11.066px/53.186 keys/<=1key 0). Phase-2 ledger: data scale 129->253->387 diminishing/non-monotonic; representation minor; spatial architectures failed; handcrafted generic feedback M565 18/20 non-learned; hybrid M576 no gain; local VLM 8B 1/20; 10^10 untested. Verdict: current config H' learned policy NOT supported; next routes need new prereg: pretrained visual backbone/10^8 model or cross-app appearance diversity collection. GIMP no tuning; 13.7-34.1M not 10^8/10^10. GOAL v2.99 report v3.26.",
   "m582_feasibility_scan_582_ok": "M582 next-route read-only feasibility scan 582-OK (0 train/0 collect/no downloads/no app launches; 0.07s): installed torch 2.11/torchvision 0.26.0/transformers 4.51.3; timm/open_clip absent; HF cache only Florence-2-base 930MB (~0.23B >1e8, prior line closed M216) and Qwen3-VL-8B 17.5GB (8B); no torchvision weight cache. Route A pretrained backbone BLOCKED offline. Route B appearance diversity feasible but refactor needed: Scribus ProbeRed RGB(211,58,58)+detect_red, Inkscape SVG fill #d33a3a+central_red_component, Blender wait_magenta+m411; fixed position ranges in m544 APPS. Recommended Inkscape color-diversity pilot with hue-agnostic detector validation first. GOAL v3.00 report v3.27.",
   "m583_color_diverse_prep_583_prep_ok": "M583 Inkscape color-diversity pilot prep 583-PREP-OK (0 train/0 collect/no app launches; 1.29s): created parameterized m583_inkscape_colordiverse_collect.py (SEED=63, 20 tasks, 5-color palette #d33a3a/#3366cc/#2e8b57/#e07b00/#8e44ad per task (task-1)%5, gray distractor circle #808080, hue-agnostic central_saturated_component HSV S>70 & V>70 replacing red-only detector; new output names only, existing scripts/data untouched). Read-only validation: hue-agnostic detector on 315 existing Inkscape seed60/61/62 frames vs frozen M550 generic_center: 0 None, max abs diff 0.0; 5-color synthetic swatches 5/5 passed; seed63 20-task palette dry-run valid (4 tasks per color). Output prep JSON + M583_RESULTS.md; GOAL v3.01 report v3.28.",
-  "m584_color_diverse_collection_584_collect_ok": "M584 Inkscape color-diversity pilot live collection 584-COLLECT-OK (1 collect session 509.8s=8.50min, 0 train; new dir inkscape_v7_colordiverse_seed63 only): seed63 20 tasks, 5 colors x 4 tasks each (#d33a3a/#3366cc/#2e8b57/#e07b00/#8e44ad), 20/20 valid, 109 PNG/89 unique, 20 intentional noop==post dups, 0 accidental, new samples 49 (20 pre + 29 post) -> cumulative 436 samples (Scribus 132/Inkscape 184/Blender 120). Frozen M550 detector tol 0.004 18/20 (red 3/4 blue 4/4 green 3/4 orange 4/4 purple 4/4; max diff 0.00578; fails task8 green/task11 red = Inkscape +/-2px quantization). Wrong-template FPR 1.32%. No leftover pids, QGIS canonical ok. Output collection JSON + M584_RESULTS.md; GOAL v3.02 report v3.29; budget collect 7 cap null."
+  "m584_color_diverse_collection_584_collect_ok": "M584 Inkscape color-diversity pilot live collection 584-COLLECT-OK (1 collect session 509.8s=8.50min, 0 train; new dir inkscape_v7_colordiverse_seed63 only): seed63 20 tasks, 5 colors x 4 tasks each (#d33a3a/#3366cc/#2e8b57/#e07b00/#8e44ad), 20/20 valid, 109 PNG/89 unique, 20 intentional noop==post dups, 0 accidental, new samples 49 (20 pre + 29 post) -> cumulative 436 samples (Scribus 132/Inkscape 184/Blender 120). Frozen M550 detector tol 0.004 18/20 (red 3/4 blue 4/4 green 3/4 orange 4/4 purple 4/4; max diff 0.00578; fails task8 green/task11 red = Inkscape +/-2px quantization). Wrong-template FPR 1.32%. No leftover pids, QGIS canonical ok. Output collection JSON + M584_RESULTS.md; GOAL v3.02 report v3.29; budget collect 7 cap null.",
+  "m585_color_diverse_retrain_585_train_ok_negative": "M585 color-diversity retrain 585-TRAIN-OK but NEGATIVE for GIMP (1 train run 764.6s=12.74min, 0 collect): 436 samples (387 + Inkscape 5-color seed63 49), 13.7M global-pool pixel-shift. Train apps good: Scribus 0.557px, Inkscape 0.507px, Blender 0.378px; color-diverse 5 colors 0.40-0.81px/<=1key 0.73-1.00 -> model learned color-invariant localization. BUT GIMP holdout regressed strongly: visual MAE 3.183px max 8.212 (M574 1.015), key-equivalent 14.723 (M574 4.766, zero baseline 13.54), <=1 key 0/20 (M574 4/20), key MAE unclamped 14.959, clamp exact/hit1 0.15/0.15/MAE 10.35 (M574 0.15/0.25/3.55); systematic positive-bias/mean-shift in predictions. Single-app/single-seed color pilot insufficient and destabilizes OOD; GIMP gap not just color coverage. M574 387-sample policy remains best learned. GIMP eval-only no tuning; 13.7M not 10^8/10^10. Output m585 JSON + M585_RESULTS.md; GOAL v3.03 report v3.30; budget today train 7 runs/85.36min."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -6329,6 +6335,93 @@
      "blender_v1": 120
     },
     "evidence": "m583_inkscape_colordiverse_collection.json, M584_RESULTS.md"
+   },
+   "color_diverse_retrain_m585": {
+    "date": "2026-12-25",
+    "status": "trained_ok_negative_gimp_regression",
+    "arch": "Phase1DualFrameNet 13.7M global-pool pixel-shift d_c_norm*100",
+    "params": 13699585,
+    "n_samples": 436,
+    "per_app_samples": {
+     "scribus_v1": 132,
+     "inkscape_v7": 184,
+     "blender_v1": 120
+    },
+    "colordiverse_samples_per_color": {
+     "#d33a3a": 10,
+     "#3366cc": 11,
+     "#2e8b57": 8,
+     "#e07b00": 10,
+     "#8e44ad": 10
+    },
+    "train_seconds": 764.6,
+    "train_minutes": 12.74,
+    "elapsed_seconds": 773.6,
+    "final_loss": 0.037694,
+    "holdout_gimp": {
+     "visual_err_px_mae": 3.1833,
+     "visual_err_px_max": 8.2115,
+     "visual_err_keys_mae": 14.723,
+     "le1key_rate": 0.0,
+     "key_mae_unclamped": 14.959,
+     "exact_clamped15": 0.15,
+     "hit1_clamped15": 0.15,
+     "key_mae_clamped15": 10.35,
+     "zero_baseline_clamp_mae": 11.4,
+     "vs_m574": "M574 387 samples: 1.015px/4.766 keys/<=1key 0.20/0.25 hit1/clamp MAE 3.55 -> regression"
+    },
+    "train_apps": {
+     "scribus_v1": {
+      "n": 132,
+      "visual_px_mae": 0.5567,
+      "err_keys": 1.881,
+      "le1key": 0.2348,
+      "clamp_mae": 1.288
+     },
+     "inkscape_v7": {
+      "n": 184,
+      "visual_px_mae": 0.5074,
+      "err_keys": 0.463,
+      "le1key": 0.875,
+      "clamp_mae": 0.391
+     },
+     "blender_v1": {
+      "n": 120,
+      "visual_px_mae": 0.3779,
+      "err_keys": 0.107,
+      "le1key": 1.0,
+      "clamp_mae": 0.742
+     }
+    },
+    "colordiverse_inkscape_by_color": {
+     "#d33a3a": {
+      "px": 0.4003,
+      "keys": 0.365,
+      "le1": 0.9
+     },
+     "#3366cc": {
+      "px": 0.8068,
+      "keys": 0.736,
+      "le1": 0.7273
+     },
+     "#2e8b57": {
+      "px": 0.4534,
+      "keys": 0.414,
+      "le1": 0.875
+     },
+     "#e07b00": {
+      "px": 0.4747,
+      "keys": 0.433,
+      "le1": 0.9
+     },
+     "#8e44ad": {
+      "px": 0.4076,
+      "keys": 0.372,
+      "le1": 1.0
+     }
+    },
+    "conclusion": "Model learned color-invariant localization in train apps (5 colors 0.40-0.81px, all apps 0.38-0.56px) but GIMP holdout regressed strongly (3.18px/14.72 keys/<=1key 0/20 vs M574 1.015px/4.766/0.20); single-app single-seed color diversity (49 samples) destabilized OOD regression; held-out GIMP gap is not just object color coverage; M574 remains best learned policy",
+    "evidence": "m585_color_diverse_retrain_pixel_policy.json, M585_RESULTS.md"
    }
   }
  },
