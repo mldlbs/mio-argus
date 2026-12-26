@@ -875,6 +875,19 @@ M623 采集摘要（`m623_gimp_seed61_eval_collection.json`）：20/20 任务 va
 
 - **结论**：训练域无收缩（1.023）证明 GIMP 的 9% 收缩是**跨域泛化/分布偏移**而非标签/全局缩放；仅训练样本估计的增益（0.977，方向相反）应用到 GIMP 三套不一致且 seed60/62 明显变差 → 按预注册**停止零训练增益校正方向**（不用 GIMP 估计增益/不调参）；M643 加权损失 seed6 训练仍为待执行（预注册 M642/M643 + 脚本/闸门就绪；今日 3/3 满，跨日额度重置后执行；若仍无改善则记录边界等待预训练骨干/新任务族）；68.5M 在 10⁷–10⁸ 内；10¹⁰ 未测；GIMP 留出零训练/零调参；不宣称 H' 或任意界面已解。证据：`M644_RESULTS.md`、`m644_training_shrinkage_diagnostic.json`。下一步 M643 加权损失训练（预算重置后）。
 
+### 6.3.31 M646–M648 seed63 训练域三 app 扩增采集：Scribus 20/20 + Inkscape 20/20 + Blender 19/20 = 59 有效任务（约 +100–120 样本）；GIMP 留出未动
+
+> 日期：2026-12-26；0 训练、3 次采集（cap null 不限；采集总 5）；训练域数据扩增（seed63: Scribus v1/Inkscape v7/Blender v1），GIMP 留出集未触碰；M643 加权损失 seed6 训练因今日非工作日 3/3 预算阻塞排队。
+
+| App（seed63，20 tasks） | valid | 步骤 | 帧/unique | 重复 | 检测器 | 耗时 | verdict |
+|---|---:|---:|---:|---|---:|---:|---|
+| Scribus v1（M646） | **20/20** | 27 | 107 / 87 | 20 intentional noop=post；0 accidental；0 bad | tol 0.002：20/20 | 366.2s | collected-ok |
+| Inkscape v7（M647） | **20/20** | 29 | 109 / 89 | 20 intentional noop=post；0 accidental；0 bad | tol 0.002：18/20=0.90 | 484.0s | collected-ok |
+| Blender v1（M648） | **19/20** | 20 | 99 / 75 | 20 noop=post + 4 pre==undo 身份帧；0 bad | tol 0.004：17/19=0.8947；中心差 max 0.585 异常 | 947.2s | **partial** |
+
+- M648 partial 原因：task11 `target_template` 失败 `magenta_not_detected`（frame_types_ok false），其余 19 任务 reset/selection/success/tpl 全过；4 个 pre==undo 身份帧（task 4/9/11/14）为预期身份帧（脚本模板未计入 intentional）；0 bad png；无残留、QGIS canonical ok。
+- 汇总：seed63 三 app 有效任务 **59/60**（约 +100–120 训练样本），训练集将从 387 扩至约 500（待 M650 构建核对）；GIMP 留出集零训练/零调参；68.5M 既有集成不变；不宣称 H' 或任意界面已解。证据：`M646_RESULTS.md`、`M647_RESULTS.md`、`M648_RESULTS.md` 及对应 collection JSON。下一步 M650：扩增数据集构建核对。
+
 ## 7. 变更记录
 
 | 日期 | 版本 | 变更 |
@@ -1162,3 +1175,4 @@ M623 采集摘要（`m623_gimp_seed61_eval_collection.json`）：20/20 任务 va
 | 2026-12-26 | v3.90 | M646 训练域扩增 Scribus seed63 采集 646-collect-ok（20/20 valid、27 步、107 帧/87 unique（20 intentional identity dup）、检测器 20/20、无残留/QGIS ok、366.2s；0 训练 1 采集；GIMP 留出未动） |
 | 2026-12-26 | v3.91 | M647 训练域扩增 Inkscape v7 seed63 采集 647-collect-ok（20/20 valid、29 步、109 帧/89 unique、20 intentional identity dup、检测器 18/20、无残留/QGIS ok、484.0s；0 训练 1 采集；GIMP 留出未动） |
 | 2026-12-26 | v3.92 | M648 训练域扩增 Blender v1 seed63 采集 648-partial（19/20 valid，task11 magenta_not_detected；20 步、99 帧/75 unique、0 bad png、检测器 17/19、无残留/QGIS ok、947.2s；seed63 三 app 59 有效任务；0 训练 1 采集） |
+| 2026-12-26 | v3.93 | M649 M648 收口 + 扩增数据集核对计划：§6.3.31（seed63 三 app 扩增：Scribus 20/20、Inkscape 20/20、Blender 19/20 partial task11 magenta_not_detected = 59 有效任务约 +100–120 样本；GIMP 留出未动；M486 §8 下一步 M650 扩增数据集构建核对；只读 0 训练/0 采集） |

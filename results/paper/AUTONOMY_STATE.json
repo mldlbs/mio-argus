@@ -1,19 +1,19 @@
 {
- "version": 886,
- "updated": "2026-12-26T16:25:36",
- "last_run": "2026-12-26T16:25:36",
+ "version": 887,
+ "updated": "2026-12-26T16:39:25",
+ "last_run": "2026-12-26T16:39:25",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M649-m648-wrapup-and-expanded-dataset-plan",
-  "what": "Read-only docs update: append M648 block to M5_REAL_GUI_REPORT section (Blender seed63 partial: 19/20 valid task11 target_template magenta_not_detected, 20 steps, 99 pngs/75 unique, 24 dups=20 noop=post + 4 pre==undo identity, 0 bad png, detector 17/19, remaining [] QGIS ok, 947.2s; seed63 3 apps 59 valid tasks; GIMP untouched); update M486_CLAIM_GAP_ANALYSIS.md section 8 (M646-M648 seed63 expansion summary 59 valid tasks; next M650 expanded-dataset build check: combine old 387 samples + seed63 Scribus/Inkscape/Blender collections excluding task11 into manifest, hard assert no gimp, report per-app/sample count/displacement distribution; 0 train/0 collect; M643 weighted-loss seed6 queued for after budget reset; then seed7 on expanded data); append changelog v3.93; GOAL v3.66; write results/computer_use/M649_RESULTS.md; 649-ok = docs updated and check_status_numbers passes; 0 train/0 collect",
-  "moves": "H' wrap-up: consolidate seed63 training-domain expansion (59 valid tasks) and plan expanded dataset build check (read-only docs)",
-  "expected_delta": "report M648 section + M486 section 8 update + changelog v3.93 + GOAL v3.66 + M649_RESULTS.md; check_status_numbers passes; verdict 649-ok; 0 train/0 collect",
-  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no GIMP tuning/selection; no Florence",
-  "why": "Blender seed63 partial (19/20) completes seed63 training-domain expansion; record honestly and plan expanded dataset build check for future seed7 training while M643 seed6 remains queued for after budget reset",
-  "cost": "<=10min read-only; today 2026-12-26 train 3/3 runs/34.46min non-workday cap reached (reset next local day), collect 5 cap null"
+  "id": "M650-expanded-dataset-build-check",
+  "what": "Write M650_PREREG.md + experiments/computer_use/m650_expanded_dataset_check.py: build expanded training-domain sample manifest combining old 387 samples (m574 build_combined_samples, seed60/61/62 three apps) + seed63 three app collection JSONs (m646 scribus, m647 inkscape, m648 blender excluding task11/any non-success/ missing-target_template rows), using the same Phase-1 sample construction rules as m574/m552 (pre and step post frames to target_template with d_norm=center(target)-center(cur), x/target from collection rows); write manifest to artifacts/computer_use/m5v/phase1_screenshot_target_v1/expanded_seed63_manifest.json (gitignored) and summary results/computer_use/m650_expanded_dataset_check.json: total sample count, per-app old/new counts, displacement distribution (<=5 / 6-12 / >12 keys), hard assert no 'gimp' in paths/apps/manifest, file existence check, duplicate check; verdict 650-ok = manifest built + checks pass + check_status_numbers; 0 train/0 collect; <=10min; no tuning, GIMP untouched",
+  "moves": "H' training-data engineering: build and verify expanded cross-app training-domain manifest (old 387 + seed63 three apps -> ~500 samples, no GIMP) for future seed7 training (0 train/0 collect)",
+  "expected_delta": "m650 expanded manifest (gitignored) + expand check JSON + M650_RESULTS.md: total/old/new per-app counts, displacement distribution, no-gimp assertion; verdict 650-ok; GOAL v3.67; changelog v3.94; 0 train/0 collect ~2min",
+  "stop_rule": "<=10min offline CPU; 0 training, 0 collection, no app launches; do not modify existing result JSONs or GIMP data; no GIMP tuning/selection; hard assert no gimp in training samples; save JSON; GIMP eval-only",
+  "why": "seed63 three-app training-domain expansion (59 valid tasks) completed during training cap blockout; build/verify expanded dataset manifest (~500 samples) before next training slots (M643 seed6 on old 387 first, then seed7 on expanded data)",
+  "cost": "~2min offline (0 train/0 collect); today 2026-12-26 train 3/3 runs/34.46min non-workday cap reached, collect 5 cap null"
  },
  "attempts": [
   {
@@ -4440,6 +4440,11 @@
    "date": "2026-12-26",
    "action": "M648 collect training-domain Blender v1 seed63 Phase-1 Task A 20 tasks (0 train 1 collect)",
    "result": "648-partial: 19/20 valid (task11 magenta_not_detected), 20 steps, 99 pngs/75 unique, 0 bad png, detector 17/19, remaining [], QGIS ok, 947.2s; seed63 3 apps 59 valid tasks; 0 train 1 collect"
+  },
+  {
+   "date": "2026-12-26",
+   "action": "M649 M648 wrap-up + expanded dataset plan (read-only docs)",
+   "result": "649-ok: report 6.3.31 + M486 section 8 + GOAL v3.66 + changelog v3.93; next M650 expanded dataset check; 0 train/0 collect"
   }
  ],
  "blockers": [
@@ -5377,7 +5382,8 @@
   "m645_m644_consolidated_645_ok": "M645 M644 wrap-up + route decision 645-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.30 added (M644 training-domain amp 1.0228/median 1.0197 slope 1.0294 g_ls 0.977 vs GIMP 0.910 domain shift; per app blender 0.997/inkscape 1.038/scribus 1.029; six 0.964/0.9997; seed5 0.918; train-only gain 0.977 applied GIMP seed60 0.280->0.306/0.304 le1 0.50->0.40 clamp 0.70->0.80, seed61 0.263->0.279/0.278 le1 0.50->0.55 clamp 0.50->0.45, seed62 0.374->0.415/0.412 le1 0.30->0.30 clamp 0.80->0.85 inconsistent worse -> stop zero-train gain calibration). M486 section 8 updated: M643 weighted-loss seed6 training remains queued for after budget reset (prereg+script+gate ready). GOAL v3.62 report v3.89.",
   "m646_scribus_seed63_collected_646_collect_ok": "M646 training-domain Scribus v1 seed63 Phase-1 Task A collection 646-COLLECT-OK (0 train, 1 collect session 366.2s=6.1min; remaining [], QGIS canonical ok; M643 training gate still blocked_by_budget 3/3): 20/20 valid, 27 steps, 107 pngs/87 unique, 20 duplicate groups all intentional noop_01 == last stepXX_post identity frames (hash-verified; 0 accidental dup, 0 bad png), frame_types_ok; generic detector tol 0.002 20/20 (rate 1.0, center diff median 0.0001); noop 0.0, changed 0.197, undo 0.043; wrong-template FP 3/20=0.15; data in scribus_v1_seed63 (training-domain expansion; GIMP untouched). Script template verdict initially partial because it did not distinguish intentional identity dups; corrected to collected-ok per prereg criteria with summary.verdict_note (metrics unchanged). Next M647 Inkscape v7 seed63 collection; M648 Blender seed63; then weighted-loss training on expanded data when budget resets.",
   "m647_inkscape_seed63_collected_647_collect_ok": "M647 training-domain Inkscape v7 seed63 Phase-1 Task A collection 647-COLLECT-OK (0 train, 1 collect session 484.0s=8.07min; remaining [], QGIS canonical ok): 20/20 valid, 29 steps, 109 pngs/89 unique, 20 duplicate groups intentional noop_01 == last stepXX_post identity frames (0 accidental dup, 0 bad png), frame_types_ok; generic detector tol 0.002 18/20=0.90 match (center diff median 0.0 max 0.0041); noop 0.0, changed 2.114, undo 0.615; wrong-template FP 5/380=0.0132; data in inkscape_v7_seed63 (training-domain expansion; GIMP untouched). Next M648 Blender v1 seed63 collection; then training set 387->~500 for future weighted loss seed6/7 runs after budget reset.",
-  "m648_blender_seed63_collected_648_partial": "M648 training-domain Blender v1 seed63 Phase-1 Task A collection 648-PARTIAL (0 train, 1 collect session 947.2s=15.8min; remaining [], QGIS canonical ok): 19/20 valid (task11 target_template magenta_not_detected; 19 others reset/selection/success/tpl ok), 20 steps, 99 pngs/75 unique, 24 dup groups = 20 intentional noop_01 == last stepXX_post + 4 pre==undo identity frames (tasks 4/9/11/14); 0 bad png; frame_types_ok false due to task11 missing target_template; generic detector tol 0.004 17/19=0.8947 (center diff median 0.0 max 0.585 outlier); noop 0.0, changed null, undo 0.335; wrong-template FP 22/342=0.0643; data in blender_v1_seed63. Seed63 three apps total 59 valid tasks (+~100-120 samples for future training); GIMP untouched. Verdict partial per prereg 15-19 valid. Next M649 wrap-up + M650 expanded dataset build check; M643 weighted-loss seed6 still queued after budget reset."
+  "m648_blender_seed63_collected_648_partial": "M648 training-domain Blender v1 seed63 Phase-1 Task A collection 648-PARTIAL (0 train, 1 collect session 947.2s=15.8min; remaining [], QGIS canonical ok): 19/20 valid (task11 target_template magenta_not_detected; 19 others reset/selection/success/tpl ok), 20 steps, 99 pngs/75 unique, 24 dup groups = 20 intentional noop_01 == last stepXX_post + 4 pre==undo identity frames (tasks 4/9/11/14); 0 bad png; frame_types_ok false due to task11 missing target_template; generic detector tol 0.004 17/19=0.8947 (center diff median 0.0 max 0.585 outlier); noop 0.0, changed null, undo 0.335; wrong-template FP 22/342=0.0643; data in blender_v1_seed63. Seed63 three apps total 59 valid tasks (+~100-120 samples for future training); GIMP untouched. Verdict partial per prereg 15-19 valid. Next M649 wrap-up + M650 expanded dataset build check; M643 weighted-loss seed6 still queued after budget reset.",
+  "m649_m648_consolidated_649_ok": "M649 M648 wrap-up + expanded-dataset plan 649-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.31 added (seed63 training-domain three-app expansion: Scribus 20/20 valid 27 steps 107/87 pngs detector 20/20 366.2s; Inkscape 20/20 valid 29 steps 109/89 detector 18/20 484.0s; Blender 19/20 valid 20 steps 99/75 24 dups=20 noop=post+4 pre==undo 0 bad png detector 17/19 947.2s partial task11 magenta_not_detected; total 59/60 valid tasks ~+100-120 samples; GIMP untouched). M486 section 8 updated: next M650 expanded dataset build check (old 387 + seed63 three apps excl Blender task11 -> ~500 sample manifest, hard assert no gimp, per-app/displacement distribution; 0 train/0 collect ~2min); M643 weighted-loss seed6 queued after budget reset then seed7 expanded data. GOAL v3.66 report v3.93."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -8755,6 +8761,13 @@
     "verdict": "partial",
     "note": "training-domain Blender seed63 expansion; task11 excluded from training; seed63 3 apps total 59 valid tasks (Scribus 20 + Inkscape 20 + Blender 19); GIMP untouched",
     "evidence": "m648_blender_seed63_collection.json, M648_RESULTS.md"
+   },
+   "m649_consolidation_m648_route": {
+    "date": "2026-12-26",
+    "status": "consolidated_seed63_training_expansion_59_valid_tasks_next_build_check",
+    "report_section": "6.3.31",
+    "seed63_expansion": "Scribus 20/20 M646, Inkscape 20/20 M647, Blender 19/20 M648 partial task11; 59 valid tasks ~+100-120 samples; GIMP untouched",
+    "next": "M650 expanded dataset build check (old 387 + seed63 three apps excluding Blender task11 -> ~500 sample manifest, hard assert no gimp)"
    }
   }
  },
