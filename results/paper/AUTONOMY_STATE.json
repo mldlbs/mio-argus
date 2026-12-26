@@ -1,19 +1,19 @@
 {
- "version": 887,
- "updated": "2026-12-26T16:39:25",
- "last_run": "2026-12-26T16:39:25",
+ "version": 888,
+ "updated": "2026-12-26T17:10:42",
+ "last_run": "2026-12-26T17:10:42",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M650-expanded-dataset-build-check",
-  "what": "Write M650_PREREG.md + experiments/computer_use/m650_expanded_dataset_check.py: build expanded training-domain sample manifest combining old 387 samples (m574 build_combined_samples, seed60/61/62 three apps) + seed63 three app collection JSONs (m646 scribus, m647 inkscape, m648 blender excluding task11/any non-success/ missing-target_template rows), using the same Phase-1 sample construction rules as m574/m552 (pre and step post frames to target_template with d_norm=center(target)-center(cur), x/target from collection rows); write manifest to artifacts/computer_use/m5v/phase1_screenshot_target_v1/expanded_seed63_manifest.json (gitignored) and summary results/computer_use/m650_expanded_dataset_check.json: total sample count, per-app old/new counts, displacement distribution (<=5 / 6-12 / >12 keys), hard assert no 'gimp' in paths/apps/manifest, file existence check, duplicate check; verdict 650-ok = manifest built + checks pass + check_status_numbers; 0 train/0 collect; <=10min; no tuning, GIMP untouched",
-  "moves": "H' training-data engineering: build and verify expanded cross-app training-domain manifest (old 387 + seed63 three apps -> ~500 samples, no GIMP) for future seed7 training (0 train/0 collect)",
-  "expected_delta": "m650 expanded manifest (gitignored) + expand check JSON + M650_RESULTS.md: total/old/new per-app counts, displacement distribution, no-gimp assertion; verdict 650-ok; GOAL v3.67; changelog v3.94; 0 train/0 collect ~2min",
-  "stop_rule": "<=10min offline CPU; 0 training, 0 collection, no app launches; do not modify existing result JSONs or GIMP data; no GIMP tuning/selection; hard assert no gimp in training samples; save JSON; GIMP eval-only",
-  "why": "seed63 three-app training-domain expansion (59 valid tasks) completed during training cap blockout; build/verify expanded dataset manifest (~500 samples) before next training slots (M643 seed6 on old 387 first, then seed7 on expanded data)",
-  "cost": "~2min offline (0 train/0 collect); today 2026-12-26 train 3/3 runs/34.46min non-workday cap reached, collect 5 cap null"
+  "id": "M651-seed7-expanded-weighted-loss-prep-no-train",
+  "what": "Write M651_PREREG.md + M652_PREREG.md (locked seed7 expanded-data weighted-loss training prereg for after budget reset) and implement experiments/computer_use/m652_weighted_loss_seed7_expanded_train.py: reads artifacts/computer_use/m5v/phase1_screenshot_target_v1/expanded_seed63_manifest.json (521 samples; hard assert n==521, no gimp, files exist); same M643 weighted loss mean(w*(pred-y)^2) w=|y|/mean|y|, new seed7, Batch16, LR3e-4, 400ep, online hflip p=0.5 label negated; runtime budget gate identical to M643 (date/runs/minutes/no concurrent; --check-gate prints blocked_by_budget 3/3 today and exits 0 without training); checkpoint policy_phase1_pixelshift_flip_m652_seed7_expanded_weighted.pt; after training evaluate GIMP seed60/61/62 offline sets parallel report: seed7_tta, five_12345_tta repro, five_23457_tta (seeds2,3,4,5,7), five_12347_tta (seeds1,2,3,4,7), six_012345_tta repro, six_123457_tta (seeds1-5,7); metrics visual px MAE/max, key-equiv, <=1key, key MAE unclamped, clamp +/-15 exact/hit1/MAE; params <=6x13.7M=82.2M <1e8; M651 step: write prereg + script, py_compile + --check-gate + nightly_audit --fast check, DO NOT train (0 train/0 collect); verdict 651-prep-ok; next M643 seed6 (old 387) then M652 seed7 (expanded 521) after budget reset",
+  "moves": "H' next-training preparation: write seed7 expanded-data weighted-loss prereg + script and static compile/gate/audit checks, no training (0 train/0 collect)",
+  "expected_delta": "M651_PREREG.md + M652_PREREG.md + experiments/computer_use/m652_weighted_loss_seed7_expanded_train.py (py_compile OK, budget gate blocked_by_budget 3/3, audit gate PASS) + M651_RESULTS.md; verdict 651-prep-ok; GOAL v3.68; changelog v3.95; 0 train/0 collect",
+  "stop_rule": "<=10min static work; 0 training runs, 0 collection, no app launches; do NOT execute training in M651 (budget today 3/3 exhausted); no GIMP tuning; hard assert no gimp in manifest; single pre-registered loss variant no hyperparameter search",
+  "why": "M650 manifest verified 521 training samples (+34.6% via seed63 three apps); prepare seed7 weighted-loss training on expanded data while today's training cap remains exhausted and M643 seed6 queued for after budget reset",
+  "cost": "<=10min static (0 train/0 collect); today 2026-12-26 train 3/3 runs/34.46min non-workday cap reached, collect 5 cap null"
  },
  "attempts": [
   {
@@ -4445,6 +4445,11 @@
    "date": "2026-12-26",
    "action": "M649 M648 wrap-up + expanded dataset plan (read-only docs)",
    "result": "649-ok: report 6.3.31 + M486 section 8 + GOAL v3.66 + changelog v3.93; next M650 expanded dataset check; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-26",
+   "action": "M650 build and verify expanded training-domain manifest (old 387 + seed63 134 = 521 samples, no gimp)",
+   "result": "650-ok: 521 samples (+134; Scribus 47/Inkscape 49/Blender 38; Blender task11 skipped), 0 gimp/missing/dups, dist 325/111/85; 0 train/0 collect 1.44s"
   }
  ],
  "blockers": [
@@ -5383,7 +5388,8 @@
   "m646_scribus_seed63_collected_646_collect_ok": "M646 training-domain Scribus v1 seed63 Phase-1 Task A collection 646-COLLECT-OK (0 train, 1 collect session 366.2s=6.1min; remaining [], QGIS canonical ok; M643 training gate still blocked_by_budget 3/3): 20/20 valid, 27 steps, 107 pngs/87 unique, 20 duplicate groups all intentional noop_01 == last stepXX_post identity frames (hash-verified; 0 accidental dup, 0 bad png), frame_types_ok; generic detector tol 0.002 20/20 (rate 1.0, center diff median 0.0001); noop 0.0, changed 0.197, undo 0.043; wrong-template FP 3/20=0.15; data in scribus_v1_seed63 (training-domain expansion; GIMP untouched). Script template verdict initially partial because it did not distinguish intentional identity dups; corrected to collected-ok per prereg criteria with summary.verdict_note (metrics unchanged). Next M647 Inkscape v7 seed63 collection; M648 Blender seed63; then weighted-loss training on expanded data when budget resets.",
   "m647_inkscape_seed63_collected_647_collect_ok": "M647 training-domain Inkscape v7 seed63 Phase-1 Task A collection 647-COLLECT-OK (0 train, 1 collect session 484.0s=8.07min; remaining [], QGIS canonical ok): 20/20 valid, 29 steps, 109 pngs/89 unique, 20 duplicate groups intentional noop_01 == last stepXX_post identity frames (0 accidental dup, 0 bad png), frame_types_ok; generic detector tol 0.002 18/20=0.90 match (center diff median 0.0 max 0.0041); noop 0.0, changed 2.114, undo 0.615; wrong-template FP 5/380=0.0132; data in inkscape_v7_seed63 (training-domain expansion; GIMP untouched). Next M648 Blender v1 seed63 collection; then training set 387->~500 for future weighted loss seed6/7 runs after budget reset.",
   "m648_blender_seed63_collected_648_partial": "M648 training-domain Blender v1 seed63 Phase-1 Task A collection 648-PARTIAL (0 train, 1 collect session 947.2s=15.8min; remaining [], QGIS canonical ok): 19/20 valid (task11 target_template magenta_not_detected; 19 others reset/selection/success/tpl ok), 20 steps, 99 pngs/75 unique, 24 dup groups = 20 intentional noop_01 == last stepXX_post + 4 pre==undo identity frames (tasks 4/9/11/14); 0 bad png; frame_types_ok false due to task11 missing target_template; generic detector tol 0.004 17/19=0.8947 (center diff median 0.0 max 0.585 outlier); noop 0.0, changed null, undo 0.335; wrong-template FP 22/342=0.0643; data in blender_v1_seed63. Seed63 three apps total 59 valid tasks (+~100-120 samples for future training); GIMP untouched. Verdict partial per prereg 15-19 valid. Next M649 wrap-up + M650 expanded dataset build check; M643 weighted-loss seed6 still queued after budget reset.",
-  "m649_m648_consolidated_649_ok": "M649 M648 wrap-up + expanded-dataset plan 649-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.31 added (seed63 training-domain three-app expansion: Scribus 20/20 valid 27 steps 107/87 pngs detector 20/20 366.2s; Inkscape 20/20 valid 29 steps 109/89 detector 18/20 484.0s; Blender 19/20 valid 20 steps 99/75 24 dups=20 noop=post+4 pre==undo 0 bad png detector 17/19 947.2s partial task11 magenta_not_detected; total 59/60 valid tasks ~+100-120 samples; GIMP untouched). M486 section 8 updated: next M650 expanded dataset build check (old 387 + seed63 three apps excl Blender task11 -> ~500 sample manifest, hard assert no gimp, per-app/displacement distribution; 0 train/0 collect ~2min); M643 weighted-loss seed6 queued after budget reset then seed7 expanded data. GOAL v3.66 report v3.93."
+  "m649_m648_consolidated_649_ok": "M649 M648 wrap-up + expanded-dataset plan 649-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.31 added (seed63 training-domain three-app expansion: Scribus 20/20 valid 27 steps 107/87 pngs detector 20/20 366.2s; Inkscape 20/20 valid 29 steps 109/89 detector 18/20 484.0s; Blender 19/20 valid 20 steps 99/75 24 dups=20 noop=post+4 pre==undo 0 bad png detector 17/19 947.2s partial task11 magenta_not_detected; total 59/60 valid tasks ~+100-120 samples; GIMP untouched). M486 section 8 updated: next M650 expanded dataset build check (old 387 + seed63 three apps excl Blender task11 -> ~500 sample manifest, hard assert no gimp, per-app/displacement distribution; 0 train/0 collect ~2min); M643 weighted-loss seed6 queued after budget reset then seed7 expanded data. GOAL v3.66 report v3.93.",
+  "m650_expanded_dataset_check_650_ok": "M650 expanded training-domain manifest build check 650-OK (0 train/0 collect; 1.44s CPU): old 387 (m574 build_combined_samples seed60/61/62: Scribus 132/Inkscape 135/Blender 120) + seed63 new 134 (Scribus 47=20pre+27post, Inkscape 49=20+29, Blender 38=19+19; Blender task11 skipped) = 521 samples (+34.6%); displacement dist (|dx|/step keys <=5/6-12/>12) all 325/111/85, new 85/25/24; hard assertions no_gimp true, missing files 0, duplicate sample keys 0; manifest artifacts/.../expanded_seed63_manifest.json (gitignored). GIMP untouched. Next M651 seed7 weighted-loss training prep on 521-sample manifest (prereg + script + budget gate self-test, NO training); after budget reset run M643 seed6 (old 387) then M652 seed7 (expanded 521). GOAL v3.67 report v3.94."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -8768,6 +8774,63 @@
     "report_section": "6.3.31",
     "seed63_expansion": "Scribus 20/20 M646, Inkscape 20/20 M647, Blender 19/20 M648 partial task11; 59 valid tasks ~+100-120 samples; GIMP untouched",
     "next": "M650 expanded dataset build check (old 387 + seed63 three apps excluding Blender task11 -> ~500 sample manifest, hard assert no gimp)"
+   },
+   "expanded_dataset_check_m650": {
+    "date": "2026-12-26",
+    "status": "ok_expanded_manifest_521_samples_no_gimp",
+    "elapsed_seconds": 1.44,
+    "old_n": 387,
+    "new_n": 134,
+    "total_n": 521,
+    "old_per_app": {
+     "scribus_v1": 132,
+     "inkscape_v7": 135,
+     "blender_v1": 120
+    },
+    "new_per_app": {
+     "scribus_v1": 47,
+     "inkscape_v7": 49,
+     "blender_v1": 38
+    },
+    "new_per_app_detail": {
+     "scribus_v1": {
+      "pre": 20,
+      "post": 27
+     },
+     "inkscape_v7": {
+      "pre": 20,
+      "post": 29
+     },
+     "blender_v1": {
+      "pre": 19,
+      "post": 19
+     }
+    },
+    "skipped_rows": [
+     {
+      "app": "blender_v1",
+      "task": 11,
+      "reason": "not_success_or_no_target_template"
+     }
+    ],
+    "displacement_dist_all": {
+     "le5": 325,
+     "6_12": 111,
+     "gt12": 85
+    },
+    "displacement_dist_new": {
+     "le5": 85,
+     "6_12": 25,
+     "gt12": 24
+    },
+    "assertions": {
+     "no_gimp_anywhere": true,
+     "missing_files_n": 0,
+     "duplicate_sample_keys": 0
+    },
+    "manifest": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/expanded_seed63_manifest.json",
+    "note": "training-domain only; GIMP untouched; same sample construction as m574 build_combined_samples; ready for seed7 weighted-loss training prep (M651) and run after budget reset",
+    "evidence": "m650_expanded_dataset_check.json, M650_RESULTS.md"
    }
   }
  },
