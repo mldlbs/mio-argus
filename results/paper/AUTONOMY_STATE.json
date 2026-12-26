@@ -1,19 +1,20 @@
 {
- "version": 869,
- "updated": "2026-12-26T07:47:18",
- "last_run": "2026-12-26T07:47:18",
+ "version": 870,
+ "updated": "2026-12-26T08:09:16",
+ "last_run": "2026-12-26T08:09:16",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M631-m630-wrapup-and-next-route",
-  "what": "Read-only docs update: append M630 block to M5_REAL_GUI_REPORT section 6.3.25 (M630 five_12345 two-pass live on independent seed61 task specs <=1key 11/20=0.55 tasks 5/6/7/10/11/13/14/15/18/19/20, 11/19=0.579 excluding task1 detector_undecidable_initial, <=0.5key 10/20, audit median 1.0/max 3.0px <=1px 13/20, pass2 9/20, 280 keys, 449.5s vs M626 seed60 specs 12/20/11/20/median1 max2px/13/20/pass2 13/20/275 keys/470.5s; combined 23/40=0.575; failures 2/3/4/8/9/12/16/17 1-3px boundary saturation; still below M565 18/20=0.90; 68.5M 10^7-10^8; 10^10 untested; GIMP no training/tuning); update M486_CLAIM_GAP_ANALYSIS.md section 8 (Route A live generalization confirmed 0.55-0.60 across two independent task sets; today non-workday training cap 3/3 reached; next M632 pre-register collect GIMP seed62 eval-only holdout 20 tasks (fresh independent task specs, eval-only, 0 train) to expand independent holdout evidence while training cap exhausted, then frozen eval/live replication; next-day training slot consider seed6/7 up to 95.9M <1e8; if still insufficient record boundary/await pretrained backbone/new task family); append changelog v3.76; GOAL v3.49; write results/computer_use/M631_RESULTS.md; 631-ok = docs updated and check_status_numbers passes; 0 train/0 collect",
-  "moves": "H' wrap-up: consolidate M630 independent-task live generalization and decide next evaluation integrity route (read-only docs)",
-  "expected_delta": "report section 6.3.25 + M486 section 8 update + changelog v3.76 + GOAL v3.49 + M631_RESULTS.md; check_status_numbers passes; verdict 631-ok; 0 train/0 collect",
-  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no GIMP tuning/selection; no Florence",
-  "why": "M630 confirms independent-task live generalization 11/20=0.55 (combined 23/40=0.575) but still far below M565 18/20; record honestly and decide next independent holdout collection while today's training cap is exhausted",
-  "cost": "<=10min read-only; today 2026-12-26 train 3/3 runs/34.46min non-workday cap reached, collect 1 cap null"
+  "id": "M632-gimp-seed62-fresh-eval-holdout-collection",
+  "what": "Write M632 prereg + generate experiments/computer_use/m632_gimp_seed62_eval_collect.py from m623_gimp_seed61_eval_collect.py (SEED=62, N_TASKS=20, new OUT m632_gimp_seed62_eval_collection.json, data dir gimp_v1_seed62_eval, scratch m632_xcf/m632_read_*.py; same M551/M623 Task A eval-only protocol: fresh XCF gen, setup_gimp, pre/target_template/stepXX_post/noop_01/undo, frozen M550 detector calibration tol 0.004; NEVER used for training/tuning; do not modify seed60/seed61 data or existing results); live collect GIMP seed62 20 tasks eval-only (~18min, 1 session, 0 train); record valid/20, frames/dups, detector match, noop/undo diff, wrong-appearance FP/FNR, seconds, remaining pids, QGIS canonical; verdict 632-collect-ok = 20/20 valid + JSON/MD + no leftovers + QGIS canonical ok (else partial honestly); output results/computer_use/M632_RESULTS.md; 0 train",
+  "moves": "H' evaluation integrity: collect fresh GIMP seed62 eval-only holdout 20 tasks for independent replication while today's training cap is exhausted (0 train)",
+  "expected_delta": "m632 seed62 eval collection JSON + M632_RESULTS.md: valid 20/20, detector match, seconds, env checks; GOAL v3.50; changelog v3.77; verdict 632-collect-ok; 0 train",
+  "stop_rule": "<=45min live; 0 training; eval-only data only in gimp_v1_seed62_eval; do not modify seed60/seed61 data or existing results; kill only own GIMP pids; restore/verify QGIS canonical; save partial JSON if interrupted; desktop session must be available; GIMP seed62 only for evaluation (never training)",
+  "why": "M630 confirmed live generalization 11/20=0.55 on independent seed61 task specs (combined 23/40); today non-workday training cap 3/3 reached; collect seed62 eval-only holdout for a third independent task set (offline frozen eval + live replication)",
+  "cost": "~18min live collection (1 session, 0 train); today 2026-12-26 train 3/3 runs/34.46min non-workday cap reached, collect 1 cap null",
+  "needs_desktop": true
  },
  "attempts": [
   {
@@ -4355,6 +4356,11 @@
    "date": "2026-12-26",
    "action": "M630 live pure learned 2-pass iterative closed loop with frozen five_12345 TTA on independent seed61 task specs fresh XCF 20 tasks",
    "result": "630-live-ok: <=1key 11/20=0.55 (11/19 excl detector-undecidable task1), half 10/20, audit median 1 max 3px, <=1px 13/20, pass2 9/20, 280 keys 449.5s; M626 seed60 12/20; combined 23/40; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-26",
+   "action": "M631 M630 wrap-up + route decision (read-only docs)",
+   "result": "631-ok: report 6.3.25 + M486 section 8 + GOAL v3.49 + changelog v3.76; next M632 seed62 eval-only collection; 0 train/0 collect"
   }
  ],
  "blockers": [
@@ -5267,7 +5273,8 @@
   "m627_m626_consolidated_627_ok": "M627 M626 wrap-up + learned route decision 627-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.23 added (M626 five_12345 TTA two-pass pure learned live <=1key 12/20=0.60 tasks 1/2/3/5/6/10/11/12/14/17/18/20, <=0.5key 11/20=0.55, audit median 1.0/max 2.0px <=1px 13/20, pass2 13/20, 275 keys 470.5s vs M619 five_01234 8/20/8/20/2/3px/8/20/282keys/467.5s; failures 4/7/8/9/13/15/16/19 1-2 key boundary; matches seed61 offline five_12345 0.50; still below M565 18/20=0.90; 68.5M<1e8; 10^10 untested). M486 section 8 updated: next M628 live pure learned 3-pass iterative closed loop with frozen five_12345 TTA (pass3 clamp +/-5 keys, same protocol, 0 train/0 collect ~8min). GOAL v3.45 report v3.72.",
   "m628_three_pass_live_628_live_ok": "M628 live pure learned 3-pass iterative closed loop with frozen five_12345 flip TTA (seeds1-5, 68.5M) on GIMP holdout 20 tasks 628-LIVE-OK (0 train/0 collect; 474.7s=7.91min; remaining [], QGIS canonical ok): <=1key 12/20=0.60 (same as M626 two-pass, no new success), <=0.5key 11/20=0.55, audit median 1.0/max 2.0px, <=1px 12/20 (M626 13/20), pass2 13/20, pass3 8/20, passes_total 39, total keys 276 (M626 275), seconds 474.7 (M626 470.5). Pass3 only on 8 remaining failures (4/7/8/9/13/15/16/19): 6 predicted 0 keys, task13 -1->0, task16 +1 key made audit 1->2px worse; no task converted. Residual predictions saturate ~0 at 1-2 key boundary; two-pass optimal stopping for frozen policy. Still below M565 18/20=0.90; H' not fully achieved; 68.5M in 10^7-10^8; 10^10 untested. GOAL v3.46 report v3.73.",
   "m629_m628_consolidated_629_ok": "M629 M628 wrap-up + learned route decision 629-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.24 added (M628 five_12345 three-pass live <=1key 12/20=0.60 same as M626 no new success, <=0.5key 11/20, audit median 1.0/max 2.0px, <=1px 12/20, pass2 13/20 pass3 8/20 passes 39, 276 keys 474.7s; pass3 saturates ~0 at 1-2 key boundary, task16 worse; two-pass optimal stopping for frozen policy; still below M565 18/20=0.90; 68.5M<1e8; 10^10 untested). M486 section 8 updated: next M630 live two-pass five_12345 pure learned loop on independent seed61 task specs fresh XCF 20 tasks (0 train/0 collect ~8min). GOAL v3.47 report v3.74.",
-  "m630_seed61_tasks_live_630_live_ok": "M630 live pure learned 2-pass iterative closed loop with frozen five_12345 TTA (seeds1-5, 68.5M) on independent GIMP seed61 task specs fresh XCF 20 tasks 630-LIVE-OK (0 train/0 collect; 449.5s=7.49min; remaining [], QGIS canonical ok): <=1key 11/20=0.55 (tasks 5,6,7,10,11,13,14,15,18,19,20; 11/19=0.579 excluding task1 detector_undecidable_initial), <=0.5key 10/20=0.50, audit median 1.0/max 3.0px, <=1px 13/20, pass2 9/20, total keys 280, seconds 449.5. Compare M626 seed60 specs 12/20=0.60/median1 max2px/<=1px 13/20/pass2 13/20/275 keys/470.5s: live generalization holds at 0.55-0.60 (combined 23/40=0.575), audit median same, max 3 vs 2px. Failures 2/3/4/8/9/12/16/17 audit 1-3px boundary saturation; task1 frozen detector undecidable at initial. Still below M565 18/20=0.90; H' not fully achieved; 68.5M in 10^7-10^8; 10^10 untested. GOAL v3.48 report v3.75."
+  "m630_seed61_tasks_live_630_live_ok": "M630 live pure learned 2-pass iterative closed loop with frozen five_12345 TTA (seeds1-5, 68.5M) on independent GIMP seed61 task specs fresh XCF 20 tasks 630-LIVE-OK (0 train/0 collect; 449.5s=7.49min; remaining [], QGIS canonical ok): <=1key 11/20=0.55 (tasks 5,6,7,10,11,13,14,15,18,19,20; 11/19=0.579 excluding task1 detector_undecidable_initial), <=0.5key 10/20=0.50, audit median 1.0/max 3.0px, <=1px 13/20, pass2 9/20, total keys 280, seconds 449.5. Compare M626 seed60 specs 12/20=0.60/median1 max2px/<=1px 13/20/pass2 13/20/275 keys/470.5s: live generalization holds at 0.55-0.60 (combined 23/40=0.575), audit median same, max 3 vs 2px. Failures 2/3/4/8/9/12/16/17 audit 1-3px boundary saturation; task1 frozen detector undecidable at initial. Still below M565 18/20=0.90; H' not fully achieved; 68.5M in 10^7-10^8; 10^10 untested. GOAL v3.48 report v3.75.",
+  "m631_m630_consolidated_631_ok": "M631 M630 wrap-up + route decision 631-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.25 added (M630 five_12345 two-pass live on independent seed61 task specs <=1key 11/20=0.55 tasks 5/6/7/10/11/13/14/15/18/19/20, 11/19=0.579 excl task1 detector undecidable, <=0.5key 10/20, audit median 1.0/max 3.0px <=1px 13/20, pass2 9/20, 280 keys 449.5s vs M626 seed60 specs 12/20/median1 max2px/13/20/13/20/275 keys/470.5s; combined 23/40=0.575; failures 2/3/4/8/9/12/16/17 1-3px boundary saturation; still below M565 18/20=0.90; 68.5M<1e8; 10^10 untested). M486 section 8 updated: today train cap 3/3 reached; next M632 collect GIMP seed62 eval-only holdout 20 tasks, then M633 frozen eval + M634 seed62 live. GOAL v3.49 report v3.76."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -7901,6 +7908,13 @@
     "comparison": "M626 seed60 task specs 12/20=0.60 half 11/20 audit median 1/max 2px <=1px 13/20 pass2 13/20 275 keys 470.5s; M630 seed61 specs 11/20=0.55 (11/19=0.579 excluding detector-undecidable task1) half 10/20 audit median 1/max 3px <=1px 13/20 pass2 9/20 280 keys 449.5s; two sets combined 23/40=0.575; M565 handcrafted 18/20=0.90",
     "conclusion": "Live generalization across independent seed61 task specs holds at ~0.55-0.60 (two sets combined 23/40=0.575); same residual saturation at 1-3 key boundary; task1 initial M550 detector undecidable; still far below M565 18/20; H' not fully achieved; 68.5M in 10^7-10^8; 10^10 untested; GIMP no training/tuning",
     "evidence": "m630_gimp_seed61_tasks_two_pass_live.json, M630_RESULTS.md"
+   },
+   "m631_consolidation_m630_route": {
+    "date": "2026-12-26",
+    "status": "consolidated_live_generalization_0.55_combined_23of40",
+    "report_section": "6.3.25",
+    "m630_live": "seed61 task specs 11/20=0.55 (11/19=0.579 excl detector-undecidable task1), half 10/20, audit median 1 max 3px, <=1px 13/20, pass2 9/20, 280 keys 449.5s; combined 23/40=0.575; still below M565 18/20",
+    "next": "M632 collect GIMP seed62 eval-only holdout 20 tasks (eval-only, no training)"
    }
   }
  },
