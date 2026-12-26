@@ -1178,3 +1178,4 @@ M623 采集摘要（`m623_gimp_seed61_eval_collection.json`）：20/20 任务 va
 | 2026-12-26 | v3.93 | M649 M648 收口 + 扩增数据集核对计划：§6.3.31（seed63 三 app 扩增：Scribus 20/20、Inkscape 20/20、Blender 19/20 partial task11 magenta_not_detected = 59 有效任务约 +100–120 样本；GIMP 留出未动；M486 §8 下一步 M650 扩增数据集构建核对；只读 0 训练/0 采集） |
 | 2026-12-26 | v3.94 | M650 扩增训练域数据集构建核对 650-ok（旧 387 + seed63 新 134 = 521 样本 +34.6%；Scribus 47/Inkscape 49/Blender 38；剔除 Blender task11；0 gimp/0 缺失/0 重复；位移分布 325/111/85；0 训练/0 采集 1.44s） |
 | 2026-12-26 | v3.95 | M651 扩增数据 seed7 加权损失训练准备 651-prep-ok（M651/M652 预注册 + m652_weighted_loss_seed7_expanded_train.py 就绪（521 样本）；py_compile OK、闸门 blocked_by_budget 3/3、nightly_audit --fast PASS；0 训练/0 采集） |
+| 2026-12-27 | v3.96 | M643 |y| 加权损失 seed6 训练+GIMP 三套评估 643-ok（负结果：seed6 TTA 1.124/1.164/1.441 px、≤1 键 0.05、clamp MAE 3.3–3.85；five_12346 0.350/0.357/0.526 vs 基线 0.280/0.263/0.374 变差，six_123456 0.344/0.338/0.515；无一致收益 → 负结果停止；1 训练 16.1min 0 采集；跨日预算 1/3） |

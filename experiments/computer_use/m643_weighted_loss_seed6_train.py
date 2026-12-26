@@ -57,13 +57,23 @@ def check_budget_gate():
     busy = None
     try:
         import psutil
-        me = os.getpid()
-        for p in psutil.process_iter(["pid", "cmdline"]):
-            if p.info["pid"] == me:
+        ignore = set()
+        try:
+            proc = psutil.Process(os.getpid())
+            while proc is not None:
+                ignore.add(proc.pid)
+                proc = proc.parent()
+        except Exception:
+            pass
+        for p in psutil.process_iter(['pid', 'name', 'cmdline']):
+            if p.info['pid'] in ignore:
                 continue
-            cl = p.info.get("cmdline") or []
-            if any("m643_weighted_loss_seed6_train" in str(x) for x in cl):
-                busy = p.info["pid"]
+            nm = (p.info.get('name') or '').lower()
+            if 'python' not in nm:
+                continue
+            cl = p.info.get('cmdline') or []
+            if any('m643_weighted_loss_seed6_train' in str(x) for x in cl):
+                busy = p.info['pid']
                 break
     except Exception:
         pass
