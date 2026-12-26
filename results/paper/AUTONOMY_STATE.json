@@ -1,19 +1,19 @@
 {
- "version": 875,
- "updated": "2026-12-26T10:40:50",
- "last_run": "2026-12-26T10:40:50",
+ "version": 876,
+ "updated": "2026-12-26T11:09:24",
+ "last_run": "2026-12-26T11:09:24",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M637-m636-wrapup-and-next-route",
-  "what": "Read-only docs update: append M636 block to M5_REAL_GUI_REPORT section 6.3.27 (M636 translation-TTA study table: five_12345 shift0/5/9/13 on seed60/61/62; shift5 continuous/clamp consistent gains px 0.250/0.257/0.332 vs 0.280/0.263/0.374, clamp MAE 0.65/0.45/0.65 vs 0.70/0.50/0.80, hit1 0.85/0.90/0.80; le1 inconsistent 0.50/0.40/0.35 vs 0.50/0.50/0.30; shift13 px 0.235/0.266/0.325 le1 0.55/0.40/0.40 clamp MAE 0.85/0.50/0.50; six similar mixed; prereg live threshold NOT met -> record mixed result and stop direction; 0 train/0 collect 32.6s; 68.5M 10^7-10^8; 10^10 untested; GIMP no tuning); update M486_CLAIM_GAP_ANALYSIS.md section 8 (M636 mixed boundary stop; today non-workday train cap 3/3 reached; next M638 pre-register offline aggregation-method study: five_12345/6 member TTA predictions mean vs median vs trimmed mean across seed60/61/62 offline sets to test whether robust aggregation reduces seed/boundary outlier effects; 0 train/0 collect ~2min; if consistent improvement across three sets -> live test, else stop; next-day training slot consider seed6/7 up to 95.9M <1e8 or record boundary/await pretrained backbone/new task family); append changelog v3.82; GOAL v3.55; write results/computer_use/M637_RESULTS.md; 637-ok = docs updated and check_status_numbers passes; 0 train/0 collect",
-  "moves": "H' wrap-up: consolidate M636 mixed translation-TTA boundary and decide aggregation-method study route (read-only docs)",
-  "expected_delta": "report section 6.3.27 + M486 section 8 update + changelog v3.82 + GOAL v3.55 + M637_RESULTS.md; check_status_numbers passes; verdict 637-ok; 0 train/0 collect",
-  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no GIMP tuning/selection; no Florence",
-  "why": "M636 translation TTA improved continuous error but not threshold consistently; record honestly and explore robust ensemble aggregation as a 0-train route while training cap is exhausted",
-  "cost": "<=10min read-only; today 2026-12-26 train 3/3 runs/34.46min non-workday cap reached, collect 2 cap null"
+  "id": "M638-ensemble-aggregation-method-offline-study",
+  "what": "Write M638_PREREG.md + experiments/computer_use/m638_aggregation_study.py: load six checkpoints (seed0..5); on three GIMP offline sets (seed60/61/62, 20 tasks each, same data construction as M624/M633/M636: pre_png+target_template frozen M550 generic_center d_true, px_per_key from M565 for seed60 and collection pre->final shift/total_dose for seed61/62); per-member flip-TTA prediction (shift0 only); aggregation methods mean (baseline), median, trimmed_mean (drop high/low then average remaining 3 for 5 members / 4 for 6 members); ensembles five_12345 (primary), six_012345, five_01234, triple_012; report per ensemble x aggregation x set visual px MAE/max, key-equiv, <=1key rate, clamp +/-15 exact/hit1/MAE and deltas vs mean; verdict 638-ok = three sets evaluated + JSON/MD + check_status_numbers; 0 train/0 collect; <=10min; no GIMP tuning/model selection (if median or trimmed consistently improves visual AND <=1key across all three sets -> M639 live test; else record and stop)",
+  "moves": "H' learned-policy inference study: robust ensemble aggregation (median/trimmed mean vs mean) of flip-TTA member predictions on three offline holdout sets (0 train/0 collect)",
+  "expected_delta": "m638 JSON + M638_RESULTS.md: aggregation method comparison per set (seed60/61/62) for five_12345 primary and others; verdict 638-ok; GOAL v3.56; changelog v3.83; 0 train/0 collect ~2min",
+  "stop_rule": "<=10min offline GPU/CPU; 0 training, 0 collection, no app launches; do not modify existing result JSONs or datasets; no GIMP tuning/model selection; save JSON; GIMP eval-only",
+  "why": "M634 failures are all 1-2 key boundary residuals; robust aggregation (median/trimmed) may reduce outlier seed/border member influence on five_12345 without any training",
+  "cost": "~2min offline (0 train/0 collect); today 2026-12-26 train 3/3 runs/34.46min non-workday cap reached, collect 2 cap null"
  },
  "attempts": [
   {
@@ -4385,6 +4385,11 @@
    "date": "2026-12-26",
    "action": "M636 offline inference-time translation-equivariant TTA study on 6 checkpoints x seed60/61/62 sets",
    "result": "636-ok: shift5 consistently improves five_12345 continuous/clamp (px 0.280->0.250/0.263->0.257/0.374->0.332; clamp MAE 0.70->0.65/0.50->0.45/0.80->0.65) but le1 inconsistent 0.50/0.40/0.35; prereg live threshold not met -> mixed result stop; 0 train/0 collect 32.6s"
+  },
+  {
+   "date": "2026-12-26",
+   "action": "M637 M636 wrap-up + route decision (read-only docs)",
+   "result": "637-ok: report 6.3.27 + M486 section 8 + GOAL v3.55 + changelog v3.82; next M638 aggregation-method study; 0 train/0 collect"
   }
  ],
  "blockers": [
@@ -5303,7 +5308,8 @@
   "m633_gimp_seed62_frozen_eval_633_ok": "M633 frozen offline eval of pre-registered configs on third independent GIMP seed62 eval-only holdout (M632 collection; 20 tasks; 0 train/0 collect; 1.9s GPU): five_12345 TTA best continuous 0.374px max 0.931/1.699 keys/<=1key 6/20=0.30/clamp hit1 0.75/MAE 0.80; six pre-reg main 0.482px/2.194/0.30/0.60/1.05; five_01234 0.511px/2.331/0.25/0.60/1.10; triple 0.637px/2.924/0.10/0.60/1.35; quad1234 0.410px/0.25/0.80; quad2345 0.370px/0.25/0.75; seed5 0.543px/0.10/0.90. Three independent holdouts (seed60/61/62): five_12345 px 0.280/0.263/0.374, le1 0.50/0.50/0.30 mean 0.433, clamp MAE 0.70/0.50/0.80; six le1 0.30/0.35/0.30 mean 0.317; five_01234 mean 0.283; triple mean 0.20. Parallel report no selection/tuning; still far below M565 18/20=0.90; 82.2M<1e8; 10^10 untested. GOAL v3.51 report v3.78; next M634 live two-pass five_12345 on seed62 task specs.",
   "m634_seed62_tasks_live_634_live_ok": "M634 live pure learned 2-pass iterative closed loop with frozen five_12345 TTA (seeds1-5, 68.5M) on third independent GIMP seed62 task specs fresh XCF 20 tasks 634-LIVE-OK (0 train/0 collect; 470.0s=7.83min; remaining [], QGIS canonical ok): <=1key 14/20=0.70 (tasks 2/4/5/7/8/9/10/11/12/16/17/18/19/20; highest of three sets), <=0.5key 9/20=0.45, audit median 1.0/max 2.0px, <=1px 12/20, pass2 8/20, total keys 307, seconds 470.0. Three independent live sets: seed60 12/20 0.60, seed61 11/20 0.55, seed62 14/20 0.70 -> combined 37/60=0.617 (37/59=0.627 excl detector-undecidable), half-key combined 30/60=0.50; failures 1/3/6/13/14/15 all 2px (1-2 key boundary saturation); still below M565 18/20=0.90 by 4/20; H' not fully achieved; 68.5M in 10^7-10^8; 10^10 untested. GOAL v3.52 report v3.79.",
   "m635_m634_consolidated_635_ok": "M635 M634 wrap-up + route decision 635-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.26 added (M634 five_12345 two-pass live on third independent seed62 task specs <=1key 14/20=0.70 tasks 2/4/5/7/8/9/10/11/12/16/17/18/19/20, <=0.5key 9/20=0.45, audit median 1.0/max 2.0px <=1px 12/20, pass2 8/20, 307 keys 470.0s; three independent live sets seed60 12/20 0.60, seed61 11/20 0.55, seed62 14/20 0.70 -> combined 37/60=0.617 (37/59=0.627 excl undecidable), half 30/60=0.50; failures 1/3/6/13/14/15 2px 1-2 key boundary; still below M565 18/20=0.90; 68.5M<1e8; 10^10 untested). M486 section 8 updated: next M636 offline inference-time translation-equivariant TTA study on 6 checkpoints x seed60/61/62 sets (0 train/0 collect ~3min). GOAL v3.53 report v3.80.",
-  "m636_translation_tta_study_636_ok": "M636 offline inference-time translation-equivariant TTA study 636-OK (0 train/0 collect; 32.6s GPU): 6 checkpoints x three GIMP offline sets (seed60/61/62, 20 tasks each); synchronous image-shift TTA with label-invariant shift sets shift0/5/9/13. five_12345: shift5 consistently improves continuous/clamp metrics across all sets (px 0.2801->0.2495, 0.2631->0.2567, 0.3742->0.3315; clamp MAE 0.70->0.65, 0.50->0.45, 0.80->0.65; hit1 0.80->0.85, 0.85->0.90, 0.75->0.80) but <=1key inconsistent (0.50->0.50, 0.50->0.40, 0.30->0.35); shift13 px 0.2345/0.2663/0.3253, le1 0.55/0.40/0.40, clamp MAE 0.85/0.50/0.50. six also continuous improved with shift5 but le1 mixed; prereg live-test criterion (consistent visual AND <=1key improvement) NOT met -> record mixed result, stop direction. 68.5M<1e8; 10^10 untested; GIMP no tuning. GOAL v3.54 report v3.81."
+  "m636_translation_tta_study_636_ok": "M636 offline inference-time translation-equivariant TTA study 636-OK (0 train/0 collect; 32.6s GPU): 6 checkpoints x three GIMP offline sets (seed60/61/62, 20 tasks each); synchronous image-shift TTA with label-invariant shift sets shift0/5/9/13. five_12345: shift5 consistently improves continuous/clamp metrics across all sets (px 0.2801->0.2495, 0.2631->0.2567, 0.3742->0.3315; clamp MAE 0.70->0.65, 0.50->0.45, 0.80->0.65; hit1 0.80->0.85, 0.85->0.90, 0.75->0.80) but <=1key inconsistent (0.50->0.50, 0.50->0.40, 0.30->0.35); shift13 px 0.2345/0.2663/0.3253, le1 0.55/0.40/0.40, clamp MAE 0.85/0.50/0.50. six also continuous improved with shift5 but le1 mixed; prereg live-test criterion (consistent visual AND <=1key improvement) NOT met -> record mixed result, stop direction. 68.5M<1e8; 10^10 untested; GIMP no tuning. GOAL v3.54 report v3.81.",
+  "m637_m636_consolidated_637_ok": "M637 M636 wrap-up + route decision 637-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.27 added (M636 translation-TTA study: five_12345 shift5 px 0.250/0.257/0.332 vs shift0 0.280/0.263/0.374, clamp MAE 0.65/0.45/0.65 vs 0.70/0.50/0.80, hit1 0.85/0.90/0.80 vs 0.80/0.85/0.75; le1 inconsistent 0.50/0.40/0.35 vs 0.50/0.50/0.30; shift13 px 0.235/0.266/0.325 le1 0.55/0.40/0.40 clamp MAE 0.85/0.50/0.50; six similar; prereg live threshold NOT met -> mixed result stop direction). M486 section 8 updated: next M638 offline aggregation-method study (mean vs median vs trimmed mean for five_12345/6/01234/triple on three offline sets, 0 train/0 collect ~2min). GOAL v3.55 report v3.82."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -8268,6 +8274,13 @@
     },
     "conclusion": "Synchronous small integer shift TTA (shift5) consistently improves five_12345 continuous error and clamp metrics across all three offline sets (px 0.280->0.250, 0.263->0.257, 0.374->0.332; clamp MAE 0.70->0.65, 0.50->0.45, 0.80->0.65; hit1 +0.05 all sets) but <=1key rate inconsistent (seed60 0.50->0.50, seed61 0.50->0.40, seed62 0.30->0.35); prereg required consistent visual AND <=1key improvement for live test -> threshold not met, record mixed result and stop direction (no further shift-set tuning); 0 train/0 collect; 68.5M in 10^7-10^8; 10^10 untested; GIMP no tuning",
     "evidence": "m636_translation_tta_study.json, M636_RESULTS.md"
+   },
+   "m637_consolidation_m636_route": {
+    "date": "2026-12-26",
+    "status": "consolidated_translation_tta_mixed_result_stopped_next_aggregation",
+    "report_section": "6.3.27",
+    "m636_translation_tta": "shift5 consistent continuous/clamp gain five_12345 px 0.280/0.263/0.374->0.250/0.257/0.332 clamp MAE 0.70/0.50/0.80->0.65/0.45/0.65 but le1 inconsistent 0.50/0.40/0.35 -> prereg live threshold not met, mixed result stop",
+    "next": "M638 offline aggregation-method study mean vs median vs trimmed mean on 6 checkpoints x seed60/61/62 (0 train/0 collect)"
    }
   }
  },
