@@ -1,20 +1,19 @@
 {
- "version": 870,
- "updated": "2026-12-26T08:09:16",
- "last_run": "2026-12-26T08:09:16",
+ "version": 871,
+ "updated": "2026-12-26T08:57:44",
+ "last_run": "2026-12-26T08:57:44",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M632-gimp-seed62-fresh-eval-holdout-collection",
-  "what": "Write M632 prereg + generate experiments/computer_use/m632_gimp_seed62_eval_collect.py from m623_gimp_seed61_eval_collect.py (SEED=62, N_TASKS=20, new OUT m632_gimp_seed62_eval_collection.json, data dir gimp_v1_seed62_eval, scratch m632_xcf/m632_read_*.py; same M551/M623 Task A eval-only protocol: fresh XCF gen, setup_gimp, pre/target_template/stepXX_post/noop_01/undo, frozen M550 detector calibration tol 0.004; NEVER used for training/tuning; do not modify seed60/seed61 data or existing results); live collect GIMP seed62 20 tasks eval-only (~18min, 1 session, 0 train); record valid/20, frames/dups, detector match, noop/undo diff, wrong-appearance FP/FNR, seconds, remaining pids, QGIS canonical; verdict 632-collect-ok = 20/20 valid + JSON/MD + no leftovers + QGIS canonical ok (else partial honestly); output results/computer_use/M632_RESULTS.md; 0 train",
-  "moves": "H' evaluation integrity: collect fresh GIMP seed62 eval-only holdout 20 tasks for independent replication while today's training cap is exhausted (0 train)",
-  "expected_delta": "m632 seed62 eval collection JSON + M632_RESULTS.md: valid 20/20, detector match, seconds, env checks; GOAL v3.50; changelog v3.77; verdict 632-collect-ok; 0 train",
-  "stop_rule": "<=45min live; 0 training; eval-only data only in gimp_v1_seed62_eval; do not modify seed60/seed61 data or existing results; kill only own GIMP pids; restore/verify QGIS canonical; save partial JSON if interrupted; desktop session must be available; GIMP seed62 only for evaluation (never training)",
-  "why": "M630 confirmed live generalization 11/20=0.55 on independent seed61 task specs (combined 23/40); today non-workday training cap 3/3 reached; collect seed62 eval-only holdout for a third independent task set (offline frozen eval + live replication)",
-  "cost": "~18min live collection (1 session, 0 train); today 2026-12-26 train 3/3 runs/34.46min non-workday cap reached, collect 1 cap null",
-  "needs_desktop": true
+  "id": "M633-gimp-seed62-frozen-offline-eval",
+  "what": "Write M633_PREREG.md then run experiments/computer_use/m633_gimp_seed62_eval_frozen_configs.py (prepared): load six checkpoints seed0..5 (6x13.7M=82.2M <1e8); on M632 GIMP seed62 20-task eval-only holdout: pre_png+target_template_png -> frozen M550 generic_center d_true; px_per_key estimated from collection pre->final center shift/total dose; TTA=0.5*(f(x)-f(flip(x))); evaluate pre-registered configs triple_012, five_01234, five_12345, six_012345, quad_1234, quad_2345, seed5 TTA: visual px MAE/max, key-equiv, <=1key rate, key MAE unclamped, clamp +/-15 exact/hit1/MAE; compare seed61 (five_12345 0.263px/le1 0.50/MAE 0.50; six 0.365px/0.35/0.70; triple 0.614px/0.10/1.45) and seed60; parallel report no selection on eval set; verdict 633-ok = n>=15 evaluated + JSON/MD + check_status_numbers; 0 train 0 collect; <=10min",
+  "moves": "H' evaluation integrity: frozen offline evaluation of pre-registered learned configs on third independent GIMP seed62 eval-only holdout (0 train, 0 collect)",
+  "expected_delta": "m633 JSON + M633_RESULTS.md: seed62 metrics per config (triple/five/six/quads) vs seed61/seed60; verdict 633-ok; GOAL v3.51; changelog v3.78; 0 train 0 collect ~2min",
+  "stop_rule": "<=10min offline GPU/CPU; 0 training, 0 collection, no app launches; do not modify M632 collection or seed60/61 data; no GIMP tuning/model selection; save JSON; GIMP seed62 eval-only",
+  "why": "M632 collected third independent GIMP eval-only holdout; frozen eval tests generalization of five_12345 vs six main and triple across three independent task sets without selection bias",
+  "cost": "~2min offline (0 train/0 collect); today 2026-12-26 train 3/3 runs/34.46min non-workday cap reached, collect 2 cap null"
  },
  "attempts": [
   {
@@ -4361,6 +4360,11 @@
    "date": "2026-12-26",
    "action": "M631 M630 wrap-up + route decision (read-only docs)",
    "result": "631-ok: report 6.3.25 + M486 section 8 + GOAL v3.49 + changelog v3.76; next M632 seed62 eval-only collection; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-26",
+   "action": "M632 collect GIMP seed62 eval-only holdout 20 tasks (parameterized from m623; 0 train)",
+   "result": "632-collect-ok: 20/20 valid, 109 pngs/89 unique, 0 accidental dup, M550 detector 20/20 match, remaining [], QGIS ok, 1096.4s; 1 collect 0 train"
   }
  ],
  "blockers": [
@@ -4403,7 +4407,7 @@
   "train_minutes_cap": 600,
   "nonworkday_train_runs_cap": 3,
   "cap_basis": "2026-12-26 is Saturday (non-workday): <=3 training runs/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
-  "collect_sessions_today": 1,
+  "collect_sessions_today": 2,
   "collect_cap": null,
   "collect_cap_note": "unlimited per user approval 2026-12-20 (docs/AUTONOMY.md v1.8)"
  },
@@ -5274,7 +5278,8 @@
   "m628_three_pass_live_628_live_ok": "M628 live pure learned 3-pass iterative closed loop with frozen five_12345 flip TTA (seeds1-5, 68.5M) on GIMP holdout 20 tasks 628-LIVE-OK (0 train/0 collect; 474.7s=7.91min; remaining [], QGIS canonical ok): <=1key 12/20=0.60 (same as M626 two-pass, no new success), <=0.5key 11/20=0.55, audit median 1.0/max 2.0px, <=1px 12/20 (M626 13/20), pass2 13/20, pass3 8/20, passes_total 39, total keys 276 (M626 275), seconds 474.7 (M626 470.5). Pass3 only on 8 remaining failures (4/7/8/9/13/15/16/19): 6 predicted 0 keys, task13 -1->0, task16 +1 key made audit 1->2px worse; no task converted. Residual predictions saturate ~0 at 1-2 key boundary; two-pass optimal stopping for frozen policy. Still below M565 18/20=0.90; H' not fully achieved; 68.5M in 10^7-10^8; 10^10 untested. GOAL v3.46 report v3.73.",
   "m629_m628_consolidated_629_ok": "M629 M628 wrap-up + learned route decision 629-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.24 added (M628 five_12345 three-pass live <=1key 12/20=0.60 same as M626 no new success, <=0.5key 11/20, audit median 1.0/max 2.0px, <=1px 12/20, pass2 13/20 pass3 8/20 passes 39, 276 keys 474.7s; pass3 saturates ~0 at 1-2 key boundary, task16 worse; two-pass optimal stopping for frozen policy; still below M565 18/20=0.90; 68.5M<1e8; 10^10 untested). M486 section 8 updated: next M630 live two-pass five_12345 pure learned loop on independent seed61 task specs fresh XCF 20 tasks (0 train/0 collect ~8min). GOAL v3.47 report v3.74.",
   "m630_seed61_tasks_live_630_live_ok": "M630 live pure learned 2-pass iterative closed loop with frozen five_12345 TTA (seeds1-5, 68.5M) on independent GIMP seed61 task specs fresh XCF 20 tasks 630-LIVE-OK (0 train/0 collect; 449.5s=7.49min; remaining [], QGIS canonical ok): <=1key 11/20=0.55 (tasks 5,6,7,10,11,13,14,15,18,19,20; 11/19=0.579 excluding task1 detector_undecidable_initial), <=0.5key 10/20=0.50, audit median 1.0/max 3.0px, <=1px 13/20, pass2 9/20, total keys 280, seconds 449.5. Compare M626 seed60 specs 12/20=0.60/median1 max2px/<=1px 13/20/pass2 13/20/275 keys/470.5s: live generalization holds at 0.55-0.60 (combined 23/40=0.575), audit median same, max 3 vs 2px. Failures 2/3/4/8/9/12/16/17 audit 1-3px boundary saturation; task1 frozen detector undecidable at initial. Still below M565 18/20=0.90; H' not fully achieved; 68.5M in 10^7-10^8; 10^10 untested. GOAL v3.48 report v3.75.",
-  "m631_m630_consolidated_631_ok": "M631 M630 wrap-up + route decision 631-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.25 added (M630 five_12345 two-pass live on independent seed61 task specs <=1key 11/20=0.55 tasks 5/6/7/10/11/13/14/15/18/19/20, 11/19=0.579 excl task1 detector undecidable, <=0.5key 10/20, audit median 1.0/max 3.0px <=1px 13/20, pass2 9/20, 280 keys 449.5s vs M626 seed60 specs 12/20/median1 max2px/13/20/13/20/275 keys/470.5s; combined 23/40=0.575; failures 2/3/4/8/9/12/16/17 1-3px boundary saturation; still below M565 18/20=0.90; 68.5M<1e8; 10^10 untested). M486 section 8 updated: today train cap 3/3 reached; next M632 collect GIMP seed62 eval-only holdout 20 tasks, then M633 frozen eval + M634 seed62 live. GOAL v3.49 report v3.76."
+  "m631_m630_consolidated_631_ok": "M631 M630 wrap-up + route decision 631-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.25 added (M630 five_12345 two-pass live on independent seed61 task specs <=1key 11/20=0.55 tasks 5/6/7/10/11/13/14/15/18/19/20, 11/19=0.579 excl task1 detector undecidable, <=0.5key 10/20, audit median 1.0/max 3.0px <=1px 13/20, pass2 9/20, 280 keys 449.5s vs M626 seed60 specs 12/20/median1 max2px/13/20/13/20/275 keys/470.5s; combined 23/40=0.575; failures 2/3/4/8/9/12/16/17 1-3px boundary saturation; still below M565 18/20=0.90; 68.5M<1e8; 10^10 untested). M486 section 8 updated: today train cap 3/3 reached; next M632 collect GIMP seed62 eval-only holdout 20 tasks, then M633 frozen eval + M634 seed62 live. GOAL v3.49 report v3.76.",
+  "m632_gimp_seed62_eval_collected_632_collect_ok": "M632 GIMP seed62 fresh eval-only holdout collection 632-COLLECT-OK (0 train, 1 collect session 1096.4s=18.27min; remaining_pids [], QGIS canonical ok): 20/20 valid, 29 steps, 109 pngs/89 unique (20 intentional identity dups, 0 accidental dup, 0 bad png), frame_types_ok; frozen M550 detector tol 0.004 20/20 match (center diff median 0.0 max 0.0012); noop 0.0, changed 0.111, undo 0.028; wrong-appearance FP 29/380=0.0763 (diff-target 27/378=0.0714); data gimp_v1_seed62_eval eval-only (seed60/61 unchanged). Next M633 frozen offline eval of pre-registered configs on seed62; script prepared."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -7915,6 +7920,37 @@
     "report_section": "6.3.25",
     "m630_live": "seed61 task specs 11/20=0.55 (11/19=0.579 excl detector-undecidable task1), half 10/20, audit median 1 max 3px, <=1px 13/20, pass2 9/20, 280 keys 449.5s; combined 23/40=0.575; still below M565 18/20",
     "next": "M632 collect GIMP seed62 eval-only holdout 20 tasks (eval-only, no training)"
+   },
+   "gimp_seed62_eval_holdout_collection_m632": {
+    "date": "2026-12-26",
+    "status": "collect_ok_third_independent_eval_only_holdout",
+    "n_tasks": 20,
+    "n_valid": 20,
+    "n_steps": 29,
+    "n_pngs": 109,
+    "n_unique_pngs": 89,
+    "intentional_dups": 20,
+    "accidental_dups": 0,
+    "bad_png": 0,
+    "frame_types_ok": true,
+    "detector_tol0004_rate": 1.0,
+    "abs_center_diff_median": 0.0,
+    "abs_center_diff_max": 0.0012,
+    "noop_diff_median": 0.0,
+    "changed_diff_median": 0.111,
+    "undo_diff_median": 0.028,
+    "wrong_appearance_fp": 29,
+    "wrong_appearance_n": 380,
+    "wrong_appearance_fpr": 0.0763,
+    "wrong_diff_target_fp": 27,
+    "wrong_diff_target_n": 378,
+    "wrong_diff_target_fpr": 0.0714,
+    "remaining_pids": [],
+    "qgis_ok": true,
+    "seconds": 1096.4,
+    "verdict": "collected-ok",
+    "note": "third independent GIMP eval-only holdout (seed62); never used for training/tuning; seed60/61 untouched",
+    "evidence": "m632_gimp_seed62_eval_collection.json, M632_RESULTS.md"
    }
   }
  },
