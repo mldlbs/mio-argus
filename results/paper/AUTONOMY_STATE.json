@@ -1,19 +1,19 @@
 {
- "version": 881,
- "updated": "2026-12-26T13:40:42",
- "last_run": "2026-12-26T13:40:42",
+ "version": 882,
+ "updated": "2026-12-26T14:11:41",
+ "last_run": "2026-12-26T14:11:41",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M643-weighted-loss-seed6-train-and-holdout-eval",
-  "what": "Execute weighted-loss seed6 training + GIMP seed60/61/62 offline eval ONLY IF runtime budget gate allows (local date reset / non-workday runs<3 or weekday minutes<600) and nightly_audit --fast PASS and no concurrent training: run artifacts/audit_env/Scripts/python.exe experiments/computer_use/m643_weighted_loss_seed6_train.py (1 run ~12min, 0 collect; same 387 samples M609/M615 protocol except |y|-weighted MSE w=|y|/mean|y|; seed6; hard assert no gimp); verify checkpoint policy_phase1_pixelshift_flip_m643_seed6_weighted.pt + results/computer_use/m643_weighted_loss_seed6_eval.json with three sets seed60/61/62 x variants (seed6_tta, five_12345_tta repro, five_12346_tta, five_23456_tta, six_012345_tta repro, six_123456_tta); compare five_12345 baseline px 0.280/0.263/0.374, le1 0.50/0.50/0.30, clamp MAE 0.70/0.50/0.80 and M640 9% shrinkage; if gate blocks (still 3/3 today) print blocked_by_budget and do NOT train, record blocked status honestly and keep next action for after reset; verdict 643-ok = train + checkpoint + three-set eval complete + JSON/MD + check_status_numbers; update state budget for new date if rolled over; 1 train 0 collect; wall <=30min",
-  "moves": "H' learned-policy training: |y|-weighted MSE seed6 flip-equivariant pixel-shift policy (from M640 9% shrinkage diagnosis), evaluated on three independent GIMP holdout sets (0 collection)",
-  "expected_delta": "m643 eval JSON + M643_RESULTS.md: seed6/five_12346/five_23456/six_123456 vs five_12345 baseline across seed60/61/62 (visual px, key-equiv, <=1key, clamp MAE); checkpoint; verdict 643-ok; GOAL v3.61; changelog v3.88; 1 train ~12min 0 collect",
-  "stop_rule": "wall <=30min, 1 GPU training run (~12min; single run <=90min; non-workday <=3 runs/day or weekday <=600min/day; runtime gate enforced), 0 collection, no app launches; gate nightly_audit --fast crop_fit+label_health PASS + prereg + no concurrent training; GIMP holdout evaluation-only no tuning; same protocol no hyperparameter search; hard assert no gimp in training samples; params 6x13.7M=82.2M <1e8; save JSON if interrupted; if budget gate blocks, do not train and record honestly",
-  "why": "M640 found five_12345 systematically shrinks predicted displacement magnitude by 9% and large displacements are harder; weighted MSE should upweight large |y| samples and reduce shrinkage bias, testable on three independent holdout sets",
-  "cost": "~12min GPU (1 run), 0 collect; today 2026-12-26 train 3/3 runs/34.46min non-workday cap reached, collect 2 cap null; run only after date reset/available budget"
+  "id": "M645-m644-wrapup-and-next-route",
+  "what": "Read-only docs update: append M644 block to M5_REAL_GUI_REPORT section 6.3.30 (M644 training-domain amp ratio 1.0228/median 1.0197 slope 1.0294 g_ls 0.977 vs GIMP 0.910; per app; six 0.964 seed5 0.918; train-only gain 0.977 applied GIMP seed60 px 0.280->0.306 le1 0.50->0.40 clamp MAE 0.70->0.80, seed61 0.263->0.279 le1 0.50->0.55 clamp MAE 0.50->0.45, seed62 0.374->0.415 le1 0.30->0.30 clamp MAE 0.80->0.85 inconsistent worse -> stop zero-train gain calibration; GIMP 9% shrinkage is cross-domain domain shift; 0 train/0 collect 68.3s; M643 weighted-loss training gate blocked_by_budget 3/3 today pending budget reset; 68.5M 10^7-10^8; 10^10 untested; GIMP no tuning); update M486_CLAIM_GAP_ANALYSIS.md section 8 (M644 negative stop; M643 weighted-loss seed6 training remains queued for after local date reset/budget available, script+prereg ready; when budget allows run M643; if weighted loss also fails -> record boundary await pretrained backbone/new task family); append changelog v3.89; GOAL v3.62; write results/computer_use/M645_RESULTS.md; 645-ok = docs updated and check_status_numbers passes; 0 train/0 collect",
+  "moves": "H' wrap-up: consolidate M644 domain-shift diagnosis negative gain calibration and confirm queued M643 weighted-loss training route (read-only docs)",
+  "expected_delta": "report section 6.3.30 + M486 section 8 update + changelog v3.89 + GOAL v3.62 + M645_RESULTS.md; check_status_numbers passes; verdict 645-ok; 0 train/0 collect",
+  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no GIMP tuning/selection; no Florence",
+  "why": "M644 negative result shows GIMP shrinkage is domain shift and train-only gain correction fails; record honestly and keep M643 weighted-loss training as next gated action after budget reset",
+  "cost": "<=10min read-only; today 2026-12-26 train 3/3 runs/34.46min non-workday cap reached (reset next local day), collect 2 cap null"
  },
  "attempts": [
   {
@@ -4415,6 +4415,11 @@
    "date": "2026-12-26",
    "action": "M642 prep: weighted-loss seed6 prereg + training/eval script + static compile/gate/audit checks (no training)",
    "result": "642-prep-ok: scripts written, py_compile OK, --check-gate blocked_by_budget 3/3 (no training), nightly_audit --fast PASS; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-26",
+   "action": "M643 gate check (blocked_by_budget 3/3, no training) + M644 blocking-instrument training-domain shrinkage diagnostic + train-only gain test",
+   "result": "644-ok negative: training-domain amp 1.023 slope 1.029 g_ls 0.977 (no shrinkage); GIMP 0.910 is domain shift; train gain applied GIMP px 0.280->0.306/0.263->0.279/0.374->0.415 inconsistent worse -> stop; 0 train/0 collect 68.3s"
   }
  ],
  "blockers": [
@@ -5347,7 +5352,8 @@
   "m639_m638_consolidated_639_ok": "M639 M638 wrap-up + route decision 639-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.28 added (M638 aggregation study: five_12345 mean px 0.280/0.263/0.374 vs median 0.486/0.404/0.541 trimmed 0.440/0.350/0.521; le1 0.50/0.50/0.30 vs 0.30/0.30/0.05 & 0.35/0.35/0.10; clamp MAE 0.70/0.50/0.80 vs 0.95/0.85/0.90 & 0.85/0.60/0.90; six/five_01234/triple same; prereg live criterion not met -> negative result stop aggregation direction). M486 section 8 updated: inference-time routes (translation TTA, aggregation) both closed; next M640 blocking-instrument offline residual-bias diagnostic (0 train/0 collect ~1min). GOAL v3.57 report v3.84.",
   "m640_residual_bias_diagnostic_640_ok": "M640 blocking-instrument offline residual-bias diagnostic 640-OK (0 train/0 collect; 6.5s GPU; 6 ckpts x seed60/61/62, n=60): five_12345 systematic magnitude shrinkage ~9%: amp ratio mean 0.910/median 0.911 (seed60 0.905, seed61 0.899, seed62 0.922), signed ratio mean 0.910, corr 0.998, slope 0.964; signed error mean ~0 (magnitude shrinkage not directional); boundary |err_keys|<=3 (n=54) amp ratio 0.938/0.920; strata by |true_keys|: 6-12 keys (n=27) 0.225px/1.078 keys/le1 0.519; >12 keys (n=33) 0.372px/1.712 keys/le1 0.364 amp ratio 0.910; no <=5 key tasks; six_012345 amp ratio 0.875/slope 0.926/le1 0.317; single seed5 0.838/0.887/0.25. Explains live Pass2 saturating near zero at 1-2 key boundary (9% shrink on 6-12 keys = 0.5-1.1 key bias). Candidate next-training objective only (weighted/Huber loss, larger-displacement samples, debiasing); not tuned on GIMP. 68.5M<1e8; 10^10 untested. GOAL v3.58 report v3.85.",
   "m641_m640_consolidated_641_ok": "M641 M640 wrap-up + route decision 641-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.29 added (M640 residual-bias diagnostic: five_12345 overall 0.306px/1.427 keys/le1 0.433, amp ratio mean 0.910/median 0.911 sets 0.905/0.899/0.922 slope 0.964, signed error ~0; boundary |err|<=3 n=54 amp 0.938; 6-12 keys n=27 0.225px/1.078/le1 0.519; >12 keys n=33 0.372px/1.712/le1 0.364 amp 0.910; six 0.875/seed5 0.838; explains live Pass2 near-zero saturation; candidate training objectives only). M486 section 8 updated: today train cap 3/3; next M642 next-day training preparation (weighted-loss seed6 prereg + script, static compile + audit gate only, NO training); M643 train after budget reset. GOAL v3.59 report v3.86.",
-  "m642_weighted_loss_seed6_prep_642_prep_ok": "M642 next-day weighted-loss seed6 preparation 642-PREP-OK (0 train/0 collect; static only): wrote M642_PREREG.md + M643_PREREG.md and experiments/computer_use/m643_weighted_loss_seed6_train.py (same 387-sample M609/M615 protocol, sole change loss = |y|-weighted MSE w=|y|/mean(|y|); hard assert no gimp; runtime budget gate checks date + AUTONOMY_STATE runs/minutes + concurrency; --check-gate prints blocked_by_budget date=2026-12-26 nonworkday train_runs_today=3/3 and exits 0 without training; py_compile OK; nightly_audit --fast crop_fit/label_health PASS). Next M643 when local date resets/budget available: train seed6 ~12min -> checkpoint policy_phase1_pixelshift_flip_m643_seed6_weighted.pt + GIMP seed60/61/62 offline eval (seed6/five_12345/five_12346/five_23456/six_012345/six_123456 TTA parallel); GOAL v3.60 report v3.87."
+  "m642_weighted_loss_seed6_prep_642_prep_ok": "M642 next-day weighted-loss seed6 preparation 642-PREP-OK (0 train/0 collect; static only): wrote M642_PREREG.md + M643_PREREG.md and experiments/computer_use/m643_weighted_loss_seed6_train.py (same 387-sample M609/M615 protocol, sole change loss = |y|-weighted MSE w=|y|/mean(|y|); hard assert no gimp; runtime budget gate checks date + AUTONOMY_STATE runs/minutes + concurrency; --check-gate prints blocked_by_budget date=2026-12-26 nonworkday train_runs_today=3/3 and exits 0 without training; py_compile OK; nightly_audit --fast crop_fit/label_health PASS). Next M643 when local date resets/budget available: train seed6 ~12min -> checkpoint policy_phase1_pixelshift_flip_m643_seed6_weighted.pt + GIMP seed60/61/62 offline eval (seed6/five_12345/five_12346/five_23456/six_012345/six_123456 TTA parallel); GOAL v3.60 report v3.87.",
+  "m644_training_shrinkage_diagnostic_644_ok": "M644 blocking-instrument training-domain shrinkage diagnostic + train-only gain test 644-OK negative (0 train/0 collect; 68.3s GPU; M643 training gate blocked_by_budget date=2026-12-26 nonworkday 3/3): training-domain (387 non-GIMP samples) five_12345 amp ratio 1.0228/median 1.0197 slope 1.0294 g_ls 0.9770 (per app blender 0.997/inkscape 1.038/scribus 1.029; six 0.964/median 0.9997, seed5 0.918); GIMP 0.910 shrinkage is domain shift not label scaling; train-only gain g_ls 0.977/g_amp 0.9782 applied to GIMP: seed60 px 0.280->0.306/0.304 le1 0.50->0.40 clamp MAE 0.70->0.80; seed61 0.263->0.279/0.278 le1 0.50->0.55 clamp MAE 0.50->0.45; seed62 0.374->0.415/0.412 le1 0.30->0.30 clamp MAE 0.80->0.85 -> inconsistent, worse seed60/62 -> stop zero-train gain calibration. Next M645 wrap-up docs; M643 weighted-loss seed6 training waits for budget reset. 68.5M<1e8; 10^10 untested. GOAL v3.61 report v3.88."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -8544,6 +8550,94 @@
     },
     "loss": "abs_y_weighted_mse w=|y|/mean(|y|) global normalized",
     "next": "M643 after local date reset / budget available: train seed6 ~12min + GIMP seed60/61/62 offline eval"
+   },
+   "training_domain_shrinkage_m644": {
+    "date": "2026-12-26",
+    "status": "diagnostic_ok_negative_train_gain_calibration_stop",
+    "instrument_class": "blocking-instrument",
+    "elapsed_seconds": 68.3,
+    "train_domain_five_12345": {
+     "n": 387,
+     "n_abs_true_gt_001": 158,
+     "amp_ratio_mean": 1.0228,
+     "amp_ratio_median": 1.0197,
+     "slope": 1.0294,
+     "corr": 0.9997,
+     "g_ls": 0.977,
+     "g_amp": 0.9782,
+     "per_app_amp": {
+      "blender_v1": 0.9971,
+      "inkscape_v7": 1.0384,
+      "scribus_v1": 1.0293
+     }
+    },
+    "train_domain_six": {
+     "amp_ratio_mean": 0.964,
+     "amp_ratio_median": 0.9997,
+     "slope": 0.9681,
+     "g_ls": 1.0328
+    },
+    "train_domain_seed5": {
+     "amp_ratio_mean": 0.9182,
+     "amp_ratio_median": 0.9261,
+     "slope": 0.9542,
+     "g_ls": 1.0522
+    },
+    "gimp_eval_baseline_vs_gain_ls_gain_amp": {
+     "seed60": {
+      "px": [
+       0.2801,
+       0.3056,
+       0.304
+      ],
+      "le1": [
+       0.5,
+       0.4,
+       0.4
+      ],
+      "clamp_mae": [
+       0.7,
+       0.8,
+       0.8
+      ]
+     },
+     "seed61": {
+      "px": [
+       0.2631,
+       0.279,
+       0.2782
+      ],
+      "le1": [
+       0.5,
+       0.55,
+       0.55
+      ],
+      "clamp_mae": [
+       0.5,
+       0.45,
+       0.45
+      ]
+     },
+     "seed62": {
+      "px": [
+       0.3742,
+       0.4151,
+       0.4121
+      ],
+      "le1": [
+       0.3,
+       0.3,
+       0.3
+      ],
+      "clamp_mae": [
+       0.8,
+       0.85,
+       0.85
+      ]
+     }
+    },
+    "conclusion": "Training-domain five_12345 shows no shrinkage (amp ratio 1.0228/median 1.0197, slope 1.0294, g_ls 0.977), so GIMP 9% shrinkage (0.910) is cross-domain generalization/distribution shift, not label/global scaling; train-only scalar gain 0.977 (<1, wrong direction) applied to GIMP worsens seed60/62 notably and seed61 slightly improves, inconsistent -> stop zero-train gain calibration. M643 weighted-loss seed6 training still pending (gate blocked_by_budget 3/3 today; prereg+script ready). 0 train/0 collect; 68.5M in 10^7-10^8; 10^10 untested; GIMP no training/tuning",
+    "evidence": "m644_training_shrinkage_diagnostic.json, M644_RESULTS.md"
    }
   }
  },
