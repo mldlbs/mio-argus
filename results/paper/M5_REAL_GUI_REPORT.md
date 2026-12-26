@@ -1161,3 +1161,4 @@ M623 采集摘要（`m623_gimp_seed61_eval_collection.json`）：20/20 任务 va
 | 2026-12-26 | v3.89 | M645 M644 收口 + 路线决策：§6.3.30（训练域 five_12345 幅度比 1.023/斜率 1.029/g_ls 0.977 无收缩 vs GIMP 0.910 为域偏移；训练增益 0.977 应用 GIMP 0.280→0.306/0.263→0.279/0.374→0.415 变差 → 停止零训练增益校正；M643 加权损失训练排队待跨日；只读 0 训练/0 采集） |
 | 2026-12-26 | v3.90 | M646 训练域扩增 Scribus seed63 采集 646-collect-ok（20/20 valid、27 步、107 帧/87 unique（20 intentional identity dup）、检测器 20/20、无残留/QGIS ok、366.2s；0 训练 1 采集；GIMP 留出未动） |
 | 2026-12-26 | v3.91 | M647 训练域扩增 Inkscape v7 seed63 采集 647-collect-ok（20/20 valid、29 步、109 帧/89 unique、20 intentional identity dup、检测器 18/20、无残留/QGIS ok、484.0s；0 训练 1 采集；GIMP 留出未动） |
+| 2026-12-26 | v3.92 | M648 训练域扩增 Blender v1 seed63 采集 648-partial（19/20 valid，task11 magenta_not_detected；20 步、99 帧/75 unique、0 bad png、检测器 17/19、无残留/QGIS ok、947.2s；seed63 三 app 59 有效任务；0 训练 1 采集） |
