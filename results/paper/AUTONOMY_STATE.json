@@ -1,19 +1,19 @@
 {
- "version": 873,
- "updated": "2026-12-26T09:47:29",
- "last_run": "2026-12-26T09:47:29",
+ "version": 874,
+ "updated": "2026-12-26T10:09:41",
+ "last_run": "2026-12-26T10:09:41",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M635-m634-wrapup-and-next-route",
-  "what": "Read-only docs update: append M634 block to M5_REAL_GUI_REPORT section 6.3.26 (M634 five_12345 two-pass live on third independent seed62 task specs <=1key 14/20=0.70 tasks 2/4/5/7/8/9/10/11/12/16/17/18/19/20, <=0.5key 9/20=0.45, audit median 1.0/max 2.0px <=1px 12/20, pass2 8/20, 307 keys, 470.0s; three independent live sets seed60 12/20, seed61 11/20, seed62 14/20 -> combined 37/60=0.617 (37/59=0.627 excl undecidable), half-key 30/60=0.50; failures 1/3/6/13/14/15 2px 1-2 key boundary; still below M565 18/20=0.90; 68.5M 10^7-10^8; 10^10 untested; GIMP no training/tuning); update M486_CLAIM_GAP_ANALYSIS.md section 8 (Route A live generalization across three independent task-spec sets confirmed 0.55-0.70 combined 0.617; two-pass optimal; today training cap 3/3 reached; next M636 pre-register offline inference-time translation-equivariant TTA study: existing 6 checkpoints evaluated on seed60/61/62 offline sets with horizontal flip TTA + small image translations (+/-1, +/-2 px with label correction) to test whether translation TTA reduces 1-2 key boundary residuals; 0 train/0 collect ~2min; if beneficial then M637 live test; next-day training slot seed6/7 or record boundary); append changelog v3.80; GOAL v3.53; write results/computer_use/M635_RESULTS.md; 635-ok = docs updated and check_status_numbers passes; 0 train/0 collect",
-  "moves": "H' wrap-up: consolidate M634 three-set live generalization 37/60 and decide inference-time equivariant TTA study route (read-only docs)",
-  "expected_delta": "report section 6.3.26 + M486 section 8 update + changelog v3.80 + GOAL v3.53 + M635_RESULTS.md; check_status_numbers passes; verdict 635-ok; 0 train/0 collect",
-  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no GIMP tuning/selection; no Florence",
-  "why": "M634 reaches 14/20=0.70 live on third independent task set (combined 37/60=0.617) but failures are all 1-2 key boundary saturation; record honestly and explore inference-time translation TTA as a 0-train route while training cap is exhausted",
-  "cost": "<=10min read-only; today 2026-12-26 train 3/3 runs/34.46min non-workday cap reached, collect 2 cap null"
+  "id": "M636-translation-equivariant-tta-offline-study",
+  "what": "Write M636_PREREG.md + experiments/computer_use/m636_translation_tta_study.py: offline study on existing six checkpoints (seed0..5) x three GIMP offline sets (seed60 m551, seed61 m623, seed62 m632): load pre_png + target_template_png, frozen M550 generic_center d_true, px_per_key from collection/M565; baseline horizontal-flip TTA five_12345; experiment shift-TTA: for each synchronous integer shift (dx,dy) in {(0,0),(+/-1,0),(0,+/-1),(+/-2,0),(0,+/-2)} apply same shift to both current and target images (consistent padding/roll; normalized displacement label unchanged), predict 0.5*(f(shift(x)) - f(flip(shift(x)))) and average over shifts; report per set visual px MAE/max, key-equiv MAE, <=1key rate, clamp +/-15 exact/hit1/MAE vs baseline and deltas; parallel report all variants; verdict 636-ok = three sets evaluated + JSON/MD + check_status_numbers; 0 train/0 collect; <=10min; no GIMP tuning/model selection (if consistent improvement across all three sets -> M637 pre-register live test; else record and stop)",
+  "moves": "H' learned-policy inference improvement study: inference-time translation-equivariant TTA (flip TTA + synchronous small image-shift TTA) on frozen checkpoints across three offline holdout sets (0 train/0 collect)",
+  "expected_delta": "m636 JSON + M636_RESULTS.md: translation-TTA vs flip-TTA metrics per set (seed60/61/62) for five_12345 (and single seed5 diagnostic); verdict 636-ok; GOAL v3.54; changelog v3.81; 0 train/0 collect ~3min",
+  "stop_rule": "<=10min offline GPU/CPU; 0 training, 0 collection, no app launches; do not modify existing result JSONs or datasets; no GIMP tuning/model selection; save JSON; GIMP eval-only",
+  "why": "M634 live failures are all 1-2 key boundary residuals where model predictions saturate; test whether averaging predictions under synchronous small image shifts (translation TTA, label invariant) reduces residual error on three offline sets without any training",
+  "cost": "~3min offline (0 train/0 collect); today 2026-12-26 train 3/3 runs/34.46min non-workday cap reached, collect 2 cap null"
  },
  "attempts": [
   {
@@ -4375,6 +4375,11 @@
    "date": "2026-12-26",
    "action": "M634 live pure learned 2-pass iterative closed loop with frozen five_12345 TTA on third independent seed62 task specs fresh XCF 20 tasks",
    "result": "634-live-ok: <=1key 14/20=0.70, half 9/20=0.45, audit median 1 max 2px, <=1px 12/20, pass2 8/20, 307 keys 470.0s; three sets combined 37/60=0.617; M565 18/20; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-26",
+   "action": "M635 M634 wrap-up + route decision (read-only docs)",
+   "result": "635-ok: report 6.3.26 + M486 section 8 + GOAL v3.53 + changelog v3.80; next M636 translation-TTA offline study; 0 train/0 collect"
   }
  ],
  "blockers": [
@@ -5291,7 +5296,8 @@
   "m631_m630_consolidated_631_ok": "M631 M630 wrap-up + route decision 631-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.25 added (M630 five_12345 two-pass live on independent seed61 task specs <=1key 11/20=0.55 tasks 5/6/7/10/11/13/14/15/18/19/20, 11/19=0.579 excl task1 detector undecidable, <=0.5key 10/20, audit median 1.0/max 3.0px <=1px 13/20, pass2 9/20, 280 keys 449.5s vs M626 seed60 specs 12/20/median1 max2px/13/20/13/20/275 keys/470.5s; combined 23/40=0.575; failures 2/3/4/8/9/12/16/17 1-3px boundary saturation; still below M565 18/20=0.90; 68.5M<1e8; 10^10 untested). M486 section 8 updated: today train cap 3/3 reached; next M632 collect GIMP seed62 eval-only holdout 20 tasks, then M633 frozen eval + M634 seed62 live. GOAL v3.49 report v3.76.",
   "m632_gimp_seed62_eval_collected_632_collect_ok": "M632 GIMP seed62 fresh eval-only holdout collection 632-COLLECT-OK (0 train, 1 collect session 1096.4s=18.27min; remaining_pids [], QGIS canonical ok): 20/20 valid, 29 steps, 109 pngs/89 unique (20 intentional identity dups, 0 accidental dup, 0 bad png), frame_types_ok; frozen M550 detector tol 0.004 20/20 match (center diff median 0.0 max 0.0012); noop 0.0, changed 0.111, undo 0.028; wrong-appearance FP 29/380=0.0763 (diff-target 27/378=0.0714); data gimp_v1_seed62_eval eval-only (seed60/61 unchanged). Next M633 frozen offline eval of pre-registered configs on seed62; script prepared.",
   "m633_gimp_seed62_frozen_eval_633_ok": "M633 frozen offline eval of pre-registered configs on third independent GIMP seed62 eval-only holdout (M632 collection; 20 tasks; 0 train/0 collect; 1.9s GPU): five_12345 TTA best continuous 0.374px max 0.931/1.699 keys/<=1key 6/20=0.30/clamp hit1 0.75/MAE 0.80; six pre-reg main 0.482px/2.194/0.30/0.60/1.05; five_01234 0.511px/2.331/0.25/0.60/1.10; triple 0.637px/2.924/0.10/0.60/1.35; quad1234 0.410px/0.25/0.80; quad2345 0.370px/0.25/0.75; seed5 0.543px/0.10/0.90. Three independent holdouts (seed60/61/62): five_12345 px 0.280/0.263/0.374, le1 0.50/0.50/0.30 mean 0.433, clamp MAE 0.70/0.50/0.80; six le1 0.30/0.35/0.30 mean 0.317; five_01234 mean 0.283; triple mean 0.20. Parallel report no selection/tuning; still far below M565 18/20=0.90; 82.2M<1e8; 10^10 untested. GOAL v3.51 report v3.78; next M634 live two-pass five_12345 on seed62 task specs.",
-  "m634_seed62_tasks_live_634_live_ok": "M634 live pure learned 2-pass iterative closed loop with frozen five_12345 TTA (seeds1-5, 68.5M) on third independent GIMP seed62 task specs fresh XCF 20 tasks 634-LIVE-OK (0 train/0 collect; 470.0s=7.83min; remaining [], QGIS canonical ok): <=1key 14/20=0.70 (tasks 2/4/5/7/8/9/10/11/12/16/17/18/19/20; highest of three sets), <=0.5key 9/20=0.45, audit median 1.0/max 2.0px, <=1px 12/20, pass2 8/20, total keys 307, seconds 470.0. Three independent live sets: seed60 12/20 0.60, seed61 11/20 0.55, seed62 14/20 0.70 -> combined 37/60=0.617 (37/59=0.627 excl detector-undecidable), half-key combined 30/60=0.50; failures 1/3/6/13/14/15 all 2px (1-2 key boundary saturation); still below M565 18/20=0.90 by 4/20; H' not fully achieved; 68.5M in 10^7-10^8; 10^10 untested. GOAL v3.52 report v3.79."
+  "m634_seed62_tasks_live_634_live_ok": "M634 live pure learned 2-pass iterative closed loop with frozen five_12345 TTA (seeds1-5, 68.5M) on third independent GIMP seed62 task specs fresh XCF 20 tasks 634-LIVE-OK (0 train/0 collect; 470.0s=7.83min; remaining [], QGIS canonical ok): <=1key 14/20=0.70 (tasks 2/4/5/7/8/9/10/11/12/16/17/18/19/20; highest of three sets), <=0.5key 9/20=0.45, audit median 1.0/max 2.0px, <=1px 12/20, pass2 8/20, total keys 307, seconds 470.0. Three independent live sets: seed60 12/20 0.60, seed61 11/20 0.55, seed62 14/20 0.70 -> combined 37/60=0.617 (37/59=0.627 excl detector-undecidable), half-key combined 30/60=0.50; failures 1/3/6/13/14/15 all 2px (1-2 key boundary saturation); still below M565 18/20=0.90 by 4/20; H' not fully achieved; 68.5M in 10^7-10^8; 10^10 untested. GOAL v3.52 report v3.79.",
+  "m635_m634_consolidated_635_ok": "M635 M634 wrap-up + route decision 635-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.26 added (M634 five_12345 two-pass live on third independent seed62 task specs <=1key 14/20=0.70 tasks 2/4/5/7/8/9/10/11/12/16/17/18/19/20, <=0.5key 9/20=0.45, audit median 1.0/max 2.0px <=1px 12/20, pass2 8/20, 307 keys 470.0s; three independent live sets seed60 12/20 0.60, seed61 11/20 0.55, seed62 14/20 0.70 -> combined 37/60=0.617 (37/59=0.627 excl undecidable), half 30/60=0.50; failures 1/3/6/13/14/15 2px 1-2 key boundary; still below M565 18/20=0.90; 68.5M<1e8; 10^10 untested). M486 section 8 updated: next M636 offline inference-time translation-equivariant TTA study on 6 checkpoints x seed60/61/62 sets (0 train/0 collect ~3min). GOAL v3.53 report v3.80."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -8152,6 +8158,13 @@
     "comparison": "M626 seed60 specs 12/20=0.60; M630 seed61 specs 11/20=0.55 (11/19 excl task1); M634 seed62 specs 14/20=0.70; three independent sets combined 37/60=0.617 (37/59=0.627 excl undecidable); half-key combined 30/60=0.50; M565 handcrafted 18/20=0.90",
     "conclusion": "Live generalization across three independent GIMP task-spec sets holds at 0.55-0.70 (combined 37/60=0.617) with audit median 1px all sets, max 2-3px; seed62 highest 0.70; failures all 1-2 key boundary saturation; still 4/20 below M565 handcrafted 18/20=0.90; H' not fully achieved; 68.5M in 10^7-10^8; 10^10 untested; GIMP no training/tuning",
     "evidence": "m634_gimp_seed62_tasks_two_pass_live.json, M634_RESULTS.md"
+   },
+   "m635_consolidation_m634_route": {
+    "date": "2026-12-26",
+    "status": "consolidated_three_live_sets_37of60_next_translation_tta",
+    "report_section": "6.3.26",
+    "m634_live": "seed62 specs 14/20=0.70; three sets combined 37/60=0.617 (37/59 excl undecidable), half 30/60; still below M565 18/20",
+    "next": "M636 offline inference-time translation-equivariant TTA study on 6 checkpoints x seed60/61/62 sets (0 train/0 collect)"
    }
   }
  },
