@@ -949,6 +949,18 @@ M623 采集摘要（`m623_gimp_seed61_eval_collection.json`）：20/20 任务 va
 - template_match 在 GIMP 高饱和目标上匹配分 0.97–0.999（远高于回退阈值 0.15），k=5 探测即得 g≈0.200–0.277 px/键；LS 在线更新 1–2 轮内视觉残差归零；合成真实视觉闭环成功率低（0.19–0.51）因合成 1 键容差 0.1–0.6px 严于 GIMP 且遮挡/干扰+机制留出；LS 降 gain 误差但不必然提成功率。
 - **结论**：传统视觉定位 + 探测增益辨识 + 闭环在 GIMP live 达 **19/20=0.95**，超过 M565 与学习 five_12345（非学习基线）；说明视觉定位可分离、端到端学习回归非必要；学习策略的最佳记录仍是 five_12345 live 37/60=0.617；下一步学习应聚焦“探测策略/机制自适应 + 冻结 template match 视觉”（M662）。0 训练/0 采集；GIMP 留出零训练/零调参；不宣称 H' 已解。证据：`M660_RESULTS.md`、`m660_synth_closed_loop.json`、`m660_gimp_template_online_live.json`。
 
+### 6.3.35 M662 小模型学习型探测/机制自适应策略（合成验收失败，不跑 GIMP live，停止该路线）：base learned 69.2% vs fixed/LS 100%；holdout learned 59.2% vs fixed 59.4%/LS 48.2%
+
+> 日期：2026-12-27；0 采集、0 H' 正式训练（tiny MLP <3k 参数，4000 合成 M658 动力学 episodes 训练 48.4s）；M661 计划；M662 预注册判据：合成 holdout 成功率 ≥max(fixed,LS)+0.02 或等成功率且总键均值 ≤min−1。
+
+| 配置（synthetic，n=1000 配对 episodes） | 固定探测成功率 | LS 在线成功率 | 学习型探测成功率 | 学习型总键均值 | 学习型 gain 误差中位 |
+|---|---:|---:|---:|---:|---:|
+| base（线性） | 1.000 | 1.000 | **0.692** | 29.11 | 0.0099 |
+| holdout（机制留出） | 0.594 | 0.482 | **0.592** | 32.70（fixed 35.01、LS 34.11） | 0.5259 |
+
+- 实现：7 维特征（d0_px、δ1(k=5)、δ2(k=10)、d_after、零响应标志×2、δ2/(2δ1)）；MLP 7→32→32→4（<3k 参数）输出 log 增益修正（tanh ±0.7）+ delay/nonlin/boundary 辅助 logits；训练 loss 0.317→0.044（200ep，Adam 1e-3）。
+- **验收与结论**：holdout 学习型 0.592 < fixed 0.594 < max+0.02=0.614 → 未通过；base 学习型反而从 100% 降到 69.2%（修正噪声）；holdout 总键 32.7 略少但 gain 误差中位 0.526 差 → **学习没有提供超越简单固定探测的机制自适应价值**；按预注册**不跑 GIMP live**，学习型探测路线停止（不调参/不加网络/不做 RL/蒸馏）；保留 M660 非学习 template_match+LS live **19/20=0.95** 为最好结果；学习策略最佳仍 five_12345 live 37/60=0.617；0 采集；GIMP 留出零训练/零调参；不宣称 H' 已解。证据：`M662_RESULTS.md`、`m662_learned_probe_policy.json`。
+
 ## 7. 变更记录
 
 | 日期 | 版本 | 变更 |
@@ -1251,3 +1263,4 @@ M623 采集摘要（`m623_gimp_seed61_eval_collection.json`）：20/20 任务 va
 | 2026-12-27 | v3.105 | M660 传统 template match + 在线 LS 系统辨识闭环 660-ok（GIMP live 19/20=0.95、≤0.5 键 19/20、审计中位 1/max 7 px、≤1 px 18/20、总键 304、484.8s；超过 M565 18/20 与 five_12345 0.617；合成闭环 base 47–51%/holdout 34–44%；task14 视觉离群+red_not_detected；0 训练/0 采集） |
 | 2026-12-27 | v3.106 | M661 M660 收口 + 学习型探测计划：§6.3.34（M660 template_match+LS GIMP live 19/20=0.95、≤0.5 键 19/20、审计中位 1/max 7 px、304 键/484.8s；超 M565 18/20 与 five_12345 0.617；task14 视觉离群+red_not_detected；合成闭环 base 47–51%/holdout 34–44%；M486 §8 下一步 M662 学习型探测/机制自适应 + 冻结 template match；只读 0 训练/0 采集） |
 | 2026-12-27 | v3.107 | M662 小模型学习型探测/机制自适应策略 662-ok（合成验收失败：base fixed/LS 100%/100% vs learned 69.2%；holdout fixed 59.4%/LS 48.2%/learned 59.2%、总键 32.7、gain 误差 0.526；不跑 GIMP live，停止学习型探测路线；保留 M660 19/20=0.95；0 采集） |
+| 2026-12-27 | v3.108 | M663 M662 收口 + 预训练微调窗口计划：§6.3.35（M662 tiny MLP <3k 参数 4000 episodes 48.4s；base fixed/LS 100%/100% vs learned 69.2%；holdout fixed 59.4%/LS 48.2%/learned 59.2%、gain 0.526；验收未达→不跑 GIMP live，停止学习型探测；保留 M660 19/20=0.95；M486 §8 剩余学习方向窗口门控 Florence DaViT 微调计划；只读 0 训练/0 采集） |
