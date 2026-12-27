@@ -130,7 +130,21 @@
   .tag.warn{color:var(--warn);border-color:rgba(255,180,87,.35);background:rgba(255,180,87,.06)}
 
   /* ---------- bottom panels ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 30px}
+  .grid2>*{min-width:0}
+  .chain{margin:8px 0 34px;border:1px solid var(--line);border-radius:14px;background:rgba(9,15,25,.66);overflow:hidden}
+  .chain .step{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:14px 18px;border-top:1px solid rgba(115,165,235,.10)}
+  .chain .step:first-child{border-top:0}
+  .chain .num{font:700 12px/1.7 ui-monospace,Menlo,monospace;color:#6f8fb8;letter-spacing:.08em}
+  .chain .q{margin:0 0 5px;color:#e2f0ff;font-size:14.5px;font-weight:600;line-height:1.5}
+  .chain .a{margin:0;color:#95abc4;font-size:13.4px;line-height:1.62}
+  .chain .a b{color:#e8f4ff;font-weight:600}
+  .chain .step.turn .q::after{content:"  · 转折";color:var(--warn);font:600 10.5px ui-monospace,Menlo,monospace;letter-spacing:.1em}
+  .chain .step.good .q::after{content:"  · 成立";color:var(--ok);font:600 10.5px ui-monospace,Menlo,monospace;letter-spacing:.1em}
+  .chain .step.bad .q::after{content:"  · 关闭 / 不成立";color:var(--bad);font:600 10.5px ui-monospace,Menlo,monospace;letter-spacing:.1em}
+  @media (max-width:820px){ .grid2{grid-template-columns:1fr} .chain .step{grid-template-columns:34px 1fr;gap:10px;padding:12px 14px} }
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 40px}
+  .panel h4.mh{text-transform:none;letter-spacing:0;font:600 14px/1.4 inherit;color:#dceafa;margin:0 0 10px}
   .panel{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:rgba(9,15,25,.72)}
   .panel h4{margin:0 0 10px;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:#7f95ae}
   .panel p{margin:0;font-size:14px;color:#a9bdd4}
@@ -245,8 +259,181 @@
     <p class="xlink"><a href="/argus/">← 项目介绍：一次训练到底跑了什么</a> · <a href="/argus/#usage">使用教程</a></p>
   </header>
 
+  <section id="glance">
+    <div class="wrap">
+      <div class="sec-head"><h2>一页看懂</h2><span class="rule"></span><span class="range">目标 → 逻辑 → 方法 → 现在</span></div>
+
+      <div class="grid2">
+        <div class="panel">
+          <h4>目标</h4>
+          <p style="font-size:15px;color:#e6f2ff;line-height:1.65">
+            在可判定的桌面任务上，<b>10⁸ 级专用策略 + 环境反馈</b>，达到需要 <b>10¹⁰ 级通用模型</b>才能达到的效果，
+            成本低两个数量级，屏幕不出本机。
+          </p>
+          <div class="kv" style="margin-top:12px">
+            <span>(a) 精度 <b>不低于大模型</b></span>
+            <span>(b) 成本 <b>1/100</b></span>
+            <span>(c) 长任务 <b>不掉队</b></span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h4>逻辑</h4>
+          <p>
+            先在最干净的受控界面上证明 10⁸ 能学会「读字 → 点对」；再用裁剪 + 抖动解决长任务；
+            然后把方法搬到真实 GUI——像素路线被分辨率卡住，于是改用<b style="color:#e6f2ff">环境反馈候选</b>与
+            <b style="color:#e6f2ff">像素策略</b>。每一步都是被上一个数字逼出来的。
+          </p>
+        </div>
+
+        <div class="panel">
+          <h4>方法（三条方法线）</h4>
+          <p>
+            ① <b style="color:#e6f2ff">Florence-232M 微调</b> + 裁剪 + 抖动（合成 Tk）<br>
+            ② <b style="color:#e6f2ff">候选排序</b>（UIA 环境反馈，7,745 参数，辅助线）<br>
+            ③ <b style="color:#e6f2ff">像素策略</b>（四类非地图应用，127,009 参数，主线）
+          </p>
+        </div>
+
+        <div class="panel">
+          <h4>现在</h4>
+          <p>
+            合成 Tk 记分板 <b style="color:var(--ok)">5/5</b>；四类应用像素策略 best live <b style="color:var(--ok)">120/120</b>；
+            同任务 8B 零样本 <b>1/16</b>；端到端 <b style="color:var(--bad)">1.03–3.35×</b>（非 1/100）；
+            参数 <b>127,009</b>（~10⁵，非 10⁸）；跨类零样本 0.196 不成立。
+          </p>
+        </div>
+      </div>
+
+      <div class="sec-head"><h2>逻辑链</h2><span class="rule"></span><span class="range">十一步，每一步是一个数字或一次转向</span></div>
+      <div class="chain">
+        <div class="step">
+          <div class="num">01</div>
+          <div>
+            <p class="q">固定布局能打：220M 单步 47.8% vs UGround-2B 42.1%</p>
+            <p class="a">延迟 0.21s vs 21.1s → <b>10⁸ 不是真空</b>；但这是位置先验，还没有证明会读字。</p>
+          </div>
+        </div>
+        <div class="step turn">
+          <div class="num">02</div>
+          <div>
+            <p class="q">换成随机布局：220M 0/12，UGround-2B 12/12</p>
+            <p class="a">之前的高分靠的是<b>位置先验</b>，不是读字。方向纠正：找「预训练见过文字」的主干。</p>
+          </div>
+        </div>
+        <div class="step good">
+          <div class="num">03</div>
+          <div>
+            <p class="q">Florence-232M 微调：108 对数据 / 12 分钟 → 留出 12/12、中位 2px</p>
+            <p class="a">真闭环 24/24，单步 1.0s。<b>(a) 精度与 (b) 成本成立</b>。</p>
+          </div>
+        </div>
+        <div class="step bad">
+          <div class="num">04</div>
+          <div>
+            <p class="q">真实 GUI（QGIS）：0/192；按录制裁剪只能放大 1.17×，而需要 ≥1.4×</p>
+            <p class="a">Florence 的 768 输入是架构固定，<b>像素路线在真实 GUI 上关闭</b>。</p>
+          </div>
+        </div>
+        <div class="step bad">
+          <div class="num">05</div>
+          <div>
+            <p class="q">长任务整屏：232M 39/22/6% vs 8B 67/46/29%</p>
+            <p class="a">如果停在这里，<b>(c) 当场不成立</b>。不辩解，先查原因：文字在 768 输入里只剩 3.3px。</p>
+          </div>
+        </div>
+        <div class="step turn">
+          <div class="num">06</div>
+          <div>
+            <p class="q">裁到应用窗口（2.56×）→ 75/75/25%；再加裁剪框抖动 ±120px → 92/92/92%</p>
+            <p class="a">同一份权重、同一批数据，只改输入视野与位置不变性。比值 1.38→3.17（vs 8B@512），<b>(c) 成立</b>。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">07</div>
+          <div>
+            <p class="q">30 标签 42% → 查方差、查仪器 → 画布裁切缺陷 → 干净重采 100% / 99.7%</p>
+            <p class="a">旧「15–23pt 能力带差距」撤回，<b>差距 0pt</b>；思路：先查仪器，再谈能力。</p>
+          </div>
+        </div>
+        <div class="step good">
+          <div class="num">08</div>
+          <div>
+            <p class="q">合成 Tk 记分板：5 应用 · 20 步 96% · vs 8B 108/100/86% · 成本 1/112 · 离线</p>
+            <p class="a"><b>M4 5/5</b>（2026-12-16 冻结）。但它全部来自自写合成 Tk，真实 GUI 仍未解决。</p>
+          </div>
+        </div>
+        <div class="step turn">
+          <div class="num">09</div>
+          <div>
+            <p class="q">转向真实 GUI：环境反馈候选排序 97.71% vs 8B 截图零样本 29.14%</p>
+            <p class="a">部分成立，但<b>输入不对称</b>（候选文本+几何 vs 仅截图），只算辅助线（M5-A）。</p>
+          </div>
+        </div>
+        <div class="step good">
+          <div class="num">10</div>
+          <div>
+            <p class="q">主线改为像素策略：四类非地图应用 best live 120/120（127,009 参数）+ 外部校验</p>
+            <p class="a">Inkscape / Scribus / Blender / GIMP 各 30/30；x+z 联合 20/20；旋转 9/10；前向 0.38–0.49 ms。</p>
+          </div>
+        </div>
+        <div class="step bad">
+          <div class="num">11</div>
+          <div>
+            <p class="q">边界与缺口：端到端 12.9–41.9 s/task（1.03–3.35×）；同任务 8B 零样本 1/16；跨类零样本 0.196</p>
+            <p class="a">端到端不是 1/100；参数 127,009 是 ~10⁵ 不是 10⁸；还不能说「替代 10¹⁰」。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-head"><h2>三条方法线</h2><span class="rule"></span><span class="range">输入 → 输出 → 数字 → 边界</span></div>
+      <div class="grid3">
+        <div class="panel">
+          <h4 class="mh">① Florence-232M 微调（合成 Tk）</h4>
+          <p style="font-size:13.4px;line-height:1.7;color:#a9bdd4">
+            <b style="color:#dceafa">输入</b> 截图（裁到窗口）+ 指令<br>
+            <b style="color:#dceafa">输出</b> 4 个 loc token → 坐标
+          </p>
+          <div class="kv" style="margin-top:10px">
+            <span>训练 <b>108 对 · 12 分钟</b></span>
+            <span>留出 <b>12/12 · 2px</b></span>
+            <span>H=20 <b>96%</b></span>
+          </div>
+          <p style="margin-top:8px;font-size:12.5px;color:#7f95ae">边界：只在合成 Tk；真实 GUI 0/192</p>
+        </div>
+        <div class="panel">
+          <h4 class="mh">② 候选排序（UIA 环境反馈，辅助线）</h4>
+          <p style="font-size:13.4px;line-height:1.7;color:#a9bdd4">
+            <b style="color:#dceafa">输入</b> UIA / 菜单候选（文本 + 类型 + 矩形）+ 指令<br>
+            <b style="color:#dceafa">输出</b> 选一个候选
+          </p>
+          <div class="kv" style="margin-top:10px">
+            <span>参数 <b>7,745</b></span>
+            <span>top1 <b>97.71%</b></span>
+            <span>8B 截图 <b>29.14%</b></span>
+          </div>
+          <p style="margin-top:8px;font-size:12.5px;color:#7f95ae">边界：输入不对称；依赖 UIA；不算主结果</p>
+        </div>
+        <div class="panel">
+          <h4 class="mh">③ 像素策略（四类应用，主线）</h4>
+          <p style="font-size:13.4px;line-height:1.7;color:#a9bdd4">
+            <b style="color:#dceafa">输入</b> 392×248 像素 + 数值目标<br>
+            <b style="color:#dceafa">输出</b> 数值 + 外部校验（SVG / SLA / .blend / XCF）
+          </p>
+          <div class="kv" style="margin-top:10px">
+            <span>参数 <b>127,009</b></span>
+            <span>best live <b>120/120</b></span>
+            <span>前向 <b>0.38–0.49 ms</b></span>
+          </div>
+          <p style="margin-top:8px;font-size:12.5px;color:#7f95ae">边界：单任务模板；~10⁵ 非 10⁸；端到端 1.03–3.35×；跨类零样本 0.196</p>
+        </div>
+      </div>
+
+      <div class="sec-head"><h2>过程</h2><span class="rule"></span><span class="range">50 个里程碑 / 10 幕 · 每张卡是一条证据 · 左侧虚线是当时押的注，可点开</span></div>
+    </div>
+  </section>
+
   <section id="timeline">
-    <div class="sec-head"><h2>时间轴</h2><span class="rule"></span><span class="range">十个阶段 · 左侧虚线为押注，可点开</span></div>
 
     <div class="sec-head"><h2>一 · 立项</h2><span class="rule"></span><span class="range">11-19 → 12-04 · 建立可测指标</span></div>
     <div id="g1"></div>
@@ -279,42 +466,7 @@
     <div id="g10"></div>
   </section>
 
-  <div class="sec-head"><h2>项目结论</h2><span class="rule"></span><span class="range">三条，均附条件</span></div>
-  <div class="grid3">
-    <div class="panel">
-      <h4>像素策略：四类 best live 120/120</h4>
-      <p>Inkscape / Scribus / Blender / GIMP 各 30/30（含 Scribus 修复闭环）；x+z 联合 20/20；旋转 9/10。</p>
-    </div>
-    <div class="panel">
-      <h4>同任务大模型基线</h4>
-      <p>Qwen3-VL-8B 4-bit 零样本 exact <span style="color:#e6f2ff">1/16</span>、MAE 13.0 键；few-shot / 显式标定未改善；8B 非 10¹⁰。</p>
-    </div>
-    <div class="panel">
-      <h4>三条硬边界</h4>
-      <p>端到端 <span style="color:#e6f2ff">12.9–41.9 s</span>（1.03–3.35×，非 1/100）；参数 <span style="color:#e6f2ff">127,009</span>（~10⁵ 非 10⁸）；跨类零样本 0.196 不成立。</p>
-    </div>
-  </div>
-
-  <div class="sec-head"><h2>现状</h2><span class="rule"></span><span class="range">可以对外说的与不可以的</span></div>
-  <div class="grid3">
-    <div class="panel">
-      <h4>可以说</h4>
-      <div class="big" style="color:var(--ok)">120 / 120</div>
-      <p>四类非地图应用像素策略（127,009 参数，外部校验），同任务 8B 零样本 1/16。</p>
-    </div>
-    <div class="panel">
-      <h4>不能说</h4>
-      <div class="big" style="color:var(--bad)">1/100</div>
-      <p>端到端 1.03–3.35× 同量级；参数 ~10⁵ 非 10⁸；跨类零样本不成立；单任务模板。</p>
-    </div>
-    <div class="panel">
-      <h4>下一步</h4>
-      <div class="big">缺口</div>
-      <p>同任务 10¹⁰ 级基线、端到端提速、更多任务模板与应用（KiCad 标定已通过）。</p>
-    </div>
-  </div>
-
-  <div class="sec-head"><h2>方法</h2><span class="rule"></span><span class="range">三条执行规则</span></div>
+  <div class="sec-head"><h2>执行规则</h2><span class="rule"></span><span class="range">怎么做事：三条纪律</span></div>
   <div class="grid3">
     <div class="panel">
       <h4>一</h4>
