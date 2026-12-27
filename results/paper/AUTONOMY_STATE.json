@@ -1,19 +1,19 @@
 {
- "version": 903,
- "updated": "2026-12-27T13:09:29",
- "last_run": "2026-12-27T13:09:29",
+ "version": 904,
+ "updated": "2026-12-27T17:15:43",
+ "last_run": "2026-12-27T17:15:43",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M664-florence-vision-tower-finetune-window",
-  "what": "Window-gated (execute ONLY inside local 00:00-07:00 user open-limits window OR if user explicitly authorizes): prereg + implement Florence-2-base DaViT vision_tower (90.4M) fine-tune + lightweight correlation/spatial head predicting d_norm, total params <1e8 class (not 80M scratch; pretrained vision tower); train on synthetic base 5000 (M658 renderer, extend generation) + training-domain 387/521 manifest (never GIMP; hard assert); online horizontal flip augmentation p=0.5 + flip TTA; GPU 12GB fp16, audit_env + timm_stub offline remote code; eval synthetic holdout + GIMP seed60/61/62 offline eval-only; acceptance synth holdout <=0.25px AND GIMP <=0.15px avg AND <=1key >=0.70; if fail stop pretrained-finetune route and record boundary; 0 collection; GIMP no training/tuning; if outside window read-only standby",
-  "moves": "H' remaining learned route M664: Florence DaViT pretrained vision-tower fine-tune + lightweight alignment head (synthetic + training-domain, GIMP eval-only; window/auth gated)",
-  "expected_delta": "M664 prereg + train/eval JSON + M664_RESULTS.md: synth holdout + GIMP seed60/61/62 vs M658 traditional template_match and five_12345; verdict 664-ok; GOAL v3.82; changelog v3.109",
-  "stop_rule": "execute only inside 00:00-07:00 window or with explicit authorization; 0 collection; GIMP holdout eval-only no training/tuning; hard assert no gimp; GPU <=12GB; save partial JSON/ckpt; if acceptance thresholds fail stop and record honestly; no 80M scratch/RL/distillation unless authorized",
-  "why": "M659 compact from-scratch synthetic alignment failed; M662 learned probe failed; remaining learned route with pretrained representation is fine-tuning the 90M DaViT vision tower (within <1e8) on synthetic+training-domain data under window authorization",
-  "cost": "window 00:00-07:00 up to 7h; outside window 0; today 2026-12-27 train 4/3 override, collect 0 cap null"
+  "id": "M665-m664-wrapup-and-final-boundary",
+  "what": "Read-only docs update: append M664 block to M5_REAL_GUI_REPORT section 6.3.36 (M664 fine-tune table 93.5M params, 6ep 18.2min, MSE 59.97->59.80, synth base 10.18px/holdout 88.46px, GIMP 2.85/3.07/3.47px le1 0, acceptance failed stop); update M486_CLAIM_GAP_ANALYSIS.md section 8 (all learned routes closed summary incl M664; best learned five_12345 37/60=0.617; non-learned M660 template_match+LS 19/20=0.95; remaining Qwen3-VL-8B 4-bit teacher/new task family/boundary; 10^10 untested); append changelog v3.110; GOAL v3.83; write results/computer_use/M665_RESULTS.md; set next action standby (read-only) until new authorization/direction; 665-ok = docs updated and check_status_numbers passes; 0 train/0 collect",
+  "moves": "H' wrap-up: consolidate M664 negative and final boundary ledger across learned/non-learned routes (read-only docs)",
+  "expected_delta": "report section 6.3.36 + M486 section 8 update + changelog v3.110 + GOAL v3.83 + M665_RESULTS.md; check_status_numbers passes; verdict 665-ok; 0 train/0 collect",
+  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no GIMP tuning/selection; no Florence",
+  "why": "M664 pretrained fine-tune failed acceptance; all learned routes exhausted; record honest boundary with M660 non-learned 19/20=0.95 vs learned 0.617",
+  "cost": "<=10min read-only; today 2026-12-27 train 5/3 override (95.76min), collect 0 cap null"
  },
  "attempts": [
   {
@@ -4525,6 +4525,11 @@
    "date": "2026-12-27",
    "action": "M663 M662 wrap-up + pretrained-finetune window plan (read-only docs)",
    "result": "663-ok: report 6.3.35 + M486 section 8 + GOAL v3.81 + changelog v3.108; next M664 window-gated Florence DaViT 90M fine-tune plan; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-27",
+   "action": "M664 user-authorized Florence DaViT 90.4M fine-tune + pooled-diff head train 6ep on 2521 pairs + eval synth base/holdout & GIMP seed60-62 offline",
+   "result": "664-ok acceptance failed: MSE 59.97->59.80 flat; synth base 10.18px/holdout 88.46px; GIMP 2.849/3.070/3.468px le1 0/0/0 -> stop pretrained fine-tune route; 1 train 18.23min 0 collect"
   }
  ],
  "blockers": [
@@ -4562,15 +4567,15 @@
  ],
  "budget": {
   "date": "2026-12-27",
-  "train_runs_today": 4,
-  "train_minutes_today": 77.53,
+  "train_runs_today": 5,
+  "train_minutes_today": 95.76,
   "train_minutes_cap": 600,
   "nonworkday_train_runs_cap": 3,
   "cap_basis": "2026-12-27 is Sunday (non-workday): <=3 training runs/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 0,
   "collect_cap": null,
   "collect_cap_note": "unlimited per user approval 2026-12-20 (docs/AUTONOMY.md v1.8)",
-  "override_note": "2026-12-27 M659 synthetic-pretraining run (30.05min) ran as 4th run today under explicit user authorization (user '授权') over nonworkday cap 3"
+  "override_note": "2026-12-27 M659 (30.05min) + M664 (18.23min) runs under explicit user authorization ('授权'/'授权放开') over nonworkday cap 3; total train 5/3 runs 95.76min"
  },
  "rules": {
   "no_destructive": true,
@@ -5472,7 +5477,8 @@
   "m660_template_online_id_live_660_ok": "M660 traditional template-match + online LS system ID closed loop 660-OK (0 train/0 collect): synthetic closed-loop (real vision, 150 ep/config) base template_match fixed/LS 47.3/49.3% centroid 47.3/50.7% phase 25.3/29.3%; holdout template_match 34.7/38.7% centroid 44.0/40.0% phase 18.7/21.3%; LS reduces base gain error median 0.197->0.047. GIMP live eval-only 20 tasks fresh XCF (template_match vision scores 0.97-0.999, probe k=5/10, LS online, up to 3 rounds): <=1key 19/20=0.95 (beats M565 18/20=0.90 and learned five_12345 37/60=0.617), <=0.5key 19/20=0.95, audit median 1.0/max 7.0px <=1px 18/20, total keys 304, seconds 484.8, remaining [], QGIS canonical ok; sole failure task14 (round1 visual outlier d_after=147px -> g_hat 11.96; round2 red_not_detected action error; audit 7px). Non-learned baseline; learned best remains five_12345. Next M661 wrap-up + M662 prereg learned probe/mechanism-adaptive policy with frozen template-match vision. GOAL v3.78 report v3.105.",
   "m661_m660_consolidated_661_ok": "M661 M660 wrap-up + learned-probe plan 661-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.34 added (M660 synthetic closed-loop base template_match fixed/LS 47.3/49.3% centroid 47.3/50.7% phase 25.3/29.3%; holdout 34.7/38.7%, 44.0/40.0%, 18.7/21.3%; LS gain err median 0.197->0.047; GIMP live 19/20=0.95 <=0.5key 19/20 audit median 1/max 7px <=1px 18/20 304 keys 484.8s beats M565 18/20 and learned five_12345 0.617; task14 visual outlier 147px + red_not_detected; template_match scores 0.97-0.999; visual localization separable, end-to-end regression unnecessary). M486 section 8 updated: M662 prereg small learned probe/mechanism-adaptive policy + frozen template-match vision (synthetic dynamics train, GIMP live eval-only >=19/20; <1M params, no 80M/pixel-e2e; 0 collect). GOAL v3.79 report v3.106.",
   "m662_learned_probe_policy_662_ok_failed": "M662 small learned probe/mechanism-adaptive policy 662-OK but SYNTHETIC ACCEPTANCE FAILED (tiny MLP <3k params 7->32->32->4; 4000 synthetic M658 episodes train 48.4s; 0 collect): paired 1000 episodes: base fixed/LS 100%/100% vs learned 69.2% (keys 29.11); holdout fixed 59.4%/LS 48.2%/learned 59.2% (keys 32.70 vs 35.01/34.11; gain err median 0.526). Criterion (holdout success >=max+0.02 or equal success & keys<=min-1) NOT met -> per prereg no GIMP live run, learned-probe route stopped. M660 traditional template_match+LS 19/20=0.95 remains best GIMP live; learned best five_12345 37/60=0.617. Remaining learned direction only pretrained vision tower fine-tune (Florence DaViT 90M <1e8, window-gated) or big teacher/new task family. GOAL v3.80 report v3.107.",
-  "m663_m662_consolidated_663_ok": "M663 M662 wrap-up + pretrained-finetune window plan 663-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.35 added (M662 tiny MLP <3k params 4000 synthetic episodes 48.4s; base fixed/LS 100%/100% vs learned 69.2%; holdout fixed 59.4%/LS 48.2%/learned 59.2% keys 32.7 gain err 0.526; acceptance failed -> no GIMP live, learned-probe route stopped; M660 traditional template_match+LS 19/20=0.95 remains best GIMP live; learned best five_12345 37/60=0.617). M486 section 8 updated: remaining learned option M664 window-gated (00:00-07:00 or new auth) Florence DaViT vision-tower 90M fine-tune + lightweight correlation/spatial head on synthetic 5000 + training-domain 387/521, GIMP eval-only; acceptance holdout <=0.25px & GIMP <=0.15px/le1>=0.70 else stop; backup big teacher/new task family. GOAL v3.81 report v3.108."
+  "m663_m662_consolidated_663_ok": "M663 M662 wrap-up + pretrained-finetune window plan 663-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.35 added (M662 tiny MLP <3k params 4000 synthetic episodes 48.4s; base fixed/LS 100%/100% vs learned 69.2%; holdout fixed 59.4%/LS 48.2%/learned 59.2% keys 32.7 gain err 0.526; acceptance failed -> no GIMP live, learned-probe route stopped; M660 traditional template_match+LS 19/20=0.95 remains best GIMP live; learned best five_12345 37/60=0.617). M486 section 8 updated: remaining learned option M664 window-gated (00:00-07:00 or new auth) Florence DaViT vision-tower 90M fine-tune + lightweight correlation/spatial head on synthetic 5000 + training-domain 387/521, GIMP eval-only; acceptance holdout <=0.25px & GIMP <=0.15px/le1>=0.70 else stop; backup big teacher/new task family. GOAL v3.81 report v3.108.",
+  "m664_florence_finetune_664_ok_failed": "M664 user-authorized Florence-2-base DaViT vision-tower fine-tune + pooled-difference MLP head 664-OK but ACCEPTANCE FAILED (params 93,514,753 <1e8: DaViT 90,368,000 + head 3.15M; input 256x192; 2521 pairs = synthetic base 2000 + expanded 521, no GIMP; 6 epochs batch8 lr1e-5; train 1093.7s=18.23min, 0 collect): MSE px 59.974->59.802 nearly flat; eval flip TTA: synth base 10.176px le1 0, holdout 88.457px le1 0; GIMP seed60/61/62 2.849/3.070/3.468px keys 13.5-15.9 le1 0/0/0 clamp MAE 11.4-13.0. Acceptance thresholds (holdout<=0.25px, GIMP<=0.15px, le1>=0.70) fail (88.46, 3.129, 0.0) -> stop pretrained fine-tune route (no post-hoc tuning). All learned routes closed: best learned five_12345 live 37/60=0.617; non-learned M660 template_match+LS live 19/20=0.95 best overall. Remaining: Qwen3-VL-8B 4-bit teacher/distillation untested, new task family, or honest boundary. Budget 2026-12-27 train 5/3 95.76min under explicit user authorization overrides. GOAL v3.82 report v3.109."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -9603,6 +9609,72 @@
     "m662": "tiny MLP learned probe failed synthetic acceptance: base 69.2% vs 100%, holdout 59.2% vs fixed 59.4%/LS 48.2%; no GIMP live; learned-probe route stopped",
     "best_gimp_live": "M660 traditional template_match+LS 19/20=0.95; learned best five_12345 37/60=0.617",
     "next": "M664 window-gated Florence DaViT 90M vision-tower fine-tune + lightweight correlation/spatial head on synthetic 5000 + training-domain 387/521, GIMP eval-only; acceptance holdout <=0.25px & GIMP <=0.15px/le1>=0.70"
+   },
+   "florence_finetune_m664": {
+    "date": "2026-12-27",
+    "status": "trained_ok_negative_acceptance_failed_pretrained_finetune_route_stopped",
+    "params": 93514753,
+    "vt_params": 90368000,
+    "epochs": 6,
+    "batch": 8,
+    "lr": 1e-05,
+    "n_train_pairs": 2521,
+    "train_seconds": 1093.7,
+    "train_minutes": 18.23,
+    "elapsed_seconds": 1248.7,
+    "gpu_mem_gb": 1.54,
+    "loss_history": [
+     59.97431,
+     59.93471,
+     59.92282,
+     59.91188,
+     59.86337,
+     59.8018
+    ],
+    "results": {
+     "synthetic_base_2000": {
+      "px": 10.1761,
+      "px_max": 32.413,
+      "le1": 0.0,
+      "clamp_mae": 13.82
+     },
+     "synthetic_holdout_600": {
+      "px": 88.4565,
+      "px_max": 301.918,
+      "le1": 0.0,
+      "clamp_mae": 14.433
+     },
+     "seed60": {
+      "px": 2.8492,
+      "px_max": 5.2427,
+      "keys": 13.544,
+      "le1": 0.0,
+      "clamp_mae": 11.4
+     },
+     "seed61": {
+      "px": 3.0703,
+      "px_max": 5.4825,
+      "keys": 14.212,
+      "le1": 0.0,
+      "clamp_mae": 12.7
+     },
+     "seed62": {
+      "px": 3.4681,
+      "px_max": 5.3246,
+      "keys": 15.906,
+      "le1": 0.0,
+      "clamp_mae": 13.0
+     }
+    },
+    "acceptance": {
+     "thresholds": "holdout<=0.25px AND GIMP avg<=0.15px AND avg le1>=0.70",
+     "holdout_px": 88.4565,
+     "gimp_avg_px": 3.1292,
+     "gimp_avg_le1": 0.0,
+     "pass": false
+    },
+    "conclusion": "Fine-tuning Florence-2-base DaViT 90.4M + pooled-difference MLP head 93.5M params on 2521 pairs (synth base 2000 + expanded 521; no GIMP) for 6 epochs 18.2min: MSE 59.97->59.80 nearly flat (~zero predictor); synth base 10.18px/holdout 88.46px; GIMP 2.849/3.070/3.468px le1 0/0/0. Acceptance fails -> stop pretrained fine-tune route (no post-hoc tuning). All learned routes closed: five_12345 live 37/60=0.617 best learned; non-learned M660 template_match+LS live 19/20=0.95 best overall. Remaining: Qwen3-VL-8B 4-bit teacher/distillation untested, new task family/appearance diversity, or honest boundary. 0 collection; GIMP eval-only.",
+    "evidence": "m664_florence_finetune_align.json, M664_RESULTS.md"
    }
   }
  },
