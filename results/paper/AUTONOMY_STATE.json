@@ -1,19 +1,19 @@
 {
- "version": 905,
- "updated": "2026-12-27T17:39:37",
- "last_run": "2026-12-27T17:39:37",
+ "version": 906,
+ "updated": "2026-12-28T00:12:49",
+ "last_run": "2026-12-28T00:12:49",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M666-readonly-standby-check",
-  "what": "Read-only standby check only (0 training, 0 collection, no model inference, no app launches, no file writes unless new user-authorized direction/new resources appear): verify AUTONOMY_STATE and git unpushed=0; if user provides new authorization (e.g., Qwen3-VL-8B 4-bit teacher/distillation, new task family/appearance diversity) then write new prereg and proceed; otherwise remain quiet (final honest boundary recorded: best learned five_12345 live 37/60=0.617; best non-learned M660 template_match+LS 19/20=0.95; M565 18/20=0.90; 10^10 untested; GIMP holdout clean)",
-  "moves": "H' standby: read-only health check awaiting user-authorized new route (no unverified exploration)",
-  "expected_delta": "read-only standby (no change); if new authorization arrives, new prereg + plan; 0 train/0 collect",
-  "stop_rule": "read-only checks only; 0 training, 0 collection, no model inference, no app launches, no commits unless new authorized work; do not alter result JSONs or GIMP data; no Florence",
-  "why": "M664 pretrained fine-tune failed; all learned routes closed; remaining Qwen3-VL-8B teacher/new task family require user authorization/direction; avoid idle unverified exploration",
-  "cost": "<=2min read-only; today 2026-12-27 train 5/3 override (95.76min), collect 0 cap null"
+  "id": "M668-readonly-standby-check",
+  "what": "Read-only standby check (0 training, 0 collection, no model inference, no app launches, no file writes unless new user-authorized direction/new resources appear): verify AUTONOMY_STATE and git unpushed=0; all learned routes incl M664 fine-tune and M667 Qwen3-VL-8B teacher closed; remaining only new task family/appearance diversity redesign (requires user direction) or honest boundary; if user gives new direction then new prereg and proceed; otherwise quiet standby",
+  "moves": "H' standby: read-only health check awaiting user direction on new task family or boundary record",
+  "expected_delta": "read-only standby (no change); if new direction arrives, new prereg + plan; 0 train/0 collect",
+  "stop_rule": "read-only checks only; 0 training, 0 collection, no inference, no app launches, no commits unless new authorized work; do not alter result JSONs or GIMP data",
+  "why": "M667 confirmed Qwen3-VL-8B zero-shot teacher not viable; every incremental/training/pretrained/teacher route tested and closed; only new task-family redesign or boundary record remains",
+  "cost": "<=2min read-only; today 2026-12-28 train 0 cap 600min weekday (new day), collect 0 cap null"
  },
  "attempts": [
   {
@@ -4535,6 +4535,11 @@
    "date": "2026-12-27",
    "action": "M665 M664 wrap-up + H' final boundary ledger + standby (read-only docs)",
    "result": "665-ok: report 6.3.36 + M486 section 8 final boundary + GOAL v3.83 + changelog v3.110; all learned routes closed; best learned 0.617, best non-learned 0.95; standby; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-28",
+   "action": "M667 window standalone Qwen3-VL-8B 4-bit zero-shot x-coordinate teacher probe on GIMP seed60 (40 imgs) + synthetic base 20 pairs (40 imgs)",
+   "result": "667-ok not viable: GIMP center MAE 17.41px disp MAE 4.30px le1 0/20; synth center 31.03px disp 20.30px le1 0/20; teacher_viable False -> close teacher route no distillation; 0 train/0 collect 61.3s"
   }
  ],
  "blockers": [
@@ -4571,16 +4576,15 @@
   }
  ],
  "budget": {
-  "date": "2026-12-27",
-  "train_runs_today": 5,
-  "train_minutes_today": 95.76,
+  "date": "2026-12-28",
+  "train_runs_today": 0,
+  "train_minutes_today": 0.0,
   "train_minutes_cap": 600,
   "nonworkday_train_runs_cap": 3,
-  "cap_basis": "2026-12-27 is Sunday (non-workday): <=3 training runs/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
+  "cap_basis": "2026-12-28 is Monday (weekday): <=600 training minutes/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 0,
   "collect_cap": null,
-  "collect_cap_note": "unlimited per user approval 2026-12-20 (docs/AUTONOMY.md v1.8)",
-  "override_note": "2026-12-27 M659 (30.05min) + M664 (18.23min) runs under explicit user authorization ('授权'/'授权放开') over nonworkday cap 3; total train 5/3 runs 95.76min"
+  "collect_cap_note": "unlimited per user approval 2026-12-20 (docs/AUTONOMY.md v1.8)"
  },
  "rules": {
   "no_destructive": true,
@@ -5484,7 +5488,8 @@
   "m662_learned_probe_policy_662_ok_failed": "M662 small learned probe/mechanism-adaptive policy 662-OK but SYNTHETIC ACCEPTANCE FAILED (tiny MLP <3k params 7->32->32->4; 4000 synthetic M658 episodes train 48.4s; 0 collect): paired 1000 episodes: base fixed/LS 100%/100% vs learned 69.2% (keys 29.11); holdout fixed 59.4%/LS 48.2%/learned 59.2% (keys 32.70 vs 35.01/34.11; gain err median 0.526). Criterion (holdout success >=max+0.02 or equal success & keys<=min-1) NOT met -> per prereg no GIMP live run, learned-probe route stopped. M660 traditional template_match+LS 19/20=0.95 remains best GIMP live; learned best five_12345 37/60=0.617. Remaining learned direction only pretrained vision tower fine-tune (Florence DaViT 90M <1e8, window-gated) or big teacher/new task family. GOAL v3.80 report v3.107.",
   "m663_m662_consolidated_663_ok": "M663 M662 wrap-up + pretrained-finetune window plan 663-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.35 added (M662 tiny MLP <3k params 4000 synthetic episodes 48.4s; base fixed/LS 100%/100% vs learned 69.2%; holdout fixed 59.4%/LS 48.2%/learned 59.2% keys 32.7 gain err 0.526; acceptance failed -> no GIMP live, learned-probe route stopped; M660 traditional template_match+LS 19/20=0.95 remains best GIMP live; learned best five_12345 37/60=0.617). M486 section 8 updated: remaining learned option M664 window-gated (00:00-07:00 or new auth) Florence DaViT vision-tower 90M fine-tune + lightweight correlation/spatial head on synthetic 5000 + training-domain 387/521, GIMP eval-only; acceptance holdout <=0.25px & GIMP <=0.15px/le1>=0.70 else stop; backup big teacher/new task family. GOAL v3.81 report v3.108.",
   "m664_florence_finetune_664_ok_failed": "M664 user-authorized Florence-2-base DaViT vision-tower fine-tune + pooled-difference MLP head 664-OK but ACCEPTANCE FAILED (params 93,514,753 <1e8: DaViT 90,368,000 + head 3.15M; input 256x192; 2521 pairs = synthetic base 2000 + expanded 521, no GIMP; 6 epochs batch8 lr1e-5; train 1093.7s=18.23min, 0 collect): MSE px 59.974->59.802 nearly flat; eval flip TTA: synth base 10.176px le1 0, holdout 88.457px le1 0; GIMP seed60/61/62 2.849/3.070/3.468px keys 13.5-15.9 le1 0/0/0 clamp MAE 11.4-13.0. Acceptance thresholds (holdout<=0.25px, GIMP<=0.15px, le1>=0.70) fail (88.46, 3.129, 0.0) -> stop pretrained fine-tune route (no post-hoc tuning). All learned routes closed: best learned five_12345 live 37/60=0.617; non-learned M660 template_match+LS live 19/20=0.95 best overall. Remaining: Qwen3-VL-8B 4-bit teacher/distillation untested, new task family, or honest boundary. Budget 2026-12-27 train 5/3 95.76min under explicit user authorization overrides. GOAL v3.82 report v3.109.",
-  "m665_final_boundary_665_ok": "M665 M664 wrap-up + H' final boundary ledger 665-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.36 added (M664 Florence DaViT 93.5M fine-tune + pooled-diff head: 2521 pairs, 6ep 18.23min, MSE 59.97->59.80 flat; synth base 10.176px/holdout 88.457px; GIMP 2.849/3.070/3.468px le1 0/0/0; acceptance failed -> stop pretrained fine-tune). All learned routes closed: best learned five_12345 two-pass live 37/60=0.617; non-learned M660 template_match+LS live 19/20=0.95 best overall (beats M565 18/20=0.90). Final honest boundary: 10^8 offline learned policy did not beat traditional 19/20; open-GUI parity with 10^10 untested (10^10 untested); remaining Qwen3-VL-8B 4-bit teacher/distillation, new task family, or boundary record; standby awaiting new authorization. GOAL v3.83 report v3.110."
+  "m665_final_boundary_665_ok": "M665 M664 wrap-up + H' final boundary ledger 665-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.36 added (M664 Florence DaViT 93.5M fine-tune + pooled-diff head: 2521 pairs, 6ep 18.23min, MSE 59.97->59.80 flat; synth base 10.176px/holdout 88.457px; GIMP 2.849/3.070/3.468px le1 0/0/0; acceptance failed -> stop pretrained fine-tune). All learned routes closed: best learned five_12345 two-pass live 37/60=0.617; non-learned M660 template_match+LS live 19/20=0.95 best overall (beats M565 18/20=0.90). Final honest boundary: 10^8 offline learned policy did not beat traditional 19/20; open-GUI parity with 10^10 untested (10^10 untested); remaining Qwen3-VL-8B 4-bit teacher/distillation, new task family, or boundary record; standby awaiting new authorization. GOAL v3.83 report v3.110.",
+  "m667_qwen3vl_teacher_probe_667_ok_not_viable": "M667 window (00:00-07:00 authorized) standalone teacher probe 667-OK NOT VIABLE (0 train/0 collect; Qwen3-VL-8B 4-bit NF4 local 6.75GB, 80 images, 61.3s incl 31s load): GIMP seed60 zero-shot x-coordinate center MAE 17.41px (median 19.0/max 36.5); pair displacement MAE 4.299px keys 19.726 le1 0/20 clamp MAE 11.90; synthetic base center MAE 31.03px displacement 20.30px le1 0/20. teacher_viable False -> per prereg no distillation, close Qwen teacher route. Remaining only new task family/appearance diversity redesign or honest boundary; non-learned M660 template_match+LS 19/20=0.95 best; learned five_12345 37/60=0.617; 10^10 untested. GOAL v3.84 report v3.111."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -9692,6 +9697,44 @@
     "closed_learned_routes": "five_12345 0.617 best; M643/M652 weighted loss neg; M653 expanded unweighted collapse; M636 translation TTA mixed; M638 robust aggregation neg; M644 train-domain gain neg; M657 frozen Florence neg; M659 compact synth align net failed; M662 learned probe failed; M664 Florence fine-tune failed",
     "remaining": "Qwen3-VL-8B-Instruct 4-bit teacher/distillation untested on this task; new task family/appearance diversity redesign; or honest boundary record; 10^10 untested",
     "standby": "no auto training/collection/inference without new user authorization"
+   },
+   "qwen3vl_teacher_probe_m667": {
+    "date": "2026-12-28",
+    "status": "probe_ok_teacher_not_viable_closed_no_distillation",
+    "model": "Qwen3-VL-8B-Instruct 4-bit NF4 local cache",
+    "mem_gb": 6.75,
+    "elapsed_seconds": 61.3,
+    "n_images": 80,
+    "gimp_center_err_px": {
+     "mae": 17.41,
+     "median": 18.995,
+     "max": 36.481,
+     "p90": 33.033
+    },
+    "gimp_pair_disp": {
+     "n": 20,
+     "px_mae": 4.2992,
+     "px_max": 12.9761,
+     "keys_mae": 19.726,
+     "le1key_rate": 0.0,
+     "clamp_hit1": 0.05,
+     "clamp_mae": 11.9
+    },
+    "synth_center_err_px": {
+     "mae": 31.034,
+     "median": 23.834,
+     "max": 172.623
+    },
+    "synth_pair_disp": {
+     "n": 20,
+     "px_mae": 20.2957,
+     "px_max": 77.5421,
+     "le1key_rate": 0.0,
+     "clamp_mae": 16.0
+    },
+    "teacher_viable": false,
+    "conclusion": "Qwen3-VL-8B 4-bit zero-shot single-image x-coordinate probe outputs coarse values (196/206); GIMP center MAE 17.41px, displacement MAE 4.30px le1 0/20; synthetic center 31.03px displacement 20.30px le1 0/20; not viable -> no distillation, close Qwen teacher route. All remaining learned/teacher routes closed; only new task family redesign or honest boundary. Non-learned M660 19/20=0.95 best; learned five_12345 37/60=0.617; 0 train/0 collect; GIMP eval-only.",
+    "evidence": "m667_qwen3vl_teacher_probe.json, M667_RESULTS.md"
    }
   }
  },
