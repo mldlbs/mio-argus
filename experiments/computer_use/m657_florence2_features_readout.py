@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(r"D:\work\code\nanoGPT")
-sys.path.insert(0, str(ROOT / "artifacts/computer_use/m5v/scratch/timm_shim"))
+sys.path.insert(0, str(ROOT / "experiments/computer_use/timm_stub"))
 os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["TRANSFORMERS_OFFLINE"] = "1"
 

@@ -5,7 +5,7 @@
 
 ## 1. 结果（`experiments/computer_use/m657_florence2_features_readout.py` → `results/computer_use/m657_florence2_features_readout.json`）
 
-- 实现：audit_env（system Python 3.12 / torch 2.11 cu128 / transformers 4.51.3）；本地缓存 remote-code Florence-2-base（模型权重全部正确加载；`from timm.layers import DropPath, trunc_normal_` 用轻量 shim 提供，离线无 timm 安装）；图像 768×768 CLIP 归一化；冻结 `model._encode_image` 得 [B,577,768] token 特征 → 空间 token mean+std 池化 1536 维/图；pair=[cur,tgt,cur−tgt] 4608 维；训练域 `expanded_seed63_manifest.json` 521 样本（硬断言无 gimp）；GIMP seed60/61/62 离线留出（各 20 任务，eval-only 不调参）。
+- 实现：audit_env（system Python 3.12 / torch 2.11 cu128 / transformers 4.51.3）；本地缓存 remote-code Florence-2-base（模型权重全部正确加载；`from timm.layers import DropPath, trunc_normal_` 用轻量 shim 提供，已提交至 `experiments/computer_use/timm_stub/`，离线无 timm 安装）；图像 768×768 CLIP 归一化；冻结 `model._encode_image` 得 [B,577,768] token 特征 → 空间 token mean+std 池化 1536 维/图；pair=[cur,tgt,cur−tgt] 4608 维；训练域 `expanded_seed63_manifest.json` 521 样本（硬断言无 gimp）；GIMP seed60/61/62 离线留出（各 20 任务，eval-only 不调参）。
 - 读数器：主 MLP 4608→512 ReLU→1（Adam lr1e-3 wd1e-4 batch32 300ep MSE seed0；训练末 loss 1.5e-5，明显过拟合）；副 ridge λ=1.0 闭式解。
 
 | 读数器（GIMP 离线，n=20/套） | 视觉 MAE px（seed60/61/62） | 键当量 MAE | ≤1 键率 | clamp hit±1 / MAE |
