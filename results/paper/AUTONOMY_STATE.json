@@ -1,19 +1,19 @@
 {
- "version": 894,
- "updated": "2026-12-27T03:09:27",
- "last_run": "2026-12-27T03:09:27",
+ "version": 895,
+ "updated": "2026-12-27T08:42:18",
+ "last_run": "2026-12-27T08:42:18",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M656-readonly-standby-check",
-  "what": "Read-only standby check only (0 training, 0 collection, no model inference, no app launches, no file writes unless new user-authorized direction/new resources appear): verify AUTONOMY_STATE and git working tree clean/unpushed=0; if user provides new authorization (e.g., pretrained backbone weights download or >1e8 boundary, or new task family/appearance diversity redesign) then write new prereg and proceed; otherwise remain quiet with no new commits (H' honest boundary recorded: five_12345 live 37/60=0.617 vs M565 18/20=0.90; 10^10 untested; GIMP holdout clean)",
-  "moves": "H' standby: read-only health check awaiting user-authorized new route (no unverified exploration)",
-  "expected_delta": "read-only standby (no change); if new authorization arrives, new prereg + plan; 0 train/0 collect",
-  "stop_rule": "read-only checks only; 0 training, 0 collection, no model inference, no app launches, no commits unless new authorized work; do not alter result JSONs or GIMP data; no Florence",
-  "why": "all training/inference modification routes have been tested and closed with honest negatives; remaining options require user authorization (pretrained backbone download/>1e8) or new task family redesign; avoid idle unverified exploration",
-  "cost": "<=2min read-only; today 2026-12-27 train 3/3 runs/47.48min non-workday cap reached, collect 0 cap null"
+  "id": "M657-pretrained-backbone-window-route",
+  "what": "Window-gated (execute ONLY when local time 00:00-07:00, where user granted no-authorization + all limits open; outside window do read-only standby): pre-register and execute pretrained-backbone route for H'. In window: (1) probe cached pretrained models (Florence-2-base 0.23B, Qwen3-VL-8B-Instruct 8B) and network download availability (e.g., torchvision ResNet/ViT/ConvNeXt weights if network works); (2) choose strongest feasible backbone <=12GB GPU; pre-register frozen-backbone pixel-shift regressor (readout on features + target pixels) trained on 521 expanded training-domain manifest and/or 387 samples (hard assert no gimp), evaluate on GIMP seed60/61/62 offline sets (and if promising live two-pass on task specs) vs five_12345 0.263-0.374px/mean le1 0.433 and M565 18/20; (3) parameter boundary and daily training run cap are OPEN within 00:00-07:00 window per user instruction, but GIMP remains evaluation-only no training/tuning; record honest results; verdict 657-ok = prereg + pretrained backbone probe/training/eval complete (or honest failure recorded); 0 collection unless needed and window allows; if outside window: read-only standby check only, no file writes",
+  "moves": "H' route change in authorized 00:00-07:00 window: pretrained backbone (>1e8 allowed in window) evaluated on GIMP holdout vs five_12345",
+  "expected_delta": "pretrained backbone probe/prereg + eval results (backbone features + readout trained on training-domain samples; GIMP seed60/61/62 offline and possibly live); GOAL increment; changelog increment",
+  "stop_rule": "Execute only inside local 00:00-07:00 window (user authorization); outside window read-only standby. Inside window all limits open (pretrained models/download, >1e8 params, training caps); GIMP holdout evaluation-only no training/tuning; hard assert no gimp in training; check GPU memory <=12GB and save partial results; honest reporting.",
+  "why": "User granted nightly 00:00-07:00 open-limits window without authorization; remaining H' progress requires pretrained backbone or new task family after small-model routes closed at live 37/60=0.617",
+  "cost": "window 00:00-07:00 up to 7h; outside window 0; today 2026-12-27 train 3/3 cap reached, collect 0 cap null"
  },
  "attempts": [
   {
@@ -4480,6 +4480,11 @@
    "date": "2026-12-27",
    "action": "M655 H' boundary decision brief + standby (read-only docs)",
    "result": "655-ok: report 6.3.33 + M486 section 8 + GOAL v3.73 + changelog v3.100; best five_12345 live 37/60=0.617 offline mean le1 0.433; standby awaiting user direction; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-27",
+   "action": "Record user authorization window 00:00-07:00 daily: no authorization needed, all limits open; probe env (RTX3060 12GB, cached Florence-2-base/Qwen3-VL-8B); set window-gated next action",
+   "result": "state updated; current time 08:41 outside window -> continue standby until 00:00; 0 train/0 collect"
   }
  ],
  "blockers": [
@@ -4513,14 +4518,6 @@
    "id": "settle-pixel-restoration",
    "date": "2026-12-19",
    "summary": "Pixel-exact restoration after multi-toggle Temporal sequences not achieved by settle waiting: M313 0.7s settle partial (final pd max 0.2831, 2/4 >0.05) and M315 2.0s settle partial (final pd max 0.1582, 2/4 >0.05) while checked/symdiff restored 4/4; route stopped after 2 partials per section 5; do not repeat same pixel criterion; checked-state restoration remains primary evidence."
-  },
-  {
-   "since": "2026-12-26T12:10:40",
-   "kind": "external_push_blocker",
-   "detail": "2026-12-26 push blocker: git push to origin master returns 403 'remote: You must verify your email address' (GitHub account mldlbs requires email verification); local commit e33c173 (M639 docs, GOAL v3.57/report v3.84/state v878) is committed locally but unpushed; subsequent commits also unpushed until user verifies GitHub email.",
-   "action": "needs_user_github_email_verification",
-   "resolved": "2026-12-26T13:35:34",
-   "resolution": "GitHub email verified by user; all local commits pushed (unpushed=0)"
   }
  ],
  "budget": {
@@ -5425,7 +5422,8 @@
   "m652_weighted_loss_seed7_expanded_652_ok_negative": "M652 expanded 521-sample |y|-weighted MSE seed7 training + GIMP three-set eval 652-OK NEGATIVE (2026-12-27 Sunday non-workday 1->2/3 runs; 1 train 962.55s=16.04min, 0 collect; 521 samples Scribus 179/Inkscape 184/Blender 158; seed7 final weighted loss 0.10387; checkpoint m652_seed7_expanded_weighted.pt; params 82.2M<1e8): seed7 TTA px 0.742/0.702/1.043 keys 3.63/3.31/4.78 le1 0.25/0.15/0.05 clamp MAE 2.10/2.10/2.80 (better than M643 seed6 1.12-1.44px but still far worse than unweighted five_12345 baseline 0.280/0.263/0.374 le1 0.50/0.50/0.30 clamp MAE 0.70/0.50/0.80). Ensembles degraded: five_23457 0.374/0.333/0.470; five_12347 0.382/0.355/0.508; six_123457 0.347/0.313/0.477; <=1key mostly lower. No gain -> weighted-loss route negative twice (M643/M652) stop; keep five_12345 best ensemble. Budget 2026-12-27 train 2/3 32.14min; next M653 unweighted standard MSE seed8 on expanded 521 (one slot left today). GOAL v3.70 report v3.97.",
   "m653_expanded_mse_seed8_653_ok_negative": "M653 expanded 521-sample unweighted MSE seed8 training + GIMP three-set eval 653-OK NEGATIVE (2026-12-27 Sunday non-workday 2->3/3 runs; 1 train 920.14s=15.34min, 0 collect; 521 samples; seed8 final MSE 0.01942, loss oscillated 0.019-0.051 late; checkpoint m653_seed8_expanded_mse.pt; params 82.2M<1e8): seed8 TTA collapse px 3.968/3.767/3.705 keys 19.26/18.04/17.17 le1 0.05/0.05/0.00 clamp MAE 10.55/10.10/6.55; seed60 mean d_pred -0.0064 vs d_true -0.0006. Ensembles degraded: five_23458 0.644/0.623/0.488; five_12348 0.676/0.678/0.478; six_123458 0.609/0.614/0.428 vs five_12345 baseline 0.280/0.263/0.374. No gain -> training modification routes negative three times (M643/M652/M653) closed; keep five_12345 best frozen ensemble (live 37/60=0.617 across three task-spec sets; offline px 0.263-0.374 mean le1 0.433). Budget 2026-12-27 train 3/3 47.48min; next M654 boundary wrap-up. GOAL v3.71 report v3.98.",
   "m654_m653_boundary_consolidated_654_ok": "M654 M653 wrap-up + H' route boundary ledger 654-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.32 added (three training attempts table: M643 weighted seed6 old 387 px 1.124-1.441; M652 weighted seed7 expanded 521 px 0.702-1.043; M653 unweighted MSE seed8 expanded 521 collapse px 3.705-3.968 le1 0.05/0.05/0.00 clamp MAE 10.55/10.10/6.55; ensembles all worse than five_12345 baseline 0.280/0.263/0.374). M486 section 8 boundary ledger: all training modification routes (M643/M652/M653) and inference-time routes (M636/M638/M644) closed; best frozen policy five_12345 TTA two-pass live 37/60=0.617 across three independent task-spec sets; offline 0.263-0.374px mean le1 0.433; still below M565 18/20=0.90; remaining options pretrained backbone (download/auth likely >1e8), new task family/appearance diversity, or honest boundary record; 10^10 untested; GIMP no tuning. GOAL v3.72 report v3.99.",
-  "m655_boundary_brief_655_ok": "M655 H' boundary decision brief + standby 655-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.33 added (best frozen policy five_12345 flip-equivariant TTA 68.5M: pure learned two-pass live 37/60=0.617 across three independent task-spec sets 12/20,11/20,14/20; <=0.5key 30/60; audit median 1px max 2-3px; offline 0.280/0.263/0.374px mean le1 0.433 clamp MAE 0.70/0.50/0.80; two-pass optimal; vs M565 handcrafted 18/20=0.90 difference 4/20 live; 10^10 untested; not claiming arbitrary GUI). Closed routes listed (training M643/M652/M653; inference M636/M638/M644; Route B; Florence line). Remaining options: pretrained backbone (download/authorization, likely >1e8), new task family/appearance diversity, or honest boundary record; standby no auto exploration without new authorization. GOAL v3.73 report v3.100."
+  "m655_boundary_brief_655_ok": "M655 H' boundary decision brief + standby 655-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.33 added (best frozen policy five_12345 flip-equivariant TTA 68.5M: pure learned two-pass live 37/60=0.617 across three independent task-spec sets 12/20,11/20,14/20; <=0.5key 30/60; audit median 1px max 2-3px; offline 0.280/0.263/0.374px mean le1 0.433 clamp MAE 0.70/0.50/0.80; two-pass optimal; vs M565 handcrafted 18/20=0.90 difference 4/20 live; 10^10 untested; not claiming arbitrary GUI). Closed routes listed (training M643/M652/M653; inference M636/M638/M644; Route B; Florence line). Remaining options: pretrained backbone (download/authorization, likely >1e8), new task family/appearance diversity, or honest boundary record; standby no auto exploration without new authorization. GOAL v3.73 report v3.100.",
+  "authorization_window_00_07_limits_open": "User instruction 2026-12-27: 00:00-07:00 local no authorization needed, all limits open. Recorded in authorization_window. Current local time 08:41 outside window -> standby; next 00:00-07:00 window execute high-leverage pretrained-backbone route (cached Florence-2-base 0.23B / Qwen3-VL-8B-Instruct 8B on RTX 3060 12GB; or download weights if network; >1e8 allowed in window; GIMP holdout remains eval-only no tuning unless explicitly allowed in window)."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -9263,5 +9261,14 @@
   "note": "the guard must stay below the cadence or every other cycle is blocked by it; 30 min cadence -> 20 min guard"
  },
  "m4_complete": true,
- "m5_active": true
+ "m5_active": true,
+ "authorization_window": {
+  "user_message_date": "2026-12-27",
+  "window_local": "00:00-07:00",
+  "daily": true,
+  "no_authorization_needed": true,
+  "all_limits_open": true,
+  "note": "User instruction 2026-12-27: during 00:00-07:00 local, autonomous work needs no authorization and all limits are open (including pretrained backbone use/download, >1e8 parameter boundary, training/collection caps within window, new task family). Outside 00:00-07:00 normal caps/rules apply.",
+  "outside_window": "normal AUTONOMY.md caps and rules (standby at M655 honest boundary unless authorized)"
+ }
 }
