@@ -1,0 +1,65 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M662 Part A small learned probe/mechanism-adaptive policy (<3k params MLP) on synthetic M658 dynamics: two probes k=5,k=10 -> features 7 -> gain correction (tanh ±0.7) + aux delay/nonlin/boundary logits; trained 4000 episodes base+holdout; evaluated paired 1000 episodes base/holdout vs fixed-probe and LS online baselines; 0 collection, no GIMP training",
+  "params": 1444,
+  "train_seconds": 48.4,
+  "elapsed_seconds": 50.2,
+  "device": "cuda",
+  "checkpoint": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/m662_probe_policy.pt",
+  "synthetic_holdout_acceptance": {
+   "criterion": "holdout learned success >= max(fixed,ls)+0.02 OR (success >= max and keys <= min-1)",
+   "holdout_fixed_success": 0.594,
+   "holdout_ls_success": 0.482,
+   "holdout_learned_success": 0.592,
+   "holdout_learned_keys": 32.7,
+   "holdout_min_baseline_keys": 34.11,
+   "pass": false
+  }
+ },
+ "results": {
+  "base_fixed_probe": {
+   "n": 1000,
+   "success_n": 1000,
+   "success_le1key_rate": 1.0,
+   "total_keys_mean": 28.05,
+   "gain_rel_err_median": 0.0
+  },
+  "base_ls_online": {
+   "n": 1000,
+   "success_n": 1000,
+   "success_le1key_rate": 1.0,
+   "total_keys_mean": 28.05,
+   "gain_rel_err_median": 0.0
+  },
+  "base_learned_probe": {
+   "n": 1000,
+   "success_n": 692,
+   "success_le1key_rate": 0.692,
+   "total_keys_mean": 29.11,
+   "gain_rel_err_median": 0.0099
+  },
+  "holdout_fixed_probe": {
+   "n": 1000,
+   "success_n": 594,
+   "success_le1key_rate": 0.594,
+   "total_keys_mean": 35.01,
+   "gain_rel_err_median": 0.0
+  },
+  "holdout_ls_online": {
+   "n": 1000,
+   "success_n": 482,
+   "success_le1key_rate": 0.482,
+   "total_keys_mean": 34.11,
+   "gain_rel_err_median": 0.2387
+  },
+  "holdout_learned_probe": {
+   "n": 1000,
+   "success_n": 592,
+   "success_le1key_rate": 0.592,
+   "total_keys_mean": 32.7,
+   "gain_rel_err_median": 0.5259
+  }
+ },
+ "verdict": "662-partA-ok"
+}
