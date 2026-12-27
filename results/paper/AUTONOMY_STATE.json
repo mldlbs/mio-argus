@@ -1,19 +1,19 @@
 {
- "version": 897,
- "updated": "2026-12-27T09:14:31",
- "last_run": "2026-12-27T09:14:31",
+ "version": 898,
+ "updated": "2026-12-27T09:36:07",
+ "last_run": "2026-12-27T09:36:07",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M658-synth-data-engine-s0",
-  "what": "Implement S0 offline procedural synthetic renderer + synthetic benchmark per docs/H_PRIME_DEEP_REVIEW.md: pure Python/PIL/numpy/OpenCV script experiments/computer_use/m658_synth_renderer.py generating random UI/canvas screenshots + target templates + exact subpixel center displacement labels + probe-response environment (action k -> shift k*px_per_key) with domain randomization (backgrounds/textures/colors/saturation/noise/compression/resolution/zoom 0.5-4x/displacements 0.2-100 keys/anti-aliasing/blur); generate 10^4-10^5 labeled pairs + synthetic new-style holdout (no GIMP data, 0 collection); verify label exactness (analytic center known; check detector-free geometry invariants), storage/time; verdict 658-ok = renderer + dataset + synthetic holdout + JSON/MD + check_status_numbers; 0 train/0 collect; GIMP untouched; outside 00:00-07:00 window this is CPU/code work only (no H' training run). After S0 -> S1 Siamese subpixel alignment network on synthetic data.",
-  "moves": "H' paradigm pivot S0: offline procedural synthetic renderer + labeled subpixel-shift dataset and probe-response environment (zero collection, no GIMP)",
-  "expected_delta": "m658 renderer script + synthetic dataset/holdout + generation stats + M658_RESULTS.md; verdict 658-ok; GOAL v3.76; changelog v3.103; 0 train/0 collect; enables S1 10^8 alignment",
-  "stop_rule": "CPU/light work only (no GIMP access/collection/training; no H' training run); deterministic seed; exact analytic labels; save JSON; keep synthetic artifacts under artifacts/computer_use/m5v/ scratch; stop if generation infeasible; honest reporting",
-  "why": "Deep review found old 521-sample CNN route dead-end; synthetic data removes data bottleneck offline and active probing leverages environment feedback; S0 is first prerequisite toward C1/C3",
-  "cost": "1-2h CPU/light work; 0 train/0 collect; outside window (normal rules: code/data generation only, no training launch)"
+  "id": "M659-synth-alignment-network-vs-traditional",
+  "what": "Window-gated (execute ONLY inside local 00:00-07:00 user open-limits window OR with explicit new authorization; outside window read-only standby): prereg + run visual alignment network (Siamese or cost-volume spatial-softmax, <=1e8, ideally small first e.g. 2-20M conv) trained on synthetic base 2000 pairs (with horizontal flip augmentation) and compare vs M658 traditional baselines (template_match/phase/centroid) on synthetic base/holdout analytic labels and GIMP seed60/61/62 offline eval-only (no tuning): report visual px MAE/max, key-equiv, <=1key, clamp MAE; acceptance to proceed M660: synthetic holdout <=0.25px AND GIMP <=0.15px/<=1key >=0.70; if not met stop this network route and prefer traditional template match + mechanism identification; 0 collect; GIMP untouched; no RL/distillation; no seed60/61/62 model selection",
+  "moves": "H' modified plan M659: synthetic-pretrained subpixel alignment network vs traditional visual baselines (window-gated; 0 collection)",
+  "expected_delta": "M659 prereg + train/eval JSON + M659_RESULTS.md: synth base/holdout + GIMP offline metrics vs M658 traditional baselines and five_12345; verdict 659-ok; GOAL v3.77; changelog v3.104",
+  "stop_rule": "Execute only inside local 00:00-07:00 window or with explicit authorization; no GIMP training/tuning/collection; hard assert no gimp in training; save partial results; honest reporting; if acceptance thresholds fail stop network route; no 80M training unless prereg says feasible",
+  "why": "M658 showed synthetic env works and traditional template_match reaches 0.19-0.21px/le1 0.55-0.65 on GIMP; before any 80M/RL/distillation must test whether a learned alignment network adds value over simple traditional methods (user-modified plan M659)",
+  "cost": "window 00:00-07:00 up to 7h; outside window 0; today 2026-12-27 train 3/3 cap reached, collect 0 cap null"
  },
  "attempts": [
   {
@@ -4495,6 +4495,11 @@
    "date": "2026-12-27",
    "action": "Deep thinking/review (user-requested): audit all evidence, formalize goal layers, diagnose failure root causes, design new synthetic-data + learned active-probing + distillation paradigm, write docs/H_PRIME_DEEP_REVIEW.md",
    "result": "deep review completed; route reframed M658 to S0 synthetic renderer; C2 10^10 comparison blocked (no weights/network); timm stub committed; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-27",
+   "action": "M658 modified-approved synth visual+dynamics env (base 2000+holdout 600), real training dynamics diff, fixed vs LS probe ID, traditional align baselines on synth+GIMP offline",
+   "result": "658-ok: holdout fixed 66.7% vs LS 59.0%; GIMP template_match 0.19-0.21px le1 0.55-0.65, phase 2.6-3.3px le1 0, centroid circular; base 2000/holdout 600; 0 collect/0 train"
   }
  ],
  "blockers": [
@@ -5435,7 +5440,8 @@
   "m655_boundary_brief_655_ok": "M655 H' boundary decision brief + standby 655-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.33 added (best frozen policy five_12345 flip-equivariant TTA 68.5M: pure learned two-pass live 37/60=0.617 across three independent task-spec sets 12/20,11/20,14/20; <=0.5key 30/60; audit median 1px max 2-3px; offline 0.280/0.263/0.374px mean le1 0.433 clamp MAE 0.70/0.50/0.80; two-pass optimal; vs M565 handcrafted 18/20=0.90 difference 4/20 live; 10^10 untested; not claiming arbitrary GUI). Closed routes listed (training M643/M652/M653; inference M636/M638/M644; Route B; Florence line). Remaining options: pretrained backbone (download/authorization, likely >1e8), new task family/appearance diversity, or honest boundary record; standby no auto exploration without new authorization. GOAL v3.73 report v3.100.",
   "authorization_window_00_07_limits_open": "User instruction 2026-12-27: 00:00-07:00 local no authorization needed, all limits open. Recorded in authorization_window. Current local time 08:41 outside window -> standby; next 00:00-07:00 window execute high-leverage pretrained-backbone route (cached Florence-2-base 0.23B / Qwen3-VL-8B-Instruct 8B on RTX 3060 12GB; or download weights if network; >1e8 allowed in window; GIMP holdout remains eval-only no tuning unless explicitly allowed in window).",
   "m657_florence2_frozen_features_657_ok_negative": "M657 pretrained backbone v1 (Florence-2-base frozen features + readout) 657-OK NEGATIVE (user authorized; 0 collect/0 formal H' train; 63.9s GPU; RTX3060 12GB): local offline Florence-2-base remote-code checkpoint loaded in audit_env transformers 4.51.3 with timm shim (DropPath/trunc_normal); vision_tower 90,368,000 params, total 231,414,016; frozen _encode_image tokens [B,577,768] mean+std -> 1536/img pair 4608; trained readout on expanded 521-sample manifest (no gimp); GIMP seed60/61/62 offline: MLP readout px 30.62/33.49/28.98 le1 0 (train loss 1.5e-5 overfit), ridge px 5.51/6.51/6.67 le1 0; far worse than five_12345 0.263-0.374px mean le1 0.433. Frozen global pooled features insufficient for fine pixel localization; negative result recorded. Next M658 window-gated (00:00-07:00 or re-authorized): fine-tune Florence DaViT vision tower 90M + lightweight spatial head (flip augmentation/TTA) or Qwen3-VL-8B-Instruct 4-bit. GOAL v3.74 report v3.101.",
-  "deep_review_reframe_m658_synthetic_s0": "User asked for 1h deep thinking; completed systematic deep review at docs/H_PRIME_DEEP_REVIEW.md and reframed H' route: formal goal layers C1 narrow specialist testable / C2 open-general untestable (no 10^10 weights) & likely false / C3 must beat M565 handcrafted 18/20=0.90; audit of evidence (five_12345 live 37/60=0.617, offline 0.263-0.374px mean le1 0.433; closed routes M636/M638/M643/M644/M652/M653/M657); root causes (sample/param mismatch, 62% train <=5 keys vs 0/60 GIMP <=5, 9% domain shift, feedback underused as re-prediction not system ID, eval-leak, no synthetic/active-probing/distillation); new paradigm Pillar A offline synthetic renderer, Pillar B 10^8 correlated subpixel alignment + learned active probing/online gain ID, Pillar C teacher distillation from cached Qwen3-VL-8B 4-bit/Florence; S0-S5 plan with falsifiable thresholds and stop rules; M658 changed from Florence fine-tune to S0 synthetic renderer; no seed/TTA/loss tweaks. Also moved Florence timm stub into repo experiments/computer_use/timm_stub per STRUCTURE. 0 train/0 collect. GOAL v3.75 report v3.102."
+  "deep_review_reframe_m658_synthetic_s0": "User asked for 1h deep thinking; completed systematic deep review at docs/H_PRIME_DEEP_REVIEW.md and reframed H' route: formal goal layers C1 narrow specialist testable / C2 open-general untestable (no 10^10 weights) & likely false / C3 must beat M565 handcrafted 18/20=0.90; audit of evidence (five_12345 live 37/60=0.617, offline 0.263-0.374px mean le1 0.433; closed routes M636/M638/M643/M644/M652/M653/M657); root causes (sample/param mismatch, 62% train <=5 keys vs 0/60 GIMP <=5, 9% domain shift, feedback underused as re-prediction not system ID, eval-leak, no synthetic/active-probing/distillation); new paradigm Pillar A offline synthetic renderer, Pillar B 10^8 correlated subpixel alignment + learned active probing/online gain ID, Pillar C teacher distillation from cached Qwen3-VL-8B 4-bit/Florence; S0-S5 plan with falsifiable thresholds and stop rules; M658 changed from Florence fine-tune to S0 synthetic renderer; no seed/TTA/loss tweaks. Also moved Florence timm stub into repo experiments/computer_use/timm_stub per STRUCTURE. 0 train/0 collect. GOAL v3.75 report v3.102.",
+  "m658_synth_env_658_ok": "M658 modified-approved synthetic visual+dynamics env + baselines 658-OK (0 collect/0 train; CPU 99.8s gen + 16.2s align): base 2000 + holdout 600 pairs analytic labels; base d_px abs median 8.59/max 32.41px pkk 0.10-0.60; holdout mechanics nonlinearity p 0.7-1.5, boundary clamp 48.8%, delay 66.7%, occlusion/morph, d_px median 35.58/max 301.9px; real training-app dynamics (12 non-GIMP collections, 238 tasks) pkk median 1.26 range 0.256-9.96, dose median 8, steps/task 1.2; synthetic detector-vs-analytic median 0.22-0.25px but max 248-337px (distractor/occlusion failures). Online ID baseline (analytic center): base fixed/LS 100%/100%; holdout fixed 66.7% vs LS 59.0% (LS gain err median 0.15; nonlinearity hurts LS). Traditional align: GIMP seed60/61/62 template_match px 0.191/0.191/0.209 le1 0.55/0.65/0.55; phase 2.59/2.88/3.29px le1 0; centroid_M550 0.0001px/le1 1.0 is tautological (d_true defined by same frozen detector). Synthetic base/holdout centroid 3.35/26.11px exposes occlusion/distractor failure modes. GOAL v3.76 report v3.103; next M659 window-gated alignment network vs traditional baselines (no 80M until prereg acceptance thresholds)."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -9312,6 +9318,96 @@
     "new_paradigm": "Pillar A offline procedural synthetic renderer (10^5-10^6 labeled pairs + probe-response env, zero collection); Pillar B 10^8 Siamese/cost-volume subpixel alignment + learned active probing/online gain identification; Pillar C distill cached Qwen3-VL-8B 4-bit/Florence-2-base teachers; GIMP holdout final blind eval only (optional new seed64 eval-only holdout); no more seed/TTA/loss tweaks",
     "plan_S0_S5": "S0 synthetic renderer+bench 1-2h; S1 10^8 alignment pretrain 4-8h GPU; S2 learned probe/sysID 2-4h; S3 frozen closed-loop train-app then GIMP blind eval (offline <=0.20px & le1>=0.60; live >=18/20); S4 distillation; S5 10^10 comparison blocked on weights/network",
     "blockers": "10^10 weights/network unavailable offline (C2 untestable); RTX 3060 12GB; GIMP offline no training/tuning; new synthetic pretraining infra needed"
+   },
+   "synth_env_and_baselines_m658": {
+    "date": "2026-12-27",
+    "status": "ok_synth_env_holdout_real_dynamics_diff_probe_and_traditional_baselines",
+    "n_base": 2000,
+    "n_holdout": 600,
+    "base_labels": {
+     "pkk_median": 0.3451,
+     "d_px_abs_median": 8.589,
+     "d_px_abs_max": 32.413,
+     "detector_vs_analytic_err_median_px": 0.2474,
+     "detector_vs_analytic_err_max_px": 247.7411
+    },
+    "holdout_labels": {
+     "pkk_median": 0.3863,
+     "d_px_abs_median": 35.58,
+     "d_px_abs_max": 301.918,
+     "fraction_delay_mechanics": 0.667,
+     "fraction_boundary_clamp": 0.488,
+     "detector_vs_analytic_err_median_px": 0.2187,
+     "detector_vs_analytic_err_max_px": 337.2542
+    },
+    "real_training_dynamics": {
+     "n_tasks": 238,
+     "pkk_median": 1.25973,
+     "pkk_min": 0.25635,
+     "pkk_max": 9.96489,
+     "dose_median": 8.0,
+     "steps_per_task_mean": 1.2
+    },
+    "online_id_baselines": {
+     "base_fixed_probe": {
+      "le1_rate": 1.0,
+      "keys_mean": 27.58,
+      "probes_mean": 1.04
+     },
+     "base_ls_online": {
+      "le1_rate": 1.0,
+      "keys_mean": 28.15,
+      "probes_mean": 1.04
+     },
+     "holdout_fixed_probe": {
+      "le1_rate": 0.6667,
+      "keys_mean": 32.63,
+      "probes_mean": 1.11,
+      "gain_err_median": 0.0
+     },
+     "holdout_ls_online": {
+      "le1_rate": 0.59,
+      "keys_mean": 31.01,
+      "probes_mean": 1.12,
+      "gain_err_median": 0.15
+     }
+    },
+    "traditional_align": {
+     "gimp_seed60": {
+      "template_match_px": 0.1906,
+      "template_match_le1": 0.55,
+      "phase_px": 2.5913,
+      "phase_le1": 0.0,
+      "centroid_circular_px": 0.0001
+     },
+     "gimp_seed61": {
+      "template_match_px": 0.1907,
+      "template_match_le1": 0.65,
+      "phase_px": 2.8833,
+      "phase_le1": 0.0,
+      "centroid_circular_px": 0.0001
+     },
+     "gimp_seed62": {
+      "template_match_px": 0.2089,
+      "template_match_le1": 0.55,
+      "phase_px": 3.2942,
+      "phase_le1": 0.0,
+      "centroid_circular_px": 0.0001
+     },
+     "synthetic_base_300": {
+      "template_match_px": 2.0174,
+      "centroid_px": 3.3534,
+      "phase_px": 6.1395
+     },
+     "synthetic_holdout_300": {
+      "template_match_px": 23.0972,
+      "centroid_px": 26.1141,
+      "phase_px": 73.7934
+     },
+     "circularity_warning": "GIMP d_true defined by frozen M550 detector, so centroid_M550 exactly matches d_true (0.0001px) by construction; not independent visual evidence. template_match uses M550 bbox partially."
+    },
+    "conclusion": "Synthetic visual+dynamics env built (base 2000 + holdout 600 analytic labels; holdout mechanics nonlinearity/boundary/zoom/delay/occlusion/morph); real training-app dynamics stats (238 tasks) compared; fixed-probe vs LS online ID: base 100%/100%, holdout 66.7%/59.0% (LS not better due to nonlinearity); traditional visual baselines on GIMP: template_match 0.19-0.21px le1 0.55-0.65, phase 2.6-3.3px 0/20, M550 centroid tautological 0.0001px; synthetic holdout exposes detector occlusion/distractor failures. Per user modified approval: no 80M training/RL/distillation, no seed60/61/62 selection; 0 collect/0 train; GIMP eval-only.",
+    "evidence": "m658_synth_env.json, m658_traditional_align.json, M658_RESULTS.md"
    }
   }
  },

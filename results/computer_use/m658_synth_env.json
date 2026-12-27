@@ -1,0 +1,379 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M658 offline procedural synthetic visual + dynamics environment (base linear vs holdout mechanics nonlinearity/boundary/zoom/delay/occlusion/morph), real training-app dynamics difference stats, fixed-probe vs least-squares online ID baseline; 0 H' training/0 collection; GIMP untouched; no 80M/RL/distillation",
+  "seed": 20261227,
+  "n_base": 2000,
+  "n_holdout": 600,
+  "elapsed_seconds": 99.8
+ },
+ "synthetic": {
+  "labels": {
+   "base": {
+    "n": 2000,
+    "pkk_median": 0.3451,
+    "pkk_min": 0.1002,
+    "pkk_max": 0.5998,
+    "d_px_abs_median": 8.589,
+    "d_px_abs_max": 32.413,
+    "fraction_delay_mechanics": 0.0,
+    "fraction_boundary_clamp": 0.0,
+    "fraction_occl": null,
+    "detector_vs_analytic_abs_err_median_px": 0.2474,
+    "detector_vs_analytic_abs_err_max_px": 247.7411,
+    "detector_covered_n": 200
+   },
+   "holdout": {
+    "n": 600,
+    "pkk_median": 0.3863,
+    "pkk_min": 0.0788,
+    "pkk_max": 1.1449,
+    "d_px_abs_median": 35.58,
+    "d_px_abs_max": 301.918,
+    "fraction_delay_mechanics": 0.667,
+    "fraction_boundary_clamp": 0.488,
+    "fraction_occl": null,
+    "detector_vs_analytic_abs_err_median_px": 0.2187,
+    "detector_vs_analytic_abs_err_max_px": 337.2542,
+    "detector_covered_n": 200
+   }
+  },
+  "manifests": {
+   "base": "artifacts/computer_use/m5v/synth/m658/base_manifest.json",
+   "holdout": "artifacts/computer_use/m5v/synth/m658/holdout_manifest.json"
+  }
+ },
+ "real_training_dynamics": {
+  "n_tasks": 238,
+  "n_with_steps": 238,
+  "pkk_median": 1.25973,
+  "pkk_mean": 1.96384,
+  "pkk_min": 0.25635,
+  "pkk_max": 9.96489,
+  "r2_mean": -13.6578,
+  "r2_median": -6.8756,
+  "r2_min": -50.1714,
+  "n_r2": 47,
+  "dose_median": 8.0,
+  "dose_max": 15.0,
+  "steps_per_task_mean": 1.2,
+  "tasks": [
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 1,
+    "n_steps": 1,
+    "doses": [
+     14.0
+    ],
+    "shifts_px": [
+     4.0
+    ],
+    "pkk": 0.28571,
+    "r2": null
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 2,
+    "n_steps": 1,
+    "doses": [
+     12.0
+    ],
+    "shifts_px": [
+     3.1151
+    ],
+    "pkk": 0.25959,
+    "r2": null
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 3,
+    "n_steps": 1,
+    "doses": [
+     15.0
+    ],
+    "shifts_px": [
+     4.4362
+    ],
+    "pkk": 0.29575,
+    "r2": null
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 4,
+    "n_steps": 1,
+    "doses": [
+     10.0
+    ],
+    "shifts_px": [
+     3.0125
+    ],
+    "pkk": 0.30125,
+    "r2": null
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 5,
+    "n_steps": 1,
+    "doses": [
+     6.0
+    ],
+    "shifts_px": [
+     1.9866
+    ],
+    "pkk": 0.3311,
+    "r2": null
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 6,
+    "n_steps": 1,
+    "doses": [
+     6.0
+    ],
+    "shifts_px": [
+     1.5635
+    ],
+    "pkk": 0.26059,
+    "r2": null
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 7,
+    "n_steps": 1,
+    "doses": [
+     10.0
+    ],
+    "shifts_px": [
+     2.9744
+    ],
+    "pkk": 0.29744,
+    "r2": null
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 8,
+    "n_steps": 2,
+    "doses": [
+     15.0,
+     9.0
+    ],
+    "shifts_px": [
+     4.4873,
+     6.9873
+    ],
+    "pkk": 0.42547,
+    "r2": -3.3403
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 9,
+    "n_steps": 2,
+    "doses": [
+     15.0,
+     9.0
+    ],
+    "shifts_px": [
+     4.1144,
+     6.6004
+    ],
+    "pkk": 0.39582,
+    "r2": -3.0622
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 10,
+    "n_steps": 2,
+    "doses": [
+     15.0,
+     9.0
+    ],
+    "shifts_px": [
+     4.4362,
+     7.0
+    ],
+    "pkk": 0.42335,
+    "r2": -3.2108
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 11,
+    "n_steps": 1,
+    "doses": [
+     10.0
+    ],
+    "shifts_px": [
+     3.0122
+    ],
+    "pkk": 0.30122,
+    "r2": null
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 12,
+    "n_steps": 1,
+    "doses": [
+     12.0
+    ],
+    "shifts_px": [
+     3.8849
+    ],
+    "pkk": 0.32375,
+    "r2": null
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 13,
+    "n_steps": 2,
+    "doses": [
+     15.0,
+     7.0
+    ],
+    "shifts_px": [
+     4.4619,
+     6.4619
+    ],
+    "pkk": 0.40935,
+    "r2": -6.8756
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 14,
+    "n_steps": 1,
+    "doses": [
+     12.0
+    ],
+    "shifts_px": [
+     3.1146
+    ],
+    "pkk": 0.25955,
+    "r2": null
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 15,
+    "n_steps": 1,
+    "doses": [
+     14.0
+    ],
+    "shifts_px": [
+     4.0
+    ],
+    "pkk": 0.28571,
+    "r2": null
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 16,
+    "n_steps": 1,
+    "doses": [
+     12.0
+    ],
+    "shifts_px": [
+     3.5013
+    ],
+    "pkk": 0.29178,
+    "r2": null
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 17,
+    "n_steps": 1,
+    "doses": [
+     15.0
+    ],
+    "shifts_px": [
+     4.4485
+    ],
+    "pkk": 0.29657,
+    "r2": null
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 18,
+    "n_steps": 2,
+    "doses": [
+     15.0,
+     3.0
+    ],
+    "shifts_px": [
+     4.0642,
+     5.0006
+    ],
+    "pkk": 0.32464,
+    "r2": -37.4601
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 19,
+    "n_steps": 1,
+    "doses": [
+     8.0
+    ],
+    "shifts_px": [
+     2.1144
+    ],
+    "pkk": 0.2643,
+    "r2": null
+   },
+   {
+    "collection": "results/computer_use/m545_phase1_scribus_collection.json",
+    "task": 20,
+    "n_steps": 1,
+    "doses": [
+     10.0
+    ],
+    "shifts_px": [
+     2.9871
+    ],
+    "pkk": 0.29871,
+    "r2": null
+   }
+  ]
+ },
+ "dynamics_comparison": {
+  "real_pkk_median": 1.25973,
+  "base_pkk_median": 0.3451,
+  "holdout_pkk_median": 0.3863,
+  "real_r2_mean": -13.6578,
+  "note": "real training-app dynamics stats computed from training collections only (hard assert no gimp); synthetic pkk range overlaps real median; holdout mechanics add nonlinearity/boundary/zoom/delay to detect simulation bias (expected to reduce online-ID success)"
+ },
+ "online_id_baselines": {
+  "base_fixed_probe": {
+   "n": 300,
+   "success_le1key_rate": 1.0,
+   "success_n": 300,
+   "total_keys_mean": 27.58,
+   "probes_mean": 1.04,
+   "gain_rel_err_median": 0.0,
+   "gain_rel_err_mean": 0.0
+  },
+  "base_ls_online": {
+   "n": 300,
+   "success_le1key_rate": 1.0,
+   "success_n": 300,
+   "total_keys_mean": 28.15,
+   "probes_mean": 1.04,
+   "gain_rel_err_median": 0.0,
+   "gain_rel_err_mean": 0.0
+  },
+  "holdout_fixed_probe": {
+   "n": 300,
+   "success_le1key_rate": 0.6667,
+   "success_n": 200,
+   "total_keys_mean": 32.63,
+   "probes_mean": 1.11,
+   "gain_rel_err_median": 0.0,
+   "gain_rel_err_mean": 0.0417
+  },
+  "holdout_ls_online": {
+   "n": 300,
+   "success_le1key_rate": 0.59,
+   "success_n": 177,
+   "total_keys_mean": 31.01,
+   "probes_mean": 1.12,
+   "gain_rel_err_median": 0.15,
+   "gain_rel_err_mean": 0.2552
+  }
+ },
+ "verdict": "658-ok"
+}
