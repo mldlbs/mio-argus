@@ -1,7 +1,7 @@
 {
- "version": 938,
- "updated": "2026-12-29T02:19:04",
- "last_run": "2026-12-29T02:19:04",
+ "version": 939,
+ "updated": "2026-12-29T02:20:28",
+ "last_run": "2026-12-29T02:20:28",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
@@ -4675,6 +4675,11 @@
    "date": "2026-12-29",
    "action": "M694 frozen Florence DaViT 90.4M features (5628 aug train crops cached) + 289k upsample per-word 80 head 15ep train + holdout/train eval",
    "result": "694-ok tie/slightly lower: holdout 39/333=0.1171 (M687 0.1261); train 0.649 (0.756); 1 train feat+head 8.08min 0 collect"
+  },
+  {
+   "date": "2026-12-29",
+   "action": "M695 prep (anti-jitter <20min): wrote prereg + e2e DaViT fine-tune script; ran nightly_audit --fast gate",
+   "result": "prep only: prereg/script ready (py_compile OK), audit FAIL 0 crop_fit/label_health PASS; no training this run; M695 queued"
   }
  ],
  "blockers": [
@@ -5656,7 +5661,8 @@
   "m691_fullscreen_eval_691_ok": "M691 FULL-SCREEN SLIDING EVAL 691-OK (0 train/0 collect, 21.3s): frozen M687 GuiGroundV5 197,360 params on 2560x1440 with 512x288 windows stride 128x96 (221/screen) and 64x48 (825/screen); holdout SumatraPDF 6 screens 111 matched annotations: 2/111=1.80% both strides vs chance 0.0007865 (22.9x; crop oracle 12.61%; hits open_dialog column headers 名称/修改日期; open_dialog 101/111 anns); train 8 screens 351 anns: 261/351=74.36% (chance 0.0003944, 1885x; Calc 107/138, Writer 154/213); center prior 0; 0.55-0.79s/screen @128x96, 2.0-2.1s @64x48. Bottleneck cross-app discrimination/aggregation not window density. Budget 2026-12-29 unchanged train 1/600min 4.21min. Next M692 aggregation calibration softmax/margin. GOAL v3.108 report v3.135.",
   "m692_aggregation_calibration_692_ok_negative": "M692 FULL-SCREEN AGGREGATION CALIBRATION 692-OK (negative): frozen M687 model raw_max holdout 2/111=1.80%, train 261/351=74.36% best; prob_max holdout 1/111 train 180=0.513; margin_max 1/111 train 166=0.473; prob_mean 0/111 train 204=0.581; best_window_margin 1/111 train 67=0.191. All calibrations worse -> raw logit max best; cross-app failure is discrimination/generalization not window false peaks. 0 train/0 collect 16.5s. Budget 2026-12-29 unchanged train 1/600min 4.21min. Next M693 regularized M687 (Spatial Dropout p0.2 + weight_decay 1e-4 + 50ep). GOAL v3.109 report v3.136.",
   "m693_regularized_crop_v8_693_ok_negative": "M693 REGULARIZED CROP V8 693-OK (negative): M687 197,360 params + Spatial Dropout p0.2 (feature channels) + Adam weight_decay 1e-4 + 50ep, same 77 screens/1876 train annotations vocab80 mild aug, train 368.1s (6.14min), 0 collect. Holdout SumatraPDF 12/333=0.036 (M687 42/333=0.1261, -71%; chance 0.0197); train sanity 791/1200=0.659 (M687 0.756; Calc 0.648, Writer 0.736, VLC 0.243). Regularization hurt small model. M687 remains best. Budget today train 2/600min 10.35min. Next M694 frozen Florence-2-base DaViT 90.4M features + lightweight upsample per-word 80-ch head on 512x288 crops (total <=1e8). GOAL v3.110 report v3.137.",
-  "m694_davit_frozen_694_ok_tie": "M694 FROZEN DAVIT 90.4M + 289K HEAD 694-OK (matches M687 slightly lower): total 90,657,104 <1e8; tokens 144x1024 stride32 -> Conv1x1 128 -> upsample x8 to 72x128 -> per-word 80 head; 5628 cached aug train crops, head 15ep batch64 lr1e-3 seed0 (BCE 0.12294->0.02811; feat 212.2s + head 210.6s = 484.8s = 8.08min, 0 collect). Holdout SumatraPDF 39/333=0.1171 (chance 0.019662, 5.96x; M687 0.1261 slightly lower; labels 名称13/修改日期9/大小6/类型6/打开3). Train sanity 779/1200=0.6492 (M687 0.756; less overfit). Frozen pretrained features no gain. Budget today train 3/600min 18.43min. Next M695 end-to-end fine-tune DaViT+head (fp16 batch8 10ep group lr). GOAL v3.111 report v3.138."
+  "m694_davit_frozen_694_ok_tie": "M694 FROZEN DAVIT 90.4M + 289K HEAD 694-OK (matches M687 slightly lower): total 90,657,104 <1e8; tokens 144x1024 stride32 -> Conv1x1 128 -> upsample x8 to 72x128 -> per-word 80 head; 5628 cached aug train crops, head 15ep batch64 lr1e-3 seed0 (BCE 0.12294->0.02811; feat 212.2s + head 210.6s = 484.8s = 8.08min, 0 collect). Holdout SumatraPDF 39/333=0.1171 (chance 0.019662, 5.96x; M687 0.1261 slightly lower; labels 名称13/修改日期9/大小6/类型6/打开3). Train sanity 779/1200=0.6492 (M687 0.756; less overfit). Frozen pretrained features no gain. Budget today train 3/600min 18.43min. Next M695 end-to-end fine-tune DaViT+head (fp16 batch8 10ep group lr). GOAL v3.111 report v3.138.",
+  "m695_prep_gate_pass_no_train_this_run": "M695 PREREG+SCRIPT PREPARED ONLY (anti-jitter: last_run 2026-12-29T02:19:04, this run start 02:19 <20min -> no training/collection this run). Wrote results/paper/M695_PREREG.md + experiments/computer_use/m695_davit_e2e_finetune_crop.py (py_compile OK). Open gate nightly_audit --fast: FAIL 0, crop_fit PASS, label_health PASS (6 checks). M695 ready to launch next run (>=20min later): end-to-end fine-tune frozen->unfrozen Florence DaViT 90,368,000 + DavitHead 289,104 = 90,657,104 <1e8, batch8 bf16 autocast, 10 epochs, Adam backbone lr1e-5 / head lr1e-3, <=1400 annotated crops/epoch, 65min wall guard, eval exact M687 crops holdout SumatraPDF 333 + train sanity 1200 vs M687 12.61%/0.756 and M694 frozen 11.71%/0.649. Budget today unchanged train 3/600min 18.43min; 0 collect."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
