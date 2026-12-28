@@ -41,7 +41,7 @@ SEED = 0
 POS_W = 20.0
 MAX_TRAIN_ANN_PER_EP = 1400
 TRAIN_EVAL_SAMPLE_ANNS = 400
-MAX_TRAIN_SECONDS = 65 * 60
+MAX_TRAIN_SECONDS = 60 * 60  # hard guard inside batch loop: stop training at 60min, leaving eval margin (<90min cap)
 EVAL_BATCH = 16
 
 
@@ -175,7 +175,11 @@ def main():
                           "rw": rw, "rh": rh, "box": box})
         rng.shuffle(crops)
         tot, nb = 0.0, 0
+        guard_hit = False
         for i in range(0, len(crops), BATCH):
+            if (time.time() - t_train) > MAX_TRAIN_SECONDS:
+                guard_hit = True
+                break
             chunk = crops[i:i + BATCH]
             xs = []
             for c in chunk:
@@ -200,11 +204,13 @@ def main():
             nb += len(chunk)
         epochs_done = ep + 1
         avg = round(tot / max(1, nb), 5)
-        hist.append({"epoch": ep + 1, "bce": avg})
+        hist.append({"epoch": ep + 1, "bce": avg, "steps": (nb + BATCH - 1) // BATCH,
+                     "guard_hit": guard_hit})
         elapsed = time.time() - t_train
-        print(f"[epoch {ep+1}/{EPOCHS}] bce={avg} crops={len(crops)} elapsed={round(elapsed,1)}s", flush=True)
-        if elapsed > MAX_TRAIN_SECONDS:
-            print(f"[guard] train elapsed {round(elapsed,1)}s > {MAX_TRAIN_SECONDS}s; stopping after epoch {epochs_done}",
+        print(f"[epoch {ep+1}/{EPOCHS}] bce={avg} crops={nb} elapsed={round(elapsed,1)}s guard_hit={guard_hit}",
+              flush=True)
+        if guard_hit:
+            print(f"[guard] train elapsed {round(elapsed,1)}s > {MAX_TRAIN_SECONDS}s mid-epoch; stopping",
                   flush=True)
             break
     train_sec = round(time.time() - t_train, 1)
