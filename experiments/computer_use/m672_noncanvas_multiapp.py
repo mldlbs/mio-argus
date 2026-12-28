@@ -64,12 +64,23 @@ def tree_pids(pid):
         return {pid}
 
 
-def kill_tree(pid):
+def kill_tree(pid, marker=None):
+    procs = []
     try:
         p = psutil.Process(pid)
         procs = p.children(recursive=True) + [p]
     except Exception:
         procs = []
+    if marker:
+        for q in psutil.process_iter(["pid", "cmdline"]):
+            try:
+                cl = " ".join(q.info.get("cmdline") or [])
+                if marker in cl:
+                    procs.append(q)
+            except Exception:
+                pass
+    uniq = {c.pid: c for c in procs}
+    procs = list(uniq.values())
     for c in procs:
         try:
             c.terminate()
@@ -121,13 +132,20 @@ def norm(text):
     return M36.norm_btn_text(text or "")
 
 
+def base_label(text):
+    s = (text or "").split("\t")[0]
+    if "(" in s:
+        s = s.split("(")[0]
+    return M20.clean_text(s).strip().lower()
+
+
 def find_cand(cands, labels, control_types=None):
-    want = {M20.clean_text(x).lower() for x in labels}
+    want = {M20.clean_text(x).strip().lower() for x in labels}
     for c in cands:
         if control_types and (c.get("control_type") or "") not in control_types:
             continue
         t = (c.get("text") or "").strip()
-        if norm(t) in want or M20.clean_text(t).lower() in want:
+        if base_label(t) in want or norm(t) in want or M20.clean_text(t).lower() in want:
             if bool(c.get("enabled", True)):
                 return c
     return None
@@ -144,6 +162,7 @@ def probe_app(name, timeout=25.0):
         info["error"] = "exe_missing"
         return info
     proc = None
+    marker = None
     try:
         if name == "notepadpp":
             proc = subprocess.Popen([str(APPS[name]), "-multiInst", "-nosession"])
@@ -159,6 +178,7 @@ def probe_app(name, timeout=25.0):
             hwnd = wait_hwnd(proc.pid, class_filter={"SALFRAME"}, timeout=timeout)
         elif name == "firefox":
             prof = Path(tempfile.mkdtemp(prefix="m672_ff_"))
+            marker = str(prof)
             proc = subprocess.Popen([str(APPS[name]), "-profile", str(prof), "-no-remote", "about:blank"])
             hwnd = wait_hwnd(proc.pid, class_filter={"MozillaWindowClass"}, timeout=timeout)
         elif name == "sumatrapdf":
@@ -198,7 +218,7 @@ def probe_app(name, timeout=25.0):
         info["error"] = repr(e)
     finally:
         if proc is not None:
-            info["killed_pids"] = kill_tree(proc.pid)
+            info["killed_pids"] = kill_tree(proc.pid, marker=marker)
         info["seconds"] = round(time.time() - t0, 2)
     return info
 
@@ -375,19 +395,26 @@ def live_vscode(n_trials=3):
                 pass
             time.sleep(1.5)
             l, t, r, b = win32gui.GetWindowRect(h)
-            cx = int(l + 0.60 * (r - l))
-            cy = int(t + 0.45 * (b - t))
+            cx = int(l + 0.30 * (r - l))
+            cy = int(t + 0.20 * (b - t))
             row["window_rect"] = [l, t, r, b]
             row["click_xy"] = [cx, cy]
             shot0 = np.asarray(pyautogui.screenshot().convert("RGB"), dtype=np.float32)
             pyautogui.click(cx, cy)
             time.sleep(0.6)
             pyautogui.hotkey("ctrl", "a")
-            time.sleep(0.3)
-            pyautogui.write(token, interval=0.06)
-            time.sleep(0.5)
+            time.sleep(0.4)
+            import tkinter
+            r_tk = tkinter.Tk()
+            r_tk.withdraw()
+            r_tk.clipboard_clear()
+            r_tk.clipboard_append(token)
+            r_tk.update()
+            r_tk.destroy()
+            pyautogui.hotkey("ctrl", "v")
+            time.sleep(0.9)
             pyautogui.hotkey("ctrl", "s")
-            time.sleep(2.0)
+            time.sleep(2.2)
             shot1 = np.asarray(pyautogui.screenshot().convert("RGB"), dtype=np.float32)
             row["pd_after"] = round(M247.pixdiff(shot1, shot0), 5)
             content = note.read_text(encoding="utf-8", errors="replace")
@@ -452,12 +479,27 @@ def live_vlc(model, mu, sd, idf, n_trials=3):
             time.sleep(0.8)
             after1, _, _ = M247.capture_uia(win)
             p_c = find_cand(after1, ["首选项", "Preferences", "偏好设置"], {"MenuItem"})
+            pool = after1
+            if p_c is None:
+                # Qt popup menu may live in a separate top-level window (e.g. Qt5QWindowPopupDropShadowSaveBits)
+                for oh, ot, oc in hwnds_for(proc.pid):
+                    if oh == h:
+                        continue
+                    try:
+                        ocands, _, _ = M247.capture_uia(wrap(oh))
+                    except Exception:
+                        continue
+                    pc = find_cand(ocands, ["首选项", "Preferences", "偏好设置"], {"MenuItem"})
+                    if pc is not None:
+                        p_c, pool = pc, ocands
+                        row["popup_window"] = {"title": ot, "class": oc}
+                        break
             if p_c is None:
                 row["error"] = "no_preferences_item_cand"
                 row["after1_menuitems"] = [c.get("text") for c in after1 if c.get("control_type") == "MenuItem"][:20]
                 rows.append(row)
                 continue
-            s2 = click_text(model, mu, sd, idf, after1, p_c["text"], "menuitem")
+            s2 = click_text(model, mu, sd, idf, pool, p_c["text"], "menuitem")
             row["step2"] = s2
             if not s2.get("clicked"):
                 row["error"] = "step2_not_clicked"
@@ -466,7 +508,7 @@ def live_vlc(model, mu, sd, idf, n_trials=3):
             time.sleep(1.5)
             pref = None
             for ph, pt, pc in hwnds_for(proc.pid):
-                if ph != h and (("首选项" in pt) or ("Preferences" in pt)):
+                if ph != h and any(k in (pt or "") for k in ("首选项", "偏好设置", "Preferences")):
                     pref = (ph, pt, pc)
                     break
             row["pref_dialog"] = None if pref is None else {"hwnd": pref[0], "title": pref[1], "class": pref[2]}
@@ -545,7 +587,7 @@ def main():
         results["notepadpp"] = [{"error": "probe_uia_infeasible", "probe": p_npp}]
     results["vscode"] = live_vscode(3)
     p_vlc = probe.get("vlc", {})
-    if p_vlc.get("n_cands", 0) > 0 and any(norm(t) in ("tools", "工具") for t in p_vlc.get("menuitems", [])):
+    if p_vlc.get("n_cands", 0) > 0 and any(base_label(t) in ("tools", "工具") for t in p_vlc.get("menuitems", [])):
         results["vlc"] = live_vlc(model, mu, sd, idf, 3)
     else:
         results["vlc"] = [{"error": "probe_uia_infeasible", "probe": p_vlc}]

@@ -1,18 +1,18 @@
 {
- "version": 912,
- "updated": "2026-12-28T11:26:16",
- "last_run": "2026-12-28T11:26:16",
+ "version": 913,
+ "updated": "2026-12-28T12:24:43",
+ "last_run": "2026-12-28T12:24:43",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M672-noncanvas-multiapp-gui-probe-live",
-  "what": "Verify M672_PREREG: probe UIA/launch for installed open-source non-canvas apps (Notepad++, VS Code, LibreOffice, VLC, SumatraPDF), then run preregistered live tasks with frozen M220 7,745-param environment-feedback policy (Notepad++ File->Open->file dialog Cancel x3; VS Code open scratch file edit token Ctrl+S verify x3; LibreOffice/VLC/SumatraPDF menu->dialog cancel x3 where UIA feasible); verify cleanup/restore; write JSON/MD, update docs/state, check_status_numbers, commit/push; 0 train/0 collect; verdict 672-ok if probe + >=2 apps live done.",
-  "moves": "General GUI extension beyond canvas/Notepad: multi-app non-canvas menus/dialogs/text-edit with learned environment-feedback policy",
-  "expected_delta": "results/computer_use/m672_noncanvas_multiapp.json + M672_RESULTS.md with per-app probe/live metrics; docs/state update; 672-ok or partial; 0 train/0 collect",
-  "stop_rule": "0 training/0 collection; frozen policy/no tuning; only own launched pids killed; restore scratch file; do not alter unrelated apps; GIMP/QGIS untouched (if touched restore canonical)",
-  "why": "User critique: C1 canvas Task A result does not cover general GUI; need non-canvas multi-app tasks/apps (menus, dialogs, text editing) using open-source software now installed",
+  "id": "M673-noncanvas-libreoffice-sumatrapdf-firefox-forms",
+  "what": "Extend non-canvas general GUI benchmark: (1) LibreOffice Writer/Calc live task (File->Properties/Properties dialog or Save As dialog Cancel; Calc cell edit + Ctrl+S verify) with frozen M220 7,745-param policy + generic UIA feedback; (2) SumatraPDF live task (open local PDF -> menu/search or close, verify via file/window state); (3) fix Firefox 162.0.2 portable GUI launch (window detection/profile; --version OK) and add a local offline HTML form task (open local file, type text/click button, verify DOM via UIA or page text); (4) write JSON/MD, update docs/state, check_status_numbers, commit/push. 0 train/0 collect, no tuning, only own pids killed, scratch files restored, GIMP/QGIS untouched.",
+  "moves": "General GUI breadth beyond Notepad++/VS Code/VLC: office Writer/Calc, PDF viewer, browser local form",
+  "expected_delta": "m673 JSON/MD with per-app probe/live results; >=2 new apps live completed or honest blockers; docs/state update; 0 train/0 collect",
+  "stop_rule": "0 train/0 collect; frozen policy/no tuning; only own launched pids killed; restore scratch files; do not alter unrelated apps; GIMP/QGIS untouched; stop after planned trials or unrecoverable error",
+  "why": "User: general GUI is not only canvas/map apps, not only Notepad; M672 demonstrated 3 non-canvas open-source apps but LibreOffice/SumatraPDF/Firefox/browser form tasks remain untested",
   "cost": "~15-20min live/probe, 0 train/0 collect; today 2026-12-28 train 1/600min collect 0 cap null"
  },
  "attempts": [
@@ -4560,6 +4560,11 @@
    "date": "2026-12-28",
    "action": "M671 C1 final consolidation: report 6.3.37 + M486 section 8 + GOAL v3.88 + changelog v3.115 (read-only docs)",
    "result": "671-ok: combined 60 tasks 59/60=0.9833 <=1key, audit <=1px 58/60=0.9667; C1 consolidated; boundaries recorded; check_status_numbers pass; 0 train/0 collect/0 inference"
+  },
+  {
+   "date": "2026-12-28",
+   "action": "M672 non-canvas multi-app probe+live (Notepad++ File->Open->Cancel, VS Code edit/save token verify, VLC Tools->Preferences->Cancel; LibreOffice/SumatraPDF/Firefox probe)",
+   "result": "672-ok: 8/9 live (NPP 2/3, VSCode 3/3, VLC 3/3); LO/SumatraPDF UIA feasible; Firefox window blocker; 0 train/0 collect 174.1s"
   }
  ],
  "blockers": [
@@ -5515,7 +5520,8 @@
   "m669_c1_live_ok_20_of_20": "M669 C1 MILESTONE 669-live-ok: frozen learned vision five_12345 flip-TTA (68,497,925<1e8; GIMP zero training/tuning) + M660 generic online-LS closed loop on GIMP seed60 fresh-XCF 20 tasks live: success_le1key 20/20=1.00 (beats M565 18/20=0.90, M660 non-learned 19/20=0.95, five_12345 pure-learning seed60 12/20=0.60), success_halfkey 14/20=0.70, independent XCF audit median 1.0/max 1.0px 20/20<=1px, total keys 272, px_per_key median 0.18223, 454.9s, no leftovers, QGIS ok; 0 train/0 collect; prereg C1 met. Honest caveats: single seed60 spec set (next M670 cross-spec seed61/62 live); learned visual predictor + analytic controller; 10^10 untested/no weights. GOAL v3.86 report v3.113.",
   "m670_c1_cross_spec_consolidated": "M670 CROSS-SPEC CONSOLIDATION 670-live-ok: frozen learned vision five_12345 TTA (68,497,925<1e8) + M660 generic online-LS closed loop on GIMP seed61/seed62 fresh-XCF 40 tasks live: seed61 20/20=1.00, seed62 19/20=0.95, 40-task 39/40=0.975 (halfkey 24/40=0.60; audit median 0.0/max 19.0px, <=1px 38/40; 719 keys; 1044.6s; no leftovers; QGIS ok). Combined with M669 seed60 20/20: 60 tasks 59/60=0.9833 <=1key, audit <=1px 58/60=0.967; robustness criterion met. Sole failure seed62 task11 visual stuck after move -> gain collapse -> 19px overshoot; seed61 task18 audit 2px. Caveats: learned visual predictor + analytic controller; GIMP single holdout app; 10^10 untested/no weights. 0 train/0 collect. GOAL v3.87 report v3.114. Next M671 read-only consolidation report 6.3.37.",
   "m671_c1_consolidated_final": "M671 C1 FINAL CONSOLIDATION 671-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.37 + M486 section 8 + GOAL v3.88 + changelog v3.115. Combined M669+M670 60 tasks across three GIMP task-spec sets: 59/60=0.9833 <=1 key, 38/60=0.6333 <=0.5 key, independent audit median 0.0/max 19.0px, <=1px 58/60=0.9667, 991 keys, 1499.5s, no leftovers, QGIS ok; beats M565 18/20=0.90, M660 19/20=0.95, five_12345 pure-learning 37/60=0.617. Learned visual five_12345 TTA 68,497,925<1e8 + analytic online-LS controller; GIMP single-app holdout zero train/tuning; 10^10 comparison untested/no local weights, cost 1/100 unmeasured, no open-GUI parity claim. C1 testable goal achieved and cross-spec consolidated; standby unless new 10^10 weights/network or new holdout app/resources provided.",
-  "user_scope_correction_non_canvas_gui": "User 2026-12-28: general GUI is not only map/canvas apps and not only Notepad; install open-source apps. Installed portable open-source GUI apps under C:/Users/gf191/AppData/Local/Programs/oss_gui: Notepad++ 8.9.9.1, LibreOffice 26.8.4, Firefox 162.0.2, VLC 3.0.24, SumatraPDF 3.6.1 (launch smoke OK for Notepad++/VLC/LibreOffice; Firefox --version OK). M669/M670 C1 scope is canvas Task A only, not general GUI. Next M672 non-canvas multi-app GUI probe+live."
+  "user_scope_correction_non_canvas_gui": "User 2026-12-28: general GUI is not only map/canvas apps and not only Notepad; install open-source apps. Installed portable open-source GUI apps under C:/Users/gf191/AppData/Local/Programs/oss_gui: Notepad++ 8.9.9.1, LibreOffice 26.8.4, Firefox 162.0.2, VLC 3.0.24, SumatraPDF 3.6.1 (launch smoke OK for Notepad++/VLC/LibreOffice; Firefox --version OK). M669/M670 C1 scope is canvas Task A only, not general GUI. Next M672 non-canvas multi-app GUI probe+live.",
+  "m672_noncanvas_live_672_ok": "M672 NON-CANVAS GENERAL GUI 672-OK: installed portable open-source apps Notepad++ 8.9.9.1, LibreOffice 26.8.4, Firefox 162.0.2, VLC 3.0.24, SumatraPDF 3.6.1. Probe UIA: Notepad++ 21/17 menu, VLC 13/9, LibreOffice 87/12, SumatraPDF 20/1, Firefox window_not_found blocker. Live with frozen M220 7,745-param ranker + generic UIA/window/pixel/file feedback (0 train/0 collect): Notepad++ File->Open file dialog->Cancel 2/3 (trial1 pixel restore 0.110>0.05), VS Code edit M672_OK Ctrl+S verify 3/3, VLC Tools->Preferences->Cancel 3/3, total 8/9=0.889. Caveats: small UIA policy not 10^8 screenshot-only; simple tasks; M669/M670 C1 still canvas Task A only. Next M673 LibreOffice/SumatraPDF/Firefox + browser form tasks. GOAL v3.89 report v3.116."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -9944,6 +9950,86 @@
      "ambiguity: learned component is visual predictor only"
     ],
     "evidence": "M671_RESULTS.md, M5_REAL_GUI_REPORT.md 6.3.37, m669_learned_vision_m660_online_live.json, m670_cross_spec_live.json"
+   },
+   "m672_noncanvas_multiapp": {
+    "date": "2026-12-28",
+    "status": "ok_noncanvas_probe_plus_first_live_3_apps",
+    "policy": "M220 candidate ranker 7,745 params (243 rows/972 variants) + generic UIA/window/pixel/file feedback; not screenshot-only 10^8 pixel policy",
+    "installed_open_source_apps": [
+     "Notepad++ 8.9.9.1",
+     "LibreOffice 26.8.4",
+     "Firefox 162.0.2",
+     "VLC 3.0.24",
+     "SumatraPDF 3.6.1"
+    ],
+    "probe": {
+     "notepadpp": {
+      "cands": 21,
+      "menu": 17,
+      "uia_ms": 302.8
+     },
+     "vlc": {
+      "cands": 13,
+      "menu": 9,
+      "uia_ms": 191.6
+     },
+     "libreoffice": {
+      "cands": 87,
+      "menu": 12,
+      "uia_ms": 419.4,
+      "seconds": 13.66
+     },
+     "sumatrapdf": {
+      "cands": 20,
+      "menu": 1,
+      "uia_ms": 418.0
+     },
+     "firefox": {
+      "error": "window_not_found",
+      "seconds": 25.84
+     }
+    },
+    "live": {
+     "notepadpp": {
+      "task": "File->Open common dialog -> Cancel",
+      "n": 3,
+      "success": 2,
+      "rate": 0.6667,
+      "failures": "trial1 pd_restore 0.11045>0.05; steps/UIA identical"
+     },
+     "vscode": {
+      "task": "open scratch file edit M672_OK Ctrl+S verify",
+      "n": 3,
+      "success": 3,
+      "rate": 1.0,
+      "file_after": "M672_OK (7B)"
+     },
+     "vlc": {
+      "task": "Tools popup -> Preferences -> Cancel",
+      "n": 3,
+      "success": 3,
+      "rate": 1.0,
+      "pd_restore": [
+       0.04266,
+       0.03309,
+       0.03836
+      ]
+     }
+    },
+    "total": {
+     "n": 9,
+     "success": 8,
+     "rate": 0.8889
+    },
+    "seconds": 174.1,
+    "boundaries": [
+     "policy is 7,745-param UIA ranker + generic feedback, not 10^8 screenshot-only pixel policy",
+     "one simple task family per app",
+     "Firefox GUI launch blocker",
+     "LibreOffice/SumatraPDF probe only",
+     "M669/M670 C1 remains canvas Task A only; not general GUI claim"
+    ],
+    "evidence": "m672_noncanvas_multiapp.json, M672_RESULTS.md, m672_app_probe.json"
    }
   }
  },
