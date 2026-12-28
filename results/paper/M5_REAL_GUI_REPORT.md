@@ -1326,3 +1326,4 @@ M623 采集摘要（`m623_gimp_seed61_eval_collection.json`）：20/20 任务 va
 | 2026-12-29 | v3.134 | M690 Chrome headless Web GUI 数据+crop v7 **690-ok（负结果）**（75 页/3650 控件渲染 51s；真实 holdout 23/333=6.91% vs M687 12.61%；真实 train 0.603 vs 0.756；web holdout 4.67% < 随机 6.32%；1 训练 252.3s 0 采集；M687 仍最佳；下一步 M691 全屏滑窗定位评估） |
 | 2026-12-29 | v3.135 | M691 M687 最佳模型全屏滑窗评估 **691-ok**（holdout SumatraPDF 2/111=1.80% vs 随机 0.000786、stride 64×48 同；train 8 屏 261/351=74.36%；0 训练/0 采集 21.3s；下一步 M692 全屏 softmax/contrastive 聚合校准） |
 | 2026-12-29 | v3.136 | M692 全屏聚合校准 **692-ok（负结果）**（raw_max holdout 2/111=1.80%/train 261/351=74.36%；prob_max/margin_max/prob_mean/best_window_margin 均更差 holdout≤1/111、train 0.19–0.58；0 训练/0 采集 16.5s；下一步 M693 正则化） |
+| 2026-12-29 | v3.137 | M693 正则化 crop v8 **693-ok（负结果）**（Spatial Dropout p0.2+wd1e-4+50ep 368.1s；holdout 12/333=3.60% vs M687 12.61%；train 0.659 vs 0.756；1 训练 0 采集；M687 仍最佳；下一步 M694 冻结 DaViT 特征+上采样头） |
