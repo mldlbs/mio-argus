@@ -1,0 +1,2773 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M700 blocking-instrument (0 train/0 collect): RapidOCR preprocessing recall sweep (native/up15/up2/tile2_native/tile2_up15) on 14 screens + GT duplicate audit across M679-M696 + frozen M687 crop model reeval on legacy 333 crops split dup vs unique anns; original datasets not modified",
+  "seconds": 302.8,
+  "state_version_before": 946,
+  "rapidocr_load_seconds": 0.56
+ },
+ "gt_audit": {
+  "datasets": {
+   "m679": {
+    "screens": 34,
+    "annotations": 2533,
+    "unique_label_anns": 1906,
+    "duplicate_label_anns": 627,
+    "duplicate_rate": 0.2475,
+    "exact_text_rect_role_extra_dups": 0,
+    "annotations_by_app": {
+     "notepadpp": 322,
+     "vlc": 235,
+     "libreoffice_writer": 1009,
+     "libreoffice_calc": 769,
+     "sumatrapdf": 198,
+     "explorer": 0
+    }
+   },
+   "m683": {
+    "screens": 16,
+    "annotations": 283,
+    "unique_label_anns": 276,
+    "duplicate_label_anns": 7,
+    "duplicate_rate": 0.0247,
+    "exact_text_rect_role_extra_dups": 0,
+    "annotations_by_app": {
+     "notepadpp": 61,
+     "vlc": 91,
+     "libreoffice_writer": 79,
+     "libreoffice_calc": 30,
+     "sumatrapdf": 22,
+     "explorer": 0,
+     "obsidian": 0,
+     "freecad": 0
+    }
+   },
+   "m685": {
+    "screens": 15,
+    "annotations": 574,
+    "unique_label_anns": 484,
+    "duplicate_label_anns": 90,
+    "duplicate_rate": 0.1568,
+    "exact_text_rect_role_extra_dups": 0,
+    "annotations_by_app": {
+     "vlc": 150,
+     "notepadpp": 26,
+     "libreoffice_writer": 274,
+     "libreoffice_calc": 124,
+     "explorer": 0
+    }
+   },
+   "m686": {
+    "screens": 12,
+    "annotations": 822,
+    "unique_label_anns": 728,
+    "duplicate_label_anns": 94,
+    "duplicate_rate": 0.1144,
+    "exact_text_rect_role_extra_dups": 0,
+    "annotations_by_app": {
+     "libreoffice_writer": 304,
+     "libreoffice_calc": 448,
+     "notepadpp": 31,
+     "sumatrapdf": 39
+    }
+   },
+   "m696": {
+    "screens": 20,
+    "annotations": 1050,
+    "unique_label_anns": 953,
+    "duplicate_label_anns": 97,
+    "duplicate_rate": 0.0924,
+    "exact_text_rect_role_extra_dups": 0,
+    "annotations_by_app": {
+     "vscode": 207,
+     "firefox": 129,
+     "obsidian": 4,
+     "libreoffice_impress": 233,
+     "libreoffice_draw": 177,
+     "notepadpp": 134,
+     "vlc": 100,
+     "sumatrapdf": 66
+    }
+   }
+  },
+  "worst_screens": [
+   {
+    "dataset": "m679",
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "n_anns": 156,
+    "n_dup_anns": 108,
+    "dup_frac": 0.6923,
+    "top_dup_labels": [
+     [
+      "名称",
+      24
+     ],
+     [
+      "修改日期",
+      24
+     ],
+     [
+      "类型",
+      24
+     ],
+     [
+      "大小",
+      24
+     ],
+     [
+      "筛选器下拉列表",
+      4
+     ],
+     [
+      "打开",
+      3
+     ],
+     [
+      "本地磁盘",
+      3
+     ],
+     [
+      "文件名(N):",
+      2
+     ]
+    ],
+    "max_repeat": 24
+   },
+   {
+    "dataset": "m679",
+    "app": "libreoffice_writer",
+    "state": "saveas_dialog",
+    "n_anns": 145,
+    "n_dup_anns": 97,
+    "dup_frac": 0.669,
+    "top_dup_labels": [
+     [
+      "名称",
+      21
+     ],
+     [
+      "修改日期",
+      21
+     ],
+     [
+      "类型",
+      21
+     ],
+     [
+      "大小",
+      21
+     ],
+     [
+      "筛选器下拉列表",
+      4
+     ],
+     [
+      "本地磁盘",
+      3
+     ],
+     [
+      "打开",
+      2
+     ],
+     [
+      "文件名:",
+      2
+     ]
+    ],
+    "max_repeat": 21
+   },
+   {
+    "dataset": "m679",
+    "app": "libreoffice_calc",
+    "state": "saveas_dialog",
+    "n_anns": 145,
+    "n_dup_anns": 97,
+    "dup_frac": 0.669,
+    "top_dup_labels": [
+     [
+      "名称",
+      21
+     ],
+     [
+      "修改日期",
+      21
+     ],
+     [
+      "类型",
+      21
+     ],
+     [
+      "大小",
+      21
+     ],
+     [
+      "筛选器下拉列表",
+      4
+     ],
+     [
+      "本地磁盘",
+      3
+     ],
+     [
+      "打开",
+      2
+     ],
+     [
+      "文件名:",
+      2
+     ]
+    ],
+    "max_repeat": 21
+   },
+   {
+    "dataset": "m679",
+    "app": "vlc",
+    "state": "open_dialog",
+    "n_anns": 112,
+    "n_dup_anns": 75,
+    "dup_frac": 0.6696,
+    "top_dup_labels": [
+     [
+      "名称",
+      15
+     ],
+     [
+      "修改日期",
+      15
+     ],
+     [
+      "类型",
+      15
+     ],
+     [
+      "大小",
+      15
+     ],
+     [
+      "筛选器下拉列表",
+      4
+     ],
+     [
+      "本地磁盘",
+      4
+     ],
+     [
+      "打开",
+      3
+     ],
+     [
+      "文件名(N):",
+      2
+     ]
+    ],
+    "max_repeat": 15
+   },
+   {
+    "dataset": "m685",
+    "app": "libreoffice_writer",
+    "state": "dialog_字符",
+    "n_anns": 171,
+    "n_dup_anns": 70,
+    "dup_frac": 0.4094,
+    "top_dup_labels": [
+     [
+      "样式(B)：",
+      4
+     ],
+     [
+      "大小(C):",
+      4
+     ],
+     [
+      "语言(D):",
+      4
+     ],
+     [
+      "特性",
+      2
+     ],
+     [
+      "字体(A)：",
+      2
+     ],
+     [
+      "Segoe UI Variable Display",
+      2
+     ],
+     [
+      "Segoe UI Variable Display Light",
+      2
+     ],
+     [
+      "Segoe UI Variable Display Semib",
+      2
+     ]
+    ],
+    "max_repeat": 4
+   },
+   {
+    "dataset": "m679",
+    "app": "libreoffice_writer",
+    "state": "menu_插入",
+    "n_anns": 107,
+    "n_dup_anns": 30,
+    "dup_frac": 0.2804,
+    "top_dup_labels": [
+     [
+      "样式",
+      2
+     ],
+     [
+      "格式用标记",
+      2
+     ],
+     [
+      "图像",
+      2
+     ],
+     [
+      "图表",
+      2
+     ],
+     [
+      "文本框",
+      2
+     ],
+     [
+      "分页符",
+      2
+     ],
+     [
+      "超链接",
+      2
+     ],
+     [
+      "书签",
+      2
+     ]
+    ],
+    "max_repeat": 2
+   },
+   {
+    "dataset": "m696",
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "n_anns": 114,
+    "n_dup_anns": 23,
+    "dup_frac": 0.2018,
+    "top_dup_labels": [
+     [
+      "三个内容框",
+      3
+     ],
+     [
+      "形状",
+      2
+     ],
+     [
+      "母版幻灯片",
+      2
+     ],
+     [
+      "图像",
+      2
+     ],
+     [
+      "媒体",
+      2
+     ],
+     [
+      "图表",
+      2
+     ],
+     [
+      "文本框",
+      2
+     ],
+     [
+      "超链接",
+      2
+     ]
+    ],
+    "max_repeat": 3
+   },
+   {
+    "dataset": "m679",
+    "app": "libreoffice_writer",
+    "state": "menu_文件",
+    "n_anns": 105,
+    "n_dup_anns": 22,
+    "dup_frac": 0.2095,
+    "top_dup_labels": [
+     [
+      "关闭",
+      2
+     ],
+     [
+      "属性",
+      2
+     ],
+     [
+      "样式",
+      2
+     ],
+     [
+      "打印",
+      2
+     ],
+     [
+      "打印预览",
+      2
+     ],
+     [
+      "打开",
+      2
+     ],
+     [
+      "保存",
+      2
+     ],
+     [
+      "表格",
+      2
+     ]
+    ],
+    "max_repeat": 2
+   },
+   {
+    "dataset": "m679",
+    "app": "libreoffice_calc",
+    "state": "menu_插入",
+    "n_anns": 109,
+    "n_dup_anns": 22,
+    "dup_frac": 0.2018,
+    "top_dup_labels": [
+     [
+      "样式",
+      2
+     ],
+     [
+      "图像",
+      2
+     ],
+     [
+      "图表",
+      2
+     ],
+     [
+      "数据透视表",
+      2
+     ],
+     [
+      "超链接",
+      2
+     ],
+     [
+      "批注",
+      2
+     ],
+     [
+      "页眉与页脚",
+      2
+     ],
+     [
+      "日期",
+      2
+     ]
+    ],
+    "max_repeat": 2
+   },
+   {
+    "dataset": "m679",
+    "app": "libreoffice_calc",
+    "state": "menu_文件",
+    "n_anns": 112,
+    "n_dup_anns": 20,
+    "dup_frac": 0.1786,
+    "top_dup_labels": [
+     [
+      "关闭",
+      2
+     ],
+     [
+      "属性",
+      2
+     ],
+     [
+      "样式",
+      2
+     ],
+     [
+      "打印",
+      2
+     ],
+     [
+      "打印预览",
+      2
+     ],
+     [
+      "打开",
+      2
+     ],
+     [
+      "保存",
+      2
+     ],
+     [
+      "A1",
+      2
+     ]
+    ],
+    "max_repeat": 2
+   },
+   {
+    "dataset": "m679",
+    "app": "libreoffice_writer",
+    "state": "menu_编辑",
+    "n_anns": 93,
+    "n_dup_anns": 18,
+    "dup_frac": 0.1935,
+    "top_dup_labels": [
+     [
+      "样式",
+      2
+     ],
+     [
+      "查找",
+      2
+     ],
+     [
+      "查找与替换",
+      2
+     ],
+     [
+      "批注",
+      2
+     ],
+     [
+      "粘贴",
+      2
+     ],
+     [
+      "表格",
+      2
+     ],
+     [
+      "段落样式",
+      2
+     ],
+     [
+      "字体名称",
+      2
+     ]
+    ],
+    "max_repeat": 2
+   },
+   {
+    "dataset": "m679",
+    "app": "libreoffice_calc",
+    "state": "menu_格式",
+    "n_anns": 103,
+    "n_dup_anns": 18,
+    "dup_frac": 0.1748,
+    "top_dup_labels": [
+     [
+      "样式",
+      2
+     ],
+     [
+      "克隆格式",
+      2
+     ],
+     [
+      "打印区域",
+      2
+     ],
+     [
+      "行",
+      2
+     ],
+     [
+      "列",
+      2
+     ],
+     [
+      "条件格式",
+      2
+     ],
+     [
+      "A1",
+      2
+     ],
+     [
+      "字体名称",
+      2
+     ]
+    ],
+    "max_repeat": 2
+   },
+   {
+    "dataset": "m686",
+    "app": "libreoffice_calc",
+    "state": "menu_数据",
+    "n_anns": 109,
+    "n_dup_anns": 18,
+    "dup_frac": 0.1651,
+    "top_dup_labels": [
+     [
+      "样式",
+      2
+     ],
+     [
+      "排序",
+      2
+     ],
+     [
+      "升序",
+      2
+     ],
+     [
+      "降序",
+      2
+     ],
+     [
+      "自动筛选",
+      2
+     ],
+     [
+      "数据透视表",
+      2
+     ],
+     [
+      "A1",
+      2
+     ],
+     [
+      "字体名称",
+      2
+     ]
+    ],
+    "max_repeat": 2
+   },
+   {
+    "dataset": "m679",
+    "app": "libreoffice_writer",
+    "state": "menu_视图",
+    "n_anns": 104,
+    "n_dup_anns": 17,
+    "dup_frac": 0.1635,
+    "top_dup_labels": [
+     [
+      "样式",
+      3
+     ],
+     [
+      "图库",
+      2
+     ],
+     [
+      "导航",
+      2
+     ],
+     [
+      "格式用标记",
+      2
+     ],
+     [
+      "表格",
+      2
+     ],
+     [
+      "段落样式",
+      2
+     ],
+     [
+      "字体名称",
+      2
+     ],
+     [
+      "字号",
+      2
+     ]
+    ],
+    "max_repeat": 3
+   },
+   {
+    "dataset": "m679",
+    "app": "libreoffice_calc",
+    "state": "menu_编辑",
+    "n_anns": 100,
+    "n_dup_anns": 16,
+    "dup_frac": 0.16,
+    "top_dup_labels": [
+     [
+      "样式",
+      2
+     ],
+     [
+      "剪切",
+      2
+     ],
+     [
+      "复制",
+      2
+     ],
+     [
+      "查找与替换",
+      2
+     ],
+     [
+      "粘贴",
+      2
+     ],
+     [
+      "A1",
+      2
+     ],
+     [
+      "字体名称",
+      2
+     ],
+     [
+      "字号",
+      2
+     ]
+    ],
+    "max_repeat": 2
+   }
+  ],
+  "legacy_holdout": {
+   "screens": 6,
+   "annotations": 111,
+   "unique_only_anns": 12,
+   "dup_label_anns": 99,
+   "dedup_first_anns": 17
+  }
+ },
+ "ocr_sweep": {
+  "native": {
+   "seconds_total": 42.9,
+   "holdout": {
+    "strict": {
+     "overall": {
+      "n": 111,
+      "covered_n": 100,
+      "coverage_rate": 0.9009,
+      "top1_hit_n": 5,
+      "top1_hit_rate": 0.045,
+      "conditional_top1_hit_rate": 0.05,
+      "oracle_hit_n": 5,
+      "oracle_hit_rate": 0.045,
+      "oracle_conditional_hit_rate": 0.05,
+      "chance_area_mean": 0.0007865
+     },
+     "unique_subset": {
+      "n": 12,
+      "covered_n": 1,
+      "coverage_rate": 0.0833,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0833,
+      "conditional_top1_hit_rate": 1.0,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0833,
+      "oracle_conditional_hit_rate": 1.0,
+      "chance_area_mean": 0.0001969
+     },
+     "dedup_first": {
+      "n": 17,
+      "covered_n": 6,
+      "coverage_rate": 0.3529,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0588,
+      "conditional_top1_hit_rate": 0.1667,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0588,
+      "oracle_conditional_hit_rate": 0.1667,
+      "chance_area_mean": 0.0003483
+     }
+    },
+    "loose": {
+     "overall": {
+      "n": 111,
+      "covered_n": 100,
+      "coverage_rate": 0.9009,
+      "top1_hit_n": 5,
+      "top1_hit_rate": 0.045,
+      "conditional_top1_hit_rate": 0.05,
+      "oracle_hit_n": 6,
+      "oracle_hit_rate": 0.0541,
+      "oracle_conditional_hit_rate": 0.06,
+      "chance_area_mean": 0.0007865
+     },
+     "unique_subset": {
+      "n": 12,
+      "covered_n": 1,
+      "coverage_rate": 0.0833,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0833,
+      "conditional_top1_hit_rate": 1.0,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0833,
+      "oracle_conditional_hit_rate": 1.0,
+      "chance_area_mean": 0.0001969
+     },
+     "dedup_first": {
+      "n": 17,
+      "covered_n": 6,
+      "coverage_rate": 0.3529,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0588,
+      "conditional_top1_hit_rate": 0.1667,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0588,
+      "oracle_conditional_hit_rate": 0.1667,
+      "chance_area_mean": 0.0003483
+     }
+    }
+   },
+   "train": {
+    "strict": {
+     "overall": {
+      "n": 351,
+      "covered_n": 13,
+      "coverage_rate": 0.037,
+      "top1_hit_n": 11,
+      "top1_hit_rate": 0.0313,
+      "conditional_top1_hit_rate": 0.8462,
+      "oracle_hit_n": 11,
+      "oracle_hit_rate": 0.0313,
+      "oracle_conditional_hit_rate": 0.8462,
+      "chance_area_mean": 0.0003944
+     },
+     "unique_subset": {
+      "n": 295,
+      "covered_n": 7,
+      "coverage_rate": 0.0237,
+      "top1_hit_n": 5,
+      "top1_hit_rate": 0.0169,
+      "conditional_top1_hit_rate": 0.7143,
+      "oracle_hit_n": 5,
+      "oracle_hit_rate": 0.0169,
+      "oracle_conditional_hit_rate": 0.7143,
+      "chance_area_mean": 0.000336
+     },
+     "dedup_first": {
+      "n": 323,
+      "covered_n": 10,
+      "coverage_rate": 0.031,
+      "top1_hit_n": 8,
+      "top1_hit_rate": 0.0248,
+      "conditional_top1_hit_rate": 0.8,
+      "oracle_hit_n": 8,
+      "oracle_hit_rate": 0.0248,
+      "oracle_conditional_hit_rate": 0.8,
+      "chance_area_mean": 0.0003602
+     }
+    },
+    "loose": {
+     "overall": {
+      "n": 351,
+      "covered_n": 89,
+      "coverage_rate": 0.2536,
+      "top1_hit_n": 19,
+      "top1_hit_rate": 0.0541,
+      "conditional_top1_hit_rate": 0.2135,
+      "oracle_hit_n": 23,
+      "oracle_hit_rate": 0.0655,
+      "oracle_conditional_hit_rate": 0.2584,
+      "chance_area_mean": 0.0003944
+     },
+     "unique_subset": {
+      "n": 295,
+      "covered_n": 59,
+      "coverage_rate": 0.2,
+      "top1_hit_n": 5,
+      "top1_hit_rate": 0.0169,
+      "conditional_top1_hit_rate": 0.0847,
+      "oracle_hit_n": 5,
+      "oracle_hit_rate": 0.0169,
+      "oracle_conditional_hit_rate": 0.0847,
+      "chance_area_mean": 0.000336
+     },
+     "dedup_first": {
+      "n": 323,
+      "covered_n": 74,
+      "coverage_rate": 0.2291,
+      "top1_hit_n": 11,
+      "top1_hit_rate": 0.0341,
+      "conditional_top1_hit_rate": 0.1486,
+      "oracle_hit_n": 11,
+      "oracle_hit_rate": 0.0341,
+      "oracle_conditional_hit_rate": 0.1486,
+      "chance_area_mean": 0.0003602
+     }
+    }
+   },
+   "ocr_seconds_per_screen_avg": 3.03,
+   "ocr_boxes_per_screen_avg": 45.5,
+   "holdout_screens": [
+    {
+     "app": "sumatrapdf",
+     "state": "main",
+     "n_boxes": 9,
+     "ocr_seconds": 2.85,
+     "top_texts_sample": [
+      "三",
+      "×m673_2page.pdf",
+      "页码/2←→|日□QQ①|直找",
+      "<>Aa",
+      "M673page 1",
+      "Q搜索",
+      "中",
+      "18:11"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "page2",
+     "n_boxes": 9,
+     "ocr_seconds": 1.58,
+     "top_texts_sample": [
+      "三",
+      "×m673_2page.pdf",
+      "页码2/2←→|日□QQ④|直找",
+      "<>Aa",
+      "M673page 2",
+      "Q搜索",
+      "中",
+      "18:11"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "n_boxes": 97,
+     "ocr_seconds": 2.75,
+     "top_texts_sample": [
+      "打开",
+      "×",
+      "文档",
+      "在文档中搜家",
+      "新建文件夹",
+      "主文件夹",
+      "名称",
+      "修改日期"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "zoom_in",
+     "n_boxes": 10,
+     "ocr_seconds": 2.29,
+     "top_texts_sample": [
+      "三",
+      "WoH",
+      "□日→/",
+      "<>Aa",
+      "缩放：150%x",
+      "M673 page 1",
+      "Q搜索",
+      "中"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "zoom_out",
+     "n_boxes": 10,
+     "ocr_seconds": 1.6,
+     "top_texts_sample": [
+      "Home",
+      "×m673_2page.pdf",
+      "页码/2←→|日□Q|直找",
+      "<>Aa",
+      "缩放：125%x",
+      "M673 page 1",
+      "Q搜索",
+      "中"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "single_page_view",
+     "n_boxes": 10,
+     "ocr_seconds": 2.07,
+     "top_texts_sample": [
+      "Home",
+      "×m673_2page.pdf",
+      "码:/2←→日□Q④直找[",
+      "<>Aa",
+      "缩放：单页视图X",
+      "M673 page 1",
+      "Q搜索",
+      "中"
+     ]
+    }
+   ],
+   "train_screens": [
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "n_boxes": 33,
+     "ocr_seconds": 3.43,
+     "top_texts_sample": [
+      "未命名 1— LibreOffice Calc",
+      "文件(F）编辑（E）视图（V）插入(）格式(O）样式(Y）工作表(S）数据(D）工具（T）窗口(W）帮助（H)",
+      "Noto Sans SC",
+      "10 点 (pt)",
+      "AA",
+      "A1",
+      "三",
+      "B"
+     ]
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "properties_dialog",
+     "n_boxes": 68,
+     "ocr_seconds": 3.57,
+     "top_texts_sample": [
+      "未命名 1—LibreOffice Calc",
+      "文件(F编辑(E)视图(V)插入(I)格式(O)样式(Y)工作表(S)数据(D)工具(T)窗口(W)帮助(H)",
+      "A",
+      "Noto Sans SC",
+      "10 点 (pt)",
+      "B",
+      "R",
+      "A1"
+     ]
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "n_boxes": 35,
+     "ocr_seconds": 3.27,
+     "top_texts_sample": [
+      "未命名1—LibreOffice Calc",
+      "文件(F）编辑（E）视图（V）插入(I)格式(O）样式(Y）工作表(S）数据(D）工具（T）窗口(W)帮助（H)",
+      "Noto Sans SC",
+      "10点 (pt)",
+      "BIU·A",
+      "A1",
+      "=",
+      "三"
+     ]
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "n_boxes": 56,
+     "ocr_seconds": 3.79,
+     "top_texts_sample": [
+      "未命名1一LibreOfficeCalc",
+      "文件(F)编辑(E)视图(V)插入(I)格式(O)样式(Y)工作表(S)数据(D)工具(T)窗口(W)帮助(H)",
+      "A默认(A)",
+      "-5qe",
+      "A强调1(B)",
+      "Noto Sans SC",
+      "10 点 (pt)",
+      "A"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "n_boxes": 16,
+     "ocr_seconds": 3.85,
+     "top_texts_sample": [
+      "未命名 1— LibreOffice Writer",
+      "文件(F编辑(E)视图(V)插入(I)格式(O）样式(Y)表格(A)表单(R）工具(T)密口(W)帮助(H)",
+      "默认段落样式",
+      "Noto Serif sc",
+      "五号",
+      "|x²X2|A|A.、三",
+      "第1页,共1页",
+      "0个单词，0个字符"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "properties_dialog",
+     "n_boxes": 54,
+     "ocr_seconds": 3.52,
+     "top_texts_sample": [
+      "未命名 1—LibreOffice Writer",
+      "文件(F编辑(E)视图(V)插入(I)格式(O)）样式(Y)表格(A)表单(R）工具(T)畜口(W)帮助(H)",
+      "默认段落样式",
+      "|Noto Serif sC",
+      "五号",
+      "B",
+      "X²X",
+      "AIA-、"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main_restored",
+     "n_boxes": 172,
+     "ocr_seconds": 4.26,
+     "top_texts_sample": [
+      "星梭·游戏蓝图编辑器",
+      "星梭BP-0058",
+      "星梭谷·小农庄",
+      "缴销",
+      "适应视图",
+      "整理布局",
+      "白动整理：开",
+      "工程体检"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "menu_样式",
+     "n_boxes": 58,
+     "ocr_seconds": 3.6,
+     "top_texts_sample": [
+      "未命名 1— LibreOffice Writer",
+      "文件(F编辑(E）视图(V)插入(I)格式(O）样式(V)表格(A）表单(R）工具(T）密口(W）帮助（H)",
+      "A正文(A)",
+      "Ctrl+0",
+      "T1标题(T)",
+      "默认段落样式",
+      "T2 副标题(B)",
+      "B"
+     ]
+    }
+   ]
+  },
+  "up15": {
+   "seconds_total": 39.6,
+   "holdout": {
+    "strict": {
+     "overall": {
+      "n": 111,
+      "covered_n": 76,
+      "coverage_rate": 0.6847,
+      "top1_hit_n": 4,
+      "top1_hit_rate": 0.036,
+      "conditional_top1_hit_rate": 0.0526,
+      "oracle_hit_n": 4,
+      "oracle_hit_rate": 0.036,
+      "oracle_conditional_hit_rate": 0.0526,
+      "chance_area_mean": 0.0007865
+     },
+     "unique_subset": {
+      "n": 12,
+      "covered_n": 1,
+      "coverage_rate": 0.0833,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0833,
+      "conditional_top1_hit_rate": 1.0,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0833,
+      "oracle_conditional_hit_rate": 1.0,
+      "chance_area_mean": 0.0001969
+     },
+     "dedup_first": {
+      "n": 17,
+      "covered_n": 5,
+      "coverage_rate": 0.2941,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0588,
+      "conditional_top1_hit_rate": 0.2,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0588,
+      "oracle_conditional_hit_rate": 0.2,
+      "chance_area_mean": 0.0003483
+     }
+    },
+    "loose": {
+     "overall": {
+      "n": 111,
+      "covered_n": 100,
+      "coverage_rate": 0.9009,
+      "top1_hit_n": 5,
+      "top1_hit_rate": 0.045,
+      "conditional_top1_hit_rate": 0.05,
+      "oracle_hit_n": 6,
+      "oracle_hit_rate": 0.0541,
+      "oracle_conditional_hit_rate": 0.06,
+      "chance_area_mean": 0.0007865
+     },
+     "unique_subset": {
+      "n": 12,
+      "covered_n": 1,
+      "coverage_rate": 0.0833,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0833,
+      "conditional_top1_hit_rate": 1.0,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0833,
+      "oracle_conditional_hit_rate": 1.0,
+      "chance_area_mean": 0.0001969
+     },
+     "dedup_first": {
+      "n": 17,
+      "covered_n": 6,
+      "coverage_rate": 0.3529,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0588,
+      "conditional_top1_hit_rate": 0.1667,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0588,
+      "oracle_conditional_hit_rate": 0.1667,
+      "chance_area_mean": 0.0003483
+     }
+    }
+   },
+   "train": {
+    "strict": {
+     "overall": {
+      "n": 351,
+      "covered_n": 12,
+      "coverage_rate": 0.0342,
+      "top1_hit_n": 11,
+      "top1_hit_rate": 0.0313,
+      "conditional_top1_hit_rate": 0.9167,
+      "oracle_hit_n": 11,
+      "oracle_hit_rate": 0.0313,
+      "oracle_conditional_hit_rate": 0.9167,
+      "chance_area_mean": 0.0003944
+     },
+     "unique_subset": {
+      "n": 295,
+      "covered_n": 6,
+      "coverage_rate": 0.0203,
+      "top1_hit_n": 5,
+      "top1_hit_rate": 0.0169,
+      "conditional_top1_hit_rate": 0.8333,
+      "oracle_hit_n": 5,
+      "oracle_hit_rate": 0.0169,
+      "oracle_conditional_hit_rate": 0.8333,
+      "chance_area_mean": 0.000336
+     },
+     "dedup_first": {
+      "n": 323,
+      "covered_n": 9,
+      "coverage_rate": 0.0279,
+      "top1_hit_n": 8,
+      "top1_hit_rate": 0.0248,
+      "conditional_top1_hit_rate": 0.8889,
+      "oracle_hit_n": 8,
+      "oracle_hit_rate": 0.0248,
+      "oracle_conditional_hit_rate": 0.8889,
+      "chance_area_mean": 0.0003602
+     }
+    },
+    "loose": {
+     "overall": {
+      "n": 351,
+      "covered_n": 98,
+      "coverage_rate": 0.2792,
+      "top1_hit_n": 19,
+      "top1_hit_rate": 0.0541,
+      "conditional_top1_hit_rate": 0.1939,
+      "oracle_hit_n": 24,
+      "oracle_hit_rate": 0.0684,
+      "oracle_conditional_hit_rate": 0.2449,
+      "chance_area_mean": 0.0003944
+     },
+     "unique_subset": {
+      "n": 295,
+      "covered_n": 66,
+      "coverage_rate": 0.2237,
+      "top1_hit_n": 4,
+      "top1_hit_rate": 0.0136,
+      "conditional_top1_hit_rate": 0.0606,
+      "oracle_hit_n": 5,
+      "oracle_hit_rate": 0.0169,
+      "oracle_conditional_hit_rate": 0.0758,
+      "chance_area_mean": 0.000336
+     },
+     "dedup_first": {
+      "n": 323,
+      "covered_n": 82,
+      "coverage_rate": 0.2539,
+      "top1_hit_n": 10,
+      "top1_hit_rate": 0.031,
+      "conditional_top1_hit_rate": 0.122,
+      "oracle_hit_n": 11,
+      "oracle_hit_rate": 0.0341,
+      "oracle_conditional_hit_rate": 0.1341,
+      "chance_area_mean": 0.0003602
+     }
+    }
+   },
+   "ocr_seconds_per_screen_avg": 2.83,
+   "ocr_boxes_per_screen_avg": 47.9,
+   "holdout_screens": [
+    {
+     "app": "sumatrapdf",
+     "state": "main",
+     "n_boxes": 11,
+     "ocr_seconds": 1.89,
+     "top_texts_sample": [
+      "三",
+      "Home",
+      "Xm672_probe.pdf",
+      "Xm673_2page.pdf",
+      "页码：/2→日QQ|查找",
+      "<>Aa",
+      "M673page 1",
+      "Q搜索"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "page2",
+     "n_boxes": 11,
+     "ocr_seconds": 1.7,
+     "top_texts_sample": [
+      "三",
+      "Home",
+      "Xm672_probe.pdf",
+      "Xm673_2page.pdf",
+      "页码：2/2→日QQ④|查找",
+      "<>Aa",
+      "M673page 2",
+      "Q搜索"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "n_boxes": 99,
+     "ocr_seconds": 3.06,
+     "top_texts_sample": [
+      "打开",
+      "×",
+      "文档",
+      "在文档中搜索",
+      "组织",
+      "新建文件夹",
+      "主文件夹",
+      "名称"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "zoom_in",
+     "n_boxes": 11,
+     "ocr_seconds": 1.76,
+     "top_texts_sample": [
+      "Home",
+      "Xm672_probe.pdf",
+      "Xm673_2page.pdf",
+      "页码：/2→日Q查找",
+      "<>Aa",
+      "缩放：150%x",
+      "M673 page 1",
+      "Q搜索"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "zoom_out",
+     "n_boxes": 11,
+     "ocr_seconds": 1.87,
+     "top_texts_sample": [
+      "@三Home",
+      "Xm672_probe.pdf",
+      "Xm673_2page.pdf",
+      "页码：/2→日Q|查找",
+      "<>Aa",
+      "缩放：125%x",
+      "M673 page 1",
+      "Q搜索"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "single_page_view",
+     "n_boxes": 11,
+     "ocr_seconds": 1.77,
+     "top_texts_sample": [
+      "Home",
+      "Xm672_probe.pdf",
+      "Xm673_2page.pdf",
+      "质码:/2←→日Q④查找[",
+      "<>Aa",
+      "缩放：单页视图X",
+      "M673 page 1",
+      "Q搜索"
+     ]
+    }
+   ],
+   "train_screens": [
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "n_boxes": 41,
+     "ocr_seconds": 3.51,
+     "top_texts_sample": [
+      "未命名1一LibreOfficeCalc",
+      "文件(F）编辑（E）视图（V）插入(）格式（O）样式(Y）工作表(S）数据（D）工具（T）窗口(W)帮助（H)",
+      "電·口",
+      "Noto Sans SC",
+      "10点 (pt)",
+      "BIU",
+      "A",
+      "A"
+     ]
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "properties_dialog",
+     "n_boxes": 76,
+     "ocr_seconds": 3.58,
+     "top_texts_sample": [
+      "未命名 1— LibreOffice Calc",
+      "文件(F）编辑(E)视图(V)插入(I)格式(O）样式(Y)工作表(S）数据(D）工具(T)窗口(W)帮助(H)",
+      "艺",
+      "電·口",
+      "Noto Sans SC",
+      "10点 (pt)",
+      "B",
+      "QQ"
+     ]
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "n_boxes": 39,
+     "ocr_seconds": 3.97,
+     "top_texts_sample": [
+      "未命名1一LibreOfficeCalc",
+      "文件(F）编辑(E)视图(V)插入(I)格式(O）样式(Y)工作表(S）数据(D)工具(T)窗口(W)帮助(H)",
+      "DXA丨",
+      "Noto Sans SC",
+      "10点 (pt)",
+      "BIU·A",
+      "A1",
+      "="
+     ]
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "n_boxes": 64,
+     "ocr_seconds": 3.1,
+     "top_texts_sample": [
+      "未命名1—LibreOffice Calc",
+      "文件(F)编辑(E)视图(V)插入(I)格式(O)样式(Y)工作表(S)）数据(D)工具(T)窗口(W)帮助(H)",
+      "A默认(A)",
+      "里·口",
+      "A强调 1(B)",
+      "Noto Sans SC",
+      "10点 (pt)",
+      "A"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "n_boxes": 18,
+     "ocr_seconds": 3.34,
+     "top_texts_sample": [
+      "未命名1—LibreOffice Writer",
+      "文件(F）编辑(E）视图(V)插入(I)格式(O）样式(Y)表格(A）表单(R）工具(T）密口(W)帮助(H)",
+      "默认段落样式",
+      "Noto Serif sc",
+      "五号",
+      "BIU、5|xx|A|A-·=",
+      "名□目",
+      "第1页, 共1页"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "properties_dialog",
+     "n_boxes": 50,
+     "ocr_seconds": 2.74,
+     "top_texts_sample": [
+      "未命名 1— LibreOffice Writer",
+      "文件(F编辑(E）视图(V)插入(I）格式(O）样式(Y)表格(A）表单(R)工具(T）密口(W)帮助(H)",
+      "默认段落样式",
+      "Noto Serif sC",
+      "五号",
+      "IAIA-.",
+      "三",
+      "「未命名1的属性"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main_restored",
+     "n_boxes": 174,
+     "ocr_seconds": 4.32,
+     "top_texts_sample": [
+      "星梭·游戏蓝图编辑器",
+      "星梭BP-0058",
+      "星梭谷·小农庄",
+      "数销",
+      "重做",
+      "吸附：关",
+      "适应视图",
+      "整理布局"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "menu_样式",
+     "n_boxes": 55,
+     "ocr_seconds": 2.96,
+     "top_texts_sample": [
+      "未命名1—LibreOffice Writer",
+      "文件(F编辑(E）视图(V)播入(I)格式(O）样式(V)表格(A）表单(R）工具(T）密口(W）帮助（H)",
+      "A正文(A)",
+      "Ctrl+o",
+      "T1标题(T)",
+      "默认段落样式",
+      "T2副标题(B)",
+      "B"
+     ]
+    }
+   ]
+  },
+  "up2": {
+   "seconds_total": 44.7,
+   "holdout": {
+    "strict": {
+     "overall": {
+      "n": 111,
+      "covered_n": 100,
+      "coverage_rate": 0.9009,
+      "top1_hit_n": 5,
+      "top1_hit_rate": 0.045,
+      "conditional_top1_hit_rate": 0.05,
+      "oracle_hit_n": 5,
+      "oracle_hit_rate": 0.045,
+      "oracle_conditional_hit_rate": 0.05,
+      "chance_area_mean": 0.0007865
+     },
+     "unique_subset": {
+      "n": 12,
+      "covered_n": 1,
+      "coverage_rate": 0.0833,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0833,
+      "conditional_top1_hit_rate": 1.0,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0833,
+      "oracle_conditional_hit_rate": 1.0,
+      "chance_area_mean": 0.0001969
+     },
+     "dedup_first": {
+      "n": 17,
+      "covered_n": 6,
+      "coverage_rate": 0.3529,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0588,
+      "conditional_top1_hit_rate": 0.1667,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0588,
+      "oracle_conditional_hit_rate": 0.1667,
+      "chance_area_mean": 0.0003483
+     }
+    },
+    "loose": {
+     "overall": {
+      "n": 111,
+      "covered_n": 100,
+      "coverage_rate": 0.9009,
+      "top1_hit_n": 5,
+      "top1_hit_rate": 0.045,
+      "conditional_top1_hit_rate": 0.05,
+      "oracle_hit_n": 6,
+      "oracle_hit_rate": 0.0541,
+      "oracle_conditional_hit_rate": 0.06,
+      "chance_area_mean": 0.0007865
+     },
+     "unique_subset": {
+      "n": 12,
+      "covered_n": 1,
+      "coverage_rate": 0.0833,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0833,
+      "conditional_top1_hit_rate": 1.0,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0833,
+      "oracle_conditional_hit_rate": 1.0,
+      "chance_area_mean": 0.0001969
+     },
+     "dedup_first": {
+      "n": 17,
+      "covered_n": 6,
+      "coverage_rate": 0.3529,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0588,
+      "conditional_top1_hit_rate": 0.1667,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0588,
+      "oracle_conditional_hit_rate": 0.1667,
+      "chance_area_mean": 0.0003483
+     }
+    }
+   },
+   "train": {
+    "strict": {
+     "overall": {
+      "n": 351,
+      "covered_n": 12,
+      "coverage_rate": 0.0342,
+      "top1_hit_n": 11,
+      "top1_hit_rate": 0.0313,
+      "conditional_top1_hit_rate": 0.9167,
+      "oracle_hit_n": 11,
+      "oracle_hit_rate": 0.0313,
+      "oracle_conditional_hit_rate": 0.9167,
+      "chance_area_mean": 0.0003944
+     },
+     "unique_subset": {
+      "n": 295,
+      "covered_n": 6,
+      "coverage_rate": 0.0203,
+      "top1_hit_n": 5,
+      "top1_hit_rate": 0.0169,
+      "conditional_top1_hit_rate": 0.8333,
+      "oracle_hit_n": 5,
+      "oracle_hit_rate": 0.0169,
+      "oracle_conditional_hit_rate": 0.8333,
+      "chance_area_mean": 0.000336
+     },
+     "dedup_first": {
+      "n": 323,
+      "covered_n": 9,
+      "coverage_rate": 0.0279,
+      "top1_hit_n": 8,
+      "top1_hit_rate": 0.0248,
+      "conditional_top1_hit_rate": 0.8889,
+      "oracle_hit_n": 8,
+      "oracle_hit_rate": 0.0248,
+      "oracle_conditional_hit_rate": 0.8889,
+      "chance_area_mean": 0.0003602
+     }
+    },
+    "loose": {
+     "overall": {
+      "n": 351,
+      "covered_n": 96,
+      "coverage_rate": 0.2735,
+      "top1_hit_n": 19,
+      "top1_hit_rate": 0.0541,
+      "conditional_top1_hit_rate": 0.1979,
+      "oracle_hit_n": 23,
+      "oracle_hit_rate": 0.0655,
+      "oracle_conditional_hit_rate": 0.2396,
+      "chance_area_mean": 0.0003944
+     },
+     "unique_subset": {
+      "n": 295,
+      "covered_n": 66,
+      "coverage_rate": 0.2237,
+      "top1_hit_n": 5,
+      "top1_hit_rate": 0.0169,
+      "conditional_top1_hit_rate": 0.0758,
+      "oracle_hit_n": 5,
+      "oracle_hit_rate": 0.0169,
+      "oracle_conditional_hit_rate": 0.0758,
+      "chance_area_mean": 0.000336
+     },
+     "dedup_first": {
+      "n": 323,
+      "covered_n": 81,
+      "coverage_rate": 0.2508,
+      "top1_hit_n": 11,
+      "top1_hit_rate": 0.0341,
+      "conditional_top1_hit_rate": 0.1358,
+      "oracle_hit_n": 11,
+      "oracle_hit_rate": 0.0341,
+      "oracle_conditional_hit_rate": 0.1358,
+      "chance_area_mean": 0.0003602
+     }
+    }
+   },
+   "ocr_seconds_per_screen_avg": 3.18,
+   "ocr_boxes_per_screen_avg": 46.7,
+   "holdout_screens": [
+    {
+     "app": "sumatrapdf",
+     "state": "main",
+     "n_boxes": 11,
+     "ocr_seconds": 2.38,
+     "top_texts_sample": [
+      "三",
+      "Home",
+      "×m672_probe.pdf",
+      "Xm673_2page.pdf",
+      "页码：/2←→|日□QQ④|查找",
+      "<>Aa",
+      "M673page 1",
+      "Q搜索"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "page2",
+     "n_boxes": 11,
+     "ocr_seconds": 1.82,
+     "top_texts_sample": [
+      "三",
+      "Home",
+      "×m672_probe.pdf",
+      "Xm673_2page.pdf",
+      "页码：2/2→日□QQ④|查找",
+      "<>Aa",
+      "M673page 2",
+      "Q搜索"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "n_boxes": 98,
+     "ocr_seconds": 2.74,
+     "top_texts_sample": [
+      "打开",
+      "×",
+      "文档",
+      "在文档中搜索",
+      "新建文件夹",
+      "主文件夹",
+      "名称",
+      "修改日期"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "zoom_in",
+     "n_boxes": 11,
+     "ocr_seconds": 1.81,
+     "top_texts_sample": [
+      "Home",
+      "Xm672_probe.pdf",
+      "Xm673_2page.pdf",
+      "质码:1/2←→日Q④查找[",
+      "<>Aa",
+      "缩放：150%x",
+      "M673 page 1",
+      "Q搜索"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "zoom_out",
+     "n_boxes": 11,
+     "ocr_seconds": 1.8,
+     "top_texts_sample": [
+      "@三Home",
+      "×m672_probe.pdf",
+      "Xm673_2page.pdf",
+      "质码:1/2←→日直找",
+      "<>Aa",
+      "缩放：125%x",
+      "M673 page 1",
+      "Q搜索"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "single_page_view",
+     "n_boxes": 11,
+     "ocr_seconds": 2.27,
+     "top_texts_sample": [
+      "@Home",
+      "Xm672_probe.pdf",
+      "Xm673_2page.pdf",
+      "质码:/2→日Q直找[",
+      "<>Aa",
+      "缩放：单页视图X",
+      "M673 page 1",
+      "Q搜索"
+     ]
+    }
+   ],
+   "train_screens": [
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "n_boxes": 38,
+     "ocr_seconds": 3.97,
+     "top_texts_sample": [
+      "未命名1—LibreOffice Calc",
+      "文件(F）编辑（E）视图(V)插入(）格式(O）样式(Y）工作表(S）数据(D）工具（T）窗口(W）帮助（H)",
+      "-··DXA、",
+      "口口電·口&",
+      "Noto Sans SC",
+      "10点 (pt)",
+      "BIU、",
+      "A"
+     ]
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "properties_dialog",
+     "n_boxes": 71,
+     "ocr_seconds": 2.92,
+     "top_texts_sample": [
+      "未命名 1—LibreOffice Calc",
+      "文件(F编辑(E)视图(V)插入(I)格式(O)样式(Y)工作表(S)数据(D)工具(T)窗口(W)帮助(H)",
+      "電·口",
+      "Noto Sans SC",
+      "10点 (pt)",
+      "B",
+      "0000",
+      "A1"
+     ]
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "n_boxes": 36,
+     "ocr_seconds": 3.83,
+     "top_texts_sample": [
+      "未命名1—LibreOffice Calc",
+      "文件(F)编辑(E)视图(V)插入(I)格式(O)样式(Y)工作表(S)数据(D)工具(T)窗口(W)帮助(H)",
+      "Noto Sans SC",
+      "10点 (pt)",
+      "BIU-A",
+      "A1",
+      "=",
+      "三"
+     ]
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "n_boxes": 57,
+     "ocr_seconds": 4.56,
+     "top_texts_sample": [
+      "未命名1一LibreOfficeCalc",
+      "文件(F)编辑(E)视图(V)插入(I)格式(O)样式(Y)工作表(S)数据(D)工具(T)窗口(W)帮助(H)",
+      "A默认(A)",
+      "A强调 1(B)",
+      "Noto Sans SC",
+      "10点 (pt)",
+      "A",
+      "强润 2(C)"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "n_boxes": 17,
+     "ocr_seconds": 4.15,
+     "top_texts_sample": [
+      "未命名1—LibreOffice Writer",
+      "文件(F）编辑(E）视图(V)插入(I)格式(O）样式(Y)表格(A)表单(R）工具(T)密口(W)帮助(H)",
+      "默认段落样式",
+      "AINoto Serif sc",
+      "五号",
+      "BIU·S|x²x|A|A-·=",
+      " 第1页, 共1页",
+      "0个单词，0个字符"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "properties_dialog",
+     "n_boxes": 51,
+     "ocr_seconds": 3.49,
+     "top_texts_sample": [
+      "未命名 1— LibreOffice Writer",
+      "文件(F编辑(E）视图(V)播入(I)格式(O）样式(Y）表格(A）表单(R）工具(T）密口(W）帮助（H)",
+      "默认段落样式",
+      "Noto Serif sC",
+      "五号",
+      "IAIA-.",
+      "三",
+      "三"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main_restored",
+     "n_boxes": 173,
+     "ocr_seconds": 4.78,
+     "top_texts_sample": [
+      "星梭·游戏蓝图编辑器",
+      "星梭BP-0058",
+      "星梭谷·小农庄",
+      "数销",
+      "重做",
+      "吸附：关",
+      "适应视图",
+      "整理布局"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "menu_样式",
+     "n_boxes": 58,
+     "ocr_seconds": 4.04,
+     "top_texts_sample": [
+      "未命名1—LibreOffice Writer",
+      "文件(F编辑(E）视图(V)插入(I)格式(O）样式(V)表格(A）表单(R）工具(T）密口(W)帮助(H)",
+      "A正文(A)",
+      "Ctrl+0",
+      "T1标题(T)",
+      "默认段落样式",
+      "T2 副标题(B)",
+      "B"
+     ]
+    }
+   ]
+  },
+  "tile2_native": {
+   "seconds_total": 71.5,
+   "holdout": {
+    "strict": {
+     "overall": {
+      "n": 111,
+      "covered_n": 100,
+      "coverage_rate": 0.9009,
+      "top1_hit_n": 5,
+      "top1_hit_rate": 0.045,
+      "conditional_top1_hit_rate": 0.05,
+      "oracle_hit_n": 6,
+      "oracle_hit_rate": 0.0541,
+      "oracle_conditional_hit_rate": 0.06,
+      "chance_area_mean": 0.0007865
+     },
+     "unique_subset": {
+      "n": 12,
+      "covered_n": 1,
+      "coverage_rate": 0.0833,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0833,
+      "conditional_top1_hit_rate": 1.0,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0833,
+      "oracle_conditional_hit_rate": 1.0,
+      "chance_area_mean": 0.0001969
+     },
+     "dedup_first": {
+      "n": 17,
+      "covered_n": 6,
+      "coverage_rate": 0.3529,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0588,
+      "conditional_top1_hit_rate": 0.1667,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0588,
+      "oracle_conditional_hit_rate": 0.1667,
+      "chance_area_mean": 0.0003483
+     }
+    },
+    "loose": {
+     "overall": {
+      "n": 111,
+      "covered_n": 100,
+      "coverage_rate": 0.9009,
+      "top1_hit_n": 5,
+      "top1_hit_rate": 0.045,
+      "conditional_top1_hit_rate": 0.05,
+      "oracle_hit_n": 6,
+      "oracle_hit_rate": 0.0541,
+      "oracle_conditional_hit_rate": 0.06,
+      "chance_area_mean": 0.0007865
+     },
+     "unique_subset": {
+      "n": 12,
+      "covered_n": 1,
+      "coverage_rate": 0.0833,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0833,
+      "conditional_top1_hit_rate": 1.0,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0833,
+      "oracle_conditional_hit_rate": 1.0,
+      "chance_area_mean": 0.0001969
+     },
+     "dedup_first": {
+      "n": 17,
+      "covered_n": 6,
+      "coverage_rate": 0.3529,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0588,
+      "conditional_top1_hit_rate": 0.1667,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0588,
+      "oracle_conditional_hit_rate": 0.1667,
+      "chance_area_mean": 0.0003483
+     }
+    }
+   },
+   "train": {
+    "strict": {
+     "overall": {
+      "n": 351,
+      "covered_n": 13,
+      "coverage_rate": 0.037,
+      "top1_hit_n": 11,
+      "top1_hit_rate": 0.0313,
+      "conditional_top1_hit_rate": 0.8462,
+      "oracle_hit_n": 11,
+      "oracle_hit_rate": 0.0313,
+      "oracle_conditional_hit_rate": 0.8462,
+      "chance_area_mean": 0.0003944
+     },
+     "unique_subset": {
+      "n": 295,
+      "covered_n": 7,
+      "coverage_rate": 0.0237,
+      "top1_hit_n": 5,
+      "top1_hit_rate": 0.0169,
+      "conditional_top1_hit_rate": 0.7143,
+      "oracle_hit_n": 5,
+      "oracle_hit_rate": 0.0169,
+      "oracle_conditional_hit_rate": 0.7143,
+      "chance_area_mean": 0.000336
+     },
+     "dedup_first": {
+      "n": 323,
+      "covered_n": 10,
+      "coverage_rate": 0.031,
+      "top1_hit_n": 8,
+      "top1_hit_rate": 0.0248,
+      "conditional_top1_hit_rate": 0.8,
+      "oracle_hit_n": 8,
+      "oracle_hit_rate": 0.0248,
+      "oracle_conditional_hit_rate": 0.8,
+      "chance_area_mean": 0.0003602
+     }
+    },
+    "loose": {
+     "overall": {
+      "n": 351,
+      "covered_n": 106,
+      "coverage_rate": 0.302,
+      "top1_hit_n": 23,
+      "top1_hit_rate": 0.0655,
+      "conditional_top1_hit_rate": 0.217,
+      "oracle_hit_n": 26,
+      "oracle_hit_rate": 0.0741,
+      "oracle_conditional_hit_rate": 0.2453,
+      "chance_area_mean": 0.0003944
+     },
+     "unique_subset": {
+      "n": 295,
+      "covered_n": 74,
+      "coverage_rate": 0.2508,
+      "top1_hit_n": 8,
+      "top1_hit_rate": 0.0271,
+      "conditional_top1_hit_rate": 0.1081,
+      "oracle_hit_n": 9,
+      "oracle_hit_rate": 0.0305,
+      "oracle_conditional_hit_rate": 0.1216,
+      "chance_area_mean": 0.000336
+     },
+     "dedup_first": {
+      "n": 323,
+      "covered_n": 90,
+      "coverage_rate": 0.2786,
+      "top1_hit_n": 14,
+      "top1_hit_rate": 0.0433,
+      "conditional_top1_hit_rate": 0.1556,
+      "oracle_hit_n": 15,
+      "oracle_hit_rate": 0.0464,
+      "oracle_conditional_hit_rate": 0.1667,
+      "chance_area_mean": 0.0003602
+     }
+    }
+   },
+   "ocr_seconds_per_screen_avg": 5.09,
+   "ocr_boxes_per_screen_avg": 66.4,
+   "holdout_screens": [
+    {
+     "app": "sumatrapdf",
+     "state": "main",
+     "n_boxes": 11,
+     "ocr_seconds": 4.09,
+     "top_texts_sample": [
+      "三Home",
+      "Xm672_probe.pdf",
+      "Xm673_2page.pdf",
+      "1/2→日□|查找",
+      "Aa",
+      "M673 page 1",
+      "Q搜索",
+      "口"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "page2",
+     "n_boxes": 15,
+     "ocr_seconds": 3.37,
+     "top_texts_sample": [
+      "三Home",
+      "Xm672_probe.pdf",
+      "Xm673_2page.pdf",
+      "页码：",
+      "→",
+      "Aa",
+      "M673 page 2",
+      "口"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "n_boxes": 105,
+     "ocr_seconds": 4.41,
+     "top_texts_sample": [
+      "打开",
+      "×",
+      "个",
+      "→",
+      "√",
+      "个",
+      "目文档>",
+      "C"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "zoom_in",
+     "n_boxes": 14,
+     "ocr_seconds": 3.15,
+     "top_texts_sample": [
+      "三Home",
+      "Xm672_probe.pdf",
+      "Xm673_2page.pdf",
+      "页码：",
+      "1/2→|日□查找",
+      "Aa",
+      "缩放：150%",
+      "M673 page 1"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "zoom_out",
+     "n_boxes": 15,
+     "ocr_seconds": 3.78,
+     "top_texts_sample": [
+      "三Home",
+      "Xm672_probe.pdf",
+      "Xm673_2page.pdf",
+      "页码：",
+      "1/2←→|日□④|查找",
+      "Aa",
+      "缩放：125%",
+      "M673 page 1"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "single_page_view",
+     "n_boxes": 16,
+     "ocr_seconds": 3.33,
+     "top_texts_sample": [
+      "三Home",
+      "Xm672_probe.pdf",
+      "Xm673_2page.pdf",
+      "页码：",
+      "1/2←→|日□|查找",
+      "Aa",
+      "缩放：单页视图",
+      "M673 page 1"
+     ]
+    }
+   ],
+   "train_screens": [
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "n_boxes": 88,
+     "ocr_seconds": 6.74,
+     "top_texts_sample": [
+      "未命名1—LibreOfficeCalc",
+      "文件(F)编辑(E）视图(V)插入(I）格式(O）样式(Y)工作表(S）数据(D）工具(T)窗口(W)帮助(H)",
+      "Noto Sans SC",
+      "10点(pt)",
+      "BIU·A-·I三三三I米",
+      "三",
+      "显1·%0.01.00.0|三三田盒",
+      "A1"
+     ]
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "properties_dialog",
+     "n_boxes": 125,
+     "ocr_seconds": 6.89,
+     "top_texts_sample": [
+      "未命名1—LibreOfficeCalc",
+      "文件(F）编辑(E）视图(V)插入(I）格式(O）样式(Y）工作表(S）数据(D）工具(T）窗口(W)帮助(H)",
+      "--H丨XA丨--abc",
+      "Noto Sans SC",
+      "10点(pt)",
+      "B",
+      "U·A··小三三三丨米",
+      "%0.01.00|三"
+     ]
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "n_boxes": 104,
+     "ocr_seconds": 6.05,
+     "top_texts_sample": [
+      "未命名1—LibreOfficeCalc",
+      "文件(F)编辑(E)视图(V)插入(I)格式(O)样式(Y)工作表(S)数据(D)工具(T)窗口(W)帮助(H)",
+      "Noto Sans SC",
+      "10点(pt)",
+      "BIU·A-·I三三三I米",
+      "三",
+      "|·%0.01.00.0|三年|田",
+      "A1"
+     ]
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "n_boxes": 122,
+     "ocr_seconds": 5.87,
+     "top_texts_sample": [
+      "未命名1—LibreOfficeCalc",
+      "文件(F)编辑(E）视图(V)插入(I）格式(O)",
+      "样式(Y)工作表(S）数据(D）工具(T）窗口(W)帮助(H)",
+      "·口·品",
+      "默认(A)",
+      "（",
+      "a",
+      "5ae"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "n_boxes": 18,
+     "ocr_seconds": 5.12,
+     "top_texts_sample": [
+      "未命名1一LibreOfficeWriter",
+      "文件(F)编辑(E）视图(V)插入(I）格式(O）样式(Y)表格(A）表单(R）工具(T）窗口(W)帮助(H)",
+      "默认段落样式",
+      "Noto Serif sc",
+      "五5号",
+      "BIU、S丨xX2丨A丨A-·I·-·↑",
+      "口",
+      "国"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "properties_dialog",
+     "n_boxes": 55,
+     "ocr_seconds": 5.76,
+     "top_texts_sample": [
+      "未命名 1—LibreOffice Writer",
+      "文件(F)编辑(E)视图(V)插入(I)格式(O）样式(Y)表格(A)表单(R）工具(T)窗口(W)帮助(H)",
+      "--丨丨X丨丨abc",
+      "默认段落样式",
+      "INoto Serif sC",
+      "五号",
+      "B",
+      "X"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main_restored",
+     "n_boxes": 176,
+     "ocr_seconds": 7.92,
+     "top_texts_sample": [
+      "?",
+      "星梭·游戏蓝图编辑器",
+      "星梭BP-0058",
+      "星梭谷·小农庄",
+      "I节点库",
+      "143",
+      "拖动平移·滚轮缩放·端口连线·圆点设断点·Shit框选·Ctrl+C/V复制·Ctrl+G封装函数·Ctrl+Shift+G分组框·Ctrl+Shit+L整理布局·Delete删除",
+      "取元察"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "menu_样式",
+     "n_boxes": 66,
+     "ocr_seconds": 4.81,
+     "top_texts_sample": [
+      "未命名1—LibreOffice Writer",
+      "文件(F)编辑(E）视图(V)插入(I）格式(O)",
+      "样式(Y)表格(A)表单(R）工具(T)窗口(W)",
+      "）帮助(H)",
+      "A正文(A)",
+      "Ctrl+0 ",
+      "abc",
+      "T1"
+     ]
+    }
+   ]
+  },
+  "tile2_up15": {
+   "seconds_total": 99.9,
+   "holdout": {
+    "strict": {
+     "overall": {
+      "n": 111,
+      "covered_n": 100,
+      "coverage_rate": 0.9009,
+      "top1_hit_n": 5,
+      "top1_hit_rate": 0.045,
+      "conditional_top1_hit_rate": 0.05,
+      "oracle_hit_n": 6,
+      "oracle_hit_rate": 0.0541,
+      "oracle_conditional_hit_rate": 0.06,
+      "chance_area_mean": 0.0007865
+     },
+     "unique_subset": {
+      "n": 12,
+      "covered_n": 1,
+      "coverage_rate": 0.0833,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0833,
+      "conditional_top1_hit_rate": 1.0,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0833,
+      "oracle_conditional_hit_rate": 1.0,
+      "chance_area_mean": 0.0001969
+     },
+     "dedup_first": {
+      "n": 17,
+      "covered_n": 6,
+      "coverage_rate": 0.3529,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0588,
+      "conditional_top1_hit_rate": 0.1667,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0588,
+      "oracle_conditional_hit_rate": 0.1667,
+      "chance_area_mean": 0.0003483
+     }
+    },
+    "loose": {
+     "overall": {
+      "n": 111,
+      "covered_n": 100,
+      "coverage_rate": 0.9009,
+      "top1_hit_n": 5,
+      "top1_hit_rate": 0.045,
+      "conditional_top1_hit_rate": 0.05,
+      "oracle_hit_n": 6,
+      "oracle_hit_rate": 0.0541,
+      "oracle_conditional_hit_rate": 0.06,
+      "chance_area_mean": 0.0007865
+     },
+     "unique_subset": {
+      "n": 12,
+      "covered_n": 1,
+      "coverage_rate": 0.0833,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0833,
+      "conditional_top1_hit_rate": 1.0,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0833,
+      "oracle_conditional_hit_rate": 1.0,
+      "chance_area_mean": 0.0001969
+     },
+     "dedup_first": {
+      "n": 17,
+      "covered_n": 6,
+      "coverage_rate": 0.3529,
+      "top1_hit_n": 1,
+      "top1_hit_rate": 0.0588,
+      "conditional_top1_hit_rate": 0.1667,
+      "oracle_hit_n": 1,
+      "oracle_hit_rate": 0.0588,
+      "oracle_conditional_hit_rate": 0.1667,
+      "chance_area_mean": 0.0003483
+     }
+    }
+   },
+   "train": {
+    "strict": {
+     "overall": {
+      "n": 351,
+      "covered_n": 16,
+      "coverage_rate": 0.0456,
+      "top1_hit_n": 11,
+      "top1_hit_rate": 0.0313,
+      "conditional_top1_hit_rate": 0.6875,
+      "oracle_hit_n": 11,
+      "oracle_hit_rate": 0.0313,
+      "oracle_conditional_hit_rate": 0.6875,
+      "chance_area_mean": 0.0003944
+     },
+     "unique_subset": {
+      "n": 295,
+      "covered_n": 10,
+      "coverage_rate": 0.0339,
+      "top1_hit_n": 5,
+      "top1_hit_rate": 0.0169,
+      "conditional_top1_hit_rate": 0.5,
+      "oracle_hit_n": 5,
+      "oracle_hit_rate": 0.0169,
+      "oracle_conditional_hit_rate": 0.5,
+      "chance_area_mean": 0.000336
+     },
+     "dedup_first": {
+      "n": 323,
+      "covered_n": 13,
+      "coverage_rate": 0.0402,
+      "top1_hit_n": 8,
+      "top1_hit_rate": 0.0248,
+      "conditional_top1_hit_rate": 0.6154,
+      "oracle_hit_n": 8,
+      "oracle_hit_rate": 0.0248,
+      "oracle_conditional_hit_rate": 0.6154,
+      "chance_area_mean": 0.0003602
+     }
+    },
+    "loose": {
+     "overall": {
+      "n": 351,
+      "covered_n": 93,
+      "coverage_rate": 0.265,
+      "top1_hit_n": 13,
+      "top1_hit_rate": 0.037,
+      "conditional_top1_hit_rate": 0.1398,
+      "oracle_hit_n": 22,
+      "oracle_hit_rate": 0.0627,
+      "oracle_conditional_hit_rate": 0.2366,
+      "chance_area_mean": 0.0003944
+     },
+     "unique_subset": {
+      "n": 295,
+      "covered_n": 63,
+      "coverage_rate": 0.2136,
+      "top1_hit_n": 4,
+      "top1_hit_rate": 0.0136,
+      "conditional_top1_hit_rate": 0.0635,
+      "oracle_hit_n": 5,
+      "oracle_hit_rate": 0.0169,
+      "oracle_conditional_hit_rate": 0.0794,
+      "chance_area_mean": 0.000336
+     },
+     "dedup_first": {
+      "n": 323,
+      "covered_n": 78,
+      "coverage_rate": 0.2415,
+      "top1_hit_n": 8,
+      "top1_hit_rate": 0.0248,
+      "conditional_top1_hit_rate": 0.1026,
+      "oracle_hit_n": 11,
+      "oracle_hit_rate": 0.0341,
+      "oracle_conditional_hit_rate": 0.141,
+      "chance_area_mean": 0.0003602
+     }
+    }
+   },
+   "ocr_seconds_per_screen_avg": 7.12,
+   "ocr_boxes_per_screen_avg": 78.8,
+   "holdout_screens": [
+    {
+     "app": "sumatrapdf",
+     "state": "main",
+     "n_boxes": 18,
+     "ocr_seconds": 5.45,
+     "top_texts_sample": [
+      "FOF",
+      "Home",
+      "X",
+      " m672_probe.pdf",
+      "X",
+      "m673_2page.pdf",
+      "口b",
+      "页码："
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "page2",
+     "n_boxes": 17,
+     "ocr_seconds": 5.23,
+     "top_texts_sample": [
+      "FOF",
+      "Home",
+      "X",
+      " m672_probe.pdf",
+      "X",
+      "m673_2page.pdf",
+      "口b",
+      "页码："
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "n_boxes": 100,
+     "ocr_seconds": 6.37,
+     "top_texts_sample": [
+      "打开",
+      "目>文档>",
+      "C",
+      "在文档中搜索",
+      "p",
+      "新建文件夹",
+      "三",
+      "主文件夹"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "zoom_in",
+     "n_boxes": 20,
+     "ocr_seconds": 5.03,
+     "top_texts_sample": [
+      "FLF",
+      "三",
+      "Home",
+      "×",
+      " m672_probe.pdf",
+      "X",
+      "m673_2page.pdf",
+      "口b"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "zoom_out",
+     "n_boxes": 21,
+     "ocr_seconds": 5.0,
+     "top_texts_sample": [
+      "FLF",
+      "三",
+      "Home",
+      "×",
+      " m672_probe.pdf",
+      "X",
+      "m673_2page.pdf",
+      "口b"
+     ]
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "single_page_view",
+     "n_boxes": 20,
+     "ocr_seconds": 5.3,
+     "top_texts_sample": [
+      "FLF",
+      "三",
+      "Home",
+      "X",
+      " m672_probe.pdf",
+      "X",
+      "m673_2page.pdf",
+      "口b"
+     ]
+    }
+   ],
+   "train_screens": [
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "n_boxes": 123,
+     "ocr_seconds": 8.33,
+     "top_texts_sample": [
+      "未命名1一LibreOfficeCalc",
+      "文件(F）编辑(E）视图(V）插入(I）格式(O）样式(Y）工作表(S）数据(D）工具(T）窗口(W)帮助(H)",
+      "α一口·肆雷一口口°",
+      "Noto Sans SC",
+      "10点(pt)",
+      "√",
+      "A1",
+      "fx∑-="
+     ]
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "properties_dialog",
+     "n_boxes": 150,
+     "ocr_seconds": 8.94,
+     "top_texts_sample": [
+      "未命名1一LibreOfficeCalc",
+      "文件(F）编辑(E）视图(V）插入(I）格式(O）样式(Y）工作表(S）数据(D）工具(T）窗口(W)帮助(H)",
+      "Noto Sans SC",
+      "10点(pt)",
+      "A1",
+      "fx∑-=",
+      "A",
+      "B"
+     ]
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "n_boxes": 122,
+     "ocr_seconds": 8.72,
+     "top_texts_sample": [
+      "未命名1一LibreOfficeCalc",
+      "文件(F）编辑(E）视图(V）插入(I）格式(O）样式(Y）工作表(S）数据(D）工具(T）窗口(W）帮助(H)",
+      "NotoSansSC",
+      "10点(pt)",
+      "BI U-A--|三套三I示米I氢I翼盟开I·%0.0I.00.0|三三I田·盒-",
+      "A1",
+      "fx∑-=",
+      "A"
+     ]
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "n_boxes": 147,
+     "ocr_seconds": 8.87,
+     "top_texts_sample": [
+      "未命名1一LibreOfficeCalc",
+      "文件(F）编辑(E）视图(V）插入(I）格式(O）样式(Y）工作表(S）数据(D）工具(T）窗口(W）帮助(H)",
+      "A",
+      "默认(A)",
+      "A",
+      "强调 1(B)",
+      "Noto Sans SC",
+      "10点(pt)"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "n_boxes": 22,
+     "ocr_seconds": 6.68,
+     "top_texts_sample": [
+      "未命名1一LibreOfficeWriter",
+      "文件(F)编辑(E)视图(V)插入(I)格式(O)样式(Y)表格(A)表单(R工具(T)窗口(W)帮助(H)",
+      "默认段落样式",
+      "Noto Serif SC",
+      "五号",
+      "M B I U - S| x2 x2I A|A -婴-=三三三I湾 -套-=-|三三I",
+      "口",
+      "1618"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "properties_dialog",
+     "n_boxes": 51,
+     "ocr_seconds": 7.5,
+     "top_texts_sample": [
+      "未命名1一LibreOfficeWriter",
+      "文件(F)编辑(E)视图(V)插入(I)格式(O)样式(Y)表格(A)表单(R工具(T)窗口(W)帮助(H)",
+      "Noto Serif SC",
+      "五号",
+      "BI U- S| x² x2|A|A -婴-I=三三三I-是--|三重I↑",
+      "默认段落样式",
+      "X+112.1",
+      "[未命名1]的属性"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main_restored",
+     "n_boxes": 221,
+     "ocr_seconds": 10.53,
+     "top_texts_sample": [
+      "星梭·游戏蓝图编辑器",
+      "星梭",
+      "BP-0058",
+      "星梭谷·小农庄",
+      "I节点库",
+      "143",
+      "云算",
+      "Q搜索节点（/）"
+     ]
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "menu_样式",
+     "n_boxes": 71,
+     "ocr_seconds": 7.75,
+     "top_texts_sample": [
+      "未命名1一LibreOfficeWriter",
+      "文件(F)编辑(E)视图(V)插入(I)格式(O)样式(Y)表格(A)表单(R)工具(T)窗口(W)帮助(H)",
+      "A1",
+      "正文(A)",
+      "Ctrl+0",
+      "Sqe Pe",
+      "T1",
+      "标题(T)"
+     ]
+    }
+   ]
+  }
+ },
+ "m687_crop_reeval_legacy333": {
+  "overall": {
+   "n": 333,
+   "hit_n": 42,
+   "hit_rate": 0.1261
+  },
+  "duplicate_label_anns": {
+   "n": 297,
+   "hit_n": 27,
+   "hit_rate": 0.0909
+  },
+  "unique_label_anns": {
+   "n": 36,
+   "hit_n": 15,
+   "hit_rate": 0.4167
+  },
+  "dedup_first_anns": {
+   "n": 51,
+   "hit_n": 17,
+   "hit_rate": 0.3333
+  },
+  "non_first_anns": {
+   "n": 282,
+   "hit_n": 25,
+   "hit_rate": 0.0887
+  },
+  "by_label": {
+   "修改日期": {
+    "n": 72,
+    "hit_n": 13,
+    "hit_rate": 0.1806,
+    "is_dup": true
+   },
+   "名称": {
+    "n": 72,
+    "hit_n": 7,
+    "hit_rate": 0.0972,
+    "is_dup": true
+   },
+   "图库": {
+    "n": 3,
+    "hit_n": 0,
+    "hit_rate": 0.0,
+    "is_dup": false
+   },
+   "大小": {
+    "n": 72,
+    "hit_n": 1,
+    "hit_rate": 0.0139,
+    "is_dup": true
+   },
+   "帮助": {
+    "n": 3,
+    "hit_n": 3,
+    "hit_rate": 1.0,
+    "is_dup": false
+   },
+   "打印": {
+    "n": 15,
+    "hit_n": 0,
+    "hit_rate": 0.0,
+    "is_dup": false
+   },
+   "打开": {
+    "n": 24,
+    "hit_n": 16,
+    "hit_rate": 0.6667,
+    "is_dup": false
+   },
+   "类型": {
+    "n": 72,
+    "hit_n": 2,
+    "hit_rate": 0.0278,
+    "is_dup": true
+   }
+  }
+ },
+ "verdict": "700-ok"
+}
