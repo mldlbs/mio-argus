@@ -1,19 +1,19 @@
 {
- "version": 927,
- "updated": "2026-12-28T20:41:35",
- "last_run": "2026-12-28T20:41:35",
+ "version": 928,
+ "updated": "2026-12-28T21:13:36",
+ "last_run": "2026-12-28T21:13:36",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M685-real-data-round2-vlc-popup-and-crop-v3",
-  "what": "M685 real data expansion round 2 + crop v3 (0 collection; 1 train <=90min): (1) fix VLC 7 menu captures to merge popup window UIA annotations (currently only main window 13 controls); (2) capture more safe states/dialogs/tabs/submenus/window sizes across Writer/Calc/Notepad++/VLC/SumatraPDF (e.g., Writer Find&Replace dialog, Insert->Table dialog, Format->Character, Calc cell format/insert dialog, NPP Style Configurator? keep safe dialogs cancel; resize windows smaller to vary layouts) aiming >=25 new states/>=800 annotations; try Explorer UIA via alternative pywinauto wrapper / wait; (3) merge into M679+M683+M685 dataset and train crop v3 (vocab ~80 shortcut-filtered, multi-scale crops 512x288 and 384x216? choose one fixed protocol; 25 epochs) evaluating holdout SumatraPDF and new-state sanity; if time/data insufficient record partial with data stats; write JSON/MD, docs/state, check_status_numbers, commit/push.",
-  "moves": "Screenshot-only general GUI: more real multi-app labeled data (fix VLC popup gap) + crop v3 training",
-  "expected_delta": "expanded m685 dataset stats + crop v3 JSON/MD holdout/train hit rates; docs/state update; 1 train <=90min; 0 collect",
-  "stop_rule": "safe UI exploration only (menus→Esc, dialogs→Cancel/Esc, no file/state changes; Explorer WM_CLOSE new only); kill only own pids; 1 train seed0 <=90min; no holdout tuning; GIMP/QGIS untouched; no 10^10 claim",
-  "why": "M684 merged crop v2 plateaued (holdout 4.97% vs 5.06%); real dataset still tiny (50 screens, 1.4k matched) with gaps (VLC popups unannotated, few dialogs/tabs, Explorer/Electron apps UIA 0)",
-  "cost": "~15min capture + ~1-2min train, 0 collect; today 2026-12-28 train 7/600min 32.02min"
+  "id": "M686-real-data-round3-crop-v4",
+  "what": "M686 real data expansion round 3 + crop v4 (0 collection; 1 train <=90min): capture >=15 new safe states across Writer (Format->Paragraph, Styles, Tools->Word Count, Insert->Field etc. dialogs; maybe window sizes/restore), Calc (more menus/dialogs: Insert->Function/Chart, Data menu, Format variants), Notepad++ (Search->Find/Replace dialog, View menu etc.), VLC open/prefs? (avoid duplicates), SumatraPDF more states (zoom out, single page view) — merge popup annotations as appropriate; merge M679+M683+M685+M686 into crop v4: vocab top 80/100 shortcut-filtered, GuiGroundV2, 30 epochs, random-offset native 512x288 crops (maybe also add small crop translation/scale jitter? keep fixed protocol), 1 train <=90min; evaluate holdout SumatraPDF crops and train sanity; report improvement vs M685 (holdout 6.9%/train 57.8%); write JSON/MD, docs/state, check_status_numbers, commit/push.",
+  "moves": "Screenshot-only general GUI: more real multi-app dialog/state data + crop v4 training",
+  "expected_delta": "m686 dataset stats + crop v4 JSON/MD holdout/train hit rates; docs/state update; 1 train <=90min; 0 collect",
+  "stop_rule": "safe UI exploration only (menus→Esc, dialogs→Cancel/Esc, no file/state changes; Explorer UIA route stopped); kill only own pids; 1 train seed0 <=90min; no holdout tuning; GIMP/QGIS untouched; no 10^10 claim",
+  "why": "M685 showed data expansion improves real crop grounding (holdout 4.97%->6.91%, train 0.409->0.578); continue scaling real states/dialogs and crop v4 to test whether trend continues",
+  "cost": "~15min capture + ~2min train, 0 collect; today 2026-12-28 train 8/600min 33.35min"
  },
  "attempts": [
   {
@@ -4625,6 +4625,11 @@
    "date": "2026-12-28",
    "action": "M684 merged M679+M683 real annotations crop v2 GuiGroundV2(vocab=80) 20ep train + holdout Sumatra/train sanity eval",
    "result": "684-ok plateau: holdout 17/342=0.0497 vs chance 0.0194 (M682 0.0506); train sanity 0.409; labels diverse non-shortcut; 1 train 0.88min 0 collect"
+  },
+  {
+   "date": "2026-12-28",
+   "action": "M685 capture 15 new states (VLC popup merged, Writer/Calc dialogs+restored, NPP settings) + merged crop v3 GuiGroundV2(vocab=80) 25ep train + eval",
+   "result": "685-ok improved: holdout SumatraPDF 23/333=0.0691 (M684 0.0497) vs chance 0.0196; train sanity 0.578 (0.409); 1 train 1.33min 0 collect"
   }
  ],
  "blockers": [
@@ -4662,8 +4667,8 @@
  ],
  "budget": {
   "date": "2026-12-28",
-  "train_runs_today": 7,
-  "train_minutes_today": 32.02,
+  "train_runs_today": 8,
+  "train_minutes_today": 33.35,
   "train_minutes_cap": 600,
   "nonworkday_train_runs_cap": 3,
   "cap_basis": "2026-12-28 is Monday (weekday): <=600 training minutes/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
@@ -5595,7 +5600,8 @@
   "m681_expanded_vocab_681_ok_shortcut": "M681 EXPANDED-VOCAB MULTIRES 681-OK (real still shortcut, synth down): vocab 100 from train_apps high-freq labels; synth re-render 2500/400; GuiGroundV2(vocab=100) 56,852 params 12ep 94.1s (600 real 1024x576 + 600 synth native 512x288 per epoch, lr1e-3, 0 collect). Synth holdout 127/400=0.318 (<0.50 ref); real 1024x576 29/1656=0.0175 (holdout SumatraPDF 2/122; non-close 29/1621) but hit analysis: 26/29 top-left '系统' system menu icon predictions, holdout 2 hits both '系统' -> corner template shortcut; real 1280 22/1656. Root causes: downscaled text ~5px unreadable + 34 real screens + vocab biased to repeated system/dialog labels. Budget today train 5/600min 30.60min. Next M682 native-pixel 512x288 crop-based real-scale grounding. GOAL v3.98 report v3.125.",
   "m682_crop_682_ok_first_genuine_real_signal": "M682 NATIVE-PIXEL CROP GROUNDING 682-OK (first genuine non-shortcut real signal): vocab top60 train_apps labels excluding 系统/最小化/还原/关闭/最大化/关闭窗口+关闭*; 512x288 1:1 random-offset crops; GuiGroundV2(vocab=60) 54,252 params 15ep batch32 lr1e-3 seed0 train 32.2s (total 36.3s, 0 collect; first run failed randint typo 0 train). train_apps crops 345/750=0.460 (chance 0.0129); holdout SumatraPDF crops 17/336=0.0506 (chance 0.0196, 2.58x), hit labels 打开9/帮助3/修改日期3/本地磁盘2 (varied, no corner shortcut). Caveats: holdout 3 screenshots/112 annotations, absolute 5.1% low, train 46% overfit. Budget today train 6/600min 31.14min. Next M683 expand real multi-app/new states and re-evaluate transfer. GOAL v3.99 report v3.126.",
   "m683_expand_retest_683_ok": "M683 DATASET EXPANSION + M682 TRANSFER 683-OK: 16 new screenshots/283 annotations (NPP Settings+Preferences 61, VLC 7 menus 91 (popup menu annotations not merged gap), Writer properties/options 79, Calc properties 30, Sumatra zoom 22; Explorer/Obsidian/FreeCAD windows launched but UIA 0 controls). Frozen M682 crop model on new-state crops: 12/48=0.250 vs chance 0.0155 (16x; Calc 3/6, Writer 6/18, Sumatra 3/6, NPP 0/18; labels 帮助8/打开3/视图1, non-shortcut). New-app cross-app eval impossible (0 matched annotations). 0 train/0 collect 81.7s, no leftovers. Next M684 merge M679+M683 real annotations train larger crop v2 (vocab 80-100, 20ep) + re-eval holdout/new states. GOAL v3.100 report v3.127.",
-  "m684_merged_crop_v2_684_ok_plateau": "M684 MERGED CROP V2 684-OK (holdout plateau): 50 screens (M679+M683), 1418 matched annotations (train 1304/holdout Sumatra 114); vocab80; GuiGroundV2(vocab=80) 55,552 params from scratch 20ep batch32 lr1e-3 seed0 train 53.0s (total 58.3s, 0 collect). Holdout SumatraPDF crops 17/342=0.0497 vs chance 0.019387 (2.56x) - same as M682 0.0506; hit labels 打印5/帮助3/打开3/修改日期3 (diverse non-shortcut). Train sanity 491/1200=0.409 (was 0.460). Merged data/vocab did not improve cross-app; model saturates on tiny real dataset. Budget today train 7/600min 32.02min. Next M685 data expansion round 2 (VLC popup merge, more dialogs/tabs/window sizes, Explorer UIA alt) + crop v3. GOAL v3.101 report v3.128."
+  "m684_merged_crop_v2_684_ok_plateau": "M684 MERGED CROP V2 684-OK (holdout plateau): 50 screens (M679+M683), 1418 matched annotations (train 1304/holdout Sumatra 114); vocab80; GuiGroundV2(vocab=80) 55,552 params from scratch 20ep batch32 lr1e-3 seed0 train 53.0s (total 58.3s, 0 collect). Holdout SumatraPDF crops 17/342=0.0497 vs chance 0.019387 (2.56x) - same as M682 0.0506; hit labels 打印5/帮助3/打开3/修改日期3 (diverse non-shortcut). Train sanity 491/1200=0.409 (was 0.460). Merged data/vocab did not improve cross-app; model saturates on tiny real dataset. Budget today train 7/600min 32.02min. Next M685 data expansion round 2 (VLC popup merge, more dialogs/tabs/window sizes, Explorer UIA alt) + crop v3. GOAL v3.101 report v3.128.",
+  "m685_round2_crop_v3_685_ok_improved": "M685 DATA ROUND2 + CROP V3 685-OK (improved): +15 screenshots/574 annotations (VLC 8 menus popup merged 150, Writer restored 82 + Character dialog 171 + Insert Table 21, Calc restored 86 + Cells dialog 38, NPP Settings 26; Explorer UIA 0 -> 3rd failure stop route). Merged 65 screens/1602 matched (train 1491/holdout Sumatra 111); GuiGroundV2(vocab=80) 55,552 params 25ep 79.5s (total 168.2s, 0 collect; BCE 0.39789->0.03556). Holdout SumatraPDF crops 23/333=0.0691 vs chance 0.019583 (3.53x; M684 0.0497; labels 打开10/修改日期6/帮助3/名称2/类型1/大小1). Train sanity 693/1200=0.578 (M684 0.409). Budget today train 8/600min 33.35min. Next M686 data round 3 + crop v4. GOAL v3.102 report v3.129."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -11019,6 +11025,127 @@
     },
     "conclusion": "Merged M679+M683 (50 screens/1418 matched) + vocab80 crop v2 (55,552 params, 20ep 53.0s) did NOT improve cross-app holdout: SumatraPDF 17/342=0.0497 (vs M682 17/336=0.0506; chance 0.0194, 2.56x); hits varied 打印/帮助/打开/修改日期 (non-shortcut); train sanity 491/1200=0.409 (was 0.460). Model saturates on 50 screens/1.3k labels: data/app diversity/capacity/pretrained representation bottlenecks. Next M685 expand data round 2 (VLC popup annotation merge, more dialogs/tabs/submenus/window sizes, Explorer UIA alternative) + crop v3 training.",
     "evidence": "m684_merged_crop_v2.json, M684_RESULTS.md"
+   },
+   "m685_dataset_round2_crop_v3": {
+    "date": "2026-12-28",
+    "status": "trained_ok_holdout_and_train_improved",
+    "new_data": {
+     "n_screenshots": 15,
+     "n_annotations": 574,
+     "screenshots_by_app": {
+      "vlc": 8,
+      "notepadpp": 1,
+      "libreoffice_writer": 3,
+      "libreoffice_calc": 2,
+      "explorer": 1
+     },
+     "annotations_by_app": {
+      "vlc": 150,
+      "notepadpp": 26,
+      "libreoffice_writer": 274,
+      "libreoffice_calc": 124
+     },
+     "explorer_uia_third_failure_stop": true
+    },
+    "vocab_size": 80,
+    "params": 55552,
+    "epochs": 25,
+    "batch": 32,
+    "lr": 0.001,
+    "train_seconds": 79.5,
+    "train_minutes": 1.33,
+    "elapsed_seconds": 168.2,
+    "loss_history": [
+     0.39789,
+     0.07716,
+     0.06678,
+     0.06293,
+     0.06038,
+     0.05846,
+     0.05609,
+     0.05337,
+     0.05109,
+     0.04917,
+     0.04723,
+     0.04521,
+     0.04374,
+     0.04306,
+     0.04169,
+     0.04083,
+     0.04098,
+     0.04008,
+     0.0386,
+     0.03793,
+     0.03762,
+     0.03685,
+     0.03651,
+     0.03606,
+     0.03556
+    ],
+    "merged": {
+     "n_screens": 65,
+     "n_matched": 1602,
+     "n_train_ann": 1491,
+     "n_holdout_ann": 111,
+     "matched_by_set": {
+      "m679": 1318,
+      "m683": 94,
+      "m685": 190
+     },
+     "matched_by_app": {
+      "libreoffice_writer": 657,
+      "libreoffice_calc": 421,
+      "vlc": 222,
+      "notepadpp": 191,
+      "sumatrapdf": 111
+     }
+    },
+    "holdout_crops": {
+     "n": 333,
+     "hit": 23,
+     "hit_rate": 0.0691,
+     "chance": 0.019583,
+     "hit_labels": {
+      "打开": 10,
+      "修改日期": 6,
+      "帮助": 3,
+      "名称": 2,
+      "类型": 1,
+      "大小": 1
+     },
+     "vs_m684": {
+      "hit_rate": 0.0497
+     }
+    },
+    "train_sanity_crops": {
+     "n": 1200,
+     "hit": 693,
+     "hit_rate": 0.5775,
+     "chance": 0.012084,
+     "by_app": {
+      "libreoffice_calc": {
+       "n": 285,
+       "hit": 156
+      },
+      "libreoffice_writer": {
+       "n": 576,
+       "hit": 342
+      },
+      "notepadpp": {
+       "n": 141,
+       "hit": 78
+      },
+      "vlc": {
+       "n": 198,
+       "hit": 117
+      }
+     },
+     "vs_m684": {
+      "hit_rate": 0.4092
+     }
+    },
+    "conclusion": "Data expansion round 2 (+15 states/574 annotations; VLC popup merge, Writer Character/Insert Table dialogs, Calc Cells dialog, restored window layouts) improved merged crop v3 (65 screens/1602 matched; 55,552 params vocab80 25ep 79.5s): holdout SumatraPDF crops 23/333=0.0691 (vs M684 0.0497; chance 0.0196, 3.53x; labels 打开/修改日期/帮助/名称/类型/大小 diverse non-shortcut); train sanity 693/1200=0.578 (vs 0.409). Explorer UIA 3rd failure -> stop route. Still low absolute 6.9% and only one holdout app. Next M686 expansion round 3 + crop v4.",
+    "evidence": "m685_real_dataset.json, m685_crop_v3.json, M685_RESULTS.md"
    }
   }
  },
