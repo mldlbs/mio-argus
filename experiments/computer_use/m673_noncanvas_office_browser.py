@@ -141,9 +141,15 @@ def probe_sumatrapdf():
     try:
         PDF2.write_bytes(make_pdf_pages(2))
         proc = subprocess.Popen([str(M.APPS["sumatrapdf"]), str(PDF2)])
-        hwnd = M.wait_hwnd(proc.pid, timeout=20)
+        hwnd = M.wait_hwnd(proc.pid, class_filter={"SUMATRA_PDF_FRAME"}, timeout=20)
+        if hwnd is None:
+            for oh, ot, oc in M.hwnds_for(proc.pid):
+                if "sumatra" in (ot or "").lower() or "m673" in (ot or "").lower():
+                    hwnd = (oh, ot, oc)
+                    break
         if hwnd is None:
             info["error"] = "window_not_found"
+            info["all_windows"] = [(t, c) for _, t, c in M.hwnds_for(proc.pid)]
             return info
         h, title, cls = hwnd
         info.update({"title": title, "class": cls, "launch_seconds": round(time.time() - t0, 2)})
@@ -169,14 +175,14 @@ def probe_firefox():
         proc = subprocess.Popen([str(M.APPS["firefox"]), "-profile", str(prof), "-no-remote", "about:blank"])
         hwnd = None
         t_wait = time.time()
-        while time.time() - t_wait < 25:
+        while time.time() - t_wait < 30:
             cur = get_firefox_pids() - base_pids
             if cur:
                 for h, t, c in M.enum_visible():
-                    if "firefox" in (c or "").lower():
+                    if "mozilla" in (c or "").lower() or "firefox" in (c or "").lower():
                         try:
                             _, wp = win32process.GetWindowThreadProcessId(h)
-                            if wp in cur:
+                            if wp in cur and (t or "").strip():
                                 hwnd = (h, t, c)
                                 break
                         except Exception:
@@ -210,6 +216,18 @@ def probe_firefox():
     return info
 
 
+def stable_shot(max_wait=4.0, tol=0.003):
+    prev = np.asarray(pyautogui.screenshot().convert("RGB"), dtype=np.float32)
+    t0 = time.time()
+    while time.time() - t0 < max_wait:
+        time.sleep(0.4)
+        cur = np.asarray(pyautogui.screenshot().convert("RGB"), dtype=np.float32)
+        if M247.pixdiff(cur, prev) < tol:
+            return cur
+        prev = cur
+    return prev
+
+
 def live_libreoffice(model, mu, sd, idf, n_trials=3):
     rows = []
     for ti in range(n_trials):
@@ -235,7 +253,7 @@ def live_libreoffice(model, mu, sd, idf, n_trials=3):
             except Exception:
                 pass
             win = M.wrap(h)
-            base_shot = np.asarray(pyautogui.screenshot().convert("RGB"), dtype=np.float32)
+            base_shot = stable_shot(4.0, 0.003)
             base_cands, _, _ = M247.capture_uia(win)
             row["n_cands"] = len(base_cands)
             f_c = M.find_cand(base_cands, ["文件(F)", "文件", "File"], {"MenuItem"})
@@ -297,8 +315,15 @@ def live_libreoffice(model, mu, sd, idf, n_trials=3):
             time.sleep(1.2)
             still = any(dh == dlg[0] for dh, _, _ in M.enum_visible())
             row["dialog_closed"] = not still
-            shot2 = np.asarray(pyautogui.screenshot().convert("RGB"), dtype=np.float32)
+            shot2 = stable_shot(4.0, 0.003)
             row["pd_restore"] = round(M247.pixdiff(shot2, base_shot), 5)
+            if row["pd_restore"] >= PIX_RESTORE:
+                try:
+                    from PIL import Image
+                    Image.fromarray(base_shot.astype(np.uint8)).save(SCRATCH / f"m673_lo_{ti+1}_base.png")
+                    Image.fromarray(shot2.astype(np.uint8)).save(SCRATCH / f"m673_lo_{ti+1}_after.png")
+                except Exception:
+                    pass
             after3, _, _ = M247.capture_uia(win)
             base_keys = {(a.get("text"), tuple(a.get("rect") or [])) for a in base_cands}
             after_keys = {(a.get("text"), tuple(a.get("rect") or [])) for a in after3}
@@ -335,7 +360,12 @@ def live_sumatrapdf(model, mu, sd, idf, n_trials=3):
                "success": False, "error": None}
         try:
             proc = subprocess.Popen([str(M.APPS["sumatrapdf"]), str(PDF2)])
-            hwnd = M.wait_hwnd(proc.pid, timeout=20)
+            hwnd = M.wait_hwnd(proc.pid, class_filter={"SUMATRA_PDF_FRAME"}, timeout=20)
+            if hwnd is None:
+                for oh, ot, oc in M.hwnds_for(proc.pid):
+                    if "sumatra" in (ot or "").lower() or "m673" in (ot or "").lower():
+                        hwnd = (oh, ot, oc)
+                        break
             if hwnd is None:
                 row["error"] = "window_not_found"
                 rows.append(row)
@@ -365,8 +395,9 @@ def live_sumatrapdf(model, mu, sd, idf, n_trials=3):
             time.sleep(0.8)
             c1, _, _ = M247.capture_uia(win)
             row["texts1"] = [c.get("text") for c in c1][:25]
-            page2 = any(("/ 2" in (c.get("text") or "")) or ("/2" in (c.get("text") or "")) for c in c1)
+            page2 = any(("向上翻页" in (c.get("text") or "")) for c in c1)
             row["page2_seen"] = page2
+            row["scroll_state_after_next"] = "向上翻页" if page2 else None
             prv = M.find_cand(c1, ["上一页 (P)", "上一页", "Previous Page"], {"Button"})
             if prv is None:
                 row["error"] = "no_prev_button"
@@ -381,8 +412,11 @@ def live_sumatrapdf(model, mu, sd, idf, n_trials=3):
             time.sleep(0.8)
             c2, _, _ = M247.capture_uia(win)
             row["texts2"] = [c.get("text") for c in c2][:25]
-            page1 = any(("/ 1" in (c.get("text") or "")) or ("/1" in (c.get("text") or "")) for c in c2)
+            down_back = any(("向下翻页" in (c.get("text") or "")) for c in c2)
+            up_gone = not any(("向上翻页" in (c.get("text") or "")) for c in c2)
+            page1 = bool(down_back and up_gone)
             row["page1_seen"] = page1
+            row["scroll_state_after_prev"] = "向下翻页" if page1 else None
             # also verify next-page text/rect may change but page2_seen is UIA feedback observation
             row["success"] = bool(s1.get("selected_correct") and s2.get("selected_correct") and page2 and page1)
         except Exception as e:
@@ -401,34 +435,50 @@ def live_firefox(n_trials=3):
     rows = []
     SCRATCH.mkdir(parents=True, exist_ok=True)
     HTML.write_text(
-        "<html><head><meta charset='utf-8'><title>M673 Form</title></head><body>"
+        "<html><head><meta charset='utf-8'><title>M673 Form</title>"
+        "<style>body{font-family:Arial;padding:40px} input{font-size:28px;width:320px;padding:8px} "
+        "button{font-size:24px;padding:8px 20px}</style></head><body>"
         "<h1>M673 local form</h1>"
         "<form onsubmit=\"document.title='M673 submitted '+document.getElementById('name').value;"
         "document.getElementById('out').textContent='submitted: '+document.getElementById('name').value;return false;\">"
-        "<input id='name' type='text' placeholder='Name' autocomplete='off'>"
+        "<input id='name' type='text' placeholder='Name' autocomplete='off' autofocus>"
         "<button type='submit'>Submit</button></form>"
         "<div id='out'>idle</div></body></html>", encoding="utf-8")
     token = "M673_OK"
+    ff_prefs = '''user_pref("browser.aboutwelcome.enabled", false);
+user_pref("browser.aboutwelcome.showOnStartup", false);
+user_pref("termsofuse.bypassNotification", true);
+user_pref("datareporting.policy.dataSubmissionPolicyBypassNotification", true);
+user_pref("browser.shell.checkDefaultBrowser", false);
+user_pref("startup.homepage_welcome_url", "");
+user_pref("startup.homepage_welcome_url.additional", "");
+user_pref("browser.startup.homepage_override.mstone", "ignore");
+user_pref("toolkit.telemetry.reportingpolicy.firstRun", false);
+user_pref("browser.discovery.enabled", false);
+'''
     for ti in range(n_trials):
         t_tr = time.time()
         base_pids = get_firefox_pids()
         prof = Path(tempfile.mkdtemp(prefix="m673_ff_"))
         marker = str(prof)
-        row = {"trial": ti + 1, "task": "Firefox local HTML form: click page->Tab input->paste M673_OK->Enter->title verify",
+        row = {"trial": ti + 1, "task": "Firefox local HTML form: focus window->autofocus input paste M673_OK->Enter->title verify",
                "success": False, "error": None}
         try:
+            (prof / "user.js").write_text(ff_prefs, encoding="utf-8")
             url = HTML.as_uri()
             subprocess.Popen([str(M.APPS["firefox"]), "-profile", str(prof), "-no-remote", url])
             hwnd = None
             t_wait = time.time()
-            while time.time() - t_wait < 25:
+            while time.time() - t_wait < 30:
                 cur = get_firefox_pids() - base_pids
                 if cur:
                     for h, t, c in M.enum_visible():
-                        if "firefox" in (c or "").lower():
+                        if "mozilla" in (c or "").lower() or "firefox" in (c or "").lower():
                             try:
                                 _, wp = win32process.GetWindowThreadProcessId(h)
-                                if wp in cur and ("M673" in (t or "") or "Form" in (t or "") or "Mozilla" in (t or "")):
+                                if wp in cur and (t or "").strip() and (
+                                        "M673" in (t or "") or "Form" in (t or "") or "Mozilla" in (t or "") or
+                                        "Firefox" in (t or "")):
                                     hwnd = (h, t, c)
                                     break
                             except Exception:
@@ -443,18 +493,22 @@ def live_firefox(n_trials=3):
             h, title, cls = hwnd
             row.update({"title_initial": title, "class": cls})
             try:
+                M.wrap(h).set_focus()
+            except Exception as e:
+                row["set_focus_error"] = repr(e)
+            try:
                 win32gui.ShowWindow(h, win32con.SW_MAXIMIZE)
-                win32gui.SetForegroundWindow(h)
             except Exception:
                 pass
-            time.sleep(1.2)
+            time.sleep(1.5)
+            fg = win32gui.GetForegroundWindow()
+            row["foreground_ok"] = bool(fg == h)
+            if fg != h:
+                row["error"] = "window_not_foreground"
+                rows.append(row)
+                continue
             l, t, r, b = win32gui.GetWindowRect(h)
             row["window_rect"] = [l, t, r, b]
-            # click in page content area (not a control) to focus document
-            pyautogui.click(int(l + 0.5 * (r - l)), int(t + 0.30 * (b - t)))
-            time.sleep(0.6)
-            pyautogui.press("tab")
-            time.sleep(0.3)
             r_tk = tkinter.Tk()
             r_tk.withdraw()
             r_tk.clipboard_clear()
