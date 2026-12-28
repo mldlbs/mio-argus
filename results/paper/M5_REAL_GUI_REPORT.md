@@ -1311,3 +1311,4 @@ M623 采集摘要（`m623_gimp_seed61_eval_collection.json`）：20/20 任务 va
 | 2026-12-28 | v3.119 | M675 非画布扩展 4 **675-ok**（Explorer 3/3、VLC Ctrl+O 对话框取消 3/3；VS Code Save As 取消后新增 52 UIA 元素为异步 Copilot 面板/通知 pd 0.343；0 训练/0 采集 95.9s；累计 8 应用非画布 live；下一步 M676 screenshot-only 标注数据集与定位基线） |
 | 2026-12-28 | v3.120 | M676 非画布 screenshot-only 数据集+基线 **676-ok**（13 截图/890 UIA 标注框；Qwen3-VL-8B 4-bit 零样本 0/40、1.45s/条、800×450 下采样；Explorer UIA 0 缺口；全分辨率超 90min 终止；0 训练 197.7s；下一步 M677 合成 GUI 渲染器+小型 screenshot-only 定位模型） |
 | 2026-12-28 | v3.121 | M677 合成 GUI 渲染器+107,249 参数 screenshot-only 定位模型 **677-ok（验收未达）**（合成 holdout 217/500=0.434；真实迁移 3/93=0.032 holdout 0/10 左上角巧合；1 训练 141.9s；0 采集；下一步 M678 per-word 热图头+stride4+60ep） |
+| 2026-12-28 | v3.122 | M678 非画布 screenshot-only 定位 v2 **678-ok/合成达标**（53,342 参数 per-word 46 通道热图头 stride-4 cell=4px 30ep 230.5s；合成 holdout 374/500=0.748；真实 M676 零样本 0/93 域差；1 训练 0 采集；下一步 M679 扩容真实标注+高分辨率） |
