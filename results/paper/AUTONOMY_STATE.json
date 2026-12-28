@@ -1,19 +1,19 @@
 {
- "version": 945,
- "updated": "2026-12-29T05:14:45",
- "last_run": "2026-12-29T05:14:45",
+ "version": 946,
+ "updated": "2026-12-29T05:41:08",
+ "last_run": "2026-12-29T05:41:08",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M699-offline-rapidocr-fullscreen-eval",
-  "what": "M699 offline generic OCR full-screen grounding feasibility (blocking-instrument; 0 train/0 collect): (1) probe system python rapidocr_onnxruntime on one real 2560x1440 screenshot offline (det text boxes, recognized text samples, seconds, model files/params); (2) run RapidOCR on holdout SumatraPDF 6 screens (111 old-vocab matched annotations) and 8 train sanity screens (same pick as M691: deterministic first per (app,set) from train apps, 351 anns); for each ann normalize text (norm_label) and match OCR boxes by exact normalized / whitespace-stripped / case-insensitive / substring; aggregate boxes (IoU/center) -> choose candidate box center as click; report coverage (fraction anns with any OCR match), conditional hit (matched box center inside GT rect), overall top1-in-box, chance area, per-app/per-label stats, OCR seconds/screen and boxes/screen; compare M691 sliding raw_max holdout 2/111=1.80% & train 261/351=74.36% and M687 crop-oracle holdout 42/333=12.61%; (3) write JSON/MD + update docs/state + check_status_numbers + commit/push.",
-  "moves": "General GUI benchmark: full-screen leave-one-app-out instruction grounding via offline generic OCR (H' allows generic OCR input) to overcome M691 sliding-window 1.8% and crop plateau ~12%",
-  "expected_delta": "m699 JSON/MD: RapidOCR offline probe stats + full-screen holdout SumatraPDF overall/coverage/conditional hit vs M691 1.8% and train sanity vs 74.36%, seconds/screen; docs/state update; 0 train; 0 collect",
-  "stop_rule": "evaluation/probe only 0 train/0 collect; offline only; no external network; GIMP/QGIS untouched; if RapidOCR unavailable/errors abort with partial; if holdout overall <5% record negative boundary and analyze OCR misses; if >=10% next build OCR-candidate + learned ranker/closed-loop; no 10^10 claim",
-  "why": "M698 proved crop platform ~12% unchanged after 97 screens old-vocab ablation and M691 sliding-window full-screen only 1.8%; offline generic OCR (rapidocr_onnxruntime present) is allowed generic input and can turn full-screen localization into candidate text-box selection",
-  "cost": "~2-5min eval, 0 train, 0 collect; today 2026-12-29 train 6/600min 41.65min, collect 1"
+  "id": "M700-ocr-preprocess-sweep-gt-dedup-audit",
+  "what": "M700 blocking-instrument (0 train/0 collect): (1) OCR preprocessing sweep with RapidOCR on same 14 screens (holdout SumatraPDF 6 + train sanity 8): native 2560x1440 (M699 baseline), full upscaled 1.5x and 2x (PIL LANCZOS then OCR), and 2x2 tiling (four 1280x720 tiles upscaled 1.5x/2x with box coord mapping back + merge duplicate boxes/texts); report seconds/screen, boxes/screen, strict/loose coverage, conditional top1, overall top1 for train sanity and holdout; (2) GT duplicate audit across datasets M679/M683/M685/M686/M696: per screen count total annotations, duplicate texts (same norm_label repeated), exact (text,rect,role) duplicates, identify worst screens; build dedup eval subsets (unique-text per screen only; legacy holdout SumatraPDF 111 -> unique subsets sizes) and re-evaluate frozen M687 crop model (0 train) on legacy 333 crops with hits split into duplicate-annotation vs unique-annotation groups, plus RapidOCR holdout unique-subset top1; (3) write JSON/MD, update docs/state, check_status_numbers, commit/push.",
+  "moves": "General GUI benchmark: OCR recall for full-screen grounding (small-font Chinese UI labels) + honest GT dedup evaluation toward usable full-screen instruction grounding",
+  "expected_delta": "m700 JSON/MD: OCR preprocessing variants coverage/time/box-count (target train strict coverage >=60% with conditional >=70%), GT duplicate audit stats + frozen M687 dedup-reeval hit split; docs/state; 0 train 0 collect",
+  "stop_rule": "eval only 0 train/0 collect; offline; do not modify original dataset annotations (write dedup audit sidecar only); GIMP/QGIS untouched; if OCR sweep fails to improve recall record boundary; no 10^10 claim",
+  "why": "M699 showed RapidOCR offline viable and conditional accuracy 84.6% on strict matches but recall only 3.7%/25.4% on 2560x1440 train screens, plus holdout GT dominated by 96/111 duplicate UIA annotations; upscaling/tiling + dedup eval is prerequisite before building OCR-candidate policy",
+  "cost": "~3-6min CPU eval, 0 train, 0 collect; today 2026-12-29 train 6/600min 41.65min, collect 1"
  },
  "attempts": [
   {
@@ -4710,6 +4710,11 @@
    "date": "2026-12-29",
    "action": "M698 crop v10 ablation old vocab80 + 97 screens train/eval (1 train)",
    "result": "698-ok: legacy holdout 38/333=0.1141 (M697 0.0691, M687 0.1261); sumatra all 42/351=0.1197; train 901/1200=0.7508; 4.19min 1 train 0 collect"
+  },
+  {
+   "date": "2026-12-29",
+   "action": "M699 offline RapidOCR full-screen text-box grounding eval on holdout SumatraPDF 6 screens/111 anns + train 8 screens/351 anns (0 train/0 collect)",
+   "result": "699-ok blocking-instrument: holdout top1 5/111=4.50% (coverage 90.1%, vs sliding 1.8%); train strict coverage 3.70%/conditional 84.6%, loose coverage 25.36%/top1 5.41%; GT duplicate artifact 96/111 open_dialog found; 0 train 0 collect 44.2s"
   }
  ],
  "blockers": [
@@ -5698,7 +5703,8 @@
   "m696_prep_prereg_script_desktop_ok_no_collect": "M696 PREP ONLY (anti-jitter: run start 2026-12-29 03:38:50 vs last_run 03:25:28 = 13m22s <20min -> no collection/training this run). Desktop probe OK size=(2560,1440). Wrote results/paper/M696_PREREG.md + experiments/computer_use/m696_real_collection_round4.py (py_compile expected OK): collection round 4 (0 train) targeting VS Code main/command_palette/settings_ui/save_as_dialog, Firefox preferences_page/app_menu/addons_page, Obsidian main (--force-renderer-accessibility), LO Impress+Draw main/properties/menu_insert, NPP main/replace_dialog/preferences_dialog, VLC main/preferences_dialog, SumatraPDF main/find_bar/goto; own processes only, temp profiles removed, matched projection onto M687 checkpoint vocab80; output results/computer_use/m696_real_dataset.json. M696 queued to launch next run (>=20min after this last_run). Budget today unchanged train 4/600min 33.14min, collect_sessions 0 (cap null).",
   "m696_collection_round4_696_capture_ok": "M696 REAL APP COLLECTION ROUND4 696-CAPTURE-OK (0 train, 1 collect session 114.5s): 20 new screenshots/1050 UIA annotations/8 apps (cumulative 97 screens/5262 anns): vscode 3/207 (main 3, command_palette 90, settings_ui 114; save_as dialog not found), firefox 2/129 (preferences 58, addons 71; English UIA worked), obsidian 1/4 (still ~0 -> abandon), LO Impress 2/233, LO Draw 3/177, NPP 4/134 (replace 52, prefs 35), VLC 2/100 (prefs 87), SumatraPDF 3/66 (find_bar/goto/main). Matched old M687 vocab80: total 140 (impress 62/draw 57/vlc 9/sumatra 6/npp 5/obsidian 1; vscode+firefox 0 because English UI labels not in Chinese-only vocab80). Cleanup verified (no leftover processes, no temp dirs, 20 valid 2560x1440 png). Budget today train 4/600min 33.14min, collect_sessions 1 (cap null). Next M697 crop v9 multilingual vocab (old80 union new train EN+CN labels <=160) + holdout {sumatrapdf, firefox} + train incl VS Code/Impress/Draw, 35ep seed0, 1 train. GOAL v3.113 report v3.140.",
   "m697_crop_v9_697_ok_negative": "M697 CROP V9 MULTILINGUAL 697-OK (NEGATIVE): 97 screens merged, vocab V=160 (old Chinese 80 union 80 new train labels incl English File/Edit/Search/View/Settings/Tools and noise symbols ?/＋/▼/✕/new 1), GuiGroundV5(V=160) 207,680 params, 35ep batch32 lr1e-3 seed0 max1400 ann/ep, 259.0s (4.32min), eval 4.1s, total 267.9s, 0 collect, BCE 0.02923. Matched 3075 (train 2937: Writer 1175/Calc 1096/NPP 268/VLC 236/Impress 79/Draw 71/VS Code 12; holdout 138: Sumatra 125/Firefox 12/Obsidian 1). Legacy M687 SumatraPDF 333 crops 23/333=0.0691 (M687 42/333=0.1261, -45%; chance 0.019662); new-vocab SumatraPDF 21/375=0.056; Firefox holdout 2/36=0.0556 (chance 0.025334; Search 2); train sanity 863/1200=0.7192 (M687 0.7558; Calc 0.769, Draw 0.630, Impress 0.923, Writer 0.708, NPP 0.714, VLC 0.488, vscode 0/3). Confounded data+vocab; suspicion vocab doubling/noise labels dilution. Budget today train 5/600min 37.46min, collect_sessions 1. Next M698 controlled ablation: old vocab80 unchanged + 97 screens Chinese matched data (~2009 train anns, V=80, 35ep seed0). GOAL v3.114 report v3.141.",
-  "m698_crop_v10_698_ok_ablation": "M698 CROP V10 ABLATION 698-OK: 97 screens old Chinese vocab80 fixed V=80, GuiGroundV5 197,360 params, 35ep batch32 lr1e-3 seed0 max1400 ann/ep, 251.4s (4.19min), eval 4.1s, total 260.0s, 0 collect, BCE 0.02789. Matched 2127 (train 2009: Writer 1040/Calc 613/VLC 227/Impress 62/Draw 57/NPP 10; holdout 118: Sumatra 117/Obsidian 1). Legacy holdout SumatraPDF 333 crops 38/333=0.1141 (chance 0.019662, 5.80x; M697 V=160 0.0691; M687 42/333=0.1261 still best, -9.5% rel/4 hits within noise); old80 SumatraPDF all 42/351=0.1197 (chance 0.018907, 6.33x; 打开25); train sanity 901/1200=0.7508 (Calc 0.698/Draw 0.958/Impress 1.0/Writer 0.802/NPP 0/3/VLC 0.594; ~M687 0.756). Confirms M697 drop mainly V=160 vocab dilution/noise; new data alone neutral. Crop route plateau after many negatives -> pivot. Budget today train 6/600min 41.65min, collect 1. Next M699 offline generic OCR (rapidocr_onnxruntime installed) full-screen text-box grounding eval blocking-instrument (0 train/0 collect) on holdout SumatraPDF 6 screens/111 anns + train sanity 8 screens/351 vs M691 sliding 2/111 & 261/351. GOAL v3.115 report v3.142."
+  "m698_crop_v10_698_ok_ablation": "M698 CROP V10 ABLATION 698-OK: 97 screens old Chinese vocab80 fixed V=80, GuiGroundV5 197,360 params, 35ep batch32 lr1e-3 seed0 max1400 ann/ep, 251.4s (4.19min), eval 4.1s, total 260.0s, 0 collect, BCE 0.02789. Matched 2127 (train 2009: Writer 1040/Calc 613/VLC 227/Impress 62/Draw 57/NPP 10; holdout 118: Sumatra 117/Obsidian 1). Legacy holdout SumatraPDF 333 crops 38/333=0.1141 (chance 0.019662, 5.80x; M697 V=160 0.0691; M687 42/333=0.1261 still best, -9.5% rel/4 hits within noise); old80 SumatraPDF all 42/351=0.1197 (chance 0.018907, 6.33x; 打开25); train sanity 901/1200=0.7508 (Calc 0.698/Draw 0.958/Impress 1.0/Writer 0.802/NPP 0/3/VLC 0.594; ~M687 0.756). Confirms M697 drop mainly V=160 vocab dilution/noise; new data alone neutral. Crop route plateau after many negatives -> pivot. Budget today train 6/600min 41.65min, collect 1. Next M699 offline generic OCR (rapidocr_onnxruntime installed) full-screen text-box grounding eval blocking-instrument (0 train/0 collect) on holdout SumatraPDF 6 screens/111 anns + train sanity 8 screens/351 vs M691 sliding 2/111 & 261/351. GOAL v3.115 report v3.142.",
+  "m699_rapidocr_eval_699_ok_blocking_instrument": "M699 OFFLINE RAPIDOCR FULL-SCREEN EVAL 699-OK (blocking-instrument, 0 train/0 collect, 44.2s): RapidOCR loads 0.67s, avg 3.06s/screen, 45.5 boxes/screen (det 4.75MB/rec 10.86MB/cls 0.59MB). Holdout SumatraPDF 111 anns: coverage 100/111=90.1%, top1 5/111=4.50% (conditional 5.0%; loose oracle 6/111=5.41%; labels 名称/修改日期/类型/大小/图库 each 1) vs M691 sliding 2/111=1.80%, M687 crop-oracle 42/333=12.61%, chance 0.0007865. Train sanity 351 anns: strict coverage 13/351=3.70% top1 11/351=3.13% conditional 84.62% (A1 6/打开2/帮助2); loose coverage 89/351=25.36% top1 19/351=5.41% conditional 21.35% oracle 23/351=6.55% -> small-font Chinese recall bottleneck. GT QUALITY ISSUE FOUND: open_dialog 96/111=86.5% annotations are UIA duplicate column-header artifacts (名称/修改日期/类型/大小 x24 each at x=204/440/584/704 y=152+21k) while OCR sees each header once -> structural 1/24 ceiling; historical legacy crop eval GT contaminated. Next M700: OCR preprocessing sweep (native/1.5x/2x/2x2 tiles) + GT dedup audit + frozen M687 dedup reeval (0 train/0 collect, blocking-instrument). Budget unchanged train 6/600min 41.65min, collect 1. GOAL v3.116 report v3.143."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -12250,6 +12256,83 @@
     },
     "conclusion": "M698 controlled ablation (97 screens with old Chinese vocab80 fixed V=80, GuiGroundV5 197,360 params, 35ep batch32 lr1e-3 seed0, 251.4s=4.19min, 0 collect, BCE 0.02789): train 2009 old-vocab matched anns (Writer 1040/Calc 613/VLC 227/Impress 62/Draw 57/NPP 10), holdout 118 (SumatraPDF 117/Obsidian 1). Legacy holdout SumatraPDF 333 crops recovered to 38/333=0.1141 (vs M697 V=160 6.91%; M687 42/333=0.1261 still best, -9.5% rel / 4 hits within small-sample noise); old80 SumatraPDF all 42/351=0.1197 (chance 0.018907, 6.33x); train sanity 901/1200=0.7508 (~M687 0.7558). Confirms M697 drop was mainly V=160 vocab dilution/noise labels (English + symbols), not new data per se; but extra 133 new Chinese-matched anns alone did not break ~12% crop plateau. After many negative levers (capacity/reg/aug/web-synth/frozen+e2e pretrain/multilingual/data+26%), next M699 pivots to offline generic OCR (rapidocr_onnxruntime already installed; H' allows generic OCR input) full-screen text-box grounding evaluation (blocking-instrument, 0 train/0 collect).",
     "evidence": "m698_crop_v10.json, M698_RESULTS.md"
+   },
+   "m699_rapidocr_fullscreen_eval": {
+    "date": "2026-12-29",
+    "status": "eval_ok_blocking_instrument_0train_0collect",
+    "rapidocr_offline": {
+     "load_seconds": 0.67,
+     "det_mb": 4.75,
+     "rec_mb": 10.86,
+     "cls_mb": 0.59,
+     "probe_n_boxes": 9,
+     "probe_seconds": 2.96,
+     "avg_seconds_per_screen": 3.06,
+     "avg_boxes_per_screen": 45.5
+    },
+    "holdout_sumatrapdf_111": {
+     "strict_coverage": 100,
+     "coverage_rate": 0.9009,
+     "strict_top1_hit": 5,
+     "strict_top1_hit_rate": 0.045,
+     "conditional_top1_hit_rate": 0.05,
+     "loose_top1_hit": 5,
+     "loose_oracle_hit": 6,
+     "loose_oracle_rate": 0.0541,
+     "hit_labels": {
+      "名称": 1,
+      "修改日期": 1,
+      "类型": 1,
+      "大小": 1,
+      "图库": 1
+     },
+     "chance_area_mean": 0.0007865,
+     "vs_m691_sliding": {
+      "hit_rate": 0.018
+     },
+     "vs_m687_crop_oracle": {
+      "hit_rate": 0.1261
+     }
+    },
+    "train_8screens_351": {
+     "strict_coverage": 13,
+     "strict_coverage_rate": 0.037,
+     "strict_top1_hit": 11,
+     "strict_top1_hit_rate": 0.0313,
+     "strict_conditional_hit_rate": 0.8462,
+     "loose_coverage": 89,
+     "loose_coverage_rate": 0.2536,
+     "loose_top1_hit": 19,
+     "loose_top1_hit_rate": 0.0541,
+     "loose_conditional_hit_rate": 0.2135,
+     "loose_oracle_hit": 23,
+     "loose_oracle_rate": 0.0655,
+     "strict_hit_labels": {
+      "A1": 6,
+      "打开": 2,
+      "帮助": 2,
+      "根据选中内容新建样式": 1
+     },
+     "chance_area_mean": 0.0003944,
+     "vs_m691_sliding": {
+      "hit_rate": 0.7436
+     }
+    },
+    "gt_quality_issue": {
+     "screen": "sumatrapdf/open_dialog",
+     "n_anns": 111,
+     "n_duplicate_label_anns": 96,
+     "duplicate_labels": {
+      "名称": 24,
+      "修改日期": 24,
+      "类型": 24,
+      "大小": 24
+     },
+     "note": "24 replicas each at fixed columns x=204/440/584/704 y=152+21k; OCR sees each header text once -> top1 capped ~1/24=4.2%; historical legacy crop eval GT contaminated"
+    },
+    "seconds": 44.2,
+    "conclusion": "RapidOCR offline viable (0.67s load, 3.06s/screen, 45.5 boxes/screen). Holdout SumatraPDF full-screen top1 5/111=4.50% coverage 90.1% (vs M691 sliding 1.80%; crop oracle 12.61%) but dominated by 96/111 duplicate-label UIA annotation artifact (open_dialog 24 replicas each of 名称/修改日期/类型/大小) -> structural 1/24 ceiling. Train sanity OCR recall low (strict 3.7% coverage but 84.6% conditional; loose 25.4% coverage, top1 5.41%) -> small-font Chinese recall is bottleneck; upscaling/tiling needed. Next M700 OCR preprocessing sweep (native/1.5x/2x/2x2 tiles) + GT duplicate audit + frozen M687 dedup reeval (0 train/0 collect, blocking-instrument).",
+    "evidence": "m699_rapidocr_fullscreen_eval.json, M699_RESULTS.md"
    }
   }
  },
