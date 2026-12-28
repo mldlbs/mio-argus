@@ -1,19 +1,19 @@
 {
- "version": 925,
- "updated": "2026-12-28T19:41:29",
- "last_run": "2026-12-28T19:41:29",
+ "version": 926,
+ "updated": "2026-12-28T20:14:04",
+ "last_run": "2026-12-28T20:14:04",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M683-real-dataset-expand-new-apps-retest-crop",
-  "what": "M683 expand real multi-app/new-state screenshot+UIA dataset (0 training): (1) fix VLC parenthesized menu label matching (base_label) so all VLC menus captured; (2) add safe captures for new/deeper states: LibreOffice Writer/Calc more dialogs (Edit->Find/Replace, Format dialogs, Properties) and Settings tabs; Notepad++ Preferences/Settings dialog via Settings menu; SumatraPDF menu/page controls; plus additional installed open-source non-canvas apps if feasible (Obsidian vault/note edit/command palette; FreeCAD menu/dialogs) to broaden app holdout; save screenshots+annotations; (3) evaluate M682 crop model zero-shot on NEW states of train apps and NEW apps (crop protocol: 3 random crops per matched annotation at 512x288, chance area; non-shortcut label distribution); write JSON/MD, docs/state, check_status_numbers, commit/push; 0 train, 0 collect (local capture only).",
-  "moves": "Screenshot-only general GUI: enlarge real multi-app/new-state data + test M682 crop model transfer",
-  "expected_delta": "m683 JSON/MD with expanded dataset stats and M682 zero-shot crop hit rates on new states/apps; docs/state update; 0 train",
-  "stop_rule": "safe UI exploration only (menus→Esc, dialogs→Cancel/Esc, no state/file changes; Explorer WM_CLOSE new only); kill only own pids; no GIMP/QGIS; no real training/tuning; no 10^10 claim",
-  "why": "M682 got first genuine non-shortcut real crop grounding (holdout 5.1% vs chance 2.0%, train 46% overfit); need more diverse real states/apps to test generalization and prepare bigger crop training",
-  "cost": "~15-20min safe capture/eval, 0 train; today 2026-12-28 train 6/600min 31.14min"
+  "id": "M684-merged-real-crop-model-v2",
+  "what": "M684 merge M679 (34 screens/2533 annotations) + M683 (16 screens/283 annotations) real datasets; rebuild shortcut-filtered vocab top ~80 train_apps labels (count>=2/3) and crop training samples; train GuiGroundV2(vocab=80) crop model v2 from scratch at 512x288 native random-offset crops (all train_apps matched annotations, multiple crops per screen, 20 epochs batch32 Adam lr1e-3 seed0, 1 train <=90min, 0 collect); evaluate holdout-app SumatraPDF crops (all matched annotations) and unseen new-state crops (M683 dialogs/zoom) with chance-area and hit-label distributions; prereg 684-ok = train+eval JSON/MD+check_status_numbers; compare against M682 (holdout 5.1%, new-state 25%).",
+  "moves": "Screenshot-only general GUI: larger merged real crop dataset + expanded vocab crop model v2",
+  "expected_delta": "m684 JSON/MD with synthetic/real? real crop holdout/train/new-state hit rates + labels; checkpoint; docs/state update; 1 train <=90min; 0 collect",
+  "stop_rule": "1 train seed0 <=90min; no holdout tuning; 0 collect; GIMP/QGIS untouched; if gains small record data-scale bottleneck / new-app UIA blocker and next plan",
+  "why": "M682/M683 show real crop grounding works on seen apps/new states (25% vs chance 1.6%) but holdout app only 5.1% and data tiny; merging data + larger crop training is direct next step",
+  "cost": "~1-3min train+eval, 0 collect; today 2026-12-28 train 6/600min 31.14min"
  },
  "attempts": [
   {
@@ -4615,6 +4615,11 @@
    "date": "2026-12-28",
    "action": "M682 native 1:1 512x288 random-offset crop real grounding with shortcut-filtered top60 vocab; GuiGroundV2(vocab=60) 15ep train + holdout/train crops eval",
    "result": "682-ok: train crops 345/750=0.460; holdout SumatraPDF crops 17/336=0.051 vs chance 0.0196 (non-shortcut varied labels); 1 train 0.54min 0 collect"
+  },
+  {
+   "date": "2026-12-28",
+   "action": "M683 capture 16 new real states/apps (VLC menus fixed, NPP prefs, LO dialogs, Sumatra zoom, Explorer/Obsidian/FreeCAD) + frozen M682 crop zero-shot eval",
+   "result": "683-ok: 16 screenshots/283 annotations; M682 new-state crops 12/48=0.25 vs chance 0.0155 labels 帮助/打开/视图; new apps UIA 0; 0 train/0 collect 81.7s"
   }
  ],
  "blockers": [
@@ -5583,7 +5588,8 @@
   "m679_real_dataset_expansion_679_ok": "M679 REAL DATASET EXPANSION + DOMAIN-GAP DIAGNOSIS 679-OK: 34 screenshots 2560x1440 / 2533 UIA annotations (Writer 1009/Calc 769/NPP 322/VLC 235/Sumatra 198; Explorer UIA 0; VLC 7 menus missed parenthesized labels); only 318/2533 match 46-word vocab. Frozen M678 synthetic-only model real zero-shot 0/318 at 512x288, 1024x576, 1280x720 (holdout 0/13, train_apps 0/305; chance 0.000364). 0 train/0 collect 127.9s, no leftovers. Next M680 real-domain fine-tune on train_apps 318 + synthetic rehearsal at 1024x576. GOAL v3.96 report v3.123.",
   "m680_realmix_680_ok_close_shortcut": "M680 GUI GROUNDING REAL-MIX FINETUNE 680-OK (signal 0.151 mostly shortcut): M678 checkpoint fine-tuned on M679 real train_apps 305 + synthetic rehearsal 305/ep (1:1, upscaled 1024x576), 12ep lr3e-4 seed0, train 88.2s, 0 collect. Real 1024x576 48/318=0.1509 (chance 0.000364); holdout SumatraPDF 2/13=0.1538; train_apps 46/305; 1280x720 35/318=0.1101; synthetic holdout 512 dropped 0.748->0.428 (forgetting). Hit analysis: mostly repeated top-right close button '关闭' predictions; holdout hits both close button -> universal window template shortcut, not broad control grounding. Budget today train 4/600min 29.03min. Next M681 expanded vocab 100+ real labels + native multi-resolution joint training. GOAL v3.97 report v3.124.",
   "m681_expanded_vocab_681_ok_shortcut": "M681 EXPANDED-VOCAB MULTIRES 681-OK (real still shortcut, synth down): vocab 100 from train_apps high-freq labels; synth re-render 2500/400; GuiGroundV2(vocab=100) 56,852 params 12ep 94.1s (600 real 1024x576 + 600 synth native 512x288 per epoch, lr1e-3, 0 collect). Synth holdout 127/400=0.318 (<0.50 ref); real 1024x576 29/1656=0.0175 (holdout SumatraPDF 2/122; non-close 29/1621) but hit analysis: 26/29 top-left '系统' system menu icon predictions, holdout 2 hits both '系统' -> corner template shortcut; real 1280 22/1656. Root causes: downscaled text ~5px unreadable + 34 real screens + vocab biased to repeated system/dialog labels. Budget today train 5/600min 30.60min. Next M682 native-pixel 512x288 crop-based real-scale grounding. GOAL v3.98 report v3.125.",
-  "m682_crop_682_ok_first_genuine_real_signal": "M682 NATIVE-PIXEL CROP GROUNDING 682-OK (first genuine non-shortcut real signal): vocab top60 train_apps labels excluding 系统/最小化/还原/关闭/最大化/关闭窗口+关闭*; 512x288 1:1 random-offset crops; GuiGroundV2(vocab=60) 54,252 params 15ep batch32 lr1e-3 seed0 train 32.2s (total 36.3s, 0 collect; first run failed randint typo 0 train). train_apps crops 345/750=0.460 (chance 0.0129); holdout SumatraPDF crops 17/336=0.0506 (chance 0.0196, 2.58x), hit labels 打开9/帮助3/修改日期3/本地磁盘2 (varied, no corner shortcut). Caveats: holdout 3 screenshots/112 annotations, absolute 5.1% low, train 46% overfit. Budget today train 6/600min 31.14min. Next M683 expand real multi-app/new states and re-evaluate transfer. GOAL v3.99 report v3.126."
+  "m682_crop_682_ok_first_genuine_real_signal": "M682 NATIVE-PIXEL CROP GROUNDING 682-OK (first genuine non-shortcut real signal): vocab top60 train_apps labels excluding 系统/最小化/还原/关闭/最大化/关闭窗口+关闭*; 512x288 1:1 random-offset crops; GuiGroundV2(vocab=60) 54,252 params 15ep batch32 lr1e-3 seed0 train 32.2s (total 36.3s, 0 collect; first run failed randint typo 0 train). train_apps crops 345/750=0.460 (chance 0.0129); holdout SumatraPDF crops 17/336=0.0506 (chance 0.0196, 2.58x), hit labels 打开9/帮助3/修改日期3/本地磁盘2 (varied, no corner shortcut). Caveats: holdout 3 screenshots/112 annotations, absolute 5.1% low, train 46% overfit. Budget today train 6/600min 31.14min. Next M683 expand real multi-app/new states and re-evaluate transfer. GOAL v3.99 report v3.126.",
+  "m683_expand_retest_683_ok": "M683 DATASET EXPANSION + M682 TRANSFER 683-OK: 16 new screenshots/283 annotations (NPP Settings+Preferences 61, VLC 7 menus 91 (popup menu annotations not merged gap), Writer properties/options 79, Calc properties 30, Sumatra zoom 22; Explorer/Obsidian/FreeCAD windows launched but UIA 0 controls). Frozen M682 crop model on new-state crops: 12/48=0.250 vs chance 0.0155 (16x; Calc 3/6, Writer 6/18, Sumatra 3/6, NPP 0/18; labels 帮助8/打开3/视图1, non-shortcut). New-app cross-app eval impossible (0 matched annotations). 0 train/0 collect 81.7s, no leftovers. Next M684 merge M679+M683 real annotations train larger crop v2 (vocab 80-100, 20ep) + re-eval holdout/new states. GOAL v3.100 report v3.127."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -10768,6 +10774,151 @@
     },
     "conclusion": "Native 1:1 512x288 random-offset crops + shortcut-filtered top-60 vocab (54,252-param GuiGroundV2, 15ep 32.2s, 0 collect) produced first genuine non-shortcut real grounding: train_apps crops 345/750=0.460 (35x chance), holdout unseen-app SumatraPDF crops 17/336=0.0506 (2.58x chance 0.0196), hit labels varied 打开/帮助/修改日期/本地磁盘 (no corner shortcut). But holdout only 3 screenshots/112 annotations, absolute 5.1% low, train 46% overfit. Next M683 expand real multi-app/new states (Obsidian/FreeCAD etc.) + fix VLC menus/Explorer UIA, re-evaluate M682 transfer; then crop model v2.",
     "evidence": "m682_native_pixel_crop_grounding.json, M682_RESULTS.md"
+   },
+   "m683_dataset_expand_newapps_retest": {
+    "date": "2026-12-28",
+    "status": "ok_new_states_captured_m682_transfer_25pct_new_apps_uia_zero",
+    "dataset": {
+     "n_screenshots": 16,
+     "n_annotations": 283,
+     "screenshots_by_app": {
+      "notepadpp": 2,
+      "vlc": 7,
+      "libreoffice_writer": 2,
+      "libreoffice_calc": 1,
+      "sumatrapdf": 1,
+      "explorer": 1,
+      "obsidian": 1,
+      "freecad": 1
+     },
+     "annotations_by_app": {
+      "notepadpp": 61,
+      "vlc": 91,
+      "libreoffice_writer": 79,
+      "libreoffice_calc": 30,
+      "sumatrapdf": 22
+     },
+     "states": [
+      [
+       "notepadpp",
+       "menu_Settings_m683",
+       26
+      ],
+      [
+       "notepadpp",
+       "preferences_dialog",
+       35
+      ],
+      [
+       "vlc",
+       "menu_媒体",
+       13
+      ],
+      [
+       "vlc",
+       "menu_播放",
+       13
+      ],
+      [
+       "vlc",
+       "menu_音频",
+       13
+      ],
+      [
+       "vlc",
+       "menu_视频",
+       13
+      ],
+      [
+       "vlc",
+       "menu_字幕",
+       13
+      ],
+      [
+       "vlc",
+       "menu_视图",
+       13
+      ],
+      [
+       "vlc",
+       "menu_帮助",
+       13
+      ],
+      [
+       "libreoffice_writer",
+       "properties_dialog",
+       30
+      ],
+      [
+       "libreoffice_writer",
+       "options_dialog",
+       49
+      ],
+      [
+       "libreoffice_calc",
+       "properties_dialog",
+       30
+      ],
+      [
+       "sumatrapdf",
+       "zoom_in",
+       22
+      ],
+      [
+       "explorer",
+       "main_retry",
+       0
+      ],
+      [
+       "obsidian",
+       "main",
+       0
+      ],
+      [
+       "freecad",
+       "main",
+       0
+      ]
+     ],
+     "gaps": [
+      "VLC popup menus not merged in annotations (separate Qt window)",
+      "Explorer/Obsidian/FreeCAD UIA 0 controls"
+     ]
+    },
+    "m682_zero_shot_eval": {
+     "n_crops": 48,
+     "hit": 12,
+     "hit_rate": 0.25,
+     "chance": 0.015501,
+     "by_app": {
+      "libreoffice_calc": {
+       "n": 6,
+       "hit": 3
+      },
+      "libreoffice_writer": {
+       "n": 18,
+       "hit": 6
+      },
+      "notepadpp": {
+       "n": 18,
+       "hit": 0
+      },
+      "sumatrapdf": {
+       "n": 6,
+       "hit": 3
+      }
+     },
+     "new_apps": {
+      "n": 0
+     },
+     "hit_labels": {
+      "帮助": 8,
+      "打开": 3,
+      "视图": 1
+     }
+    },
+    "conclusion": "Expanded 16 new screenshots/283 annotations (VLC 7 menus fixed capture, NPP prefs, Writer/Calc properties/options dialogs, Sumatra zoom; Explorer/Obsidian/FreeCAD UIA 0 gaps). Frozen M682 crop model zero-shot on new-state crops: 12/48=0.25 (chance 0.0155, 16x), labels 帮助/打开/视图 (non-shortcut) -> some transfer to unseen dialogs/states of seen apps; cross-app new apps untested due UIA 0. 0 train/0 collect 81.7s. Next M684 merge M679+M683 annotations train larger crop model v2.",
+    "evidence": "m683_real_dataset.json, M683_RESULTS.md"
    }
   }
  },
