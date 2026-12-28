@@ -1,0 +1,1288 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M681 expanded-vocab (top 100 train_apps labels) synthetic re-render (2500/400, 512x288) + GuiGroundV2(vocab=100) from scratch joint native multi-resolution training: per epoch 600 real train_apps (1024x576) + 600 synthetic (native 512x288), 12 epochs batch32 Adam lr1e-3 seed0; eval synthetic holdout + real holdout/train apps at 1024x576 and 1280x720 with close-button-adjusted metrics; 1 training run, 0 collection",
+  "vocab_size": 100,
+  "vocab_top": [
+   "名称",
+   "修改日期",
+   "类型",
+   "大小",
+   "关闭",
+   "样式",
+   "系统",
+   "字体名称",
+   "字号",
+   "最小化",
+   "还原",
+   "打开",
+   "图库",
+   "保存",
+   "帮助",
+   "批注",
+   "表格",
+   "段落样式",
+   "属性",
+   "导航",
+   "打印",
+   "打印预览",
+   "克隆格式",
+   "查找与替换",
+   "图像",
+   "图表",
+   "超链接",
+   "粘贴",
+   "拼写",
+   "直接导出为 PDF"
+  ],
+  "params": 56852,
+  "train_seconds": 94.1,
+  "render_seconds": 32.4,
+  "elapsed_seconds": 134.0,
+  "epochs": 12,
+  "batch": 32,
+  "lr": 0.001,
+  "pos_weight": 20.0,
+  "n_real_matched": 1656,
+  "n_real_train": 1534,
+  "n_real_holdout": 122,
+  "n_synth_train": 2500,
+  "n_synth_hold": 400,
+  "loss_history": [
+   {
+    "epoch": 1,
+    "bce": 0.43807
+   },
+   {
+    "epoch": 2,
+    "bce": 0.05734
+   },
+   {
+    "epoch": 3,
+    "bce": 0.04327
+   },
+   {
+    "epoch": 4,
+    "bce": 0.03949
+   },
+   {
+    "epoch": 5,
+    "bce": 0.03707
+   },
+   {
+    "epoch": 6,
+    "bce": 0.03471
+   },
+   {
+    "epoch": 7,
+    "bce": 0.03103
+   },
+   {
+    "epoch": 8,
+    "bce": 0.02859
+   },
+   {
+    "epoch": 9,
+    "bce": 0.02684
+   },
+   {
+    "epoch": 10,
+    "bce": 0.02711
+   },
+   {
+    "epoch": 11,
+    "bce": 0.02575
+   },
+   {
+    "epoch": 12,
+    "bce": 0.02613
+   }
+  ]
+ },
+ "results": {
+  "synthetic_holdout_400_512": {
+   "n": 400,
+   "hit_n": 127,
+   "hit_rate": 0.3175
+  },
+  "real_1024x576": {
+   "overall": {
+    "n": 1656,
+    "hit_n": 29,
+    "hit_rate": 0.0175,
+    "non_close_n": 1621,
+    "non_close_hit_n": 29,
+    "non_close_hit_rate": 0.0179,
+    "chance_area_mean": 0.000473
+   },
+   "holdout_apps": {
+    "n": 122,
+    "hit_n": 2,
+    "hit_rate": 0.0164,
+    "non_close_n": 119,
+    "non_close_hit_n": 2,
+    "non_close_hit_rate": 0.0168,
+    "chance_area_mean": 0.000741
+   },
+   "train_apps": {
+    "n": 1534,
+    "hit_n": 27,
+    "hit_rate": 0.0176,
+    "non_close_n": 1502,
+    "non_close_hit_n": 27,
+    "non_close_hit_rate": 0.018,
+    "chance_area_mean": 0.000452
+   },
+   "by_app": {
+    "libreoffice_calc": {
+     "n": 404,
+     "hit_n": 6,
+     "hit_rate": 0.0149,
+     "non_close_n": 396,
+     "non_close_hit_n": 6,
+     "non_close_hit_rate": 0.0152,
+     "chance_area_mean": 0.000517
+    },
+    "libreoffice_writer": {
+     "n": 855,
+     "hit_n": 12,
+     "hit_rate": 0.014,
+     "non_close_n": 844,
+     "non_close_hit_n": 12,
+     "non_close_hit_rate": 0.0142,
+     "chance_area_mean": 0.000442
+    },
+    "notepadpp": {
+     "n": 189,
+     "hit_n": 9,
+     "hit_rate": 0.0476,
+     "non_close_n": 180,
+     "non_close_hit_n": 9,
+     "non_close_hit_rate": 0.05,
+     "chance_area_mean": 0.000248
+    },
+    "sumatrapdf": {
+     "n": 122,
+     "hit_n": 2,
+     "hit_rate": 0.0164,
+     "non_close_n": 119,
+     "non_close_hit_n": 2,
+     "non_close_hit_rate": 0.0168,
+     "chance_area_mean": 0.000741
+    },
+    "vlc": {
+     "n": 86,
+     "hit_n": 0,
+     "hit_rate": 0.0,
+     "non_close_n": 82,
+     "non_close_hit_n": 0,
+     "non_close_hit_rate": 0.0,
+     "chance_area_mean": 0.0007
+    }
+   }
+  },
+  "real_1280x720": {
+   "overall": {
+    "n": 1656,
+    "hit_n": 22,
+    "hit_rate": 0.0133,
+    "non_close_n": 1621,
+    "non_close_hit_n": 22,
+    "non_close_hit_rate": 0.0136,
+    "chance_area_mean": 0.000473
+   },
+   "holdout_apps": {
+    "n": 122,
+    "hit_n": 2,
+    "hit_rate": 0.0164,
+    "non_close_n": 119,
+    "non_close_hit_n": 2,
+    "non_close_hit_rate": 0.0168,
+    "chance_area_mean": 0.000741
+   },
+   "train_apps": {
+    "n": 1534,
+    "hit_n": 20,
+    "hit_rate": 0.013,
+    "non_close_n": 1502,
+    "non_close_hit_n": 20,
+    "non_close_hit_rate": 0.0133,
+    "chance_area_mean": 0.000452
+   },
+   "by_app": {
+    "libreoffice_calc": {
+     "n": 404,
+     "hit_n": 1,
+     "hit_rate": 0.0025,
+     "non_close_n": 396,
+     "non_close_hit_n": 1,
+     "non_close_hit_rate": 0.0025,
+     "chance_area_mean": 0.000517
+    },
+    "libreoffice_writer": {
+     "n": 855,
+     "hit_n": 10,
+     "hit_rate": 0.0117,
+     "non_close_n": 844,
+     "non_close_hit_n": 10,
+     "non_close_hit_rate": 0.0118,
+     "chance_area_mean": 0.000442
+    },
+    "notepadpp": {
+     "n": 189,
+     "hit_n": 9,
+     "hit_rate": 0.0476,
+     "non_close_n": 180,
+     "non_close_hit_n": 9,
+     "non_close_hit_rate": 0.05,
+     "chance_area_mean": 0.000248
+    },
+    "sumatrapdf": {
+     "n": 122,
+     "hit_n": 2,
+     "hit_rate": 0.0164,
+     "non_close_n": 119,
+     "non_close_hit_n": 2,
+     "non_close_hit_rate": 0.0168,
+     "chance_area_mean": 0.000741
+    },
+    "vlc": {
+     "n": 86,
+     "hit_n": 0,
+     "hit_rate": 0.0,
+     "non_close_n": 82,
+     "non_close_hit_n": 0,
+     "non_close_hit_rate": 0.0,
+     "chance_area_mean": 0.0007
+    }
+   }
+  }
+ },
+ "hits": {
+  "real_1024": [
+   {
+    "app": "notepadpp",
+    "state": "main",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_File",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Edit",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Search",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_View",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Encoding",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Language",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Settings",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Tools",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_文件",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_编辑",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_视图",
+    "text": "直接导出为 PDF",
+    "vocab_word": "直接导出为 PDF",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     57.6,
+     19.2,
+     13.2,
+     14.0
+    ],
+    "pred_xy_in": [
+     66.0,
+     26.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_视图",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_插入",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_格式",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_格式",
+    "text": "克隆格式",
+    "vocab_word": "克隆格式",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     81.2,
+     46.8,
+     78.0,
+     8.8
+    ],
+    "pred_xy_in": [
+     106.0,
+     54.0
+    ],
+    "hit": true,
+    "area_frac": 0.001164
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_工具",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_工具",
+    "text": "检查无障碍辅助要求(A)...",
+    "vocab_word": "检查无障碍辅助要求",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     164.8,
+     62.8,
+     92.0,
+     8.8
+    ],
+    "pred_xy_in": [
+     206.0,
+     70.0
+    ],
+    "hit": true,
+    "area_frac": 0.001373
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_表格",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_窗口",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "main",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "menu_文件",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "menu_编辑",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "menu_视图",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "menu_插入",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "menu_格式",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "main",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": true,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "page2",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": true,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     8.8,
+     8.8
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   }
+  ],
+  "real_1280": [
+   {
+    "app": "notepadpp",
+    "state": "main",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_File",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Edit",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Search",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_View",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Encoding",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Language",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Settings",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Tools",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     2.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_文件",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_编辑",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_视图",
+    "text": "直接导出为 PDF",
+    "vocab_word": "直接导出为 PDF",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     72.0,
+     24.0,
+     16.5,
+     17.5
+    ],
+    "pred_xy_in": [
+     82.0,
+     30.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_视图",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_插入",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_格式",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_工具",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_表格",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_窗口",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "menu_文件",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": false,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "main",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": true,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "page2",
+    "text": "系统",
+    "vocab_word": "系统",
+    "is_holdout": true,
+    "is_close": false,
+    "box_scaled": [
+     0.0,
+     0.0,
+     11.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     6.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000131
+   }
+  ]
+ },
+ "verdict": "681-ok"
+}
