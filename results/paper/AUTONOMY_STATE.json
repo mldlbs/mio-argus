@@ -1,18 +1,18 @@
 {
- "version": 916,
- "updated": "2026-12-28T13:39:38",
- "last_run": "2026-12-28T13:39:38",
+ "version": 917,
+ "updated": "2026-12-28T14:18:25",
+ "last_run": "2026-12-28T14:18:25",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M674-noncanvas-calc-vscode-menu-firefox-controls",
-  "what": "Extend non-canvas general GUI task-family breadth with frozen M220 7,745-param ranker + generic feedback (0 train/0 collect, no tuning): (1) LibreOffice Calc: new sheet, click cell A1, type token M674_OK, Ctrl+S save to scratch ODS via dialog/verify file content or reopen; (2) VS Code: menu navigation (File->Preferences/Settings or Help->About) open dialog/panel and close; (3) Firefox local HTML form with checkbox + select dropdown: toggle checkbox/select option and submit, verify title/DOM state; verify restore/cleanup, only own pids killed, scratch restored. Write JSON/MD, docs/state, check_status_numbers, commit/push; verdict 674-ok if >=2 apps live completed.",
-  "moves": "General GUI breadth: spreadsheet cell edit/save, code-editor menu/dialog, browser checkboxes/select",
-  "expected_delta": "m674 JSON/MD with per-app live results; docs/state update; 0 train/0 collect",
+  "id": "M675-noncanvas-explorer-impress-vlc-dialog",
+  "what": "Continue non-canvas general GUI breadth with frozen M220 7,745-param ranker + generic feedback (0 train/0 collect, no tuning): (1) Windows File Explorer: open scratch folder via explorer.exe path, type/filter or address bar, verify window title/UIA item; (2) LibreOffice Impress: new presentation, Insert/File menu -> safe dialog cancel or save scratch ODP verify; (3) VLC: open local file dialog via Ctrl+O -> native dialog -> Cancel via UIA policy; (4) diagnose VS Code Save As cancel UIA residual (why 46-71 added, pd 0.33) without tuning; write JSON/MD, update docs/state, check_status_numbers, commit/push; verdict 675-ok if >=2 apps live completed.",
+  "moves": "More non-canvas apps/task families: file manager, presentation editor, media player open dialog",
+  "expected_delta": "m675 JSON/MD per-app live results + docs/state update; 0 train/0 collect",
   "stop_rule": "0 train/0 collect; frozen policy/no tuning; only own pids killed; restore scratch; GIMP/QGIS untouched; stop after planned trials or unrecoverable error",
-  "why": "User wants general GUI not limited to canvas/Notepad; M672+M673 covered 6 apps but task families are still narrow (menu-dialog-cancel, text edit, PDF page, text form)",
+  "why": "User wants broad general GUI coverage; M672-M674 cover 7 open-source non-canvas apps but file manager/presentation apps and media open dialog remain untested; VS Code restore residual unexplained",
   "cost": "~15-20min live/probe, 0 train/0 collect; today 2026-12-28 train 1/600min collect 0 cap null"
  },
  "attempts": [
@@ -4570,6 +4570,11 @@
    "date": "2026-12-28",
    "action": "M673 non-canvas extension: LibreOffice Writer File->SaveAs->Cancel, SumatraPDF 2-page Next/Prev UIA, Firefox local HTML form submit title verify",
    "result": "673-ok: LO 2/3, SumatraPDF 3/3, Firefox 3/3 total 8/9; 0 train/0 collect 159.5s; no leftovers"
+  },
+  {
+   "date": "2026-12-28",
+   "action": "M674 non-canvas task-family extension: Calc edit/save ODS verify, Firefox checkbox+select form, VS Code Save As dialog Cancel",
+   "result": "674-ok: Calc 3/3, Firefox 3/3, VS Code 0/3 strict (functional 3/3); 6/9; 0 train/0 collect 162.2s; no leftovers"
   }
  ],
  "blockers": [
@@ -5529,7 +5534,8 @@
   "m672_noncanvas_live_672_ok": "M672 NON-CANVAS GENERAL GUI 672-OK: installed portable open-source apps Notepad++ 8.9.9.1, LibreOffice 26.8.4, Firefox 162.0.2, VLC 3.0.24, SumatraPDF 3.6.1. Probe UIA: Notepad++ 21/17 menu, VLC 13/9, LibreOffice 87/12, SumatraPDF 20/1, Firefox window_not_found blocker. Live with frozen M220 7,745-param ranker + generic UIA/window/pixel/file feedback (0 train/0 collect): Notepad++ File->Open file dialog->Cancel 2/3 (trial1 pixel restore 0.110>0.05), VS Code edit M672_OK Ctrl+S verify 3/3, VLC Tools->Preferences->Cancel 3/3, total 8/9=0.889. Caveats: small UIA policy not 10^8 screenshot-only; simple tasks; M669/M670 C1 still canvas Task A only. Next M673 LibreOffice/SumatraPDF/Firefox + browser form tasks. GOAL v3.89 report v3.116.",
   "m673_prep_ready": "M673 prereg + script ready (LibreOffice Writer File->dialog->Cancel, SumatraPDF 2-page Next/Prev UIA, Firefox local HTML form title verify); small-work prep during <20min window; next run executes; 0 train/0 collect.",
   "m673_noncanvas3_673_ok": "M673 NON-CANVAS EXTENSION 2 673-OK: LibreOffice Writer File->Save As dialog->Cancel 2/3 (trial1 pd 0.107>0.05; all steps/UIA identical), SumatraPDF 2-page Next->Prev UIA scroll state 3/3, Firefox local HTML form autofocus paste M673_OK Enter -> title M673 submitted M673_OK 3/3; total 8/9, 159.5s, 0 train/0 collect, no leftover GUI procs. Cumulative 6 open-source non-canvas apps live (M672: Notepad++/VS Code/VLC; M673: LibreOffice Writer/SumatraPDF/Firefox). Policy is 7,745-param M220 ranker + generic UIA feedback, not 10^8 screenshot-only; canvas C1 still Task A only. Next M674 Calc/VS Code menu/Firefox checkbox tasks. GOAL v3.90 report v3.117.",
-  "m674_prep_ready": "M674 prereg + script ready (LibreOffice Calc cell paste/UIA verify, VS Code Ctrl+Shift+S Save As dialog Cancel, Firefox checkbox+select form title verify); small-work prep during <20min window; next run executes; 0 train/0 collect."
+  "m674_prep_ready": "M674 prereg + script ready (LibreOffice Calc cell paste/UIA verify, VS Code Ctrl+Shift+S Save As dialog Cancel, Firefox checkbox+select form title verify); small-work prep during <20min window; next run executes; 0 train/0 collect.",
+  "m674_noncanvas3_674_ok": "M674 NON-CANVAS TASK-FAMILY EXTENSION 674-OK: LibreOffice Calc paste M674_OK -> Ctrl+S -> save ODS -> verify content.xml token 3/3; Firefox checkbox+select local form -> title 'M674 true blue' 3/3; VS Code command palette Save As native dialog Cancel: steps/dialog_closed/file_unchanged 3/3 but strict restore 0/3 (pd_restore 0.326-0.364, uia_added 46-71). total 6/9, 2 apps pass, 162.2s, 0 train/0 collect, no leftovers. Cumulative 7 open-source non-canvas apps live. Policy is 7,745-param M220 ranker + generic feedback, not 10^8 screenshot-only; canvas C1 still Task A only. Next M675 Explorer/Impress/VLC dialog + VS Code residual diagnosis. GOAL v3.91 report v3.118."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -10109,6 +10115,60 @@
      "canvas C1 remains Task A only; no general GUI solved claim"
     ],
     "evidence": "m673_noncanvas_office_browser.json, M673_RESULTS.md"
+   },
+   "m674_noncanvas_calc_vscode_controls": {
+    "date": "2026-12-28",
+    "status": "ok_noncanvas_task_family_extension",
+    "policy": "frozen M220 7,745-param ranker + generic UIA/window/pixel/file/title feedback (0 train/0 collect)",
+    "libreoffice_calc": {
+     "n": 3,
+     "success": 3,
+     "rate": 1.0,
+     "task": "paste M674_OK -> Ctrl+S save ODS -> verify content.xml token",
+     "ods_sizes": [
+      8042,
+      8041,
+      8042
+     ]
+    },
+    "firefox_controls": {
+     "n": 3,
+     "success": 3,
+     "rate": 1.0,
+     "task": "checkbox+select form -> title M674 true blue",
+     "title_after": "M674 true blue",
+     "remaining_new_pids": []
+    },
+    "vscode_save_dialog": {
+     "n": 3,
+     "success": 0,
+     "rate": 0.0,
+     "functional_steps_ok": "dialog found 3/3 (82 cands), cancel selected/clicked correct 3/3, dialog_closed 3/3, file_unchanged 3/3",
+     "strict_fail_reason": "pd_restore 0.326-0.364>0.05, uia_added 46-71/removed 0 -> restored false"
+    },
+    "total": {
+     "n": 9,
+     "success": 6,
+     "rate": 0.6667
+    },
+    "apps_ge_2_of_3": 2,
+    "seconds": 162.2,
+    "cumulative_noncanvas_apps_live": [
+     "Notepad++",
+     "VS Code",
+     "VLC",
+     "LibreOffice Writer",
+     "SumatraPDF",
+     "Firefox",
+     "LibreOffice Calc"
+    ],
+    "boundaries": [
+     "small UIA policy not 10^8 screenshot-only pixel policy",
+     "simple tasks, small n",
+     "VS Code save-dialog strict restore fail",
+     "canvas C1 Task A only"
+    ],
+    "evidence": "m674_noncanvas_calc_vscode_controls.json, M674_RESULTS.md"
    }
   }
  },

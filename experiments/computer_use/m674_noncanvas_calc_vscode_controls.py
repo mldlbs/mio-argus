@@ -66,8 +66,11 @@ def live_calc(n_trials=3):
         t_tr = time.time()
         prof = Path(tempfile.mkdtemp(prefix="m674_lo_"))
         proc = None
-        row = {"trial": ti + 1, "task": "LibreOffice Calc: paste M674_OK into active cell A1, Enter, verify UIA content",
+        row = {"trial": ti + 1, "task": "LibreOffice Calc: paste M674_OK into A1 -> Ctrl+S -> save ODS -> verify content.xml token",
                "success": False, "error": None}
+        out_ods = SCRATCH / f"m674_calc_t{ti+1}.ods"
+        if out_ods.exists():
+            out_ods.unlink()
         try:
             uri = "file:///" + str(prof).replace("\\", "/")
             proc = subprocess.Popen([str(M.APPS["libreoffice"]), f"-env:UserInstallation={uri}", "--calc",
@@ -84,21 +87,52 @@ def live_calc(n_trials=3):
                 row["error"] = "window_not_foreground"
                 rows.append(row)
                 continue
-            win = M.wrap(h)
-            c0, _, _ = M247.capture_uia(win)
-            row["base_texts_sample"] = [c.get("text") for c in c0][:20]
+            # paste token into active cell A1 then commit
             clipboard_set(TOKEN)
             pyautogui.hotkey("ctrl", "v")
-            time.sleep(0.6)
+            time.sleep(0.8)
             pyautogui.press("enter")
-            time.sleep(1.0)
-            c1, _, _ = M247.capture_uia(win)
-            hits = [c.get("text") for c in c1 if TOKEN in (c.get("text") or "")]
-            row["n_cands_after"] = len(c1)
-            row["token_hits"] = hits[:10]
-            row["success"] = bool(hits)
-            if not hits:
-                row["after_texts_sample"] = [c.get("text") for c in c1][:40]
+            time.sleep(0.5)
+            # Ctrl+S -> Save As dialog (#32770)
+            pyautogui.hotkey("ctrl", "s")
+            dlg = None
+            t0 = time.time()
+            while time.time() - t0 < 6.0:
+                for dh, dt, dc in M.enum_visible():
+                    if dc == "#32770" and (("另存为" in (dt or "")) or ("Save As" in (dt or ""))):
+                        dlg = (dh, dt, dc)
+                        break
+                if dlg:
+                    break
+                time.sleep(0.25)
+            row["save_dialog"] = None if dlg is None else {"hwnd": dlg[0], "title": dlg[1], "class": dlg[2]}
+            if dlg is None:
+                row["error"] = "save_dialog_not_found"
+                rows.append(row)
+                continue
+            clipboard_set(str(out_ods))
+            pyautogui.hotkey("ctrl", "a")
+            time.sleep(0.25)
+            pyautogui.hotkey("ctrl", "v")
+            time.sleep(0.5)
+            pyautogui.press("enter")
+            t0 = time.time()
+            while time.time() - t0 < 8.0 and not out_ods.exists():
+                time.sleep(0.3)
+            time.sleep(0.8)
+            row["ods_exists"] = out_ods.exists()
+            row["ods_size"] = out_ods.stat().st_size if out_ods.exists() else None
+            contains = False
+            if out_ods.exists():
+                try:
+                    import zipfile
+                    with zipfile.ZipFile(out_ods) as z:
+                        xml = z.read("content.xml").decode("utf-8", errors="ignore")
+                    contains = TOKEN in xml
+                except Exception as e:
+                    row["zip_error"] = repr(e)
+            row["ods_contains_token"] = contains
+            row["success"] = bool(contains)
         except Exception as e:
             row["error"] = repr(e)
         finally:
@@ -145,16 +179,25 @@ def live_vscode_save_dialog(model, mu, sd, idf, n_trials=3):
                 row["error"] = "window_not_foreground"
                 rows.append(row)
                 continue
-            time.sleep(1.0)
+            time.sleep(1.2)
+            l, t, r, b = win32gui.GetWindowRect(h)
+            pyautogui.click(int(l + 0.30 * (r - l)), int(t + 0.20 * (b - t)))
+            time.sleep(0.5)
             w = M.wrap(h)
             base_cands, _, _ = M247.capture_uia(w)
             base_shot = np.asarray(pyautogui.screenshot().convert("RGB"), dtype=np.float32)
-            pyautogui.hotkey("ctrl", "shift", "s")
+            # command palette -> Save As -> native dialog
+            pyautogui.hotkey("ctrl", "shift", "p")
+            time.sleep(1.2)
+            clipboard_set("Save As")
+            pyautogui.hotkey("ctrl", "v")
+            time.sleep(0.8)
+            pyautogui.press("enter")
             dlg = None
             t0 = time.time()
             while time.time() - t0 < 6.0:
                 for dh, dt, dc in M.enum_visible():
-                    if dc == "#32770" and ((dt or "").strip() in ("另存为", "Save As", "Save as")):
+                    if dc == "#32770" and (("Save As" in (dt or "")) or ("另存为" in (dt or ""))):
                         dlg = (dh, dt, dc)
                         break
                 if dlg:
