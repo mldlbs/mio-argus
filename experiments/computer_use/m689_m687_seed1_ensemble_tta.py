@@ -111,12 +111,12 @@ def eval_variants(models, names, bank, crops, dev, bs=64):
     grid_cache = {}
     for s in TTA_SCALES:
         # input zoom grid: input coord = out_norm / s ; back grid: sample tta heatmap at s*orig_norm
-        theta_in = torch.zeros(1, 2, 3, device=dev)
-        theta_in[0, 0, 0] = 1.0 / s
-        theta_in[0, 1, 1] = 1.0 / s
-        theta_back = torch.zeros(1, 2, 3, device=dev)
-        theta_back[0, 0, 0] = s
-        theta_back[0, 1, 1] = s
+        theta_in = torch.zeros(bs, 2, 3, device=dev)
+        theta_in[:, 0, 0] = 1.0 / s
+        theta_in[:, 1, 1] = 1.0 / s
+        theta_back = torch.zeros(bs, 2, 3, device=dev)
+        theta_back[:, 0, 0] = s
+        theta_back[:, 1, 1] = s
         grid_cache[s] = (
             F.affine_grid(theta_in, (bs, 3, CH, CW), align_corners=False),
             F.affine_grid(theta_back, (bs, 1, gh, gw), align_corners=False),
@@ -150,7 +150,7 @@ def eval_variants(models, names, bank, crops, dev, bs=64):
             # accumulate tta per model
             for nm in names:
                 tta_p = sum(per_model_scale[(nm, s)] for s in TTA_SCALES) / len(TTA_SCALES)
-                probs[f"{nm}_tta"][-1] = tta_p.cpu()
+                probs[f"{nm}_tta"].append(tta_p.cpu())
             ens = sum(per_model_scale[(nm, 1.0)] for nm in names) / len(names)
             probs["ens"].append(ens.cpu())
             ens_tta = sum(per_model_scale[(nm, s)] for nm in names for s in TTA_SCALES) / (len(names) * len(TTA_SCALES))
@@ -198,8 +198,17 @@ def main():
     ck0 = torch.load(str(CKPT0), map_location="cpu", weights_only=False)
     assert list(ck0["vocab"]) == list(vocab), "vocab mismatch vs M687 checkpoint"
     t0 = time.time()
-    m1, n_params, train_sec, hist = train_seed1(bank, train_s, vocab, vmap, dev)
-    print(f"[seed1] trained {train_sec}s params={n_params}", flush=True)
+    if CKPT1.exists():
+        # reuse seed1 checkpoint trained earlier in this milestone (eval-only rerun after grid fix)
+        m1 = load_model(CKPT1, vocab, dev)
+        ck1 = torch.load(str(CKPT1), map_location="cpu", weights_only=False)
+        n_params = int(ck1.get("n_params", sum(p.numel() for p in m1.parameters())))
+        train_sec = 0.0
+        hist = []
+        print(f"[seed1] reused existing checkpoint {CKPT1} params={n_params}", flush=True)
+    else:
+        m1, n_params, train_sec, hist = train_seed1(bank, train_s, vocab, vmap, dev)
+        print(f"[seed1] trained {train_sec}s params={n_params}", flush=True)
     m0 = load_model(CKPT0, vocab, dev)
     eval_rng = np.random.RandomState(SEED1 - 1 + 29)  # 29 same as M687
     hold_crops = M687.make_eval_crops(hold_s, eval_rng)
