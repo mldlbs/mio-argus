@@ -1,0 +1,1451 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M697 crop v9: merged 97 real screens (M679+M683+M685+M686+M696) multilingual vocab (M687 old80 union new train-app EN/CN labels up to 160), holdout {sumatrapdf,firefox,explorer,obsidian,freecad}, train apps Writer/Calc/VLC/NPP/Impress/Draw/VS Code; GuiGroundV5(V) 35ep batch32 lr1e-3 seed0 max1400 ann/ep mild aug; eval legacy M687 333 SumatraPDF crops + new-vocab SumatraPDF + Firefox + train sanity; 1 train 0 collect",
+  "params": 207680,
+  "vocab_size": 160,
+  "old_vocab_size": 80,
+  "n_vocab_added": 80,
+  "added_preview": [
+   [
+    "基本形状",
+    17
+   ],
+   [
+    "File",
+    16
+   ],
+   [
+    "Edit",
+    16
+   ],
+   [
+    "Search",
+    16
+   ],
+   [
+    "View",
+    16
+   ],
+   [
+    "Language",
+    16
+   ],
+   [
+    "Run",
+    16
+   ],
+   [
+    "Encoding",
+    14
+   ],
+   [
+    "Settings",
+    14
+   ],
+   [
+    "Tools",
+    14
+   ],
+   [
+    "Macro",
+    14
+   ],
+   [
+    "Plugins",
+    14
+   ],
+   [
+    "Window",
+    14
+   ],
+   [
+    "?",
+    14
+   ],
+   [
+    "＋",
+    14
+   ],
+   [
+    "▼",
+    14
+   ],
+   [
+    "✕",
+    14
+   ],
+   [
+    "new 1",
+    14
+   ],
+   [
+    "页眉与页脚",
+    14
+   ],
+   [
+    "两端对齐",
+    13
+   ],
+   [
+    "增加",
+    13
+   ],
+   [
+    "字符高亮显示颜色",
+    13
+   ],
+   [
+    "无序号列表",
+    13
+   ],
+   [
+    "有序号列表",
+    13
+   ],
+   [
+    "大纲格式",
+    13
+   ],
+   [
+    "单倍行距",
+    13
+   ],
+   [
+    "数据透视表",
+    13
+   ],
+   [
+    "日期",
+    13
+   ],
+   [
+    "筛选器下拉列表",
+    12
+   ],
+   [
+    "取消",
+    12
+   ]
+  ],
+  "n_screens": 97,
+  "n_matched": 3075,
+  "n_train_ann": 2937,
+  "n_holdout_ann": 138,
+  "train_by_app": {
+   "notepadpp": 268,
+   "vlc": 236,
+   "libreoffice_writer": 1175,
+   "libreoffice_calc": 1096,
+   "vscode": 12,
+   "libreoffice_impress": 79,
+   "libreoffice_draw": 71
+  },
+  "holdout_by_app": {
+   "sumatrapdf": 125,
+   "firefox": 12,
+   "obsidian": 1
+  },
+  "epochs": 35,
+  "batch": 32,
+  "lr": 0.001,
+  "pos_weight": 20.0,
+  "train_seconds": 259.0,
+  "eval_seconds": 4.1,
+  "elapsed_seconds": 267.9,
+  "n_legacy_crops": 333,
+  "n_sumatra_new_crops": 375,
+  "n_firefox_crops": 36,
+  "n_train_eval_crops": 1200,
+  "loss_history": [
+   {
+    "epoch": 1,
+    "bce": 0.30031
+   },
+   {
+    "epoch": 2,
+    "bce": 0.07529
+   },
+   {
+    "epoch": 3,
+    "bce": 0.06244
+   },
+   {
+    "epoch": 4,
+    "bce": 0.05767
+   },
+   {
+    "epoch": 5,
+    "bce": 0.05414
+   },
+   {
+    "epoch": 6,
+    "bce": 0.05233
+   },
+   {
+    "epoch": 7,
+    "bce": 0.04942
+   },
+   {
+    "epoch": 8,
+    "bce": 0.04813
+   },
+   {
+    "epoch": 9,
+    "bce": 0.04617
+   },
+   {
+    "epoch": 10,
+    "bce": 0.05048
+   },
+   {
+    "epoch": 11,
+    "bce": 0.04414
+   },
+   {
+    "epoch": 12,
+    "bce": 0.04046
+   },
+   {
+    "epoch": 13,
+    "bce": 0.04015
+   },
+   {
+    "epoch": 14,
+    "bce": 0.03879
+   },
+   {
+    "epoch": 15,
+    "bce": 0.03718
+   },
+   {
+    "epoch": 16,
+    "bce": 0.03685
+   },
+   {
+    "epoch": 17,
+    "bce": 0.03721
+   },
+   {
+    "epoch": 18,
+    "bce": 0.0364
+   },
+   {
+    "epoch": 19,
+    "bce": 0.03549
+   },
+   {
+    "epoch": 20,
+    "bce": 0.03482
+   },
+   {
+    "epoch": 21,
+    "bce": 0.03369
+   },
+   {
+    "epoch": 22,
+    "bce": 0.03385
+   },
+   {
+    "epoch": 23,
+    "bce": 0.0324
+   },
+   {
+    "epoch": 24,
+    "bce": 0.03247
+   },
+   {
+    "epoch": 25,
+    "bce": 0.03294
+   },
+   {
+    "epoch": 26,
+    "bce": 0.03104
+   },
+   {
+    "epoch": 27,
+    "bce": 0.03025
+   },
+   {
+    "epoch": 28,
+    "bce": 0.03121
+   },
+   {
+    "epoch": 29,
+    "bce": 0.02995
+   },
+   {
+    "epoch": 30,
+    "bce": 0.03079
+   },
+   {
+    "epoch": 31,
+    "bce": 0.03026
+   },
+   {
+    "epoch": 32,
+    "bce": 0.0291
+   },
+   {
+    "epoch": 33,
+    "bce": 0.02797
+   },
+   {
+    "epoch": 34,
+    "bce": 0.0281
+   },
+   {
+    "epoch": 35,
+    "bce": 0.02923
+   }
+  ]
+ },
+ "results": {
+  "legacy_m687_sumatra_333": {
+   "overall": {
+    "n": 333,
+    "hit_n": 23,
+    "hit_rate": 0.0691,
+    "chance_area_mean": 0.019662
+   },
+   "by_app": {
+    "sumatrapdf": {
+     "n": 333,
+     "hit_n": 23,
+     "hit_rate": 0.0691,
+     "chance_area_mean": 0.019662
+    }
+   },
+   "hit_label_counts": {
+    "名称": 6,
+    "修改日期": 5,
+    "打开": 4,
+    "类型": 4,
+    "帮助": 3,
+    "大小": 1
+   }
+  },
+  "newvocab_sumatra": {
+   "overall": {
+    "n": 375,
+    "hit_n": 21,
+    "hit_rate": 0.056,
+    "chance_area_mean": 0.0182
+   },
+   "by_app": {
+    "sumatrapdf": {
+     "n": 375,
+     "hit_n": 21,
+     "hit_rate": 0.056,
+     "chance_area_mean": 0.0182
+    }
+   },
+   "hit_label_counts": {
+    "打开": 4,
+    "修改日期": 4,
+    "本地磁盘": 4,
+    "帮助": 3,
+    "名称": 3,
+    "类型": 2,
+    "取消": 1
+   }
+  },
+  "holdout_firefox": {
+   "overall": {
+    "n": 36,
+    "hit_n": 2,
+    "hit_rate": 0.0556,
+    "chance_area_mean": 0.025334
+   },
+   "by_app": {
+    "firefox": {
+     "n": 36,
+     "hit_n": 2,
+     "hit_rate": 0.0556,
+     "chance_area_mean": 0.025334
+    }
+   },
+   "hit_label_counts": {
+    "Search": 2
+   }
+  },
+  "train_apps_crops_sanity": {
+   "overall": {
+    "n": 1200,
+    "hit_n": 863,
+    "hit_rate": 0.7192,
+    "chance_area_mean": 0.010657
+   },
+   "by_app": {
+    "libreoffice_calc": {
+     "n": 441,
+     "hit_n": 339,
+     "hit_rate": 0.7687,
+     "chance_area_mean": 0.01052
+    },
+    "libreoffice_draw": {
+     "n": 27,
+     "hit_n": 17,
+     "hit_rate": 0.6296,
+     "chance_area_mean": 0.008326
+    },
+    "libreoffice_impress": {
+     "n": 39,
+     "hit_n": 36,
+     "hit_rate": 0.9231,
+     "chance_area_mean": 0.010652
+    },
+    "libreoffice_writer": {
+     "n": 480,
+     "hit_n": 340,
+     "hit_rate": 0.7083,
+     "chance_area_mean": 0.011942
+    },
+    "notepadpp": {
+     "n": 126,
+     "hit_n": 90,
+     "hit_rate": 0.7143,
+     "chance_area_mean": 0.005971
+    },
+    "vlc": {
+     "n": 84,
+     "hit_n": 41,
+     "hit_rate": 0.4881,
+     "chance_area_mean": 0.011868
+    },
+    "vscode": {
+     "n": 3,
+     "hit_n": 0,
+     "hit_rate": 0.0,
+     "chance_area_mean": 0.009257
+    }
+   },
+   "hit_label_counts": {
+    "导航": 21,
+    "图库": 21,
+    "窗口": 18,
+    "插入": 17,
+    "＋": 16,
+    "减小": 15,
+    "从右向左": 15,
+    "符号": 15,
+    "新建文档": 15,
+    "图表": 15,
+    "属性": 15,
+    "工具": 15,
+    "帮助": 14,
+    "Edit": 12,
+    "字体名称": 12,
+    "格式": 12,
+    "字段": 12,
+    "绘图功能": 12,
+    "字符颜色": 12,
+    "图像": 12,
+    "行": 12,
+    "视图(I) Alt+I": 12,
+    "样式检视器": 11,
+    "段落样式": 11,
+    "样式": 11
+   }
+  }
+ },
+ "hits": {
+  "legacy": [
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "帮助",
+    "box": [
+     331.0,
+     25.0,
+     28.0,
+     27.0
+    ],
+    "pred_xy": [
+     350.0,
+     42.0
+    ],
+    "hit": true,
+    "area_frac": 0.005127
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "帮助",
+    "box": [
+     318.0,
+     87.0,
+     28.0,
+     27.0
+    ],
+    "pred_xy": [
+     334.0,
+     102.0
+    ],
+    "hit": true,
+    "area_frac": 0.005127
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "帮助",
+    "box": [
+     467.0,
+     50.0,
+     28.0,
+     27.0
+    ],
+    "pred_xy": [
+     486.0,
+     66.0
+    ],
+    "hit": true,
+    "area_frac": 0.005127
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "打开",
+    "box": [
+     16.0,
+     251.0,
+     15.0,
+     24.0
+    ],
+    "pred_xy": [
+     26.0,
+     270.0
+    ],
+    "hit": true,
+    "area_frac": 0.002441
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "打开",
+    "box": [
+     471.0,
+     259.0,
+     15.0,
+     24.0
+    ],
+    "pred_xy": [
+     482.0,
+     278.0
+    ],
+    "hit": true,
+    "area_frac": 0.002441
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "打开",
+    "box": [
+     116.0,
+     58.0,
+     15.0,
+     24.0
+    ],
+    "pred_xy": [
+     126.0,
+     74.0
+    ],
+    "hit": true,
+    "area_frac": 0.002441
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "打开",
+    "box": [
+     210.0,
+     6.0,
+     88.0,
+     26.0
+    ],
+    "pred_xy": [
+     210.0,
+     22.0
+    ],
+    "hit": true,
+    "area_frac": 0.015516
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "类型",
+    "box": [
+     269.0,
+     93.0,
+     120.0,
+     22.0
+    ],
+    "pred_xy": [
+     322.0,
+     106.0
+    ],
+    "hit": true,
+    "area_frac": 0.017904
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "类型",
+    "box": [
+     213.0,
+     141.0,
+     120.0,
+     22.0
+    ],
+    "pred_xy": [
+     266.0,
+     154.0
+    ],
+    "hit": true,
+    "area_frac": 0.017904
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "名称",
+    "box": [
+     103.0,
+     44.0,
+     236.0,
+     22.0
+    ],
+    "pred_xy": [
+     206.0,
+     58.0
+    ],
+    "hit": true,
+    "area_frac": 0.035211
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "类型",
+    "box": [
+     108.0,
+     82.0,
+     120.0,
+     22.0
+    ],
+    "pred_xy": [
+     162.0,
+     94.0
+    ],
+    "hit": true,
+    "area_frac": 0.017904
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "修改日期",
+    "box": [
+     248.0,
+     37.0,
+     144.0,
+     22.0
+    ],
+    "pred_xy": [
+     326.0,
+     50.0
+    ],
+    "hit": true,
+    "area_frac": 0.021484
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "类型",
+    "box": [
+     65.0,
+     21.0,
+     120.0,
+     22.0
+    ],
+    "pred_xy": [
+     118.0,
+     34.0
+    ],
+    "hit": true,
+    "area_frac": 0.017904
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "名称",
+    "box": [
+     114.0,
+     97.0,
+     236.0,
+     22.0
+    ],
+    "pred_xy": [
+     130.0,
+     110.0
+    ],
+    "hit": true,
+    "area_frac": 0.035211
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "名称",
+    "box": [
+     90.0,
+     172.0,
+     236.0,
+     22.0
+    ],
+    "pred_xy": [
+     118.0,
+     186.0
+    ],
+    "hit": true,
+    "area_frac": 0.035211
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "修改日期",
+    "box": [
+     54.0,
+     32.0,
+     144.0,
+     22.0
+    ],
+    "pred_xy": [
+     126.0,
+     46.0
+    ],
+    "hit": true,
+    "area_frac": 0.021484
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "名称",
+    "box": [
+     31.0,
+     121.0,
+     236.0,
+     22.0
+    ],
+    "pred_xy": [
+     78.0,
+     134.0
+    ],
+    "hit": true,
+    "area_frac": 0.035211
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "修改日期",
+    "box": [
+     201.0,
+     12.0,
+     144.0,
+     22.0
+    ],
+    "pred_xy": [
+     282.0,
+     26.0
+    ],
+    "hit": true,
+    "area_frac": 0.021484
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "名称",
+    "box": [
+     156.0,
+     93.0,
+     236.0,
+     22.0
+    ],
+    "pred_xy": [
+     194.0,
+     106.0
+    ],
+    "hit": true,
+    "area_frac": 0.035211
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "修改日期",
+    "box": [
+     112.0,
+     16.0,
+     144.0,
+     22.0
+    ],
+    "pred_xy": [
+     186.0,
+     30.0
+    ],
+    "hit": true,
+    "area_frac": 0.021484
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "名称",
+    "box": [
+     13.0,
+     33.0,
+     236.0,
+     22.0
+    ],
+    "pred_xy": [
+     58.0,
+     46.0
+    ],
+    "hit": true,
+    "area_frac": 0.035211
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "修改日期",
+    "box": [
+     164.0,
+     148.0,
+     144.0,
+     22.0
+    ],
+    "pred_xy": [
+     238.0,
+     162.0
+    ],
+    "hit": true,
+    "area_frac": 0.021484
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "大小",
+    "box": [
+     49.0,
+     24.0,
+     80.0,
+     27.0
+    ],
+    "pred_xy": [
+     90.0,
+     38.0
+    ],
+    "hit": true,
+    "area_frac": 0.014648
+   }
+  ],
+  "firefox": [
+   {
+    "app": "firefox",
+    "state": "preferences_page",
+    "set": "m696",
+    "label": "Search",
+    "box": [
+     20.0,
+     179.0,
+     234.0,
+     41.0
+    ],
+    "pred_xy": [
+     86.0,
+     202.0
+    ],
+    "hit": true,
+    "area_frac": 0.065063
+   },
+   {
+    "app": "firefox",
+    "state": "addons_page",
+    "set": "m696",
+    "label": "Search",
+    "box": [
+     15.0,
+     207.0,
+     234.0,
+     41.0
+    ],
+    "pred_xy": [
+     78.0,
+     230.0
+    ],
+    "hit": true,
+    "area_frac": 0.065063
+   }
+  ],
+  "train": [
+   {
+    "app": "notepadpp",
+    "state": "main",
+    "set": "m679",
+    "label": "Search",
+    "box": [
+     46.0,
+     20.0,
+     53.0,
+     19.0
+    ],
+    "pred_xy": [
+     70.0,
+     26.0
+    ],
+    "hit": true,
+    "area_frac": 0.006829
+   },
+   {
+    "app": "notepadpp",
+    "state": "main",
+    "set": "m679",
+    "label": "Search",
+    "box": [
+     40.0,
+     3.0,
+     53.0,
+     19.0
+    ],
+    "pred_xy": [
+     70.0,
+     10.0
+    ],
+    "hit": true,
+    "area_frac": 0.006829
+   },
+   {
+    "app": "notepadpp",
+    "state": "main",
+    "set": "m679",
+    "label": "Search",
+    "box": [
+     18.0,
+     18.0,
+     53.0,
+     19.0
+    ],
+    "pred_xy": [
+     46.0,
+     26.0
+    ],
+    "hit": true,
+    "area_frac": 0.006829
+   },
+   {
+    "app": "notepadpp",
+    "state": "main",
+    "set": "m679",
+    "label": "▼",
+    "box": [
+     483.0,
+     5.0,
+     26.0,
+     19.0
+    ],
+    "pred_xy": [
+     498.0,
+     14.0
+    ],
+    "hit": true,
+    "area_frac": 0.00335
+   },
+   {
+    "app": "notepadpp",
+    "state": "main",
+    "set": "m679",
+    "label": "▼",
+    "box": [
+     480.0,
+     2.0,
+     26.0,
+     19.0
+    ],
+    "pred_xy": [
+     494.0,
+     14.0
+    ],
+    "hit": true,
+    "area_frac": 0.00335
+   },
+   {
+    "app": "notepadpp",
+    "state": "main",
+    "set": "m679",
+    "label": "▼",
+    "box": [
+     464.0,
+     9.0,
+     26.0,
+     19.0
+    ],
+    "pred_xy": [
+     478.0,
+     18.0
+    ],
+    "hit": true,
+    "area_frac": 0.00335
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_File",
+    "set": "m679",
+    "label": "Edit",
+    "box": [
+     12.0,
+     6.0,
+     36.0,
+     19.0
+    ],
+    "pred_xy": [
+     30.0,
+     14.0
+    ],
+    "hit": true,
+    "area_frac": 0.004639
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_File",
+    "set": "m679",
+    "label": "Edit",
+    "box": [
+     17.0,
+     14.0,
+     36.0,
+     19.0
+    ],
+    "pred_xy": [
+     42.0,
+     22.0
+    ],
+    "hit": true,
+    "area_frac": 0.004639
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_File",
+    "set": "m679",
+    "label": "Edit",
+    "box": [
+     8.0,
+     17.0,
+     36.0,
+     19.0
+    ],
+    "pred_xy": [
+     30.0,
+     26.0
+    ],
+    "hit": true,
+    "area_frac": 0.004639
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_File",
+    "set": "m679",
+    "label": "View",
+    "box": [
+     87.0,
+     18.0,
+     41.0,
+     19.0
+    ],
+    "pred_xy": [
+     110.0,
+     30.0
+    ],
+    "hit": true,
+    "area_frac": 0.005283
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Edit",
+    "set": "m679",
+    "label": "Settings",
+    "box": [
+     255.0,
+     8.0,
+     60.0,
+     19.0
+    ],
+    "pred_xy": [
+     286.0,
+     18.0
+    ],
+    "hit": true,
+    "area_frac": 0.007731
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Edit",
+    "set": "m679",
+    "label": "Tools",
+    "box": [
+     21.0,
+     13.0,
+     46.0,
+     19.0
+    ],
+    "pred_xy": [
+     46.0,
+     22.0
+    ],
+    "hit": true,
+    "area_frac": 0.005927
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Edit",
+    "set": "m679",
+    "label": "Tools",
+    "box": [
+     109.0,
+     9.0,
+     46.0,
+     19.0
+    ],
+    "pred_xy": [
+     134.0,
+     18.0
+    ],
+    "hit": true,
+    "area_frac": 0.005927
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Edit",
+    "set": "m679",
+    "label": "Window",
+    "box": [
+     63.0,
+     20.0,
+     61.0,
+     19.0
+    ],
+    "pred_xy": [
+     94.0,
+     26.0
+    ],
+    "hit": true,
+    "area_frac": 0.00786
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Edit",
+    "set": "m679",
+    "label": "Window",
+    "box": [
+     2.0,
+     14.0,
+     61.0,
+     19.0
+    ],
+    "pred_xy": [
+     34.0,
+     22.0
+    ],
+    "hit": true,
+    "area_frac": 0.00786
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Edit",
+    "set": "m679",
+    "label": "✕",
+    "box": [
+     488.0,
+     14.0,
+     24.0,
+     19.0
+    ],
+    "pred_xy": [
+     502.0,
+     26.0
+    ],
+    "hit": true,
+    "area_frac": 0.003092
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Edit",
+    "set": "m679",
+    "label": "✕",
+    "box": [
+     488.0,
+     21.0,
+     24.0,
+     19.0
+    ],
+    "pred_xy": [
+     502.0,
+     34.0
+    ],
+    "hit": true,
+    "area_frac": 0.003092
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Edit",
+    "set": "m679",
+    "label": "✕",
+    "box": [
+     488.0,
+     18.0,
+     24.0,
+     19.0
+    ],
+    "pred_xy": [
+     502.0,
+     30.0
+    ],
+    "hit": true,
+    "area_frac": 0.003092
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Search",
+    "set": "m679",
+    "label": "Language",
+    "box": [
+     94.0,
+     14.0,
+     71.0,
+     19.0
+    ],
+    "pred_xy": [
+     130.0,
+     26.0
+    ],
+    "hit": true,
+    "area_frac": 0.009148
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Search",
+    "set": "m679",
+    "label": "Tools",
+    "box": [
+     135.0,
+     6.0,
+     46.0,
+     19.0
+    ],
+    "pred_xy": [
+     162.0,
+     18.0
+    ],
+    "hit": true,
+    "area_frac": 0.005927
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Search",
+    "set": "m679",
+    "label": "Tools",
+    "box": [
+     179.0,
+     14.0,
+     46.0,
+     19.0
+    ],
+    "pred_xy": [
+     206.0,
+     26.0
+    ],
+    "hit": true,
+    "area_frac": 0.005927
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Search",
+    "set": "m679",
+    "label": "Macro",
+    "box": [
+     31.0,
+     15.0,
+     52.0,
+     19.0
+    ],
+    "pred_xy": [
+     58.0,
+     22.0
+    ],
+    "hit": true,
+    "area_frac": 0.0067
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Search",
+    "set": "m679",
+    "label": "Macro",
+    "box": [
+     110.0,
+     2.0,
+     52.0,
+     19.0
+    ],
+    "pred_xy": [
+     138.0,
+     14.0
+    ],
+    "hit": true,
+    "area_frac": 0.0067
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Search",
+    "set": "m679",
+    "label": "Macro",
+    "box": [
+     23.0,
+     19.0,
+     52.0,
+     19.0
+    ],
+    "pred_xy": [
+     50.0,
+     26.0
+    ],
+    "hit": true,
+    "area_frac": 0.0067
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Search",
+    "set": "m679",
+    "label": "＋",
+    "box": [
+     483.0,
+     14.0,
+     26.0,
+     19.0
+    ],
+    "pred_xy": [
+     498.0,
+     26.0
+    ],
+    "hit": true,
+    "area_frac": 0.00335
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Search",
+    "set": "m679",
+    "label": "＋",
+    "box": [
+     461.0,
+     2.0,
+     26.0,
+     19.0
+    ],
+    "pred_xy": [
+     478.0,
+     14.0
+    ],
+    "hit": true,
+    "area_frac": 0.00335
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Search",
+    "set": "m679",
+    "label": "＋",
+    "box": [
+     464.0,
+     2.0,
+     26.0,
+     19.0
+    ],
+    "pred_xy": [
+     482.0,
+     14.0
+    ],
+    "hit": true,
+    "area_frac": 0.00335
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_View",
+    "set": "m679",
+    "label": "Edit",
+    "box": [
+     32.0,
+     5.0,
+     36.0,
+     19.0
+    ],
+    "pred_xy": [
+     54.0,
+     14.0
+    ],
+    "hit": true,
+    "area_frac": 0.004639
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_View",
+    "set": "m679",
+    "label": "Edit",
+    "box": [
+     26.0,
+     23.0,
+     36.0,
+     19.0
+    ],
+    "pred_xy": [
+     50.0,
+     30.0
+    ],
+    "hit": true,
+    "area_frac": 0.004639
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_View",
+    "set": "m679",
+    "label": "Plugins",
+    "box": [
+     62.0,
+     2.0,
+     55.0,
+     19.0
+    ],
+    "pred_xy": [
+     94.0,
+     18.0
+    ],
+    "hit": true,
+    "area_frac": 0.007087
+   }
+  ]
+ },
+ "verdict": "697-ok"
+}

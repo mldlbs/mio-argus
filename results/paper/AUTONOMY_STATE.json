@@ -1,19 +1,19 @@
 {
- "version": 943,
- "updated": "2026-12-29T04:11:41",
- "last_run": "2026-12-29T04:11:41",
+ "version": 944,
+ "updated": "2026-12-29T04:44:57",
+ "last_run": "2026-12-29T04:44:57",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M697-crop-v9-multilingual-newapps",
-  "what": "M697 crop grounding v9 on merged 97 real screenshots (M679+M683+M685+M686+M696), 1 training run <=90min, 0 collect: (1) holdout apps = {sumatrapdf, firefox, explorer, obsidian, freecad}; train apps = libreoffice_writer, libreoffice_calc, vlc, notepadpp, libreoffice_impress, libreoffice_draw, vscode. (2) vocab_new = M687 old vocab80 (from checkpoint) union additional labels from train apps (count>=2, 1<=len<=14, norm_label, non-shortcut, case-sensitive EN+CN) top up to total 160 (ensure old80 indices/labels kept; V=len(vocab_new)<=160). (3) model GuiGroundV5(V) (~197k+head extra), same M687 protocol: 35 epochs, batch32, Adam lr1e-3, seed0, max 1400 train annotations/epoch, M687.sample_crop_aug + aug_batch mild aug. (4) eval: (a) legacy M687 holdout SumatraPDF exact 111 annotations/333 crops with RandomState(29) protocol to compare M687 42/333=12.61% directly; (b) new-vocab holdout SumatraPDF all matched anns x3 crops; (c) holdout Firefox all matched anns x3 crops (English cross-app holdout); (d) train sanity 400 sampled anns x3 crops. Save JSON/MD + checkpoint policy_gui_ground_m697_crop_v9.pt, update GOAL/report/M486/state, check_status_numbers, commit/push.",
-  "moves": "General GUI benchmark: real data/app/state coverage + multilingual vocab + second leave-one-app-out (Firefox) to break M687 crop grounding plateau (12.61% holdout; train 4 apps/1 holdout app)",
-  "expected_delta": "m697 JSON/MD: legacy holdout SumatraPDF crop hit vs M687 12.61% (target >=16% i.e. +25% rel); new-vocab SumatraPDF and Firefox holdout crop hits vs area chance; train sanity; checkpoint; docs/state update; 1 train <=90min; 0 collect",
-  "stop_rule": "1 train seed0 <=90min; holdout only eval no tuning; 0 collect; GIMP/QGIS untouched; if no gain vs M687 record negative boundary and next plan more real data / task-level closed loop; no 10^10 claim",
-  "why": "M696 collected 20 new screens/1050 anns including new UIA-readable apps VS Code (207) and Firefox (129) plus Impress/Draw (410); old vocab80 matched 140 Chinese anns and 0 English -> multilingual vocab + expanded train data is the direct bottleneck move",
-  "cost": "~5-8min train+eval, 0 collect; today 2026-12-29 train 4/600min 33.14min, collect_sessions 1"
+  "id": "M698-crop-v10-oldvocab97-ablation",
+  "what": "M698 crop grounding v10 controlled ablation (1 train <=90min, 0 collect): merged 97 screens (M679+M683+M685+M686+M696) but keep M687 old Chinese vocab80 UNCHANGED (V=80, GuiGroundV5 197,360 params); holdout {sumatrapdf,firefox,explorer,obsidian,freecad}; train apps Writer/Calc/VLC/NPP/Impress/Draw matched under old80 (~2009 train anns; VS Code/Firefox English 0-match naturally absent); exact M687 training protocol 35ep batch32 lr1e-3 seed0 max1400 ann/ep mild aug; eval (a) legacy M687 holdout SumatraPDF exact 111 anns/333 crops RandomState(29) to compare 42/333=0.1261 directly, (b) old80-matched holdout SumatraPDF all anns x3 crops, (c) train sanity 400 anns x3 crops; save JSON/MD + ckpt policy_gui_ground_m698_crop_v10.pt, update docs/state, check_status_numbers, commit/push.",
+  "moves": "General GUI benchmark: isolate real data expansion effect (77->97 screens) from multilingual vocab dilution (V=80 unchanged) toward breaking M687 12.61% crop plateau",
+  "expected_delta": "m698 JSON/MD legacy holdout SumatraPDF crop hit vs M687 12.61% (target recover >=12.6%, >=16% would be new best); holdout matched crops; train sanity; checkpoint; docs/state; 1 train <=90min; 0 collect",
+  "stop_rule": "1 train seed0 <=90min; holdout eval only no tuning; 0 collect; GIMP/QGIS untouched; if still below M687 record negative boundary and plan annotation cleanup / task-level closed loop; no 10^10 claim",
+  "why": "M697 confounded data increase with vocab doubling to 160 including noise symbols/English and legacy holdout dropped 12.61->6.91%; M698 keeps old vocab80 fixed to isolate whether new Chinese-matched data (Impress 62/Draw 57/VLC 9/NPP 5) helps",
+  "cost": "~5-8min train+eval, 0 collect; today 2026-12-29 train 5/600min 37.46min, collect_sessions 1"
  },
  "attempts": [
   {
@@ -4700,6 +4700,11 @@
    "date": "2026-12-29",
    "action": "M696 real app collection round 4 (VS Code/Firefox/Obsidian/Impress/Draw/NPP/VLC/Sumatra states, 0 train)",
    "result": "696-capture-ok: 20 screens/1050 anns/8 apps 114.5s; old vocab80 matched 140 (vscode/firefox English 0); cleanup verified; cumulative 97 screens/5262 anns"
+  },
+  {
+   "date": "2026-12-29",
+   "action": "M697 crop v9 multilingual vocab V=160 + 97 screens + Firefox holdout train/eval (1 train)",
+   "result": "697-ok negative: legacy holdout 23/333=0.0691 (M687 0.1261); newvocab Sumatra 21/375=0.056; Firefox 2/36=0.0556; train 863/1200=0.7192; 4.32min 1 train 0 collect"
   }
  ],
  "blockers": [
@@ -4737,8 +4742,8 @@
  ],
  "budget": {
   "date": "2026-12-29",
-  "train_runs_today": 4,
-  "train_minutes_today": 33.14,
+  "train_runs_today": 5,
+  "train_minutes_today": 37.46,
   "train_minutes_cap": 600,
   "nonworkday_train_runs_cap": 3,
   "cap_basis": "2026-12-29 is weekday: <=600 training minutes/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
@@ -5686,7 +5691,8 @@
   "m695_prep2_still_anti_jitter_window": "M695 PREP2 ONLY (anti-jitter: run start 2026-12-29 02:38:51 vs last_run 02:20:28 = 18m23s <20min -> still no training/collection this run). De-risked M695 script read-only: inspected cached Florence-2 DaViT remote code (forward_features_unpool grad-safe, no in-place blockers; config drop_path_rate 0.1 active in train mode, known); refined training wall guard from post-epoch 65min to inside-batch-loop 60min hard stop (guarantees total <90min even if an epoch is slow), py_compile OK; prereg updated. M695 remains queued to launch next run (>=20min after this last_run). Budget today unchanged train 3/600min 18.43min; 0 collect.",
   "m695_davit_e2e_ft_695_ok_negative": "M695 DAVIT 90.4M + 289K HEAD END-TO-END FINE-TUNE 695-OK (NEGATIVE overfit): total 90,657,104<1e8; 10ep batch8 bf16 Adam backbone lr1e-5/head lr1e-3, <=1400 ann/ep, 1750 steps, 60min in-loop guard not hit; train 882.3s (14.71min), eval 32.9s, total 919.6s, 0 collect, BCE 0.17722->0.02038. Holdout SumatraPDF 36/333=0.1081 (chance 0.019662, 5.50x; below M687 0.1261 and M694 frozen 0.1171; labels 名称10/修改日期9/大小5/类型5/图库3/帮助2/打开2); train sanity 979/1200=0.8158 (Calc 0.779, Writer 0.860, VLC 0.694; above M687 0.756 and M694 0.649) -> full fine-tune overfits training apps. Pretrained/regularization/capacity/web-synth all negative -> bottleneck real annotated data + app/state diversity (77 screens; train 4 apps, holdout only SumatraPDF). M687 remains best. Budget today train 4/600min 33.14min. Next M696 real app data expansion collection (VS Code/Firefox/Obsidian + LO Impress/Draw + more NPP/VLC/Sumatra states; 0 train, prereg + restore/cleanup). GOAL v3.112 report v3.139.",
   "m696_prep_prereg_script_desktop_ok_no_collect": "M696 PREP ONLY (anti-jitter: run start 2026-12-29 03:38:50 vs last_run 03:25:28 = 13m22s <20min -> no collection/training this run). Desktop probe OK size=(2560,1440). Wrote results/paper/M696_PREREG.md + experiments/computer_use/m696_real_collection_round4.py (py_compile expected OK): collection round 4 (0 train) targeting VS Code main/command_palette/settings_ui/save_as_dialog, Firefox preferences_page/app_menu/addons_page, Obsidian main (--force-renderer-accessibility), LO Impress+Draw main/properties/menu_insert, NPP main/replace_dialog/preferences_dialog, VLC main/preferences_dialog, SumatraPDF main/find_bar/goto; own processes only, temp profiles removed, matched projection onto M687 checkpoint vocab80; output results/computer_use/m696_real_dataset.json. M696 queued to launch next run (>=20min after this last_run). Budget today unchanged train 4/600min 33.14min, collect_sessions 0 (cap null).",
-  "m696_collection_round4_696_capture_ok": "M696 REAL APP COLLECTION ROUND4 696-CAPTURE-OK (0 train, 1 collect session 114.5s): 20 new screenshots/1050 UIA annotations/8 apps (cumulative 97 screens/5262 anns): vscode 3/207 (main 3, command_palette 90, settings_ui 114; save_as dialog not found), firefox 2/129 (preferences 58, addons 71; English UIA worked), obsidian 1/4 (still ~0 -> abandon), LO Impress 2/233, LO Draw 3/177, NPP 4/134 (replace 52, prefs 35), VLC 2/100 (prefs 87), SumatraPDF 3/66 (find_bar/goto/main). Matched old M687 vocab80: total 140 (impress 62/draw 57/vlc 9/sumatra 6/npp 5/obsidian 1; vscode+firefox 0 because English UI labels not in Chinese-only vocab80). Cleanup verified (no leftover processes, no temp dirs, 20 valid 2560x1440 png). Budget today train 4/600min 33.14min, collect_sessions 1 (cap null). Next M697 crop v9 multilingual vocab (old80 union new train EN+CN labels <=160) + holdout {sumatrapdf, firefox} + train incl VS Code/Impress/Draw, 35ep seed0, 1 train. GOAL v3.113 report v3.140."
+  "m696_collection_round4_696_capture_ok": "M696 REAL APP COLLECTION ROUND4 696-CAPTURE-OK (0 train, 1 collect session 114.5s): 20 new screenshots/1050 UIA annotations/8 apps (cumulative 97 screens/5262 anns): vscode 3/207 (main 3, command_palette 90, settings_ui 114; save_as dialog not found), firefox 2/129 (preferences 58, addons 71; English UIA worked), obsidian 1/4 (still ~0 -> abandon), LO Impress 2/233, LO Draw 3/177, NPP 4/134 (replace 52, prefs 35), VLC 2/100 (prefs 87), SumatraPDF 3/66 (find_bar/goto/main). Matched old M687 vocab80: total 140 (impress 62/draw 57/vlc 9/sumatra 6/npp 5/obsidian 1; vscode+firefox 0 because English UI labels not in Chinese-only vocab80). Cleanup verified (no leftover processes, no temp dirs, 20 valid 2560x1440 png). Budget today train 4/600min 33.14min, collect_sessions 1 (cap null). Next M697 crop v9 multilingual vocab (old80 union new train EN+CN labels <=160) + holdout {sumatrapdf, firefox} + train incl VS Code/Impress/Draw, 35ep seed0, 1 train. GOAL v3.113 report v3.140.",
+  "m697_crop_v9_697_ok_negative": "M697 CROP V9 MULTILINGUAL 697-OK (NEGATIVE): 97 screens merged, vocab V=160 (old Chinese 80 union 80 new train labels incl English File/Edit/Search/View/Settings/Tools and noise symbols ?/＋/▼/✕/new 1), GuiGroundV5(V=160) 207,680 params, 35ep batch32 lr1e-3 seed0 max1400 ann/ep, 259.0s (4.32min), eval 4.1s, total 267.9s, 0 collect, BCE 0.02923. Matched 3075 (train 2937: Writer 1175/Calc 1096/NPP 268/VLC 236/Impress 79/Draw 71/VS Code 12; holdout 138: Sumatra 125/Firefox 12/Obsidian 1). Legacy M687 SumatraPDF 333 crops 23/333=0.0691 (M687 42/333=0.1261, -45%; chance 0.019662); new-vocab SumatraPDF 21/375=0.056; Firefox holdout 2/36=0.0556 (chance 0.025334; Search 2); train sanity 863/1200=0.7192 (M687 0.7558; Calc 0.769, Draw 0.630, Impress 0.923, Writer 0.708, NPP 0.714, VLC 0.488, vscode 0/3). Confounded data+vocab; suspicion vocab doubling/noise labels dilution. Budget today train 5/600min 37.46min, collect_sessions 1. Next M698 controlled ablation: old vocab80 unchanged + 97 screens Chinese matched data (~2009 train anns, V=80, 35ep seed0). GOAL v3.114 report v3.141."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -12032,6 +12038,112 @@
     "key_finding": "VS Code and Firefox UIA now annotated (207+129 controls) but English UI labels (File/Edit/View/Search/Run/Tools/Settings/...) have 0 match with existing Chinese-only vocab80; Impress/Draw add 119 old-vocab matched Chinese annotations. Obsidian still ~0 controls (4) even with --force-renderer-accessibility -> route abandoned.",
     "conclusion": "Collection round 4 expanded real data 77->97 screens, 4212->5262 anns; new apps VS Code (train candidate) and Firefox (new second holdout) both UIA-readable. Next M697 crop v9 with multilingual vocab (old 80 union new train-app EN+CN labels up to 160) and holdout={sumatrapdf, firefox}, train incl VS Code/Impress/Draw; eval legacy M687 333-summarpdf crops + new-vocab SumatraPDF/Firefox + train sanity.",
     "evidence": "m696_real_dataset.json, M696_RESULTS.md"
+   },
+   "m697_crop_v9_multilingual": {
+    "date": "2026-12-29",
+    "status": "trained_ok_negative_multilingual_vocab_data_dilution",
+    "params": 207680,
+    "vocab_size": 160,
+    "old_vocab_size": 80,
+    "n_vocab_added": 80,
+    "n_screens": 97,
+    "n_matched": 3075,
+    "n_train_ann": 2937,
+    "n_holdout_ann": 138,
+    "train_by_app": {
+     "notepadpp": 268,
+     "vlc": 236,
+     "libreoffice_writer": 1175,
+     "libreoffice_calc": 1096,
+     "vscode": 12,
+     "libreoffice_impress": 79,
+     "libreoffice_draw": 71
+    },
+    "holdout_by_app": {
+     "sumatrapdf": 125,
+     "firefox": 12,
+     "obsidian": 1
+    },
+    "epochs": 35,
+    "batch": 32,
+    "lr": 0.001,
+    "train_seconds": 259.0,
+    "train_minutes": 4.32,
+    "eval_seconds": 4.1,
+    "elapsed_seconds": 267.9,
+    "loss_last": 0.02923,
+    "legacy_m687_sumatra_333": {
+     "n": 333,
+     "hit": 23,
+     "hit_rate": 0.0691,
+     "chance": 0.019662,
+     "hit_labels": {
+      "名称": 6,
+      "修改日期": 5,
+      "打开": 4,
+      "类型": 4,
+      "帮助": 3,
+      "大小": 1
+     },
+     "vs_m687": {
+      "hit_rate": 0.1261
+     }
+    },
+    "newvocab_sumatra": {
+     "n": 375,
+     "hit": 21,
+     "hit_rate": 0.056,
+     "chance": 0.0182
+    },
+    "holdout_firefox": {
+     "n": 36,
+     "hit": 2,
+     "hit_rate": 0.0556,
+     "chance": 0.025334,
+     "hit_labels": {
+      "Search": 2
+     }
+    },
+    "train_sanity": {
+     "n": 1200,
+     "hit": 863,
+     "hit_rate": 0.7192,
+     "by_app": {
+      "libreoffice_calc": {
+       "n": 441,
+       "hit": 339
+      },
+      "libreoffice_draw": {
+       "n": 27,
+       "hit": 17
+      },
+      "libreoffice_impress": {
+       "n": 39,
+       "hit": 36
+      },
+      "libreoffice_writer": {
+       "n": 480,
+       "hit": 340
+      },
+      "notepadpp": {
+       "n": 126,
+       "hit": 90
+      },
+      "vlc": {
+       "n": 84,
+       "hit": 41
+      },
+      "vscode": {
+       "n": 3,
+       "hit": 0
+      }
+     },
+     "vs_m687": {
+      "hit_rate": 0.7558
+     }
+    },
+    "conclusion": "M697 crop v9 (97 screens from M679-M686+M696, multilingual vocab V=160 old80+80 added incl English File/Edit/Search/View/Settings/Tools and noise symbols ?/＋/▼/✕/new 1, GuiGroundV5(V=160) 207,680 params, 35ep batch32 lr1e-3 seed0, 259.0s=4.32min, 0 collect, BCE 0.02923) HURT vs M687: legacy holdout SumatraPDF 23/333=0.0691 (M687 42/333=0.1261, -45%), new-vocab SumatraPDF 21/375=0.056, Firefox holdout 2/36=0.0556 (chance 0.025334, labels Search 2), train sanity 863/1200=0.7192 (M687 0.7558; Calc 0.769, Draw 0.630, Impress 0.923, Writer 0.708, NPP 0.714, VLC 0.488, vscode 0/3). Confounded data+vocab change; hypothesis vocab doubling/noise labels diluted output competition. Next M698 controlled ablation: old vocab80 unchanged + 97 screens new Chinese matched data (~2009 train anns, V=80 GuiGroundV5 197,360 params, 35ep seed0).",
+    "evidence": "m697_crop_v9.json, M697_RESULTS.md"
    }
   }
  },
