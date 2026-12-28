@@ -1,19 +1,19 @@
 {
- "version": 929,
- "updated": "2026-12-28T21:43:51",
- "last_run": "2026-12-28T21:43:51",
+ "version": 930,
+ "updated": "2026-12-28T22:14:52",
+ "last_run": "2026-12-28T22:14:52",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M687-crop-v5-wider-cnn-augmentation",
-  "what": "M687 crop grounding v5: change lever to model capacity + data augmentation (1 train <=90min, 0 collect): use merged 77 screens/1876 train annotations (same vocab80 shortcut-filtered; no holdout labels); wider CNN (e.g., 3->32 s2->48 s2->80 s->96 s -> per-word 80-channel heatmap head, ~0.2M params <10^8); on-the-fly augmentation: random crop origin, brightness 0.8-1.2, contrast 0.8-1.2, gaussian noise sigma 0.02, light blur p=0.2; fixed 35 epochs batch32 Adam lr1e-3 seed0; eval holdout SumatraPDF crops (all matched annotations x3) + train sanity (400x3) with chance and hit-label distributions; compare M686 (holdout 6.61%, train 59.25%); write JSON/MD, docs/state, check_status_numbers, commit/push.",
-  "moves": "Screenshot-only general GUI: test whether wider CNN capacity + photometric augmentation breaks crop holdout plateau",
-  "expected_delta": "m687 JSON/MD with holdout/train crop hit rates vs M686; checkpoint; docs/state update; 1 train <=90min; 0 collect",
-  "stop_rule": "1 train seed0 <=90min; no holdout tuning; 0 collect; GIMP/QGIS untouched; if still plateau record negative boundary (data/app diversity limit) and consider real-domain synthetic/pre-trained backbone",
-  "why": "M686 holdout plateau 6.6-6.9% despite more data; parameters only 55k of 10^8 budget; test capacity + augmentation before concluding domain-data limit",
-  "cost": "~2-3min train+eval, 0 collect; today 2026-12-28 train 9/600min 35.22min"
+  "id": "M688-crop-v6-larger-capacity-stronger-aug",
+  "what": "M688 crop v6 (1 train <=90min, 0 collect): continue capacity+augmentation lever that broke plateau: wider/deeper CNN ~0.5-1M params (still <<10^8; e.g., 3->48 s2->96 s2->128 s1->160 s1 + extra 3x3 conv -> per-word 80-ch head, or two conv blocks at stride4), stronger augmentation (scale jitter 0.85-1.15, rotation +-3deg, brightness/contrast 0.7-1.3, noise sigma 0.03, blur p=0.3, random JPEG-like quantization), 40 epochs, max 1400 crops/ep batch32 lr1e-3 seed0; same merged 77 screens/1876 train annotations vocab80; eval holdout SumatraPDF crops (333) + train sanity (1200) vs M687 (0.1261/0.7558); write JSON/MD, docs/state, check_status_numbers, commit/push.",
+  "moves": "Screenshot-only general GUI: scale crop model toward 10^8 budget + stronger augmentation; test if holdout keeps improving",
+  "expected_delta": "m688 JSON/MD holdout/train hit rates vs M687; checkpoint; docs/state update; 1 train <=90min; 0 collect",
+  "stop_rule": "1 train seed0 <=90min; no holdout tuning; 0 collect; GIMP/QGIS untouched; if improvement fades, record and plan real multi-app data / full-screen localization; no 10^10 claim",
+  "why": "M687 capacity+aug gave largest real gain so far (holdout 6.6%->12.6%, train 59%->76%) while using only 0.2% of 10^8 parameter budget; next test larger capacity/stronger aug",
+  "cost": "~6-10min train+eval, 0 collect; today 2026-12-28 train 10/600min 39.47min"
  },
  "attempts": [
   {
@@ -4635,6 +4635,11 @@
    "date": "2026-12-28",
    "action": "M686 capture 12 new states (LO menus/dialogs, NPP Replace, Sumatra zoom/page) + merged crop v4 GuiGroundV2(vocab=80) 30ep train + eval",
    "result": "686-ok plateau: holdout SumatraPDF 22/333=0.0661 (M685 0.0691) vs chance 0.0197; train sanity 0.593 (0.578); 1 train 1.87min 0 collect"
+  },
+  {
+   "date": "2026-12-28",
+   "action": "M687 crop v5 wider CNN GuiGroundV5 197,360 params + scale/photometric/blur aug 35ep train + holdout SumatraPDF/train eval",
+   "result": "687-ok broke plateau: holdout 42/333=0.1261 (M686 0.0661) vs chance 0.0197; train 907/1200=0.756 (0.593); 1 train 4.25min 0 collect"
   }
  ],
  "blockers": [
@@ -4672,8 +4677,8 @@
  ],
  "budget": {
   "date": "2026-12-28",
-  "train_runs_today": 9,
-  "train_minutes_today": 35.22,
+  "train_runs_today": 10,
+  "train_minutes_today": 39.47,
   "train_minutes_cap": 600,
   "nonworkday_train_runs_cap": 3,
   "cap_basis": "2026-12-28 is Monday (weekday): <=600 training minutes/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
@@ -5607,7 +5612,8 @@
   "m683_expand_retest_683_ok": "M683 DATASET EXPANSION + M682 TRANSFER 683-OK: 16 new screenshots/283 annotations (NPP Settings+Preferences 61, VLC 7 menus 91 (popup menu annotations not merged gap), Writer properties/options 79, Calc properties 30, Sumatra zoom 22; Explorer/Obsidian/FreeCAD windows launched but UIA 0 controls). Frozen M682 crop model on new-state crops: 12/48=0.250 vs chance 0.0155 (16x; Calc 3/6, Writer 6/18, Sumatra 3/6, NPP 0/18; labels 帮助8/打开3/视图1, non-shortcut). New-app cross-app eval impossible (0 matched annotations). 0 train/0 collect 81.7s, no leftovers. Next M684 merge M679+M683 real annotations train larger crop v2 (vocab 80-100, 20ep) + re-eval holdout/new states. GOAL v3.100 report v3.127.",
   "m684_merged_crop_v2_684_ok_plateau": "M684 MERGED CROP V2 684-OK (holdout plateau): 50 screens (M679+M683), 1418 matched annotations (train 1304/holdout Sumatra 114); vocab80; GuiGroundV2(vocab=80) 55,552 params from scratch 20ep batch32 lr1e-3 seed0 train 53.0s (total 58.3s, 0 collect). Holdout SumatraPDF crops 17/342=0.0497 vs chance 0.019387 (2.56x) - same as M682 0.0506; hit labels 打印5/帮助3/打开3/修改日期3 (diverse non-shortcut). Train sanity 491/1200=0.409 (was 0.460). Merged data/vocab did not improve cross-app; model saturates on tiny real dataset. Budget today train 7/600min 32.02min. Next M685 data expansion round 2 (VLC popup merge, more dialogs/tabs/window sizes, Explorer UIA alt) + crop v3. GOAL v3.101 report v3.128.",
   "m685_round2_crop_v3_685_ok_improved": "M685 DATA ROUND2 + CROP V3 685-OK (improved): +15 screenshots/574 annotations (VLC 8 menus popup merged 150, Writer restored 82 + Character dialog 171 + Insert Table 21, Calc restored 86 + Cells dialog 38, NPP Settings 26; Explorer UIA 0 -> 3rd failure stop route). Merged 65 screens/1602 matched (train 1491/holdout Sumatra 111); GuiGroundV2(vocab=80) 55,552 params 25ep 79.5s (total 168.2s, 0 collect; BCE 0.39789->0.03556). Holdout SumatraPDF crops 23/333=0.0691 vs chance 0.019583 (3.53x; M684 0.0497; labels 打开10/修改日期6/帮助3/名称2/类型1/大小1). Train sanity 693/1200=0.578 (M684 0.409). Budget today train 8/600min 33.35min. Next M686 data round 3 + crop v4. GOAL v3.102 report v3.129.",
-  "m686_round3_crop_v4_686_ok_plateau": "M686 ROUND3 + CROP V4 686-OK (holdout plateau): +12 screenshots/822 annotations (Writer menus 样式/表单/帮助 + Paragraph dialog; Calc menus 样式/工作表/数据/工具 + Function dialog; NPP Replace dialog; Sumatra zoom_out/single_page). Merged 77 screens/1987 matched (1876 train/111 holdout Sumatra); GuiGroundV2(vocab=80) 55,552 params 30ep 111.9s (total 194.2s, 0 collect; BCE 0.34945->0.033). Holdout SumatraPDF 22/333=0.0661 vs chance 0.019662 (3.36x; M685 0.0691 flat; labels 修改日期9/打开5/帮助3/名称3). Train sanity 711/1200=0.5925 (up from 0.5775). Data scaling marginal return fading; bottleneck app diversity/domain. Budget today train 9/600min 35.22min. Next M687 capacity+augmentation crop v5. GOAL v3.103 report v3.130."
+  "m686_round3_crop_v4_686_ok_plateau": "M686 ROUND3 + CROP V4 686-OK (holdout plateau): +12 screenshots/822 annotations (Writer menus 样式/表单/帮助 + Paragraph dialog; Calc menus 样式/工作表/数据/工具 + Function dialog; NPP Replace dialog; Sumatra zoom_out/single_page). Merged 77 screens/1987 matched (1876 train/111 holdout Sumatra); GuiGroundV2(vocab=80) 55,552 params 30ep 111.9s (total 194.2s, 0 collect; BCE 0.34945->0.033). Holdout SumatraPDF 22/333=0.0661 vs chance 0.019662 (3.36x; M685 0.0691 flat; labels 修改日期9/打开5/帮助3/名称3). Train sanity 711/1200=0.5925 (up from 0.5775). Data scaling marginal return fading; bottleneck app diversity/domain. Budget today train 9/600min 35.22min. Next M687 capacity+augmentation crop v5. GOAL v3.103 report v3.130.",
+  "m687_crop_v5_687_ok_broke_plateau": "M687 CROP V5 687-OK (broke plateau): wider CNN GuiGroundV5 197,360 params (3->32 s2->64 s2->96 s1->128 s1 + per-word 80-ch head) + scale jitter 0.9-1.1/photometric/noise/blur aug; same merged 77 screens/1876 train annotations vocab80; 35ep batch32 lr1e-3 seed0 train 255.1s (4.25min), total 262.2s, 0 collect; BCE 0.22288->0.02906. Holdout SumatraPDF crops 42/333=0.1261 vs chance 0.019662 (6.41x; M686 0.0661, +91% relative; labels 打开16/修改日期13/名称7/帮助3/类型2/大小1 diverse non-shortcut). Train sanity 907/1200=0.7558 (Writer 545/663=0.822, Calc 291/426=0.683, VLC 71/111=0.640; M686 0.593). Still low absolute 12.6%, one holdout app 111 annotations. Budget today train 10/600min 39.47min. Next M688 crop v6 ~0.5-1M params + stronger aug 40ep. GOAL v3.104 report v3.131."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -11339,6 +11345,105 @@
     },
     "conclusion": "Round 3 +824 annotations (77 screens/1987 matched; 55,552 params vocab80 30ep 111.9s): train sanity 0.593 (up from 0.578) but holdout SumatraPDF 22/333=0.0661 (chance 0.0197, 3.36x) flat vs M685 0.0691 (within noise); labels diverse non-shortcut. Data scaling marginal returns fading; bottleneck app diversity/domain gap (one holdout app 111 annotations; new apps UIA 0). Next M687 capacity + augmentation crop v5 (wider CNN ~0.2M params, photometric/scale jitter, 30-40ep).",
     "evidence": "m686_real_dataset.json, m686_crop_v4.json, M686_RESULTS.md"
+   },
+   "m687_crop_v5_capacity_aug": {
+    "date": "2026-12-28",
+    "status": "trained_ok_broke_plateau_capacity_aug",
+    "params": 197360,
+    "vocab_size": 80,
+    "epochs": 35,
+    "batch": 32,
+    "lr": 0.001,
+    "train_seconds": 255.1,
+    "train_minutes": 4.25,
+    "elapsed_seconds": 262.2,
+    "loss_history": [
+     0.22288,
+     0.06938,
+     0.06341,
+     0.05819,
+     0.05341,
+     0.05089,
+     0.04881,
+     0.04767,
+     0.04715,
+     0.04273,
+     0.04106,
+     0.03961,
+     0.03977,
+     0.03927,
+     0.03738,
+     0.03645,
+     0.03588,
+     0.03511,
+     0.03504,
+     0.03381,
+     0.03292,
+     0.03471,
+     0.03222,
+     0.03103,
+     0.03138,
+     0.03116,
+     0.03105,
+     0.03055,
+     0.03054,
+     0.02916,
+     0.031,
+     0.02923,
+     0.02967,
+     0.02911,
+     0.02906
+    ],
+    "data": {
+     "n_screens": 77,
+     "n_matched": 1987,
+     "n_train_ann": 1876,
+     "n_holdout_ann": 111,
+     "n_holdout_crops": 333,
+     "n_train_eval_crops": 1200
+    },
+    "holdout_crops": {
+     "n": 333,
+     "hit": 42,
+     "hit_rate": 0.1261,
+     "chance": 0.019662,
+     "hit_labels": {
+      "打开": 16,
+      "修改日期": 13,
+      "名称": 7,
+      "帮助": 3,
+      "类型": 2,
+      "大小": 1
+     },
+     "vs_m686": {
+      "hit_rate": 0.0661
+     }
+    },
+    "train_sanity_crops": {
+     "n": 1200,
+     "hit": 907,
+     "hit_rate": 0.7558,
+     "chance": 0.011343,
+     "by_app": {
+      "libreoffice_writer": {
+       "n": 663,
+       "hit": 545
+      },
+      "libreoffice_calc": {
+       "n": 426,
+       "hit": 291
+      },
+      "vlc": {
+       "n": 111,
+       "hit": 71
+      }
+     },
+     "vs_m686": {
+      "hit_rate": 0.5925
+     }
+    },
+    "conclusion": "Capacity (197,360 params, 0.2% of 1e8 budget) + scale-jitter/photometric/blur augmentation broke M685/M686 plateau: holdout SumatraPDF crops 42/333=0.1261 vs chance 0.019662 (6.41x; M686 0.0661, +91% relative; labels 打开16/修改日期13/名称7/帮助3/类型2/大小1 diverse non-shortcut); train sanity 907/1200=0.7558 (Writer 0.822, Calc 0.683, VLC 0.640). Still low absolute 12.6%, single holdout app 111 annotations, train 75.6% overfit. Next M688 crop v6 ~0.5-1M params + stronger aug (scale 0.85-1.15, rot +-3deg, JPEG/color, 40ep).",
+    "evidence": "m687_crop_v5.json, M687_RESULTS.md"
    }
   }
  },
