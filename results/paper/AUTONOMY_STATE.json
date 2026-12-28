@@ -1,19 +1,19 @@
 {
- "version": 910,
- "updated": "2026-12-28T09:27:49",
- "last_run": "2026-12-28T09:27:49",
+ "version": 911,
+ "updated": "2026-12-28T09:39:53",
+ "last_run": "2026-12-28T09:39:53",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M671-c1-consolidation-report-6-3-37",
-  "what": "Read-only consolidation docs update (0 train/0 collect/0 inference): append report section 6.3.37 combining M669 (seed60 20/20) + M670 (seed61 20/20, seed62 19/20) = 60 tasks 59/60=0.9833 <=1key and audit <=1px 58/60=0.967, with failure modes, ablations/comparisons (M565 18/20=0.90, M660 19/20=0.95, five_12345 pure-learning 37/60=0.617, M668/M664/M667/M662/M659 closed), honest boundaries (learned visual 68.5M + analytic online LS controller; GIMP single-app holdout zero training/tuning; 10^10 untested/no weights so no open-GUI parity claim), and claim/evidence matrix; update M486 section 8, GOAL v3.88, report changelog v3.115, write M671_RESULTS.md; check_status_numbers; commit/push; verdict 671-ok = docs updated + check_status_numbers pass; 0 train/0 collect.",
-  "moves": "C1 final consolidation: document cross-spec 60-task learned-policy+feedback evidence and honest boundary",
-  "expected_delta": "report section 6.3.37 + M486 final ledger + GOAL v3.88 + report v3.115 + M671_RESULTS.md; check_status_numbers pass; verdict 671-ok; 0 train/0 collect",
-  "stop_rule": "read-only docs only: 0 training, 0 collection, no model inference, no app launches; do not alter existing result JSONs; no GIMP tuning; <=10min",
-  "why": "M669+M670 achieved and consolidated testable C1 goal across 60 tasks/3 specs; consolidate evidence and boundary; 10^10 comparison blocked by missing local weights/offline network",
-  "cost": "<=10min read-only; today 2026-12-28 train 1/600min, collect 0 cap null"
+  "id": "M672-standby-goal-achieved-c1-blocked-10e10",
+  "what": "Read-only standby check only (0 training, 0 collection, no inference, no app launches, no file writes unless new user-provided 10^10 weights/network access or new holdout app/resources/direction): verify AUTONOMY_STATE version and git unpushed=0; C1 testable goal is achieved and consolidated (60 tasks 59/60=0.983 <=1key, audit <=1px 58/60, beats M565 0.90/M660 0.95/pure-learning 0.617); remaining 10^10 comparison blocked by absent weights/offline network. If user provides new resource/direction, write new prereg and proceed; otherwise remain quiet.",
+  "moves": "C1 achieved: standby awaiting 10^10 weights/network or new holdout app/resources",
+  "expected_delta": "none (read-only standby); if new resource arrives, new prereg; 0 train/0 collect",
+  "stop_rule": "read-only checks only; 0 training, 0 collection, no inference, no app launches, no commits unless new authorized work; do not alter result JSONs or GIMP data",
+  "why": "M671 consolidated C1 goal; only remaining grand-goal item (10^10 comparison) is unmeasurable without weights/network; no new authorized direction",
+  "cost": "<=2min read-only; today 2026-12-28 train 1/600min, collect 0 cap null"
  },
  "attempts": [
   {
@@ -4555,6 +4555,11 @@
    "date": "2026-12-28",
    "action": "M670 frozen learned vision five_12345 TTA + M660 online-LS closed loop cross-spec live on GIMP seed61/62 fresh-XCF 40 tasks",
    "result": "670-live-ok C1 consolidated: seed61 20/20=1.00, seed62 19/20=0.95, 40 39/40=0.975; combined 60 59/60=0.9833, audit <=1px 58/60; 1044.6s; no leftovers; QGIS ok; 0 train/0 collect"
+  },
+  {
+   "date": "2026-12-28",
+   "action": "M671 C1 final consolidation: report 6.3.37 + M486 section 8 + GOAL v3.88 + changelog v3.115 (read-only docs)",
+   "result": "671-ok: combined 60 tasks 59/60=0.9833 <=1key, audit <=1px 58/60=0.9667; C1 consolidated; boundaries recorded; check_status_numbers pass; 0 train/0 collect/0 inference"
   }
  ],
  "blockers": [
@@ -5508,7 +5513,8 @@
   "m668_mixed_align_668_ok_failed": "M668 user-directed mixed-domain compact FFT cross-correlation align net 668-OK ACCEPTANCE FAILED (98,785 params; 5521 pairs = synth base 2000 + base_extra 3000 + expanded 521, hard assert no GIMP; 30ep batch32 lr1e-3; train 1280.8s=21.35min, total 1348.9s, 0 collect): MSE 35.68->1.69(ep25)->20.94(ep30) unstable end; synth base 1.457px le1 0.30; holdout all 79.95px; holdout realistic 315 1.081px le1 0.42; GIMP seed60/61/62 0.744/0.787/0.663px le1 0.15/0.15/0.10 avg 0.731/0.133; coarse-only 0.301/0.234/0.184px; acceptance (<=0.25 / <=0.15 / >=0.70) fails -> stop mixed-domain align route (no post-hoc tuning). Next M669: frozen learned five_12345 TTA vision + M660 generic online LS system-ID closed loop on GIMP seed60 fresh XCF 20 tasks live eval-only (target <=1key >=18/20=0.90 beating M565; 0 train/0 collect). GOAL v3.85 report v3.112.",
   "m669_prep_ready": "M669 prereg + script committed (small work during <20min anti-jitter window since M668 wrap-up 07:49); no live run yet; next run executes GIMP seed60 live eval with five_12345 TTA vision + M660 controller; 0 train/0 collect.",
   "m669_c1_live_ok_20_of_20": "M669 C1 MILESTONE 669-live-ok: frozen learned vision five_12345 flip-TTA (68,497,925<1e8; GIMP zero training/tuning) + M660 generic online-LS closed loop on GIMP seed60 fresh-XCF 20 tasks live: success_le1key 20/20=1.00 (beats M565 18/20=0.90, M660 non-learned 19/20=0.95, five_12345 pure-learning seed60 12/20=0.60), success_halfkey 14/20=0.70, independent XCF audit median 1.0/max 1.0px 20/20<=1px, total keys 272, px_per_key median 0.18223, 454.9s, no leftovers, QGIS ok; 0 train/0 collect; prereg C1 met. Honest caveats: single seed60 spec set (next M670 cross-spec seed61/62 live); learned visual predictor + analytic controller; 10^10 untested/no weights. GOAL v3.86 report v3.113.",
-  "m670_c1_cross_spec_consolidated": "M670 CROSS-SPEC CONSOLIDATION 670-live-ok: frozen learned vision five_12345 TTA (68,497,925<1e8) + M660 generic online-LS closed loop on GIMP seed61/seed62 fresh-XCF 40 tasks live: seed61 20/20=1.00, seed62 19/20=0.95, 40-task 39/40=0.975 (halfkey 24/40=0.60; audit median 0.0/max 19.0px, <=1px 38/40; 719 keys; 1044.6s; no leftovers; QGIS ok). Combined with M669 seed60 20/20: 60 tasks 59/60=0.9833 <=1key, audit <=1px 58/60=0.967; robustness criterion met. Sole failure seed62 task11 visual stuck after move -> gain collapse -> 19px overshoot; seed61 task18 audit 2px. Caveats: learned visual predictor + analytic controller; GIMP single holdout app; 10^10 untested/no weights. 0 train/0 collect. GOAL v3.87 report v3.114. Next M671 read-only consolidation report 6.3.37."
+  "m670_c1_cross_spec_consolidated": "M670 CROSS-SPEC CONSOLIDATION 670-live-ok: frozen learned vision five_12345 TTA (68,497,925<1e8) + M660 generic online-LS closed loop on GIMP seed61/seed62 fresh-XCF 40 tasks live: seed61 20/20=1.00, seed62 19/20=0.95, 40-task 39/40=0.975 (halfkey 24/40=0.60; audit median 0.0/max 19.0px, <=1px 38/40; 719 keys; 1044.6s; no leftovers; QGIS ok). Combined with M669 seed60 20/20: 60 tasks 59/60=0.9833 <=1key, audit <=1px 58/60=0.967; robustness criterion met. Sole failure seed62 task11 visual stuck after move -> gain collapse -> 19px overshoot; seed61 task18 audit 2px. Caveats: learned visual predictor + analytic controller; GIMP single holdout app; 10^10 untested/no weights. 0 train/0 collect. GOAL v3.87 report v3.114. Next M671 read-only consolidation report 6.3.37.",
+  "m671_c1_consolidated_final": "M671 C1 FINAL CONSOLIDATION 671-OK (read-only docs; 0 train/0 collect/0 inference): report section 6.3.37 + M486 section 8 + GOAL v3.88 + changelog v3.115. Combined M669+M670 60 tasks across three GIMP task-spec sets: 59/60=0.9833 <=1 key, 38/60=0.6333 <=0.5 key, independent audit median 0.0/max 19.0px, <=1px 58/60=0.9667, 991 keys, 1499.5s, no leftovers, QGIS ok; beats M565 18/20=0.90, M660 19/20=0.95, five_12345 pure-learning 37/60=0.617. Learned visual five_12345 TTA 68,497,925<1e8 + analytic online-LS controller; GIMP single-app holdout zero train/tuning; 10^10 comparison untested/no local weights, cost 1/100 unmeasured, no open-GUI parity claim. C1 testable goal achieved and cross-spec consolidated; standby unless new 10^10 weights/network or new holdout app/resources provided."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -9903,6 +9909,40 @@
     "qgis_ok": true,
     "conclusion": "Cross-spec live validation of frozen learned vision five_12345 TTA + M660 online-LS closed loop: seed61 20/20=1.00, seed62 19/20=0.95, 40-task 39/40=0.975, combined 60 tasks 59/60=0.9833 <=1key, audit <=1px 58/60=0.967. Robustness criterion met. One failure seed62 task11: visual predictor stuck after movement -> LS gain collapse -> 77 keys overshoot 19px; seed61 task18 audit 2px. 0 train/0 collect 1044.6s. Honest caveats: learned visual predictor + analytic controller; single GIMP holdout app; 10^10 untested/no weights. Next M671 read-only consolidation report 6.3.37.",
     "evidence": "m670_cross_spec_live.json, M670_RESULTS.md"
+   },
+   "m671_c1_consolidation_report_6_3_37": {
+    "date": "2026-12-28",
+    "status": "c1_final_consolidation_ok",
+    "report_section": "6.3.37",
+    "combined_60": {
+     "n": 60,
+     "le1_n": 59,
+     "le1": 0.9833,
+     "half_le_0p5_n": 38,
+     "half_le_0p5": 0.6333,
+     "audit_median": 0.0,
+     "audit_max": 19.0,
+     "audit_le1px_n": 58,
+     "audit_le1px": 0.9667,
+     "audit_zero_n": 33,
+     "total_keys": 991,
+     "live_seconds": 1499.5
+    },
+    "comparisons": {
+     "M565_handcrafted": "18/20=0.90 single spec",
+     "M660_nonlearned_template_match_LS": "19/20=0.95 seed60",
+     "five_12345_pure_learning_two_pass_no_online_id": "37/60=0.617"
+    },
+    "learned_visual_params": 68497925,
+    "controller": "analytic online LS system-ID closed loop (not learned)",
+    "c1_achieved": true,
+    "unverified_blockers": [
+     "10^10 comparison (no local weights, offline network)",
+     "cost 1/100 not measured vs 10^10",
+     "single GIMP app holdout",
+     "ambiguity: learned component is visual predictor only"
+    ],
+    "evidence": "M671_RESULTS.md, M5_REAL_GUI_REPORT.md 6.3.37, m669_learned_vision_m660_online_live.json, m670_cross_spec_live.json"
    }
   }
  },
