@@ -1331,3 +1331,4 @@ M623 采集摘要（`m623_gimp_seed61_eval_collection.json`）：20/20 任务 va
 | 2026-12-29 | v3.139 | M695 DaViT 90.4M+289k 头端到端微调 **695-ok（负结果）**（total 90,657,104<10⁸；holdout 36/333=10.81% vs M687 12.61%；train 979/1200=81.58% vs 0.756 过拟合；14.71min 1 训练 0 采集；M687 仍最佳；下一步 M696 真实应用数据扩展采集） |
 | 2026-12-29 | v3.140 | M696 真实应用采集 round 4 **696-capture-ok**（20 新截图/1050 标注/8 应用 114.5s 0 训练；VS Code/Firefox 首次 UIA 成功，Impress/Draw 新增，旧 vocab80 匹配 140，英文标签 0 匹配需多语言词表；清理通过；下一步 M697 crop v9 + Firefox 第二 holdout） |
 | 2026-12-29 | v3.141 | M697 crop v9 97 截图+多语言 V=160+Firefox holdout **697-ok（负结果）**（legacy holdout 23/333=6.91% vs M687 12.61%；Firefox 2/36=5.56%；train 0.7192；4.32min 1 训练 0 采集；下一步 M698 旧 vocab80+97 截图消融） |
+| 2026-12-29 | v3.142 | M698 crop v10 消融（旧 V=80+97 截图） **698-ok**（legacy holdout 38/333=11.41% vs M697 6.91%/M687 12.61%；SumatraPDF 全匹配 42/351=11.97%；train 0.7508；4.19min 1 训练 0 采集；证实词表稀释；下一步 M699 RapidOCR 全屏评估 blocking-instrument） |
