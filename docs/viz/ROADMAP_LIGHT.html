@@ -144,7 +144,7 @@
   .chain .step.bad .q::after{content:"  · 关闭 / 不成立";color:var(--bad);font:600 10.5px ui-monospace,Menlo,monospace;letter-spacing:.1em}
   @media (max-width:820px){ .grid2{grid-template-columns:1fr} .chain .step{grid-template-columns:34px 1fr;gap:10px;padding:12px 14px} }
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 40px}
-  .panel h4.mh{text-transform:none;letter-spacing:0;font:600 14px/1.4 inherit;color:#dceafa;margin:0 0 10px}
+  .panel h4.mh{text-transform:none;letter-spacing:0;font-family:inherit;font-size:14px;line-height:1.4;font-weight:600;color:#dceafa;margin:0 0 10px}
   .panel{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:rgba(9,15,25,.72)}
   .panel h4{margin:0 0 10px;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:#7f95ae}
   .panel p{margin:0;font-size:14px;color:#a9bdd4}
@@ -242,19 +242,19 @@
 
 <div class="wrap">
   <header class="hero">
-    <div class="kicker">MioArgus · 2026-11-19 → 2026-12-24</div>
-    <h1>项目<em>路线图</em><br/>35 天，50 个里程碑</h1>
+    <div class="kicker">MioArgus · 2026-11-19 → 2026-12-28</div>
+    <h1>项目<em>路线图</em><br/>39 天，57 个里程碑</h1>
     <p class="lede">
-      验证专用像素策略 + 环境反馈能否在真实 GUI 任务上匹配通用大模型、成本低两个数量级。
-      四类非地图应用 best live 120/120（127,009 参数，~10⁵ 非 10⁸）；同任务 8B 零样本 exact 1/16；端到端 12.9–41.9 s/task。
+      验证专用像素策略 + 环境反馈能否在真实 GUI 任务上匹配通用大模型。新主线 H′（纯截图 + 通用反馈 + 留出整个应用）：
+      68.5M 学习视觉 + 在线 LS 闭环，GIMP 留出 live 59/60 ≤1 键（98.3%），审计 ≤1px 58/60；10¹⁰ 未测。
     </p>
     <div class="chips">
-      <div class="chip"><b>35</b> 天</div>
-      <div class="chip"><b>50</b> 个里程碑</div>
-      <div class="chip"><b>12</b> 个押注（7 弃 / 5 通）</div>
+      <div class="chip"><b>39</b> 天</div>
+      <div class="chip"><b>57</b> 个里程碑</div>
+      <div class="chip"><b>13</b> 个押注（7 弃 / 6 通）</div>
+      <div class="chip ok">合成记分板 <b>5 / 5</b></div>
       <div class="chip ok">像素 live <b>120 / 120</b></div>
-      <div class="chip">8B 同任务 <b>1/16</b></div>
-      <div class="chip bad">端到端 <b>非 1/100</b></div>
+      <div class="chip ok">H′ live <b>59 / 60</b></div>
     </div>
     <p class="xlink"><a href="/argus/">← 项目介绍：一次训练到底跑了什么</a> · <a href="/argus/#usage">使用教程</a></p>
   </header>
@@ -270,6 +270,7 @@
             在可判定的桌面任务上，<b>10⁸ 级专用策略 + 环境反馈</b>，达到需要 <b>10¹⁰ 级通用模型</b>才能达到的效果，
             成本低两个数量级，屏幕不出本机。
           </p>
+          <p style="margin-top:8px;font-size:12.8px;color:#8fa6c0">2026-12-24 形式化为 H′：纯截图、通用反馈、留出整个应用、同协议对照 8B。</p>
           <div class="kv" style="margin-top:12px">
             <span>(a) 精度 <b>不低于大模型</b></span>
             <span>(b) 成本 <b>1/100</b></span>
@@ -280,27 +281,29 @@
         <div class="panel">
           <h4>逻辑</h4>
           <p>
-            先在最干净的受控界面上证明 10⁸ 能学会「读字 → 点对」；再用裁剪 + 抖动解决长任务；
-            然后把方法搬到真实 GUI——像素路线被分辨率卡住，于是改用<b style="color:#e6f2ff">环境反馈候选</b>与
-            <b style="color:#e6f2ff">像素策略</b>。每一步都是被上一个数字逼出来的。
+            先在最干净的受控界面上证明 10⁸ 能学会「读字 → 点对」；再用裁剪 + 抖动解决长任务；然后把方法搬到真实 GUI——
+            像素路线被分辨率卡住，于是改用<b style="color:#e6f2ff">环境反馈候选</b>与<b style="color:#e6f2ff">像素策略</b>。
+            最后把目标形式化为 <b style="color:#e6f2ff">H′</b>（纯截图 + 通用反馈 + 留出整个应用）：手工伺服先证明任务可解（18/20），
+            再用 68.5M 学习视觉 + 在线 LS 闭环做到 <b style="color:#7fe0b0">59/60</b>。
           </p>
         </div>
 
         <div class="panel">
-          <h4>方法（三条方法线）</h4>
+          <h4>方法（四条方法线）</h4>
           <p>
             ① <b style="color:#e6f2ff">Florence-232M 微调</b> + 裁剪 + 抖动（合成 Tk）<br>
             ② <b style="color:#e6f2ff">候选排序</b>（UIA 环境反馈，7,745 参数，辅助线）<br>
-            ③ <b style="color:#e6f2ff">像素策略</b>（四类非地图应用，127,009 参数，主线）
+            ③ <b style="color:#e6f2ff">像素策略</b>（四类非地图应用，127,009 参数）<br>
+            ④ <b style="color:#e6f2ff">视觉对准 + 反馈闭环</b>（H′ 主线：68.5M 集成 + 在线 LS）
           </p>
         </div>
 
         <div class="panel">
           <h4>现在</h4>
           <p>
-            合成 Tk 记分板 <b style="color:var(--ok)">5/5</b>；四类应用像素策略 best live <b style="color:var(--ok)">120/120</b>；
-            同任务 8B 零样本 <b>1/16</b>；端到端 <b style="color:var(--bad)">1.03–3.35×</b>（非 1/100）；
-            参数 <b>127,009</b>（~10⁵，非 10⁸）；跨类零样本 0.196 不成立。
+            H′ 主线 C1 达成：GIMP 留出 live <b style="color:var(--ok)">59/60 = 98.3%</b>（≤1 键，审计 ≤1px 58/60），
+            三套独立规格 <b style="color:var(--ok)">20/20 · 20/20 · 19/20</b>；参数 68.5M（&lt;10⁸）。
+            边界：控制器是<b>解析</b>在线 LS（非学习）；单应用单任务族；<b>10¹⁰ 未测</b>；不宣称 1/100。
           </p>
         </div>
       </div>
@@ -384,10 +387,38 @@
             <p class="a">端到端不是 1/100；参数 127,009 是 ~10⁵ 不是 10⁸；还不能说「替代 10¹⁰」。</p>
           </div>
         </div>
+        <div class="step turn">
+          <div class="num">12</div>
+          <div>
+            <p class="q">主线纠偏：旧 H 不可测（无 10¹⁰ 权重）→ 新问题 H′</p>
+            <p class="a">H′：10⁷–10⁸、<b>纯截图</b>、通用反馈、<b>留出整个应用</b>、同协议对照 8B；先写下 kill criteria。</p>
+          </div>
+        </div>
+        <div class="step turn">
+          <div class="num">13</div>
+          <div>
+            <p class="q">Phase-1 学习策略欠拟合（GIMP 留出 2/20）；Phase-2 手工视觉伺服 18/20 证明任务可解</p>
+            <p class="a">13.7M 双帧策略 400ep 仍只有 2/20（零样本 8B 1/20）；模板匹配 + 在线 LS 增益辨识达到 <b>18/20 = 0.90</b>、审计 1px。</p>
+          </div>
+        </div>
+        <div class="step bad">
+          <div class="num">14</div>
+          <div>
+            <p class="q">学习路线：5×13.7M 集成 + 翻转 TTA → 三套独立 live 37/60 = 0.617；三次训练改造负结果</p>
+            <p class="a">连续误差降到 0.26–0.37 px 但阈值不达标；加权损失 / 扩增 / 无加权三次负结果后关闭，冻结 five_12345。</p>
+          </div>
+        </div>
+        <div class="step good">
+          <div class="num">15</div>
+          <div>
+            <p class="q">C1 达成：68.5M 学习视觉 + 通用在线 LS 闭环 → GIMP 留出 live 59/60 = 98.3%（审计 ≤1px 58/60）</p>
+            <p class="a">三套独立规格 20/20 · 20/20 · 19/20，991 键；超过手工伺服 18/20 与非学习 19/20。10¹⁰ 未测、控制器为解析 LS、单应用单任务族。</p>
+          </div>
+        </div>
       </div>
 
-      <div class="sec-head"><h2>三条方法线</h2><span class="rule"></span><span class="range">输入 → 输出 → 数字 → 边界</span></div>
-      <div class="grid3">
+      <div class="sec-head"><h2>四条方法线</h2><span class="rule"></span><span class="range">输入 → 输出 → 数字 → 边界</span></div>
+      <div class="grid2">
         <div class="panel">
           <h4 class="mh">① Florence-232M 微调（合成 Tk）</h4>
           <p style="font-size:13.4px;line-height:1.7;color:#a9bdd4">
@@ -415,7 +446,7 @@
           <p style="margin-top:8px;font-size:12.5px;color:#7f95ae">边界：输入不对称；依赖 UIA；不算主结果</p>
         </div>
         <div class="panel">
-          <h4 class="mh">③ 像素策略（四类应用，主线）</h4>
+          <h4 class="mh">③ 像素策略（四类应用）</h4>
           <p style="font-size:13.4px;line-height:1.7;color:#a9bdd4">
             <b style="color:#dceafa">输入</b> 392×248 像素 + 数值目标<br>
             <b style="color:#dceafa">输出</b> 数值 + 外部校验（SVG / SLA / .blend / XCF）
@@ -427,9 +458,22 @@
           </div>
           <p style="margin-top:8px;font-size:12.5px;color:#7f95ae">边界：单任务模板；~10⁵ 非 10⁸；端到端 1.03–3.35×；跨类零样本 0.196</p>
         </div>
+        <div class="panel">
+          <h4 class="mh">④ 视觉对准 + 反馈闭环（H′ 主线）</h4>
+          <p style="font-size:13.4px;line-height:1.7;color:#a9bdd4">
+            <b style="color:#dceafa">输入</b> 当前截图 + 目标模板（392×248）<br>
+            <b style="color:#dceafa">输出</b> 位移 → 按键数；在线 LS 增益辨识，最多 3 轮
+          </p>
+          <div class="kv" style="margin-top:10px">
+            <span>参数 <b>68.5M</b></span>
+            <span>live <b>59/60 = 98.3%</b></span>
+            <span>审计 ≤1px <b>58/60</b></span>
+          </div>
+          <p style="margin-top:8px;font-size:12.5px;color:#7f95ae">边界：学习=视觉预测器，控制器=解析 LS；GIMP 单留出；单任务族；10¹⁰ 未测</p>
+        </div>
       </div>
 
-      <div class="sec-head"><h2>过程</h2><span class="rule"></span><span class="range">50 个里程碑 / 10 幕 · 每张卡是一条证据 · 左侧虚线是当时押的注，可点开</span></div>
+      <div class="sec-head"><h2>过程</h2><span class="rule"></span><span class="range">57 个里程碑 / 11 幕 · 每张卡是一条证据 · 左侧虚线是当时押的注，可点开</span></div>
     </div>
   </section>
 
@@ -464,6 +508,9 @@
 
     <div class="sec-head"><h2>十 · 泛化与基线</h2><span class="rule"></span><span class="range">12-22 → 12-24 · 旋转任务、8B 基线、端到端成本、跨类零样本</span></div>
     <div id="g10"></div>
+
+    <div class="sec-head"><h2>十一 · 新主线 H′</h2><span class="rule"></span><span class="range">12-24 → 12-28 · 形式化、Phase-1/2、学习集成、C1 达成</span></div>
+    <div id="g11"></div>
   </section>
 
   <div class="sec-head"><h2>执行规则</h2><span class="rule"></span><span class="range">怎么做事：三条纪律</span></div>
@@ -495,7 +542,7 @@
   </ol>
 
   <footer>
-    数据源：results/paper/ROADMAP.md · CLAIMS_v2.md（C1–C17）· M4_ACHIEVED_1216.md · M5_REAL_GUI_REPORT.md · M486_CLAIM_GAP_ANALYSIS.md · GOAL_MILESTONES.md
+    数据源：results/paper/ROADMAP.md · M4_ACHIEVED_1216.md · M5_REAL_GUI_REPORT.md · M486_CLAIM_GAP_ANALYSIS.md · H_PRIME_DEEP_REVIEW.md · GOAL_MILESTONES.md
   </footer>
 </div>
 
@@ -707,7 +754,36 @@
 
     {g:10,id:"P49",t:"跨类零样本：0.196，不成立",s:"一类的策略直接用到另一类，12 个跨类对。",
      note:"mean dose exact 0.1958、MAE 11.804，无一对 ≥0.5；同类 sanity 0.9062 / 0.156。",
-     kv:[["跨类 exact","0.196"],["同类 sanity","0.906"]],tag:"bad",ev:"M517 / M518_RESULTS"}
+     kv:[["跨类 exact","0.196"],["同类 sanity","0.906"]],tag:"bad",ev:"M517 / M518_RESULTS"},
+
+    // ---------------------------------------------------------------- 幕十一 新主线 H′
+    {g:11,id:"P50",t:"主线纠偏：新问题 H′",s:"M5-V 冻结为 per-app 证据；旧 H 因无 10¹⁰ 权重不可测。",
+     note:"H′：10⁷–10⁸、纯截图、通用反馈、留出整个应用（leave-one-app-out）、同协议对照 8B，先写 kill criteria。",
+     kv:[["参数预算","10⁷–10⁸"],["留出","整应用"]],tag:"warn",ev:"M541–M543 · H_PRIME_DEEP_REVIEW"},
+
+    {g:11,id:"P51",t:"Phase-1：双帧策略欠拟合",s:"Task A：当前截图 + 目标模板；四应用采集，留出 GIMP。",
+     note:"13.7M 双帧策略 GIMP 留出 exact 0/20、MAE 10.4；延长到 400ep 仍 2/20、6.95；同协议 8B 零样本 1/20。H′ 暂不支持。",
+     kv:[["GIMP 留出","2/20"],["8B 同协议","1/20"]],tag:"bad",ev:"M542–M558_RESULTS"},
+
+    {g:11,id:"P52",t:"Phase-2：手工视觉伺服 18/20",s:"零训练先试手工控制器：模板匹配 + 在线 LS 增益辨识。",
+     note:"M565：尺度不变的 ≤1 键判据 live 18/20 = 0.90、审计中位 1px，证明任务可解；剩下的是学习策略能不能追上。",
+     kv:[["≤1 键 live","18/20"],["审计","中位 1px"]],tag:"ok",ev:"M561–M566_RESULTS"},
+
+    {g:11,id:"P53",t:"学习路线：集成 + TTA → 37/60",s:"5×13.7M = 68.5M 翻转等变集成 + 两轮闭环。",
+     note:"连续误差 1.015 → 0.26–0.37 px；三套独立 live 0.60 / 0.55 / 0.70 = 37/60 = 0.617；加权损失、扩增、无加权训练三次负结果后关闭。",
+     kv:[["三套 live","37/60"],["视觉 MAE","0.26–0.37 px"]],tag:"warn",ev:"M609–M655_RESULTS"},
+
+    {g:11,id:"P54",t:"非学习新上界 19/20，四条学习路线停线",s:"模板匹配 + 在线 LS 系统辨识；同批神经网络对准、微调、探测、教师探针。",
+     note:"非学习 19/20 = 0.95；Siamese 对准网、Florence DaViT 微调、学习型探测、Qwen3-VL-8B 教师四条路线验收失败后停止。",
+     kv:[["非学习 live","19/20"],["学习路线","4 条停止"]],tag:"warn",ev:"M658–M668 · H_PRIME_DEEP_REVIEW"},
+
+    {g:11,id:"P55",t:"C1 达成：GIMP 留出 live 59/60 = 98.3%",s:"68.5M 学习视觉 + 通用在线 LS 闭环，GIMP 零训练零调参。",
+     note:"三套独立规格 20/20 · 20/20 · 19/20（991 键）；审计 ≤1px 58/60 = 96.7%；≤0.5 键 38/60 = 63.3%。",
+     kv:[["≤1 键","59/60 = 98.3%"],["审计 ≤1px","58/60"]],tag:"ok",ev:"M669–M671_RESULTS"},
+
+    {g:11,id:"P56",t:"诚实边界",s:"能说什么、不能说什么。",
+     note:"学习成分是视觉预测器（68.5M），闭环控制器是解析在线 LS；GIMP 是唯一留出应用、单任务族（水平位移）；10¹⁰ 未测（无权重）；不宣称 1/100 或打平 10¹⁰。",
+     kv:[["10¹⁰ 对比","未测"],["留出应用","1 个"]],tag:"warn",ev:"M671 · §6.3.37"}
   ];
 
   // 支路：从主轨分出去、然后熄掉的路线（dead）与仍然通着的支路（live）
@@ -794,7 +870,14 @@
      verdict:"不成立：端到端 1.03–3.35×",
      kv:[["前向","39–50k×"],["端到端","12.9–41.9 s"]],
      why:"前向只占 0.0017–0.0051%，瓶颈在应用启动 / 等待 / 校验 / 清理；相对 8B 12.5 s/task 为 1.03–3.35×，同量级。",
-     ev:"M492 / M493_RESULTS"}
+     ev:"M492 / M493_RESULTS"},
+
+    {from:55, dx:-176, dy:-42, label:"押注 · 学习策略追上手工", short:"59/60", tone:"live",
+     title:"押注：学习策略能追上手工视觉伺服",
+     verdict:"成立：59/60 vs 手工 18/20",
+     kv:[["学习视觉","68.5M"],["live","59/60 = 98.3%"]],
+     why:"手工伺服是 18/20；5×13.7M 集成 + 翻转 TTA 的纯学习只有 37/60；再加上通用在线 LS 增益辨识闭环，三套独立规格 59/60。",
+     ev:"M669–M671_RESULTS"}
   ];
 
   var BR_GEO = [];
