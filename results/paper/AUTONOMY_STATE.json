@@ -1,19 +1,20 @@
 {
- "version": 940,
- "updated": "2026-12-29T02:39:38",
- "last_run": "2026-12-29T02:39:38",
+ "version": 941,
+ "updated": "2026-12-29T03:25:28",
+ "last_run": "2026-12-29T03:25:28",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M695-davit-e2e-finetune-crop",
-  "what": "M695 end-to-end fine-tune Florence-2-base DaViT vision tower + upsample per-word 80-ch head (total ~90.7M <1e8) on 512x288 crops (1 train <=90min, 0 collect): load DaViT fp32 (audit_env+timm_stub); unfreeze all vt params; head DavitHead 289k (Conv1x1 1024->128, upsample x8 to 72x128, Conv3x3 128->128, Conv1x1 128->80); online random-offset crops with M687 mild aug (scale 0.9-1.1/photometric/noise/blur), batch8, fp16 autocast, max 1400 crops/epoch, 10 epochs, Adam param groups backbone lr 1e-5 / head lr 1e-3, seed0 (fixed no sweep); eval same M687 eval crops holdout SumatraPDF 333 / train sanity 1200 vs M687 12.61% and M694 frozen 11.71%; write JSON/MD, docs/state, check_status_numbers, commit/push.",
-  "moves": "Screenshot-only general GUI: end-to-end fine-tune pretrained DaViT+spatial head within 10^8 budget to adapt semantic features to real UI crops",
-  "expected_delta": "m695 JSON/MD holdout/train crop hit rates vs M687/M694; checkpoint; docs/state; 1 train <=90min; 0 collect",
-  "stop_rule": "1 train seed0 <=90min; no holdout tuning; 0 collect; GIMP/QGIS untouched; if no gain record boundary and plan more real data/task orientation; no 10^10 claim",
-  "why": "M694 frozen DaViT tied M687 at 11.71% with less overfit; fine-tuning the 90M pretrained tower on UI crops may improve cross-app generalization over both",
-  "cost": "~15-30min train+eval, 0 collect; today 2026-12-29 train 3/600min 18.43min"
+  "id": "M696-real-apps-collection-round4",
+  "what": "M696 real app data expansion collection round 4 (collection session, prereg, 0 train, low-privacy scratch under artifacts/computer_use/m5v/noncanvas_ground/): probe desktop session (pyautogui.screenshot); collect annotated screenshots (full-screen 2560x1440 + UIA control text/rects on own launched app windows, enabled controls only, duplicate text+type+rect removed) from NEW apps and MORE states: (1) VS Code (launch + wait, main window, command palette Ctrl+Shift+P, File/Edit menus, Save As dialog; UIA via pywinauto uia), (2) Firefox (set accessibility force_disabled=0 / a11y profile, main window, hamburger menu, Settings/about:prefs page, dialogs), (3) Obsidian (launch with --force-renderer-accessibility, main window/settings if UIA>0; stop after one failure if 0 controls), (4) LibreOffice Impress + Draw (reuse M686 capture_lo pattern with temp profile; menus/dialogs/restored states), (5) more Writer/Calc states, Notepad++ dialogs (Settings/Style Configurator/Find), VLC Preferences dialog, (6) SumatraPDF holdout extra real states (hamburger menu open, find bar, properties/about dialog, goto page) to reduce open_dialog dominance. Close only own launched PIDs (no explorer.exe kill), temp profiles removed, restore foreground; save raw dataset results/computer_use/m696_real_dataset.json with per-app/screenshot/annotation stats and matched top-80 vocab projection vs merged M679+M683+M685+M686 (77 screens/1987 matched, holdout SumatraPDF 111) so next training can re-evaluate; write JSON/MD, docs/state, check_status_numbers, commit/push.",
+  "moves": "General GUI benchmark: real app/state coverage (apps + held-out diversity) to break M687 crop grounding plateau (12.61% holdout, train 75.6%) and single-app holdout weakness",
+  "expected_delta": "new real annotated screenshots from >=2 apps/UIA or skipped with 3-failure rule; m696 JSON/MD with per-app controls/annotations/matched-counts; merged dataset stats; docs/state update; 0 train; 1 collection session",
+  "stop_rule": "collection only (0 training); desktop session must work else abort and report; only kill own PIDs; no explorer.exe kill; no GIMP/QGIS touch; no secrets/other user windows captured (own launched app windows only, scratch content); clean temp profiles; no 10^10 claim",
+  "why": "M695 fine-tune negative (10.81% holdout vs M687 12.61%) and M688/689/690/693/694 all negative -> real data/app/state diversity is the bottleneck (77 screens; train 4 apps; holdout only SumatraPDF 111 anns)",
+  "cost": "~10-25min desktop collection, 0 train; today 2026-12-29 train 4/600min 33.14min",
+  "needs_desktop": true
  },
  "attempts": [
   {
@@ -4685,6 +4686,11 @@
    "date": "2026-12-29",
    "action": "M695 prep2 (anti-jitter 18m23s<20min): inspected DaViT remote code read-only; refined wall guard to in-loop 60min; prereg updated",
    "result": "prep only: script py_compile OK, no training/collection; M695 queued next run"
+  },
+  {
+   "date": "2026-12-29",
+   "action": "M695 end-to-end fine-tune DaViT 90.4M + 289k upsample per-word head, 10ep batch8 bf16, eval M687 holdout/train crops",
+   "result": "695-ok negative: holdout 36/333=0.1081 (M687 0.1261, M694 0.1171); train 979/1200=0.8158 (0.756, 0.649); 14.71min 1 train 0 collect"
   }
  ],
  "blockers": [
@@ -4722,8 +4728,8 @@
  ],
  "budget": {
   "date": "2026-12-29",
-  "train_runs_today": 3,
-  "train_minutes_today": 18.43,
+  "train_runs_today": 4,
+  "train_minutes_today": 33.14,
   "train_minutes_cap": 600,
   "nonworkday_train_runs_cap": 3,
   "cap_basis": "2026-12-29 is weekday: <=600 training minutes/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
@@ -5668,7 +5674,8 @@
   "m693_regularized_crop_v8_693_ok_negative": "M693 REGULARIZED CROP V8 693-OK (negative): M687 197,360 params + Spatial Dropout p0.2 (feature channels) + Adam weight_decay 1e-4 + 50ep, same 77 screens/1876 train annotations vocab80 mild aug, train 368.1s (6.14min), 0 collect. Holdout SumatraPDF 12/333=0.036 (M687 42/333=0.1261, -71%; chance 0.0197); train sanity 791/1200=0.659 (M687 0.756; Calc 0.648, Writer 0.736, VLC 0.243). Regularization hurt small model. M687 remains best. Budget today train 2/600min 10.35min. Next M694 frozen Florence-2-base DaViT 90.4M features + lightweight upsample per-word 80-ch head on 512x288 crops (total <=1e8). GOAL v3.110 report v3.137.",
   "m694_davit_frozen_694_ok_tie": "M694 FROZEN DAVIT 90.4M + 289K HEAD 694-OK (matches M687 slightly lower): total 90,657,104 <1e8; tokens 144x1024 stride32 -> Conv1x1 128 -> upsample x8 to 72x128 -> per-word 80 head; 5628 cached aug train crops, head 15ep batch64 lr1e-3 seed0 (BCE 0.12294->0.02811; feat 212.2s + head 210.6s = 484.8s = 8.08min, 0 collect). Holdout SumatraPDF 39/333=0.1171 (chance 0.019662, 5.96x; M687 0.1261 slightly lower; labels 名称13/修改日期9/大小6/类型6/打开3). Train sanity 779/1200=0.6492 (M687 0.756; less overfit). Frozen pretrained features no gain. Budget today train 3/600min 18.43min. Next M695 end-to-end fine-tune DaViT+head (fp16 batch8 10ep group lr). GOAL v3.111 report v3.138.",
   "m695_prep_gate_pass_no_train_this_run": "M695 PREREG+SCRIPT PREPARED ONLY (anti-jitter: last_run 2026-12-29T02:19:04, this run start 02:19 <20min -> no training/collection this run). Wrote results/paper/M695_PREREG.md + experiments/computer_use/m695_davit_e2e_finetune_crop.py (py_compile OK). Open gate nightly_audit --fast: FAIL 0, crop_fit PASS, label_health PASS (6 checks). M695 ready to launch next run (>=20min later): end-to-end fine-tune frozen->unfrozen Florence DaViT 90,368,000 + DavitHead 289,104 = 90,657,104 <1e8, batch8 bf16 autocast, 10 epochs, Adam backbone lr1e-5 / head lr1e-3, <=1400 annotated crops/epoch, 65min wall guard, eval exact M687 crops holdout SumatraPDF 333 + train sanity 1200 vs M687 12.61%/0.756 and M694 frozen 11.71%/0.649. Budget today unchanged train 3/600min 18.43min; 0 collect.",
-  "m695_prep2_still_anti_jitter_window": "M695 PREP2 ONLY (anti-jitter: run start 2026-12-29 02:38:51 vs last_run 02:20:28 = 18m23s <20min -> still no training/collection this run). De-risked M695 script read-only: inspected cached Florence-2 DaViT remote code (forward_features_unpool grad-safe, no in-place blockers; config drop_path_rate 0.1 active in train mode, known); refined training wall guard from post-epoch 65min to inside-batch-loop 60min hard stop (guarantees total <90min even if an epoch is slow), py_compile OK; prereg updated. M695 remains queued to launch next run (>=20min after this last_run). Budget today unchanged train 3/600min 18.43min; 0 collect."
+  "m695_prep2_still_anti_jitter_window": "M695 PREP2 ONLY (anti-jitter: run start 2026-12-29 02:38:51 vs last_run 02:20:28 = 18m23s <20min -> still no training/collection this run). De-risked M695 script read-only: inspected cached Florence-2 DaViT remote code (forward_features_unpool grad-safe, no in-place blockers; config drop_path_rate 0.1 active in train mode, known); refined training wall guard from post-epoch 65min to inside-batch-loop 60min hard stop (guarantees total <90min even if an epoch is slow), py_compile OK; prereg updated. M695 remains queued to launch next run (>=20min after this last_run). Budget today unchanged train 3/600min 18.43min; 0 collect.",
+  "m695_davit_e2e_ft_695_ok_negative": "M695 DAVIT 90.4M + 289K HEAD END-TO-END FINE-TUNE 695-OK (NEGATIVE overfit): total 90,657,104<1e8; 10ep batch8 bf16 Adam backbone lr1e-5/head lr1e-3, <=1400 ann/ep, 1750 steps, 60min in-loop guard not hit; train 882.3s (14.71min), eval 32.9s, total 919.6s, 0 collect, BCE 0.17722->0.02038. Holdout SumatraPDF 36/333=0.1081 (chance 0.019662, 5.50x; below M687 0.1261 and M694 frozen 0.1171; labels 名称10/修改日期9/大小5/类型5/图库3/帮助2/打开2); train sanity 979/1200=0.8158 (Calc 0.779, Writer 0.860, VLC 0.694; above M687 0.756 and M694 0.649) -> full fine-tune overfits training apps. Pretrained/regularization/capacity/web-synth all negative -> bottleneck real annotated data + app/state diversity (77 screens; train 4 apps, holdout only SumatraPDF). M687 remains best. Budget today train 4/600min 33.14min. Next M696 real app data expansion collection (VS Code/Firefox/Obsidian + LO Impress/Draw + more NPP/VLC/Sumatra states; 0 train, prereg + restore/cleanup). GOAL v3.112 report v3.139."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -11889,6 +11896,78 @@
     },
     "conclusion": "Frozen Florence DaViT 90.4M tokens (144x1024) + 289k upsample per-word 80-ch head (total 90,657,104<1e8) 15ep head training (feat 212.2s + head 210.6s = 484.8s, 0 collect): holdout SumatraPDF 39/333=0.1171 vs M687 42/333=0.1261 (slightly lower, within noise); train sanity 779/1200=0.6492 vs M687 0.7558 (less overfit). Frozen pretrained features did not beat from-scratch 197k M687. Next M695 end-to-end fine-tune DaViT + head (fp16 batch8 10ep group lr backbone 1e-5/head 1e-3, <=1e8, 1 train <=90min).",
     "evidence": "m694_davit_frozen_crop.json, M694_RESULTS.md"
+   },
+   "m695_davit_e2e_finetune_crop": {
+    "date": "2026-12-29",
+    "status": "trained_ok_e2e_finetune_negative_overfit",
+    "params_vt": 90368000,
+    "params_head": 289104,
+    "params_total": 90657104,
+    "vocab_size": 80,
+    "epochs_planned": 10,
+    "epochs_done": 10,
+    "batch": 8,
+    "amp": "bfloat16",
+    "lr_backbone": 1e-05,
+    "lr_head": 0.001,
+    "max_train_ann_per_epoch": 1400,
+    "steps_total": 1750,
+    "train_seconds": 882.3,
+    "train_minutes": 14.71,
+    "eval_seconds": 32.9,
+    "elapsed_seconds": 919.6,
+    "loss_first_last": [
+     0.17722,
+     0.02038
+    ],
+    "holdout_crops": {
+     "n": 333,
+     "hit": 36,
+     "hit_rate": 0.1081,
+     "chance": 0.019662,
+     "hit_labels": {
+      "名称": 10,
+      "修改日期": 9,
+      "大小": 5,
+      "类型": 5,
+      "图库": 3,
+      "帮助": 2,
+      "打开": 2
+     },
+     "vs_m687": {
+      "hit_rate": 0.1261
+     },
+     "vs_m694_frozen": {
+      "hit_rate": 0.1171
+     }
+    },
+    "train_sanity_crops": {
+     "n": 1200,
+     "hit": 979,
+     "hit_rate": 0.8158,
+     "by_app": {
+      "libreoffice_calc": {
+       "n": 426,
+       "hit": 332
+      },
+      "libreoffice_writer": {
+       "n": 663,
+       "hit": 570
+      },
+      "vlc": {
+       "n": 111,
+       "hit": 77
+      }
+     },
+     "vs_m687": {
+      "hit_rate": 0.7558
+     },
+     "vs_m694_frozen": {
+      "hit_rate": 0.6492
+     }
+    },
+    "conclusion": "End-to-end fine-tune of Florence-2-base DaViT 90.4M + 289k upsample per-word 80-ch head (total 90,657,104<1e8): 10ep batch8 bf16 Adam backbone lr1e-5/head lr1e-3 on M687 1876 train anns<=1400/ep (train 882.3s=14.71min, eval 32.9s, 1 train 0 collect, BCE 0.17722->0.02038). Train sanity rose to 979/1200=0.8158 (above M687 0.7558 and M694 frozen 0.6492) but holdout SumatraPDF FELL to 36/333=0.1081 (below M687 42/333=0.1261 and M694 frozen 39/333=0.1171) -> full fine-tune overfits training apps. Pretrained/regularization/capacity/web-synth levers all negative; bottleneck is real annotated data and app/state diversity (77 screens; train 4 apps, holdout only SumatraPDF 111 anns). M687 remains best crop model. Next M696 pivot to real app data expansion collection (new apps VS Code/Firefox/Obsidian + more LibreOffice Impress/Draw, NPP/VLC/Sumatra states; 0 train).",
+    "evidence": "m695_davit_e2e_finetune_crop.json, M695_RESULTS.md"
    }
   }
  },

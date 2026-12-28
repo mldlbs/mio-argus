@@ -1,0 +1,1718 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M695 end-to-end fine-tune Florence-2-base DaViT vision tower (90,368,000 params) + DavitHead (289,104; total 90,657,104 <1e8) on 512x288 UI crops; M687 data protocol (77 screens/1876 train anns/111 holdout SumatraPDF, vocab80), per epoch <=1400 random annotations with M687 mild aug, batch8, bf16 autocast, 10 epochs planned, Adam param groups backbone lr1e-5/head lr1e-3, seed0; eval exact M687 eval crops holdout 333 + train sanity 1200; 1 train, 0 collect",
+  "params_vt": 90368000,
+  "params_head": 289104,
+  "params_total": 90657104,
+  "vocab_size": 80,
+  "epochs_planned": 10,
+  "epochs_done": 10,
+  "batch": 8,
+  "lr_backbone": 1e-05,
+  "lr_head": 0.001,
+  "seed": 0,
+  "max_train_ann_per_epoch": 1400,
+  "pos_weight": 20.0,
+  "n_holdout_crops": 333,
+  "n_train_eval_crops": 1200,
+  "train_seconds": 882.3,
+  "eval_seconds": 32.9,
+  "elapsed_seconds": 919.6,
+  "loss_history": [
+   {
+    "epoch": 1,
+    "bce": 0.17722,
+    "steps": 175,
+    "guard_hit": false
+   },
+   {
+    "epoch": 2,
+    "bce": 0.05015,
+    "steps": 175,
+    "guard_hit": false
+   },
+   {
+    "epoch": 3,
+    "bce": 0.04127,
+    "steps": 175,
+    "guard_hit": false
+   },
+   {
+    "epoch": 4,
+    "bce": 0.0351,
+    "steps": 175,
+    "guard_hit": false
+   },
+   {
+    "epoch": 5,
+    "bce": 0.02993,
+    "steps": 175,
+    "guard_hit": false
+   },
+   {
+    "epoch": 6,
+    "bce": 0.02668,
+    "steps": 175,
+    "guard_hit": false
+   },
+   {
+    "epoch": 7,
+    "bce": 0.02395,
+    "steps": 175,
+    "guard_hit": false
+   },
+   {
+    "epoch": 8,
+    "bce": 0.02348,
+    "steps": 175,
+    "guard_hit": false
+   },
+   {
+    "epoch": 9,
+    "bce": 0.02193,
+    "steps": 175,
+    "guard_hit": false
+   },
+   {
+    "epoch": 10,
+    "bce": 0.02038,
+    "steps": 175,
+    "guard_hit": false
+   }
+  ]
+ },
+ "results": {
+  "holdout_apps_crops": {
+   "overall": {
+    "n": 333,
+    "hit_n": 36,
+    "hit_rate": 0.1081,
+    "chance_area_mean": 0.019662
+   },
+   "by_app": {
+    "sumatrapdf": {
+     "n": 333,
+     "hit": 36,
+     "hit_rate": 0.1081
+    }
+   },
+   "hit_label_counts": {
+    "名称": 10,
+    "修改日期": 9,
+    "大小": 5,
+    "类型": 5,
+    "图库": 3,
+    "帮助": 2,
+    "打开": 2
+   }
+  },
+  "train_apps_crops_sanity": {
+   "overall": {
+    "n": 1200,
+    "hit_n": 979,
+    "hit_rate": 0.8158,
+    "chance_area_mean": 0.011343
+   },
+   "by_app": {
+    "libreoffice_calc": {
+     "n": 426,
+     "hit": 332,
+     "hit_rate": 0.7793
+    },
+    "libreoffice_writer": {
+     "n": 663,
+     "hit": 570,
+     "hit_rate": 0.8597
+    },
+    "vlc": {
+     "n": 111,
+     "hit": 77,
+     "hit_rate": 0.6937
+    }
+   },
+   "hit_label_counts": {
+    "字号": 31,
+    "查找与替换": 30,
+    "样式": 27,
+    "字体名称": 24,
+    "视图": 24,
+    "超链接": 23,
+    "打印": 22,
+    "拼写": 22,
+    "打开": 21,
+    "导航": 21,
+    "图库": 21,
+    "格式": 21,
+    "插入": 21,
+    "属性": 20,
+    "保存": 19,
+    "斜体": 18,
+    "窗口": 18,
+    "新建文档": 18,
+    "页面": 18,
+    "工具": 18,
+    "从右向左": 18,
+    "粗体": 18,
+    "克隆格式": 16,
+    "图像": 16,
+    "工具(S) Alt+S": 15
+   }
+  }
+ },
+ "hits": {
+  "holdout": [
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "帮助",
+    "box": [
+     331.0,
+     25.0,
+     28.0,
+     27.0
+    ],
+    "pred_xy": [
+     346.0,
+     38.0
+    ],
+    "hit": true,
+    "area_frac": 0.005127
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "帮助",
+    "box": [
+     318.0,
+     87.0,
+     28.0,
+     27.0
+    ],
+    "pred_xy": [
+     330.0,
+     102.0
+    ],
+    "hit": true,
+    "area_frac": 0.005127
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "打开",
+    "box": [
+     116.0,
+     58.0,
+     15.0,
+     24.0
+    ],
+    "pred_xy": [
+     118.0,
+     78.0
+    ],
+    "hit": true,
+    "area_frac": 0.002441
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "打开",
+    "box": [
+     210.0,
+     6.0,
+     88.0,
+     26.0
+    ],
+    "pred_xy": [
+     246.0,
+     22.0
+    ],
+    "hit": true,
+    "area_frac": 0.015516
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "大小",
+    "box": [
+     77.0,
+     194.0,
+     80.0,
+     22.0
+    ],
+    "pred_xy": [
+     114.0,
+     194.0
+    ],
+    "hit": true,
+    "area_frac": 0.011936
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "名称",
+    "box": [
+     127.0,
+     36.0,
+     236.0,
+     22.0
+    ],
+    "pred_xy": [
+     242.0,
+     46.0
+    ],
+    "hit": true,
+    "area_frac": 0.035211
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "名称",
+    "box": [
+     6.0,
+     23.0,
+     236.0,
+     22.0
+    ],
+    "pred_xy": [
+     118.0,
+     34.0
+    ],
+    "hit": true,
+    "area_frac": 0.035211
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "名称",
+    "box": [
+     5.0,
+     17.0,
+     236.0,
+     22.0
+    ],
+    "pred_xy": [
+     114.0,
+     34.0
+    ],
+    "hit": true,
+    "area_frac": 0.035211
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "类型",
+    "box": [
+     236.0,
+     202.0,
+     120.0,
+     22.0
+    ],
+    "pred_xy": [
+     298.0,
+     210.0
+    ],
+    "hit": true,
+    "area_frac": 0.017904
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "修改日期",
+    "box": [
+     261.0,
+     105.0,
+     144.0,
+     22.0
+    ],
+    "pred_xy": [
+     334.0,
+     118.0
+    ],
+    "hit": true,
+    "area_frac": 0.021484
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "修改日期",
+    "box": [
+     248.0,
+     37.0,
+     144.0,
+     22.0
+    ],
+    "pred_xy": [
+     330.0,
+     46.0
+    ],
+    "hit": true,
+    "area_frac": 0.021484
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "修改日期",
+    "box": [
+     59.0,
+     28.0,
+     144.0,
+     22.0
+    ],
+    "pred_xy": [
+     138.0,
+     46.0
+    ],
+    "hit": true,
+    "area_frac": 0.021484
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "类型",
+    "box": [
+     157.0,
+     185.0,
+     120.0,
+     22.0
+    ],
+    "pred_xy": [
+     214.0,
+     186.0
+    ],
+    "hit": true,
+    "area_frac": 0.017904
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "大小",
+    "box": [
+     25.0,
+     21.0,
+     80.0,
+     22.0
+    ],
+    "pred_xy": [
+     78.0,
+     22.0
+    ],
+    "hit": true,
+    "area_frac": 0.011936
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "修改日期",
+    "box": [
+     160.0,
+     114.0,
+     144.0,
+     22.0
+    ],
+    "pred_xy": [
+     234.0,
+     114.0
+    ],
+    "hit": true,
+    "area_frac": 0.021484
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "修改日期",
+    "box": [
+     54.0,
+     32.0,
+     144.0,
+     22.0
+    ],
+    "pred_xy": [
+     134.0,
+     46.0
+    ],
+    "hit": true,
+    "area_frac": 0.021484
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "类型",
+    "box": [
+     95.0,
+     168.0,
+     120.0,
+     22.0
+    ],
+    "pred_xy": [
+     150.0,
+     178.0
+    ],
+    "hit": true,
+    "area_frac": 0.017904
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "修改日期",
+    "box": [
+     354.0,
+     36.0,
+     144.0,
+     22.0
+    ],
+    "pred_xy": [
+     430.0,
+     46.0
+    ],
+    "hit": true,
+    "area_frac": 0.021484
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "名称",
+    "box": [
+     95.0,
+     33.0,
+     236.0,
+     22.0
+    ],
+    "pred_xy": [
+     210.0,
+     46.0
+    ],
+    "hit": true,
+    "area_frac": 0.035211
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "名称",
+    "box": [
+     88.0,
+     38.0,
+     236.0,
+     22.0
+    ],
+    "pred_xy": [
+     210.0,
+     46.0
+    ],
+    "hit": true,
+    "area_frac": 0.035211
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "大小",
+    "box": [
+     370.0,
+     163.0,
+     80.0,
+     22.0
+    ],
+    "pred_xy": [
+     426.0,
+     178.0
+    ],
+    "hit": true,
+    "area_frac": 0.011936
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "名称",
+    "box": [
+     76.0,
+     21.0,
+     236.0,
+     22.0
+    ],
+    "pred_xy": [
+     206.0,
+     42.0
+    ],
+    "hit": true,
+    "area_frac": 0.035211
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "名称",
+    "box": [
+     64.0,
+     16.0,
+     236.0,
+     22.0
+    ],
+    "pred_xy": [
+     182.0,
+     38.0
+    ],
+    "hit": true,
+    "area_frac": 0.035211
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "修改日期",
+    "box": [
+     78.0,
+     38.0,
+     144.0,
+     22.0
+    ],
+    "pred_xy": [
+     154.0,
+     46.0
+    ],
+    "hit": true,
+    "area_frac": 0.021484
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "大小",
+    "box": [
+     387.0,
+     167.0,
+     80.0,
+     22.0
+    ],
+    "pred_xy": [
+     434.0,
+     178.0
+    ],
+    "hit": true,
+    "area_frac": 0.011936
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "修改日期",
+    "box": [
+     226.0,
+     46.0,
+     144.0,
+     22.0
+    ],
+    "pred_xy": [
+     298.0,
+     46.0
+    ],
+    "hit": true,
+    "area_frac": 0.021484
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "类型",
+    "box": [
+     226.0,
+     6.0,
+     120.0,
+     22.0
+    ],
+    "pred_xy": [
+     282.0,
+     18.0
+    ],
+    "hit": true,
+    "area_frac": 0.017904
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "名称",
+    "box": [
+     13.0,
+     33.0,
+     236.0,
+     22.0
+    ],
+    "pred_xy": [
+     146.0,
+     46.0
+    ],
+    "hit": true,
+    "area_frac": 0.035211
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "修改日期",
+    "box": [
+     205.0,
+     136.0,
+     144.0,
+     22.0
+    ],
+    "pred_xy": [
+     278.0,
+     146.0
+    ],
+    "hit": true,
+    "area_frac": 0.021484
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "大小",
+    "box": [
+     217.0,
+     90.0,
+     80.0,
+     22.0
+    ],
+    "pred_xy": [
+     270.0,
+     90.0
+    ],
+    "hit": true,
+    "area_frac": 0.011936
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "名称",
+    "box": [
+     22.0,
+     204.0,
+     236.0,
+     22.0
+    ],
+    "pred_xy": [
+     142.0,
+     226.0
+    ],
+    "hit": true,
+    "area_frac": 0.035211
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "图库",
+    "box": [
+     10.0,
+     131.0,
+     28.0,
+     24.0
+    ],
+    "pred_xy": [
+     38.0,
+     142.0
+    ],
+    "hit": true,
+    "area_frac": 0.004557
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "图库",
+    "box": [
+     6.0,
+     59.0,
+     28.0,
+     24.0
+    ],
+    "pred_xy": [
+     22.0,
+     78.0
+    ],
+    "hit": true,
+    "area_frac": 0.004557
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "图库",
+    "box": [
+     15.0,
+     71.0,
+     28.0,
+     24.0
+    ],
+    "pred_xy": [
+     22.0,
+     82.0
+    ],
+    "hit": true,
+    "area_frac": 0.004557
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "名称",
+    "box": [
+     100.0,
+     84.0,
+     272.0,
+     27.0
+    ],
+    "pred_xy": [
+     238.0,
+     98.0
+    ],
+    "hit": true,
+    "area_frac": 0.049805
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "类型",
+    "box": [
+     100.0,
+     22.0,
+     120.0,
+     27.0
+    ],
+    "pred_xy": [
+     146.0,
+     42.0
+    ],
+    "hit": true,
+    "area_frac": 0.021973
+   }
+  ],
+  "train": [
+   {
+    "app": "vlc",
+    "state": "main",
+    "set": "m679",
+    "label": "媒体(M) Alt+M",
+    "box": [
+     0.0,
+     9.0,
+     60.0,
+     22.0
+    ],
+    "pred_xy": [
+     34.0,
+     26.0
+    ],
+    "hit": true,
+    "area_frac": 0.008952
+   },
+   {
+    "app": "vlc",
+    "state": "main",
+    "set": "m679",
+    "label": "媒体(M) Alt+M",
+    "box": [
+     0.0,
+     5.0,
+     60.0,
+     22.0
+    ],
+    "pred_xy": [
+     34.0,
+     18.0
+    ],
+    "hit": true,
+    "area_frac": 0.008952
+   },
+   {
+    "app": "vlc",
+    "state": "main",
+    "set": "m679",
+    "label": "媒体(M) Alt+M",
+    "box": [
+     0.0,
+     21.0,
+     60.0,
+     22.0
+    ],
+    "pred_xy": [
+     34.0,
+     34.0
+    ],
+    "hit": true,
+    "area_frac": 0.008952
+   },
+   {
+    "app": "vlc",
+    "state": "main",
+    "set": "m679",
+    "label": "视频(V) Alt+V",
+    "box": [
+     122.0,
+     16.0,
+     56.0,
+     22.0
+    ],
+    "pred_xy": [
+     146.0,
+     26.0
+    ],
+    "hit": true,
+    "area_frac": 0.008355
+   },
+   {
+    "app": "vlc",
+    "state": "main",
+    "set": "m679",
+    "label": "视频(V) Alt+V",
+    "box": [
+     154.0,
+     19.0,
+     56.0,
+     22.0
+    ],
+    "pred_xy": [
+     178.0,
+     26.0
+    ],
+    "hit": true,
+    "area_frac": 0.008355
+   },
+   {
+    "app": "vlc",
+    "state": "main",
+    "set": "m679",
+    "label": "视频(V) Alt+V",
+    "box": [
+     130.0,
+     14.0,
+     56.0,
+     22.0
+    ],
+    "pred_xy": [
+     146.0,
+     22.0
+    ],
+    "hit": true,
+    "area_frac": 0.008355
+   },
+   {
+    "app": "vlc",
+    "state": "main",
+    "set": "m679",
+    "label": "工具(S) Alt+S",
+    "box": [
+     2.0,
+     12.0,
+     55.0,
+     22.0
+    ],
+    "pred_xy": [
+     14.0,
+     26.0
+    ],
+    "hit": true,
+    "area_frac": 0.008206
+   },
+   {
+    "app": "vlc",
+    "state": "main",
+    "set": "m679",
+    "label": "工具(S) Alt+S",
+    "box": [
+     260.0,
+     9.0,
+     55.0,
+     22.0
+    ],
+    "pred_xy": [
+     302.0,
+     22.0
+    ],
+    "hit": true,
+    "area_frac": 0.008206
+   },
+   {
+    "app": "vlc",
+    "state": "main",
+    "set": "m679",
+    "label": "工具(S) Alt+S",
+    "box": [
+     221.0,
+     16.0,
+     55.0,
+     22.0
+    ],
+    "pred_xy": [
+     242.0,
+     30.0
+    ],
+    "hit": true,
+    "area_frac": 0.008206
+   },
+   {
+    "app": "vlc",
+    "state": "tools_menu",
+    "set": "m679",
+    "label": "播放(L) Alt+L",
+    "box": [
+     30.0,
+     8.0,
+     54.0,
+     22.0
+    ],
+    "pred_xy": [
+     50.0,
+     22.0
+    ],
+    "hit": true,
+    "area_frac": 0.008057
+   },
+   {
+    "app": "vlc",
+    "state": "tools_menu",
+    "set": "m679",
+    "label": "播放(L) Alt+L",
+    "box": [
+     54.0,
+     15.0,
+     54.0,
+     22.0
+    ],
+    "pred_xy": [
+     82.0,
+     30.0
+    ],
+    "hit": true,
+    "area_frac": 0.008057
+   },
+   {
+    "app": "vlc",
+    "state": "tools_menu",
+    "set": "m679",
+    "label": "工具(S) Alt+S",
+    "box": [
+     217.0,
+     12.0,
+     55.0,
+     22.0
+    ],
+    "pred_xy": [
+     242.0,
+     26.0
+    ],
+    "hit": true,
+    "area_frac": 0.008206
+   },
+   {
+    "app": "vlc",
+    "state": "tools_menu",
+    "set": "m679",
+    "label": "工具(S) Alt+S",
+    "box": [
+     178.0,
+     22.0,
+     55.0,
+     22.0
+    ],
+    "pred_xy": [
+     210.0,
+     34.0
+    ],
+    "hit": true,
+    "area_frac": 0.008206
+   },
+   {
+    "app": "vlc",
+    "state": "tools_menu",
+    "set": "m679",
+    "label": "工具(S) Alt+S",
+    "box": [
+     244.0,
+     17.0,
+     55.0,
+     22.0
+    ],
+    "pred_xy": [
+     274.0,
+     30.0
+    ],
+    "hit": true,
+    "area_frac": 0.008206
+   },
+   {
+    "app": "vlc",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "打开",
+    "box": [
+     345.0,
+     192.0,
+     15.0,
+     24.0
+    ],
+    "pred_xy": [
+     358.0,
+     210.0
+    ],
+    "hit": true,
+    "area_frac": 0.002441
+   },
+   {
+    "app": "vlc",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "打开",
+    "box": [
+     352.0,
+     188.0,
+     15.0,
+     24.0
+    ],
+    "pred_xy": [
+     358.0,
+     206.0
+    ],
+    "hit": true,
+    "area_frac": 0.002441
+   },
+   {
+    "app": "vlc",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "大小",
+    "box": [
+     299.0,
+     173.0,
+     80.0,
+     22.0
+    ],
+    "pred_xy": [
+     342.0,
+     182.0
+    ],
+    "hit": true,
+    "area_frac": 0.011936
+   },
+   {
+    "app": "vlc",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "名称",
+    "box": [
+     63.0,
+     119.0,
+     272.0,
+     27.0
+    ],
+    "pred_xy": [
+     206.0,
+     138.0
+    ],
+    "hit": true,
+    "area_frac": 0.049805
+   },
+   {
+    "app": "vlc",
+    "state": "open_dialog",
+    "set": "m679",
+    "label": "类型",
+    "box": [
+     100.0,
+     78.0,
+     120.0,
+     27.0
+    ],
+    "pred_xy": [
+     150.0,
+     102.0
+    ],
+    "hit": true,
+    "area_frac": 0.021973
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "样式检视器",
+    "box": [
+     477.0,
+     180.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     494.0,
+     214.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "样式检视器",
+    "box": [
+     477.0,
+     114.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     494.0,
+     138.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "样式检视器",
+    "box": [
+     475.0,
+     36.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     490.0,
+     54.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "查找",
+    "box": [
+     475.0,
+     99.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     494.0,
+     114.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "查找",
+    "box": [
+     475.0,
+     30.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     494.0,
+     46.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "查找",
+    "box": [
+     477.0,
+     249.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     494.0,
+     274.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "克隆格式",
+    "box": [
+     54.0,
+     12.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     62.0,
+     30.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "克隆格式",
+    "box": [
+     111.0,
+     18.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     130.0,
+     42.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "克隆格式",
+    "box": [
+     24.0,
+     28.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     42.0,
+     50.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "超链接",
+    "box": [
+     131.0,
+     10.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     146.0,
+     26.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "超链接",
+    "box": [
+     131.0,
+     32.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     142.0,
+     46.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "超链接",
+    "box": [
+     338.0,
+     26.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     362.0,
+     46.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "尾注",
+    "box": [
+     136.0,
+     15.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     154.0,
+     34.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "尾注",
+    "box": [
+     67.0,
+     42.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     86.0,
+     62.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "尾注",
+    "box": [
+     332.0,
+     24.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     354.0,
+     46.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "斜体",
+    "box": [
+     213.0,
+     83.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     234.0,
+     106.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "斜体",
+    "box": [
+     281.0,
+     63.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     298.0,
+     82.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "斜体",
+    "box": [
+     207.0,
+     40.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     226.0,
+     62.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "下标",
+    "box": [
+     43.0,
+     4.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     46.0,
+     18.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "下标",
+    "box": [
+     34.0,
+     23.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     46.0,
+     46.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "下标",
+    "box": [
+     432.0,
+     54.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     434.0,
+     78.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "居中",
+    "box": [
+     456.0,
+     8.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     470.0,
+     30.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "居中",
+    "box": [
+     316.0,
+     18.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     334.0,
+     46.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "行尾",
+    "box": [
+     440.0,
+     73.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     462.0,
+     90.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "行尾",
+    "box": [
+     258.0,
+     13.0,
+     33.0,
+     35.0
+    ],
+    "pred_xy": [
+     266.0,
+     30.0
+    ],
+    "hit": true,
+    "area_frac": 0.007833
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "表格",
+    "box": [
+     231.0,
+     9.0,
+     52.0,
+     19.0
+    ],
+    "pred_xy": [
+     262.0,
+     22.0
+    ],
+    "hit": true,
+    "area_frac": 0.0067
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "表格",
+    "box": [
+     268.0,
+     8.0,
+     52.0,
+     19.0
+    ],
+    "pred_xy": [
+     298.0,
+     22.0
+    ],
+    "hit": true,
+    "area_frac": 0.0067
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "窗口",
+    "box": [
+     315.0,
+     23.0,
+     56.0,
+     19.0
+    ],
+    "pred_xy": [
+     338.0,
+     34.0
+    ],
+    "hit": true,
+    "area_frac": 0.007216
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "窗口",
+    "box": [
+     90.0,
+     17.0,
+     56.0,
+     19.0
+    ],
+    "pred_xy": [
+     114.0,
+     26.0
+    ],
+    "hit": true,
+    "area_frac": 0.007216
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "窗口",
+    "box": [
+     446.0,
+     20.0,
+     56.0,
+     19.0
+    ],
+    "pred_xy": [
+     466.0,
+     30.0
+    ],
+    "hit": true,
+    "area_frac": 0.007216
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "set": "m679",
+    "label": "字体名称",
+    "box": [
+     27.0,
+     43.0,
+     167.0,
+     23.0
+    ],
+    "pred_xy": [
+     114.0,
+     58.0
+    ],
+    "hit": true,
+    "area_frac": 0.026048
+   }
+  ]
+ },
+ "verdict": "695-ok"
+}
