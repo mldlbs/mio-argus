@@ -1309,3 +1309,4 @@ M623 采集摘要（`m623_gimp_seed61_eval_collection.json`）：20/20 任务 va
 | 2026-12-28 | v3.117 | M673 非画布扩展 **673-ok**（LibreOffice Writer 2/3 另存为对话框取消、SumatraPDF 3/3 翻页 UIA、Firefox 3/3 本地 HTML 表单 M673_OK 提交标题校验；合计 8/9；累计 6 个开源非画布 app live；冻结 7,745 参数 M220 策略；0 训练/0 采集 159.5s；无残留） |
 | 2026-12-28 | v3.118 | M674 非画布扩展 **674-ok**（Calc 3/3 ODS content.xml 校验；Firefox 3/3 复选框+下拉表单标题 M674 true blue；VS Code 另存为对话框 0/3 严格：取消/关闭/文件未变均通过但 UIA+46–71/pd 0.33–0.36；累计 7 开源非画布 app live；0 训练/0 采集 162.2s；无残留） |
 | 2026-12-28 | v3.119 | M675 非画布扩展 4 **675-ok**（Explorer 3/3、VLC Ctrl+O 对话框取消 3/3；VS Code Save As 取消后新增 52 UIA 元素为异步 Copilot 面板/通知 pd 0.343；0 训练/0 采集 95.9s；累计 8 应用非画布 live；下一步 M676 screenshot-only 标注数据集与定位基线） |
+| 2026-12-28 | v3.120 | M676 非画布 screenshot-only 数据集+基线 **676-ok**（13 截图/890 UIA 标注框；Qwen3-VL-8B 4-bit 零样本 0/40、1.45s/条、800×450 下采样；Explorer UIA 0 缺口；全分辨率超 90min 终止；0 训练 197.7s；下一步 M677 合成 GUI 渲染器+小型 screenshot-only 定位模型） |

@@ -1,19 +1,19 @@
 {
- "version": 918,
- "updated": "2026-12-28T14:42:42",
- "last_run": "2026-12-28T14:42:42",
+ "version": 919,
+ "updated": "2026-12-28T16:44:24",
+ "last_run": "2026-12-28T16:44:24",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M676-screenshot-only-noncanvas-grounding-dataset-baseline",
-  "what": "Bridge toward 10^8 screenshot-only general GUI: (1) prereg + harvest a multi-app non-canvas screenshot dataset with auto-labels from UIA boxes (ground-truth control rects/text/control_type) across installed open-source apps (Notepad++ menus/dialogs/settings, LibreOffice Writer/Calc menus/toolbars/dialogs, VLC menus/preferences, SumatraPDF buttons, Firefox local form, VS Code UI, Explorer) via scripted safe UI state exploration (menus opened + Esc; dialogs opened + Cancel; no state changes, 0 train/0 collect? local screen capture only; save screenshots to artifacts/computer_use/m5v/noncanvas_m5v/); (2) build instruction->control-box annotations (role+text+rect) and split held-out app or held-out screen; (3) report dataset stats and a trivial screenshot-only baseline (e.g., template/color or Qwen3-VL-8B zero-shot click grounding on subset) as blocking-instrument; prereg acceptance 676-ok = dataset JSON + stats + baseline evaluation + docs/state commit/push; 0 training.",
-  "moves": "General GUI screenshot-only path: auto-labeled multi-app control-grounding dataset + baseline (replaces UIA candidate dependency path)",
-  "expected_delta": "artifact dataset (screenshots + annotations JSON, gitignored images + committed manifest JSON) + results/computer_use/m676_grounding_dataset.json + M676_RESULTS.md; docs/state update; 0 train",
-  "stop_rule": "safe UI exploration only: open menus then Esc, dialogs then Cancel/Esc, no file writes/state changes; kill only own app pids (Explorer: WM_CLOSE new window); close any dialog; screenshots/annotations in artifacts; no GIMP/QGIS; no 10^10 claim",
-  "why": "User wants general GUI beyond canvas/Notepad; current non-canvas live uses 7.7k UIA ranker, not 10^8 screenshot-only policy; auto-labeled multi-app screenshots are prerequisite for training screenshot-only general GUI grounding within 10^8 budget",
-  "cost": "~20-25min safe capture/probe, 0 train; today 2026-12-28 train 1/600min collect 0 cap null"
+  "id": "M677-synthetic-noncanvas-gui-renderer-compact-grounding-model",
+  "what": "Bridge toward 10^8 screenshot-only general GUI: (1) implement offline procedural non-canvas GUI screenshot renderer (windows/menus/menu popups/dialogs/toolbars/buttons/inputs/checkboxes/radios/lists/tabs/combos with random layouts/colors/fonts/sizes, CJK+ASCII labels, exact box labels) generating e.g. 3000-5000 labeled images into artifacts/; (2) combine with M676 real 13-state annotations (train_apps vs holdout_apps); (3) train compact screenshot-only control-grounding model <=10^8 params (e.g., text-conditioned heatmap CNN with small char/word embedding or fixed instruction vocabulary) to predict target control center/box from screenshot+instruction; evaluate top1-in-box on held-out real app annotations (SumatraPDF etc.) and synthetic holdout; prereg 677-ok = renderer+dataset+train+eval JSON/MD + check_status_numbers; 0 collection; budget: 1 train <=90min.",
+  "moves": "General GUI screenshot-only learned policy: synthetic renderer + compact <=10^8 grounding model (targets the 8B zero-shot 0/40 failure)",
+  "expected_delta": "synthetic renderer script + dataset manifest + trained checkpoint (gitignored) + m677 JSON/MD with grounding hit rates (real held-out + synthetic); docs/state update; 1 training run",
+  "stop_rule": "offline synthetic only (0 app collection); train <=90min single run, weekday cap 600min; GIMP/QGIS untouched; no tuning on held-out real apps; kill own pids; no 10^10 parity claim",
+  "why": "M676 Qwen8B zero-shot grounding 0/40 shows off-the-shelf VLM cannot localize small desktop controls; need dedicated small screenshot-only policy trained with exact labels, which is prerequisite for 10^8 general GUI claim",
+  "cost": "renderer+train ~15-30min, 0 collect; today 2026-12-28 train 1/600min"
  },
  "attempts": [
   {
@@ -4580,6 +4580,11 @@
    "date": "2026-12-28",
    "action": "M675 Explorer folder navigation, VLC Ctrl+O open dialog Cancel, VS Code Save As residual diagnosis",
    "result": "675-ok: Explorer 3/3, VLC 3/3, VS Code diag added 52 async UI elems pd 0.343; 0 train/0 collect 95.9s"
+  },
+  {
+   "date": "2026-12-28",
+   "action": "M676 multi-app non-canvas screenshot+UIA box dataset harvest + Qwen3-VL-8B 4-bit zero-shot click grounding baseline (40 queries, 800x450 downscale)",
+   "result": "676-ok: 13 screenshots/890 annotations; Qwen 0/40 hit, parse 0 fail, 1.45s/q; full-res run aborted >90min; 0 train 197.7s"
   }
  ],
  "blockers": [
@@ -5541,7 +5546,8 @@
   "m673_noncanvas3_673_ok": "M673 NON-CANVAS EXTENSION 2 673-OK: LibreOffice Writer File->Save As dialog->Cancel 2/3 (trial1 pd 0.107>0.05; all steps/UIA identical), SumatraPDF 2-page Next->Prev UIA scroll state 3/3, Firefox local HTML form autofocus paste M673_OK Enter -> title M673 submitted M673_OK 3/3; total 8/9, 159.5s, 0 train/0 collect, no leftover GUI procs. Cumulative 6 open-source non-canvas apps live (M672: Notepad++/VS Code/VLC; M673: LibreOffice Writer/SumatraPDF/Firefox). Policy is 7,745-param M220 ranker + generic UIA feedback, not 10^8 screenshot-only; canvas C1 still Task A only. Next M674 Calc/VS Code menu/Firefox checkbox tasks. GOAL v3.90 report v3.117.",
   "m674_prep_ready": "M674 prereg + script ready (LibreOffice Calc cell paste/UIA verify, VS Code Ctrl+Shift+S Save As dialog Cancel, Firefox checkbox+select form title verify); small-work prep during <20min window; next run executes; 0 train/0 collect.",
   "m674_noncanvas3_674_ok": "M674 NON-CANVAS TASK-FAMILY EXTENSION 674-OK: LibreOffice Calc paste M674_OK -> Ctrl+S -> save ODS -> verify content.xml token 3/3; Firefox checkbox+select local form -> title 'M674 true blue' 3/3; VS Code command palette Save As native dialog Cancel: steps/dialog_closed/file_unchanged 3/3 but strict restore 0/3 (pd_restore 0.326-0.364, uia_added 46-71). total 6/9, 2 apps pass, 162.2s, 0 train/0 collect, no leftovers. Cumulative 7 open-source non-canvas apps live. Policy is 7,745-param M220 ranker + generic feedback, not 10^8 screenshot-only; canvas C1 still Task A only. Next M675 Explorer/Impress/VLC dialog + VS Code residual diagnosis. GOAL v3.91 report v3.118.",
-  "m675_noncanvas4_675_ok": "M675 NON-CANVAS EXTENSION 4 675-OK: Windows Explorer address-bar navigation 3/3 (UIA root_a.txt -> sub_m675 -> title + marker_675.txt; WM_CLOSE new window only); VLC Ctrl+O native open dialog Cancel 3/3 (pd 0.00028/0.00038/0.00002, UIA 0/0); VS Code Save As cancel residual diagnosis: +52 UIA elements/pd 0.343 are async Chat/Copilot panel/notifications (not action residual). 95.9s, 0 train/0 collect, no leftovers. Cumulative 8 non-canvas apps live. Policy 7,745-param M220 ranker + generic feedback (not 10^8 screenshot-only). Next M676 screenshot-only multi-app control-grounding dataset via UIA boxes + baseline. GOAL v3.92 report v3.119."
+  "m675_noncanvas4_675_ok": "M675 NON-CANVAS EXTENSION 4 675-OK: Windows Explorer address-bar navigation 3/3 (UIA root_a.txt -> sub_m675 -> title + marker_675.txt; WM_CLOSE new window only); VLC Ctrl+O native open dialog Cancel 3/3 (pd 0.00028/0.00038/0.00002, UIA 0/0); VS Code Save As cancel residual diagnosis: +52 UIA elements/pd 0.343 are async Chat/Copilot panel/notifications (not action residual). 95.9s, 0 train/0 collect, no leftovers. Cumulative 8 non-canvas apps live. Policy 7,745-param M220 ranker + generic feedback (not 10^8 screenshot-only). Next M676 screenshot-only multi-app control-grounding dataset via UIA boxes + baseline. GOAL v3.92 report v3.119.",
+  "m676_dataset_and_8b_baseline_676_ok": "M676 NON-CANVAS SCREENSHOT-ONLY DATASET + 8B BASELINE 676-OK: 13 screenshots 2560x1440, 890 UIA auto-labeled control boxes across 5 apps with controls (Writer 332/VLC 235/SumatraPDF 177/Calc 89/NPP 57; Explorer UIA 0 gap); roles Button 246/Edit 242/MenuItem 141/ListItem 106/SplitButton 71/...; holdout apps SumatraPDF+Explorer. Local Qwen3-VL-8B-Instruct 4-bit (8B not 10^10) zero-shot grounding on 40 sampled instructions with 800x450 downscaled input (coords x3.2 to 2560x1440): hit 0/40, parse fail 0, 1.45s/query median, load 27.5s. Initial full-res attempt exceeded 90min single-run cap and was killed; rerun elapsed 197.7s. 0 training. Next M677 procedural synthetic non-canvas GUI renderer + compact <=10^8 screenshot-only grounding model. GOAL v3.93 report v3.120."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -10234,6 +10240,104 @@
      "no general GUI solved or 10^10 parity claim"
     ],
     "evidence": "m675_noncanvas_explorer_vlc.json, M675_RESULTS.md"
+   },
+   "m676_grounding_dataset_qwen_baseline": {
+    "date": "2026-12-28",
+    "status": "ok_dataset_plus_8b_zero_shot_baseline",
+    "dataset": {
+     "n_screenshots": 13,
+     "n_annotations": 890,
+     "screen": [
+      2560,
+      1440
+     ],
+     "screenshots_by_app": {
+      "notepadpp": 2,
+      "vlc": 4,
+      "libreoffice_writer": 3,
+      "libreoffice_calc": 1,
+      "sumatrapdf": 2,
+      "explorer": 1
+     },
+     "annotations_by_app": {
+      "libreoffice_writer": 332,
+      "vlc": 235,
+      "sumatrapdf": 177,
+      "libreoffice_calc": 89,
+      "notepadpp": 57
+     },
+     "roles_top": {
+      "Button": 246,
+      "Edit": 242,
+      "MenuItem": 141,
+      "ListItem": 106,
+      "SplitButton": 71,
+      "TreeItem": 28,
+      "CheckBox": 26,
+      "ComboBox": 20,
+      "TabItem": 6,
+      "RadioButton": 4
+     },
+     "train_apps": [
+      "libreoffice_calc",
+      "libreoffice_writer",
+      "notepadpp",
+      "vlc"
+     ],
+     "holdout_apps": [
+      "explorer",
+      "sumatrapdf"
+     ],
+     "explorer_uia_zero_gap": true
+    },
+    "qwen3vl_8b_4bit_baseline": {
+     "model": "Qwen3-VL-8B-Instruct 4-bit NF4 (8B, not 10^10)",
+     "n": 40,
+     "hit_n": 0,
+     "hit_rate": 0.0,
+     "parse_fail_n": 0,
+     "input_resize": [
+      800,
+      450
+     ],
+     "coord_scale_to_screen": [
+      3.2,
+      3.2
+     ],
+     "load_seconds": 27.5,
+     "gen_seconds_median": 1.45,
+     "per_app": {
+      "libreoffice_writer": {
+       "n": 11,
+       "hit": 0
+      },
+      "vlc": {
+       "n": 14,
+       "hit": 0
+      },
+      "notepadpp": {
+       "n": 7,
+       "hit": 0
+      },
+      "sumatrapdf": {
+       "n": 5,
+       "hit": 0
+      },
+      "libreoffice_calc": {
+       "n": 3,
+       "hit": 0
+      }
+     }
+    },
+    "aborted_fullres_attempt": "initial 2560x1440 Qwen run exceeded 90min single-run cap, killed (no result); rerun used 800x450 downscale + 3.2x coordinate rescale, 197.7s",
+    "boundaries": [
+     "8B not 10^10",
+     "small 40-query sample",
+     "downscaled input limits small text",
+     "Explorer UIA 0 controls",
+     "no screenshot-only small model trained yet"
+    ],
+    "evidence": "m676_grounding_dataset.json, M676_RESULTS.md"
    }
   }
  },
