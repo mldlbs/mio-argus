@@ -1,0 +1,1328 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M680 real-domain mixed fine-tune of M678 GuiGroundV2 on M679 real train_apps 305 vocab annotations + M677 synthetic rehearsal 1:1 at 1024x576 (boxes x2), 12 epochs batch32 Adam lr 3e-4 seed0 (no sweep); eval real holdout SumatraPDF/Explorer 13, real train_apps 305, synthetic holdout 500; 1 training run, 0 collection",
+  "params": 53342,
+  "train_seconds": 88.2,
+  "elapsed_seconds": 97.1,
+  "lr": 0.0003,
+  "epochs": 12,
+  "batch": 32,
+  "pos_weight": 20.0,
+  "res": [
+   1024,
+   576
+  ],
+  "n_real_train": 305,
+  "n_real_holdout": 13,
+  "n_synth_rehearsal_per_epoch": 305,
+  "loss_history": [
+   {
+    "epoch": 1,
+    "bce": 0.02221
+   },
+   {
+    "epoch": 2,
+    "bce": 0.0164
+   },
+   {
+    "epoch": 3,
+    "bce": 0.01475
+   },
+   {
+    "epoch": 4,
+    "bce": 0.01379
+   },
+   {
+    "epoch": 5,
+    "bce": 0.01353
+   },
+   {
+    "epoch": 6,
+    "bce": 0.01315
+   },
+   {
+    "epoch": 7,
+    "bce": 0.01279
+   },
+   {
+    "epoch": 8,
+    "bce": 0.01256
+   },
+   {
+    "epoch": 9,
+    "bce": 0.01231
+   },
+   {
+    "epoch": 10,
+    "bce": 0.0119
+   },
+   {
+    "epoch": 11,
+    "bce": 0.01186
+   },
+   {
+    "epoch": 12,
+    "bce": 0.01156
+   }
+  ]
+ },
+ "results": {
+  "real_1024x576": {
+   "overall": {
+    "n": 318,
+    "hit_n": 48,
+    "hit_rate": 0.1509,
+    "chance_area_mean": 0.000364
+   },
+   "holdout_apps": {
+    "n": 13,
+    "hit_n": 2,
+    "hit_rate": 0.1538,
+    "chance_area_mean": 0.000266
+   },
+   "train_apps": {
+    "n": 305,
+    "hit_n": 46,
+    "hit_rate": 0.1508,
+    "chance_area_mean": 0.000368
+   },
+   "by_app": {
+    "libreoffice_calc": {
+     "n": 86,
+     "hit_n": 17,
+     "hit_rate": 0.1977,
+     "chance_area_mean": 0.000375
+    },
+    "libreoffice_writer": {
+     "n": 140,
+     "hit_n": 18,
+     "hit_rate": 0.1286,
+     "chance_area_mean": 0.000352
+    },
+    "notepadpp": {
+     "n": 69,
+     "hit_n": 9,
+     "hit_rate": 0.1304,
+     "chance_area_mean": 0.000402
+    },
+    "sumatrapdf": {
+     "n": 13,
+     "hit_n": 2,
+     "hit_rate": 0.1538,
+     "chance_area_mean": 0.000266
+    },
+    "vlc": {
+     "n": 10,
+     "hit_n": 2,
+     "hit_rate": 0.2,
+     "chance_area_mean": 0.000303
+    }
+   }
+  },
+  "real_1280x720": {
+   "overall": {
+    "n": 318,
+    "hit_n": 35,
+    "hit_rate": 0.1101,
+    "chance_area_mean": 0.000364
+   },
+   "holdout_apps": {
+    "n": 13,
+    "hit_n": 2,
+    "hit_rate": 0.1538,
+    "chance_area_mean": 0.000266
+   },
+   "train_apps": {
+    "n": 305,
+    "hit_n": 33,
+    "hit_rate": 0.1082,
+    "chance_area_mean": 0.000368
+   },
+   "by_app": {
+    "libreoffice_calc": {
+     "n": 86,
+     "hit_n": 6,
+     "hit_rate": 0.0698,
+     "chance_area_mean": 0.000375
+    },
+    "libreoffice_writer": {
+     "n": 140,
+     "hit_n": 18,
+     "hit_rate": 0.1286,
+     "chance_area_mean": 0.000352
+    },
+    "notepadpp": {
+     "n": 69,
+     "hit_n": 9,
+     "hit_rate": 0.1304,
+     "chance_area_mean": 0.000402
+    },
+    "sumatrapdf": {
+     "n": 13,
+     "hit_n": 2,
+     "hit_rate": 0.1538,
+     "chance_area_mean": 0.000266
+    },
+    "vlc": {
+     "n": 10,
+     "hit_n": 0,
+     "hit_rate": 0.0,
+     "chance_area_mean": 0.000303
+    }
+   }
+  },
+  "synthetic_holdout_500_512": {
+   "n": 500,
+   "hit_n": 214,
+   "hit_rate": 0.428
+  }
+ },
+ "hits": {
+  "real_1024": [
+   {
+    "app": "notepadpp",
+    "state": "main",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_File",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Edit",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Search",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_View",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Encoding",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Language",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Settings",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Tools",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "vlc",
+    "state": "main",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "vlc",
+    "state": "tools_menu",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "属性",
+    "vocab_word": "属性",
+    "is_holdout": false,
+    "box_scaled": [
+     1009.2,
+     60.8,
+     13.2,
+     14.0
+    ],
+    "pred_xy_in": [
+     1022.0,
+     70.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_文件",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_文件",
+    "text": "属性",
+    "vocab_word": "属性",
+    "is_holdout": false,
+    "box_scaled": [
+     1009.2,
+     60.8,
+     13.2,
+     14.0
+    ],
+    "pred_xy_in": [
+     1022.0,
+     70.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_编辑",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_编辑",
+    "text": "属性",
+    "vocab_word": "属性",
+    "is_holdout": false,
+    "box_scaled": [
+     1009.2,
+     60.8,
+     13.2,
+     14.0
+    ],
+    "pred_xy_in": [
+     1022.0,
+     70.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_视图",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_视图",
+    "text": "属性",
+    "vocab_word": "属性",
+    "is_holdout": false,
+    "box_scaled": [
+     1009.2,
+     60.8,
+     13.2,
+     14.0
+    ],
+    "pred_xy_in": [
+     1022.0,
+     70.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_插入",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_插入",
+    "text": "属性",
+    "vocab_word": "属性",
+    "is_holdout": false,
+    "box_scaled": [
+     1009.2,
+     60.8,
+     13.2,
+     14.0
+    ],
+    "pred_xy_in": [
+     1022.0,
+     70.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_格式",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_格式",
+    "text": "属性",
+    "vocab_word": "属性",
+    "is_holdout": false,
+    "box_scaled": [
+     1009.2,
+     60.8,
+     13.2,
+     14.0
+    ],
+    "pred_xy_in": [
+     1022.0,
+     70.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_工具",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_工具",
+    "text": "属性",
+    "vocab_word": "属性",
+    "is_holdout": false,
+    "box_scaled": [
+     1009.2,
+     60.8,
+     13.2,
+     14.0
+    ],
+    "pred_xy_in": [
+     1022.0,
+     70.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_表格",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_表格",
+    "text": "属性",
+    "vocab_word": "属性",
+    "is_holdout": false,
+    "box_scaled": [
+     1009.2,
+     60.8,
+     13.2,
+     14.0
+    ],
+    "pred_xy_in": [
+     1022.0,
+     70.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_窗口",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_窗口",
+    "text": "属性",
+    "vocab_word": "属性",
+    "is_holdout": false,
+    "box_scaled": [
+     1009.2,
+     60.8,
+     13.2,
+     14.0
+    ],
+    "pred_xy_in": [
+     1022.0,
+     70.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "main",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1004.8,
+     0.0,
+     19.2,
+     8.8
+    ],
+    "pred_xy_in": [
+     1022.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   }
+  ],
+  "real_1280": [
+   {
+    "app": "notepadpp",
+    "state": "main",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_File",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Edit",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Search",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_View",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Encoding",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Language",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Settings",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_Tools",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "属性",
+    "vocab_word": "属性",
+    "is_holdout": false,
+    "box_scaled": [
+     1261.5,
+     76.0,
+     16.5,
+     17.5
+    ],
+    "pred_xy_in": [
+     1278.0,
+     82.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_文件",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_文件",
+    "text": "属性",
+    "vocab_word": "属性",
+    "is_holdout": false,
+    "box_scaled": [
+     1261.5,
+     76.0,
+     16.5,
+     17.5
+    ],
+    "pred_xy_in": [
+     1278.0,
+     82.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_编辑",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_编辑",
+    "text": "属性",
+    "vocab_word": "属性",
+    "is_holdout": false,
+    "box_scaled": [
+     1261.5,
+     76.0,
+     16.5,
+     17.5
+    ],
+    "pred_xy_in": [
+     1278.0,
+     82.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_视图",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_视图",
+    "text": "属性",
+    "vocab_word": "属性",
+    "is_holdout": false,
+    "box_scaled": [
+     1261.5,
+     76.0,
+     16.5,
+     17.5
+    ],
+    "pred_xy_in": [
+     1278.0,
+     82.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_插入",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_插入",
+    "text": "属性",
+    "vocab_word": "属性",
+    "is_holdout": false,
+    "box_scaled": [
+     1261.5,
+     76.0,
+     16.5,
+     17.5
+    ],
+    "pred_xy_in": [
+     1278.0,
+     82.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_格式",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_格式",
+    "text": "属性",
+    "vocab_word": "属性",
+    "is_holdout": false,
+    "box_scaled": [
+     1261.5,
+     76.0,
+     16.5,
+     17.5
+    ],
+    "pred_xy_in": [
+     1278.0,
+     82.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_工具",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_工具",
+    "text": "属性",
+    "vocab_word": "属性",
+    "is_holdout": false,
+    "box_scaled": [
+     1261.5,
+     76.0,
+     16.5,
+     17.5
+    ],
+    "pred_xy_in": [
+     1278.0,
+     82.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_表格",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_表格",
+    "text": "属性",
+    "vocab_word": "属性",
+    "is_holdout": false,
+    "box_scaled": [
+     1261.5,
+     76.0,
+     16.5,
+     17.5
+    ],
+    "pred_xy_in": [
+     1278.0,
+     82.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_窗口",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_窗口",
+    "text": "属性",
+    "vocab_word": "属性",
+    "is_holdout": false,
+    "box_scaled": [
+     1261.5,
+     76.0,
+     16.5,
+     17.5
+    ],
+    "pred_xy_in": [
+     1278.0,
+     82.0
+    ],
+    "hit": true,
+    "area_frac": 0.000313
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "main",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "menu_文件",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "menu_编辑",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "is_holdout": false,
+    "box_scaled": [
+     1256.0,
+     0.0,
+     24.0,
+     11.0
+    ],
+    "pred_xy_in": [
+     1278.0,
+     6.0
+    ],
+    "hit": true,
+    "area_frac": 0.000286
+   }
+  ]
+ },
+ "verdict": "680-ok"
+}

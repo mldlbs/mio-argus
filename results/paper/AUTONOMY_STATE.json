@@ -1,19 +1,19 @@
 {
- "version": 922,
- "updated": "2026-12-28T18:12:45",
- "last_run": "2026-12-28T18:12:45",
+ "version": 923,
+ "updated": "2026-12-28T18:42:22",
+ "last_run": "2026-12-28T18:42:22",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M680-realmix-finetune-gui-ground-v2",
-  "what": "M680 real-domain fine-tune of GuiGroundV2 (1 train <=90min, 0 collection): load M678 checkpoint 53,342 params; fine-tune at 1024x576 (cell=4px) on M679 real train_apps vocab-matched 305 annotations (Writer/Calc/Notepad++/VLC; exclude holdout SumatraPDF/Explorer) mixed with synthetic M677 rehearsal (e.g., 1:1 or 1:2 real:synth per batch, upsampled synthetic at 1024 by 2x or render-compatible resize) for 10-20 epochs seed0 Adam 1e-4/5e-4 (choose one fixed lr without sweep); evaluate real M679 train_apps (overfit sanity) and holdout SumatraPDF (13) + synthetic holdout (resized 1024? eval native 512) top1-in-box; prereg 680-ok = training+eval JSON/MD+check_status_numbers; honest negative if still low.",
-  "moves": "Screenshot-only general GUI: test whether real-domain fine-tuning + synthetic rehearsal can close synthetic→real gap (M679 real train_apps 305 annotations)",
-  "expected_delta": "m680 JSON/MD with real train_apps/holdout hit rates + synthetic retention; docs/state update; 1 train <=90min; 0 collect",
-  "stop_rule": "1 train <=90min seed0 fixed lr (no hyperparam sweep); no tuning on holdout SumatraPDF; GIMP/QGIS untouched; 0 collection; kill own pids; if real holdout still 0 record negative boundary and plan larger real data/vocab/domain randomization",
-  "why": "M679 showed zero-shot real 0/318 all resolutions; need test whether any real-domain adaptation is possible with current architecture and 305 real train annotations",
-  "cost": "~5-15min train+eval, 0 collect; today 2026-12-28 train 3/600min 27.56min"
+  "id": "M681-expanded-vocab-multires-joint-gui-grounding",
+  "what": "M681 expanded-vocab multi-resolution screenshot-only grounding (1 train <=90min, 0 collection): (1) derive vocab of ~100 high-frequency control labels from M679 train_apps annotations (no holdout labels used for vocab selection? vocabulary is generic; still derive from train_apps only to be clean); (2) extend synthetic renderer to render expanded vocab (PIL CJK+ASCII fonts) generate ~4000 train/500 holdout 512x288 images balanced over vocab; (3) train per-word heatmap GuiGroundV2-style model (head ~100 channels) jointly on native 512x288 synthetic (multi-scale input 512/768/1024 random?) + real train_apps annotations (~all 2533 minus holdout) at 1024x576, with real:synth mix and native-scale synthetic samples to prevent forgetting; (4) eval real holdout_apps SumatraPDF all annotations matched to new vocab + real train_apps + synthetic holdout 512; report hit/chance and whether hits exceed close-button shortcut (non-close hit rate); prereg 681-ok = train+eval JSON/MD+check_status_numbers.",
+  "moves": "Screenshot-only general GUI: expand vocab/real coverage + joint native multi-resolution training to attack M680 shortcut/forgetting failure",
+  "expected_delta": "new synthetic dataset expanded vocab + m681 checkpoint + JSON/MD with synthetic holdout, real holdout/train hit rates and close-button-adjusted metric; 1 train <=90min; 0 collect",
+  "stop_rule": "offline synthetic + existing M679 real train_apps only; no real holdout tuning; 1 train seed0 <=90min; GIMP/QGIS untouched; 0 collect; report honest if real still shortcut/low",
+  "why": "M680 showed real signal 0.151 but dominated by close-button shortcut and forgetting; need vocab coverage (318/2533) and native-scale joint training",
+  "cost": "~5-10min render+train, 0 collect; today 2026-12-28 train 4/600min 29.03min"
  },
  "attempts": [
   {
@@ -4600,6 +4600,11 @@
    "date": "2026-12-28",
    "action": "M679 safe capture expanded real multi-app screenshot/UIA dataset (34 states/2533 annotations) + frozen M678 model 3-resolution real zero-shot eval",
    "result": "679-ok: 34 screenshots/2533 annotations/vocab matched 318; zero-shot 0/318 at 512/1024/1280; 0 train/0 collect 127.9s"
+  },
+  {
+   "date": "2026-12-28",
+   "action": "M680 real-domain mixed fine-tune GuiGroundV2 on M679 train_apps 305 + synthetic rehearsal 1:1 at 1024x576 12ep lr3e-4 + real holdout/train/synthetic eval",
+   "result": "680-ok: real 1024 48/318=0.151 (holdout Sumatra 2/13 close-button shortcut); synth retention 0.748->0.428; 1 train 1.47min 0 collect"
   }
  ],
  "blockers": [
@@ -4637,8 +4642,8 @@
  ],
  "budget": {
   "date": "2026-12-28",
-  "train_runs_today": 3,
-  "train_minutes_today": 27.56,
+  "train_runs_today": 4,
+  "train_minutes_today": 29.03,
   "train_minutes_cap": 600,
   "nonworkday_train_runs_cap": 3,
   "cap_basis": "2026-12-28 is Monday (weekday): <=600 training minutes/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
@@ -5565,7 +5570,8 @@
   "m676_dataset_and_8b_baseline_676_ok": "M676 NON-CANVAS SCREENSHOT-ONLY DATASET + 8B BASELINE 676-OK: 13 screenshots 2560x1440, 890 UIA auto-labeled control boxes across 5 apps with controls (Writer 332/VLC 235/SumatraPDF 177/Calc 89/NPP 57; Explorer UIA 0 gap); roles Button 246/Edit 242/MenuItem 141/ListItem 106/SplitButton 71/...; holdout apps SumatraPDF+Explorer. Local Qwen3-VL-8B-Instruct 4-bit (8B not 10^10) zero-shot grounding on 40 sampled instructions with 800x450 downscaled input (coords x3.2 to 2560x1440): hit 0/40, parse fail 0, 1.45s/query median, load 27.5s. Initial full-res attempt exceeded 90min single-run cap and was killed; rerun elapsed 197.7s. 0 training. Next M677 procedural synthetic non-canvas GUI renderer + compact <=10^8 screenshot-only grounding model. GOAL v3.93 report v3.120.",
   "m677_synth_ground_677_ok_acceptance_missed": "M677 SYNTHETIC GUI GROUNDING 677-OK (acceptance reference missed): 3000/500 synthetic 512x288 46-word images; GuiGroundNet 107,249 params 25 epochs BCE 0.14076->0.02861 (train 141.9s, 0 collect); synthetic holdout top1-in-box 217/500=0.434 (<0.70 reference); real M676 zero-shot transfer 3/93=0.0323 (holdout SumatraPDF+Explorer 0/10; chance area 0.00045; hits near top-left cell coincidence). Causes: weak word conditioning, 16px cell vs real 3-8px boxes, synthetic-real domain gap. Next M678 per-word heatmap head + stride4 fine map + subcell offset + 60ep + domain randomization. Budget today train runs 2/600min 23.72min. GOAL v3.94 report v3.121.",
   "m678_gui_ground_v2_678_ok_synth_pass_real_zero": "M678 SCREENSHOT-ONLY GUI GROUNDING V2 678-OK: 53,342-param GuiGroundV2 (per-word 46-channel heatmap head, stride-4 128x72 cell=4px, 30ep BCE 0.25134->0.01401, train 230.5s, 0 collect); synthetic holdout top1-in-box 374/500=0.748 (>=0.70 reference met; M677 0.434); real M676 zero-shot 0/93 (holdout 0/10, no coincidences; synthetic-real domain gap). Budget today train 3/600min 27.56min. Next M679 expand real multi-app screenshot/UIA dataset + domain-gap diagnosis + real fine-tune/higher-res plan. GOAL v3.95 report v3.122.",
-  "m679_real_dataset_expansion_679_ok": "M679 REAL DATASET EXPANSION + DOMAIN-GAP DIAGNOSIS 679-OK: 34 screenshots 2560x1440 / 2533 UIA annotations (Writer 1009/Calc 769/NPP 322/VLC 235/Sumatra 198; Explorer UIA 0; VLC 7 menus missed parenthesized labels); only 318/2533 match 46-word vocab. Frozen M678 synthetic-only model real zero-shot 0/318 at 512x288, 1024x576, 1280x720 (holdout 0/13, train_apps 0/305; chance 0.000364). 0 train/0 collect 127.9s, no leftovers. Next M680 real-domain fine-tune on train_apps 318 + synthetic rehearsal at 1024x576. GOAL v3.96 report v3.123."
+  "m679_real_dataset_expansion_679_ok": "M679 REAL DATASET EXPANSION + DOMAIN-GAP DIAGNOSIS 679-OK: 34 screenshots 2560x1440 / 2533 UIA annotations (Writer 1009/Calc 769/NPP 322/VLC 235/Sumatra 198; Explorer UIA 0; VLC 7 menus missed parenthesized labels); only 318/2533 match 46-word vocab. Frozen M678 synthetic-only model real zero-shot 0/318 at 512x288, 1024x576, 1280x720 (holdout 0/13, train_apps 0/305; chance 0.000364). 0 train/0 collect 127.9s, no leftovers. Next M680 real-domain fine-tune on train_apps 318 + synthetic rehearsal at 1024x576. GOAL v3.96 report v3.123.",
+  "m680_realmix_680_ok_close_shortcut": "M680 GUI GROUNDING REAL-MIX FINETUNE 680-OK (signal 0.151 mostly shortcut): M678 checkpoint fine-tuned on M679 real train_apps 305 + synthetic rehearsal 305/ep (1:1, upscaled 1024x576), 12ep lr3e-4 seed0, train 88.2s, 0 collect. Real 1024x576 48/318=0.1509 (chance 0.000364); holdout SumatraPDF 2/13=0.1538; train_apps 46/305; 1280x720 35/318=0.1101; synthetic holdout 512 dropped 0.748->0.428 (forgetting). Hit analysis: mostly repeated top-right close button '关闭' predictions; holdout hits both close button -> universal window template shortcut, not broad control grounding. Budget today train 4/600min 29.03min. Next M681 expanded vocab 100+ real labels + native multi-resolution joint training. GOAL v3.97 report v3.124."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -10526,6 +10532,95 @@
     },
     "conclusion": "Expanded real multi-app dataset 34 screenshots/2533 UIA boxes; only 318 match 46-word vocab. M678 synthetic-only GuiGroundV2 zero-shot real transfer is 0/318 at 512x288, 1024x576, 1280x720 (chance 0.000364) -> severe synthetic-real domain gap + vocab coverage gap; higher resolution alone does not help. 0 train/0 collect 127.9s. Next M680 real-domain fine-tune on train_apps 318 + synthetic rehearsal at 1024x576, eval real holdout SumatraPDF/train_apps honestly.",
     "evidence": "m679_real_dataset.json, M679_RESULTS.md"
+   },
+   "m680_realmix_finetune": {
+    "date": "2026-12-28",
+    "status": "trained_ok_real_signal_0.151_mostly_close_button_shortcut_forgetting",
+    "params": 53342,
+    "init": "m678_gui_ground_v2",
+    "lr": 0.0003,
+    "epochs": 12,
+    "batch": 32,
+    "res": [
+     1024,
+     576
+    ],
+    "n_real_train": 305,
+    "n_real_holdout": 13,
+    "synth_rehearsal_per_epoch": 305,
+    "train_seconds": 88.2,
+    "train_minutes": 1.47,
+    "elapsed_seconds": 97.1,
+    "loss_history": [
+     0.02221,
+     0.0164,
+     0.01475,
+     0.01379,
+     0.01353,
+     0.01315,
+     0.01279,
+     0.01256,
+     0.01231,
+     0.0119,
+     0.01186,
+     0.01156
+    ],
+    "real_1024": {
+     "n": 318,
+     "hit": 48,
+     "hit_rate": 0.1509,
+     "chance": 0.000364,
+     "holdout": {
+      "n": 13,
+      "hit": 2,
+      "hit_rate": 0.1538
+     },
+     "train": {
+      "n": 305,
+      "hit": 46,
+      "hit_rate": 0.1508
+     },
+     "by_app": {
+      "libreoffice_calc": {
+       "n": 86,
+       "hit": 17
+      },
+      "libreoffice_writer": {
+       "n": 140,
+       "hit": 18
+      },
+      "notepadpp": {
+       "n": 69,
+       "hit": 9
+      },
+      "vlc": {
+       "n": 10,
+       "hit": 2
+      },
+      "sumatrapdf": {
+       "n": 13,
+       "hit": 2
+      }
+     },
+     "hit_analysis": "mostly repeated top-right close button '关闭' predictions at (1022,6); holdout SumatraPDF 2 hits both close button main/page2 -> template shortcut not general grounding"
+    },
+    "real_1280": {
+     "n": 318,
+     "hit": 35,
+     "hit_rate": 0.1101,
+     "holdout": {
+      "n": 13,
+      "hit": 2
+     }
+    },
+    "synthetic_holdout_512": {
+     "n": 500,
+     "hit": 214,
+     "hit_rate": 0.428,
+     "note": "forgetting from M678 0.748 despite 1:1 upscaled rehearsal"
+    },
+    "conclusion": "Real-domain fine-tune produced 15.1% real hits (400x chance) but dominated by universal close-button shortcut; holdout Sumatra 2/13 both close button; synthetic retention dropped 0.748->0.428. Need expanded vocab (100+ real labels), joint multi-resolution training (native 512 synth + real 1024) and more real data to suppress shortcuts/forgetting. 1 training run 1.47min, 0 collection.",
+    "evidence": "m680_realmix_finetune.json, M680_RESULTS.md"
    }
   }
  },
