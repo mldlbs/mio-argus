@@ -1336,3 +1336,4 @@ M623 采集摘要（`m623_gimp_seed61_eval_collection.json`）：20/20 任务 va
 | 2026-12-29 | v3.144 | M700 OCR 预处理 sweep+GT 重复审计+冻结 M687 去重重评 **700-ok**（0 训练/0 采集 302.8s；数据集重复 17.39%（915/5262），legacy holdout 99/111 重复；OCR 预处理未提升召回 train strict 3.4–4.6%/loose 25–30%；M687 42/333 拆分重复标签 9.09%、唯一标签 41.67%；下一步 M701 tile3/低阈值 sweep） |
 | 2026-12-29 | v3.145 | M701 OCR 召回抢救 sweep 2 **701-ok（未突破，记录 OCR 边界）**（train strict 覆盖 3.42–3.99%/loose 最高 31.62%，holdout top1 4.50%；0 训练/0 采集 345.5s；下一步 M702 去重 GT 训练 crop v11） |
 | 2026-12-29 | v3.146 | M702 crop v11 去重 GT 重训 **702-ok（负结果）**（去 393/2009 重复后 train 1616；legacy 34/333=10.21% vs M687 12.61%；unique 6/36=16.67% vs 41.67%；dedup_first 25.49% vs 33.33%；train dedup 86.92%；4.18min 1 训练 0 采集；M687 仍最佳，下一步 M703 live UIA 新应用任务） |
+| 2026-12-29 | v3.147 | M703 live 新应用任务 **partial 0/3**（Impress 保存成功文字未落地；Firefox 误选 Search TabItem；VS Code Ctrl+Shift+S 未弹框/基线 UIA 不稳；230.9s 0 训练/0 采集；M220 ranker OK；下一步 M704 修正重跑） |
