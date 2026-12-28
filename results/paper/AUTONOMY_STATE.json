@@ -1,19 +1,19 @@
 {
- "version": 933,
- "updated": "2026-12-28T23:45:59",
- "last_run": "2026-12-28T23:45:59",
+ "version": 934,
+ "updated": "2026-12-29T00:17:37",
+ "last_run": "2026-12-29T00:17:37",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M690-chrome-headless-webgui-crop-v7",
-  "what": "M690 add real-font web GUI data via local Chrome headless rendering (0 collection, 1 train <=90min): (1) program procedural local HTML pages rendered offline by Chrome headless --screenshot at 2560x1440 (absolute CSS layout of menubar/buttons/inputs/checkboxes/select/lists/tabs/dialog cards using Chinese+English labels similar to real apps; exact element boxes known from CSS) — e.g., 60-100 train pages + 15-20 held-out web pages (different layouts/themes); save screenshots to artifacts + annotations JSON m690_web_dataset.json; verify Chrome headless works offline with temp profile; (2) merge M690 web annotations with M679+M683+M685+M686 real app annotations (matching vocab80 shortcut-filtered, derive vocab from train_apps real + web train, exclude holdout labels? web holdout labels can match real vocab); (3) train crop v7 with M687 config (GuiGroundV5 197,360 params, mild aug 0.9-1.1, 35ep seed0) on combined data; eval real holdout SumatraPDF crops + web holdout crops + train sanity vs M687 (0.1261 holdout); (4) write JSON/MD, docs/state, check_status_numbers, commit/push.",
-  "moves": "Screenshot-only general GUI: add real-browser-font web GUI domain via local Chrome headless rendering (breaks app diversity/data bottleneck without UIA dependence)",
-  "expected_delta": "m690 web dataset manifest/stats + crop v7 JSON/MD with real SumatraPDF holdout + web holdout crop hit rates; checkpoint; docs/state; 1 train <=90min; 0 collect",
-  "stop_rule": "offline local HTML render only (0 collection); 1 train seed0 <=90min; no real holdout tuning; GIMP/QGIS untouched; kill own pids; if web/real holdout doesn't improve record boundary and consider full-screen sliding/localization evaluation; no 10^10 claim",
-  "why": "M689 ensemble/TTA did not improve holdout; real app data limited (77 screens, one holdout app, UIA gaps for new apps); Chrome headless HTML pages give real browser fonts/antialias with exact boxes and new domain/diversity at zero collection cost",
-  "cost": "~5-10min render+train/eval, 0 collect; today 2026-12-28 train 12/600min 53.20min"
+  "id": "M691-fullscreen-sliding-eval-m687",
+  "what": "M691 full-screen sliding-window localization evaluation (blocking-instrument, 0 train/0 collect) of best M687 crop model (policy_gui_ground_m687_crop_v5.pt, 197,360 params): for holdout SumatraPDF screens (M679+M683+M686 3 states, 111 matched annotations) and sample train_apps screens, slide 512x288 windows (stride 128x96 or 64x48) across 2560x1440, compute selected-word heatmap logits per window, map cells to full-screen max logit map, global argmax -> predicted click; evaluate top1-in-box vs random/area chance and center prior; measure runtime; also report crop-oracle upper bound (M687 eval) and failure examples; write JSON/MD, docs/state, check_status_numbers, commit/push.",
+  "moves": "Screenshot-only general GUI: measure crop->full-screen localization gap for best M687 model (blocking instrument for next full-screen policy design)",
+  "expected_delta": "m691 JSON/MD with full-screen top1-in-box hit rates vs chance/center prior on holdout SumatraPDF and train sanity screens; runtime; docs/state update; 0 train/0 collect",
+  "stop_rule": "evaluation only: 0 training, 0 collection; frozen M687 model; no tuning; GIMP/QGIS untouched; no 10^10 claim",
+  "why": "M687 crop model reached 12.6% holdout on random-offset crops centered near target; real deployment needs full-screen localization; quantify gap before designing sliding-window/candidate proposal policy",
+  "cost": "~2-5min eval, 0 collect; today 2026-12-29 train 1/600min 4.21min"
  },
  "attempts": [
   {
@@ -4650,6 +4650,11 @@
    "date": "2026-12-28",
    "action": "M689 train M687-config seed1 + evaluate seed0/seed1/2-seed ensemble/scale TTA on holdout SumatraPDF and train crops",
    "result": "689-ok holdout not improved: seed0 42/333=0.1261 best; seed1 25=0.0751; ens 38=0.1141; TTA lower; train ens 0.777; 1 train ~4.27min 0 collect"
+  },
+  {
+   "date": "2026-12-29",
+   "action": "M690 render 75 Chrome headless local HTML web-GUI pages + merged crop v7 train (real 1876 + web 2932) + real/web holdout eval",
+   "result": "690-ok negative: real holdout 23/333=0.0691 (M687 0.1261); train 0.603 (0.756); web holdout 0.0467<chance 0.0632; 1 train 4.21min 0 collect"
   }
  ],
  "blockers": [
@@ -4686,12 +4691,12 @@
   }
  ],
  "budget": {
-  "date": "2026-12-28",
-  "train_runs_today": 12,
-  "train_minutes_today": 53.2,
+  "date": "2026-12-29",
+  "train_runs_today": 1,
+  "train_minutes_today": 4.21,
   "train_minutes_cap": 600,
   "nonworkday_train_runs_cap": 3,
-  "cap_basis": "2026-12-28 is Monday (weekday): <=600 training minutes/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
+  "cap_basis": "2026-12-29 is weekday: <=600 training minutes/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 0,
   "collect_cap": null,
   "collect_cap_note": "unlimited per user approval 2026-12-20 (docs/AUTONOMY.md v1.8)"
@@ -5626,7 +5631,8 @@
   "m687_crop_v5_687_ok_broke_plateau": "M687 CROP V5 687-OK (broke plateau): wider CNN GuiGroundV5 197,360 params (3->32 s2->64 s2->96 s1->128 s1 + per-word 80-ch head) + scale jitter 0.9-1.1/photometric/noise/blur aug; same merged 77 screens/1876 train annotations vocab80; 35ep batch32 lr1e-3 seed0 train 255.1s (4.25min), total 262.2s, 0 collect; BCE 0.22288->0.02906. Holdout SumatraPDF crops 42/333=0.1261 vs chance 0.019662 (6.41x; M686 0.0661, +91% relative; labels 打开16/修改日期13/名称7/帮助3/类型2/大小1 diverse non-shortcut). Train sanity 907/1200=0.7558 (Writer 545/663=0.822, Calc 291/426=0.683, VLC 71/111=0.640; M686 0.593). Still low absolute 12.6%, one holdout app 111 annotations. Budget today train 10/600min 39.47min. Next M688 crop v6 ~0.5-1M params + stronger aug 40ep. GOAL v3.104 report v3.131.",
   "m688_crop_v6_688_ok_holdout_worse": "M688 CROP V6 688-OK (holdout worse): larger GuiGroundV6 583,856 params + stronger aug (scale 0.85-1.15, rotation +-3deg p0.3, brightness/contrast 0.7-1.3, noise 0.03, blur p0.3, posterize p0.2) 40ep batch32 lr1e-3 seed0 train 567.3s (9.46min), total 576.7s, 0 collect; BCE 0.21345->0.02628. Holdout SumatraPDF 28/333=0.0841 vs chance 0.019662 (M687 42/333=0.1261, -33% relative); train sanity 895/1200=0.746 (M687 0.756). M687 best config remains 197,360 params + mild aug 0.9-1.1. Budget today train 11/600min 48.92min. Next M689 M687-config seed1 + 2-seed ensemble/TTA eval. GOAL v3.105 report v3.132.",
   "m689_prep_ready": "M689 prereg + script ready (M687-config seed1 train + 2-seed ensemble + scale TTA eval); small-work prep; next run executes; 0 collect.",
-  "m689_seed1_ensemble_tta_689_ok_not_improved": "M689 SEED1 + ENSEMBLE/TTA 689-OK (holdout not improved): same M687 config trained seed1 (~256s, 197,360 params, 35ep, 0 collect; eval rerun 13.6s reused ckpt after affine_grid/list bugs fixed). Holdout SumatraPDF 333 crops: seed0 42=0.1261 best; seed1 25=0.0751 (high seed variance); 2-seed ens 38=0.1141; seed0+TTA 28=0.0841; seed1+TTA 25=0.0751; ens+TTA 27=0.0811. Train sanity 1200: seed0 907=0.756, seed1 892=0.743, ens 932=0.777, ens+TTA 941=0.784. Ensemble/TTA not better on holdout; M687 seed0 remains best. Budget today train 12/600min 53.20min. Next M690 Chrome headless rendered local HTML web-GUI dataset (real browser fonts, exact CSS boxes) + crop v7 training/eval. GOAL v3.106 report v3.133."
+  "m689_seed1_ensemble_tta_689_ok_not_improved": "M689 SEED1 + ENSEMBLE/TTA 689-OK (holdout not improved): same M687 config trained seed1 (~256s, 197,360 params, 35ep, 0 collect; eval rerun 13.6s reused ckpt after affine_grid/list bugs fixed). Holdout SumatraPDF 333 crops: seed0 42=0.1261 best; seed1 25=0.0751 (high seed variance); 2-seed ens 38=0.1141; seed0+TTA 28=0.0841; seed1+TTA 25=0.0751; ens+TTA 27=0.0811. Train sanity 1200: seed0 907=0.756, seed1 892=0.743, ens 932=0.777, ens+TTA 941=0.784. Ensemble/TTA not better on holdout; M687 seed0 remains best. Budget today train 12/600min 53.20min. Next M690 Chrome headless rendered local HTML web-GUI dataset (real browser fonts, exact CSS boxes) + crop v7 training/eval. GOAL v3.106 report v3.133.",
+  "m690_web_crop_v7_690_ok_negative": "M690 CHROME HEADLESS WEB DATA + CROP V7 690-OK (negative dilution): 75 rendered local HTML pages (60 train/15 hold, 2560x1440, real browser fonts, exact CSS boxes; train 2932/hold 718 controls, render 51.0s, 0 collect). Merged with real 1876 train annotations, GuiGroundV5 197,360 params 35ep 252.3s (BCE 0.24032->0.05852). Real holdout SumatraPDF 23/333=0.0691 vs M687 42/333=0.1261 (-45%); real train sanity 724/1200=0.603 vs 0.756; web holdout 35/750=0.0467 < chance 0.0632. Web domain diluted real; M687 real-only remains best. Budget 2026-12-29 reset: train 1/600min 4.21min. GOAL v3.107 report v3.134 state v934. Next M691 full-screen sliding-window eval of M687 best model (blocking instrument)."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -11570,6 +11576,83 @@
     },
     "conclusion": "M687-config seed1 (197,360 params, 35ep ~256s) + 2-seed probability ensemble + scale TTA (0.95/1.0/1.05): holdout SumatraPDF seed0 remains best 42/333=0.1261; seed1 25/333=0.0751 (high seed variance); ens 38/333=0.1141; TTA hurt (0.0841/0.0751/0.0811). Train sanity improved slightly with ensemble/TTA (ens 0.7767, ens_tta 0.7842 vs seed0 0.7558) but holdout not. Ensemble/TTA negative for holdout. Next M690 Chrome headless rendered local HTML web-GUI dataset (exact CSS boxes) + crop v7 training on merged real+web data; evaluate real SumatraPDF holdout + web holdout.",
     "evidence": "m689_m687_seed1_ensemble_tta.json, M689_RESULTS.md"
+   },
+   "m690_web_dataset_crop_v7": {
+    "date": "2026-12-29",
+    "status": "trained_ok_negative_web_dilution",
+    "params": 197360,
+    "vocab_size": 80,
+    "epochs": 35,
+    "batch": 32,
+    "lr": 0.001,
+    "train_seconds": 252.3,
+    "train_minutes": 4.21,
+    "web_render_seconds": 51.0,
+    "elapsed_seconds": 314.8,
+    "web_dataset": {
+     "n_pages": 75,
+     "pages_by_split": {
+      "train": 60,
+      "hold": 15
+     },
+     "controls_by_split": {
+      "train": 2932,
+      "hold": 718
+     },
+     "controls_total": 3650
+    },
+    "loss_first_last": [
+     0.24032,
+     0.05852
+    ],
+    "real_holdout_crops": {
+     "n": 333,
+     "hit": 23,
+     "hit_rate": 0.0691,
+     "chance": 0.019662,
+     "hit_labels": {
+      "打开": 8,
+      "修改日期": 8,
+      "类型": 4,
+      "名称": 2,
+      "帮助": 1
+     },
+     "vs_m687": {
+      "hit_rate": 0.1261
+     }
+    },
+    "real_train_sanity": {
+     "n": 1200,
+     "hit": 724,
+     "hit_rate": 0.6033,
+     "by_app": {
+      "libreoffice_calc": {
+       "n": 426,
+       "hit": 245
+      },
+      "libreoffice_writer": {
+       "n": 663,
+       "hit": 441
+      },
+      "vlc": {
+       "n": 111,
+       "hit": 38
+      }
+     },
+     "vs_m687": {
+      "hit_rate": 0.7558
+     }
+    },
+    "web_holdout_crops": {
+     "n": 750,
+     "hit": 35,
+     "hit_rate": 0.0467,
+     "chance": 0.063193,
+     "n_hold_pages": 15,
+     "n_standard_annotations": 250
+    },
+    "conclusion": "Chrome headless local HTML web-GUI dataset (75 pages/3650 controls, 51s render) merged into crop v7 (197k params, 2932 web + 1876 real train annotations, 35ep 252.3s) HURT real domain: holdout SumatraPDF 23/333=0.0691 (M687 0.1261, -45%) and real train sanity 0.603 (M687 0.756); web holdout 35/750=0.0467 below chance 0.0632. Domain dilution + simplified web pages too different; M687 real-only remains best. Next M691 full-screen sliding-window localization eval of M687 best model (0 train/0 collect).",
+    "evidence": "m690_web_dataset.json, m690_crop_v7.json, M690_RESULTS.md"
    }
   }
  },
