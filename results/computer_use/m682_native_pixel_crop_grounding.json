@@ -1,0 +1,1280 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M682 native-pixel 512x288 crop screenshot-only grounding: shortcut-filtered top-60 train_apps vocab (excluding 系统/最小化/还原/关闭/最大化/关闭窗口 + 关闭*); random-offset crops at 1:1 pixels from M679 2560x1440 screenshots; GuiGroundV2(vocab=60) from scratch 15 epochs batch32 Adam lr1e-3 seed0; eval random-offset crops holdout SumatraPDF and train_apps sanity; 1 train, 0 collect",
+  "vocab_size": 60,
+  "vocab": [
+   "名称",
+   "修改日期",
+   "类型",
+   "大小",
+   "样式",
+   "字体名称",
+   "字号",
+   "打开",
+   "图库",
+   "保存",
+   "帮助",
+   "批注",
+   "表格",
+   "段落样式",
+   "属性",
+   "导航",
+   "打印",
+   "打印预览",
+   "克隆格式",
+   "查找与替换",
+   "图像",
+   "图表",
+   "超链接",
+   "粘贴",
+   "拼写",
+   "直接导出为 PDF",
+   "绘图功能",
+   "粗体",
+   "斜体",
+   "清除",
+   "增大",
+   "减小",
+   "从左向右",
+   "从右向左",
+   "文件",
+   "编辑",
+   "视图",
+   "插入",
+   "格式",
+   "工具",
+   "窗口",
+   "新建文档",
+   "符号",
+   "下划线",
+   "字符颜色",
+   "筛选器下拉列表",
+   "A1",
+   "查找",
+   "格式用标记",
+   "文本框",
+   "本地磁盘",
+   "检查无障碍辅助要求",
+   "分页符",
+   "书签",
+   "交叉引用",
+   "更新",
+   "字段",
+   "File",
+   "Edit",
+   "Search"
+  ],
+  "params": 54252,
+  "train_seconds": 32.2,
+  "elapsed_seconds": 36.3,
+  "epochs": 15,
+  "batch": 32,
+  "lr": 0.001,
+  "pos_weight": 20.0,
+  "n_matched": 1207,
+  "n_train": 1095,
+  "n_holdout": 112,
+  "n_holdout_crops": 336,
+  "n_train_eval_crops": 750,
+  "loss_history": [
+   {
+    "epoch": 1,
+    "bce": 0.47636
+   },
+   {
+    "epoch": 2,
+    "bce": 0.11286
+   },
+   {
+    "epoch": 3,
+    "bce": 0.07307
+   },
+   {
+    "epoch": 4,
+    "bce": 0.0686
+   },
+   {
+    "epoch": 5,
+    "bce": 0.06512
+   },
+   {
+    "epoch": 6,
+    "bce": 0.0621
+   },
+   {
+    "epoch": 7,
+    "bce": 0.05902
+   },
+   {
+    "epoch": 8,
+    "bce": 0.05541
+   },
+   {
+    "epoch": 9,
+    "bce": 0.05364
+   },
+   {
+    "epoch": 10,
+    "bce": 0.05157
+   },
+   {
+    "epoch": 11,
+    "bce": 0.05128
+   },
+   {
+    "epoch": 12,
+    "bce": 0.04795
+   },
+   {
+    "epoch": 13,
+    "bce": 0.04675
+   },
+   {
+    "epoch": 14,
+    "bce": 0.04592
+   },
+   {
+    "epoch": 15,
+    "bce": 0.04451
+   }
+  ]
+ },
+ "results": {
+  "holdout_crops": {
+   "overall": {
+    "n": 336,
+    "hit_n": 17,
+    "hit_rate": 0.0506,
+    "chance_area_mean": 0.019645
+   },
+   "holdout_apps": {
+    "n": 336,
+    "hit_n": 17,
+    "hit_rate": 0.0506,
+    "chance_area_mean": 0.019645
+   },
+   "train_apps": {
+    "n": 0,
+    "hit_n": 0,
+    "hit_rate": 0.0,
+    "chance_area_mean": null
+   },
+   "by_app": {
+    "sumatrapdf": {
+     "n": 336,
+     "hit_n": 17,
+     "hit_rate": 0.0506,
+     "chance_area_mean": 0.019645
+    }
+   },
+   "hit_label_counts": {
+    "打开": 9,
+    "帮助": 3,
+    "修改日期": 3,
+    "本地磁盘": 2
+   }
+  },
+  "train_crops_sanity": {
+   "overall": {
+    "n": 750,
+    "hit_n": 345,
+    "hit_rate": 0.46,
+    "chance_area_mean": 0.012926
+   },
+   "holdout_apps": {
+    "n": 0,
+    "hit_n": 0,
+    "hit_rate": 0.0,
+    "chance_area_mean": null
+   },
+   "train_apps": {
+    "n": 750,
+    "hit_n": 345,
+    "hit_rate": 0.46,
+    "chance_area_mean": 0.012926
+   },
+   "by_app": {
+    "libreoffice_calc": {
+     "n": 255,
+     "hit_n": 112,
+     "hit_rate": 0.4392,
+     "chance_area_mean": 0.012174
+    },
+    "libreoffice_writer": {
+     "n": 432,
+     "hit_n": 229,
+     "hit_rate": 0.5301,
+     "chance_area_mean": 0.01302
+    },
+    "notepadpp": {
+     "n": 27,
+     "hit_n": 4,
+     "hit_rate": 0.1481,
+     "chance_area_mean": 0.005197
+    },
+    "vlc": {
+     "n": 36,
+     "hit_n": 0,
+     "hit_rate": 0.0,
+     "chance_area_mean": 0.022923
+    }
+   },
+   "hit_label_counts": {
+    "超链接": 22,
+    "拼写": 15,
+    "图像": 15,
+    "新建文档": 14,
+    "增大": 14,
+    "字符颜色": 12,
+    "格式用标记": 12,
+    "图表": 11,
+    "批注": 11,
+    "减小": 10,
+    "窗口": 10,
+    "导航": 10,
+    "样式": 9,
+    "粗体": 9,
+    "克隆格式": 9,
+    "视图": 9,
+    "清除": 9,
+    "属性": 9,
+    "段落样式": 8,
+    "绘图功能": 8
+   }
+  }
+ },
+ "hits": {
+  "holdout": [
+   {
+    "app": "sumatrapdf",
+    "state": "main",
+    "label": "打开",
+    "is_holdout": true,
+    "box": [
+     2.0,
+     11.0,
+     28.0,
+     26.0
+    ],
+    "area_frac": 0.004937,
+    "pred_xy": [
+     18.0,
+     26.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "main",
+    "label": "打开",
+    "is_holdout": true,
+    "box": [
+     2.0,
+     22.0,
+     28.0,
+     26.0
+    ],
+    "area_frac": 0.004937,
+    "pred_xy": [
+     18.0,
+     38.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "main",
+    "label": "打开",
+    "is_holdout": true,
+    "box": [
+     2.0,
+     4.0,
+     28.0,
+     26.0
+    ],
+    "area_frac": 0.004937,
+    "pred_xy": [
+     18.0,
+     18.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "page2",
+    "label": "打开",
+    "is_holdout": true,
+    "box": [
+     2.0,
+     3.0,
+     28.0,
+     26.0
+    ],
+    "area_frac": 0.004937,
+    "pred_xy": [
+     18.0,
+     18.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "page2",
+    "label": "打开",
+    "is_holdout": true,
+    "box": [
+     2.0,
+     18.0,
+     28.0,
+     26.0
+    ],
+    "area_frac": 0.004937,
+    "pred_xy": [
+     18.0,
+     34.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "page2",
+    "label": "打开",
+    "is_holdout": true,
+    "box": [
+     2.0,
+     12.0,
+     28.0,
+     26.0
+    ],
+    "area_frac": 0.004937,
+    "pred_xy": [
+     18.0,
+     26.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "label": "帮助",
+    "is_holdout": true,
+    "box": [
+     99.0,
+     82.0,
+     28.0,
+     27.0
+    ],
+    "area_frac": 0.005127,
+    "pred_xy": [
+     118.0,
+     102.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "label": "帮助",
+    "is_holdout": true,
+    "box": [
+     54.0,
+     89.0,
+     28.0,
+     27.0
+    ],
+    "area_frac": 0.005127,
+    "pred_xy": [
+     74.0,
+     106.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "label": "帮助",
+    "is_holdout": true,
+    "box": [
+     407.0,
+     34.0,
+     28.0,
+     27.0
+    ],
+    "area_frac": 0.005127,
+    "pred_xy": [
+     426.0,
+     54.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "label": "打开",
+    "is_holdout": true,
+    "box": [
+     330.0,
+     13.0,
+     88.0,
+     26.0
+    ],
+    "area_frac": 0.015516,
+    "pred_xy": [
+     394.0,
+     18.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "label": "打开",
+    "is_holdout": true,
+    "box": [
+     198.0,
+     111.0,
+     88.0,
+     26.0
+    ],
+    "area_frac": 0.015516,
+    "pred_xy": [
+     262.0,
+     114.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "label": "打开",
+    "is_holdout": true,
+    "box": [
+     66.0,
+     193.0,
+     88.0,
+     26.0
+    ],
+    "area_frac": 0.015516,
+    "pred_xy": [
+     130.0,
+     198.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "label": "修改日期",
+    "is_holdout": true,
+    "box": [
+     186.0,
+     170.0,
+     144.0,
+     22.0
+    ],
+    "area_frac": 0.021484,
+    "pred_xy": [
+     238.0,
+     182.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "label": "修改日期",
+    "is_holdout": true,
+    "box": [
+     345.0,
+     125.0,
+     144.0,
+     22.0
+    ],
+    "area_frac": 0.021484,
+    "pred_xy": [
+     394.0,
+     138.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "label": "修改日期",
+    "is_holdout": true,
+    "box": [
+     112.0,
+     41.0,
+     144.0,
+     22.0
+    ],
+    "area_frac": 0.021484,
+    "pred_xy": [
+     158.0,
+     54.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "label": "本地磁盘",
+    "is_holdout": true,
+    "box": [
+     44.0,
+     111.0,
+     75.0,
+     24.0
+    ],
+    "area_frac": 0.012207,
+    "pred_xy": [
+     82.0,
+     126.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "label": "本地磁盘",
+    "is_holdout": true,
+    "box": [
+     54.0,
+     11.0,
+     73.0,
+     24.0
+    ],
+    "area_frac": 0.011882,
+    "pred_xy": [
+     90.0,
+     26.0
+    ],
+    "hit": true
+   }
+  ],
+  "train": [
+   {
+    "app": "notepadpp",
+    "state": "menu_File",
+    "label": "Edit",
+    "is_holdout": false,
+    "box": [
+     24.0,
+     21.0,
+     36.0,
+     19.0
+    ],
+    "area_frac": 0.004639,
+    "pred_xy": [
+     46.0,
+     34.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_File",
+    "label": "Edit",
+    "is_holdout": false,
+    "box": [
+     27.0,
+     15.0,
+     36.0,
+     19.0
+    ],
+    "area_frac": 0.004639,
+    "pred_xy": [
+     46.0,
+     26.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_File",
+    "label": "Search",
+    "is_holdout": false,
+    "box": [
+     4.0,
+     15.0,
+     53.0,
+     19.0
+    ],
+    "area_frac": 0.006829,
+    "pred_xy": [
+     38.0,
+     26.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "notepadpp",
+    "state": "menu_View",
+    "label": "Edit",
+    "is_holdout": false,
+    "box": [
+     27.0,
+     7.0,
+     36.0,
+     19.0
+    ],
+    "area_frac": 0.004639,
+    "pred_xy": [
+     46.0,
+     18.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "样式",
+    "is_holdout": false,
+    "box": [
+     475.0,
+     163.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     494.0,
+     182.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "样式",
+    "is_holdout": false,
+    "box": [
+     477.0,
+     182.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     494.0,
+     198.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "样式",
+    "is_holdout": false,
+    "box": [
+     475.0,
+     44.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     494.0,
+     62.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "打印预览",
+    "is_holdout": false,
+    "box": [
+     114.0,
+     36.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     130.0,
+     54.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "打印预览",
+    "is_holdout": false,
+    "box": [
+     137.0,
+     28.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     154.0,
+     46.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "打印预览",
+    "is_holdout": false,
+    "box": [
+     108.0,
+     47.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     126.0,
+     66.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "拼写",
+    "is_holdout": false,
+    "box": [
+     289.0,
+     5.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     306.0,
+     26.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "拼写",
+    "is_holdout": false,
+    "box": [
+     339.0,
+     35.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     358.0,
+     50.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "拼写",
+    "is_holdout": false,
+    "box": [
+     293.0,
+     47.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     314.0,
+     66.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "文本框",
+    "is_holdout": false,
+    "box": [
+     209.0,
+     38.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     226.0,
+     54.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "文本框",
+    "is_holdout": false,
+    "box": [
+     467.0,
+     38.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     486.0,
+     54.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "文本框",
+    "is_holdout": false,
+    "box": [
+     369.0,
+     9.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     386.0,
+     26.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "分页符",
+    "is_holdout": false,
+    "box": [
+     308.0,
+     7.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     330.0,
+     26.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "分页符",
+    "is_holdout": false,
+    "box": [
+     410.0,
+     5.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     434.0,
+     22.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "分页符",
+    "is_holdout": false,
+    "box": [
+     404.0,
+     24.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     426.0,
+     42.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "减小",
+    "is_holdout": false,
+    "box": [
+     440.0,
+     9.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     458.0,
+     30.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "减小",
+    "is_holdout": false,
+    "box": [
+     187.0,
+     56.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     206.0,
+     78.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "减小",
+    "is_holdout": false,
+    "box": [
+     19.0,
+     7.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     42.0,
+     22.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "段落样式",
+    "is_holdout": false,
+    "box": [
+     2.0,
+     7.0,
+     151.0,
+     23.0
+    ],
+    "area_frac": 0.023553,
+    "pred_xy": [
+     78.0,
+     22.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "字体名称",
+    "is_holdout": false,
+    "box": [
+     73.0,
+     7.0,
+     167.0,
+     23.0
+    ],
+    "area_frac": 0.026048,
+    "pred_xy": [
+     154.0,
+     18.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "字体名称",
+    "is_holdout": false,
+    "box": [
+     128.0,
+     11.0,
+     167.0,
+     23.0
+    ],
+    "area_frac": 0.026048,
+    "pred_xy": [
+     210.0,
+     22.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "段落样式",
+    "is_holdout": false,
+    "box": [
+     3.0,
+     77.0,
+     170.0,
+     25.0
+    ],
+    "area_frac": 0.028822,
+    "pred_xy": [
+     82.0,
+     90.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "字体名称",
+    "is_holdout": false,
+    "box": [
+     239.0,
+     26.0,
+     186.0,
+     25.0
+    ],
+    "area_frac": 0.031535,
+    "pred_xy": [
+     322.0,
+     38.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "字体名称",
+    "is_holdout": false,
+    "box": [
+     7.0,
+     64.0,
+     186.0,
+     25.0
+    ],
+    "area_frac": 0.031535,
+    "pred_xy": [
+     90.0,
+     78.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "新建文档",
+    "is_holdout": false,
+    "box": [
+     3.0,
+     8.0,
+     44.0,
+     35.0
+    ],
+    "area_frac": 0.010444,
+    "pred_xy": [
+     26.0,
+     26.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "新建文档",
+    "is_holdout": false,
+    "box": [
+     2.0,
+     47.0,
+     44.0,
+     35.0
+    ],
+    "area_frac": 0.010444,
+    "pred_xy": [
+     26.0,
+     66.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "新建文档",
+    "is_holdout": false,
+    "box": [
+     4.0,
+     20.0,
+     44.0,
+     35.0
+    ],
+    "area_frac": 0.010444,
+    "pred_xy": [
+     26.0,
+     38.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "表格",
+    "is_holdout": false,
+    "box": [
+     309.0,
+     6.0,
+     44.0,
+     35.0
+    ],
+    "area_frac": 0.010444,
+    "pred_xy": [
+     326.0,
+     22.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "字符颜色",
+    "is_holdout": false,
+    "box": [
+     180.0,
+     32.0,
+     44.0,
+     35.0
+    ],
+    "area_frac": 0.010444,
+    "pred_xy": [
+     202.0,
+     54.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "字符颜色",
+    "is_holdout": false,
+    "box": [
+     291.0,
+     42.0,
+     44.0,
+     35.0
+    ],
+    "area_frac": 0.010444,
+    "pred_xy": [
+     314.0,
+     62.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "label": "字符颜色",
+    "is_holdout": false,
+    "box": [
+     57.0,
+     64.0,
+     44.0,
+     35.0
+    ],
+    "area_frac": 0.010444,
+    "pred_xy": [
+     78.0,
+     86.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_文件",
+    "label": "样式",
+    "is_holdout": false,
+    "box": [
+     476.0,
+     130.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     494.0,
+     146.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_文件",
+    "label": "样式",
+    "is_holdout": false,
+    "box": [
+     475.0,
+     179.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     494.0,
+     198.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_文件",
+    "label": "样式",
+    "is_holdout": false,
+    "box": [
+     476.0,
+     51.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     494.0,
+     70.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_文件",
+    "label": "格式用标记",
+    "is_holdout": false,
+    "box": [
+     363.0,
+     13.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     382.0,
+     34.0
+    ],
+    "hit": true
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "menu_文件",
+    "label": "格式用标记",
+    "is_holdout": false,
+    "box": [
+     274.0,
+     5.0,
+     33.0,
+     35.0
+    ],
+    "area_frac": 0.007833,
+    "pred_xy": [
+     294.0,
+     26.0
+    ],
+    "hit": true
+   }
+  ]
+ },
+ "verdict": "682-ok"
+}
