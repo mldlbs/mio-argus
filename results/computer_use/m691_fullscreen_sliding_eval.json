@@ -1,0 +1,7947 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M691 full-screen 2560x1440 sliding-window evaluation of frozen M687 GuiGroundV5 crop model (197,360 params, vocab80) on holdout SumatraPDF screens and 8 train_apps screens; per-window logits mapped to 640x360 (4px cell) full-screen max heatmap; global argmax -> click; hit if inside GT box; compare crop-oracle M687 holdout 42/333=12.61%; 0 train/0 collect",
+  "seconds": 21.3,
+  "state_version_before": 934,
+  "n_holdout_screens": 11,
+  "n_train_screens": 8
+ },
+ "results": {
+  "holdout_128x96": {
+   "summary": {
+    "n": 111,
+    "hit_n": 2,
+    "hit_rate": 0.018,
+    "chance_area_mean": 0.0007865,
+    "center_prior_hit_n": 0,
+    "center_prior_hit_rate": 0.0,
+    "by_app": {
+     "sumatrapdf": {
+      "n": 111,
+      "hit": 2,
+      "hit_rate": 0.018
+     }
+    },
+    "hit_labels": {
+     "名称": 1,
+     "修改日期": 1
+    }
+   },
+   "screens": [
+    {
+     "screen": 30,
+     "app": "sumatrapdf",
+     "state": "main",
+     "n_anns": 2,
+     "n_windows": 221,
+     "stride": [
+      128,
+      96
+     ],
+     "seconds": 0.79
+    },
+    {
+     "screen": 31,
+     "app": "sumatrapdf",
+     "state": "page2",
+     "n_anns": 2,
+     "n_windows": 221,
+     "stride": [
+      128,
+      96
+     ],
+     "seconds": 0.55
+    },
+    {
+     "screen": 32,
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "n_anns": 101,
+     "n_windows": 221,
+     "stride": [
+      128,
+      96
+     ],
+     "seconds": 0.56
+    },
+    {
+     "screen": 46,
+     "app": "sumatrapdf",
+     "state": "zoom_in",
+     "n_anns": 2,
+     "n_windows": 221,
+     "stride": [
+      128,
+      96
+     ],
+     "seconds": 0.54
+    },
+    {
+     "screen": 75,
+     "app": "sumatrapdf",
+     "state": "zoom_out",
+     "n_anns": 2,
+     "n_windows": 221,
+     "stride": [
+      128,
+      96
+     ],
+     "seconds": 0.55
+    },
+    {
+     "screen": 76,
+     "app": "sumatrapdf",
+     "state": "single_page_view",
+     "n_anns": 2,
+     "n_windows": 221,
+     "stride": [
+      128,
+      96
+     ],
+     "seconds": 0.54
+    }
+   ],
+   "rows": [
+    {
+     "app": "sumatrapdf",
+     "state": "main",
+     "label": "打开",
+     "rect": [
+      2,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      1190.0,
+      1410.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "main",
+     "label": "打印",
+     "rect": [
+      30,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      2362.0,
+      1426.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "page2",
+     "label": "打开",
+     "rect": [
+      2,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      1190.0,
+      1410.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "page2",
+     "label": "打印",
+     "rect": [
+      30,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      2362.0,
+      1426.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "帮助",
+     "rect": [
+      1155,
+      89,
+      28,
+      27
+     ],
+     "pred_xy": [
+      242.0,
+      566.0
+     ],
+     "hit": false,
+     "chance_area": 0.0002051,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "打开",
+     "rect": [
+      959,
+      639,
+      15,
+      24
+     ],
+     "pred_xy": [
+      202.0,
+      394.0
+     ],
+     "hit": false,
+     "chance_area": 9.77e-05,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "打开",
+     "rect": [
+      1159,
+      639,
+      15,
+      23
+     ],
+     "pred_xy": [
+      202.0,
+      394.0
+     ],
+     "hit": false,
+     "chance_area": 9.36e-05,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "打开",
+     "rect": [
+      987,
+      669,
+      88,
+      26
+     ],
+     "pred_xy": [
+      202.0,
+      394.0
+     ],
+     "hit": false,
+     "chance_area": 0.0006207,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      152,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": true,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      152,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      152,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      152,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      173,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      173,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      173,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      173,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      194,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      194,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      194,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      194,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      215,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      215,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      215,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      215,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      236,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      236,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      236,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      236,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      257,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      257,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      257,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      257,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      278,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      278,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": true,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      278,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      278,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      299,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      299,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      299,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      299,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      320,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      320,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      320,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      320,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      341,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      341,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      341,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      341,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      362,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      362,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      362,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      362,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      383,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      383,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      383,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      383,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      404,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      404,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      404,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      404,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      425,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      425,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      425,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      425,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      446,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      446,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      446,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      446,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      467,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      467,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      467,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      467,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      488,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      488,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      488,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      488,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      509,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      509,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      509,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      509,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      530,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      530,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      530,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      530,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      551,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      551,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      551,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      551,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      572,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      572,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      572,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      572,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      593,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      593,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      593,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      593,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      614,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      614,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      614,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      614,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "图库",
+     "rect": [
+      53,
+      147,
+      28,
+      24
+     ],
+     "pred_xy": [
+      1430.0,
+      1414.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001823,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      168,
+      119,
+      272,
+      27
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0019922,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      119,
+      144,
+      27
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0010547,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      119,
+      120,
+      27
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008789,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      119,
+      80,
+      27
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0005859,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "zoom_in",
+     "label": "打开",
+     "rect": [
+      2,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      1190.0,
+      1410.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "zoom_in",
+     "label": "打印",
+     "rect": [
+      30,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      2362.0,
+      1426.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "zoom_out",
+     "label": "打开",
+     "rect": [
+      2,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      1190.0,
+      1410.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "zoom_out",
+     "label": "打印",
+     "rect": [
+      30,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      2362.0,
+      1426.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "single_page_view",
+     "label": "打开",
+     "rect": [
+      2,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      1190.0,
+      1410.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "single_page_view",
+     "label": "打印",
+     "rect": [
+      30,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      2362.0,
+      1426.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    }
+   ]
+  },
+  "holdout_64x48": {
+   "summary": {
+    "n": 111,
+    "hit_n": 2,
+    "hit_rate": 0.018,
+    "chance_area_mean": 0.0007865,
+    "center_prior_hit_n": 0,
+    "center_prior_hit_rate": 0.0,
+    "by_app": {
+     "sumatrapdf": {
+      "n": 111,
+      "hit": 2,
+      "hit_rate": 0.018
+     }
+    },
+    "hit_labels": {
+     "名称": 1,
+     "修改日期": 1
+    }
+   },
+   "screens": [
+    {
+     "screen": 30,
+     "app": "sumatrapdf",
+     "state": "main",
+     "n_anns": 2,
+     "n_windows": 825,
+     "stride": [
+      64,
+      48
+     ],
+     "seconds": 2.03
+    },
+    {
+     "screen": 31,
+     "app": "sumatrapdf",
+     "state": "page2",
+     "n_anns": 2,
+     "n_windows": 825,
+     "stride": [
+      64,
+      48
+     ],
+     "seconds": 2.09
+    },
+    {
+     "screen": 32,
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "n_anns": 101,
+     "n_windows": 825,
+     "stride": [
+      64,
+      48
+     ],
+     "seconds": 2.08
+    },
+    {
+     "screen": 46,
+     "app": "sumatrapdf",
+     "state": "zoom_in",
+     "n_anns": 2,
+     "n_windows": 825,
+     "stride": [
+      64,
+      48
+     ],
+     "seconds": 2.01
+    },
+    {
+     "screen": 75,
+     "app": "sumatrapdf",
+     "state": "zoom_out",
+     "n_anns": 2,
+     "n_windows": 825,
+     "stride": [
+      64,
+      48
+     ],
+     "seconds": 2.02
+    },
+    {
+     "screen": 76,
+     "app": "sumatrapdf",
+     "state": "single_page_view",
+     "n_anns": 2,
+     "n_windows": 825,
+     "stride": [
+      64,
+      48
+     ],
+     "seconds": 1.99
+    }
+   ],
+   "rows": [
+    {
+     "app": "sumatrapdf",
+     "state": "main",
+     "label": "打开",
+     "rect": [
+      2,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      1190.0,
+      1410.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "main",
+     "label": "打印",
+     "rect": [
+      30,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      2362.0,
+      1426.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "page2",
+     "label": "打开",
+     "rect": [
+      2,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      1190.0,
+      1410.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "page2",
+     "label": "打印",
+     "rect": [
+      30,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      2362.0,
+      1426.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "帮助",
+     "rect": [
+      1155,
+      89,
+      28,
+      27
+     ],
+     "pred_xy": [
+      242.0,
+      566.0
+     ],
+     "hit": false,
+     "chance_area": 0.0002051,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "打开",
+     "rect": [
+      959,
+      639,
+      15,
+      24
+     ],
+     "pred_xy": [
+      202.0,
+      394.0
+     ],
+     "hit": false,
+     "chance_area": 9.77e-05,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "打开",
+     "rect": [
+      1159,
+      639,
+      15,
+      23
+     ],
+     "pred_xy": [
+      202.0,
+      394.0
+     ],
+     "hit": false,
+     "chance_area": 9.36e-05,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "打开",
+     "rect": [
+      987,
+      669,
+      88,
+      26
+     ],
+     "pred_xy": [
+      202.0,
+      394.0
+     ],
+     "hit": false,
+     "chance_area": 0.0006207,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      152,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": true,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      152,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      152,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      152,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      173,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      173,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      173,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      173,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      194,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      194,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      194,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      194,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      215,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      215,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      215,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      215,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      236,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      236,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      236,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      236,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      257,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      257,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      257,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      257,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      278,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      278,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": true,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      278,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      278,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      299,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      299,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      299,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      299,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      320,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      320,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      320,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      320,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      341,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      341,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      341,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      341,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      362,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      362,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      362,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      362,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      383,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      383,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      383,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      383,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      404,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      404,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      404,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      404,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      425,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      425,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      425,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      425,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      446,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      446,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      446,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      446,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      467,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      467,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      467,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      467,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      488,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      488,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      488,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      488,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      509,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      509,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      509,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      509,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      530,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      530,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      530,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      530,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      551,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      551,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      551,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      551,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      572,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      572,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      572,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      572,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      593,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      593,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      593,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      593,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      204,
+      614,
+      236,
+      22
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0014084,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      614,
+      144,
+      22
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008594,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      614,
+      120,
+      22
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007161,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      614,
+      80,
+      22
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004774,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "图库",
+     "rect": [
+      53,
+      147,
+      28,
+      24
+     ],
+     "pred_xy": [
+      1430.0,
+      1414.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001823,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "名称",
+     "rect": [
+      168,
+      119,
+      272,
+      27
+     ],
+     "pred_xy": [
+      238.0,
+      162.0
+     ],
+     "hit": false,
+     "chance_area": 0.0019922,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "修改日期",
+     "rect": [
+      440,
+      119,
+      144,
+      27
+     ],
+     "pred_xy": [
+      506.0,
+      290.0
+     ],
+     "hit": false,
+     "chance_area": 0.0010547,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "类型",
+     "rect": [
+      584,
+      119,
+      120,
+      27
+     ],
+     "pred_xy": [
+      1082.0,
+      98.0
+     ],
+     "hit": false,
+     "chance_area": 0.0008789,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "label": "大小",
+     "rect": [
+      704,
+      119,
+      80,
+      27
+     ],
+     "pred_xy": [
+      1178.0,
+      650.0
+     ],
+     "hit": false,
+     "chance_area": 0.0005859,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "zoom_in",
+     "label": "打开",
+     "rect": [
+      2,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      1190.0,
+      1410.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "zoom_in",
+     "label": "打印",
+     "rect": [
+      30,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      2362.0,
+      1426.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "zoom_out",
+     "label": "打开",
+     "rect": [
+      2,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      1190.0,
+      1410.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "zoom_out",
+     "label": "打印",
+     "rect": [
+      30,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      2362.0,
+      1426.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "single_page_view",
+     "label": "打开",
+     "rect": [
+      2,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      1190.0,
+      1410.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "single_page_view",
+     "label": "打印",
+     "rect": [
+      30,
+      26,
+      28,
+      26
+     ],
+     "pred_xy": [
+      2362.0,
+      1426.0
+     ],
+     "hit": false,
+     "chance_area": 0.0001975,
+     "center_prior_hit": false
+    }
+   ]
+  },
+  "train_8screens_128x96": {
+   "summary": {
+    "n": 351,
+    "hit_n": 261,
+    "hit_rate": 0.7436,
+    "chance_area_mean": 0.0003944,
+    "center_prior_hit_n": 0,
+    "center_prior_hit_rate": 0.0,
+    "by_app": {
+     "libreoffice_calc": {
+      "n": 138,
+      "hit": 107,
+      "hit_rate": 0.7754
+     },
+     "libreoffice_writer": {
+      "n": 213,
+      "hit": 154,
+      "hit_rate": 0.723
+     }
+    },
+    "hit_labels": {
+     "帮助": 8,
+     "样式": 6,
+     "图库": 6,
+     "打印": 6,
+     "打印预览": 6,
+     "查找与替换": 6,
+     "拼写": 6,
+     "图表": 6,
+     "超链接": 6,
+     "批注": 6,
+     "绘图功能": 6,
+     "增大": 6,
+     "减小": 6,
+     "从左向右": 6,
+     "从右向左": 6,
+     "文件": 6,
+     "编辑": 6,
+     "视图": 6,
+     "格式": 6,
+     "工具": 6
+    }
+   },
+   "screens": [
+    {
+     "screen": 23,
+     "app": "libreoffice_calc",
+     "state": "main",
+     "n_anns": 45,
+     "n_windows": 221,
+     "stride": [
+      128,
+      96
+     ],
+     "seconds": 0.6
+    },
+    {
+     "screen": 45,
+     "app": "libreoffice_calc",
+     "state": "properties_dialog",
+     "n_anns": 2,
+     "n_windows": 221,
+     "stride": [
+      128,
+      96
+     ],
+     "seconds": 0.56
+    },
+    {
+     "screen": 62,
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "n_anns": 45,
+     "n_windows": 221,
+     "stride": [
+      128,
+      96
+     ],
+     "seconds": 0.61
+    },
+    {
+     "screen": 69,
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "n_anns": 46,
+     "n_windows": 221,
+     "stride": [
+      128,
+      96
+     ],
+     "seconds": 0.6
+    },
+    {
+     "screen": 13,
+     "app": "libreoffice_writer",
+     "state": "main",
+     "n_anns": 70,
+     "n_windows": 221,
+     "stride": [
+      128,
+      96
+     ],
+     "seconds": 0.66
+    },
+    {
+     "screen": 43,
+     "app": "libreoffice_writer",
+     "state": "properties_dialog",
+     "n_anns": 2,
+     "n_windows": 221,
+     "stride": [
+      128,
+      96
+     ],
+     "seconds": 0.54
+    },
+    {
+     "screen": 59,
+     "app": "libreoffice_writer",
+     "state": "main_restored",
+     "n_anns": 70,
+     "n_windows": 221,
+     "stride": [
+      128,
+      96
+     ],
+     "seconds": 0.65
+    },
+    {
+     "screen": 65,
+     "app": "libreoffice_writer",
+     "state": "menu_样式",
+     "n_anns": 71,
+     "n_windows": 221,
+     "stride": [
+      128,
+      96
+     ],
+     "seconds": 0.68
+    }
+   ],
+   "rows": [
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "属性",
+     "rect": [
+      2523,
+      152,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1122.0,
+      106.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "样式",
+     "rect": [
+      2523,
+      187,
+      33,
+      35
+     ],
+     "pred_xy": [
+      2542.0,
+      206.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "图库",
+     "rect": [
+      2523,
+      222,
+      33,
+      35
+     ],
+     "pred_xy": [
+      2542.0,
+      242.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "导航",
+     "rect": [
+      2523,
+      257,
+      33,
+      35
+     ],
+     "pred_xy": [
+      2542.0,
+      274.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "直接导出为 PDF",
+     "rect": [
+      144,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      162.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "打印",
+     "rect": [
+      177,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      198.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "打印预览",
+     "rect": [
+      210,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      226.0,
+      70.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "克隆格式",
+     "rect": [
+      369,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      390.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "清除",
+     "rect": [
+      402,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      422.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "查找与替换",
+     "rect": [
+      539,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      558.0,
+      70.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "拼写",
+     "rect": [
+      572,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      586.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "图像",
+     "rect": [
+      849,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      198.0,
+      66.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "图表",
+     "rect": [
+      882,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      902.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "超链接",
+     "rect": [
+      1000,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1018.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "批注",
+     "rect": [
+      1033,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1050.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "绘图功能",
+     "rect": [
+      1225,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1242.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "粗体",
+     "rect": [
+      299,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      318.0,
+      110.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "斜体",
+     "rect": [
+      332,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      350.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "增大",
+     "rect": [
+      1100,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1122.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "减小",
+     "rect": [
+      1133,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1150.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "从左向右",
+     "rect": [
+      1366,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1382.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "从右向左",
+     "rect": [
+      1399,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1414.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "文件",
+     "rect": [
+      0,
+      23,
+      50,
+      19
+     ],
+     "pred_xy": [
+      26.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002577,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "编辑",
+     "rect": [
+      50,
+      23,
+      51,
+      19
+     ],
+     "pred_xy": [
+      74.0,
+      30.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002629,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "视图",
+     "rect": [
+      101,
+      23,
+      52,
+      19
+     ],
+     "pred_xy": [
+      130.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.000268,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "插入",
+     "rect": [
+      153,
+      23,
+      48,
+      19
+     ],
+     "pred_xy": [
+      182.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002474,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "格式",
+     "rect": [
+      201,
+      23,
+      54,
+      19
+     ],
+     "pred_xy": [
+      230.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002783,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "样式",
+     "rect": [
+      255,
+      23,
+      51,
+      19
+     ],
+     "pred_xy": [
+      2542.0,
+      206.0
+     ],
+     "hit": false,
+     "chance_area": 0.0002629,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "工具",
+     "rect": [
+      422,
+      23,
+      51,
+      19
+     ],
+     "pred_xy": [
+      454.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002629,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "窗口",
+     "rect": [
+      473,
+      23,
+      56,
+      19
+     ],
+     "pred_xy": [
+      498.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002886,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "帮助",
+     "rect": [
+      529,
+      23,
+      53,
+      19
+     ],
+     "pred_xy": [
+      558.0,
+      38.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002732,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "A1",
+     "rect": [
+      5,
+      128,
+      127,
+      23
+     ],
+     "pred_xy": [
+      534.0,
+      86.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007924,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "字体名称",
+     "rect": [
+      5,
+      93,
+      167,
+      23
+     ],
+     "pred_xy": [
+      94.0,
+      110.0
+     ],
+     "hit": true,
+     "chance_area": 0.0010419,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "字号",
+     "rect": [
+      199,
+      93,
+      74,
+      23
+     ],
+     "pred_xy": [
+      246.0,
+      110.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004617,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "A1",
+     "rect": [
+      4,
+      127,
+      146,
+      25
+     ],
+     "pred_xy": [
+      534.0,
+      86.0
+     ],
+     "hit": false,
+     "chance_area": 0.0009901,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "字体名称",
+     "rect": [
+      4,
+      92,
+      186,
+      25
+     ],
+     "pred_xy": [
+      94.0,
+      110.0
+     ],
+     "hit": true,
+     "chance_area": 0.0012614,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "字号",
+     "rect": [
+      198,
+      92,
+      93,
+      25
+     ],
+     "pred_xy": [
+      246.0,
+      110.0
+     ],
+     "hit": true,
+     "chance_area": 0.0006307,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "新建文档",
+     "rect": [
+      4,
+      48,
+      44,
+      35
+     ],
+     "pred_xy": [
+      1626.0,
+      1414.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "打开",
+     "rect": [
+      48,
+      48,
+      44,
+      35
+     ],
+     "pred_xy": [
+      74.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "保存",
+     "rect": [
+      92,
+      48,
+      44,
+      35
+     ],
+     "pred_xy": [
+      1126.0,
+      106.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "粘贴",
+     "rect": [
+      317,
+      48,
+      44,
+      35
+     ],
+     "pred_xy": [
+      338.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "符号",
+     "rect": [
+      956,
+      48,
+      44,
+      35
+     ],
+     "pred_xy": [
+      978.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "下划线",
+     "rect": [
+      365,
+      87,
+      44,
+      35
+     ],
+     "pred_xy": [
+      386.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "字符颜色",
+     "rect": [
+      417,
+      87,
+      44,
+      35
+     ],
+     "pred_xy": [
+      438.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "label": "边框",
+     "rect": [
+      1174,
+      87,
+      44,
+      35
+     ],
+     "pred_xy": [
+      1198.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "properties_dialog",
+     "label": "打开",
+     "rect": [
+      1497,
+      457,
+      197,
+      29
+     ],
+     "pred_xy": [
+      74.0,
+      66.0
+     ],
+     "hit": false,
+     "chance_area": 0.0015498,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "properties_dialog",
+     "label": "帮助",
+     "rect": [
+      859,
+      986,
+      85,
+      29
+     ],
+     "pred_xy": [
+      902.0,
+      1002.0
+     ],
+     "hit": true,
+     "chance_area": 0.0006687,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "属性",
+     "rect": [
+      2522,
+      152,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1118.0,
+      106.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "样式",
+     "rect": [
+      2522,
+      187,
+      33,
+      35
+     ],
+     "pred_xy": [
+      2542.0,
+      206.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "图库",
+     "rect": [
+      2522,
+      222,
+      33,
+      35
+     ],
+     "pred_xy": [
+      2538.0,
+      238.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "导航",
+     "rect": [
+      2522,
+      257,
+      33,
+      35
+     ],
+     "pred_xy": [
+      2542.0,
+      274.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "直接导出为 PDF",
+     "rect": [
+      143,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      162.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "打印",
+     "rect": [
+      176,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      194.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "打印预览",
+     "rect": [
+      209,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      226.0,
+      70.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "克隆格式",
+     "rect": [
+      368,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      386.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "清除",
+     "rect": [
+      401,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      422.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "查找与替换",
+     "rect": [
+      538,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      558.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "拼写",
+     "rect": [
+      571,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      586.0,
+      70.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "图像",
+     "rect": [
+      848,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      198.0,
+      66.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "图表",
+     "rect": [
+      881,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      898.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "超链接",
+     "rect": [
+      999,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1018.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "批注",
+     "rect": [
+      1032,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1050.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "绘图功能",
+     "rect": [
+      1224,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1242.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "粗体",
+     "rect": [
+      298,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      318.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "斜体",
+     "rect": [
+      331,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      350.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "增大",
+     "rect": [
+      1099,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1118.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "减小",
+     "rect": [
+      1132,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1150.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "从左向右",
+     "rect": [
+      1365,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1382.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "从右向左",
+     "rect": [
+      1398,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1422.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "文件",
+     "rect": [
+      0,
+      23,
+      49,
+      19
+     ],
+     "pred_xy": [
+      22.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002525,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "编辑",
+     "rect": [
+      49,
+      23,
+      51,
+      19
+     ],
+     "pred_xy": [
+      74.0,
+      30.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002629,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "视图",
+     "rect": [
+      100,
+      23,
+      52,
+      19
+     ],
+     "pred_xy": [
+      130.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.000268,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "插入",
+     "rect": [
+      152,
+      23,
+      48,
+      19
+     ],
+     "pred_xy": [
+      178.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002474,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "格式",
+     "rect": [
+      200,
+      23,
+      54,
+      19
+     ],
+     "pred_xy": [
+      230.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002783,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "样式",
+     "rect": [
+      254,
+      23,
+      51,
+      19
+     ],
+     "pred_xy": [
+      2542.0,
+      206.0
+     ],
+     "hit": false,
+     "chance_area": 0.0002629,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "工具",
+     "rect": [
+      421,
+      23,
+      51,
+      19
+     ],
+     "pred_xy": [
+      446.0,
+      30.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002629,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "窗口",
+     "rect": [
+      472,
+      23,
+      56,
+      19
+     ],
+     "pred_xy": [
+      502.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002886,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "帮助",
+     "rect": [
+      528,
+      23,
+      53,
+      19
+     ],
+     "pred_xy": [
+      562.0,
+      38.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002732,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "A1",
+     "rect": [
+      4,
+      128,
+      127,
+      23
+     ],
+     "pred_xy": [
+      534.0,
+      86.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007924,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "字体名称",
+     "rect": [
+      4,
+      93,
+      167,
+      23
+     ],
+     "pred_xy": [
+      262.0,
+      110.0
+     ],
+     "hit": false,
+     "chance_area": 0.0010419,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "字号",
+     "rect": [
+      198,
+      93,
+      74,
+      23
+     ],
+     "pred_xy": [
+      238.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004617,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "A1",
+     "rect": [
+      3,
+      127,
+      146,
+      25
+     ],
+     "pred_xy": [
+      534.0,
+      86.0
+     ],
+     "hit": false,
+     "chance_area": 0.0009901,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "字体名称",
+     "rect": [
+      3,
+      92,
+      186,
+      25
+     ],
+     "pred_xy": [
+      262.0,
+      110.0
+     ],
+     "hit": false,
+     "chance_area": 0.0012614,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "字号",
+     "rect": [
+      197,
+      92,
+      93,
+      25
+     ],
+     "pred_xy": [
+      238.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0006307,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "新建文档",
+     "rect": [
+      3,
+      48,
+      44,
+      35
+     ],
+     "pred_xy": [
+      1626.0,
+      1414.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "打开",
+     "rect": [
+      47,
+      48,
+      44,
+      35
+     ],
+     "pred_xy": [
+      70.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "保存",
+     "rect": [
+      91,
+      48,
+      44,
+      35
+     ],
+     "pred_xy": [
+      110.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "粘贴",
+     "rect": [
+      316,
+      48,
+      44,
+      35
+     ],
+     "pred_xy": [
+      338.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "符号",
+     "rect": [
+      955,
+      48,
+      44,
+      35
+     ],
+     "pred_xy": [
+      978.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "下划线",
+     "rect": [
+      364,
+      87,
+      44,
+      35
+     ],
+     "pred_xy": [
+      386.0,
+      102.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "字符颜色",
+     "rect": [
+      416,
+      87,
+      44,
+      35
+     ],
+     "pred_xy": [
+      438.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main_restored",
+     "label": "边框",
+     "rect": [
+      1173,
+      87,
+      44,
+      35
+     ],
+     "pred_xy": [
+      1198.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "属性",
+     "rect": [
+      2523,
+      152,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1122.0,
+      106.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "样式",
+     "rect": [
+      2523,
+      187,
+      33,
+      35
+     ],
+     "pred_xy": [
+      2542.0,
+      206.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "图库",
+     "rect": [
+      2523,
+      222,
+      33,
+      35
+     ],
+     "pred_xy": [
+      2542.0,
+      242.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "导航",
+     "rect": [
+      2523,
+      257,
+      33,
+      35
+     ],
+     "pred_xy": [
+      2542.0,
+      274.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "直接导出为 PDF",
+     "rect": [
+      144,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      162.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "打印",
+     "rect": [
+      177,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      198.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "打印预览",
+     "rect": [
+      210,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      226.0,
+      70.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "克隆格式",
+     "rect": [
+      369,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      834.0,
+      62.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "清除",
+     "rect": [
+      402,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      894.0,
+      66.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "查找与替换",
+     "rect": [
+      539,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      558.0,
+      70.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "拼写",
+     "rect": [
+      572,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      586.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "图像",
+     "rect": [
+      849,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      198.0,
+      66.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "图表",
+     "rect": [
+      882,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      902.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "超链接",
+     "rect": [
+      1000,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1018.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "批注",
+     "rect": [
+      1033,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1050.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "绘图功能",
+     "rect": [
+      1225,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1242.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "粗体",
+     "rect": [
+      299,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1698.0,
+      1410.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "斜体",
+     "rect": [
+      332,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      2494.0,
+      1342.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "增大",
+     "rect": [
+      1100,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1122.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "减小",
+     "rect": [
+      1133,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1150.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "从左向右",
+     "rect": [
+      1366,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1382.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "从右向左",
+     "rect": [
+      1399,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1414.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "文件",
+     "rect": [
+      0,
+      23,
+      50,
+      19
+     ],
+     "pred_xy": [
+      26.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002577,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "编辑",
+     "rect": [
+      50,
+      23,
+      51,
+      19
+     ],
+     "pred_xy": [
+      74.0,
+      30.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002629,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "视图",
+     "rect": [
+      101,
+      23,
+      52,
+      19
+     ],
+     "pred_xy": [
+      130.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.000268,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "插入",
+     "rect": [
+      153,
+      23,
+      48,
+      19
+     ],
+     "pred_xy": [
+      182.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002474,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "格式",
+     "rect": [
+      201,
+      23,
+      54,
+      19
+     ],
+     "pred_xy": [
+      230.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002783,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "样式",
+     "rect": [
+      255,
+      23,
+      51,
+      19
+     ],
+     "pred_xy": [
+      2542.0,
+      206.0
+     ],
+     "hit": false,
+     "chance_area": 0.0002629,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "根据选中内容新建样式",
+     "rect": [
+      257,
+      359,
+      192,
+      22
+     ],
+     "pred_xy": [
+      2538.0,
+      206.0
+     ],
+     "hit": false,
+     "chance_area": 0.0011458,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "工具",
+     "rect": [
+      422,
+      23,
+      51,
+      19
+     ],
+     "pred_xy": [
+      454.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002629,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "窗口",
+     "rect": [
+      473,
+      23,
+      56,
+      19
+     ],
+     "pred_xy": [
+      498.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002886,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "帮助",
+     "rect": [
+      529,
+      23,
+      53,
+      19
+     ],
+     "pred_xy": [
+      558.0,
+      38.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002732,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "A1",
+     "rect": [
+      5,
+      128,
+      127,
+      23
+     ],
+     "pred_xy": [
+      534.0,
+      86.0
+     ],
+     "hit": false,
+     "chance_area": 0.0007924,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "字体名称",
+     "rect": [
+      5,
+      93,
+      167,
+      23
+     ],
+     "pred_xy": [
+      94.0,
+      110.0
+     ],
+     "hit": true,
+     "chance_area": 0.0010419,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "字号",
+     "rect": [
+      199,
+      93,
+      74,
+      23
+     ],
+     "pred_xy": [
+      246.0,
+      110.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004617,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "A1",
+     "rect": [
+      4,
+      127,
+      146,
+      25
+     ],
+     "pred_xy": [
+      534.0,
+      86.0
+     ],
+     "hit": false,
+     "chance_area": 0.0009901,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "字体名称",
+     "rect": [
+      4,
+      92,
+      186,
+      25
+     ],
+     "pred_xy": [
+      94.0,
+      110.0
+     ],
+     "hit": true,
+     "chance_area": 0.0012614,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "字号",
+     "rect": [
+      198,
+      92,
+      93,
+      25
+     ],
+     "pred_xy": [
+      246.0,
+      110.0
+     ],
+     "hit": true,
+     "chance_area": 0.0006307,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "新建文档",
+     "rect": [
+      4,
+      48,
+      44,
+      35
+     ],
+     "pred_xy": [
+      1626.0,
+      1414.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "打开",
+     "rect": [
+      48,
+      48,
+      44,
+      35
+     ],
+     "pred_xy": [
+      74.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "保存",
+     "rect": [
+      92,
+      48,
+      44,
+      35
+     ],
+     "pred_xy": [
+      1126.0,
+      106.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "粘贴",
+     "rect": [
+      317,
+      48,
+      44,
+      35
+     ],
+     "pred_xy": [
+      1334.0,
+      110.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "符号",
+     "rect": [
+      956,
+      48,
+      44,
+      35
+     ],
+     "pred_xy": [
+      978.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "下划线",
+     "rect": [
+      365,
+      87,
+      44,
+      35
+     ],
+     "pred_xy": [
+      282.0,
+      262.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "字符颜色",
+     "rect": [
+      417,
+      87,
+      44,
+      35
+     ],
+     "pred_xy": [
+      1438.0,
+      1406.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "menu_样式",
+     "label": "边框",
+     "rect": [
+      1174,
+      87,
+      44,
+      35
+     ],
+     "pred_xy": [
+      1198.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "属性",
+     "rect": [
+      2523,
+      152,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1206.0,
+      106.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "样式",
+     "rect": [
+      2523,
+      187,
+      33,
+      35
+     ],
+     "pred_xy": [
+      2542.0,
+      206.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "图库",
+     "rect": [
+      2523,
+      222,
+      33,
+      35
+     ],
+     "pred_xy": [
+      2542.0,
+      242.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "导航",
+     "rect": [
+      2523,
+      257,
+      33,
+      35
+     ],
+     "pred_xy": [
+      738.0,
+      62.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "页面",
+     "rect": [
+      2523,
+      292,
+      33,
+      35
+     ],
+     "pred_xy": [
+      858.0,
+      66.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "样式检视器",
+     "rect": [
+      2523,
+      327,
+      33,
+      35
+     ],
+     "pred_xy": [
+      914.0,
+      70.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "管理修订",
+     "rect": [
+      2523,
+      362,
+      33,
+      35
+     ],
+     "pred_xy": [
+      2538.0,
+      378.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "检查无障碍辅助要求",
+     "rect": [
+      2523,
+      397,
+      33,
+      35
+     ],
+     "pred_xy": [
+      918.0,
+      102.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "查找",
+     "rect": [
+      2523,
+      432,
+      33,
+      35
+     ],
+     "pred_xy": [
+      2542.0,
+      450.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "直接导出为 PDF",
+     "rect": [
+      144,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      946.0,
+      66.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "打印",
+     "rect": [
+      177,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      198.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "打印预览",
+     "rect": [
+      210,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      226.0,
+      70.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "克隆格式",
+     "rect": [
+      369,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      390.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "查找与替换",
+     "rect": [
+      506,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      526.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "拼写",
+     "rect": [
+      539,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      554.0,
+      70.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "格式用标记",
+     "rect": [
+      572,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      594.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "图像",
+     "rect": [
+      657,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      198.0,
+      66.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "图表",
+     "rect": [
+      690,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      710.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "文本框",
+     "rect": [
+      723,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      738.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "分页符",
+     "rect": [
+      764,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      782.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "超链接",
+     "rect": [
+      893,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      914.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "脚注",
+     "rect": [
+      926,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      946.0,
+      70.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "尾注",
+     "rect": [
+      959,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      978.0,
+      70.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "书签",
+     "rect": [
+      992,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1010.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "交叉引用",
+     "rect": [
+      1025,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      338.0,
+      70.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "批注",
+     "rect": [
+      1066,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1082.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "追踪修订功能",
+     "rect": [
+      1099,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      670.0,
+      70.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "线条",
+     "rect": [
+      1140,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1162.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "绘图功能",
+     "rect": [
+      1217,
+      48,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1234.0,
+      66.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "更新",
+     "rect": [
+      174,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      2542.0,
+      206.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "根据选中内容新建样式",
+     "rect": [
+      207,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      226.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "粗体",
+     "rect": [
+      543,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      562.0,
+      110.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "斜体",
+     "rect": [
+      576,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      594.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "删除线",
+     "rect": [
+      653,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      670.0,
+      102.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "上标",
+     "rect": [
+      694,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      714.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "下标",
+     "rect": [
+      727,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      750.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "清除",
+     "rect": [
+      768,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      786.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "行首",
+     "rect": [
+      905,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      922.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "居中",
+     "rect": [
+      938,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      954.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "行尾",
+     "rect": [
+      971,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1018.0,
+      106.0
+     ],
+     "hit": false,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "增大",
+     "rect": [
+      1185,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1206.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "减小",
+     "rect": [
+      1218,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1238.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "从左向右",
+     "rect": [
+      1377,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1394.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "从右向左",
+     "rect": [
+      1410,
+      87,
+      33,
+      35
+     ],
+     "pred_xy": [
+      1434.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0003133,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "文件",
+     "rect": [
+      0,
+      23,
+      50,
+      19
+     ],
+     "pred_xy": [
+      26.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002577,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "编辑",
+     "rect": [
+      50,
+      23,
+      51,
+      19
+     ],
+     "pred_xy": [
+      74.0,
+      30.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002629,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "视图",
+     "rect": [
+      101,
+      23,
+      52,
+      19
+     ],
+     "pred_xy": [
+      130.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.000268,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "插入",
+     "rect": [
+      153,
+      23,
+      48,
+      19
+     ],
+     "pred_xy": [
+      182.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002474,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "格式",
+     "rect": [
+      201,
+      23,
+      54,
+      19
+     ],
+     "pred_xy": [
+      230.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002783,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "样式",
+     "rect": [
+      255,
+      23,
+      51,
+      19
+     ],
+     "pred_xy": [
+      2542.0,
+      206.0
+     ],
+     "hit": false,
+     "chance_area": 0.0002629,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "表格",
+     "rect": [
+      306,
+      23,
+      52,
+      19
+     ],
+     "pred_xy": [
+      638.0,
+      66.0
+     ],
+     "hit": false,
+     "chance_area": 0.000268,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "表单",
+     "rect": [
+      358,
+      23,
+      52,
+      19
+     ],
+     "pred_xy": [
+      386.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.000268,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "工具",
+     "rect": [
+      410,
+      23,
+      51,
+      19
+     ],
+     "pred_xy": [
+      442.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002629,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "窗口",
+     "rect": [
+      461,
+      23,
+      56,
+      19
+     ],
+     "pred_xy": [
+      486.0,
+      34.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002886,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "帮助",
+     "rect": [
+      517,
+      23,
+      53,
+      19
+     ],
+     "pred_xy": [
+      546.0,
+      38.0
+     ],
+     "hit": true,
+     "chance_area": 0.0002732,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "段落样式",
+     "rect": [
+      5,
+      93,
+      151,
+      23
+     ],
+     "pred_xy": [
+      78.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0009421,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "字体名称",
+     "rect": [
+      249,
+      93,
+      167,
+      23
+     ],
+     "pred_xy": [
+      82.0,
+      110.0
+     ],
+     "hit": false,
+     "chance_area": 0.0010419,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "字号",
+     "rect": [
+      443,
+      93,
+      74,
+      23
+     ],
+     "pred_xy": [
+      38.0,
+      106.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004617,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "段落样式",
+     "rect": [
+      4,
+      92,
+      170,
+      25
+     ],
+     "pred_xy": [
+      78.0,
+      106.0
+     ],
+     "hit": true,
+     "chance_area": 0.0011529,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "字体名称",
+     "rect": [
+      248,
+      92,
+      186,
+      25
+     ],
+     "pred_xy": [
+      82.0,
+      110.0
+     ],
+     "hit": false,
+     "chance_area": 0.0012614,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "字号",
+     "rect": [
+      442,
+      92,
+      93,
+      25
+     ],
+     "pred_xy": [
+      38.0,
+      106.0
+     ],
+     "hit": false,
+     "chance_area": 0.0006307,
+     "center_prior_hit": false
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "label": "新建文档",
+     "rect": [
+      4,
+      48,
+      44,
+      35
+     ],
+     "pred_xy": [
+      1626.0,
+      1414.0
+     ],
+     "hit": false,
+     "chance_area": 0.0004178,
+     "center_prior_hit": false
+    }
+   ]
+  }
+ },
+ "verdict": "691-ok"
+}
