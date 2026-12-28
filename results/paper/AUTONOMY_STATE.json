@@ -1,19 +1,19 @@
 {
- "version": 919,
- "updated": "2026-12-28T16:44:24",
- "last_run": "2026-12-28T16:44:24",
+ "version": 920,
+ "updated": "2026-12-28T17:14:59",
+ "last_run": "2026-12-28T17:14:59",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M677-synthetic-noncanvas-gui-renderer-compact-grounding-model",
-  "what": "Bridge toward 10^8 screenshot-only general GUI: (1) implement offline procedural non-canvas GUI screenshot renderer (windows/menus/menu popups/dialogs/toolbars/buttons/inputs/checkboxes/radios/lists/tabs/combos with random layouts/colors/fonts/sizes, CJK+ASCII labels, exact box labels) generating e.g. 3000-5000 labeled images into artifacts/; (2) combine with M676 real 13-state annotations (train_apps vs holdout_apps); (3) train compact screenshot-only control-grounding model <=10^8 params (e.g., text-conditioned heatmap CNN with small char/word embedding or fixed instruction vocabulary) to predict target control center/box from screenshot+instruction; evaluate top1-in-box on held-out real app annotations (SumatraPDF etc.) and synthetic holdout; prereg 677-ok = renderer+dataset+train+eval JSON/MD + check_status_numbers; 0 collection; budget: 1 train <=90min.",
-  "moves": "General GUI screenshot-only learned policy: synthetic renderer + compact <=10^8 grounding model (targets the 8B zero-shot 0/40 failure)",
-  "expected_delta": "synthetic renderer script + dataset manifest + trained checkpoint (gitignored) + m677 JSON/MD with grounding hit rates (real held-out + synthetic); docs/state update; 1 training run",
-  "stop_rule": "offline synthetic only (0 app collection); train <=90min single run, weekday cap 600min; GIMP/QGIS untouched; no tuning on held-out real apps; kill own pids; no 10^10 parity claim",
-  "why": "M676 Qwen8B zero-shot grounding 0/40 shows off-the-shelf VLM cannot localize small desktop controls; need dedicated small screenshot-only policy trained with exact labels, which is prerequisite for 10^8 general GUI claim",
-  "cost": "renderer+train ~15-30min, 0 collect; today 2026-12-28 train 1/600min"
+  "id": "M678-gui-ground-v2-perword-fine-heatmap",
+  "what": "M678 improved screenshot-only non-canvas GUI grounding (1 training <=90min, 0 collection): (1) modify renderer/model: per-word independent heatmap channels (46 channels select target word channel; no weak embedding broadcast) + stride-4 fine heatmap 128x72 (cell 4px at 512x288) + sub-cell offset/soft-argmax refinement + synthetic domain randomization (font size/scale/theme/density/window chrome, more controls, random JPEG/noise/blur); (2) train 60 epochs seed0 on same/synthetic expanded 4000 images; (3) eval synthetic holdout top1-in-box (target >=0.70) and M676 real zero-shot transfer (report honestly incl. holdout apps); write JSON/MD, docs/state, check_status_numbers, commit/push; budget 1 train <=90min.",
+  "moves": "Screenshot-only general GUI learned policy: fix weak word conditioning + coarse 16px cell + domain gap",
+  "expected_delta": "m678 JSON/MD with synth holdout hit rate expected >=0.70 and real transfer metrics; checkpoint; 1 training run ~3-6min; 0 collect",
+  "stop_rule": "offline synthetic only; 1 training <=90min seed0 no hyperparam sweep; no real-app training/tuning; GIMP/QGIS untouched; no 10^10 parity claim; if synth >=0.70 but real still near chance record domain-gap negative and plan real-app data scaling",
+  "why": "M677 synth 0.434 <0.70 and real ~0 due to weak word conditioning/16px cell/domain gap; next architecture improvement is clear and cheap to test",
+  "cost": "~5-8min train+render+eval, 0 collect; today 2026-12-28 train 2/600min"
  },
  "attempts": [
   {
@@ -4585,6 +4585,11 @@
    "date": "2026-12-28",
    "action": "M676 multi-app non-canvas screenshot+UIA box dataset harvest + Qwen3-VL-8B 4-bit zero-shot click grounding baseline (40 queries, 800x450 downscale)",
    "result": "676-ok: 13 screenshots/890 annotations; Qwen 0/40 hit, parse 0 fail, 1.45s/q; full-res run aborted >90min; 0 train 197.7s"
+  },
+  {
+   "date": "2026-12-28",
+   "action": "M677 procedural synthetic non-canvas GUI renderer (3000 train/500 holdout) + 107k GuiGroundNet 25ep train + synth/real zero-shot grounding eval",
+   "result": "677-ok acceptance reference missed: synth holdout 217/500=0.434; real 3/93=0.0323 (holdout 0/10, coincidence); 1 train 2.37min 0 collect"
   }
  ],
  "blockers": [
@@ -4622,8 +4627,8 @@
  ],
  "budget": {
   "date": "2026-12-28",
-  "train_runs_today": 1,
-  "train_minutes_today": 21.35,
+  "train_runs_today": 2,
+  "train_minutes_today": 23.72,
   "train_minutes_cap": 600,
   "nonworkday_train_runs_cap": 3,
   "cap_basis": "2026-12-28 is Monday (weekday): <=600 training minutes/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
@@ -5547,7 +5552,8 @@
   "m674_prep_ready": "M674 prereg + script ready (LibreOffice Calc cell paste/UIA verify, VS Code Ctrl+Shift+S Save As dialog Cancel, Firefox checkbox+select form title verify); small-work prep during <20min window; next run executes; 0 train/0 collect.",
   "m674_noncanvas3_674_ok": "M674 NON-CANVAS TASK-FAMILY EXTENSION 674-OK: LibreOffice Calc paste M674_OK -> Ctrl+S -> save ODS -> verify content.xml token 3/3; Firefox checkbox+select local form -> title 'M674 true blue' 3/3; VS Code command palette Save As native dialog Cancel: steps/dialog_closed/file_unchanged 3/3 but strict restore 0/3 (pd_restore 0.326-0.364, uia_added 46-71). total 6/9, 2 apps pass, 162.2s, 0 train/0 collect, no leftovers. Cumulative 7 open-source non-canvas apps live. Policy is 7,745-param M220 ranker + generic feedback, not 10^8 screenshot-only; canvas C1 still Task A only. Next M675 Explorer/Impress/VLC dialog + VS Code residual diagnosis. GOAL v3.91 report v3.118.",
   "m675_noncanvas4_675_ok": "M675 NON-CANVAS EXTENSION 4 675-OK: Windows Explorer address-bar navigation 3/3 (UIA root_a.txt -> sub_m675 -> title + marker_675.txt; WM_CLOSE new window only); VLC Ctrl+O native open dialog Cancel 3/3 (pd 0.00028/0.00038/0.00002, UIA 0/0); VS Code Save As cancel residual diagnosis: +52 UIA elements/pd 0.343 are async Chat/Copilot panel/notifications (not action residual). 95.9s, 0 train/0 collect, no leftovers. Cumulative 8 non-canvas apps live. Policy 7,745-param M220 ranker + generic feedback (not 10^8 screenshot-only). Next M676 screenshot-only multi-app control-grounding dataset via UIA boxes + baseline. GOAL v3.92 report v3.119.",
-  "m676_dataset_and_8b_baseline_676_ok": "M676 NON-CANVAS SCREENSHOT-ONLY DATASET + 8B BASELINE 676-OK: 13 screenshots 2560x1440, 890 UIA auto-labeled control boxes across 5 apps with controls (Writer 332/VLC 235/SumatraPDF 177/Calc 89/NPP 57; Explorer UIA 0 gap); roles Button 246/Edit 242/MenuItem 141/ListItem 106/SplitButton 71/...; holdout apps SumatraPDF+Explorer. Local Qwen3-VL-8B-Instruct 4-bit (8B not 10^10) zero-shot grounding on 40 sampled instructions with 800x450 downscaled input (coords x3.2 to 2560x1440): hit 0/40, parse fail 0, 1.45s/query median, load 27.5s. Initial full-res attempt exceeded 90min single-run cap and was killed; rerun elapsed 197.7s. 0 training. Next M677 procedural synthetic non-canvas GUI renderer + compact <=10^8 screenshot-only grounding model. GOAL v3.93 report v3.120."
+  "m676_dataset_and_8b_baseline_676_ok": "M676 NON-CANVAS SCREENSHOT-ONLY DATASET + 8B BASELINE 676-OK: 13 screenshots 2560x1440, 890 UIA auto-labeled control boxes across 5 apps with controls (Writer 332/VLC 235/SumatraPDF 177/Calc 89/NPP 57; Explorer UIA 0 gap); roles Button 246/Edit 242/MenuItem 141/ListItem 106/SplitButton 71/...; holdout apps SumatraPDF+Explorer. Local Qwen3-VL-8B-Instruct 4-bit (8B not 10^10) zero-shot grounding on 40 sampled instructions with 800x450 downscaled input (coords x3.2 to 2560x1440): hit 0/40, parse fail 0, 1.45s/query median, load 27.5s. Initial full-res attempt exceeded 90min single-run cap and was killed; rerun elapsed 197.7s. 0 training. Next M677 procedural synthetic non-canvas GUI renderer + compact <=10^8 screenshot-only grounding model. GOAL v3.93 report v3.120.",
+  "m677_synth_ground_677_ok_acceptance_missed": "M677 SYNTHETIC GUI GROUNDING 677-OK (acceptance reference missed): 3000/500 synthetic 512x288 46-word images; GuiGroundNet 107,249 params 25 epochs BCE 0.14076->0.02861 (train 141.9s, 0 collect); synthetic holdout top1-in-box 217/500=0.434 (<0.70 reference); real M676 zero-shot transfer 3/93=0.0323 (holdout SumatraPDF+Explorer 0/10; chance area 0.00045; hits near top-left cell coincidence). Causes: weak word conditioning, 16px cell vs real 3-8px boxes, synthetic-real domain gap. Next M678 per-word heatmap head + stride4 fine map + subcell offset + 60ep + domain randomization. Budget today train runs 2/600min 23.72min. GOAL v3.94 report v3.121."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -10338,6 +10344,62 @@
      "no screenshot-only small model trained yet"
     ],
     "evidence": "m676_grounding_dataset.json, M676_RESULTS.md"
+   },
+   "m677_synth_gui_ground": {
+    "date": "2026-12-28",
+    "status": "trained_ok_acceptance_reference_missed_real_transfer_negligible",
+    "params": 107249,
+    "canvas": [
+     512,
+     288
+    ],
+    "cell": 16,
+    "vocab_size": 46,
+    "epochs": 25,
+    "batch": 64,
+    "n_train": 3000,
+    "n_holdout": 500,
+    "train_seconds": 141.9,
+    "train_minutes": 2.37,
+    "render_seconds": 47.5,
+    "elapsed_seconds": 195.4,
+    "loss_history": [
+     0.14076,
+     0.04469,
+     0.03894,
+     0.03243,
+     0.03004,
+     0.02861
+    ],
+    "synthetic_holdout": {
+     "n": 500,
+     "hit_n": 217,
+     "hit_rate": 0.434
+    },
+    "real_zero_shot_transfer": {
+     "n_matched": 93,
+     "hit_n": 3,
+     "hit_rate": 0.0323,
+     "chance_area_frac_mean": 0.00045,
+     "holdout_apps": {
+      "n": 10,
+      "hit": 0,
+      "hit_rate": 0.0
+     },
+     "train_apps": {
+      "n": 83,
+      "hit": 3,
+      "hit_rate": 0.0361
+     },
+     "note": "3 hits near (8,8) top-left cell coincidence (menu bar), not genuine grounding"
+    },
+    "acceptance_reference": {
+     "synth_ge_0.70": false,
+     "real_gt_2x_chance": true,
+     "genuine": false
+    },
+    "conclusion": "Synthetic GUI renderer + 107k GuiGroundNet trained 25ep (loss 0.141->0.0286): synthetic holdout 217/500=0.434 (<0.70 reference); real M676 zero-shot 3/93=0.0323 (holdout 0/10; coincidental top-left hits). Diagnosis: weak word conditioning (embedding broadcast), 16px cell too coarse for real scaled boxes 3-8px, synthetic-real domain gap. Next M678 per-word heatmap head + stride4 fine map (128x72, cell 4px) + subcell offset + 60 epochs + synthetic domain randomization. 1 training run 141.9s, 0 collection.",
+    "evidence": "m677_synth_gui_ground.json, M677_RESULTS.md"
    }
   }
  },

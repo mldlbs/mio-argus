@@ -1,0 +1,5135 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M677 procedural synthetic non-canvas GUI renderer (512x288, 46-word vocab, 4 themes, menus/dialogs/buttons/edits/checks/lists/tabs) + compact screenshot-only GuiGroundNet (4-layer stride2 CNN + word embedding broadcast -> 32x18 heatmap); train 3000 synthetic images 25 epochs; eval synthetic holdout 500 + zero-shot transfer to M676 real 13 screenshots/annotations (no real training/tuning); 1 training run, 0 collection",
+  "params": 107249,
+  "train_seconds": 141.9,
+  "render_seconds": 47.5,
+  "elapsed_seconds": 195.4,
+  "vocab_size": 46,
+  "canvas": [
+   512,
+   288
+  ],
+  "cell": 16,
+  "epochs": 25,
+  "batch": 64,
+  "n_train": 3000,
+  "n_holdout": 500,
+  "loss_history": [
+   {
+    "epoch": 1,
+    "bce": 0.14076
+   },
+   {
+    "epoch": 5,
+    "bce": 0.04469
+   },
+   {
+    "epoch": 10,
+    "bce": 0.03894
+   },
+   {
+    "epoch": 15,
+    "bce": 0.03243
+   },
+   {
+    "epoch": 20,
+    "bce": 0.03004
+   },
+   {
+    "epoch": 25,
+    "bce": 0.02861
+   }
+  ]
+ },
+ "results": {
+  "synthetic_holdout_500": {
+   "n": 500,
+   "hit_n": 217,
+   "hit_rate": 0.434
+  },
+  "real_zero_shot_transfer": {
+   "n_matched": 93,
+   "hit_n": 3,
+   "hit_rate": 0.0323,
+   "chance_area_frac_mean": 0.00045,
+   "by_app": {
+    "libreoffice_calc": {
+     "n": 12,
+     "hit": 0
+    },
+    "libreoffice_writer": {
+     "n": 42,
+     "hit": 2
+    },
+    "notepadpp": {
+     "n": 19,
+     "hit": 1
+    },
+    "sumatrapdf": {
+     "n": 10,
+     "hit": 0
+    },
+    "vlc": {
+     "n": 10,
+     "hit": 0
+    }
+   },
+   "holdout_apps": {
+    "n": 10,
+    "hit": 0,
+    "hit_rate": 0.0
+   },
+   "train_apps": {
+    "n": 83,
+    "hit": 3,
+    "hit_rate": 0.0361
+   },
+   "rows_sample": [
+    {
+     "app": "notepadpp",
+     "state": "main",
+     "text": "关闭",
+     "vocab_word": "关闭",
+     "role": "Button",
+     "box_scaled": [
+      502.4,
+      0.0,
+      9.6,
+      4.4
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00029
+    },
+    {
+     "app": "notepadpp",
+     "state": "main",
+     "text": "File",
+     "vocab_word": "File",
+     "role": "MenuItem",
+     "box_scaled": [
+      0.0,
+      4.6,
+      6.6,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00017
+    },
+    {
+     "app": "notepadpp",
+     "state": "main",
+     "text": "Edit",
+     "vocab_word": "Edit",
+     "role": "MenuItem",
+     "box_scaled": [
+      6.6,
+      4.6,
+      7.2,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": true,
+     "area_frac": 0.00019
+    },
+    {
+     "app": "notepadpp",
+     "state": "main",
+     "text": "Search",
+     "vocab_word": "Search",
+     "role": "MenuItem",
+     "box_scaled": [
+      13.8,
+      4.6,
+      10.6,
+      3.8
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00027
+    },
+    {
+     "app": "notepadpp",
+     "state": "main",
+     "text": "View",
+     "vocab_word": "View",
+     "role": "MenuItem",
+     "box_scaled": [
+      24.4,
+      4.6,
+      8.2,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00021
+    },
+    {
+     "app": "notepadpp",
+     "state": "main",
+     "text": "Settings",
+     "vocab_word": "Settings",
+     "role": "MenuItem",
+     "box_scaled": [
+      60.4,
+      4.6,
+      12.0,
+      3.8
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00031
+    },
+    {
+     "app": "notepadpp",
+     "state": "main",
+     "text": "Tools",
+     "vocab_word": "Tools",
+     "role": "MenuItem",
+     "box_scaled": [
+      72.4,
+      4.6,
+      9.2,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00024
+    },
+    {
+     "app": "notepadpp",
+     "state": "file_menu",
+     "text": "关闭",
+     "vocab_word": "关闭",
+     "role": "Button",
+     "box_scaled": [
+      502.4,
+      0.0,
+      9.6,
+      4.4
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00029
+    },
+    {
+     "app": "notepadpp",
+     "state": "file_menu",
+     "text": "New\tCtrl+N",
+     "vocab_word": "New",
+     "role": "MenuItem",
+     "box_scaled": [
+      0.6,
+      9.0,
+      67.2,
+      4.4
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00201
+    },
+    {
+     "app": "notepadpp",
+     "state": "file_menu",
+     "text": "Open...\tCtrl+O",
+     "vocab_word": "Open",
+     "role": "MenuItem",
+     "box_scaled": [
+      0.6,
+      13.4,
+      67.2,
+      4.4
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00201
+    },
+    {
+     "app": "notepadpp",
+     "state": "file_menu",
+     "text": "Save As...\tCtrl+Alt+S",
+     "vocab_word": "Save As",
+     "role": "MenuItem",
+     "box_scaled": [
+      0.6,
+      39.8,
+      67.2,
+      4.4
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00201
+    },
+    {
+     "app": "notepadpp",
+     "state": "file_menu",
+     "text": "Close\tCtrl+W",
+     "vocab_word": "Close",
+     "role": "MenuItem",
+     "box_scaled": [
+      0.6,
+      57.4,
+      67.2,
+      4.4
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00201
+    },
+    {
+     "app": "notepadpp",
+     "state": "file_menu",
+     "text": "Print...\tCtrl+P",
+     "vocab_word": "Print",
+     "role": "MenuItem",
+     "box_scaled": [
+      0.6,
+      87.4,
+      67.2,
+      4.4
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00201
+    },
+    {
+     "app": "notepadpp",
+     "state": "file_menu",
+     "text": "File",
+     "vocab_word": "File",
+     "role": "MenuItem",
+     "box_scaled": [
+      0.0,
+      4.6,
+      6.6,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.00017
+    },
+    {
+     "app": "notepadpp",
+     "state": "file_menu",
+     "text": "Edit",
+     "vocab_word": "Edit",
+     "role": "MenuItem",
+     "box_scaled": [
+      6.6,
+      4.6,
+      7.2,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.00019
+    },
+    {
+     "app": "notepadpp",
+     "state": "file_menu",
+     "text": "Search",
+     "vocab_word": "Search",
+     "role": "MenuItem",
+     "box_scaled": [
+      13.8,
+      4.6,
+      10.6,
+      3.8
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00027
+    },
+    {
+     "app": "notepadpp",
+     "state": "file_menu",
+     "text": "View",
+     "vocab_word": "View",
+     "role": "MenuItem",
+     "box_scaled": [
+      24.4,
+      4.6,
+      8.2,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00021
+    },
+    {
+     "app": "notepadpp",
+     "state": "file_menu",
+     "text": "Settings",
+     "vocab_word": "Settings",
+     "role": "MenuItem",
+     "box_scaled": [
+      60.4,
+      4.6,
+      12.0,
+      3.8
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00031
+    },
+    {
+     "app": "notepadpp",
+     "state": "file_menu",
+     "text": "Tools",
+     "vocab_word": "Tools",
+     "role": "MenuItem",
+     "box_scaled": [
+      72.4,
+      4.6,
+      9.2,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.00024
+    },
+    {
+     "app": "vlc",
+     "state": "main",
+     "text": "关闭",
+     "vocab_word": "关闭",
+     "role": "Button",
+     "box_scaled": [
+      502.4,
+      0.0,
+      9.6,
+      4.4
+     ],
+     "pred_xy": [
+      8.0,
+      40.0
+     ],
+     "hit": false,
+     "area_frac": 0.00029
+    },
+    {
+     "app": "vlc",
+     "state": "tools_menu",
+     "text": "关闭",
+     "vocab_word": "关闭",
+     "role": "Button",
+     "box_scaled": [
+      502.4,
+      0.0,
+      9.6,
+      4.4
+     ],
+     "pred_xy": [
+      8.0,
+      40.0
+     ],
+     "hit": false,
+     "area_frac": 0.00029
+    },
+    {
+     "app": "vlc",
+     "state": "preferences_dialog",
+     "text": "关闭",
+     "vocab_word": "关闭",
+     "role": "Button",
+     "box_scaled": [
+      326.8,
+      63.2,
+      9.4,
+      6.0
+     ],
+     "pred_xy": [
+      200.0,
+      136.0
+     ],
+     "hit": false,
+     "area_frac": 0.00038
+    },
+    {
+     "app": "vlc",
+     "state": "open_dialog",
+     "text": "帮助(&H)",
+     "vocab_word": "帮助",
+     "role": "Button",
+     "box_scaled": [
+      231.0,
+      22.4,
+      5.6,
+      5.4
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00021
+    },
+    {
+     "app": "vlc",
+     "state": "open_dialog",
+     "text": "打开",
+     "vocab_word": "打开",
+     "role": "Button",
+     "box_scaled": [
+      191.8,
+      132.4,
+      3.0,
+      4.8
+     ],
+     "pred_xy": [
+      152.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.0001
+    },
+    {
+     "app": "vlc",
+     "state": "open_dialog",
+     "text": "打开",
+     "vocab_word": "打开",
+     "role": "Button",
+     "box_scaled": [
+      231.8,
+      132.4,
+      3.0,
+      4.6
+     ],
+     "pred_xy": [
+      152.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 9e-05
+    },
+    {
+     "app": "vlc",
+     "state": "open_dialog",
+     "text": "打开(O)",
+     "vocab_word": "打开",
+     "role": "Button",
+     "box_scaled": [
+      197.4,
+      138.4,
+      17.6,
+      5.2
+     ],
+     "pred_xy": [
+      152.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.00062
+    },
+    {
+     "app": "vlc",
+     "state": "open_dialog",
+     "text": "取消",
+     "vocab_word": "取消",
+     "role": "Button",
+     "box_scaled": [
+      217.4,
+      138.4,
+      17.6,
+      5.2
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00062
+    },
+    {
+     "app": "vlc",
+     "state": "open_dialog",
+     "text": "搜索",
+     "vocab_word": "搜索",
+     "role": "Button",
+     "box_scaled": [
+      231.6,
+      12.6,
+      3.2,
+      7.4
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00016
+    },
+    {
+     "app": "vlc",
+     "state": "open_dialog",
+     "text": "关闭",
+     "vocab_word": "关闭",
+     "role": "Button",
+     "box_scaled": [
+      231.8,
+      4.8,
+      6.8,
+      6.0
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00028
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "text": "关闭",
+     "vocab_word": "关闭",
+     "role": "Button",
+     "box_scaled": [
+      502.4,
+      0.0,
+      9.6,
+      4.4
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00029
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "text": "属性",
+     "vocab_word": "属性",
+     "role": "Button",
+     "box_scaled": [
+      504.6,
+      30.4,
+      6.6,
+      7.0
+     ],
+     "pred_xy": [
+      296.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.00031
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "text": "打印",
+     "vocab_word": "打印",
+     "role": "Button",
+     "box_scaled": [
+      35.4,
+      9.6,
+      6.6,
+      7.0
+     ],
+     "pred_xy": [
+      296.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.00031
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "text": "文件(F)",
+     "vocab_word": "文件",
+     "role": "MenuItem",
+     "box_scaled": [
+      0.0,
+      4.6,
+      10.0,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": true,
+     "area_frac": 0.00026
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "text": "编辑(E)",
+     "vocab_word": "编辑",
+     "role": "MenuItem",
+     "box_scaled": [
+      10.0,
+      4.6,
+      10.2,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00026
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "text": "插入(I)",
+     "vocab_word": "插入",
+     "role": "MenuItem",
+     "box_scaled": [
+      30.6,
+      4.6,
+      9.6,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00025
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "text": "格式(O)",
+     "vocab_word": "格式",
+     "role": "MenuItem",
+     "box_scaled": [
+      40.2,
+      4.6,
+      10.8,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00028
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "text": "表格(A)",
+     "vocab_word": "表格",
+     "role": "MenuItem",
+     "box_scaled": [
+      61.2,
+      4.6,
+      10.4,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00027
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "text": "工具(T)",
+     "vocab_word": "工具",
+     "role": "MenuItem",
+     "box_scaled": [
+      82.0,
+      4.6,
+      10.2,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00026
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "text": "窗口(W)",
+     "vocab_word": "窗口",
+     "role": "MenuItem",
+     "box_scaled": [
+      92.2,
+      4.6,
+      11.2,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00029
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "text": "帮助(H)",
+     "vocab_word": "帮助",
+     "role": "MenuItem",
+     "box_scaled": [
+      103.4,
+      4.6,
+      10.6,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00027
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "text": "打开",
+     "vocab_word": "打开",
+     "role": "SplitButton",
+     "box_scaled": [
+      9.6,
+      9.6,
+      8.8,
+      7.0
+     ],
+     "pred_xy": [
+      296.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.00042
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "text": "保存",
+     "vocab_word": "保存",
+     "role": "SplitButton",
+     "box_scaled": [
+      18.4,
+      9.6,
+      8.8,
+      7.0
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00042
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "main",
+     "text": "表格",
+     "vocab_word": "表格",
+     "role": "SplitButton",
+     "box_scaled": [
+      122.6,
+      9.6,
+      8.8,
+      7.0
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00042
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "关闭",
+     "vocab_word": "关闭",
+     "role": "Button",
+     "box_scaled": [
+      502.4,
+      0.0,
+      9.6,
+      4.4
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00029
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "属性",
+     "vocab_word": "属性",
+     "role": "Button",
+     "box_scaled": [
+      504.6,
+      30.4,
+      6.6,
+      7.0
+     ],
+     "pred_xy": [
+      296.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.00031
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "打印",
+     "vocab_word": "打印",
+     "role": "Button",
+     "box_scaled": [
+      35.4,
+      9.6,
+      6.6,
+      7.0
+     ],
+     "pred_xy": [
+      296.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.00031
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "文件(F)",
+     "vocab_word": "文件",
+     "role": "MenuItem",
+     "box_scaled": [
+      0.0,
+      4.6,
+      10.0,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": true,
+     "area_frac": 0.00026
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "新建",
+     "vocab_word": "新建",
+     "role": "MenuItem",
+     "box_scaled": [
+      0.4,
+      9.4,
+      40.4,
+      4.4
+     ],
+     "pred_xy": [
+      296.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.00121
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "打开(O)...",
+     "vocab_word": "打开",
+     "role": "MenuItem",
+     "box_scaled": [
+      0.4,
+      13.8,
+      40.4,
+      4.4
+     ],
+     "pred_xy": [
+      296.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.00121
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "关闭(C)",
+     "vocab_word": "关闭",
+     "role": "MenuItem",
+     "box_scaled": [
+      0.4,
+      27.0,
+      40.4,
+      4.4
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00121
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "保存(S)",
+     "vocab_word": "保存",
+     "role": "MenuItem",
+     "box_scaled": [
+      0.4,
+      60.2,
+      40.4,
+      4.4
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00121
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "另存为(A)...",
+     "vocab_word": "另存为",
+     "role": "MenuItem",
+     "box_scaled": [
+      0.4,
+      64.6,
+      40.4,
+      4.4
+     ],
+     "pred_xy": [
+      296.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.00121
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "打印(P)...",
+     "vocab_word": "打印",
+     "role": "MenuItem",
+     "box_scaled": [
+      0.4,
+      105.8,
+      40.4,
+      4.4
+     ],
+     "pred_xy": [
+      296.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.00121
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "属性(I)...",
+     "vocab_word": "属性",
+     "role": "MenuItem",
+     "box_scaled": [
+      0.4,
+      115.4,
+      40.4,
+      4.4
+     ],
+     "pred_xy": [
+      296.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.00121
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "编辑(E)",
+     "vocab_word": "编辑",
+     "role": "MenuItem",
+     "box_scaled": [
+      10.0,
+      4.6,
+      10.2,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00026
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "插入(I)",
+     "vocab_word": "插入",
+     "role": "MenuItem",
+     "box_scaled": [
+      30.6,
+      4.6,
+      9.6,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00025
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "格式(O)",
+     "vocab_word": "格式",
+     "role": "MenuItem",
+     "box_scaled": [
+      40.2,
+      4.6,
+      10.8,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00028
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "表格(A)",
+     "vocab_word": "表格",
+     "role": "MenuItem",
+     "box_scaled": [
+      61.2,
+      4.6,
+      10.4,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00027
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "工具(T)",
+     "vocab_word": "工具",
+     "role": "MenuItem",
+     "box_scaled": [
+      82.0,
+      4.6,
+      10.2,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00026
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "窗口(W)",
+     "vocab_word": "窗口",
+     "role": "MenuItem",
+     "box_scaled": [
+      92.2,
+      4.6,
+      11.2,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00029
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "帮助(H)",
+     "vocab_word": "帮助",
+     "role": "MenuItem",
+     "box_scaled": [
+      103.4,
+      4.6,
+      10.6,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00027
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "打开",
+     "vocab_word": "打开",
+     "role": "SplitButton",
+     "box_scaled": [
+      9.6,
+      9.6,
+      8.8,
+      7.0
+     ],
+     "pred_xy": [
+      296.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.00042
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "保存",
+     "vocab_word": "保存",
+     "role": "SplitButton",
+     "box_scaled": [
+      18.4,
+      9.6,
+      8.8,
+      7.0
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00042
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "file_menu",
+     "text": "表格",
+     "vocab_word": "表格",
+     "role": "SplitButton",
+     "box_scaled": [
+      122.6,
+      9.6,
+      8.8,
+      7.0
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00042
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "saveas_dialog",
+     "text": "帮助(&H)",
+     "vocab_word": "帮助",
+     "role": "Button",
+     "box_scaled": [
+      231.0,
+      22.4,
+      5.6,
+      5.4
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00021
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "saveas_dialog",
+     "text": "打开",
+     "vocab_word": "打开",
+     "role": "Button",
+     "box_scaled": [
+      234.2,
+      117.6,
+      3.0,
+      4.6
+     ],
+     "pred_xy": [
+      296.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 9e-05
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "saveas_dialog",
+     "text": "打开",
+     "vocab_word": "打开",
+     "role": "Button",
+     "box_scaled": [
+      234.2,
+      123.0,
+      3.0,
+      4.6
+     ],
+     "pred_xy": [
+      296.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 9e-05
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "saveas_dialog",
+     "text": "保存(S)",
+     "vocab_word": "保存",
+     "role": "Button",
+     "box_scaled": [
+      197.4,
+      166.0,
+      17.6,
+      5.2
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00062
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "saveas_dialog",
+     "text": "取消",
+     "vocab_word": "取消",
+     "role": "Button",
+     "box_scaled": [
+      217.4,
+      166.0,
+      17.6,
+      5.2
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00062
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "saveas_dialog",
+     "text": "搜索",
+     "vocab_word": "搜索",
+     "role": "Button",
+     "box_scaled": [
+      231.6,
+      12.6,
+      3.2,
+      7.4
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00016
+    },
+    {
+     "app": "libreoffice_writer",
+     "state": "saveas_dialog",
+     "text": "关闭",
+     "vocab_word": "关闭",
+     "role": "Button",
+     "box_scaled": [
+      231.8,
+      4.8,
+      6.8,
+      6.0
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00028
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "text": "关闭",
+     "vocab_word": "关闭",
+     "role": "Button",
+     "box_scaled": [
+      502.4,
+      0.0,
+      9.6,
+      4.4
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00029
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "text": "属性",
+     "vocab_word": "属性",
+     "role": "Button",
+     "box_scaled": [
+      504.6,
+      30.4,
+      6.6,
+      7.0
+     ],
+     "pred_xy": [
+      168.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.00031
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "text": "打印",
+     "vocab_word": "打印",
+     "role": "Button",
+     "box_scaled": [
+      35.4,
+      9.6,
+      6.6,
+      7.0
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00031
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "text": "文件(F)",
+     "vocab_word": "文件",
+     "role": "MenuItem",
+     "box_scaled": [
+      0.0,
+      4.6,
+      10.0,
+      3.8
+     ],
+     "pred_xy": [
+      24.0,
+      24.0
+     ],
+     "hit": false,
+     "area_frac": 0.00026
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "text": "编辑(E)",
+     "vocab_word": "编辑",
+     "role": "MenuItem",
+     "box_scaled": [
+      10.0,
+      4.6,
+      10.2,
+      3.8
+     ],
+     "pred_xy": [
+      24.0,
+      24.0
+     ],
+     "hit": false,
+     "area_frac": 0.00026
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "text": "插入(I)",
+     "vocab_word": "插入",
+     "role": "MenuItem",
+     "box_scaled": [
+      30.6,
+      4.6,
+      9.6,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      24.0
+     ],
+     "hit": false,
+     "area_frac": 0.00025
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "text": "格式(O)",
+     "vocab_word": "格式",
+     "role": "MenuItem",
+     "box_scaled": [
+      40.2,
+      4.6,
+      10.8,
+      3.8
+     ],
+     "pred_xy": [
+      24.0,
+      24.0
+     ],
+     "hit": false,
+     "area_frac": 0.00028
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "text": "工具(T)",
+     "vocab_word": "工具",
+     "role": "MenuItem",
+     "box_scaled": [
+      84.4,
+      4.6,
+      10.2,
+      3.8
+     ],
+     "pred_xy": [
+      24.0,
+      24.0
+     ],
+     "hit": false,
+     "area_frac": 0.00026
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "text": "窗口(W)",
+     "vocab_word": "窗口",
+     "role": "MenuItem",
+     "box_scaled": [
+      94.6,
+      4.6,
+      11.2,
+      3.8
+     ],
+     "pred_xy": [
+      8.0,
+      24.0
+     ],
+     "hit": false,
+     "area_frac": 0.00029
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "text": "帮助(H)",
+     "vocab_word": "帮助",
+     "role": "MenuItem",
+     "box_scaled": [
+      105.8,
+      4.6,
+      10.6,
+      3.8
+     ],
+     "pred_xy": [
+      24.0,
+      24.0
+     ],
+     "hit": false,
+     "area_frac": 0.00027
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "text": "打开",
+     "vocab_word": "打开",
+     "role": "SplitButton",
+     "box_scaled": [
+      9.6,
+      9.6,
+      8.8,
+      7.0
+     ],
+     "pred_xy": [
+      232.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.00042
+    },
+    {
+     "app": "libreoffice_calc",
+     "state": "main",
+     "text": "保存",
+     "vocab_word": "保存",
+     "role": "SplitButton",
+     "box_scaled": [
+      18.4,
+      9.6,
+      8.8,
+      7.0
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00042
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "main",
+     "text": "打开 (Ctrl + O)",
+     "vocab_word": "打开",
+     "role": "Button",
+     "box_scaled": [
+      0.4,
+      5.2,
+      5.6,
+      5.2
+     ],
+     "pred_xy": [
+      504.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.0002
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "main",
+     "text": "打印 (Ctrl + P)",
+     "vocab_word": "打印",
+     "role": "Button",
+     "box_scaled": [
+      6.0,
+      5.2,
+      5.6,
+      5.2
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.0002
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "main",
+     "text": "关闭",
+     "vocab_word": "关闭",
+     "role": "Button",
+     "box_scaled": [
+      502.4,
+      0.0,
+      9.6,
+      4.6
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.0003
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "text": "帮助(&H)",
+     "vocab_word": "帮助",
+     "role": "Button",
+     "box_scaled": [
+      231.0,
+      17.8,
+      5.6,
+      5.4
+     ],
+     "pred_xy": [
+      8.0,
+      8.0
+     ],
+     "hit": false,
+     "area_frac": 0.00021
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "text": "打开",
+     "vocab_word": "打开",
+     "role": "Button",
+     "box_scaled": [
+      191.8,
+      127.8,
+      3.0,
+      4.8
+     ],
+     "pred_xy": [
+      504.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.0001
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "text": "打开",
+     "vocab_word": "打开",
+     "role": "Button",
+     "box_scaled": [
+      231.8,
+      127.8,
+      3.0,
+      4.6
+     ],
+     "pred_xy": [
+      504.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 9e-05
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "text": "打开(O)",
+     "vocab_word": "打开",
+     "role": "Button",
+     "box_scaled": [
+      197.4,
+      133.8,
+      17.6,
+      5.2
+     ],
+     "pred_xy": [
+      504.0,
+      280.0
+     ],
+     "hit": false,
+     "area_frac": 0.00062
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "text": "取消",
+     "vocab_word": "取消",
+     "role": "Button",
+     "box_scaled": [
+      217.4,
+      133.8,
+      17.6,
+      5.2
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00062
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "text": "搜索",
+     "vocab_word": "搜索",
+     "role": "Button",
+     "box_scaled": [
+      231.6,
+      8.0,
+      3.2,
+      7.4
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00016
+    },
+    {
+     "app": "sumatrapdf",
+     "state": "open_dialog",
+     "text": "关闭",
+     "vocab_word": "关闭",
+     "role": "Button",
+     "box_scaled": [
+      231.8,
+      0.2,
+      6.8,
+      6.0
+     ],
+     "pred_xy": [
+      328.0,
+      264.0
+     ],
+     "hit": false,
+     "area_frac": 0.00028
+    }
+   ],
+   "n_vocab": 46
+  }
+ },
+ "rows": {
+  "synthetic_holdout_sample": [
+   {
+    "word": "文件",
+    "role": "menuitem",
+    "box": [
+     83,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     104.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "编辑",
+    "role": "menuitem",
+    "box": [
+     79,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     232.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "查看",
+    "role": "menuitem",
+    "box": [
+     3,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     120.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "插入",
+    "role": "menuitem",
+    "box": [
+     176,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     72.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "格式",
+    "role": "menuitem",
+    "box": [
+     89,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     88.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "工具",
+    "role": "menuitem",
+    "box": [
+     3,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     152.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "表格",
+    "role": "menuitem",
+    "box": [
+     137,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     104.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "窗口",
+    "role": "menuitem",
+    "box": [
+     3,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     104.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "帮助",
+    "role": "menuitem",
+    "box": [
+     3,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     72.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "取消",
+    "role": "button",
+    "box": [
+     245,
+     107,
+     54,
+     21
+    ],
+    "pred_xy": [
+     280.0,
+     120.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "确定",
+    "role": "button",
+    "box": [
+     390,
+     89,
+     46,
+     22
+    ],
+    "pred_xy": [
+     424.0,
+     104.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "保存",
+    "role": "button",
+    "box": [
+     171,
+     109,
+     65,
+     23
+    ],
+    "pred_xy": [
+     216.0,
+     120.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "打开",
+    "role": "button",
+    "box": [
+     160,
+     120,
+     74,
+     24
+    ],
+    "pred_xy": [
+     200.0,
+     136.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "打印",
+    "role": "button",
+    "box": [
+     111,
+     114,
+     102,
+     24
+    ],
+    "pred_xy": [
+     168.0,
+     136.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "关闭",
+    "role": "button",
+    "box": [
+     101,
+     95,
+     77,
+     24
+    ],
+    "pred_xy": [
+     152.0,
+     104.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "设置",
+    "role": "button",
+    "box": [
+     226,
+     89,
+     67,
+     25
+    ],
+    "pred_xy": [
+     264.0,
+     104.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "搜索",
+    "role": "button",
+    "box": [
+     308,
+     124,
+     61,
+     18
+    ],
+    "pred_xy": [
+     344.0,
+     136.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "新建",
+    "role": "button",
+    "box": [
+     76,
+     116,
+     67,
+     21
+    ],
+    "pred_xy": [
+     120.0,
+     136.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "属性",
+    "role": "button",
+    "box": [
+     307,
+     105,
+     48,
+     19
+    ],
+    "pred_xy": [
+     344.0,
+     120.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "另存为",
+    "role": "button",
+    "box": [
+     202,
+     104,
+     64,
+     18
+    ],
+    "pred_xy": [
+     248.0,
+     120.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "File",
+    "role": "menuitem",
+    "box": [
+     178,
+     22,
+     34,
+     16
+    ],
+    "pred_xy": [
+     72.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Edit",
+    "role": "menuitem",
+    "box": [
+     3,
+     22,
+     36,
+     16
+    ],
+    "pred_xy": [
+     72.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "View",
+    "role": "menuitem",
+    "box": [
+     83,
+     22,
+     41,
+     16
+    ],
+    "pred_xy": [
+     88.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Insert",
+    "role": "menuitem",
+    "box": [
+     81,
+     22,
+     45,
+     16
+    ],
+    "pred_xy": [
+     200.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Format",
+    "role": "menuitem",
+    "box": [
+     130,
+     22,
+     53,
+     16
+    ],
+    "pred_xy": [
+     88.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Tools",
+    "role": "menuitem",
+    "box": [
+     161,
+     22,
+     44,
+     16
+    ],
+    "pred_xy": [
+     72.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Help",
+    "role": "menuitem",
+    "box": [
+     3,
+     22,
+     40,
+     16
+    ],
+    "pred_xy": [
+     72.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Cancel",
+    "role": "button",
+    "box": [
+     60,
+     109,
+     93,
+     23
+    ],
+    "pred_xy": [
+     120.0,
+     120.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "OK",
+    "role": "button",
+    "box": [
+     278,
+     121,
+     85,
+     19
+    ],
+    "pred_xy": [
+     328.0,
+     136.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Save",
+    "role": "button",
+    "box": [
+     88,
+     89,
+     52,
+     22
+    ],
+    "pred_xy": [
+     120.0,
+     104.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Open",
+    "role": "button",
+    "box": [
+     370,
+     136,
+     75,
+     24
+    ],
+    "pred_xy": [
+     408.0,
+     152.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Print",
+    "role": "button",
+    "box": [
+     246,
+     110,
+     67,
+     20
+    ],
+    "pred_xy": [
+     296.0,
+     120.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Close",
+    "role": "button",
+    "box": [
+     266,
+     86,
+     62,
+     23
+    ],
+    "pred_xy": [
+     312.0,
+     104.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Settings",
+    "role": "button",
+    "box": [
+     277,
+     174,
+     61,
+     21
+    ],
+    "pred_xy": [
+     312.0,
+     200.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Search",
+    "role": "button",
+    "box": [
+     201,
+     85,
+     64,
+     21
+    ],
+    "pred_xy": [
+     248.0,
+     104.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "New",
+    "role": "button",
+    "box": [
+     298,
+     91,
+     76,
+     22
+    ],
+    "pred_xy": [
+     344.0,
+     104.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Properties",
+    "role": "button",
+    "box": [
+     138,
+     145,
+     57,
+     20
+    ],
+    "pred_xy": [
+     184.0,
+     152.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Save As",
+    "role": "button",
+    "box": [
+     235,
+     137,
+     77,
+     26
+    ],
+    "pred_xy": [
+     280.0,
+     168.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Name",
+    "role": "edit",
+    "box": [
+     314,
+     245,
+     91,
+     22
+    ],
+    "pred_xy": [
+     376.0,
+     264.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Search...",
+    "role": "edit",
+    "box": [
+     66,
+     95,
+     169,
+     18
+    ],
+    "pred_xy": [
+     120.0,
+     120.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Remember",
+    "role": "checkbox",
+    "box": [
+     194,
+     231,
+     95,
+     23
+    ],
+    "pred_xy": [
+     248.0,
+     248.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Auto Save",
+    "role": "checkbox",
+    "box": [
+     151,
+     96,
+     85,
+     17
+    ],
+    "pred_xy": [
+     200.0,
+     120.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Recent",
+    "role": "listitem",
+    "box": [
+     344,
+     77,
+     70,
+     26
+    ],
+    "pred_xy": [
+     392.0,
+     88.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Documents",
+    "role": "listitem",
+    "box": [
+     32,
+     62,
+     78,
+     20
+    ],
+    "pred_xy": [
+     88.0,
+     56.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "General",
+    "role": "tabitem",
+    "box": [
+     220,
+     85,
+     62,
+     18
+    ],
+    "pred_xy": [
+     264.0,
+     104.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Advanced",
+    "role": "tabitem",
+    "box": [
+     193,
+     118,
+     56,
+     21
+    ],
+    "pred_xy": [
+     232.0,
+     136.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "文件",
+    "role": "menuitem",
+    "box": [
+     84,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     104.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "编辑",
+    "role": "menuitem",
+    "box": [
+     126,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     72.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "查看",
+    "role": "menuitem",
+    "box": [
+     218,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     104.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "插入",
+    "role": "menuitem",
+    "box": [
+     3,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     40.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "格式",
+    "role": "menuitem",
+    "box": [
+     43,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     200.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "工具",
+    "role": "menuitem",
+    "box": [
+     174,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     200.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "表格",
+    "role": "menuitem",
+    "box": [
+     43,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     72.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "窗口",
+    "role": "menuitem",
+    "box": [
+     218,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     88.0,
+     24.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "帮助",
+    "role": "menuitem",
+    "box": [
+     58,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     120.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "取消",
+    "role": "button",
+    "box": [
+     255,
+     116,
+     46,
+     21
+    ],
+    "pred_xy": [
+     280.0,
+     136.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "确定",
+    "role": "button",
+    "box": [
+     352,
+     115,
+     56,
+     18
+    ],
+    "pred_xy": [
+     392.0,
+     136.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "保存",
+    "role": "button",
+    "box": [
+     60,
+     94,
+     86,
+     18
+    ],
+    "pred_xy": [
+     120.0,
+     120.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "打开",
+    "role": "button",
+    "box": [
+     227,
+     110,
+     82,
+     18
+    ],
+    "pred_xy": [
+     264.0,
+     136.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "打印",
+    "role": "button",
+    "box": [
+     13,
+     107,
+     105,
+     26
+    ],
+    "pred_xy": [
+     72.0,
+     136.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "关闭",
+    "role": "button",
+    "box": [
+     196,
+     90,
+     55,
+     24
+    ],
+    "pred_xy": [
+     232.0,
+     104.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "设置",
+    "role": "button",
+    "box": [
+     251,
+     154,
+     52,
+     21
+    ],
+    "pred_xy": [
+     280.0,
+     168.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "搜索",
+    "role": "button",
+    "box": [
+     333,
+     172,
+     77,
+     19
+    ],
+    "pred_xy": [
+     376.0,
+     184.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "新建",
+    "role": "button",
+    "box": [
+     89,
+     104,
+     77,
+     18
+    ],
+    "pred_xy": [
+     136.0,
+     120.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "属性",
+    "role": "button",
+    "box": [
+     259,
+     109,
+     60,
+     19
+    ],
+    "pred_xy": [
+     296.0,
+     120.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "另存为",
+    "role": "button",
+    "box": [
+     153,
+     103,
+     77,
+     23
+    ],
+    "pred_xy": [
+     200.0,
+     120.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "File",
+    "role": "menuitem",
+    "box": [
+     3,
+     22,
+     34,
+     16
+    ],
+    "pred_xy": [
+     72.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Edit",
+    "role": "menuitem",
+    "box": [
+     228,
+     22,
+     36,
+     16
+    ],
+    "pred_xy": [
+     248.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "View",
+    "role": "menuitem",
+    "box": [
+     43,
+     22,
+     41,
+     16
+    ],
+    "pred_xy": [
+     72.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Insert",
+    "role": "menuitem",
+    "box": [
+     81,
+     22,
+     45,
+     16
+    ],
+    "pred_xy": [
+     168.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Format",
+    "role": "menuitem",
+    "box": [
+     125,
+     22,
+     53,
+     16
+    ],
+    "pred_xy": [
+     248.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Tools",
+    "role": "menuitem",
+    "box": [
+     58,
+     22,
+     44,
+     16
+    ],
+    "pred_xy": [
+     88.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Help",
+    "role": "menuitem",
+    "box": [
+     206,
+     22,
+     40,
+     16
+    ],
+    "pred_xy": [
+     72.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Cancel",
+    "role": "button",
+    "box": [
+     254,
+     133,
+     54,
+     22
+    ],
+    "pred_xy": [
+     296.0,
+     152.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "OK",
+    "role": "button",
+    "box": [
+     174,
+     84,
+     74,
+     21
+    ],
+    "pred_xy": [
+     216.0,
+     104.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Save",
+    "role": "button",
+    "box": [
+     33,
+     236,
+     87,
+     22
+    ],
+    "pred_xy": [
+     88.0,
+     264.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Open",
+    "role": "button",
+    "box": [
+     268,
+     125,
+     99,
+     23
+    ],
+    "pred_xy": [
+     328.0,
+     136.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Print",
+    "role": "button",
+    "box": [
+     169,
+     242,
+     86,
+     22
+    ],
+    "pred_xy": [
+     216.0,
+     280.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Close",
+    "role": "button",
+    "box": [
+     327,
+     99,
+     58,
+     23
+    ],
+    "pred_xy": [
+     360.0,
+     120.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Settings",
+    "role": "button",
+    "box": [
+     160,
+     121,
+     69,
+     21
+    ],
+    "pred_xy": [
+     216.0,
+     136.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Search",
+    "role": "button",
+    "box": [
+     203,
+     250,
+     83,
+     22
+    ],
+    "pred_xy": [
+     248.0,
+     264.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "New",
+    "role": "button",
+    "box": [
+     264,
+     102,
+     46,
+     20
+    ],
+    "pred_xy": [
+     296.0,
+     120.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Properties",
+    "role": "button",
+    "box": [
+     206,
+     85,
+     53,
+     18
+    ],
+    "pred_xy": [
+     248.0,
+     104.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Save As",
+    "role": "button",
+    "box": [
+     153,
+     163,
+     77,
+     18
+    ],
+    "pred_xy": [
+     200.0,
+     184.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "Name",
+    "role": "edit",
+    "box": [
+     242,
+     103,
+     119,
+     22
+    ],
+    "pred_xy": [
+     280.0,
+     120.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Search...",
+    "role": "edit",
+    "box": [
+     36,
+     107,
+     117,
+     23
+    ],
+    "pred_xy": [
+     72.0,
+     120.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Remember",
+    "role": "checkbox",
+    "box": [
+     273,
+     119,
+     70,
+     18
+    ],
+    "pred_xy": [
+     328.0,
+     136.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Auto Save",
+    "role": "checkbox",
+    "box": [
+     139,
+     141,
+     70,
+     18
+    ],
+    "pred_xy": [
+     184.0,
+     152.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Recent",
+    "role": "listitem",
+    "box": [
+     364,
+     226,
+     81,
+     23
+    ],
+    "pred_xy": [
+     408.0,
+     232.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Documents",
+    "role": "listitem",
+    "box": [
+     172,
+     41,
+     74,
+     20
+    ],
+    "pred_xy": [
+     152.0,
+     104.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "General",
+    "role": "tabitem",
+    "box": [
+     235,
+     137,
+     79,
+     19
+    ],
+    "pred_xy": [
+     280.0,
+     152.0
+    ],
+    "hit": true
+   },
+   {
+    "word": "Advanced",
+    "role": "tabitem",
+    "box": [
+     217,
+     146,
+     74,
+     20
+    ],
+    "pred_xy": [
+     264.0,
+     168.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "文件",
+    "role": "menuitem",
+    "box": [
+     168,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     72.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "编辑",
+    "role": "menuitem",
+    "box": [
+     86,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     200.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "查看",
+    "role": "menuitem",
+    "box": [
+     79,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     88.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "插入",
+    "role": "menuitem",
+    "box": [
+     3,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     40.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "格式",
+    "role": "menuitem",
+    "box": [
+     83,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     40.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "工具",
+    "role": "menuitem",
+    "box": [
+     168,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     104.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "表格",
+    "role": "menuitem",
+    "box": [
+     161,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     232.0,
+     40.0
+    ],
+    "hit": false
+   },
+   {
+    "word": "窗口",
+    "role": "menuitem",
+    "box": [
+     41,
+     22,
+     38,
+     16
+    ],
+    "pred_xy": [
+     56.0,
+     40.0
+    ],
+    "hit": false
+   }
+  ],
+  "real_sample": [
+   {
+    "app": "notepadpp",
+    "state": "main",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "role": "Button",
+    "box_scaled": [
+     502.4,
+     0.0,
+     9.6,
+     4.4
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00029
+   },
+   {
+    "app": "notepadpp",
+    "state": "main",
+    "text": "File",
+    "vocab_word": "File",
+    "role": "MenuItem",
+    "box_scaled": [
+     0.0,
+     4.6,
+     6.6,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00017
+   },
+   {
+    "app": "notepadpp",
+    "state": "main",
+    "text": "Edit",
+    "vocab_word": "Edit",
+    "role": "MenuItem",
+    "box_scaled": [
+     6.6,
+     4.6,
+     7.2,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": true,
+    "area_frac": 0.00019
+   },
+   {
+    "app": "notepadpp",
+    "state": "main",
+    "text": "Search",
+    "vocab_word": "Search",
+    "role": "MenuItem",
+    "box_scaled": [
+     13.8,
+     4.6,
+     10.6,
+     3.8
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00027
+   },
+   {
+    "app": "notepadpp",
+    "state": "main",
+    "text": "View",
+    "vocab_word": "View",
+    "role": "MenuItem",
+    "box_scaled": [
+     24.4,
+     4.6,
+     8.2,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00021
+   },
+   {
+    "app": "notepadpp",
+    "state": "main",
+    "text": "Settings",
+    "vocab_word": "Settings",
+    "role": "MenuItem",
+    "box_scaled": [
+     60.4,
+     4.6,
+     12.0,
+     3.8
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00031
+   },
+   {
+    "app": "notepadpp",
+    "state": "main",
+    "text": "Tools",
+    "vocab_word": "Tools",
+    "role": "MenuItem",
+    "box_scaled": [
+     72.4,
+     4.6,
+     9.2,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00024
+   },
+   {
+    "app": "notepadpp",
+    "state": "file_menu",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "role": "Button",
+    "box_scaled": [
+     502.4,
+     0.0,
+     9.6,
+     4.4
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00029
+   },
+   {
+    "app": "notepadpp",
+    "state": "file_menu",
+    "text": "New\tCtrl+N",
+    "vocab_word": "New",
+    "role": "MenuItem",
+    "box_scaled": [
+     0.6,
+     9.0,
+     67.2,
+     4.4
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00201
+   },
+   {
+    "app": "notepadpp",
+    "state": "file_menu",
+    "text": "Open...\tCtrl+O",
+    "vocab_word": "Open",
+    "role": "MenuItem",
+    "box_scaled": [
+     0.6,
+     13.4,
+     67.2,
+     4.4
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00201
+   },
+   {
+    "app": "notepadpp",
+    "state": "file_menu",
+    "text": "Save As...\tCtrl+Alt+S",
+    "vocab_word": "Save As",
+    "role": "MenuItem",
+    "box_scaled": [
+     0.6,
+     39.8,
+     67.2,
+     4.4
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00201
+   },
+   {
+    "app": "notepadpp",
+    "state": "file_menu",
+    "text": "Close\tCtrl+W",
+    "vocab_word": "Close",
+    "role": "MenuItem",
+    "box_scaled": [
+     0.6,
+     57.4,
+     67.2,
+     4.4
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00201
+   },
+   {
+    "app": "notepadpp",
+    "state": "file_menu",
+    "text": "Print...\tCtrl+P",
+    "vocab_word": "Print",
+    "role": "MenuItem",
+    "box_scaled": [
+     0.6,
+     87.4,
+     67.2,
+     4.4
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00201
+   },
+   {
+    "app": "notepadpp",
+    "state": "file_menu",
+    "text": "File",
+    "vocab_word": "File",
+    "role": "MenuItem",
+    "box_scaled": [
+     0.0,
+     4.6,
+     6.6,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.00017
+   },
+   {
+    "app": "notepadpp",
+    "state": "file_menu",
+    "text": "Edit",
+    "vocab_word": "Edit",
+    "role": "MenuItem",
+    "box_scaled": [
+     6.6,
+     4.6,
+     7.2,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.00019
+   },
+   {
+    "app": "notepadpp",
+    "state": "file_menu",
+    "text": "Search",
+    "vocab_word": "Search",
+    "role": "MenuItem",
+    "box_scaled": [
+     13.8,
+     4.6,
+     10.6,
+     3.8
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00027
+   },
+   {
+    "app": "notepadpp",
+    "state": "file_menu",
+    "text": "View",
+    "vocab_word": "View",
+    "role": "MenuItem",
+    "box_scaled": [
+     24.4,
+     4.6,
+     8.2,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00021
+   },
+   {
+    "app": "notepadpp",
+    "state": "file_menu",
+    "text": "Settings",
+    "vocab_word": "Settings",
+    "role": "MenuItem",
+    "box_scaled": [
+     60.4,
+     4.6,
+     12.0,
+     3.8
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00031
+   },
+   {
+    "app": "notepadpp",
+    "state": "file_menu",
+    "text": "Tools",
+    "vocab_word": "Tools",
+    "role": "MenuItem",
+    "box_scaled": [
+     72.4,
+     4.6,
+     9.2,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.00024
+   },
+   {
+    "app": "vlc",
+    "state": "main",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "role": "Button",
+    "box_scaled": [
+     502.4,
+     0.0,
+     9.6,
+     4.4
+    ],
+    "pred_xy": [
+     8.0,
+     40.0
+    ],
+    "hit": false,
+    "area_frac": 0.00029
+   },
+   {
+    "app": "vlc",
+    "state": "tools_menu",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "role": "Button",
+    "box_scaled": [
+     502.4,
+     0.0,
+     9.6,
+     4.4
+    ],
+    "pred_xy": [
+     8.0,
+     40.0
+    ],
+    "hit": false,
+    "area_frac": 0.00029
+   },
+   {
+    "app": "vlc",
+    "state": "preferences_dialog",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "role": "Button",
+    "box_scaled": [
+     326.8,
+     63.2,
+     9.4,
+     6.0
+    ],
+    "pred_xy": [
+     200.0,
+     136.0
+    ],
+    "hit": false,
+    "area_frac": 0.00038
+   },
+   {
+    "app": "vlc",
+    "state": "open_dialog",
+    "text": "帮助(&H)",
+    "vocab_word": "帮助",
+    "role": "Button",
+    "box_scaled": [
+     231.0,
+     22.4,
+     5.6,
+     5.4
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00021
+   },
+   {
+    "app": "vlc",
+    "state": "open_dialog",
+    "text": "打开",
+    "vocab_word": "打开",
+    "role": "Button",
+    "box_scaled": [
+     191.8,
+     132.4,
+     3.0,
+     4.8
+    ],
+    "pred_xy": [
+     152.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.0001
+   },
+   {
+    "app": "vlc",
+    "state": "open_dialog",
+    "text": "打开",
+    "vocab_word": "打开",
+    "role": "Button",
+    "box_scaled": [
+     231.8,
+     132.4,
+     3.0,
+     4.6
+    ],
+    "pred_xy": [
+     152.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 9e-05
+   },
+   {
+    "app": "vlc",
+    "state": "open_dialog",
+    "text": "打开(O)",
+    "vocab_word": "打开",
+    "role": "Button",
+    "box_scaled": [
+     197.4,
+     138.4,
+     17.6,
+     5.2
+    ],
+    "pred_xy": [
+     152.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.00062
+   },
+   {
+    "app": "vlc",
+    "state": "open_dialog",
+    "text": "取消",
+    "vocab_word": "取消",
+    "role": "Button",
+    "box_scaled": [
+     217.4,
+     138.4,
+     17.6,
+     5.2
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00062
+   },
+   {
+    "app": "vlc",
+    "state": "open_dialog",
+    "text": "搜索",
+    "vocab_word": "搜索",
+    "role": "Button",
+    "box_scaled": [
+     231.6,
+     12.6,
+     3.2,
+     7.4
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00016
+   },
+   {
+    "app": "vlc",
+    "state": "open_dialog",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "role": "Button",
+    "box_scaled": [
+     231.8,
+     4.8,
+     6.8,
+     6.0
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00028
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "role": "Button",
+    "box_scaled": [
+     502.4,
+     0.0,
+     9.6,
+     4.4
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00029
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "属性",
+    "vocab_word": "属性",
+    "role": "Button",
+    "box_scaled": [
+     504.6,
+     30.4,
+     6.6,
+     7.0
+    ],
+    "pred_xy": [
+     296.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.00031
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "打印",
+    "vocab_word": "打印",
+    "role": "Button",
+    "box_scaled": [
+     35.4,
+     9.6,
+     6.6,
+     7.0
+    ],
+    "pred_xy": [
+     296.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.00031
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "文件(F)",
+    "vocab_word": "文件",
+    "role": "MenuItem",
+    "box_scaled": [
+     0.0,
+     4.6,
+     10.0,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": true,
+    "area_frac": 0.00026
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "编辑(E)",
+    "vocab_word": "编辑",
+    "role": "MenuItem",
+    "box_scaled": [
+     10.0,
+     4.6,
+     10.2,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00026
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "插入(I)",
+    "vocab_word": "插入",
+    "role": "MenuItem",
+    "box_scaled": [
+     30.6,
+     4.6,
+     9.6,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00025
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "格式(O)",
+    "vocab_word": "格式",
+    "role": "MenuItem",
+    "box_scaled": [
+     40.2,
+     4.6,
+     10.8,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00028
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "表格(A)",
+    "vocab_word": "表格",
+    "role": "MenuItem",
+    "box_scaled": [
+     61.2,
+     4.6,
+     10.4,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00027
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "工具(T)",
+    "vocab_word": "工具",
+    "role": "MenuItem",
+    "box_scaled": [
+     82.0,
+     4.6,
+     10.2,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00026
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "窗口(W)",
+    "vocab_word": "窗口",
+    "role": "MenuItem",
+    "box_scaled": [
+     92.2,
+     4.6,
+     11.2,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00029
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "帮助(H)",
+    "vocab_word": "帮助",
+    "role": "MenuItem",
+    "box_scaled": [
+     103.4,
+     4.6,
+     10.6,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00027
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "打开",
+    "vocab_word": "打开",
+    "role": "SplitButton",
+    "box_scaled": [
+     9.6,
+     9.6,
+     8.8,
+     7.0
+    ],
+    "pred_xy": [
+     296.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.00042
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "保存",
+    "vocab_word": "保存",
+    "role": "SplitButton",
+    "box_scaled": [
+     18.4,
+     9.6,
+     8.8,
+     7.0
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00042
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "main",
+    "text": "表格",
+    "vocab_word": "表格",
+    "role": "SplitButton",
+    "box_scaled": [
+     122.6,
+     9.6,
+     8.8,
+     7.0
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00042
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "role": "Button",
+    "box_scaled": [
+     502.4,
+     0.0,
+     9.6,
+     4.4
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00029
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "属性",
+    "vocab_word": "属性",
+    "role": "Button",
+    "box_scaled": [
+     504.6,
+     30.4,
+     6.6,
+     7.0
+    ],
+    "pred_xy": [
+     296.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.00031
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "打印",
+    "vocab_word": "打印",
+    "role": "Button",
+    "box_scaled": [
+     35.4,
+     9.6,
+     6.6,
+     7.0
+    ],
+    "pred_xy": [
+     296.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.00031
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "文件(F)",
+    "vocab_word": "文件",
+    "role": "MenuItem",
+    "box_scaled": [
+     0.0,
+     4.6,
+     10.0,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": true,
+    "area_frac": 0.00026
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "新建",
+    "vocab_word": "新建",
+    "role": "MenuItem",
+    "box_scaled": [
+     0.4,
+     9.4,
+     40.4,
+     4.4
+    ],
+    "pred_xy": [
+     296.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.00121
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "打开(O)...",
+    "vocab_word": "打开",
+    "role": "MenuItem",
+    "box_scaled": [
+     0.4,
+     13.8,
+     40.4,
+     4.4
+    ],
+    "pred_xy": [
+     296.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.00121
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "关闭(C)",
+    "vocab_word": "关闭",
+    "role": "MenuItem",
+    "box_scaled": [
+     0.4,
+     27.0,
+     40.4,
+     4.4
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00121
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "保存(S)",
+    "vocab_word": "保存",
+    "role": "MenuItem",
+    "box_scaled": [
+     0.4,
+     60.2,
+     40.4,
+     4.4
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00121
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "另存为(A)...",
+    "vocab_word": "另存为",
+    "role": "MenuItem",
+    "box_scaled": [
+     0.4,
+     64.6,
+     40.4,
+     4.4
+    ],
+    "pred_xy": [
+     296.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.00121
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "打印(P)...",
+    "vocab_word": "打印",
+    "role": "MenuItem",
+    "box_scaled": [
+     0.4,
+     105.8,
+     40.4,
+     4.4
+    ],
+    "pred_xy": [
+     296.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.00121
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "属性(I)...",
+    "vocab_word": "属性",
+    "role": "MenuItem",
+    "box_scaled": [
+     0.4,
+     115.4,
+     40.4,
+     4.4
+    ],
+    "pred_xy": [
+     296.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.00121
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "编辑(E)",
+    "vocab_word": "编辑",
+    "role": "MenuItem",
+    "box_scaled": [
+     10.0,
+     4.6,
+     10.2,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00026
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "插入(I)",
+    "vocab_word": "插入",
+    "role": "MenuItem",
+    "box_scaled": [
+     30.6,
+     4.6,
+     9.6,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00025
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "格式(O)",
+    "vocab_word": "格式",
+    "role": "MenuItem",
+    "box_scaled": [
+     40.2,
+     4.6,
+     10.8,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00028
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "表格(A)",
+    "vocab_word": "表格",
+    "role": "MenuItem",
+    "box_scaled": [
+     61.2,
+     4.6,
+     10.4,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00027
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "工具(T)",
+    "vocab_word": "工具",
+    "role": "MenuItem",
+    "box_scaled": [
+     82.0,
+     4.6,
+     10.2,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00026
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "窗口(W)",
+    "vocab_word": "窗口",
+    "role": "MenuItem",
+    "box_scaled": [
+     92.2,
+     4.6,
+     11.2,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00029
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "帮助(H)",
+    "vocab_word": "帮助",
+    "role": "MenuItem",
+    "box_scaled": [
+     103.4,
+     4.6,
+     10.6,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00027
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "打开",
+    "vocab_word": "打开",
+    "role": "SplitButton",
+    "box_scaled": [
+     9.6,
+     9.6,
+     8.8,
+     7.0
+    ],
+    "pred_xy": [
+     296.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.00042
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "保存",
+    "vocab_word": "保存",
+    "role": "SplitButton",
+    "box_scaled": [
+     18.4,
+     9.6,
+     8.8,
+     7.0
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00042
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "file_menu",
+    "text": "表格",
+    "vocab_word": "表格",
+    "role": "SplitButton",
+    "box_scaled": [
+     122.6,
+     9.6,
+     8.8,
+     7.0
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00042
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "saveas_dialog",
+    "text": "帮助(&H)",
+    "vocab_word": "帮助",
+    "role": "Button",
+    "box_scaled": [
+     231.0,
+     22.4,
+     5.6,
+     5.4
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00021
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "saveas_dialog",
+    "text": "打开",
+    "vocab_word": "打开",
+    "role": "Button",
+    "box_scaled": [
+     234.2,
+     117.6,
+     3.0,
+     4.6
+    ],
+    "pred_xy": [
+     296.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 9e-05
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "saveas_dialog",
+    "text": "打开",
+    "vocab_word": "打开",
+    "role": "Button",
+    "box_scaled": [
+     234.2,
+     123.0,
+     3.0,
+     4.6
+    ],
+    "pred_xy": [
+     296.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 9e-05
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "saveas_dialog",
+    "text": "保存(S)",
+    "vocab_word": "保存",
+    "role": "Button",
+    "box_scaled": [
+     197.4,
+     166.0,
+     17.6,
+     5.2
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00062
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "saveas_dialog",
+    "text": "取消",
+    "vocab_word": "取消",
+    "role": "Button",
+    "box_scaled": [
+     217.4,
+     166.0,
+     17.6,
+     5.2
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00062
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "saveas_dialog",
+    "text": "搜索",
+    "vocab_word": "搜索",
+    "role": "Button",
+    "box_scaled": [
+     231.6,
+     12.6,
+     3.2,
+     7.4
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00016
+   },
+   {
+    "app": "libreoffice_writer",
+    "state": "saveas_dialog",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "role": "Button",
+    "box_scaled": [
+     231.8,
+     4.8,
+     6.8,
+     6.0
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00028
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "main",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "role": "Button",
+    "box_scaled": [
+     502.4,
+     0.0,
+     9.6,
+     4.4
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00029
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "main",
+    "text": "属性",
+    "vocab_word": "属性",
+    "role": "Button",
+    "box_scaled": [
+     504.6,
+     30.4,
+     6.6,
+     7.0
+    ],
+    "pred_xy": [
+     168.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.00031
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "main",
+    "text": "打印",
+    "vocab_word": "打印",
+    "role": "Button",
+    "box_scaled": [
+     35.4,
+     9.6,
+     6.6,
+     7.0
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00031
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "main",
+    "text": "文件(F)",
+    "vocab_word": "文件",
+    "role": "MenuItem",
+    "box_scaled": [
+     0.0,
+     4.6,
+     10.0,
+     3.8
+    ],
+    "pred_xy": [
+     24.0,
+     24.0
+    ],
+    "hit": false,
+    "area_frac": 0.00026
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "main",
+    "text": "编辑(E)",
+    "vocab_word": "编辑",
+    "role": "MenuItem",
+    "box_scaled": [
+     10.0,
+     4.6,
+     10.2,
+     3.8
+    ],
+    "pred_xy": [
+     24.0,
+     24.0
+    ],
+    "hit": false,
+    "area_frac": 0.00026
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "main",
+    "text": "插入(I)",
+    "vocab_word": "插入",
+    "role": "MenuItem",
+    "box_scaled": [
+     30.6,
+     4.6,
+     9.6,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     24.0
+    ],
+    "hit": false,
+    "area_frac": 0.00025
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "main",
+    "text": "格式(O)",
+    "vocab_word": "格式",
+    "role": "MenuItem",
+    "box_scaled": [
+     40.2,
+     4.6,
+     10.8,
+     3.8
+    ],
+    "pred_xy": [
+     24.0,
+     24.0
+    ],
+    "hit": false,
+    "area_frac": 0.00028
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "main",
+    "text": "工具(T)",
+    "vocab_word": "工具",
+    "role": "MenuItem",
+    "box_scaled": [
+     84.4,
+     4.6,
+     10.2,
+     3.8
+    ],
+    "pred_xy": [
+     24.0,
+     24.0
+    ],
+    "hit": false,
+    "area_frac": 0.00026
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "main",
+    "text": "窗口(W)",
+    "vocab_word": "窗口",
+    "role": "MenuItem",
+    "box_scaled": [
+     94.6,
+     4.6,
+     11.2,
+     3.8
+    ],
+    "pred_xy": [
+     8.0,
+     24.0
+    ],
+    "hit": false,
+    "area_frac": 0.00029
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "main",
+    "text": "帮助(H)",
+    "vocab_word": "帮助",
+    "role": "MenuItem",
+    "box_scaled": [
+     105.8,
+     4.6,
+     10.6,
+     3.8
+    ],
+    "pred_xy": [
+     24.0,
+     24.0
+    ],
+    "hit": false,
+    "area_frac": 0.00027
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "main",
+    "text": "打开",
+    "vocab_word": "打开",
+    "role": "SplitButton",
+    "box_scaled": [
+     9.6,
+     9.6,
+     8.8,
+     7.0
+    ],
+    "pred_xy": [
+     232.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.00042
+   },
+   {
+    "app": "libreoffice_calc",
+    "state": "main",
+    "text": "保存",
+    "vocab_word": "保存",
+    "role": "SplitButton",
+    "box_scaled": [
+     18.4,
+     9.6,
+     8.8,
+     7.0
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00042
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "main",
+    "text": "打开 (Ctrl + O)",
+    "vocab_word": "打开",
+    "role": "Button",
+    "box_scaled": [
+     0.4,
+     5.2,
+     5.6,
+     5.2
+    ],
+    "pred_xy": [
+     504.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.0002
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "main",
+    "text": "打印 (Ctrl + P)",
+    "vocab_word": "打印",
+    "role": "Button",
+    "box_scaled": [
+     6.0,
+     5.2,
+     5.6,
+     5.2
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.0002
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "main",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "role": "Button",
+    "box_scaled": [
+     502.4,
+     0.0,
+     9.6,
+     4.6
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.0003
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "text": "帮助(&H)",
+    "vocab_word": "帮助",
+    "role": "Button",
+    "box_scaled": [
+     231.0,
+     17.8,
+     5.6,
+     5.4
+    ],
+    "pred_xy": [
+     8.0,
+     8.0
+    ],
+    "hit": false,
+    "area_frac": 0.00021
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "text": "打开",
+    "vocab_word": "打开",
+    "role": "Button",
+    "box_scaled": [
+     191.8,
+     127.8,
+     3.0,
+     4.8
+    ],
+    "pred_xy": [
+     504.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.0001
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "text": "打开",
+    "vocab_word": "打开",
+    "role": "Button",
+    "box_scaled": [
+     231.8,
+     127.8,
+     3.0,
+     4.6
+    ],
+    "pred_xy": [
+     504.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 9e-05
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "text": "打开(O)",
+    "vocab_word": "打开",
+    "role": "Button",
+    "box_scaled": [
+     197.4,
+     133.8,
+     17.6,
+     5.2
+    ],
+    "pred_xy": [
+     504.0,
+     280.0
+    ],
+    "hit": false,
+    "area_frac": 0.00062
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "text": "取消",
+    "vocab_word": "取消",
+    "role": "Button",
+    "box_scaled": [
+     217.4,
+     133.8,
+     17.6,
+     5.2
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00062
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "text": "搜索",
+    "vocab_word": "搜索",
+    "role": "Button",
+    "box_scaled": [
+     231.6,
+     8.0,
+     3.2,
+     7.4
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00016
+   },
+   {
+    "app": "sumatrapdf",
+    "state": "open_dialog",
+    "text": "关闭",
+    "vocab_word": "关闭",
+    "role": "Button",
+    "box_scaled": [
+     231.8,
+     0.2,
+     6.8,
+     6.0
+    ],
+    "pred_xy": [
+     328.0,
+     264.0
+    ],
+    "hit": false,
+    "area_frac": 0.00028
+   }
+  ]
+ },
+ "verdict": "677-ok"
+}
