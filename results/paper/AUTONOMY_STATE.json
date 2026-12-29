@@ -1,19 +1,20 @@
 {
- "version": 962,
- "updated": "2026-12-29T13:40:38",
- "last_run": "2026-12-29T13:40:38",
+ "version": 963,
+ "updated": "2026-12-29T14:12:06",
+ "last_run": "2026-12-29T14:12:06",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M716-fullscreen-models-protocol-ablation-m696",
-  "what": "M716 blocking-instrument full-screen localization ablation on M696 12 screens/140 matched anns (0 train/0 collect): (1) frozen M698 and M702 models sliding stride 128x96 raw_max (compare M687 53.57%; note M698/M702 trained on M696 train-app screens, Sumatra M696 never trained); (2) frozen M687 denser stride 64x48 (825 windows/screen) to test window density; (3) frozen M687 alternative aggregation prob_max (per-cell 80-word softmax target prob) and margin_max (top2 target-other margin) at stride 128x96; report overall/unique-dup/by app/hit labels/seconds; write JSON/MD, docs/state, check_status_numbers, commit/push. Reuse M691/M692 eval patterns.",
-  "moves": "General GUI benchmark: diagnose full-screen crop-model localization (model/data/protocol lever) on new screens toward screenshot-only full-screen grounding",
-  "expected_delta": "m716 JSON/MD: full-screen hit rates for M698/M702 (vs M687 53.57%), M687 stride64x48, prob_max/margin_max; runtime; docs/state; 0 train; 0 collect",
-  "stop_rule": "eval only 0 train/0 collect offline; frozen models no tuning; datasets unmodified; GIMP/QGIS untouched; no 10^10 claim",
-  "why": "M715 showed M687 full-screen 53.57% on new M696 screens but losses vs crop-oracle 75% and 0/12 on new styles; ablation determines whether model data (M698/M702), window density, or aggregation fixes gaps",
-  "cost": "~1-3min GPU eval (12 screens x variants), 0 train, 0 collect; today 2026-12-29 train 7/600min 45.83min, collect 1"
+  "id": "M717-live-screenshot-only-vlc-help",
+  "what": "M717 live screenshot-only closed-loop pilot (0 training, 1 live desktop session, 3 trials; frozen M687 197,360-param crop/fullscreen model + generic pixel/window feedback; NO UIA candidates at decision time; prereg): launch VLC --no-video --no-playlist-autostart, ensure fg, sleep 1s, capture baseline screenshot + UIA rects only for evaluation; take real full screenshot 2560x1440; run M691/M715 full-screen sliding eval with frozen M687 for target word '帮助(H) Alt+H' (old vocab80 label present in M696 VLC main) -> predicted global argmax xy; pyautogui click predicted xy; sleep 1s; generic feedback: detect new visible popup window Qt5QWindowPopup* belonging to VLC pid OR screenshot pd vs baseline >0.01 => menu opened; record pred xy, whether inside GT UIA rect (for analysis only), feedback success; press Esc, sleep 0.8s, verify no popup + pd_restore<0.05; success = menu_opened_feedback and restored; cleanup own VLC process; write JSON/MD, docs/state, check_status_numbers, commit/push. Report also a second target if first fails? keep single target per prereg; 3 trials.",
+  "moves": "General GUI screenshot-only capability: live closed-loop instruction grounding using frozen M687 full-screen sliding click + generic environment feedback on real VLC window",
+  "expected_delta": "m717 JSON/MD: live screenshot-only VLC Help menu click+verify+restore >=2/3 success (and prediction inside GT UIA rect rate); 0 train; 1 live eval session",
+  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; own VLC process only; no config change; no explorer kill; GIMP/QGIS untouched; if <2/3 record diagnosis; no 10^10 claim",
+  "why": "M715/M716 showed frozen M687 full-screen sliding achieves ~53.6% on new in-domain screens incl VLC 8/9; next test whether this screenshot-only prediction can drive a real live click with generic feedback",
+  "cost": "~1-2min live desktop eval (sliding ~0.7s/trial + launch), 0 train; today 2026-12-29 train 7/600min 45.83min, collect 1",
+  "needs_desktop": true
  },
  "attempts": [
   {
@@ -4795,6 +4796,11 @@
    "date": "2026-12-29",
    "action": "M715 full-screen sliding localization eval of frozen M687 on M696 20 new screens 140 matched anns (0 train/0 collect)",
    "result": "715-ok: 75/140=0.5357 unique 0.6087 chance 139x; VLC 8/9, Draw 33/57, Impress 34/62, NPP 0/5, Sumatra 0/6, Obsidian 0/1; 7.7s"
+  },
+  {
+   "date": "2026-12-29",
+   "action": "M716 full-screen model/protocol ablation on M696 (M698/M702 raw, M687 stride64x48, prob_max/margin_max; 0 train/0 collect)",
+   "result": "716-ok: M687 75/140=0.5357; M698/M702 74/140; stride64x48 74/140 (25.6s); prob 44/140; margin 37/140; cross-style 0-1/12; 50.6s"
   }
  ],
  "blockers": [
@@ -5800,7 +5806,8 @@
   "m712_vlc_menu_preferences_712_ok_3of3": "M712 VLC MENU TOOLS->PREFERENCES->CANCEL STRICT RESTORE 712-OK (3/3, 0 train/0 collect, 67.5s): frozen M220 7,745-param ranker load 42.7s. Main 工具(S) Alt+S clicked/selected_correct 3/3 -> popup Qt5QWindowPopupDropShadowSaveBits item 偏好设置(P) Ctrl+P [284,261,250,23] clicked/selected_correct 3/3 -> dialog 简明偏好设置 Qt5QWindowIcon 88 cands -> Cancel 关闭 [1634,316,47,30] selected 3/3 -> dialog closed 3/3, pd_restore 0.03278/0.03260/0.03249 (<0.05), uia_added/removed 0/0 -> strict restore 3/3; trials 8.60/8.09/8.07s. Menu-driven tasks now 2/2 met with M711 NPP menu replace 3/3. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.129 report v3.156 state v959 check_status_numbers OK push OK unpushed 0. Next M713 non-canvas live suite v2: 7 tasks x 3 trials (v1 5 tasks + NPP menu Replace reversible + VLC menu Preferences cancel), target >=6/7 tasks >=2/3.",
   "m713_live_suite_v2_713_ok_7of7": "M713 LIVE SUITE V2 713-OK (7/7 tasks, 19/21 trials, 0 train/0 collect, 360.4s incl model load 42.0s): frozen M220 7,745-param ranker + generic feedback. NPP keyboard replace 3/3 (disk NEW=2/OLD=0 reverse original); NPP menu replace 3/3; VLC keyboard prefs cancel 3/3 (pd 0.00193/0.00042/0.00025 uia 0/0); VLC menu prefs cancel 3/3 (pd 0.03261/0.03259/0.03246 uia 0/0); Firefox prefs search 2/3 (trial1 pd_r 0.3693 late page; trial2/3 0.00263/0.00221); Firefox addons search 3/3 (pd_r 0.04361/0.04480/0.04429, added 1/2/2); VS Code Save As strict 2/3 (trial1 base stable 6 polls 73 cands missing Remote Connections/Spaces -> residual 10/8 pd 0.01194; trial2/3 base 75 polls 10/9 uia 0/0 pd 2e-05/0.00178). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.130 report v3.157 state v960 check_status_numbers OK push OK unpushed 0. Next M714 blocking-instrument: zero-shot crop eval of frozen M687/M698/M702 on M696 20 new screens 140 old-vocab matched anns (420 crops) overall/per-app/unique-dup (0 train/0 collect).",
   "m714_zeroshot_crop_m696_714_ok": "M714 FROZEN CROP ZERO-SHOT ON M696 NEW SCREENS 714-OK (blocking-instrument, 0 train/0 collect, 4.2s): 20 new screens, 140 old-vocab matched anns, 420 crops (unique 345/dup 75), chance 0.009629. M687 (never saw M696): overall 315/420=0.7500, unique 274/345=0.7942 (78x chance); Impress 152/186=0.8172, Draw 128/171=0.7485, VLC 24/27=0.8889, Sumatra new states 8/18=0.4444, NPP 3/15=0.20, Obsidian 0/3. M698 (incl M696 train) 0.8357 (Sumatra 0.50); M702 dedup 0.8333 but Sumatra new states 0/18 collapsed. Legacy 12.61% polluted by duplicate GT; zero-shot similar-style crop-oracle ~75-79%, cross-app gap remains. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.131 report v3.158 state v961 check_status_numbers OK push OK unpushed 0. Next M715 full-screen sliding eval of frozen M687 on M696 20 screens/140 anns (stride 128x96 raw_max) vs M691 legacy 2/111=1.80% and M714 crop-oracle 0.75 (blocking-instrument 0 train/0 collect).",
-  "m715_fullscreen_m696_715_ok_53p6": "M715 FROZEN M687 FULL-SCREEN SLIDING ON M696 NEW SCREENS 715-OK (blocking-instrument, 0 train/0 collect, 7.7s): 12 screens with old-vocab matched anns, 140 anns; 512x288 stride 128x96 raw_logit max global argmax. Overall 75/140=0.5357 (chance 0.0003852, 139x); unique 70/115=0.6087 (165x); dup 5/25=0.20. By app: VLC 8/9=0.8889, Draw 33/57=0.5789, Impress 34/62=0.5484, NPP 0/5, Sumatra new states 0/6, Obsidian 0/1. vs M691 legacy holdout 2/111=1.80% and M714 crop-oracle same screens 315/420=0.75 (full-screen -21.4pp). In-domain new screens transfer ~54-61%; cross-app new styles 0/12 fail. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.132 report v3.159 state v962 check_status_numbers OK push OK unpushed 0. Next M716 blocking-instrument full-screen ablation on M696: M698/M702 full-screen, M687 stride 64x48, prob_max/margin_max aggregation (0 train/0 collect)."
+  "m715_fullscreen_m696_715_ok_53p6": "M715 FROZEN M687 FULL-SCREEN SLIDING ON M696 NEW SCREENS 715-OK (blocking-instrument, 0 train/0 collect, 7.7s): 12 screens with old-vocab matched anns, 140 anns; 512x288 stride 128x96 raw_logit max global argmax. Overall 75/140=0.5357 (chance 0.0003852, 139x); unique 70/115=0.6087 (165x); dup 5/25=0.20. By app: VLC 8/9=0.8889, Draw 33/57=0.5789, Impress 34/62=0.5484, NPP 0/5, Sumatra new states 0/6, Obsidian 0/1. vs M691 legacy holdout 2/111=1.80% and M714 crop-oracle same screens 315/420=0.75 (full-screen -21.4pp). In-domain new screens transfer ~54-61%; cross-app new styles 0/12 fail. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.132 report v3.159 state v962 check_status_numbers OK push OK unpushed 0. Next M716 blocking-instrument full-screen ablation on M696: M698/M702 full-screen, M687 stride 64x48, prob_max/margin_max aggregation (0 train/0 collect).",
+  "m716_fullscreen_ablation_716_ok_plateau": "M716 FULL-SCREEN ABLATION ON M696 716-OK (blocking-instrument, 0 train/0 collect, 50.6s): 12 screens/140 anns. M687 raw 128x96 75/140=0.5357 unique 70/115 (Draw 33/57 Impress 34/62 VLC 8/9 NPP 0/5 Sumatra 0/6 Obs 0/1); M698 raw 74/140=0.5286 (unique 68; Draw 35 Impress 30 VLC 8 NPP 1); M702 raw 74/140=0.5286 (Draw 33 Impress 34 VLC 7); M687 stride64x48 74/140=0.5286 sec 25.6 (vs 7.2); prob_max 44/140=0.3143 (unique 42; VLC 2/9); margin_max 37/140=0.2643 (VLC 0/9). All models/stride/aggregation give ~53% plateau at best raw_max 128x96; cross-style NPP/Sumatra/Obsidian 0-1/12. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.133 report v3.160 state v963 check_status_numbers OK push OK unpushed 0. Next M717 live screenshot-only closed-loop pilot: VLC main real screenshot -> frozen M687 full-screen sliding target 帮助(H) Alt+H -> click -> generic feedback popup/pixel change -> Esc restore; 3 trials, 0 train."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -13854,6 +13861,227 @@
     },
     "conclusion": "M715 full-screen sliding of frozen M687 on M696 new screens: 75/140=0.5357 (chance 0.0003852, 139x), unique 70/115=0.6087, dup 5/25=0.20. By app VLC 8/9=0.8889, Draw 33/57=0.5789, Impress 34/62=0.5484, NPP 0/5, Sumatra new states 0/6, Obsidian 0/1. In-domain style new screens transfer well (~54-61%), vs M691 legacy holdout 1.80% (dominated by duplicate-grid Sumatra open_dialog) and M714 crop-oracle 75.00% (full-screen loses 21.4pp). Cross-app new styles (NPP/Sumatra/Obsidian 0/12) still fail. Next M716 blocking-instrument full-screen ablation on M696: M698/M702 full-screen, M687 stride 64x48, prob_max/margin_max aggregation (0 train/0 collect).",
     "evidence": "m715_fullscreen_sliding_m696.json, M715_RESULTS.md"
+   },
+   "m716_fullscreen_ablation_m696": {
+    "date": "2026-12-29",
+    "status": "eval_ok_blocking_instrument_plateau_53pct_rawmax_best",
+    "seconds": 50.6,
+    "train": 0,
+    "collect": 0,
+    "n_screens": 12,
+    "n_anns": 140,
+    "variants": {
+     "m687_raw_128x96_m715_ref": {
+      "overall": [
+       75,
+       140,
+       0.5357
+      ],
+      "unique": [
+       70,
+       115,
+       0.6087
+      ],
+      "sec": 7.7,
+      "by_app": {
+       "draw": [
+        33,
+        57
+       ],
+       "impress": [
+        34,
+        62
+       ],
+       "vlc": [
+        8,
+        9
+       ],
+       "npp": [
+        0,
+        5
+       ],
+       "sumatra": [
+        0,
+        6
+       ],
+       "obsidian": [
+        0,
+        1
+       ]
+      }
+     },
+     "m698_raw_128x96": {
+      "overall": [
+       74,
+       140,
+       0.5286
+      ],
+      "unique": [
+       68,
+       115,
+       0.5913
+      ],
+      "sec": 7.2,
+      "by_app": {
+       "draw": [
+        35,
+        57
+       ],
+       "impress": [
+        30,
+        62
+       ],
+       "vlc": [
+        8,
+        9
+       ],
+       "npp": [
+        1,
+        5
+       ],
+       "sumatra": [
+        0,
+        6
+       ],
+       "obsidian": [
+        0,
+        1
+       ]
+      }
+     },
+     "m702_raw_128x96": {
+      "overall": [
+       74,
+       140,
+       0.5286
+      ],
+      "unique": [
+       68,
+       115,
+       0.5913
+      ],
+      "sec": 7.0,
+      "by_app": {
+       "draw": [
+        33,
+        57
+       ],
+       "impress": [
+        34,
+        62
+       ],
+       "vlc": [
+        7,
+        9
+       ],
+       "npp": [
+        0,
+        5
+       ],
+       "sumatra": [
+        0,
+        6
+       ],
+       "obsidian": [
+        0,
+        1
+       ]
+      }
+     },
+     "m687_raw_64x48": {
+      "overall": [
+       74,
+       140,
+       0.5286
+      ],
+      "unique": [
+       69,
+       115,
+       0.6
+      ],
+      "sec": 25.6
+     },
+     "m687_prob_max_128x96": {
+      "overall": [
+       44,
+       140,
+       0.3143
+      ],
+      "unique": [
+       42,
+       115,
+       0.3652
+      ],
+      "sec": 9.9,
+      "by_app": {
+       "draw": [
+        20,
+        57
+       ],
+       "impress": [
+        22,
+        62
+       ],
+       "vlc": [
+        2,
+        9
+       ],
+       "npp": [
+        0,
+        5
+       ],
+       "sumatra": [
+        0,
+        6
+       ],
+       "obsidian": [
+        0,
+        1
+       ]
+      }
+     },
+     "m687_margin_max_128x96": {
+      "overall": [
+       37,
+       140,
+       0.2643
+      ],
+      "unique": [
+       34,
+       115,
+       0.2957
+      ],
+      "sec": 9.9,
+      "by_app": {
+       "draw": [
+        17,
+        57
+       ],
+       "impress": [
+        20,
+        62
+       ],
+       "vlc": [
+        0,
+        9
+       ],
+       "npp": [
+        0,
+        5
+       ],
+       "sumatra": [
+        0,
+        6
+       ],
+       "obsidian": [
+        0,
+        1
+       ]
+      }
+     }
+    },
+    "conclusion": "M716 ablation on M696 12 screens/140 anns: full-screen plateau ~53% for M687/M698/M702 raw_max 128x96 (74-75/140, unique 68-70/115); training with M696 screens (M698/M702) no gain; denser stride 64x48 no gain (74/140, 25.6s vs 7.2s); prob_max 44/140=31.43%, margin_max 37/140=26.43% much worse (consistent M692). Cross-style NPP/Sumatra/Obsidian remains 0-1/12 across all. raw_max 128x96 best; full-screen gap vs crop-oracle 75% due to multi-window/multi-instance competition; M687 remains best screenshot-only full-screen model (~53.6%). Next M717 live screenshot-only closed-loop pilot on VLC main: real screenshot -> frozen M687 full-screen sliding target '帮助(H) Alt+H' -> predicted click -> generic feedback popup/pixel change -> Esc restore; 3 trials, 0 train.",
+    "evidence": "m716_fullscreen_ablation_m696.json, M716_RESULTS.md"
    }
   }
  },

@@ -1,0 +1,718 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M716 blocking-instrument full-screen ablation on M696 12 screens/140 matched anns (0 train/0 collect): frozen M698/M702 raw_max stride 128x96; frozen M687 raw_max stride 64x48; frozen M687 prob_max (per-cell 80-word softmax) and margin_max (top2 target-other margin) aggregation at stride 128x96; compare M715 M687 raw_max 128x96 75/140=0.5357",
+  "seconds": 50.6,
+  "state_version_before": 962,
+  "n_screens_with_matched": 12,
+  "n_anns": 140
+ },
+ "results": {
+  "m698_raw_128x96": {
+   "summary": {
+    "overall": {
+     "n": 140,
+     "hit_n": 74,
+     "hit_rate": 0.5286,
+     "chance_area_mean": 0.0003852,
+     "hit_labels": {
+      "帮助": 4,
+      "属性": 4,
+      "样式": 4,
+      "导航": 4,
+      "文件": 4,
+      "编辑": 4,
+      "插入": 4,
+      "格式": 4,
+      "窗口": 4,
+      "线条": 3,
+      "超链接": 3,
+      "表格": 3,
+      "图库": 3,
+      "打开": 3,
+      "直接导出为 PDF": 2
+     }
+    },
+    "by_app": {
+     "libreoffice_draw": {
+      "n": 57,
+      "hit_n": 35,
+      "hit_rate": 0.614,
+      "chance_area_mean": 0.0004153,
+      "hit_labels": {
+       "帮助": 3,
+       "属性": 2,
+       "样式": 2,
+       "图库": 2,
+       "导航": 2,
+       "文本框": 2,
+       "线条": 2,
+       "文件": 2,
+       "编辑": 2,
+       "插入": 2,
+       "格式": 2,
+       "工具": 2,
+       "窗口": 2,
+       "打开": 2,
+       "粘贴": 2
+      }
+     },
+     "libreoffice_impress": {
+      "n": 62,
+      "hit_n": 30,
+      "hit_rate": 0.4839,
+      "chance_area_mean": 0.0004,
+      "hit_labels": {
+       "属性": 2,
+       "样式": 2,
+       "导航": 2,
+       "查找与替换": 2,
+       "拼写": 2,
+       "图表": 2,
+       "超链接": 2,
+       "文件": 2,
+       "编辑": 2,
+       "插入": 2,
+       "格式": 2,
+       "窗口": 2,
+       "表格": 2,
+       "帮助": 1,
+       "线条": 1
+      }
+     },
+     "notepadpp": {
+      "n": 5,
+      "hit_n": 1,
+      "hit_rate": 0.2,
+      "chance_area_mean": 7.73e-05,
+      "hit_labels": {
+       "打开": 1
+      }
+     },
+     "obsidian": {
+      "n": 1,
+      "hit_n": 0,
+      "hit_rate": 0.0,
+      "chance_area_mean": 0.0008493,
+      "hit_labels": {}
+     },
+     "sumatrapdf": {
+      "n": 6,
+      "hit_n": 0,
+      "hit_rate": 0.0,
+      "chance_area_mean": 0.0001975,
+      "hit_labels": {}
+     },
+     "vlc": {
+      "n": 9,
+      "hit_n": 8,
+      "hit_rate": 0.8889,
+      "chance_area_mean": 0.0003362,
+      "hit_labels": {
+       "播放列表": 1,
+       "媒体(M) Alt+M": 1,
+       "播放(L) Alt+L": 1,
+       "音频(A) Alt+A": 1,
+       "视频(V) Alt+V": 1,
+       "字幕(T) Alt+T": 1,
+       "工具(S) Alt+S": 1,
+       "视图(I) Alt+I": 1
+      }
+     }
+    },
+    "unique_label_anns": {
+     "n": 115,
+     "hit_n": 68,
+     "hit_rate": 0.5913,
+     "chance_area_mean": 0.0003696,
+     "hit_labels": {
+      "属性": 4,
+      "样式": 4,
+      "导航": 4,
+      "文件": 4,
+      "编辑": 4,
+      "插入": 4,
+      "格式": 4,
+      "窗口": 4,
+      "线条": 3,
+      "图库": 3,
+      "帮助": 3,
+      "直接导出为 PDF": 2,
+      "查找与替换": 2,
+      "拼写": 2,
+      "超链接": 2
+     }
+    },
+    "duplicate_label_anns": {
+     "n": 25,
+     "hit_n": 6,
+     "hit_rate": 0.24,
+     "chance_area_mean": 0.0004566,
+     "hit_labels": {
+      "帮助": 1,
+      "图表": 1,
+      "超链接": 1,
+      "表格": 1,
+      "文本框": 1,
+      "打开": 1
+     }
+    }
+   },
+   "seconds": 7.2
+  },
+  "m702_raw_128x96": {
+   "summary": {
+    "overall": {
+     "n": 140,
+     "hit_n": 74,
+     "hit_rate": 0.5286,
+     "chance_area_mean": 0.0003852,
+     "hit_labels": {
+      "属性": 4,
+      "样式": 4,
+      "图像": 4,
+      "文本框": 4,
+      "绘图功能": 4,
+      "文件": 4,
+      "编辑": 4,
+      "视图": 4,
+      "插入": 4,
+      "工具": 4,
+      "线条": 3,
+      "超链接": 3,
+      "粘贴": 3,
+      "窗口": 3,
+      "直接导出为 PDF": 2
+     }
+    },
+    "by_app": {
+     "libreoffice_draw": {
+      "n": 57,
+      "hit_n": 33,
+      "hit_rate": 0.5789,
+      "chance_area_mean": 0.0004153,
+      "hit_labels": {
+       "属性": 2,
+       "样式": 2,
+       "图像": 2,
+       "文本框": 2,
+       "绘图功能": 2,
+       "线条": 2,
+       "文件": 2,
+       "编辑": 2,
+       "视图": 2,
+       "插入": 2,
+       "工具": 2,
+       "窗口": 2,
+       "新建文档": 2,
+       "保存": 2,
+       "粘贴": 2
+      }
+     },
+     "libreoffice_impress": {
+      "n": 62,
+      "hit_n": 34,
+      "hit_rate": 0.5484,
+      "chance_area_mean": 0.0004,
+      "hit_labels": {
+       "属性": 2,
+       "样式": 2,
+       "查找与替换": 2,
+       "拼写": 2,
+       "图像": 2,
+       "图表": 2,
+       "文本框": 2,
+       "超链接": 2,
+       "绘图功能": 2,
+       "文件": 2,
+       "编辑": 2,
+       "视图": 2,
+       "插入": 2,
+       "格式": 2,
+       "工具": 2
+      }
+     },
+     "notepadpp": {
+      "n": 5,
+      "hit_n": 0,
+      "hit_rate": 0.0,
+      "chance_area_mean": 7.73e-05,
+      "hit_labels": {}
+     },
+     "obsidian": {
+      "n": 1,
+      "hit_n": 0,
+      "hit_rate": 0.0,
+      "chance_area_mean": 0.0008493,
+      "hit_labels": {}
+     },
+     "sumatrapdf": {
+      "n": 6,
+      "hit_n": 0,
+      "hit_rate": 0.0,
+      "chance_area_mean": 0.0001975,
+      "hit_labels": {}
+     },
+     "vlc": {
+      "n": 9,
+      "hit_n": 7,
+      "hit_rate": 0.7778,
+      "chance_area_mean": 0.0003362,
+      "hit_labels": {
+       "播放列表": 1,
+       "媒体(M) Alt+M": 1,
+       "音频(A) Alt+A": 1,
+       "视频(V) Alt+V": 1,
+       "工具(S) Alt+S": 1,
+       "视图(I) Alt+I": 1,
+       "帮助(H) Alt+H": 1
+      }
+     }
+    },
+    "unique_label_anns": {
+     "n": 115,
+     "hit_n": 68,
+     "hit_rate": 0.5913,
+     "chance_area_mean": 0.0003696,
+     "hit_labels": {
+      "属性": 4,
+      "样式": 4,
+      "绘图功能": 4,
+      "文件": 4,
+      "编辑": 4,
+      "视图": 4,
+      "插入": 4,
+      "工具": 4,
+      "线条": 3,
+      "粘贴": 3,
+      "窗口": 3,
+      "直接导出为 PDF": 2,
+      "查找与替换": 2,
+      "拼写": 2,
+      "图像": 2
+     }
+    },
+    "duplicate_label_anns": {
+     "n": 25,
+     "hit_n": 6,
+     "hit_rate": 0.24,
+     "chance_area_mean": 0.0004566,
+     "hit_labels": {
+      "图像": 2,
+      "文本框": 2,
+      "图表": 1,
+      "超链接": 1
+     }
+    }
+   },
+   "seconds": 7.0
+  },
+  "m687_raw_64x48": {
+   "summary": {
+    "overall": {
+     "n": 140,
+     "hit_n": 74,
+     "hit_rate": 0.5286,
+     "chance_area_mean": 0.0003852,
+     "hit_labels": {
+      "帮助": 5,
+      "样式": 4,
+      "文件": 4,
+      "编辑": 4,
+      "插入": 4,
+      "格式": 4,
+      "工具": 4,
+      "窗口": 4,
+      "打开": 4,
+      "线条": 3,
+      "图表": 3,
+      "超链接": 3,
+      "粘贴": 3,
+      "图库": 3,
+      "视图": 3
+     }
+    },
+    "by_app": {
+     "libreoffice_draw": {
+      "n": 57,
+      "hit_n": 33,
+      "hit_rate": 0.5789,
+      "chance_area_mean": 0.0004153,
+      "hit_labels": {
+       "帮助": 3,
+       "样式": 2,
+       "图库": 2,
+       "线条": 2,
+       "文件": 2,
+       "编辑": 2,
+       "视图": 2,
+       "插入": 2,
+       "格式": 2,
+       "工具": 2,
+       "窗口": 2,
+       "打开": 2,
+       "粘贴": 2,
+       "直接导出为 PDF": 1,
+       "打印": 1
+      }
+     },
+     "libreoffice_impress": {
+      "n": 62,
+      "hit_n": 34,
+      "hit_rate": 0.5484,
+      "chance_area_mean": 0.0004,
+      "hit_labels": {
+       "帮助": 2,
+       "属性": 2,
+       "样式": 2,
+       "查找与替换": 2,
+       "拼写": 2,
+       "图表": 2,
+       "超链接": 2,
+       "文件": 2,
+       "编辑": 2,
+       "插入": 2,
+       "格式": 2,
+       "工具": 2,
+       "窗口": 2,
+       "打开": 2,
+       "线条": 1
+      }
+     },
+     "notepadpp": {
+      "n": 5,
+      "hit_n": 0,
+      "hit_rate": 0.0,
+      "chance_area_mean": 7.73e-05,
+      "hit_labels": {}
+     },
+     "obsidian": {
+      "n": 1,
+      "hit_n": 0,
+      "hit_rate": 0.0,
+      "chance_area_mean": 0.0008493,
+      "hit_labels": {}
+     },
+     "sumatrapdf": {
+      "n": 6,
+      "hit_n": 0,
+      "hit_rate": 0.0,
+      "chance_area_mean": 0.0001975,
+      "hit_labels": {}
+     },
+     "vlc": {
+      "n": 9,
+      "hit_n": 7,
+      "hit_rate": 0.7778,
+      "chance_area_mean": 0.0003362,
+      "hit_labels": {
+       "播放列表": 1,
+       "播放(L) Alt+L": 1,
+       "音频(A) Alt+A": 1,
+       "视频(V) Alt+V": 1,
+       "字幕(T) Alt+T": 1,
+       "工具(S) Alt+S": 1,
+       "视图(I) Alt+I": 1
+      }
+     }
+    },
+    "unique_label_anns": {
+     "n": 115,
+     "hit_n": 69,
+     "hit_rate": 0.6,
+     "chance_area_mean": 0.0003696,
+     "hit_labels": {
+      "样式": 4,
+      "文件": 4,
+      "编辑": 4,
+      "插入": 4,
+      "格式": 4,
+      "工具": 4,
+      "窗口": 4,
+      "打开": 4,
+      "帮助": 4,
+      "线条": 3,
+      "粘贴": 3,
+      "图库": 3,
+      "视图": 3,
+      "属性": 2,
+      "打印": 2
+     }
+    },
+    "duplicate_label_anns": {
+     "n": 25,
+     "hit_n": 5,
+     "hit_rate": 0.2,
+     "chance_area_mean": 0.0004566,
+     "hit_labels": {
+      "图像": 2,
+      "帮助": 1,
+      "图表": 1,
+      "超链接": 1
+     }
+    }
+   },
+   "seconds": 25.6
+  },
+  "m687_prob_max_128x96": {
+   "summary": {
+    "overall": {
+     "n": 140,
+     "hit_n": 44,
+     "hit_rate": 0.3143,
+     "chance_area_mean": 0.0003852,
+     "hit_labels": {
+      "文件": 4,
+      "编辑": 4,
+      "格式": 4,
+      "窗口": 4,
+      "保存": 4,
+      "线条": 3,
+      "图表": 3,
+      "超链接": 3,
+      "粘贴": 3,
+      "查找与替换": 2,
+      "拼写": 2,
+      "工具": 2,
+      "属性": 2,
+      "样式": 1,
+      "打印": 1
+     }
+    },
+    "by_app": {
+     "libreoffice_draw": {
+      "n": 57,
+      "hit_n": 20,
+      "hit_rate": 0.3509,
+      "chance_area_mean": 0.0004153,
+      "hit_labels": {
+       "属性": 2,
+       "线条": 2,
+       "文件": 2,
+       "编辑": 2,
+       "格式": 2,
+       "窗口": 2,
+       "保存": 2,
+       "粘贴": 2,
+       "样式": 1,
+       "打印": 1,
+       "图表": 1,
+       "超链接": 1
+      }
+     },
+     "libreoffice_impress": {
+      "n": 62,
+      "hit_n": 22,
+      "hit_rate": 0.3548,
+      "chance_area_mean": 0.0004,
+      "hit_labels": {
+       "查找与替换": 2,
+       "拼写": 2,
+       "图表": 2,
+       "超链接": 2,
+       "文件": 2,
+       "编辑": 2,
+       "格式": 2,
+       "工具": 2,
+       "窗口": 2,
+       "保存": 2,
+       "线条": 1,
+       "粘贴": 1
+      }
+     },
+     "notepadpp": {
+      "n": 5,
+      "hit_n": 0,
+      "hit_rate": 0.0,
+      "chance_area_mean": 7.73e-05,
+      "hit_labels": {}
+     },
+     "obsidian": {
+      "n": 1,
+      "hit_n": 0,
+      "hit_rate": 0.0,
+      "chance_area_mean": 0.0008493,
+      "hit_labels": {}
+     },
+     "sumatrapdf": {
+      "n": 6,
+      "hit_n": 0,
+      "hit_rate": 0.0,
+      "chance_area_mean": 0.0001975,
+      "hit_labels": {}
+     },
+     "vlc": {
+      "n": 9,
+      "hit_n": 2,
+      "hit_rate": 0.2222,
+      "chance_area_mean": 0.0003362,
+      "hit_labels": {
+       "媒体(M) Alt+M": 1,
+       "工具(S) Alt+S": 1
+      }
+     }
+    },
+    "unique_label_anns": {
+     "n": 115,
+     "hit_n": 42,
+     "hit_rate": 0.3652,
+     "chance_area_mean": 0.0003696,
+     "hit_labels": {
+      "文件": 4,
+      "编辑": 4,
+      "格式": 4,
+      "窗口": 4,
+      "保存": 4,
+      "线条": 3,
+      "粘贴": 3,
+      "查找与替换": 2,
+      "拼写": 2,
+      "图表": 2,
+      "超链接": 2,
+      "工具": 2,
+      "属性": 2,
+      "样式": 1,
+      "打印": 1
+     }
+    },
+    "duplicate_label_anns": {
+     "n": 25,
+     "hit_n": 2,
+     "hit_rate": 0.08,
+     "chance_area_mean": 0.0004566,
+     "hit_labels": {
+      "图表": 1,
+      "超链接": 1
+     }
+    }
+   },
+   "seconds": 9.9
+  },
+  "m687_margin_max_128x96": {
+   "summary": {
+    "overall": {
+     "n": 140,
+     "hit_n": 37,
+     "hit_rate": 0.2643,
+     "chance_area_mean": 0.0003852,
+     "hit_labels": {
+      "文件": 4,
+      "编辑": 4,
+      "窗口": 4,
+      "保存": 4,
+      "线条": 3,
+      "超链接": 3,
+      "粘贴": 3,
+      "视图": 3,
+      "查找与替换": 2,
+      "拼写": 2,
+      "图表": 2,
+      "图像": 2,
+      "格式": 1
+     }
+    },
+    "by_app": {
+     "libreoffice_draw": {
+      "n": 57,
+      "hit_n": 17,
+      "hit_rate": 0.2982,
+      "chance_area_mean": 0.0004153,
+      "hit_labels": {
+       "图像": 2,
+       "线条": 2,
+       "文件": 2,
+       "编辑": 2,
+       "视图": 2,
+       "窗口": 2,
+       "保存": 2,
+       "粘贴": 2,
+       "超链接": 1
+      }
+     },
+     "libreoffice_impress": {
+      "n": 62,
+      "hit_n": 20,
+      "hit_rate": 0.3226,
+      "chance_area_mean": 0.0004,
+      "hit_labels": {
+       "查找与替换": 2,
+       "拼写": 2,
+       "图表": 2,
+       "超链接": 2,
+       "文件": 2,
+       "编辑": 2,
+       "窗口": 2,
+       "保存": 2,
+       "线条": 1,
+       "粘贴": 1,
+       "视图": 1,
+       "格式": 1
+      }
+     },
+     "notepadpp": {
+      "n": 5,
+      "hit_n": 0,
+      "hit_rate": 0.0,
+      "chance_area_mean": 7.73e-05,
+      "hit_labels": {}
+     },
+     "obsidian": {
+      "n": 1,
+      "hit_n": 0,
+      "hit_rate": 0.0,
+      "chance_area_mean": 0.0008493,
+      "hit_labels": {}
+     },
+     "sumatrapdf": {
+      "n": 6,
+      "hit_n": 0,
+      "hit_rate": 0.0,
+      "chance_area_mean": 0.0001975,
+      "hit_labels": {}
+     },
+     "vlc": {
+      "n": 9,
+      "hit_n": 0,
+      "hit_rate": 0.0,
+      "chance_area_mean": 0.0003362,
+      "hit_labels": {}
+     }
+    },
+    "unique_label_anns": {
+     "n": 115,
+     "hit_n": 34,
+     "hit_rate": 0.2957,
+     "chance_area_mean": 0.0003696,
+     "hit_labels": {
+      "文件": 4,
+      "编辑": 4,
+      "窗口": 4,
+      "保存": 4,
+      "线条": 3,
+      "粘贴": 3,
+      "视图": 3,
+      "查找与替换": 2,
+      "拼写": 2,
+      "超链接": 2,
+      "图表": 1,
+      "格式": 1,
+      "图像": 1
+     }
+    },
+    "duplicate_label_anns": {
+     "n": 25,
+     "hit_n": 3,
+     "hit_rate": 0.12,
+     "chance_area_mean": 0.0004566,
+     "hit_labels": {
+      "图表": 1,
+      "超链接": 1,
+      "图像": 1
+     }
+    }
+   },
+   "seconds": 9.9
+  }
+ },
+ "verdict": "716-ok"
+}
