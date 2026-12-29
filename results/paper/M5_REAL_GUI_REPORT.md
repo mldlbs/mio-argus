@@ -1364,3 +1364,4 @@ M623 采集摘要（`m623_gimp_seed61_eval_collection.json`）：20/20 任务 va
 | 2026-12-29 | v3.172 | M728 LibreOffice Calc live screenshot-only 套件 **728-ok 3/3 目标 9/9 严格**（查找与替换/打印/拼写各 3/3；pd_restore ≤0.00185；三应用 12/13 应用-目标 35/39 严格；209.5s 0 训练/0 采集；下一步 M729 Calc 直接导出为 PDF/打印预览） |
 | 2026-12-29 | v3.173 | M729 Calc round2 **729-ok 2/2 目标 6/6 严格**（直接导出为 PDF 3/3 pred [162,66] pd_restore ≤0.0012；打印预览 3/3 pred [226,70] pd_after 14.83 pd_restore ≤0.0016；143.1s 0 训练/0 采集；Writer PDF 0/3 非系统性边界；三应用 14/16 应用-目标；下一步 M730 跨三应用统一套件 v2） |
 | 2026-12-29 | v3.174 | M730 跨三应用统一 live screenshot-only 套件 v2 **730-ok 14/14 目标 42/42 严格 42/42 operational**（VLC 6+Writer 3+Calc 5 各 3/3；pd_restore 全 <0.05；infer 0.37–0.60s；690.9s 0 训练/0 采集；下一步 M731 第四应用 Impress） |
+| 2026-12-29 | v3.175 | M731 LibreOffice Impress live screenshot-only **partial 2/3**（模板模态主窗 UIA `关闭` 修正 9/9；直接导出为 PDF 3/3 严格、打印 3/3 严格；拼写 pred_in_gt 3/3 但 WM_CLOSE 后主窗 pd_r 0.55 疑拼写侧栏未关→0/3；290.8s 0 训练/0 采集；下一步 M732 拼写恢复修正） |

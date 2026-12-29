@@ -1,19 +1,19 @@
 {
- "version": 978,
- "updated": "2026-12-29T21:39:30",
- "last_run": "2026-12-29T21:39:30",
+ "version": 979,
+ "updated": "2026-12-29T22:15:27",
+ "last_run": "2026-12-29T22:15:27",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M731-live-screenshot-impress-suite",
-  "what": "M731 fourth-app live screenshot-only closed-loop on LibreOffice Impress (0 training, 1 live desktop session, 3 targets x3 trials, frozen M687 197k full-screen sliding raw_max stride 128x96 + generic new-window/float32 pixel feedback + Esc/WM_CLOSE; prereg): launch soffice --impress temp profile, wait SALFRAME, sleep 4.0, capture main-window UIA cands; if template modal buttons present (关闭(C)/关闭/Close/Cancel button embedded in main UIA tree per M704 diagnosis) click the button rect via pyautogui to close template dialog, record template_closed, sleep 1.5; ensure_fg, sleep 2.0, mouse neutral, real screenshot -> frozen M687 sliding prediction -> click -> sleep 1.2 -> generic feedback new soffice window != main or float32 pd_after>0.01 -> Esc -> sleep 0.5 -> WM_CLOSE any remaining own new soffice window -> wait 0.8 -> mouse neutral -> verify no new window + float32 pd_restore<0.05; targets 直接导出为 PDF [144,48,33,35], 打印 [177,48,33,35], 拼写 [506,48,33,35] (M696 Impress main old-vocab Buttons); GT roles {Button,MenuItem} offline; own soffice process/temp profile cleanup; save screenshots; unified JSON/MD, docs/state, check_status_numbers, commit/push.",
-  "moves": "General GUI screenshot-only capability: extend cross-app live screenshot-only closed loop to fourth real app LibreOffice Impress after fixing template modal close via main-window UIA",
-  "expected_delta": "m731 JSON/MD: Impress 3 targets (直接导出为 PDF/打印/拼写) x3 strict success (731-ok if 3/3 targets >=2/3 strict; partial with diagnosis otherwise); 0 train; 1 live eval session",
-  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; own soffice process/temp profile only; only close own new soffice windows via WM_CLOSE; no explorer kill; GIMP/QGIS untouched; if template close/eval fails record diagnosis; no 10^10 claim",
-  "why": "M730 consolidated 3 apps/14 targets 42/42 strict; M704 diagnosed Impress template modal buttons embedded in main-window UIA tree (关闭(C) [1452,969,113,29]); closing it via main UIA enables testing 4th app Impress screenshot-only loop",
-  "cost": "~2-3min live desktop eval (9 trials incl LO launches), 0 train; today 2026-12-29 train 7/600min 45.83min, collect 1",
+  "id": "M732-impress-spelling-restore-fix",
+  "what": "M732 LibreOffice Impress live screenshot-only 拼写 restore fix (0 training, 1 live desktop session, 3 trials, frozen M687 197k full-screen sliding raw_max stride 128x96 + generic window/float32 pixel feedback; prereg): same M731 process target 拼写 [506,48,33,35]: launch --impress temp profile, wait SALFRAME, close template modal via main-window UIA 关闭, focus/maximize, sleep2, screenshot, sliding predict, click, sleep1.2, detect new windows (确认 then 拼写检查), Esc, close remaining own new soffice windows via WM_CLOSE, then send 2 extra Esc (0.5s apart) + mouse neutral (1280,720), wait 1.0, restore screenshot, pd_restore; record UIA diff sample between restored and base (texts added/removed) for diagnosis; strict success = pred_in_gt AND opened AND restored (no new windows + pd_restore<0.05); if still fails record Impress spellcheck pane boundary; cleanup own soffice process/temp profile; JSON/MD, docs/state, check_status_numbers, commit/push.",
+  "moves": "General GUI screenshot-only capability: fix Impress 拼写 restore (extra Esc / UIA diagnosis) to complete 3rd target on 4th app Impress",
+  "expected_delta": "m732 JSON/MD: Impress 拼写 strict success >=2/3 OR documented spellcheck-pane boundary with UIA diff; 0 train; 1 live eval session",
+  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; own soffice process/temp profile only; only close own new soffice windows via WM_CLOSE; no explorer kill; GIMP/QGIS untouched; if <2/3 record boundary; no 10^10 claim",
+  "why": "M731 Impress PDF/打印 3/3 strict, 拼写 pred_in_gt 3/3 but pd_restore ~0.55 after dialogs closed (likely spellcheck side pane); extra Esc may close pane; otherwise document UIA diff boundary",
+  "cost": "~1.5min live desktop eval (3 trials incl LO launch), 0 train; today 2026-12-29 train 7/600min 45.83min, collect 1",
   "needs_desktop": true
  },
  "attempts": [
@@ -4876,6 +4876,11 @@
    "date": "2026-12-29",
    "action": "M731 prep (anti-jitter 16m31s<20min): wrote prereg + Impress live screenshot-only suite script (template modal main-UIA close fix)",
    "result": "prep only (no live eval/training/collection this run); M731 queued next run"
+  },
+  {
+   "date": "2026-12-29",
+   "action": "M731 fourth-app LibreOffice Impress live screenshot-only suite (3 targets x3 trials, template modal close via main UIA; frozen M687 + generic feedback; 0 train)",
+   "result": "partial 2/3 targets (PDF 3/3 strict, 打印 3/3 strict, 拼写 pred_in_gt 3/3 but pd_r 0.55 restore fail after dialogs closed); template fix 9/9; 290.8s 0 train 0 collect"
   }
  ],
  "blockers": [
@@ -5897,7 +5902,8 @@
   "m728_calc_suite_v1_728_ok_9of9_third_app": "M728 CALC LIVE SCREENSHOT-ONLY SUITE V1 728-OK (3/3 targets, 9/9 strict/operational/restored, 0 train/0 collect, 209.5s): frozen M687 197k full-screen sliding. 查找与替换 3/3 (pred [558,70] GT [539,48,33,35], pd_restore 0.00099/0.00185/0.00182); 打印 3/3 (pred [198,66] GT [177,48,33,35], pd_after 1.177/2.382/2.383, pd_restore 0.00165/0.00112/0.00126); 拼写 3/3 (pred [586,66] GT [572,48,33,35], wins_esc 1 -> WM_CLOSE closed 1, pd_restore 0.00041/0.00122/0.00162). infer 0.38-0.57s. Three apps cumulative VLC 6/7 18/21 + Writer 3/3 8/9 + Calc 3/3 9/9 = 12/13 app-targets, 35/39 strict, 38/39 operational/restored. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.145 report v3.172 state v975 check_status_numbers OK push OK unpushed 0. Next M729 Calc round2: 直接导出为 PDF [144,48,33,35] + 打印预览 [210,48,33,35] x3 trials, 0 train live.",
   "m729_calc_round2_729_ok_6of6_pdf_target_works": "M729 CALC ROUND2 729-OK (2/2 targets, 6/6 strict/operational/restored, 0 train/0 collect, 143.1s): 直接导出为 PDF 3/3 strict (pred [162,66] GT [144,48,33,35], pd_after 4.385, new window 1 closed by Esc, pd_restore 0.00103/0.00049/0.00122); 打印预览 3/3 strict (pred [226,70] GT [210,48,33,35], pd_after 14.829 main-window mode change, new_windows 0, Esc restore pd_restore 0.00141/0.00162/0.00138); infer 0.38-0.58s. Writer PDF export 0/3 was Writer-specific model miss, not LO systemic. Calc 5/5 targets 15/15 strict; three-app best evidence 14/16 app-targets. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.146 report v3.173 state v976 check_status_numbers OK push OK unpushed 0. Next M730 cross-app unified live screenshot-only suite v2 (VLC6+Writer3+Calc5 = 14 targets x3 trials single-session scorecard), target >=12/14 targets >=2/3 strict, 0 train.",
   "m730_crossapp_suite_v2_730_ok_14of14_42of42": "M730 CROSS-APP LIVE SCREENSHOT-ONLY SUITE V2 730-OK (14/14 targets, 42/42 strict, operational/restored 42/42, 0 train/0 collect, 690.9s): frozen M687 197k full-screen sliding, no UIA decision. VLC 6 targets all 3/3 (媒体 [38,38] pd_restore 0.0402-0.0415; 视图 [366,34] 0.0394-0.0426; 工具 [310,38] 0.0401-0.0412; 播放 [90,34] 0.0395-0.0410; 播放列表 [30,62] 0.0325-0.0341; 字幕 [258,38] 0.0396-0.0407). Writer 3 all 3/3 (查找与替换 [526,66] 0.0003-0.0021; 打印 [198,66] 0.0015-0.0042; 拼写 [554,70] 0.0020-0.0027). Calc 5 all 3/3 (查找与替换 [558,70] 0.0014-0.0018; 打印 [198,66] 0.0010-0.0024; 拼写 [586,66] 0.0005-0.0017; 直接导出为 PDF [162,66] 0.0006-0.0017; 打印预览 [226,70] 0.0015-0.0031). infer 0.37-0.60s; trial 7.12-27.34s. Known boundaries VLC help 0/3, Writer PDF 0/3 (Calc PDF 3/3). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.147 report v3.174 state v977 check_status_numbers OK push OK unpushed 0. Next M731 4th app LibreOffice Impress: close template modal via main-window UIA 关闭(C), test 直接导出为 PDF + 打印 + 拼写 x3 trials, 0 train live.",
-  "m731_prep_prereg_script_anti_jitter": "M731 PREP ONLY (anti-jitter: run start 2026-12-29 21:38:55 vs last_run 21:22:24 = 16m31s <20min -> no live eval/training/collection this run). Wrote results/paper/M731_PREREG.md + experiments/computer_use/m731_live_screenshot_impress_suite.py (transformed from M728 Calc suite: --impress, targets 直接导出为 PDF/打印/拼写, template modal detection+close via main-window UIA 关闭(C) button, Esc+WM_CLOSE restore, float32 pixdiff, m731 prefix/output). M731 queued to launch next run (or after >=20min from this last_run). Budget today unchanged train 7/600min 45.83min, collect 1."
+  "m731_prep_prereg_script_anti_jitter": "M731 PREP ONLY (anti-jitter: run start 2026-12-29 21:38:55 vs last_run 21:22:24 = 16m31s <20min -> no live eval/training/collection this run). Wrote results/paper/M731_PREREG.md + experiments/computer_use/m731_live_screenshot_impress_suite.py (transformed from M728 Calc suite: --impress, targets 直接导出为 PDF/打印/拼写, template modal detection+close via main-window UIA 关闭(C) button, Esc+WM_CLOSE restore, float32 pixdiff, m731 prefix/output). M731 queued to launch next run (or after >=20min from this last_run). Budget today unchanged train 7/600min 45.83min, collect 1.",
+  "m731_impress_4th_app_partial_2of3_template_fix": "M731 LIBREOFFICE IMPRESS LIVE SCREENSHOT-ONLY PARTIAL (2/3 targets, 6/9 strict, 0 train/0 collect, 290.8s): template modal main-window UIA fix 9/9 (detected 模板 marker, clicked 关闭 [1664,373,34,30], still_markers False, fg True). 直接导出为 PDF 3/3 strict (pred [162,66] GT [144,48,33,35], #32770 导出, Esc closed, pd_restore 0.00168/0.00019/0.00132); 打印 3/3 strict (pred [198,66] GT [177,48,33,35], SALSUBFRAME 打印, pd_restore 0.00066/0.00256/0.00137); 拼写 pred_in_gt 3/3 (pred [522,66] GT [506,48,33,35]) opened 确认 then 拼写检查: [无], WM_CLOSE closed 1 window -> wins_close 0 but main pd_restore 0.55223/0.55113/0.55092 (bbox x1139-2540 y186-1434, likely spellcheck side pane remains) -> 0/3. infer 0.41-0.84s. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.148 report v3.175 state v979 check_status_numbers OK push OK unpushed 0. Next M732 Impress 拼写 restore fix: extra 2 Esc after WM_CLOSE; if still >0.05 record UIA diff/boundary; 3 trials 0 train live."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -15722,6 +15728,119 @@
     },
     "conclusion": "M730 730-ok cross-app unified live screenshot-only suite v2: single session 42 trials across VLC 6 targets + Writer 3 targets + Calc 5 targets; all 3/3 strict (42/42 strict, operational/restored 42/42), pd_restore all <0.05, infer 0.37-0.60s, trial 7.1-27.3s; 0 train/0 collect. Strongest live screenshot-only evidence: frozen 197k full-screen model + generic feedback works across 3 real apps/14 targets. Known boundaries VLC 帮助 0/3, Writer PDF 0/3 (Calc PDF 3/3). Next M731 4th app LibreOffice Impress: close template modal via main-window UIA 关闭(C) button (diagnosed embedded 134 cands), then test 直接导出为 PDF [144,48,33,35], 打印 [177,48,33,35], 拼写 [506,48,33,35] x3 trials same process; target 3/3 targets >=2/3 strict.",
     "evidence": "m730_crossapp_live_screenshot_suite_v2.json, M730_RESULTS.md"
+   },
+   "m731_impress_live_screenshot_suite": {
+    "date": "2026-12-29",
+    "status": "partial_2of3_targets_template_fixed_spelling_restore_fail",
+    "seconds": 290.8,
+    "train": 0,
+    "collect": 0,
+    "template_fix": "main-window UIA detected 模板 marker, clicked 关闭 button [1664,373,34,30], still_markers False 9/9, fg True 9/9",
+    "targets": {
+     "直接导出为 PDF": {
+      "gt": [
+       144,
+       48,
+       33,
+       35
+      ],
+      "pred_xy": [
+       162,
+       66
+      ],
+      "pred_in_gt": "3/3",
+      "pd_after": [
+       4.29415,
+       4.29357,
+       4.2941
+      ],
+      "new_window": "#32770 导出",
+      "pd_restore": [
+       0.00168,
+       0.00019,
+       0.00132
+      ],
+      "strict": "3/3",
+      "infer": [
+       0.84,
+       0.53,
+       0.64
+      ]
+     },
+     "打印": {
+      "gt": [
+       177,
+       48,
+       33,
+       35
+      ],
+      "pred_xy": [
+       198,
+       66
+      ],
+      "pred_in_gt": "3/3",
+      "pd_after": [
+       2.86654,
+       2.86725,
+       1.49449
+      ],
+      "new_window": "SALSUBFRAME 打印",
+      "pd_restore": [
+       0.00066,
+       0.00256,
+       0.00137
+      ],
+      "strict": "3/3",
+      "infer": [
+       0.41,
+       0.46,
+       0.47
+      ]
+     },
+     "拼写": {
+      "gt": [
+       506,
+       48,
+       33,
+       35
+      ],
+      "pred_xy": [
+       522,
+       66
+      ],
+      "pred_in_gt": "3/3",
+      "pd_after": [
+       1.63535,
+       1.6344,
+       1.63418
+      ],
+      "windows": "先 确认 SALSUBFRAME，Esc 后 拼写检查: [无] SALSUBFRAME，WM_CLOSE closed 1 -> wins_close 0",
+      "pd_restore": [
+       0.55223,
+       0.55113,
+       0.55092
+      ],
+      "strict": "0/3",
+      "infer": [
+       0.48,
+       0.42,
+       0.44
+      ],
+      "diagnosis": "bbox x1139-2540 y186-1434 persistent diff likely Impress spellcheck side pane/sidebar stays open after dialog closed"
+     }
+    },
+    "summary": {
+     "strict": "6/9",
+     "targets_met": "2/3",
+     "operational": "6/9",
+     "restored": "6/9",
+     "infer_range": [
+      0.41,
+      0.84
+     ]
+    },
+    "conclusion": "M731 partial 2/3 on 4th app Impress: template modal fix via main-window UIA 关闭 button worked 9/9; 直接导出为 PDF 3/3 strict (pred [162,66], pd_restore 0.0002-0.0017) and 打印 3/3 strict (pred [198,66], pd_restore 0.0007-0.0026); 拼写 pred_in_gt 3/3 but restore pd_restore ~0.55 after 确认/拼写检查 dialogs closed (likely spellcheck side pane remains). Next M732 Impress spelling restore fix: after closing dialogs send 2 extra Esc + mouse neutral; if still >0.05 record UIA diff and boundary; 3 trials, 0 train live, target >=2/3 strict.",
+    "evidence": "m731_impress_live_screenshot_suite.json, M731_RESULTS.md"
    }
   }
  },
