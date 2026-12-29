@@ -1352,3 +1352,4 @@ M623 采集摘要（`m623_gimp_seed61_eval_collection.json`）：20/20 任务 va
 | 2026-12-29 | v3.160 | M716 M696 全屏消融 **716-ok**（0 训练/0 采集 50.6s；M687/M698/M702 全屏均 ~53% unique ~0.59–0.61；stride 64×48 无改善；prob_max 31.43%/margin_max 26.43% 更差；跨风格 0–1/12；下一步 M717 live screenshot-only VLC 帮助菜单闭环） |
 | 2026-12-29 | v3.161 | M717 live screenshot-only VLC 帮助菜单试点 **partial 0/3**（预测 0/3 在 GT 内；pixdiff 入参 PIL Image bug 中断闭环；17.3s 0 训练/0 采集；下一步 M718 修复+3 目标×3 trials） |
 | 2026-12-29 | v3.162 | M718 修复后多目标 screenshot-only live **partial 0/3 严格**（pred_in_gt 6/9：媒体 3/3、视图 3/3、帮助 0/3；popup 反馈 9/9；Esc 后 pd_restore 0.186–0.274 疑 hover 残差→restored 0/9；61.8s 0 训练/0 采集；下一步 M719 移鼠标中性位置+收紧判据） |
+| 2026-12-29 | v3.163 | M719 live screenshot-only 第 3 次 **partial 0/3 严格（uint8 pixdiff 回绕 bug）**（pred_in_gt 6/9 媒体/视图 3/3 帮助 0/3；popup 9/9 popup_after_esc 0/9；后验 float mean|Δ| 0.040 <0.05 恢复实际成功；68.9s 0 训练/0 采集；下一步 M720 float32 重跑确认） |
