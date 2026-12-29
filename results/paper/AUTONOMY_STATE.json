@@ -1,7 +1,7 @@
 {
- "version": 982,
- "updated": "2026-12-29T23:59:04",
- "last_run": "2026-12-29T23:59:04",
+ "version": 983,
+ "updated": "2026-12-30T00:10:09",
+ "last_run": "2026-12-30T00:10:09",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
@@ -12,8 +12,8 @@
   "moves": "General GUI screenshot-only capability: extend live screenshot-only closed loop to sixth app SumatraPDF, a genuine M687 holdout app and non-LO-family C++ reader with different toolbar offsets [2]/[30]",
   "expected_delta": "m735 JSON/MD: SumatraPDF 打开 + 打印 x3 strict success (735-ok if 2/2 targets >=2/3 strict; partial with per-target diagnosis otherwise); 0 train; 1 live eval session",
   "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; own SumatraPDF process/temp PDF only; only close own new windows via WM_CLOSE; no explorer kill; GIMP/QGIS untouched; if dialog restore fails record boundary; no 10^10 claim",
-  "why": "M734 5-app suite 54/54 strict but includes only LO/VLC (Impress/Draw unseen yet LO family); SumatraPDF is explicit M687 HOLDOUT_APPS, non-LO C++ app with toolbar buttons 打开/打印 normalized vocab80 labels at x2/x30, testing true leave-one-app-out + different layout",
-  "cost": "~2-3min live desktop eval (6 trials incl SumatraPDF launch), 0 train; today 2026-12-29 train 7/600min 45.83min, collect 1",
+  "why": "M734 5-app suite 54/54 strict but includes only LO/VLC (Impress/Draw unseen yet LO family); SumatraPDF is explicit M687 HOLDOUT_APPS, non-LO C++ app with toolbar buttons 打开/打印 normalized vocab80 labels at x2/x30, testing true leave-one-app-out + different layout Prep completed 2026-12-30 00:xx anti-jitter window; execute next run >=20min after prep last_run.",
+  "cost": "~2-3min live desktop eval (6 trials incl SumatraPDF launch), 0 train; today 2026-12-30 train 0/600min, collect 0",
   "needs_desktop": true
  },
  "attempts": [
@@ -4896,6 +4896,11 @@
    "date": "2026-12-29",
    "action": "M734 cross-app unified live screenshot-only suite v3 (5 apps 18 targets x3=54 trials single session; frozen M687 + generic feedback; 0 train)",
    "result": "734-ok 18/18 targets 54/54 strict/operational/restored: VLC6+Writer3+Calc5+Impress2+Draw2 each 3/3; Impress template close 6/6; Draw unseen app 6/6; pd_restore <0.05; infer 0.38-0.59s; 1048.3s 0 train 0 collect"
+  },
+  {
+   "date": "2026-12-30",
+   "action": "M735 prep (anti-jitter 9m49s<20min): wrote prereg + SumatraPDF holdout live screenshot-only script; rolled budget to 2026-12-30 (0/600min, collect 0)",
+   "result": "prep only (no live eval/training/collection this run); M735 queued next run"
   }
  ],
  "blockers": [
@@ -4932,13 +4937,13 @@
   }
  ],
  "budget": {
-  "date": "2026-12-29",
-  "train_runs_today": 7,
-  "train_minutes_today": 45.83,
+  "date": "2026-12-30",
+  "train_runs_today": 0,
+  "train_minutes_today": 0.0,
   "train_minutes_cap": 600,
   "nonworkday_train_runs_cap": 3,
-  "cap_basis": "2026-12-29 is weekday: <=600 training minutes/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
-  "collect_sessions_today": 1,
+  "cap_basis": "2026-12-30 is weekday: <=600 training minutes/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
+  "collect_sessions_today": 0,
   "collect_cap": null,
   "collect_cap_note": "unlimited per user approval 2026-12-20 (docs/AUTONOMY.md v1.8)"
  },
@@ -5921,7 +5926,8 @@
   "m731_impress_4th_app_partial_2of3_template_fix": "M731 LIBREOFFICE IMPRESS LIVE SCREENSHOT-ONLY PARTIAL (2/3 targets, 6/9 strict, 0 train/0 collect, 290.8s): template modal main-window UIA fix 9/9 (detected 模板 marker, clicked 关闭 [1664,373,34,30], still_markers False, fg True). 直接导出为 PDF 3/3 strict (pred [162,66] GT [144,48,33,35], #32770 导出, Esc closed, pd_restore 0.00168/0.00019/0.00132); 打印 3/3 strict (pred [198,66] GT [177,48,33,35], SALSUBFRAME 打印, pd_restore 0.00066/0.00256/0.00137); 拼写 pred_in_gt 3/3 (pred [522,66] GT [506,48,33,35]) opened 确认 then 拼写检查: [无], WM_CLOSE closed 1 window -> wins_close 0 but main pd_restore 0.55223/0.55113/0.55092 (bbox x1139-2540 y186-1434, likely spellcheck side pane remains) -> 0/3. infer 0.41-0.84s. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.148 report v3.175 state v979 check_status_numbers OK push OK unpushed 0. Next M732 Impress 拼写 restore fix: extra 2 Esc after WM_CLOSE; if still >0.05 record UIA diff/boundary; 3 trials 0 train live.",
   "m732_impress_spelling_restore_partial_boundary": "M732 IMPRESS 拼写 RESTORE FIX PARTIAL 0/3 (0 train/0 collect, 95.9s): pred [522,66] in GT [506,48,33,35] 3/3, pd_after 1.634, dialogs 确认->拼写检查: [无] closed 3/3 (WM_CLOSE closed 1 each, wins_close 0), but 2 extra Esc + mouse neutral still pd_restore 0.55058/0.55134/0.55054. Screenshot diagnosis: right sidebar format 16:9 屏幕 -> 用户, layout list 16 -> 17 thumbs, bbox x1139-2507 y186-1434 (13,190 px >8); base/restore UIA 111 cands, diff sample layout names due rect reorder -> persistent spellcheck side-effect, not unclosed dialog. M731+M732 0/6 -> per §5 drop Impress 拼写 boundary; retain PDF 3/3 + 打印 3/3. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.149 report v3.176 state v980 check_status_numbers OK push OK unpushed 0. Next M733 5th app LibreOffice Draw (unseen in M687 training sets): 直接导出为 PDF [177,48,33,35] + 打印 [210,48,33,35] + 图像 [646,48,33,35] x3 trials, 0 train live.",
   "m733_draw_unseen_app_partial_2of3_image_print_confusion": "M733 5TH APP LIBREOFFICE DRAW (unseen in M687 training) LIVE SCREENSHOT-ONLY PARTIAL (2/3 targets, 6/9 strict, operational/restored 9/9, 0 train/0 collect, 240.7s): no template modal 9/9. 直接导出为 PDF 3/3 strict (pred [198,66] GT [177,48,33,35], #32770 导出, Esc closed, pd_restore 0.00055/0.00189/0.00096); 打印 3/3 strict (pred [230,66] GT [210,48,33,35], SALSUBFRAME 打印, pd_restore 0.00141/0.00172/0.00062); 图像 0/3 strict (pred [230,66] vs GT [646,48,33,35], actual opened Print SALSUBFRAME, pd_after 2.190, pd_restore 0.00121/0.00135/0.00160) -> icon-only toolbar label confusion; operational 9/9 hides semantic wrong action, strict pred_in_gt catches 0/3. infer 0.38-0.58s. Five-app best evidence 18/22 app-targets (VLC 6/7, Writer 3/4, Calc 5/5, Impress 2/3, Draw 2/3). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.150 report v3.177 state v981 check_status_numbers OK push OK unpushed 0. Next M734 cross-app unified live screenshot-only suite v3: 5 apps 18 targets x3=54 trials single session (VLC6+Writer3+Calc5+Impress2+Draw2, drop boundary Impress 拼写/Draw 图像), target >=16/18 targets >=2/3 strict, 0 train live.",
-  "m734_crossapp_suite_v3_734_ok_18of18_54of54": "M734 CROSS-APP LIVE SCREENSHOT-ONLY SUITE V3 734-OK (18/18 targets, 54/54 strict, operational/restored 54/54, 0 train/0 collect, 1048.3s ~17.5min): frozen M687 197k full-screen sliding, no UIA decision. 5 apps: VLC 6 targets all 3/3 (媒体/视图/工具/播放/播放列表/字幕, pd_restore 0.033-0.041), Writer 3 all 3/3 (查找与替换/打印/拼写, <=0.0033), Calc 5 all 3/3 (查找与替换/打印/拼写/直接导出为 PDF/打印预览, <=0.0033), Impress 2 all 3/3 (PDF/打印; template modal main-UIA close 6/6 still_markers False), Draw 2 all 3/3 (PDF/打印; unseen app, no template modal 6/6; pred [198,66]/[230,66] GT [177,48,33,35]/[210,48,33,35]). infer 0.38-0.59s; trial 7.15-39.97s. Known boundaries excluded: VLC 帮助 0/3, Writer PDF 0/3, Impress 拼写 side-effect 0/6, Draw 图像 print-confusion 0/3 (operational 3/3 hides wrong action). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.151 report v3.178 state v982 check_status_numbers OK push OK unpushed 0. Next M735 6th app SumatraPDF (M687 explicit HOLDOUT_APPS, non-LO C++ PDF reader, toolbar offsets [2]/[30]): 打开 [2,26,28,26] + 打印 [30,26,28,26] x3 trials, M672-style launch temp PDF, own-process cleanup, target 2/2 targets >=2/3 strict, 0 train live."
+  "m734_crossapp_suite_v3_734_ok_18of18_54of54": "M734 CROSS-APP LIVE SCREENSHOT-ONLY SUITE V3 734-OK (18/18 targets, 54/54 strict, operational/restored 54/54, 0 train/0 collect, 1048.3s ~17.5min): frozen M687 197k full-screen sliding, no UIA decision. 5 apps: VLC 6 targets all 3/3 (媒体/视图/工具/播放/播放列表/字幕, pd_restore 0.033-0.041), Writer 3 all 3/3 (查找与替换/打印/拼写, <=0.0033), Calc 5 all 3/3 (查找与替换/打印/拼写/直接导出为 PDF/打印预览, <=0.0033), Impress 2 all 3/3 (PDF/打印; template modal main-UIA close 6/6 still_markers False), Draw 2 all 3/3 (PDF/打印; unseen app, no template modal 6/6; pred [198,66]/[230,66] GT [177,48,33,35]/[210,48,33,35]). infer 0.38-0.59s; trial 7.15-39.97s. Known boundaries excluded: VLC 帮助 0/3, Writer PDF 0/3, Impress 拼写 side-effect 0/6, Draw 图像 print-confusion 0/3 (operational 3/3 hides wrong action). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.151 report v3.178 state v982 check_status_numbers OK push OK unpushed 0. Next M735 6th app SumatraPDF (M687 explicit HOLDOUT_APPS, non-LO C++ PDF reader, toolbar offsets [2]/[30]): 打开 [2,26,28,26] + 打印 [30,26,28,26] x3 trials, M672-style launch temp PDF, own-process cleanup, target 2/2 targets >=2/3 strict, 0 train live.",
+  "m735_prep_prereg_script_anti_jitter_budget_rollover": "M735 PREP ONLY (anti-jitter: run start 2026-12-30 00:08:53 vs last_run 2026-12-29T23:59:04 = 9m49s <20min -> no live eval/training/collection this run). Wrote results/paper/M735_PREREG.md + experiments/computer_use/m735_live_screenshot_sumatrapdf_holdout.py (SumatraPDF M687 explicit holdout app, non-LO C++ reader; targets 打开 [2,26,28,26] / 打印 [30,26,28,26] x3 trials; temp minimal PDF launch via M672 pattern, MAXIMIZE+ensure_fg, frozen M687 full-screen sliding raw_max 128x96, generic new-window/float32 pixel feedback, Esc + WM_CLOSE own SumatraPDF windows, own kill_tree and temp PDF removal). Budget rolled over to 2026-12-30: train 0/600min, collect 0 (collect_cap null). M735 queued to launch next run (>=20min after this last_run)."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
