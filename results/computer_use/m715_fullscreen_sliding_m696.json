@@ -1,0 +1,1843 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M715 blocking-instrument full-screen sliding-window localization eval (0 train/0 collect): frozen M687 GuiGroundV5 197,360 params vocab80 on M696 20 new screens (2560x1440) old-vocab matched 140 annotations; 512x288 windows stride 128x96 (221 windows/screen), target-word logits mapped to 640x360 (4px cell) full-screen max heatmap, global argmax click, hit if inside GT rect; compare M691 legacy holdout 2/111=1.80% and M714 crop-oracle on same M696 screens 315/420=75.00%",
+  "seconds": 7.7,
+  "state_version_before": 961,
+  "n_screens": 12,
+  "n_anns": 140
+ },
+ "results": {
+  "overall": {
+   "n": 140,
+   "hit_n": 75,
+   "hit_rate": 0.5357,
+   "chance_area_mean": 0.0003852,
+   "hit_labels": {
+    "帮助": 5,
+    "样式": 4,
+    "文件": 4,
+    "编辑": 4,
+    "插入": 4,
+    "格式": 4,
+    "工具": 4,
+    "窗口": 4,
+    "打开": 4,
+    "线条": 3,
+    "图表": 3,
+    "超链接": 3,
+    "粘贴": 3,
+    "图库": 3,
+    "视图": 3,
+    "属性": 2,
+    "打印": 2,
+    "查找与替换": 2,
+    "拼写": 2,
+    "图像": 2
+   }
+  },
+  "by_app": {
+   "libreoffice_draw": {
+    "n": 57,
+    "hit_n": 33,
+    "hit_rate": 0.5789,
+    "chance_area_mean": 0.0004153,
+    "hit_labels": {
+     "帮助": 3,
+     "样式": 2,
+     "图库": 2,
+     "线条": 2,
+     "文件": 2,
+     "编辑": 2,
+     "视图": 2,
+     "插入": 2,
+     "格式": 2,
+     "工具": 2,
+     "窗口": 2,
+     "打开": 2,
+     "粘贴": 2,
+     "直接导出为 PDF": 1,
+     "打印": 1,
+     "图像": 1,
+     "图表": 1,
+     "表格": 1,
+     "超链接": 1
+    }
+   },
+   "libreoffice_impress": {
+    "n": 62,
+    "hit_n": 34,
+    "hit_rate": 0.5484,
+    "chance_area_mean": 0.0004,
+    "hit_labels": {
+     "帮助": 2,
+     "属性": 2,
+     "样式": 2,
+     "查找与替换": 2,
+     "拼写": 2,
+     "图表": 2,
+     "超链接": 2,
+     "文件": 2,
+     "编辑": 2,
+     "插入": 2,
+     "格式": 2,
+     "工具": 2,
+     "窗口": 2,
+     "打开": 2,
+     "线条": 1,
+     "打印": 1,
+     "粘贴": 1,
+     "图库": 1,
+     "图像": 1,
+     "视图": 1
+    }
+   },
+   "notepadpp": {
+    "n": 5,
+    "hit_n": 0,
+    "hit_rate": 0.0,
+    "chance_area_mean": 7.73e-05,
+    "hit_labels": {}
+   },
+   "obsidian": {
+    "n": 1,
+    "hit_n": 0,
+    "hit_rate": 0.0,
+    "chance_area_mean": 0.0008493,
+    "hit_labels": {}
+   },
+   "sumatrapdf": {
+    "n": 6,
+    "hit_n": 0,
+    "hit_rate": 0.0,
+    "chance_area_mean": 0.0001975,
+    "hit_labels": {}
+   },
+   "vlc": {
+    "n": 9,
+    "hit_n": 8,
+    "hit_rate": 0.8889,
+    "chance_area_mean": 0.0003362,
+    "hit_labels": {
+     "播放列表": 1,
+     "媒体(M) Alt+M": 1,
+     "播放(L) Alt+L": 1,
+     "音频(A) Alt+A": 1,
+     "视频(V) Alt+V": 1,
+     "字幕(T) Alt+T": 1,
+     "工具(S) Alt+S": 1,
+     "视图(I) Alt+I": 1
+    }
+   }
+  },
+  "unique_label_anns": {
+   "n": 115,
+   "hit_n": 70,
+   "hit_rate": 0.6087,
+   "chance_area_mean": 0.0003696,
+   "hit_labels": {
+    "样式": 4,
+    "文件": 4,
+    "编辑": 4,
+    "插入": 4,
+    "格式": 4,
+    "工具": 4,
+    "窗口": 4,
+    "打开": 4,
+    "帮助": 4,
+    "线条": 3,
+    "粘贴": 3,
+    "图库": 3,
+    "视图": 3,
+    "属性": 2,
+    "打印": 2,
+    "查找与替换": 2,
+    "拼写": 2,
+    "图表": 2,
+    "超链接": 2,
+    "直接导出为 PDF": 1
+   }
+  },
+  "duplicate_label_anns": {
+   "n": 25,
+   "hit_n": 5,
+   "hit_rate": 0.2,
+   "chance_area_mean": 0.0004566,
+   "hit_labels": {
+    "图像": 2,
+    "帮助": 1,
+    "图表": 1,
+    "超链接": 1
+   }
+  },
+  "screens": [
+   {
+    "screen": 5,
+    "app": "obsidian",
+    "state": "main",
+    "n_anns": 1,
+    "n_windows": 221,
+    "stride": [
+     128,
+     96
+    ],
+    "seconds": 0.8
+   },
+   {
+    "screen": 6,
+    "app": "libreoffice_impress",
+    "state": "main",
+    "n_anns": 28,
+    "n_windows": 221,
+    "stride": [
+     128,
+     96
+    ],
+    "seconds": 0.61
+   },
+   {
+    "screen": 7,
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "n_anns": 34,
+    "n_windows": 221,
+    "stride": [
+     128,
+     96
+    ],
+    "seconds": 0.6
+   },
+   {
+    "screen": 8,
+    "app": "libreoffice_draw",
+    "state": "main",
+    "n_anns": 24,
+    "n_windows": 221,
+    "stride": [
+     128,
+     96
+    ],
+    "seconds": 0.59
+   },
+   {
+    "screen": 9,
+    "app": "libreoffice_draw",
+    "state": "properties_dialog",
+    "n_anns": 2,
+    "n_windows": 221,
+    "stride": [
+     128,
+     96
+    ],
+    "seconds": 0.56
+   },
+   {
+    "screen": 10,
+    "app": "libreoffice_draw",
+    "state": "menu_insert",
+    "n_anns": 31,
+    "n_windows": 221,
+    "stride": [
+     128,
+     96
+    ],
+    "seconds": 0.61
+   },
+   {
+    "screen": 12,
+    "app": "notepadpp",
+    "state": "replace_dialog",
+    "n_anns": 2,
+    "n_windows": 221,
+    "stride": [
+     128,
+     96
+    ],
+    "seconds": 0.55
+   },
+   {
+    "screen": 14,
+    "app": "notepadpp",
+    "state": "preferences_dialog",
+    "n_anns": 3,
+    "n_windows": 221,
+    "stride": [
+     128,
+     96
+    ],
+    "seconds": 0.58
+   },
+   {
+    "screen": 15,
+    "app": "vlc",
+    "state": "main",
+    "n_anns": 9,
+    "n_windows": 221,
+    "stride": [
+     128,
+     96
+    ],
+    "seconds": 0.57
+   },
+   {
+    "screen": 17,
+    "app": "sumatrapdf",
+    "state": "main",
+    "n_anns": 2,
+    "n_windows": 221,
+    "stride": [
+     128,
+     96
+    ],
+    "seconds": 0.55
+   },
+   {
+    "screen": 18,
+    "app": "sumatrapdf",
+    "state": "find_bar",
+    "n_anns": 2,
+    "n_windows": 221,
+    "stride": [
+     128,
+     96
+    ],
+    "seconds": 0.57
+   },
+   {
+    "screen": 19,
+    "app": "sumatrapdf",
+    "state": "goto_page_dialog",
+    "n_anns": 2,
+    "n_windows": 221,
+    "stride": [
+     128,
+     96
+    ],
+    "seconds": 0.56
+   }
+  ],
+  "rows_sample": [
+   {
+    "app": "obsidian",
+    "state": "main",
+    "label": "打开",
+    "rect": [
+     1394,
+     389,
+     101,
+     31
+    ],
+    "pred_xy": [
+     2254.0,
+     1278.0
+    ],
+    "hit": false,
+    "chance_area": 0.0008493,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "帮助",
+    "rect": [
+     875,
+     969,
+     113,
+     29
+    ],
+    "pred_xy": [
+     934.0,
+     986.0
+    ],
+    "hit": true,
+    "chance_area": 0.0008889,
+    "center_prior_hit": false,
+    "is_dup": true
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "属性",
+    "rect": [
+     2523,
+     152,
+     33,
+     35
+    ],
+    "pred_xy": [
+     2538.0,
+     174.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "样式",
+    "rect": [
+     2523,
+     187,
+     33,
+     35
+    ],
+    "pred_xy": [
+     2542.0,
+     206.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "图库",
+    "rect": [
+     2523,
+     222,
+     33,
+     35
+    ],
+    "pred_xy": [
+     1570.0,
+     526.0
+    ],
+    "hit": false,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "导航",
+    "rect": [
+     2523,
+     257,
+     33,
+     35
+    ],
+    "pred_xy": [
+     2378.0,
+     418.0
+    ],
+    "hit": false,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "线条",
+    "rect": [
+     269,
+     87,
+     33,
+     35
+    ],
+    "pred_xy": [
+     290.0,
+     106.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "直接导出为 PDF",
+    "rect": [
+     144,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     1086.0,
+     618.0
+    ],
+    "hit": false,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "打印",
+    "rect": [
+     177,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     198.0,
+     66.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "查找与替换",
+    "rect": [
+     473,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     494.0,
+     66.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "拼写",
+    "rect": [
+     506,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     522.0,
+     66.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "图像",
+    "rect": [
+     824,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     198.0,
+     66.0
+    ],
+    "hit": false,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "图表",
+    "rect": [
+     890,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     910.0,
+     66.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "文本框",
+    "rect": [
+     931,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     2378.0,
+     418.0
+    ],
+    "hit": false,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "超链接",
+    "rect": [
+     1041,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     1062.0,
+     66.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "绘图功能",
+    "rect": [
+     1074,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     2538.0,
+     310.0
+    ],
+    "hit": false,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "文件",
+    "rect": [
+     0,
+     23,
+     50,
+     19
+    ],
+    "pred_xy": [
+     26.0,
+     34.0
+    ],
+    "hit": true,
+    "chance_area": 0.0002577,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "编辑",
+    "rect": [
+     50,
+     23,
+     51,
+     19
+    ],
+    "pred_xy": [
+     74.0,
+     30.0
+    ],
+    "hit": true,
+    "chance_area": 0.0002629,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "视图",
+    "rect": [
+     101,
+     23,
+     52,
+     19
+    ],
+    "pred_xy": [
+     1354.0,
+     566.0
+    ],
+    "hit": false,
+    "chance_area": 0.000268,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "插入",
+    "rect": [
+     153,
+     23,
+     48,
+     19
+    ],
+    "pred_xy": [
+     182.0,
+     34.0
+    ],
+    "hit": true,
+    "chance_area": 0.0002474,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "格式",
+    "rect": [
+     201,
+     23,
+     54,
+     19
+    ],
+    "pred_xy": [
+     230.0,
+     34.0
+    ],
+    "hit": true,
+    "chance_area": 0.0002783,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "工具",
+    "rect": [
+     404,
+     23,
+     51,
+     19
+    ],
+    "pred_xy": [
+     434.0,
+     34.0
+    ],
+    "hit": true,
+    "chance_area": 0.0002629,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "窗口",
+    "rect": [
+     455,
+     23,
+     56,
+     19
+    ],
+    "pred_xy": [
+     486.0,
+     34.0
+    ],
+    "hit": true,
+    "chance_area": 0.0002886,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "帮助",
+    "rect": [
+     511,
+     23,
+     53,
+     19
+    ],
+    "pred_xy": [
+     934.0,
+     986.0
+    ],
+    "hit": false,
+    "chance_area": 0.0002732,
+    "center_prior_hit": false,
+    "is_dup": true
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "新建文档",
+    "rect": [
+     4,
+     48,
+     44,
+     35
+    ],
+    "pred_xy": [
+     34.0,
+     178.0
+    ],
+    "hit": false,
+    "chance_area": 0.0004178,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "打开",
+    "rect": [
+     48,
+     48,
+     44,
+     35
+    ],
+    "pred_xy": [
+     74.0,
+     66.0
+    ],
+    "hit": true,
+    "chance_area": 0.0004178,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "保存",
+    "rect": [
+     92,
+     48,
+     44,
+     35
+    ],
+    "pred_xy": [
+     2546.0,
+     174.0
+    ],
+    "hit": false,
+    "chance_area": 0.0004178,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "粘贴",
+    "rect": [
+     284,
+     48,
+     44,
+     35
+    ],
+    "pred_xy": [
+     306.0,
+     66.0
+    ],
+    "hit": true,
+    "chance_area": 0.0004178,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "main",
+    "label": "表格",
+    "rect": [
+     780,
+     48,
+     44,
+     35
+    ],
+    "pred_xy": [
+     2366.0,
+     478.0
+    ],
+    "hit": false,
+    "chance_area": 0.0004178,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "属性",
+    "rect": [
+     2523,
+     152,
+     33,
+     35
+    ],
+    "pred_xy": [
+     2538.0,
+     174.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "样式",
+    "rect": [
+     2523,
+     187,
+     33,
+     35
+    ],
+    "pred_xy": [
+     2542.0,
+     206.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "图库",
+    "rect": [
+     2523,
+     222,
+     33,
+     35
+    ],
+    "pred_xy": [
+     2542.0,
+     242.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "导航",
+    "rect": [
+     2523,
+     257,
+     33,
+     35
+    ],
+    "pred_xy": [
+     2378.0,
+     418.0
+    ],
+    "hit": false,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "线条",
+    "rect": [
+     269,
+     87,
+     33,
+     35
+    ],
+    "pred_xy": [
+     154.0,
+     242.0
+    ],
+    "hit": false,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "直接导出为 PDF",
+    "rect": [
+     144,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     2294.0,
+     494.0
+    ],
+    "hit": false,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "打印",
+    "rect": [
+     177,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     682.0,
+     74.0
+    ],
+    "hit": false,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "查找与替换",
+    "rect": [
+     473,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     494.0,
+     66.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "拼写",
+    "rect": [
+     506,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     522.0,
+     66.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "图像",
+    "rect": [
+     824,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     842.0,
+     66.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": true
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "图表",
+    "rect": [
+     890,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     910.0,
+     66.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": true
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "文本框",
+    "rect": [
+     931,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     2378.0,
+     418.0
+    ],
+    "hit": false,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": true
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "超链接",
+    "rect": [
+     1041,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     1062.0,
+     66.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": true
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "绘图功能",
+    "rect": [
+     1074,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     2538.0,
+     310.0
+    ],
+    "hit": false,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "文件",
+    "rect": [
+     0,
+     23,
+     50,
+     19
+    ],
+    "pred_xy": [
+     26.0,
+     34.0
+    ],
+    "hit": true,
+    "chance_area": 0.0002577,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "编辑",
+    "rect": [
+     50,
+     23,
+     51,
+     19
+    ],
+    "pred_xy": [
+     74.0,
+     30.0
+    ],
+    "hit": true,
+    "chance_area": 0.0002629,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "视图",
+    "rect": [
+     101,
+     23,
+     52,
+     19
+    ],
+    "pred_xy": [
+     130.0,
+     34.0
+    ],
+    "hit": true,
+    "chance_area": 0.000268,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "插入",
+    "rect": [
+     153,
+     23,
+     48,
+     19
+    ],
+    "pred_xy": [
+     182.0,
+     34.0
+    ],
+    "hit": true,
+    "chance_area": 0.0002474,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "图像",
+    "rect": [
+     155,
+     47,
+     160,
+     22
+    ],
+    "pred_xy": [
+     842.0,
+     66.0
+    ],
+    "hit": false,
+    "chance_area": 0.0009549,
+    "center_prior_hit": false,
+    "is_dup": true
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "图表",
+    "rect": [
+     155,
+     91,
+     160,
+     22
+    ],
+    "pred_xy": [
+     910.0,
+     66.0
+    ],
+    "hit": false,
+    "chance_area": 0.0009549,
+    "center_prior_hit": false,
+    "is_dup": true
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "表格",
+    "rect": [
+     155,
+     113,
+     160,
+     22
+    ],
+    "pred_xy": [
+     2366.0,
+     478.0
+    ],
+    "hit": false,
+    "chance_area": 0.0009549,
+    "center_prior_hit": false,
+    "is_dup": true
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "文本框",
+    "rect": [
+     155,
+     231,
+     160,
+     22
+    ],
+    "pred_xy": [
+     2378.0,
+     418.0
+    ],
+    "hit": false,
+    "chance_area": 0.0009549,
+    "center_prior_hit": false,
+    "is_dup": true
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "批注",
+    "rect": [
+     155,
+     253,
+     160,
+     22
+    ],
+    "pred_xy": [
+     706.0,
+     106.0
+    ],
+    "hit": false,
+    "chance_area": 0.0009549,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "超链接",
+    "rect": [
+     155,
+     301,
+     160,
+     22
+    ],
+    "pred_xy": [
+     1062.0,
+     66.0
+    ],
+    "hit": false,
+    "chance_area": 0.0009549,
+    "center_prior_hit": false,
+    "is_dup": true
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "字段",
+    "rect": [
+     155,
+     393,
+     160,
+     22
+    ],
+    "pred_xy": [
+     582.0,
+     70.0
+    ],
+    "hit": false,
+    "chance_area": 0.0009549,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "格式",
+    "rect": [
+     201,
+     23,
+     54,
+     19
+    ],
+    "pred_xy": [
+     230.0,
+     34.0
+    ],
+    "hit": true,
+    "chance_area": 0.0002783,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "工具",
+    "rect": [
+     404,
+     23,
+     51,
+     19
+    ],
+    "pred_xy": [
+     434.0,
+     34.0
+    ],
+    "hit": true,
+    "chance_area": 0.0002629,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "窗口",
+    "rect": [
+     455,
+     23,
+     56,
+     19
+    ],
+    "pred_xy": [
+     486.0,
+     34.0
+    ],
+    "hit": true,
+    "chance_area": 0.0002886,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "帮助",
+    "rect": [
+     511,
+     23,
+     53,
+     19
+    ],
+    "pred_xy": [
+     538.0,
+     38.0
+    ],
+    "hit": true,
+    "chance_area": 0.0002732,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "新建文档",
+    "rect": [
+     4,
+     48,
+     44,
+     35
+    ],
+    "pred_xy": [
+     34.0,
+     178.0
+    ],
+    "hit": false,
+    "chance_area": 0.0004178,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "打开",
+    "rect": [
+     48,
+     48,
+     44,
+     35
+    ],
+    "pred_xy": [
+     74.0,
+     66.0
+    ],
+    "hit": true,
+    "chance_area": 0.0004178,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "保存",
+    "rect": [
+     92,
+     48,
+     44,
+     35
+    ],
+    "pred_xy": [
+     2546.0,
+     174.0
+    ],
+    "hit": false,
+    "chance_area": 0.0004178,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "粘贴",
+    "rect": [
+     284,
+     48,
+     44,
+     35
+    ],
+    "pred_xy": [
+     2386.0,
+     450.0
+    ],
+    "hit": false,
+    "chance_area": 0.0004178,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_impress",
+    "state": "menu_insert",
+    "label": "表格",
+    "rect": [
+     780,
+     48,
+     44,
+     35
+    ],
+    "pred_xy": [
+     2366.0,
+     478.0
+    ],
+    "hit": false,
+    "chance_area": 0.0004178,
+    "center_prior_hit": false,
+    "is_dup": true
+   },
+   {
+    "app": "libreoffice_draw",
+    "state": "main",
+    "label": "属性",
+    "rect": [
+     2523,
+     113,
+     33,
+     35
+    ],
+    "pred_xy": [
+     526.0,
+     66.0
+    ],
+    "hit": false,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_draw",
+    "state": "main",
+    "label": "样式",
+    "rect": [
+     2523,
+     148,
+     33,
+     35
+    ],
+    "pred_xy": [
+     2542.0,
+     166.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_draw",
+    "state": "main",
+    "label": "图库",
+    "rect": [
+     2523,
+     183,
+     33,
+     35
+    ],
+    "pred_xy": [
+     2542.0,
+     202.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_draw",
+    "state": "main",
+    "label": "导航",
+    "rect": [
+     2523,
+     218,
+     33,
+     35
+    ],
+    "pred_xy": [
+     550.0,
+     66.0
+    ],
+    "hit": false,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_draw",
+    "state": "main",
+    "label": "直接导出为 PDF",
+    "rect": [
+     177,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     198.0,
+     66.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_draw",
+    "state": "main",
+    "label": "打印",
+    "rect": [
+     210,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     230.0,
+     66.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_draw",
+    "state": "main",
+    "label": "图像",
+    "rect": [
+     646,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     230.0,
+     66.0
+    ],
+    "hit": false,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_draw",
+    "state": "main",
+    "label": "文本框",
+    "rect": [
+     679,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     522.0,
+     70.0
+    ],
+    "hit": false,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_draw",
+    "state": "main",
+    "label": "绘图功能",
+    "rect": [
+     1154,
+     48,
+     33,
+     35
+    ],
+    "pred_xy": [
+     2542.0,
+     274.0
+    ],
+    "hit": false,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_draw",
+    "state": "main",
+    "label": "线条",
+    "rect": [
+     7,
+     210,
+     33,
+     35
+    ],
+    "pred_xy": [
+     26.0,
+     226.0
+    ],
+    "hit": true,
+    "chance_area": 0.0003133,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_draw",
+    "state": "main",
+    "label": "页面",
+    "rect": [
+     2225,
+     118,
+     44,
+     15
+    ],
+    "pred_xy": [
+     194.0,
+     66.0
+    ],
+    "hit": false,
+    "chance_area": 0.000179,
+    "center_prior_hit": false,
+    "is_dup": true
+   },
+   {
+    "app": "libreoffice_draw",
+    "state": "main",
+    "label": "文件",
+    "rect": [
+     0,
+     23,
+     50,
+     19
+    ],
+    "pred_xy": [
+     26.0,
+     34.0
+    ],
+    "hit": true,
+    "chance_area": 0.0002577,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_draw",
+    "state": "main",
+    "label": "编辑",
+    "rect": [
+     50,
+     23,
+     51,
+     19
+    ],
+    "pred_xy": [
+     74.0,
+     30.0
+    ],
+    "hit": true,
+    "chance_area": 0.0002629,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_draw",
+    "state": "main",
+    "label": "视图",
+    "rect": [
+     101,
+     23,
+     52,
+     19
+    ],
+    "pred_xy": [
+     130.0,
+     34.0
+    ],
+    "hit": true,
+    "chance_area": 0.000268,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_draw",
+    "state": "main",
+    "label": "插入",
+    "rect": [
+     153,
+     23,
+     48,
+     19
+    ],
+    "pred_xy": [
+     182.0,
+     34.0
+    ],
+    "hit": true,
+    "chance_area": 0.0002474,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_draw",
+    "state": "main",
+    "label": "格式",
+    "rect": [
+     201,
+     23,
+     54,
+     19
+    ],
+    "pred_xy": [
+     230.0,
+     34.0
+    ],
+    "hit": true,
+    "chance_area": 0.0002783,
+    "center_prior_hit": false,
+    "is_dup": false
+   },
+   {
+    "app": "libreoffice_draw",
+    "state": "main",
+    "label": "页面",
+    "rect": [
+     255,
+     23,
+     51,
+     19
+    ],
+    "pred_xy": [
+     194.0,
+     66.0
+    ],
+    "hit": false,
+    "chance_area": 0.0002629,
+    "center_prior_hit": false,
+    "is_dup": true
+   }
+  ]
+ },
+ "verdict": "715-ok"
+}
