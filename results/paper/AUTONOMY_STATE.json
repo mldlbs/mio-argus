@@ -1,20 +1,20 @@
 {
- "version": 997,
- "updated": "2026-12-30T07:33:10",
- "last_run": "2026-12-30T07:33:10",
+ "version": 998,
+ "updated": "2026-12-30T07:40:49",
+ "last_run": "2026-12-30T07:40:49",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M745-h-prime-capstone-consolidation-report",
-  "what": "M745 H' capstone consolidation and final claim-gap boundary report (docs-only milestone; 0 training/0 collection/0 live eval): write results/paper/H_PRIME_CAPSTONE_20261230.md consolidating full H' chain: M687/M698 197,360-param checkpoints (M687 77 screens; M698 97 screens, 251.4s train) -> M740 2x197,360=394,720-param mean-logit ensemble guarded live 6 apps 21 targets 63 trials: 20/21 targets, strict 60/63, operational 60/63, restored 63/63, pred_in_client 63/63, guard_violations 0, nonown 0, infer 0.76-0.98s, 1162.1s (~19.4min), 0 train/0 collect; M741-M744 local Qwen3-VL-8B-Instruct 4-bit NF4 same-input/protocol fair comparison (static/live 800x450 1/63 0/21 targets; static/live 1600x900 6/63 2/21 targets; live 1600x900 operational 58/63 restored 61/63 refusals 0 guard 0 infer median 3.61s 1358.8s); parameter ratio 394,720 vs 8B (~20,000x), checkpoint sizes ~796KB x2 vs Qwen cache; cost 1/100 only param/VRAM advantage on live GUI (latency ~4x at 1600x900 not 100x; M4 synthetic 1/112 separate); known boundaries SumatraPDF 打印 0/3, VLC 帮助 0/3, Writer PDF 0/3, Impress 拼写 side-effect 0/6, Qwen writer restore fails; 10^10 unavailable offline boundary untested; safety incident M735 cleaned; privacy/temp cleanup; explicit claims: no screenshot-only general GUI solved, no 10^10 parity claim. Update GOAL/report/M486/state goal_metrics; run check_status_numbers; commit/push.",
-  "moves": "H' capstone consolidation: convert all live/cross-app/ensemble/8B fairness evidence into one final claim-gap boundary report and state ledger for 10^8 policy + generic feedback offline (10^10 boundary)",
-  "expected_delta": "results/paper/H_PRIME_CAPSTONE_20261230.md + docs/state updates with full evidence tables, fair 8B comparison, cost/latency honesty, boundaries, 10^10 untested statement; no new training/collection/live eval; check_status_numbers OK",
-  "stop_rule": "docs/state only (0 training/0 collection/0 live eval); do not alter prior result JSONs/checkpoints; no overclaim (no 10^10 tested, no general GUI solved, no 1/100 live latency claim); verify all cited numbers/files via check_status_numbers; commit/push named files only",
-  "why": "M740 achieved new best 20/21 targets 60/63 strict with 394,720 params; M741-M744 closed same-input, same-protocol, and resolution fairness compared to local Qwen3-VL-8B 4-bit (6/63 at best 1600x900 live); remaining boundaries are documented and 10^10 is unavailable offline, so consolidate final claim-gap ledger",
-  "cost": "docs-only ~5min, 0 train/0 collect; today 2026-12-30 train 0/600min, collect 0",
-  "needs_desktop": false
+  "id": "M746-6model-ensemble-23target-guarded-suite",
+  "what": "M746 6-checkpoint mean-logit ensemble (m687+m689+m690+m693+m698+m702; 6x197,360=1,184,160 params <=1e8; 0 training) guarded live screenshot-only suite: 6 apps / 23 targets (M740 21 + VLC 帮助(H) Alt+H + Writer 直接导出为 PDF) x3 trials = 69 trials in one session. Load all 6 frozen checkpoints (assert same vocab80 order); compute per-model sliding logit heat maps (raw_max stride 128x96), average across 6, apply universal client-area mask guard (GetClientRect+ClientToScreen inset 2px; click only inside client) + non-own visible-window snapshot guard; same M739/M740 flows (VLC run_vlc; Writer/Calc/Impress/Draw run_lo; SumatraPDF run_sumatra; generic feedback/Esc/WM_CLOSE/restore pd_restore<0.05; own processes/temp profiles/temp PDF cleanup). Targets: VLC 7 incl 帮助(H) Alt+H (GT [388,23,57,22]); Writer 4 incl 直接导出为 PDF (GT [144,48,33,35]); Calc 5; Impress 2; Draw 3; SumatraPDF 2 = 23. Output results/computer_use/m746_6model_ensemble_suite_v7_guarded.json + MD scorecard per app/target strict/op/restored/pred_in_client/pred_in_gt/pd_restore/infer/guard/nonown; docs/state, check_status_numbers, commit/push.",
+  "moves": "General GUI screenshot-only capability + H' 10^8 policy: expand 394,720-param 2-model ensemble to 1,184,160-param 6-model ensemble to test fixing in-domain VLC 帮助 and Writer PDF boundaries live",
+  "expected_delta": "m746 JSON/MD: 6 apps 23 targets 69 trials; target >=21/23 targets >=2/3 strict AND guard_violations=0 AND nonown=0 (expected 22/23 targets, strict 66/69, operational 66/69, restored 69/69, only SumatraPDF 打印 0/3 boundary remaining; offline masked diagnosis on saved M738 bases: Writer PDF [162,66] in GT, VLC 帮助 [418,34] in GT); 0 train; 1 live eval ~21min",
+  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; clicks only inside foreground app client rect; own processes/temp profiles/PDFs only; close only own new windows via WM_CLOSE (induced OS window closed single and recorded guard violation); no explorer kill; GIMP/QGIS untouched; if Writer PDF/VLC 帮助 fail live record boundary and keep M740 as primary; no 10^10 claim",
+  "why": "M740 2-model ensemble (394,720) reached 20/21 targets 60/63 strict; capstone offline read-only check on saved M738 bases showed 6-model mean ensemble (1,184,160 params, <=1e8) masked predictions hit Writer PDF [162,66] in GT [144,48,33,35] and VLC 帮助 [418,34] in GT [388,23,57,22], addressing both remaining in-domain boundaries while Sumatra 打印 remains OOD",
+  "cost": "~21min live desktop eval (69 trials, 6 small models sliding inference ~0.4s/trial extra), 0 train; today 2026-12-30 train 0/600min, collect 0",
+  "needs_desktop": true
  },
  "attempts": [
   {
@@ -4971,6 +4971,11 @@
    "date": "2026-12-30",
    "action": "M744 1600x900 same-protocol live Qwen3-VL-8B 4-bit NF4 fair baseline (63 live trials, same M740 flows + client refusal; 0 train/0 collect)",
    "result": "744-ok 63 trials complete guard 0 nonown 0: Qwen strict 6/63 9.52%, 2/21 targets (VLC 媒体 3/3 + SumatraPDF 打开 3/3), op 58/63, restored 61/63, refusals 0, parse_fail 0; identical to M743 static 1600x900; vs M740 ensemble live 60/63 20/21 targets guard 0; 1358.8s"
+  },
+  {
+   "date": "2026-12-30",
+   "action": "M745 H' capstone consolidation report docs-only (0 train/0 collect/0 live)",
+   "result": "results/paper/H_PRIME_CAPSTONE_20261230.md written; docs/state updated; offline read-only 6-model ensemble candidate predicts Writer PDF and VLC 帮助 GT for M746"
   }
  ],
  "blockers": [
@@ -6011,7 +6016,8 @@
   "m742_live_qwen8b_1of63_vs_ensemble_60of63_sameprotocol": "M742 SAME-PROTOCOL LIVE QWEN3-VL-8B-INSTRUCT 4-BIT NF4 BASELINE 742-OK (63 trials complete, guard 0, nonown 0, 0 train/0 collect, 1200.9s ~20min, infer min/med/max 1.23/1.36/2.06s): Qwen live strict 1/63 (1.59%), 0/21 targets, operational 31/63, restored 52/63, out_of_client_refusals 8 (y_orig ~3052-3066 refused no click), parse_fail 0; single hit VLC 视图(I) Alt+I r3 pred [358.4,41.6] in GT [336,23,52,22]. Per app: VLC 1/18 op12 rest12 refused6; Writer 0/9 op0 rest9; Calc 0/15 op9 rest15; Impress 0/6 op3 rest3 (PDF pd_r 0.104 restore fail own temp profile); Draw 0/9 op7 rest7 refused2; SumatraPDF 0/6. vs M740 394,720-param ensemble live same protocol strict 60/63 (95.24%), operational 60/63, restored 63/63, 20/21 targets, guard 0, infer 0.76-0.98s. Consistent with M741 static 1/63 and M676 0/40. Boundaries: Qwen 8B not 10^10; 800x450 downscale; coord calibration weak. Budget 2026-12-30 train 0/600min collect 0. GOAL v3.159 report v3.186 state v994 check_status_numbers OK push OK unpushed 0. Next M743 1600x900 static same-input resolution control on same 63 M740 screenshots (fairness control, blocking-instrument; 0 train/0 collect, ~4-8min GPU).",
   "m743_prep_prereg_script_anti_jitter": "M743 PREP ONLY (anti-jitter: run start 2026-12-30 06:08:53 vs last_run 2026-12-30T06:02:12 = 6m41s <20min -> no inference/training/collection this run). Wrote results/paper/M743_PREREG.md + experiments/computer_use/m743_qwen3vl8b_resolution_control.py (same 63 M740 base screenshots/21 targets as M741; Qwen3-VL-8B 4-bit NF4 1600x900 primary input 4x pixels, prompt/scale 1.6; OOM fallback 1280x720; outputs m743 JSON/MD vs M741 800x450 1/63 and M740 ensemble live 60/63). py_compile OK. Budget unchanged 2026-12-30 train 0/600min collect 0. M743 queued next run >=20min after this last_run.",
   "m743_qwen8b_1600x900_static_6of63_2targets_vs_ensemble_60of63": "M743 QWEN3-VL-8B 4-BIT NF4 1600x900 SAME-INPUT STATIC RESOLUTION CONTROL 743-OK (no OOM fallback, 0 train/0 collect, offline GPU elapsed 257.8s, load 11.9s, gen median 3.61s/img, parse_fail 0): same 63 M740 screenshots/21 targets/800x450->1600x900 4x pixels. Hit 6/63=9.52%, targets_met_2of3 2/21: VLC 媒体(M) Alt+M 3/3 (orig [17.6,35.2] in GT [0,23,60,22]) + SumatraPDF 打开 3/3 (orig [19.2,40.0]/[19.2,41.6] in GT [2,26,28,26]); per_app VLC 3/18, Sumatra 3/6, Calc 0/15, Writer 0/9, Draw 0/9, Impress 0/6. vs M741 800x450 1/63 0/21 targets; M742 live 800x450 1/63 0/21; M740 394,720-param ensemble live 60/63 (95.24%) 20/21 targets restored 63/63 guard 0. Resolution helps Qwen (1->6/63) but gap remains huge; downscale not sole explanation. Qwen 8B not 10^10; 1600x900 < 2560x1440; static not live. Budget 2026-12-30 train 0/600min collect 0. GOAL v3.160 report v3.187 state v996 check_status_numbers OK push OK unpushed 0. Next M744 same-protocol live Qwen 1600x900 baseline 63 trials (reuse M742 live with input 1600x900 + scale 1.6; blocking-instrument; expected strict ~3-8/63 vs M740 60/63; 744-ok if 63 trials + guard 0 + nonown 0; ~24-28min live, 0 train/0 collect).",
-  "m744_live_qwen8b_1600x900_6of63_2targets_vs_ensemble_60of63": "M744 1600x900 SAME-PROTOCOL LIVE QWEN3-VL-8B 4-BIT NF4 FAIR BASELINE 744-OK (63 trials complete, guard 0, nonown 0, 0 train/0 collect, 1358.8s ~22.6min, infer min/med/max 3.45/3.61/4.33s): Qwen live strict 6/63 (9.52%), 2/21 targets, operational 58/63, restored 61/63, refusals 0, parse_fail 0. Hits identical to static M743: VLC 媒体(M) Alt+M 3/3 pred [17.6,35.2] in GT [0,23,60,22], SumatraPDF 打开 3/3 pred [19.2,41.6]/[19.2,38.4]/[19.2,38.4] in GT [2,26,28,26]. Per app: VLC 3/18 op18 rest18; Writer 0/9 op7 rest7 (查找与替换 r1/r3 wrong clicks pd_restore 1.84368/1.84271 not restored, own temp profile); Calc 0/15 op15 rest15; Impress 0/6 op6 rest6; Draw 0/9 op9 rest9; SumatraPDF 3/6 strict op3 rest6. Fair comparison: Qwen 800x450 static/live 1/63 (0/21 targets); 1600x900 static/live 6/63 (2/21 targets); M740 394,720-param ensemble live 60/63 (95.24%), 20/21 targets, operational 60/63, restored 63/63, guard 0, infer 0.76-0.98s. Both resolution+protocol objections closed; 8B 4-bit far below small ensemble; 8B not 10^10 (offline boundary untested); 1600x900 < 2560x1440. Budget 2026-12-30 train 0/600min collect 0. GOAL v3.161 report v3.188 state v997 check_status_numbers OK push OK unpushed 0. Next M745 H' capstone consolidation report (docs-only, 0 train/0 collect)."
+  "m744_live_qwen8b_1600x900_6of63_2targets_vs_ensemble_60of63": "M744 1600x900 SAME-PROTOCOL LIVE QWEN3-VL-8B 4-BIT NF4 FAIR BASELINE 744-OK (63 trials complete, guard 0, nonown 0, 0 train/0 collect, 1358.8s ~22.6min, infer min/med/max 3.45/3.61/4.33s): Qwen live strict 6/63 (9.52%), 2/21 targets, operational 58/63, restored 61/63, refusals 0, parse_fail 0. Hits identical to static M743: VLC 媒体(M) Alt+M 3/3 pred [17.6,35.2] in GT [0,23,60,22], SumatraPDF 打开 3/3 pred [19.2,41.6]/[19.2,38.4]/[19.2,38.4] in GT [2,26,28,26]. Per app: VLC 3/18 op18 rest18; Writer 0/9 op7 rest7 (查找与替换 r1/r3 wrong clicks pd_restore 1.84368/1.84271 not restored, own temp profile); Calc 0/15 op15 rest15; Impress 0/6 op6 rest6; Draw 0/9 op9 rest9; SumatraPDF 3/6 strict op3 rest6. Fair comparison: Qwen 800x450 static/live 1/63 (0/21 targets); 1600x900 static/live 6/63 (2/21 targets); M740 394,720-param ensemble live 60/63 (95.24%), 20/21 targets, operational 60/63, restored 63/63, guard 0, infer 0.76-0.98s. Both resolution+protocol objections closed; 8B 4-bit far below small ensemble; 8B not 10^10 (offline boundary untested); 1600x900 < 2560x1440. Budget 2026-12-30 train 0/600min collect 0. GOAL v3.161 report v3.188 state v997 check_status_numbers OK push OK unpushed 0. Next M745 H' capstone consolidation report (docs-only, 0 train/0 collect).",
+  "m745_h_prime_capstone_report_complete": "M745 H' CAPSTONE REPORT COMPLETE (docs-only, 0 train/0 collect/0 live): results/paper/H_PRIME_CAPSTONE_20261230.md consolidates M687/M698 (197,360 each; train 255.1s/251.4s; 77/97 screens; vocab80) -> M740 2x197k=394,720-param mean-logit ensemble + universal client-area guard + generic feedback live guarded 6 apps 21 targets 63 trials: 20/21 targets, strict 60/63 (95.24%), operational 60/63, restored 63/63, guard 0, nonown 0, infer 0.76-0.98s, 1162.1s; unseen Impress 2/2 6/6, Draw 3/3 9/9; held-out SumatraPDF 打开 3/3 strict, 打印 0/3 sole failure. Qwen3-VL-8B-Instruct 4-bit fair comparison M741-M744: 800x450 static/live 1/63 (0/21 targets), 1600x900 static/live 6/63 (2/21 targets, live op 58/63 restored 61/63, infer median 3.61s, 1358.8s); resolution+protocol objections closed; small ensemble 60/63 vs 6/63; param/storage ~20,000x smaller; live latency ~4x not 1/100; 10^10 unavailable offline untested boundary; no screenshot-only general GUI solved claim. Offline read-only candidate check: 6-model ensemble (m687+m689+m690+m693+m698+m702 = 1,184,160 params, 0 train) masked predictions on saved M738 bases hit Writer PDF mean [162,66] in GT [144,48,33,35] and VLC 帮助 mean [418,34] in GT [388,23,57,22] (not counted in capstone). Budget 2026-12-30 train 0/600min collect 0. GOAL v3.162 report v3.189 state v998 check_status_numbers OK push OK unpushed 0. Next M746 6-model ensemble live guarded 23-target (M740 21 + VLC 帮助 + Writer PDF) x3=69 trials suite; 746-ok if >=21/23 targets >=2/3 strict AND guard=0 AND nonown=0; expected 22/23 targets, 66/69 strict, SumatraPDF 打印 0/3 boundary; 0 train/0 collect; ~21min live."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -17684,6 +17690,72 @@
     ],
     "conclusion": "M744 744-ok fair-resolution same-protocol live Qwen3-VL-8B 4-bit baseline: 63 trials complete, guard 0, nonown 0, strict 6/63 (9.52%), 2/21 targets (VLC 媒体 3/3, SumatraPDF 打开 3/3), operational 58/63, restored 61/63, infer median 3.61s, 1358.8s. Identical 6 hits to M743 static 1600x900. vs M740 394,720-param ensemble live 60/63 (95.24%), 20/21 targets, restored 63/63, infer 0.76-0.98s. Both resolution and protocol fairness gaps closed; 8B 4-bit far below small ensemble; 10^10 untested boundary. Next M745 H' capstone consolidation report (docs-only, 0 train/0 collect).",
     "evidence": "m744_qwen3vl8b_live_1600x900.json, M744_RESULTS.md"
+   },
+   "m745_h_prime_capstone": {
+    "date": "2026-12-30",
+    "status": "capstone_consolidated_docs_only",
+    "document": "results/paper/H_PRIME_CAPSTONE_20261230.md",
+    "train": 0,
+    "collect": 0,
+    "live_eval": 0,
+    "best_live": {
+     "model": "M687+M698 mean-logit ensemble 394,720 params + universal client-area mask guard + generic feedback",
+     "suite": "M740 6 apps 21 targets x3=63 trials",
+     "targets_met": "20/21",
+     "strict": "60/63 (95.24%)",
+     "operational": "60/63",
+     "restored": "63/63",
+     "guard_violations": 0,
+     "nonown_new_windows": 0,
+     "infer_range": [
+      0.76,
+      0.98
+     ],
+     "elapsed_seconds": 1162.1,
+     "train": 0,
+     "collect": 0
+    },
+    "qwen8b_fair_comparison": {
+     "m741_800x450_static": "1/63, 0/21 targets",
+     "m742_800x450_live": "1/63, 0/21 targets, op 31/63, restored 52/63, refusals 8",
+     "m743_1600x900_static": "6/63, 2/21 targets",
+     "m744_1600x900_live": "6/63, 2/21 targets, op 58/63, restored 61/63, refusals 0, guard 0, infer median 3.61s, 1358.8s"
+    },
+    "cost_honesty": {
+     "param_ratio": "394,720 vs 8B (~20,000x smaller)",
+     "storage": "checkpoints ~1.6MB total vs Qwen cache 17.55GB",
+     "live_latency": "0.76-0.98s vs 3.45-4.33s (~4x faster at 1600x900); NOT 1/100 live latency claim",
+     "m4_synthetic_cost_cell": "~1/112 (separate M135 synthetic cell)",
+     "train_time": "M687 255.1s + M698 251.4s individual checkpoints; ensemble 0 train"
+    },
+    "boundaries": [
+     "SumatraPDF 打印 0/3 OOD",
+     "VLC 帮助 0/3",
+     "Writer 直接导出为 PDF 0/3",
+     "Impress 拼写 side-effect 0/6",
+     "generic feedback operational != semantic strict",
+     "M735 taskbar misclick Windows Security window (closed via WM_CLOSE, desktop verified; guard introduced)",
+     "10^10 weights unavailable offline -> untested boundary; 8B is proxy only",
+     "static/menu old vocab80 targets, not arbitrary general GUI"
+    ],
+    "claims": {
+     "claimed": "frozen 394,720-param screenshot-only ensemble + generic geometric/pixel feedback executes 60/63 strict live trials across 6 real OSS apps/21 targets incl held-out SumatraPDF open and unseen LO apps; beats local Qwen3-VL-8B 4-bit same-input/protocol/resolution (6/63 at 1600x900 live)",
+     "not_claimed": [
+      "screenshot-only general GUI solved",
+      "10^10 parity/effect tested",
+      "live GUI 1/100 latency",
+      "arbitrary/unseen labels or open-ended tasks"
+     ]
+    },
+    "offline_candidate_for_m746": {
+     "ensemble": "m687+m689+m690+m693+m698+m702 = 6x197,360=1,184,160 params <=1e8, 0 train",
+     "offline_masked_predictions_on_M738_base": {
+      "writer:直接导出为 PDF": "mean [162,66] in GT [144,48,33,35] (m689 166,66 / m693 162,70 / m702 162,66 individually hit)",
+      "vlc:帮助(H) Alt+H": "mean [418,34] in GT [388,23,57,22] (m689/m702 individually hit)"
+     },
+     "not_a_result": "read-only offline diagnosis only; live M746 pending"
+    },
+    "evidence": "results/paper/H_PRIME_CAPSTONE_20261230.md + all M687-M744 artifacts"
    }
   }
  },
