@@ -1,19 +1,19 @@
 {
- "version": 951,
- "updated": "2026-12-29T08:14:59",
- "last_run": "2026-12-29T08:14:59",
+ "version": 952,
+ "updated": "2026-12-29T08:44:13",
+ "last_run": "2026-12-29T08:44:13",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M705-live-newapps-third-attempt",
-  "what": "M705 third attempt (same action, 0 training, live desktop 3 trials/task, frozen M220 ranker + generic feedback): (1) Impress: launch --impress temp profile, wait SALFRAME, detect new modal window titled 选择模板/Select a Template (or any new visible dialog) and close via UIA 关闭(C)/关闭/Close/Cancel button or Esc; verify main window active; maximize/click client center; F2; click client (0.45,0.40); pyautogui.write('M703_OK', interval=0.06); Esc; Ctrl+S; paste scratch .odp path; verify content.xml contains M703_OK; (2) Firefox about:preferences: same M704 Edit-only search flow (type tracking, verify tracking hits/UIA change), clear Ctrl+A Backspace + Esc, wait 0.8s; restore criterion: pd_restore<0.05 AND restore_uia_removed==0 AND settings nav tab label set unchanged AND restore_uia_added<=2 (record restore_added_sample texts); (3) VS Code: launch temp profile + note, focus/click editor, BASELINE UIA STABILIZATION first (poll full (text,rect) key set until 3 consecutive equal polls, up to 20 polls x 0.8s), then capture base/base_shot; Ctrl+Shift+P paste 'Save As' Enter -> #32770 dialog -> M.click_text Cancel -> post-task stabilization (3 equal residual polls or 12 polls) -> strict restore (dialog closed, file unchanged, uia_added==0, removed==0, pd<0.05). Write JSON/MD, update docs/state, check_status_numbers, commit/push. If still <2/3 tasks >=2/3 success, drop these task families per section 5.",
-  "moves": "General GUI live capability: complete real live closed-loop evidence for Impress/Firefox prefs/VS Code after root-cause fixes (frozen 7.7k ranker + generic feedback)",
-  "expected_delta": "m705 JSON/MD: >=2/3 tasks >=2/3 success with restore verification (Impress content.xml marker; Firefox tracking hits+visual restore; VS Code dialog+cancel+strict restore)",
-  "stop_rule": "live eval only 0 train; desktop check must pass else abort; own processes/temp profiles cleaned; no explorer kill; GIMP/QGIS untouched; this is 3rd attempt -> if <2/3 tasks >=2/3 success record boundary and drop these task families; no 10^10 claim",
-  "why": "M704 root causes are exact: Impress modal template dialog blocks editing; Firefox functional success with only 1 dynamic UIA residual; VS Code baseline captured before Electron async Chat panel (+54); fixing these should yield real live success",
-  "cost": "~4-6min live desktop eval (incl 42s M220 build), 0 train; today 2026-12-29 train 7/600min 45.83min, collect 1",
+  "id": "M706-notepadpp-replace-reversible-closedloop",
+  "what": "M706 live non-canvas closed-loop task (0 training, 1 live desktop session, 3 trials, frozen M220 7.7k ranker + generic UIA/file feedback; prereg): Notepad++ reversible Replace All on scratch file: launch notepad++.exe -multiInst -nosession with scratch file containing 3 lines with two M706_OLD tokens; ensure fg; Ctrl+H opens Replace dialog (wait new window/class #32770 or UIA dialog); paste find 'M706_OLD' into focused find box; Tab to replace box and paste 'M706_NEW' (or locate Edit controls by UIA rect); click '全部替换'/'Replace All' button via M.click_text (frozen ranker) on dialog UIA cands; handle possible confirmation/message box (Enter/Esc); generic FILE feedback: read disk file verify M706_NEW count==2 and M706_OLD count==0; then reverse: Ctrl+H again or reuse dialog, find 'M706_NEW' replace 'M706_OLD' Replace All, verify disk file restored to exact original bytes/string; Esc close; kill own NPP pid; record per-trial success (forward+reverse disk verify), errors, timings, UIA cands counts, button cand texts; cleanup scratch; write JSON/MD, docs/state, check_status_numbers, commit/push.",
+  "moves": "General GUI live capability: add an editing/file-feedback reversible closed-loop task family (Notepad++ Replace All with on-disk verification) using frozen 7.7k UIA ranker + generic feedback",
+  "expected_delta": "m706 JSON/MD: Notepad++ reversible Replace All >=2/3 success with disk verification both directions and restore 3/3; new live task family evidence; 0 train; 1 live eval session",
+  "stop_rule": "live eval only 0 train; desktop check must pass else abort partial; only own processes/temp scratch; no explorer.exe kill; GIMP/QGIS untouched; if dialog/button automation fails record diagnosis; no 10^10 claim",
+  "why": "M705 achieved 2/3 new live tasks 3/3 (Firefox prefs search, VS Code strict restore) and dropped Impress; next new task family with clear disk-based generic feedback (Replace All forward + reverse restore) extends general GUI live evidence without new training",
+  "cost": "~3-5min live desktop eval (incl 42s M220 build), 0 train; today 2026-12-29 train 7/600min 45.83min, collect 1",
   "needs_desktop": true
  },
  "attempts": [
@@ -4741,6 +4741,11 @@
    "date": "2026-12-29",
    "action": "M704 fixed live rerun: Impress client-rect typing / Firefox Edit-only prefs search / VS Code command-palette Save As + stabilization (0 train)",
    "result": "partial strict 0/3, functional progress: Firefox typed+hits+visual restore pd 0.002 (1 UIA residual); VS Code dialog/Cancel/stable/file 3/3 but baseline before Chat panel (+54); Impress root cause modal 选择模板; 216.2s 0 train 0 collect"
+  },
+  {
+   "date": "2026-12-29",
+   "action": "M705 third live attempt: Impress close template modal / Firefox prefs search restore / VS Code baseline-stabilized Save As strict restore (0 train)",
+   "result": "705-ok 2/3 tasks 3/3: Firefox 3/3 (pd_restore 0.0023-0.0030, dynamic residual 1-2), VS Code 3/3 strict (uia 0/0, pd<=0.0023, base stable 8-10 polls); Impress 0/3 template modal boundary dropped; 241.9s 0 train 0 collect"
   }
  ],
  "blockers": [
@@ -5735,7 +5740,8 @@
   "m701_ocr_rescue_701_ok_boundary": "M701 OCR RESCUE SWEEP 2 701-OK (blocking-instrument, 0 train/0 collect, 345.5s): native_low 2.99s/58.1 boxes train strict cov 3.42% top1 3.13% cond 91.67% loose cov 29.06% top1 5.70% oracle 6.84%; tile2_low 5.22s/77.6 strict 3.42%/2.85%/83.33% loose 31.62%/6.55%/20.72%/oracle 7.12% (best); tile3_native 7.97s/77.8 strict 3.42% loose 28.77% top1 5.41%; tile3_low 8.38s/86.4 strict 3.99%/3.13%/78.57% loose 27.64% top1 4.84%. Holdout all variants loose top1 5/111=4.50% cov 90.09%, unique 1/12=8.33%. +1.4pp over M700 best tile2_native (30.20%) but far below criteria strict>=60%/loose>=50% -> OCR route boundary recorded (offline RapidOCR detection recall insufficient for dense small-font UI; conditional high but coverage <4% strict/<32% loose). Budget unchanged train 6/600min 41.65min, collect 1. Next M702 dedup-first GT crop v11 retrain (97 screens old vocab80, GuiGroundV5(80) 197,360 params, 35ep batch32 lr1e-3 seed0) eval legacy 333 split vs M687 42/333=12.61%=dup 27/297=9.09% + unique 15/36=41.67% (dedup_first 17/51=33.33%) + old80 holdout dedup-first + train dedup sanity. GOAL v3.118 report v3.145.",
   "m702_crop_v11_dedup_702_ok_negative": "M702 CROP V11 DEDUP GT RETRAIN 702-OK (NEGATIVE): 97 screens old vocab80 V=80 GuiGroundV5 197,360 params, dedup-first train dropped 393/2009 (19.6%) -> 1616 train; 35ep batch32 lr1e-3 seed0, 251.1s (4.18min), eval 3.4s, total 259.1s, 0 collect, BCE 0.01845. Legacy holdout SumatraPDF 333: overall 34/333=0.1021 (M687 0.1261 still best); dup 28/297=0.0943 (~0.0909); unique 6/36=0.1667 (M687 15/36=0.4167); dedup_first 13/51=0.2549 (M687 17/51=0.3333); non_first 21/282=0.0745; labels 名称9/类型9/修改日期6/打开4/帮助3/图库3/大小0/打印0 (打开 collapsed 16->4). Old80 Sumatra dedup-first 14/69=0.2029 (chance 0.007724). Train dedup sanity 1043/1200=0.8692 (Calc 0.879/Draw 0.9/Impress 0.833/Writer 0.863/NPP 0/6/VLC 0.929). Dedup GT lever negative; M687 remains best. Budget today train 7/600min 45.83min, collect 1. Pivot per stop_rule: M703 live UIA/closed-loop general GUI tasks on new apps (Impress .odp verify / Firefox about:preferences search / VS Code command palette strict restore; frozen M220 7.7k ranker + generic feedback; 0 train, desktop live 3 trials each). GOAL v3.119 report v3.146.",
   "m703_live_newapps_partial_0of3_diag": "M703 NON-CANVAS LIVE NEW APPS PARTIAL (0/3 tasks, 0 train/0 collect, 230.9s): frozen M220 7,745-param ranker loads (rows=243 variants=972, 41.5s). Impress 0/3: save dialog + .odp file 3/3 (6436B) but content.xml lacks M703_OK (foreground_ok False 3/3; F2+fixed coords click missed edit). Firefox prefs 0/3: find_cand matched TabItem 'Search' rect [40,283,234,41] instead of Edit search box -> navigated Search pane (UIA 60->91 +36/-5, pd 6.21, tracking hits [], restore pd 6.13 uia_added 36). VS Code 0/3: Ctrl+Shift+S no dialog within 8s (save_dialog_not_found), baseline UIA unstable 8 polls (Electron async). All locatable impl issues; M220 click/selected_correct 3/3 on Firefox candidate. Next M704 fixes and reruns live (Impress client-rect relative click + pyautogui.write; Firefox Edit-only; VS Code command palette Save As + stabilization; 3 trials/task, 0 train, >=2/3 tasks >=2/3 success + restore). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.120 report v3.147.",
-  "m704_live_newapps_partial_functional_progress": "M704 LIVE FIXED RERUN PARTIAL (strict 0/3, 0 train/0 collect, 216.2s; functional progress): Firefox Edit-only search rect [316,149,604,32] clicked 3/3, typed tracking -> UIA 60->74 (+20/-6), pd 3.82, hits Show trackers blocked in address bar/tracking/Enhanced Tracking Protection is on/0 trackers blocked over the last month; pd_restore 0.00196/0.00094/0.00196 (<0.05 visual restore) but restore_uia_added=1 removed=0 strict fail. VS Code command palette Save As 3/3 dialog #32770 (57 cands), Cancel selected 3/3, dialog closed 3/3, stable 3/3 polls=3, file unchanged 3/3; but baseline n_cands_base=21 captured before Electron Chat/Copilot panel async load added 54 stable elements -> uia_added=54 pd 0.27. Impress 3/3 saved empty 6436B .odp no marker; post-run diagnostic root cause: modal '选择模板' template dialog on launch (fg hwnd 8196902, main hwnd 17044656) blocking F2/text entry. M220 selections 3/3. Next M705 third attempt: close template dialog; firefox restore criterion visual+nav+added<=2 record residual; vscode baseline UIA stabilization; if still <2/3 tasks drop families per section 5. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.121 report v3.148."
+  "m704_live_newapps_partial_functional_progress": "M704 LIVE FIXED RERUN PARTIAL (strict 0/3, 0 train/0 collect, 216.2s; functional progress): Firefox Edit-only search rect [316,149,604,32] clicked 3/3, typed tracking -> UIA 60->74 (+20/-6), pd 3.82, hits Show trackers blocked in address bar/tracking/Enhanced Tracking Protection is on/0 trackers blocked over the last month; pd_restore 0.00196/0.00094/0.00196 (<0.05 visual restore) but restore_uia_added=1 removed=0 strict fail. VS Code command palette Save As 3/3 dialog #32770 (57 cands), Cancel selected 3/3, dialog closed 3/3, stable 3/3 polls=3, file unchanged 3/3; but baseline n_cands_base=21 captured before Electron Chat/Copilot panel async load added 54 stable elements -> uia_added=54 pd 0.27. Impress 3/3 saved empty 6436B .odp no marker; post-run diagnostic root cause: modal '选择模板' template dialog on launch (fg hwnd 8196902, main hwnd 17044656) blocking F2/text entry. M220 selections 3/3. Next M705 third attempt: close template dialog; firefox restore criterion visual+nav+added<=2 record residual; vscode baseline UIA stabilization; if still <2/3 tasks drop families per section 5. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.121 report v3.148.",
+  "m705_live_newapps_705_ok_2of3_tasks": "M705 LIVE NEW APPS THIRD ATTEMPT 705-OK (2/3 tasks 3/3, 0 train/0 collect, 241.9s): frozen M220 7,745-param ranker rows=243 variants=972 load 42.6s. Firefox about:preferences search 3/3 success: Edit rect [316,149,604,32], tracking hits 3/4/3, UIA 60->74, pd_after 3.75-3.83; clear+Esc pd_restore 0.00225/0.00227/0.00304 (<0.05), nav unchanged True, restore_uia_removed 0, added 1/1/2 (dynamic samples Search with Google or enter address / Open context menu for Expedia). VS Code Save As cancel strict restore 3/3 success: baseline stabilization polls 10/9/8 base_stable True 75 cands (async Chat panel loaded), palette Save As dialog 3/3, Cancel selected 3/3, dialog closed 3/3, uia_added/removed 0/0, pd_restore 0.00233/0.00226/0.00128, file unchanged 3/3. Impress 0/3: template modal 选择模板 not enum_visible (embedded in main UIA tree 134 cands); 3rd failure -> dropped per section 5. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.122 report v3.149 state v952 check_status_numbers OK push OK unpushed 0. Next M706 live Notepad++ Replace reversible file-feedback closed loop (scratch 2x M706_OLD -> Replace All -> disk verify M706_NEW -> replace back restore; 3 trials, 0 train)."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -12831,6 +12837,101 @@
     },
     "conclusion": "M704 strict 0/3 but strong functional progress and all root causes identified: Impress modal template dialog blocks editing; Firefox typed correctly with hits and visual restore pd 0.002 (only 1 UIA dynamic residual); VS Code Save As flow fully works 3/3 but baseline captured before Electron async Chat panel loaded (54 stable added elements). M220 ranker selections 3/3. Next M705 third attempt with fixes (impress close template dialog; firefox relaxed restore criterion recording residual; vscode baseline stabilization); if still <2/3 tasks on third attempt drop task families per section 5.",
     "evidence": "m704_live_newapps_fixed.json, M704_RESULTS.md"
+   },
+   "m705_live_newapps_third": {
+    "date": "2026-12-29",
+    "status": "ok_2of3_tasks_3of3_success",
+    "seconds": 241.9,
+    "train": 0,
+    "collect": 0,
+    "model": "frozen M220 7,745-param UIA ranker rows=243 variants=972 load 42.6s",
+    "firefox_prefs_search": {
+     "success": 3,
+     "n": 3,
+     "search_cand": "Edit rect [316,149,604,32]",
+     "tracking_hits_per_trial": [
+      3,
+      4,
+      3
+     ],
+     "pd_after": [
+      3.83092,
+      3.74599,
+      3.7583
+     ],
+     "pd_restore": [
+      0.00225,
+      0.00227,
+      0.00304
+     ],
+     "restore_uia_added": [
+      1,
+      1,
+      2
+     ],
+     "restore_uia_removed": [
+      0,
+      0,
+      0
+     ],
+     "nav_unchanged": [
+      true,
+      true,
+      true
+     ],
+     "restore_added_sample": [
+      "Search with Google or enter address",
+      "Open context menu for Expedia"
+     ],
+     "restored": [
+      true,
+      true,
+      true
+     ]
+    },
+    "vscode_saveas_strict": {
+     "success": 3,
+     "n": 3,
+     "base_stable_polls": [
+      10,
+      9,
+      8
+     ],
+     "base_uia_stable": true,
+     "base_cands": 75,
+     "dialog_found": 3,
+     "cancel_selected_correct": 3,
+     "dialog_closed": 3,
+     "uia_added": [
+      0,
+      0,
+      0
+     ],
+     "uia_removed": [
+      0,
+      0,
+      0
+     ],
+     "pd_restore": [
+      0.00233,
+      0.00226,
+      0.00128
+     ],
+     "file_unchanged": 3,
+     "restored": [
+      true,
+      true,
+      true
+     ]
+    },
+    "impress": {
+     "success": "0/3",
+     "content_marker": "0/3",
+     "template_dialog_detected": "0/3",
+     "boundary": "template modal 选择模板 not in enum_visible new windows; embedded in main window UIA tree (134 cands incl 关闭(C)/基于模板新建(B)); 3rd failure -> abandoned per section 5"
+    },
+    "conclusion": "M705 705-ok: 2/3 tasks each 3/3 success with frozen M220 7.7k ranker + generic feedback. Firefox about:preferences search 3/3 (tracking hits 3-4, visual+nav restore pd 0.0023-0.0030, residual UIA added 1-2 recorded e.g. address bar placeholder); VS Code Save As cancel strict restore 3/3 (baseline UIA stabilization 8-10 polls -> 75 cands incl async Chat panel, Cancel 3/3, uia 0/0, pd 0.0013-0.0023, file unchanged). Impress 0/3 template modal not enum_visible (embedded in main UIA tree) -> dropped per section 5. Next M706 live Notepad++ Replace reversible file-feedback loop (scratch file 2x M706_OLD -> Replace All -> verify M706_NEW on disk -> replace back restore; 3 trials, 0 train).",
+    "evidence": "m705_live_newapps_third.json, M705_RESULTS.md"
    }
   }
  },
