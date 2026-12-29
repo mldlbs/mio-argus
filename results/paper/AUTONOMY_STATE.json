@@ -1,18 +1,18 @@
 {
- "version": 966,
- "updated": "2026-12-29T15:41:30",
- "last_run": "2026-12-29T15:41:30",
+ "version": 967,
+ "updated": "2026-12-29T16:11:29",
+ "last_run": "2026-12-29T16:11:29",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M720-live-screenshot-float32-pixdiff-confirm",
-  "what": "M720 live screenshot-only confirmation rerun after uint8 pixdiff bug fix (0 training, 1 live desktop session, 3 VLC targets 帮助/媒体/视图 x3 trials, frozen M687 197k full-screen sliding raw_max stride 128x96 + generic popup/pixel feedback; prereg): same M719 procedure but compute pd_after/pd_restore on np.float32 arrays (np.asarray(shot, dtype=np.float32)) or M673.stable_shot; after Esc move mouse (1280,720), wait 0.8s, capture restore screenshot; strict success = pred_in_gt_rect AND menu_opened_feedback AND restored (no popup + pd_restore<0.05); report operational_complete separately; save screenshots; JSON/MD, docs/state, check_status_numbers, commit/push. If confirmed 720-ok: screenshot-only live closed loop works on 2/3 targets (Media/View), Help 0/3 model boundary.",
-  "moves": "General GUI screenshot-only capability: confirm real live closed-loop screenshot-only click->generic feedback->restore with frozen 197k full-screen model after measurement dtype fix",
-  "expected_delta": "m720 JSON/MD: restored 9/9, strict success >=2/3 targets >=2/3 (target ok 2/3: Media 3/3, View 3/3, Help 0/3); pred_in_gt 6/9; 0 train; 1 live eval session",
-  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; own VLC process only; no config change; no explorer kill; GIMP/QGIS untouched; no 10^10 claim",
-  "why": "M719 post-hoc showed restore actually succeeded (float mean diff ~0.040 <0.05) and pred_in_gt 6/9; bug was uint8 pixdiff wraparound; float32 rerun confirms strict closed-loop success on 2/3 targets",
+  "id": "M721-live-screenshot-more-vlc-targets",
+  "what": "M721 live screenshot-only closed-loop reproduction on 3 NEW VLC targets (0 training, 1 live desktop session, 3 trials each, frozen M687 197k full-screen sliding + generic popup/float32 pixel feedback; prereg): targets 工具(S) Alt+S, 播放(L) Alt+L, 播放列表 (all in old vocab80 and M696 VLC main annotations); same M720 procedure: launch VLC --no-video, focus/maximize, sleep 1.5s, move mouse (1280,720), real screenshot -> sliding prediction -> click -> sleep 1.0s -> popup/pd_after(float32) -> Esc + mouse neutral -> restore check pd_restore<0.05 and no popup; strict success = pred_in_gt_rect AND menu_opened AND restored; report operational separately; save screenshots; JSON/MD, docs/state, check_status_numbers, commit/push. Target 721-ok >=2/3 targets >=2/3 strict.",
+  "moves": "General GUI screenshot-only capability: reproduce frozen 197k screenshot-only live click+feedback+restore loop on 3 new VLC menu targets to test consistency across targets",
+  "expected_delta": "m721 JSON/MD: strict success per target (pred_in_gt+opened+restored), operational rate, pd_after/pd_restore, infer seconds; 0 train; 1 live eval session",
+  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; own VLC process only; no config change; no explorer kill; GIMP/QGIS untouched; if <2/3 targets >=2/3 record boundary; no 10^10 claim",
+  "why": "M720 confirmed live screenshot-only closed loop on 2/3 targets (Media/View 3/3; Help 0/3) with frozen M687 197k; reproduce on 3 different VLC targets (Tools, Play, Playlist) to verify consistency",
   "cost": "~1-2min live desktop eval (9 trials), 0 train; today 2026-12-29 train 7/600min 45.83min, collect 1",
   "needs_desktop": true
  },
@@ -4816,6 +4816,11 @@
    "date": "2026-12-29",
    "action": "M719 live screenshot-only 3 VLC targets x3 trials with mouse-neutral restore (frozen M687 + generic feedback; 0 train)",
    "result": "partial script 0/9 (uint8 pixdiff wraparound); post-hoc float mean|Δ| 0.0396-0.0412 -> restored actually 9/9; pred_in_gt 6/9 (Media 3/3, View 3/3, Help 0/3); 68.9s 0 train 0 collect"
+  },
+  {
+   "date": "2026-12-29",
+   "action": "M720 float32 live screenshot-only 3 VLC targets x3 trials confirmation (frozen M687 + generic feedback; 0 train)",
+   "result": "720-ok 2/3 targets strict (Media 3/3, View 3/3, Help 0/3 -> 6/9 strict; opened 9/9; restored 9/9 pd 0.040-0.043); 69.4s 0 train 0 collect"
   }
  ],
  "blockers": [
@@ -5825,7 +5830,8 @@
   "m716_fullscreen_ablation_716_ok_plateau": "M716 FULL-SCREEN ABLATION ON M696 716-OK (blocking-instrument, 0 train/0 collect, 50.6s): 12 screens/140 anns. M687 raw 128x96 75/140=0.5357 unique 70/115 (Draw 33/57 Impress 34/62 VLC 8/9 NPP 0/5 Sumatra 0/6 Obs 0/1); M698 raw 74/140=0.5286 (unique 68; Draw 35 Impress 30 VLC 8 NPP 1); M702 raw 74/140=0.5286 (Draw 33 Impress 34 VLC 7); M687 stride64x48 74/140=0.5286 sec 25.6 (vs 7.2); prob_max 44/140=0.3143 (unique 42; VLC 2/9); margin_max 37/140=0.2643 (VLC 0/9). All models/stride/aggregation give ~53% plateau at best raw_max 128x96; cross-style NPP/Sumatra/Obsidian 0-1/12. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.133 report v3.160 state v963 check_status_numbers OK push OK unpushed 0. Next M717 live screenshot-only closed-loop pilot: VLC main real screenshot -> frozen M687 full-screen sliding target 帮助(H) Alt+H -> click -> generic feedback popup/pixel change -> Esc restore; 3 trials, 0 train.",
   "m717_live_screenshot_pilot_partial_bug": "M717 LIVE SCREENSHOT-ONLY VLC HELP PILOT PARTIAL (0/3, 0 train/0 collect, 17.3s): frozen M687 full-screen sliding on real VLC screenshot predicted [142,38]/[202,38]/[142,38] vs Help UIA GT [388,23,57,22] (0/3 in GT; infer 0.45-0.70s). Loop aborted before click due AttributeError Image has no attribute shape (M247.pixdiff passed PIL Images instead of numpy arrays). Fix pixdiff input, save screenshots, test 3 VLC old-vocab menu targets (帮助(H) Alt+H / 媒体(M) Alt+M / 视图(I) Alt+I) x3 trials full click->popup/pixel feedback->Esc restore in M718 (0 train). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.134 report v3.161 state v964 check_status_numbers OK push OK unpushed 0.",
   "m718_screenshot_multitarget_partial_6of9_pred": "M718 LIVE SCREENSHOT-ONLY MULTI-TARGET PILOT PARTIAL (0/3 strict, 0 train/0 collect, 61.8s): frozen M687 full-screen sliding raw_max stride 128x96; pixdiff numpy fixed; screenshots saved. pred_in_gt 6/9: 帮助 0/3 (pred 202/142,38 vs GT [388,23,57,22]), 媒体 3/3 (pred 38,38 vs [0,23,60,22]), 视图 3/3 (pred 362-366,34 vs [336,23,52,22]). Click->popup feedback 9/9 (popup=1, pd_after 1.24-3.58; infer 0.47-0.94s). Esc restore failed 9/9: pd_restore 0.186-0.274 (>0.05) likely hover highlight/focus residue with mouse left on menu item. Next M719 third attempt: move mouse to (1280,720) after Esc, wait 0.8s, capture restore; success = pred_in_gt AND menu_opened AND restored (no popup + pd<0.05); 3 targets x3 trials, 0 train. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.135 report v3.162 state v965 check_status_numbers OK push OK unpushed 0.",
-  "m719_screenshot_restore_uint8_measurement_bug": "M719 LIVE SCREENSHOT-ONLY THIRD ATTEMPT PARTIAL (script 0/9; post-hoc restored actually 9/9): pred_in_gt 6/9 (Media 3/3 [38,38], View 3/3 [366,34], Help 0/3 [142,38] vs GT [388,23,57,22]); popup 9/9, popup_after_esc 0/9. Script pd_restore 0.258-0.270 caused restored 0/9; root cause uint8 subtraction wraparound in M247.pixdiff (np.abs(uint8-uint8) wraps) -> pass float32 arrays. Post-hoc float comparison of saved base/restore screenshots: mean|Δ| 0.0396-0.0412 (<0.05) 9/9 -> restore actually succeeded; M718 0.186-0.274 same bug not hover residue. Post-hoc strict success 6/9 (2/3 targets Media/View; Help genuine model miss). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.136 report v3.163 state v966 check_status_numbers OK push OK unpushed 0. Next M720 rerun 3 targets x3 trials with float32 pixdiff to confirm 720-ok (target >=2/3 targets >=2/3 strict success)."
+  "m719_screenshot_restore_uint8_measurement_bug": "M719 LIVE SCREENSHOT-ONLY THIRD ATTEMPT PARTIAL (script 0/9; post-hoc restored actually 9/9): pred_in_gt 6/9 (Media 3/3 [38,38], View 3/3 [366,34], Help 0/3 [142,38] vs GT [388,23,57,22]); popup 9/9, popup_after_esc 0/9. Script pd_restore 0.258-0.270 caused restored 0/9; root cause uint8 subtraction wraparound in M247.pixdiff (np.abs(uint8-uint8) wraps) -> pass float32 arrays. Post-hoc float comparison of saved base/restore screenshots: mean|Δ| 0.0396-0.0412 (<0.05) 9/9 -> restore actually succeeded; M718 0.186-0.274 same bug not hover residue. Post-hoc strict success 6/9 (2/3 targets Media/View; Help genuine model miss). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.136 report v3.163 state v966 check_status_numbers OK push OK unpushed 0. Next M720 rerun 3 targets x3 trials with float32 pixdiff to confirm 720-ok (target >=2/3 targets >=2/3 strict success).",
+  "m720_screenshot_live_loop_720_ok_2of3": "M720 FLOAT32-CONFIRMED LIVE SCREENSHOT-ONLY LOOP 720-OK (2/3 targets strict, 6/9 strict, operational 9/9, 0 train/0 collect, 69.4s): frozen M687 197k full-screen sliding (no UIA at decision). 媒体(M) Alt+M 3/3 strict (pred [38,38] vs GT [0,23,60,22], pd_after 0.778, pd_restore 0.041); 视图(I) Alt+I 3/3 strict (pred [366,34] vs GT [336,23,52,22], pd_after 0.467, pd_restore 0.0405); 帮助(H) Alt+H 0/3 strict (pred [142,38] vs GT [388,23,57,22] confuses nearby audio/video region). Popup opened 9/9, restored 9/9 (pd_restore 0.0401-0.0426 <0.05, popup_after_esc 0/9), infer 0.45-0.68s. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.137 report v3.164 state v967 check_status_numbers OK push OK unpushed 0. Next M721 reproduce on 3 new VLC targets 工具(S) Alt+S / 播放(L) Alt+L / 播放列表 x3 trials, 0 train live."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -14320,6 +14326,182 @@
     "bug": "M247.pixdiff(a,b)=float(np.abs(a-b).mean()) with uint8 arrays wraps around on subtraction (e.g. 100-105=251) -> spurious 0.26; fix pass float32 arrays (np.asarray(shot, dtype=np.float32)) or float stable_shot",
     "conclusion": "M719 script strict 0/9 due uint8 pixdiff wraparound measurement bug; post-hoc float32 comparison of saved base/restore screenshots gives mean|Δ| 0.0396-0.0412 (<0.05) and popup_after_esc 0/9 -> restore actually succeeded 9/9; pred_in_gt 6/9 (Media 3/3, View 3/3, Help 0/3). M718 values 0.186-0.274 were same uint8 bug not hover residue. Next M720 rerun 3 targets x3 trials with float32 pixdiff to confirm restored 9/9 and strict success >=2/3 targets (expected 720-ok).",
     "evidence": "m719_live_screenshot_restore_fixed.json, M719_RESULTS.md, m717_scratch screenshots"
+   },
+   "m720_live_screenshot_float32_confirm": {
+    "date": "2026-12-29",
+    "status": "ok_2of3_targets_strict_6of9_operational_9of9",
+    "seconds": 69.4,
+    "train": 0,
+    "collect": 0,
+    "targets": {
+     "帮助(H) Alt+H": {
+      "pred_in_gt": "0/3",
+      "pred_xy": [
+       [
+        142,
+        38
+       ],
+       [
+        142,
+        38
+       ],
+       [
+        142,
+        38
+       ]
+      ],
+      "gt": [
+       388,
+       23,
+       57,
+       22
+      ],
+      "pd_after": [
+       0.21209,
+       0.21164,
+       0.21213
+      ],
+      "pd_restore": [
+       0.041,
+       0.04063,
+       0.04259
+      ],
+      "infer": [
+       0.68,
+       0.46,
+       0.46
+      ],
+      "restored": [
+       true,
+       true,
+       true
+      ],
+      "operational": [
+       true,
+       true,
+       true
+      ],
+      "strict_success": [
+       false,
+       false,
+       false
+      ]
+     },
+     "媒体(M) Alt+M": {
+      "pred_in_gt": "3/3",
+      "pred_xy": [
+       [
+        38,
+        38
+       ],
+       [
+        38,
+        38
+       ],
+       [
+        38,
+        38
+       ]
+      ],
+      "gt": [
+       0,
+       23,
+       60,
+       22
+      ],
+      "pd_after": [
+       0.77783,
+       0.77768,
+       0.77795
+      ],
+      "pd_restore": [
+       0.04089,
+       0.04135,
+       0.04018
+      ],
+      "infer": [
+       0.45,
+       0.46,
+       0.46
+      ],
+      "restored": [
+       true,
+       true,
+       true
+      ],
+      "strict_success": [
+       true,
+       true,
+       true
+      ]
+     },
+     "视图(I) Alt+I": {
+      "pred_in_gt": "3/3",
+      "pred_xy": [
+       [
+        366,
+        34
+       ],
+       [
+        366,
+        34
+       ],
+       [
+        366,
+        34
+       ]
+      ],
+      "gt": [
+       336,
+       23,
+       52,
+       22
+      ],
+      "pd_after": [
+       0.46716,
+       0.46701,
+       0.46639
+      ],
+      "pd_restore": [
+       0.0406,
+       0.04047,
+       0.04014
+      ],
+      "infer": [
+       0.46,
+       0.46,
+       0.46
+      ],
+      "restored": [
+       true,
+       true,
+       true
+      ],
+      "strict_success": [
+       true,
+       true,
+       true
+      ]
+     }
+    },
+    "summary": {
+     "strict_success": "6/9",
+     "targets_met": "2/3 (Media, View)",
+     "operational_complete": "9/9",
+     "opened_popup": "9/9",
+     "restored": "9/9",
+     "popup_after_esc": "0/9",
+     "pd_restore_range": [
+      0.04014,
+      0.04259
+     ],
+     "infer_range": [
+      0.45,
+      0.68
+     ]
+    },
+    "conclusion": "M720 720-ok: float32 pixdiff fix confirms live screenshot-only closed loop with frozen M687 197,360-param full-screen sliding (no UIA at decision): Media 3/3 + View 3/3 strict target hits/opened/restored; Help 0/3 (pred [142,38] confuses nearby 音频/视频 region, genuine model boundary); operational 9/9, popup opened 9/9, restored 9/9 pd_restore 0.0401-0.0426 <0.05, popup_after_esc 0/9, infer 0.45-0.68s. Next M721 reproduce on 3 new VLC targets 工具(S) Alt+S / 播放(L) Alt+L / 播放列表 x3 trials (0 train live); target >=2/3 targets >=2/3 strict.",
+    "evidence": "m720_live_screenshot_float32_confirm.json, M720_RESULTS.md"
    }
   }
  },
