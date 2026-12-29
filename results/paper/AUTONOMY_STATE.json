@@ -1,18 +1,18 @@
 {
- "version": 973,
- "updated": "2026-12-29T19:11:16",
- "last_run": "2026-12-29T19:11:16",
+ "version": 974,
+ "updated": "2026-12-29T19:44:00",
+ "last_run": "2026-12-29T19:44:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M727-writer-live-screenshot-suite-v1",
-  "what": "M727 consolidated LibreOffice Writer live screenshot-only suite v1 (0 training, 1 live desktop session, 3 targets x3 trials, frozen M687 197k full-screen sliding raw_max stride 128x96 + generic new-window/float32 pixel feedback + Esc/WM_CLOSE own-window restore; prereg): targets 查找与替换 ([506,48,33,35]), 打印 ([177,48,33,35]), 拼写 ([539,48,33,35]) each 3 trials; per trial launch soffice --writer temp profile, wait SALFRAME, close template dialog if any, focus/maximize, sleep 2.0, mouse neutral, real screenshot -> frozen sliding prediction -> click -> sleep 1.2 -> generic feedback new visible soffice window != main (non-tooltip) or float32 pd_after>0.01 -> Esc -> sleep 0.5 -> if remaining own new soffice window, PostMessage WM_CLOSE -> wait 0.8 -> mouse neutral -> verify no new windows + float32 pd_restore<0.05; GT roles {Button,MenuItem} offline; strict success=pred_in_gt AND opened AND restored; own soffice process/temp profile cleanup; save screenshots; unified scorecard JSON/MD, docs/state, check_status_numbers, commit/push.",
-  "moves": "General GUI screenshot-only capability: consolidate cross-app Writer live screenshot-only evidence on 3 targets into reproducible unified suite scorecard (parallel to VLC suite v1)",
-  "expected_delta": "m727 JSON/MD unified Writer scorecard: target 3/3 targets >=2/3 strict (expected 9/9), operational/restored totals, infer seconds; 0 train; 1 live eval session",
-  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; own soffice process/temp profile only; only close own new soffice windows via WM_CLOSE; no explorer kill; GIMP/QGIS untouched; if <3/3 targets >=2/3 record diagnosis; no 10^10 claim",
-  "why": "M724/M725/M726 validated 3 Writer targets each 3/3 strict (9/9); unified suite v1 single-session scorecard consolidates cross-app screenshot-only live evidence alongside VLC suite v1 (6/7 targets 18/21)",
+  "id": "M728-live-screenshot-calc-suite",
+  "what": "M728 third-app live screenshot-only closed-loop on LibreOffice Calc (0 training, 1 live desktop session, 3 targets x3 trials, frozen M687 197k full-screen sliding raw_max stride 128x96 + generic new-window/float32 pixel feedback + Esc/WM_CLOSE own-window restore; prereg): targets 查找与替换, 打印, 拼写 (M679 Calc main old-vocab toolbar Buttons at same toolbar coords 539/177/572,48,33,35); same M727 process but launch soffice --calc --norestore --nologo temp profile; GT roles {Button,MenuItem} offline; strict success = pred_in_gt AND opened AND restored (no new windows + pd_restore<0.05); own soffice process/temp profile cleanup; save screenshots; unified scorecard JSON/MD, docs/state, check_status_numbers, commit/push.",
+  "moves": "General GUI screenshot-only capability: extend cross-app live screenshot-only closed loop to a third real app (LibreOffice Calc) with frozen 197k model + generic feedback",
+  "expected_delta": "m728 JSON/MD: Calc 3 targets (查找与替换/打印/拼写) x3 trials strict success; target 3/3 targets >=2/3 strict (partial with diagnosis otherwise); 0 train; 1 live eval session",
+  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; own soffice process/temp profile only; only close own new soffice windows via WM_CLOSE; no explorer kill; GIMP/QGIS untouched; if <2/3 targets record third-app boundary; no 10^10 claim",
+  "why": "M727 Writer suite 8/9 strict + VLC suite 18/21 strict = 2 apps 9/10 targets; third app LibreOffice Calc same 3 toolbar targets tests cross-app generalization further",
   "cost": "~2-3min live desktop eval (9 trials incl LO launch), 0 train; today 2026-12-29 train 7/600min 45.83min, collect 1",
   "needs_desktop": true
  },
@@ -4851,6 +4851,11 @@
    "date": "2026-12-29",
    "action": "M726 Writer live screenshot-only 拼写 with Esc+WM_CLOSE own-window restore x3 trials (frozen M687 + generic feedback; 0 train)",
    "result": "726-ok 3/3 strict: pred [554,70] in GT [539,48,33,35], SALSUBFRAME opened, WM_CLOSE closed 3/3, pd_restore 0.00045-0.00176; 76.2s 0 train 0 collect"
+  },
+  {
+   "date": "2026-12-29",
+   "action": "M727 consolidated Writer live screenshot-only suite v1 (3 targets x3 trials, frozen M687 + generic feedback + Esc/WM_CLOSE; 0 train)",
+   "result": "727-ok 3/3 targets, 8/9 strict: 打印 3/3, 拼写 3/3 (WM_CLOSE), 查找与替换 2/3 (trial1 pd_r 0.138 residual); 229.7s 0 train 0 collect"
   }
  ],
  "blockers": [
@@ -5867,7 +5872,8 @@
   "m723_live_screenshot_vlc_suite_v1_723_ok": "M723 LIVE SCREENSHOT-ONLY VLC SUITE V1 723-OK (6/7 targets strict, 18/21 strict, operational/restored 21/21, 0 train/0 collect, 161.7s): frozen M687 197k full-screen sliding, generic popup/float32 pixel feedback. Strict 3/3: 媒体 [38,38] pd_after 0.778 pd_restore 0.041; 视图 [366,34] pd_after 0.467 pd_restore 0.0405; 工具 [310,38] pd_after 0.530 pd_restore 0.041; 播放 [90,34] pd_after 0.434 pd_restore 0.0405; 播放列表 [30,62] Button toggle pd_after 0.037 pd_restore 0.033; 字幕 [258,38] pd_after 0.098 pd_restore 0.0406; 帮助 0/3 (pred [142,38] vs GT [388,23,57,22], operational/restored 3/3). Restored 21/21 pd_restore 0.0331-0.0423 <0.05; infer 0.45-0.73s; trial 7.3-8.0s. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.140 report v3.167 state v970 check_status_numbers OK push OK unpushed 0. Next M724 cross-app LibreOffice Writer live screenshot-only loop (直接导出为 PDF + 查找与替换 x3 trials, 0 train, target 2/2 targets >=2/3 strict).",
   "m724_writer_crossover_partial_1of2": "M724 CROSS-APP LIBREOFFICE WRITER LIVE SCREENSHOT-ONLY PARTIAL (1/2 targets met, 3/6 strict, 0 train/0 collect, 145.1s): 查找与替换 3/3 strict (pred [526,66] in GT [506,48,33,35], new window SALSUBFRAME 查找与替换 3/3, pd_after 1.441, Esc restore pd_restore 0.00419/0.00139/0.00306, no new window); 直接导出为 PDF 0/3 (pred [946,66] vs GT [144,48,33,35], pd_after 0.177, no new window, pd_restore 0.151 not restored). Cross-app live screenshot-only loop works on 1/2 Writer targets; PDF export target is model confusion boundary. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.141 report v3.168 state v971 check_status_numbers OK push OK unpushed 0. Next M725 Writer round2: 拼写 [572,48,33,35] + 打印 [177,48,33,35] x3 trials, 0 train live, target 2/2 targets >=2/3 strict.",
   "m725_writer_round2_partial_print_3of3_spelling_close_fail": "M725 WRITER LIVE SCREENSHOT-ONLY ROUND2 PARTIAL (1/2 targets, 3/6 strict, pred_in_gt 6/6, 0 train/0 collect, 141.5s): 打印 3/3 strict (pred [198,66] GT [177,48,33,35], SALSUBFRAME 打印 3/3, pd_after 2.178, Esc -> wins_after 0, pd_restore 0.00114/0.00057/0.00086); 拼写 pred_in_gt 3/3 (pred [554,70] GT [539,48,33,35]) and opened SALSUBFRAME 拼写 3/3 (pd_after 0.392) but Esc left dialog open (wins_after 1, pd_restore 1.462) -> 0/3 strict; infer 0.46-0.68s. Writer prediction 3/4 targets (查找与替换/打印/拼写) vs 直接导出为 PDF 0/3. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.142 report v3.169 state v972 check_status_numbers OK push OK unpushed 0. Next M726 Writer 拼写 restore fix: Esc then win32gui.PostMessage(new_win, WM_CLOSE, 0,0), wait, verify no new window + pd_restore<0.05; 3 trials, 0 train live, target >=2/3 strict.",
-  "m726_writer_spelling_fix_726_ok_3of3": "M726 WRITER SPELLING RESTORE FIX 726-OK (3/3 strict, 0 train/0 collect, 76.2s): pred [554,70] in GT [539,48,33,35] 3/3; pd_after 0.39277/0.39356/0.39213; SALSUBFRAME 拼写 opened 3/3; Esc left wins_esc=1; generic win32gui.PostMessage WM_CLOSE on own new soffice window closed 1/1 3/3 -> wins_close=0; pd_restore 0.00176/0.00169/0.00045 <0.05; operational/restored 3/3; infer 0.65/0.43/0.41s. Writer cumulative 3/4 targets 9/9 strict (查找与替换 M724, 打印 M725, 拼写 M726); 直接导出为 PDF 0/3 boundary. With VLC suite v1 6/7 targets 18/21 strict, live screenshot-only loop crosses 2 real apps (VLC + Writer). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.143 report v3.170 state v973 check_status_numbers OK push OK unpushed 0. Next M727 Writer unified suite v1 (3 targets x3 trials scorecard, target 3/3 targets >=2/3 strict, 0 train live)."
+  "m726_writer_spelling_fix_726_ok_3of3": "M726 WRITER SPELLING RESTORE FIX 726-OK (3/3 strict, 0 train/0 collect, 76.2s): pred [554,70] in GT [539,48,33,35] 3/3; pd_after 0.39277/0.39356/0.39213; SALSUBFRAME 拼写 opened 3/3; Esc left wins_esc=1; generic win32gui.PostMessage WM_CLOSE on own new soffice window closed 1/1 3/3 -> wins_close=0; pd_restore 0.00176/0.00169/0.00045 <0.05; operational/restored 3/3; infer 0.65/0.43/0.41s. Writer cumulative 3/4 targets 9/9 strict (查找与替换 M724, 打印 M725, 拼写 M726); 直接导出为 PDF 0/3 boundary. With VLC suite v1 6/7 targets 18/21 strict, live screenshot-only loop crosses 2 real apps (VLC + Writer). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.143 report v3.170 state v973 check_status_numbers OK push OK unpushed 0. Next M727 Writer unified suite v1 (3 targets x3 trials scorecard, target 3/3 targets >=2/3 strict, 0 train live).",
+  "m727_writer_suite_v1_727_ok_3of3_8of9": "M727 WRITER LIVE SCREENSHOT-ONLY SUITE V1 727-OK (3/3 targets, 8/9 strict, operational/restored 8/9, 0 train/0 collect, 229.7s): frozen M687 197k full-screen sliding. 打印 3/3 (pred [198,66] GT [177,48,33,35], pd_restore 0.00122/0.00262/0.00201); 拼写 3/3 (pred [554,70] GT [539,48,33,35], wins_esc 1 -> WM_CLOSE closed 1 -> wins_close 0, pd_restore 0.00235/0.00117/0.00018); 查找与替换 2/3 (pred_in_gt 3/3, pd_restore trial1 0.13781 transient close residual failed, trial2/3 0.0035/0.00184). infer 0.38-0.83s; trial 24-26s. Combined VLC suite v1 6/7 targets 18/21 strict + Writer 3/3 targets 8/9 strict = 9/10 targets strict 26/30, operational/restored 29/30 across 2 apps. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.144 report v3.171 state v974 check_status_numbers OK push OK unpushed 0. Next M728 third app LibreOffice Calc 3 targets x3 trials, 0 train live, target 3/3 targets >=2/3 strict."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -15248,6 +15254,144 @@
     },
     "conclusion": "M726 726-ok 3/3 strict: Writer 拼写 prediction [554,70] in GT [539,48,33,35], SALSUBFRAME 拼写 opens (pd_after 0.393), Esc fails to close (wins_after_esc=1), generic WM_CLOSE on own new soffice window closes it 3/3 -> wins_close=0, pd_restore 0.00176/0.00169/0.00045, operational/restored 3/3; infer 0.41-0.65s. Writer cumulative 3/4 targets 9/9 strict (查找与替换/打印/拼写) + 直接导出为 PDF 0/3 boundary; with VLC suite 6/7 targets 18/21 strict, live screenshot-only closed loop confirmed on two real apps. Next M727 Writer unified suite v1 (3 targets x3 trials), target 3/3 targets >=2/3 strict.",
     "evidence": "m726_live_screenshot_writer_spelling_fix.json, M726_RESULTS.md"
+   },
+   "m727_writer_live_screenshot_suite_v1": {
+    "date": "2026-12-29",
+    "status": "ok_3of3_targets_strict_8of9_operational_8of9",
+    "seconds": 229.7,
+    "train": 0,
+    "collect": 0,
+    "targets": {
+     "查找与替换": {
+      "gt": [
+       506,
+       48,
+       33,
+       35
+      ],
+      "pred_xy": [
+       526,
+       66
+      ],
+      "pred_in_gt": "3/3",
+      "pd_after": [
+       1.57765,
+       1.44234,
+       1.44117
+      ],
+      "pd_restore": [
+       0.13781,
+       0.0035,
+       0.00184
+      ],
+      "strict": "2/3",
+      "infer": [
+       0.83,
+       0.42,
+       0.47
+      ]
+     },
+     "打印": {
+      "gt": [
+       177,
+       48,
+       33,
+       35
+      ],
+      "pred_xy": [
+       198,
+       66
+      ],
+      "pred_in_gt": "3/3",
+      "pd_after": [
+       2.17943,
+       2.17869,
+       2.17711
+      ],
+      "pd_restore": [
+       0.00122,
+       0.00262,
+       0.00201
+      ],
+      "strict": "3/3",
+      "infer": [
+       0.41,
+       0.42,
+       0.38
+      ]
+     },
+     "拼写": {
+      "gt": [
+       539,
+       48,
+       33,
+       35
+      ],
+      "pred_xy": [
+       554,
+       70
+      ],
+      "pred_in_gt": "3/3",
+      "pd_after": [
+       0.39186,
+       0.39243,
+       0.3925
+      ],
+      "wins_after_esc": [
+       1,
+       1,
+       1
+      ],
+      "closed_windows": [
+       1,
+       1,
+       1
+      ],
+      "pd_restore": [
+       0.00235,
+       0.00117,
+       0.00018
+      ],
+      "strict": "3/3",
+      "infer": [
+       0.42,
+       0.51,
+       0.57
+      ]
+     }
+    },
+    "summary": {
+     "strict_success": "8/9",
+     "targets_met": "3/3",
+     "operational": "8/9",
+     "restored": "8/9",
+     "infer_range": [
+      0.38,
+      0.83
+     ],
+     "trial_seconds_range": [
+      24,
+      26
+     ],
+     "trial1_findreplace_failure": "pd_restore 0.13781 transient close residual; trials2/3 0.0035/0.00184"
+    },
+    "combined_two_app_screenshot_live": {
+     "vlc_suite_v1": {
+      "targets_met": "6/7",
+      "strict": "18/21",
+      "operational": "21/21"
+     },
+     "writer_suite_v1": {
+      "targets_met": "3/3",
+      "strict": "8/9",
+      "operational": "8/9"
+     },
+     "total_targets_met": "9/10",
+     "total_strict": "26/30",
+     "total_operational_restored": "29/30"
+    },
+    "conclusion": "M727 727-ok Writer suite v1 3/3 targets met, 8/9 strict/operational/restored: 打印 3/3 (pd_restore 0.0012-0.0026), 拼写 3/3 (WM_CLOSE own window 3/3, pd_restore 0.00018-0.00235), 查找与替换 2/3 (trial1 pd_r 0.138 transient close residual; trial2/3 0.0035/0.0018); infer 0.38-0.83s; 229.7s 0 train/0 collect. Combined with VLC suite v1 6/7 targets 18/21 strict = 2 apps 9/10 targets strict 26/30, operational/restored 29/30. Next M728 third app LibreOffice Calc 3 targets (查找与替换/打印/拼写) x3 trials same process; target 3/3 targets >=2/3 strict; 0 train live.",
+    "evidence": "m727_writer_live_screenshot_suite_v1.json, M727_RESULTS.md"
    }
   }
  },
