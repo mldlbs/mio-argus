@@ -1,19 +1,19 @@
 {
- "version": 987,
- "updated": "2026-12-30T02:09:47",
- "last_run": "2026-12-30T02:09:47",
+ "version": 988,
+ "updated": "2026-12-30T02:44:23",
+ "last_run": "2026-12-30T02:44:23",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M738-m698-97screen-boundary-guarded-retest",
-  "what": "M738 guarded live boundary retest with M698 97-screen 197k policy (0 training, 1 live desktop session, 5 targets x3 trials = 15 trials; prereg): M698 checkpoint policy_gui_ground_m698_crop_v10.pt (merged 97 screens M679-M686+M696, old vocab80 V=80, GuiGroundV5 197,360 params, train 251.4s; HOLDOUT_APPS still includes sumatrapdf -> Sumatra remains explicit holdout; train sanity crop Draw 95.83%/Impress 100%/Writer 80.18%/Calc 69.79%). Targets: VLC 帮助 (GT [388,23,57,22] Button/MenuItem, M723 pattern), Writer 直接导出为 PDF (GT [144,48,33,35]), Draw 图像 (GT [646,48,33,35], raw UIA 图像…), SumatraPDF 打开 (GT [2,26,28,26], raw 打开 (Ctrl + O)) and 打印 (GT [30,26,28,26], raw 打印 (Ctrl + P)). Same guarded flows as M737: universal client-area mask guard (GetClientRect+ClientToScreen inset 2px, never click outside client), frozen M698 full-screen sliding raw_max stride 128x96 (no UIA/GT at decision), generic new-window/Qt popup/float32 pd_after>0.01 feedback, Esc + WM_CLOSE own new windows, verify no new own window + pd_restore<0.05, non-own visible-window snapshot guard; own VLC/soffice/SumatraPDF processes & temp profiles/PDFs cleanup; output results/computer_use/m738_m698_boundary_guarded.json + MD scorecard; docs/state, check_status_numbers, commit/push.",
-  "moves": "General GUI screenshot-only capability + specialized 197k policy: test whether 97-screen training (including M696 Impress/Draw) fixes in-domain grounding boundaries (Writer PDF/Draw 图像/VLC 帮助) under universal client-area guard, and re-check SumatraPDF holdout 打开/打印",
-  "expected_delta": "m738 JSON/MD: >=2 of 3 in-domain boundaries (Writer PDF/Draw 图像/VLC 帮助) reach >=2/3 strict AND guard_violations=0; SumatraPDF holdout 打开/打印 reported honestly (expected OOD boundary); 0 train; 1 live eval session ~4-5min",
-  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; clicks only inside foreground app client rect; own processes/temp profiles/PDFs only; close only own new windows via WM_CLOSE (if induced OS window appears close that single window safely and record guard violation); no explorer kill; GIMP/QGIS untouched; if <2 in-domain boundaries pass record that 97-screen data lever insufficient; no 10^10 claim",
-  "why": "M737 19/20 targets strict but 4 model grounding boundaries remain (VLC 帮助 0/3, Writer PDF 0/3, Draw 图像 0/3, Sumatra 打印 0/3); M698 97-screen checkpoint adds M696 Impress/Draw screens and reports Draw 95.83% / Impress 100% / Writer 80.18% crop sanity while keeping Sumatra holdout -> targeted test of data lever",
-  "cost": "~4-5min live desktop eval (15 trials incl LO/VLC/Sumatra launches), 0 train; today 2026-12-30 train 0/600min, collect 0",
+  "id": "M739-m698-97screen-full-guarded-suite-v5",
+  "what": "M739 full guarded live screenshot-only suite v5 with M698 97-screen 197k specialized policy (0 training, 1 live desktop session, 6 apps / 21 targets x3 trials = 63 trials; prereg): M737 20 targets (VLC 6: 媒体(M) Alt+M/视图(I) Alt+I/工具(S) Alt+S/播放(L) Alt+L/播放列表/字幕(T) Alt+T; Writer 3: 查找与替换/打印/拼写; Calc 5: 查找与替换/打印/拼写/直接导出为 PDF/打印预览; Impress 2: 直接导出为 PDF/打印 template close; Draw 2: 直接导出为 PDF/打印; SumatraPDF 2: 打开/打印 temp PDF launch) + Draw 图像 [646,48,33,35] = 21 targets. Frozen M698 checkpoint policy_gui_ground_m698_crop_v10.pt; universal client-area mask guard (GetClientRect+ClientToScreen inset 2px, never click outside) + non-own visible-window snapshot guard; full-screen sliding raw_max stride 128x96 (no UIA/GT at decision); generic new-window/Qt popup/float32 pixel feedback + Esc/WM_CLOSE own windows; verify pd_restore<0.05; own processes/temp profiles/temp PDFs cleanup; output results/computer_use/m739_m698_full_suite_v5_guarded.json + MD scorecard; docs/state, check_status_numbers, commit/push.",
+  "moves": "General GUI screenshot-only capability + specialized 197k policy: measure complete 6-app/21-target guarded live coverage of M698 97-screen policy including fixed Draw 图像 and check for regressions vs M687 M737 baseline (19/20 targets)",
+  "expected_delta": "m739 JSON/MD: 6 apps 21 targets 63 trials; target >=19/21 targets >=2/3 strict AND guard_violations=0 AND no non-own new windows (expected 20/21 targets: M737 19/20 + Draw 图像 3/3; strict 60/63, operational 60/63, restored 63/63; M698 regressions if any reported honestly); 0 train; 1 live eval session ~18-20min",
+  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; clicks only inside foreground app client rect; own processes/temp profiles/PDFs only; close only own new windows via WM_CLOSE (if induced OS window appears close that single window safely and record guard violation); no explorer kill; GIMP/QGIS untouched; if M698 regresses >2 targets record partial and keep M687/M737 as primary; no 10^10 claim",
+  "why": "M738 showed M698 97-screen checkpoint fixes Draw 图像 3/3 and keeps SumatraPDF 打开 3/3 with guard 0; full 21-target suite v5 establishes whether M698 is a better specialized policy coverage upper bound or has regressions vs M687 M737",
+  "cost": "~18-20min live desktop eval (63 trials incl LO/VLC/Sumatra launches), 0 train; today 2026-12-30 train 0/600min, collect 0",
   "needs_desktop": true
  },
  "attempts": [
@@ -4921,6 +4921,11 @@
    "date": "2026-12-30",
    "action": "M738 prep (anti-jitter 7m51s<20min): wrote prereg + M698 97-screen boundary guarded retest script; no live eval this run",
    "result": "prep only (no live eval/training/collection this run); M738 queued next run"
+  },
+  {
+   "date": "2026-12-30",
+   "action": "M738 M698 97-screen boundary guarded live retest (VLC 帮助/Writer PDF/Draw 图像/SumatraPDF 打开+打印 x3=15 trials; frozen M698 + client-area guard; 0 train)",
+   "result": "partial indomain 1/3: Draw 图像 3/3 strict fixed, SumatraPDF 打开 3/3 strict, VLC 帮助 0/3 wrong menu restored, Writer PDF 0/3 restore fail, SumatraPDF 打印 0/3; total strict 6/15 operational 9/15 restored 12/15 guard 0 nonown 0; 223.1s 0 train 0 collect; 97-screen lever insufficient"
   }
  ],
  "blockers": [
@@ -5951,7 +5956,8 @@
   "m735_sumatrapdf_holdout_ood_boundary_safety_lesson": "M735 6TH APP SUMATRAPDF (M687 explicit HOLDOUT_APPS non-LO C++) LIVE SCREENSHOT-ONLY PARTIAL 0/2 targets, 0/6 strict, operational/restored 3/6, 0 train/0 collect, 52.7s: 打开 GT [2,26,28,26] pred 3/3 bottom [1210,1410]/[1214,1414]/[1214,1414] in_gt 0/3, pd_after 0.883-0.960, no new windows, pd_restore 0.0427/0.0186/0.00915 restored 3/3 but wrong action -> strict 0/3; 打印 GT [30,26,28,26] pred [2362,1426]/[1298,1430]/[2362,1426] in_gt 0/3, pd_after 2.794/7.513/4.469, pd_restore 4.829/0.387/4.458 restored 0/3 -> strict 0/3. [2362,1426] x2 hit taskbar system tray icon and opened Windows Security window (not own app); post-run WM_CLOSE to hwnd 170002838 only, verified still visible False + desktop clean; own SumatraPDF 6 pids killed + temp PDFs removed; explorer/GIMP/QGIS untouched. Post-hoc heat: 打开 GT [18,38] rank 3 0.266; masking taskbar y>=1380 makes top in-window [18,38] inside GT; 打印 top in-window [90,34] not GT, GT score -7.610 OOD boundary. Confirms M715 Sumatra 0/6; M734 54/54 does not extrapolate to non-LO holdout. Budget today 2026-12-30 train 0/600min, collect 0. GOAL v3.152 report v3.179 state v984 check_status_numbers OK push OK unpushed 0. Next M736 generic client-area guard retest (mask heat grid to GetClientRect+ClientToScreen, never click out_of_client; 打开/打印 x3; 736-ok if 打开 >=2/3 strict AND guard_violations=0; 0 train live).",
   "m736_sumatrapdf_clientguard_736_ok_open_3of3_guard_0": "M736 SUMATRAPDF CLIENT-AREA GUARD RETEST 736-OK (打开 3/3 strict, total 3/6 strict, operational 3/6, restored 6/6, guard_violations 0, 0 train/0 collect, 51.7s): client rect [2,-6,2558,1389] via GetClientRect+ClientToScreen (excludes taskbar y>=1390). 打开 GT [2,26,28,26]: raw unmasked [1234,1410] x3 -> masked pred [18,38] x3, pred_in_client 3/3, pred_in_gt 3/3, pd_after 3.87076/3.87423/3.87392, #32770 打开 dialog x3 Esc closed, pd_restore 0.00161/0.00155/0.00148 -> 3/3 strict. 打印 GT [30,26,28,26]: raw [2362,1422] x3 -> masked [90,34] x3 in client but not GT, pd_after 0.00146/0.00013/0.00186 (<0.01 no feedback), restored pd_restore 0.00171/0.00043/0.00205 -> 0/3 strict (OOD grounding boundary). nonown_new_windows [] 6/6, no taskbar/OS window events. Budget 2026-12-30 train 0/600min, collect 0. GOAL v3.153 report v3.180 state v985 check_status_numbers OK push OK unpushed 0. Next M737 6-app unified guarded live suite v4: 20 targets x3=60 trials single session (VLC6+Writer3+Calc5+Impress2+Draw2+Sumatra2), all client-area guard, target >=18/20 targets >=2/3 strict AND guard_violations=0 AND no non-own windows; expected 19/20 targets (57/60 strict, 57/60 operational, 60/60 restored); ~18-20min live, 0 train.",
   "m737_guarded_suite_v4_737_ok_19of20_57of60_guard0": "M737 6-APP GUARDED LIVE SCREENSHOT-ONLY SUITE V4 737-OK (19/20 targets, strict 57/60, operational 57/60, restored 60/60, pred_in_client 60/60, guard_violations 0, nonown_new 0, 0 train/0 collect, 1057.3s ~17.6min): universal client-area mask guard on all apps. VLC6 18/18 + Writer3 9/9 + Calc5 15/15 + Impress2 6/6 (template close 6/6) + Draw2 6/6 all strict; SumatraPDF holdout 打开 3/3 strict (raw [1234,1410]->masked [18,38] in GT [2,26,28,26], #32770 dialog, pd_restore 0.00087-0.00211), 打印 0/3 strict (raw [2362,1422]->masked [90,34] not GT [30,26,28,26], pd_after <=0.00091 no feedback, restored 3/3) -> only failing target OOD boundary. pd_restore all <0.05, infer 0.38-0.61s, trial 7.16-28.13s. Known boundaries not included: VLC 帮助 0/3, Writer PDF 0/3, Impress 拼写 0/6, Draw 图像 0/3. Budget 2026-12-30 train 0/600min, collect 0. GOAL v3.154 report v3.181 state v986 check_status_numbers OK push OK unpushed 0. Next M738 M698 97-screen 197k (Sumatra still holdout) boundary guarded retest: VLC 帮助 + Writer PDF + Draw 图像 + Sumatra 打开/打印 x3=15 trials; 738-ok if >=2 of 3 in-domain boundaries reach >=2/3 strict AND guard=0; ~4-5min live, 0 train.",
-  "m738_prep_prereg_script_anti_jitter": "M738 PREP ONLY (anti-jitter: run start 2026-12-30 02:08:59 vs last_run 2026-12-30T02:01:08 = 7m51s <20min -> no live eval/training/collection this run). Wrote results/paper/M738_PREREG.md + experiments/computer_use/m738_m698_boundary_guarded.py (transformed from M737 guarded suite: M698 checkpoint policy_gui_ground_m698_crop_v10.pt, 5 boundary targets VLC 帮助(H) Alt+H / Writer 直接导出为 PDF / Draw 图像 / SumatraPDF 打开+打印 x3=15 trials; universal client-area mask guard + nonown window snapshot guard; verdict 738-ok if >=2 of 3 in-domain boundaries reach >=2/3 strict AND guard_violations=0 AND nonown=0; Sumatra still M698 explicit holdout HOLDOUT_APPS). py_compile OK. Budget today unchanged 2026-12-30 train 0/600min, collect 0. M738 queued to launch next run >=20min after this last_run."
+  "m738_prep_prereg_script_anti_jitter": "M738 PREP ONLY (anti-jitter: run start 2026-12-30 02:08:59 vs last_run 2026-12-30T02:01:08 = 7m51s <20min -> no live eval/training/collection this run). Wrote results/paper/M738_PREREG.md + experiments/computer_use/m738_m698_boundary_guarded.py (transformed from M737 guarded suite: M698 checkpoint policy_gui_ground_m698_crop_v10.pt, 5 boundary targets VLC 帮助(H) Alt+H / Writer 直接导出为 PDF / Draw 图像 / SumatraPDF 打开+打印 x3=15 trials; universal client-area mask guard + nonown window snapshot guard; verdict 738-ok if >=2 of 3 in-domain boundaries reach >=2/3 strict AND guard_violations=0 AND nonown=0; Sumatra still M698 explicit holdout HOLDOUT_APPS). py_compile OK. Budget today unchanged 2026-12-30 train 0/600min, collect 0. M738 queued to launch next run >=20min after this last_run.",
+  "m738_m698_boundary_partial_indomain_1of3_draw_fixed": "M738 M698 97-SCREEN SPECIALIZED POLICY BOUNDARY GUARDED RETEST PARTIAL (indomain_met 1/3 < 2/3; total strict 6/15, operational 9/15, restored 12/15, guard_violations 0, nonown_new 0, 0 train/0 collect, 223.1s): Draw 图像 3/3 strict (pred [662,66] in GT [646,48,33,35], raw [902,1410] masked, pd_after 4.45 file dialog, pd_restore 0.00063-0.00186) -> 97-screen data lever fixed in-domain Draw 图像; SumatraPDF 打开 3/3 strict (pred [18,38] in GT [2,26,28,26], raw [1238,1418] masked, #32770 打开, pd_restore 0.00063-0.00119); VLC 帮助 0/3 (pred [90,34] vs GT [388,23,57,22], wrong menu restored 3/3, operational 3/3 hides semantic error); Writer PDF 0/3 (pred [942,66] vs GT [144,48,33,35], pd_restore 0.148-0.150 not restored); SumatraPDF 打印 0/3 (pred [406,50] vs GT [30,26,28,26], no feedback, restored 3/3). 97-screen lever insufficient overall; M687/M737 (19/20 targets 57/60 strict guard 0) remains main leave-one-app-out evidence. Budget 2026-12-30 train 0/600min collect 0. GOAL v3.155 report v3.182 state v988 check_status_numbers OK push OK unpushed 0. Next M739 M698 full guarded suite v5: 6 apps 21 targets (M737 20 + Draw 图像) x3=63 trials single session; target >=19/21 targets >=2/3 strict AND guard=0 AND nonown=0; expected 20/21 targets (strict 60/63, operational 60/63, restored 63/63); ~18-20min live, 0 train."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -16849,6 +16855,200 @@
     },
     "conclusion": "M737 737-ok 6-app guarded suite v4: single session 60 trials, all clicks inside app client area, 0 guard violations, 0 non-own windows. 19/20 targets met (strict 57/60, operational 57/60, restored 60/60): VLC6+Writer3+Calc5+Impress2+Draw2 all 3/3 plus SumatraPDF 打开 3/3 (guarded raw [1234,1410]->[18,38] in GT); only failure SumatraPDF 打印 0/3 OOD boundary. Universal client mask didn't change predictions for already-working targets. Tasks remain static/menu old-vocab80 click+feedback+restore; not screenshot-only general GUI solved or 10^10. Next M738 M698 97-screen 197k specialized policy boundary guarded retest on VLC 帮助/Writer PDF/Draw 图像/Sumatra 打开+打印 x3; 738-ok if >=2 of 3 in-domain boundaries reach >=2/3 strict AND guard=0; ~4-5min live, 0 train.",
     "evidence": "m737_crossapp_live_screenshot_suite_v4.json, M737_RESULTS.md"
+   },
+   "m738_m698_boundary_guarded": {
+    "date": "2026-12-30",
+    "status": "partial_indomain_1of3_total_strict_6of15_guard_0",
+    "seconds": 223.1,
+    "train": 0,
+    "collect": 0,
+    "model": "frozen M698 GuiGroundV5 197,360 params vocab80 (97 screens M679-M686+M696; HOLDOUT_APPS still includes sumatrapdf)",
+    "targets": {
+     "Draw 图像": {
+      "gt": [
+       646,
+       48,
+       33,
+       35
+      ],
+      "raw_unmasked_xy": [
+       902,
+       1410
+      ],
+      "pred_xy": [
+       662,
+       66
+      ],
+      "pred_in_gt": "3/3",
+      "pd_after": [
+       4.45318,
+       4.45163,
+       4.45216
+      ],
+      "pd_restore": [
+       0.00186,
+       0.00063,
+       0.00178
+      ],
+      "restored": "3/3",
+      "strict": "3/3",
+      "infer": [
+       0.39,
+       0.39,
+       0.39
+      ],
+      "note": "97-screen data lever fixed in-domain Draw 图像 (0/3->3/3)"
+     },
+     "VLC 帮助(H) Alt+H": {
+      "gt": [
+       388,
+       23,
+       57,
+       22
+      ],
+      "pred_xy": [
+       90,
+       34
+      ],
+      "pred_in_gt": "0/3",
+      "pd_after": [
+       0.4337,
+       0.43434,
+       0.43506
+      ],
+      "pd_restore": [
+       0.04107,
+       0.03955,
+       0.03993
+      ],
+      "restored": "3/3",
+      "strict": "0/3",
+      "infer": [
+       0.59,
+       0.39,
+       0.39
+      ],
+      "note": "wrong menu; operational 3/3 hides semantic error"
+     },
+     "Writer 直接导出为 PDF": {
+      "gt": [
+       144,
+       48,
+       33,
+       35
+      ],
+      "pred_xy": [
+       942,
+       66
+      ],
+      "pred_in_gt": "0/3",
+      "pd_after": [
+       0.17614,
+       0.17763,
+       0.17844
+      ],
+      "pd_restore": [
+       0.14831,
+       0.14911,
+       0.15033
+      ],
+      "restored": "0/3",
+      "strict": "0/3",
+      "infer": [
+       0.4,
+       0.39,
+       0.39
+      ],
+      "note": "same class mislocation as M687 [946,66]; restore fails"
+     },
+     "SumatraPDF 打开": {
+      "gt": [
+       2,
+       26,
+       28,
+       26
+      ],
+      "raw_unmasked_xy": [
+       1238,
+       1418
+      ],
+      "pred_xy": [
+       18,
+       38
+      ],
+      "pred_in_gt": "3/3",
+      "pd_after": [
+       3.86562,
+       3.86981,
+       3.87041
+      ],
+      "new_window": "#32770 打开 x3",
+      "pd_restore": [
+       0.00063,
+       0.00119,
+       0.00118
+      ],
+      "restored": "3/3",
+      "strict": "3/3",
+      "infer": [
+       0.39,
+       0.38,
+       0.38
+      ]
+     },
+     "SumatraPDF 打印": {
+      "gt": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "raw_unmasked_xy": [
+       2366,
+       1418
+      ],
+      "pred_xy": [
+       406,
+       50
+      ],
+      "pred_in_gt": "0/3",
+      "pd_after": [
+       0.0023,
+       0.00022,
+       0.00101
+      ],
+      "pd_restore": [
+       0.00222,
+       0.00025,
+       0.00164
+      ],
+      "restored": "3/3",
+      "strict": "0/3",
+      "infer": [
+       0.39,
+       0.39,
+       0.38
+      ],
+      "note": "no feedback; OOD boundary persists"
+     }
+    },
+    "summary": {
+     "indomain_boundaries_met": "1/3",
+     "criteria": "738-ok requires >=2/3 in-domain boundaries",
+     "strict": "6/15",
+     "operational": "9/15",
+     "restored": "12/15",
+     "guard_violations": 0,
+     "nonown_new_windows": 0,
+     "pred_in_client": "15/15",
+     "infer_range": [
+      0.38,
+      0.59
+     ]
+    },
+    "decision": "97-screen data lever insufficient overall (1/3 < 2/3): fixed Draw 图像 3/3 and maintained Sumatra 打开 3/3, but Writer PDF 0/3 and VLC 帮助 0/3 remain; M687/M737 remains main leave-one-app-out evidence; M698 candidate specialized policy incl Draw 图像 needs full suite regression check.",
+    "conclusion": "M738 partial indomain 1/3 (total strict 6/15, operational 9/15, restored 12/15, guard 0, nonown 0, 223.1s): Draw 图像 3/3 strict (pred [662,66] GT [646,48,33,35], raw [902,1410] masked, pd_restore <=0.00186), Sumatra 打开 3/3 strict (pred [18,38] GT [2,26,28,26], raw [1238,1418] masked); VLC 帮助 0/3 (pred [90,34] wrong menu, restored), Writer PDF 0/3 (pred [942,66], pd_restore 0.148-0.150 not restored), Sumatra 打印 0/3 (pred [406,50] no feedback). Next M739 M698 full guarded suite v5: 6 apps 21 targets (M737 20 + Draw 图像) x3=63 trials single session; target >=19/21 targets >=2/3 strict AND guard=0 AND nonown=0; expected 20/21 targets (strict 60/63, operational 60/63, restored 63/63); ~18-20min live, 0 train.",
+    "evidence": "m738_m698_boundary_guarded.json, M738_RESULTS.md"
    }
   }
  },
