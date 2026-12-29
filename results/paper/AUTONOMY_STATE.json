@@ -1,19 +1,19 @@
 {
- "version": 954,
- "updated": "2026-12-29T09:43:25",
- "last_run": "2026-12-29T09:43:25",
+ "version": 955,
+ "updated": "2026-12-29T10:14:09",
+ "last_run": "2026-12-29T10:14:09",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M708-live-suite-round2-fixed",
-  "what": "M708 fixed live rerun of M707 tasks (0 training, 1 live desktop session, 3 trials/task, frozen M220 7.7k ranker + generic feedback): (1) VS Code Settings search: temp user-data-dir + note launch, focus, click editor, baseline UIA stabilization, Ctrl+, wait 2s, Ctrl+F to focus settings search box, paste 'word wrap', verify UIA/text change (wrap/自动换行/TreeItem count/pd), clear Ctrl+A Backspace + Esc, Ctrl+W close settings, stabilization, restore pd<0.05 removed==0 added<=2; (2) Firefox about:addons: same M707 Edit-only search flow, restore criterion pd_restore<0.05 removed==0 nav unchanged added<=6 recording dynamic chrome samples; (3) VLC Preferences: launch VLC, Ctrl+P, wait up to 6s for visible window class==Qt5QWindowIcon != main with non-empty title (exclude MicrosoftWindowsTooltip), capture UIA (~88 cands), M.click_text frozen ranker click 关闭/Cancel, verify dialog closed + main pd<0.05 removed==0 added<=2 record sample. Write JSON/MD, docs/state, check_status_numbers, commit/push.",
-  "moves": "General GUI live capability: complete round-2 app/page task evidence (VS Code Settings search, Firefox addons search, VLC Preferences cancel strict restore) after locator fixes",
-  "expected_delta": "m708 JSON/MD: >=2/3 tasks achieve >=2/3 success with restore verification; 3 new live task/page results; 0 train; 1 live eval session",
-  "stop_rule": "live eval only 0 train; desktop check must pass else abort partial; own processes/temp profiles cleaned; VLC cancel only no config change; no explorer kill; GIMP/QGIS untouched; if <2/3 tasks record diagnosis; no 10^10 claim",
-  "why": "M707 partial 1/3 but failure causes exact: VS Code settings search box not UIA Edit (use Ctrl+F), Firefox back/forward chrome async (tolerate recorded <=6 dynamic), VLC tooltip window collision (filter Qt5QWindowIcon non-empty title); fixes should yield >=2/3 tasks",
-  "cost": "~4-6min live desktop eval (incl 42s M220 build), 0 train; today 2026-12-29 train 7/600min 45.83min, collect 1",
+  "id": "M709-vscode-settings-restore-fixed",
+  "what": "M709 third/fixed live task for VS Code Settings UI search+restore (0 training, 1 live desktop session, 3 trials, frozen M220 7.7k ranker + generic feedback; prereg): launch vscode temp user-data-dir + scratch note, focus/maximize, click editor via client rect, baseline UIA stabilization; Ctrl+, wait 2s opens Settings tab; stabilize on Settings page and capture settings_base_cands/settings_base_shot (do NOT require closing tab); Ctrl+F focus settings search, paste 'word wrap', verify wrap hits (Editor Word Wrap...) / UIA change / pd>0.01; Ctrl+A Backspace clear + Esc, wait 1.0s; compare to settings_base: restored = pd_restore<0.05 AND removed==0 AND added<=2 (record residual sample e.g. Downloading Code update); success = typed_effect and restored; cleanup Ctrl+W/close own vscode process tree + temp profile. Write JSON/MD, docs/state, check_status_numbers, commit/push.",
+  "moves": "General GUI live capability: complete VS Code Settings search restore evidence (third attempt; settings-page baseline comparison) to finish round-2 app/page tasks",
+  "expected_delta": "m709 JSON/MD: VS Code Settings search+restore >=2/3 success with restore verdict vs settings-open baseline; 0 train; 1 live eval session",
+  "stop_rule": "live eval only 0 train; desktop check must pass else abort partial; own processes/temp profiles cleaned; no explorer kill; GIMP/QGIS untouched; this is 3rd attempt on this task -> if <2/3 record boundary and drop; no 10^10 claim",
+  "why": "M708 showed VS Code Settings search works 3/3 via Ctrl+F (8 wrap hits) and restore failed only because baseline was pre-Ctrl+, state while Ctrl+W went to Welcome; using settings-open baseline should validate the generic clear-search restore loop",
+  "cost": "~2-3min live desktop eval (incl 42-55s M220 build), 0 train; today 2026-12-29 train 7/600min 45.83min, collect 1",
   "needs_desktop": true
  },
  "attempts": [
@@ -4756,6 +4756,11 @@
    "date": "2026-12-29",
    "action": "M707 live suite round 2: VS Code Settings search / Firefox about:addons search / VLC Preferences cancel (0 train)",
    "result": "partial 1/3 tasks met: Firefox addons 2/3 (pd_r 0.043, dynamic added 4); VLC prefs 1/3 strict restore pd 0.00189 uia 0/0 (other 2 picked tooltip window); VS Code settings 0/3 search box not UIA Edit; 154.6s 0 train 0 collect"
+  },
+  {
+   "date": "2026-12-29",
+   "action": "M708 fixed live round2 rerun: VS Code Settings Ctrl+F search / Firefox addons dynamic tolerance / VLC Preferences filtered dialog (0 train)",
+   "result": "708-ok 2/3 tasks: VLC 3/3 strict restore pd<=0.00173 uia 0/0; Firefox addons 2/3 (trial1 pd_r 0.343 late change); VS Code Settings search 3/3 works 8 wrap hits but restore 0/3 Ctrl+W Welcome state; 227.3s 0 train 0 collect"
   }
  ],
  "blockers": [
@@ -5753,7 +5758,8 @@
   "m704_live_newapps_partial_functional_progress": "M704 LIVE FIXED RERUN PARTIAL (strict 0/3, 0 train/0 collect, 216.2s; functional progress): Firefox Edit-only search rect [316,149,604,32] clicked 3/3, typed tracking -> UIA 60->74 (+20/-6), pd 3.82, hits Show trackers blocked in address bar/tracking/Enhanced Tracking Protection is on/0 trackers blocked over the last month; pd_restore 0.00196/0.00094/0.00196 (<0.05 visual restore) but restore_uia_added=1 removed=0 strict fail. VS Code command palette Save As 3/3 dialog #32770 (57 cands), Cancel selected 3/3, dialog closed 3/3, stable 3/3 polls=3, file unchanged 3/3; but baseline n_cands_base=21 captured before Electron Chat/Copilot panel async load added 54 stable elements -> uia_added=54 pd 0.27. Impress 3/3 saved empty 6436B .odp no marker; post-run diagnostic root cause: modal '选择模板' template dialog on launch (fg hwnd 8196902, main hwnd 17044656) blocking F2/text entry. M220 selections 3/3. Next M705 third attempt: close template dialog; firefox restore criterion visual+nav+added<=2 record residual; vscode baseline UIA stabilization; if still <2/3 tasks drop families per section 5. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.121 report v3.148.",
   "m705_live_newapps_705_ok_2of3_tasks": "M705 LIVE NEW APPS THIRD ATTEMPT 705-OK (2/3 tasks 3/3, 0 train/0 collect, 241.9s): frozen M220 7,745-param ranker rows=243 variants=972 load 42.6s. Firefox about:preferences search 3/3 success: Edit rect [316,149,604,32], tracking hits 3/4/3, UIA 60->74, pd_after 3.75-3.83; clear+Esc pd_restore 0.00225/0.00227/0.00304 (<0.05), nav unchanged True, restore_uia_removed 0, added 1/1/2 (dynamic samples Search with Google or enter address / Open context menu for Expedia). VS Code Save As cancel strict restore 3/3 success: baseline stabilization polls 10/9/8 base_stable True 75 cands (async Chat panel loaded), palette Save As dialog 3/3, Cancel selected 3/3, dialog closed 3/3, uia_added/removed 0/0, pd_restore 0.00233/0.00226/0.00128, file unchanged 3/3. Impress 0/3: template modal 选择模板 not enum_visible (embedded in main UIA tree 134 cands); 3rd failure -> dropped per section 5. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.122 report v3.149 state v952 check_status_numbers OK push OK unpushed 0. Next M706 live Notepad++ Replace reversible file-feedback closed loop (scratch 2x M706_OLD -> Replace All -> disk verify M706_NEW -> replace back restore; 3 trials, 0 train).",
   "m706_npp_replace_706_ok_3of3": "M706 NOTEPAD++ REPLACE ALL REVERSIBLE CLOSED LOOP 706-OK (3/3, 0 train/0 collect, 89.8s): frozen M220 7,745-param ranker rows=243 variants=972 load 41.6s. Scratch file 3 lines 2x M706_OLD; NPP -multiInst -nosession; Ctrl+H opens Replace dialog #32770 33 UIA cands; buttons Replace All [1419,660,137,23]; input boxes clicked via button-derived geometry (x=ReplaceAll.x-230, y Find Next/Replace row centers); paste M706_OLD->M706_NEW; M220 clicked/selected_correct Replace All 3/3; Esc close -> Ctrl+S -> disk NEW=2/OLD=0 3/3; reverse NEW->OLD -> Ctrl+S -> disk equals_original 3/3 (len 54); trials 16.12/16.01/16.03s; no message boxes; own processes/scratch cleaned. New live task family; with M705 (Firefox prefs search 3/3, VS Code strict restore 3/3) = 3 new live task families real success. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.123 report v3.150 state v953 check_status_numbers OK push OK unpushed 0. Next M707 live round2: VS Code Settings UI search (Ctrl+,), Firefox about:addons search, VLC Preferences Ctrl+P Cancel strict restore (0 train, 3 trials each).",
-  "m707_live_suite_partial_1of3": "M707 LIVE SUITE ROUND2 PARTIAL (1/3 tasks met, 0 train/0 collect, 154.6s): frozen M220 7,745-param ranker rows=243 variants=972 load 40.6s. Firefox about:addons search 2/3: Edit Search addons.mozilla.org [631,105,300,32], ublock pd_after 0.069-0.070, pd_restore 0.04274/0.04324/0.04312 (<0.05), nav unchanged, removed 0, added 1/1/4 (dynamic chrome Temu/VRBO/Expedia/address bar -> trial3 added 4>2 failed). VLC Preferences cancel 1/3: trial1 dialog 简明偏好设置 Qt5QWindowIcon 88 cands cancel 关闭 [1634,316,47,30] clicked/selected_correct, closed, pd_restore 0.00189 uia 0/0 strict restore; trials2/3 find_new_window picked MicrosoftWindowsTooltip window 0 cands -> cancel_button_not_found. VS Code Settings search 0/3: Ctrl+, opened Settings (Consolas font Edit [820,877,418,26]) but search box not in UIA Edit list -> settings_search_edit_not_found. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.124 report v3.151 state v954 check_status_numbers OK push OK unpushed 0. Next M708 fixed rerun: VS Code Ctrl+F search settings; Firefox added<=6 dynamic chrome recorded; VLC filter Qt5QWindowIcon non-empty title excluding tooltip; 3 trials/task, 0 train."
+  "m707_live_suite_partial_1of3": "M707 LIVE SUITE ROUND2 PARTIAL (1/3 tasks met, 0 train/0 collect, 154.6s): frozen M220 7,745-param ranker rows=243 variants=972 load 40.6s. Firefox about:addons search 2/3: Edit Search addons.mozilla.org [631,105,300,32], ublock pd_after 0.069-0.070, pd_restore 0.04274/0.04324/0.04312 (<0.05), nav unchanged, removed 0, added 1/1/4 (dynamic chrome Temu/VRBO/Expedia/address bar -> trial3 added 4>2 failed). VLC Preferences cancel 1/3: trial1 dialog 简明偏好设置 Qt5QWindowIcon 88 cands cancel 关闭 [1634,316,47,30] clicked/selected_correct, closed, pd_restore 0.00189 uia 0/0 strict restore; trials2/3 find_new_window picked MicrosoftWindowsTooltip window 0 cands -> cancel_button_not_found. VS Code Settings search 0/3: Ctrl+, opened Settings (Consolas font Edit [820,877,418,26]) but search box not in UIA Edit list -> settings_search_edit_not_found. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.124 report v3.151 state v954 check_status_numbers OK push OK unpushed 0. Next M708 fixed rerun: VS Code Ctrl+F search settings; Firefox added<=6 dynamic chrome recorded; VLC filter Qt5QWindowIcon non-empty title excluding tooltip; 3 trials/task, 0 train.",
+  "m708_live_suite_round2_708_ok_2of3": "M708 LIVE SUITE ROUND2 FIXED 708-OK (2/3 tasks met, 0 train/0 collect, 227.3s): frozen M220 7,745-param ranker rows=243 variants=972 load 55.1s. VLC Preferences cancel strict restore 3/3: dialog 简明偏好设置 Qt5QWindowIcon 88 cands, Cancel 关闭 clicked/selected_correct 3/3, closed 3/3, pd_restore 0.00173/0.00026/0.0001, uia 0/0. Firefox about:addons search 2/3: pd_after 0.369/0.070/0.069; pd_restore 0.34272 failed trial1, 0.04389/0.04377 success trials2/3 (<0.05), nav unchanged, removed 0, added 1/1/2 (address bar/Expedia); trial1 late page change. VS Code Settings search 3/3 works via Ctrl+F: 8 wrap hits (Editor Word Wrap. Controls how lines should wrap., Editor Word Wrap Column..., Diff Editor Word Wrap.), pd_after 8.89; restore 0/3 after Ctrl+W went to Welcome/empty editor state (pd_r 1.395, added 7-8/removed 23-24: Open Folder/Open File/Open Recent/Show All Commands/Open Chat/Downloading Code update). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.125 report v3.152 state v955 check_status_numbers OK push OK unpushed 0. Next M709 third VS Code Settings attempt: capture settings-open baseline after Ctrl+, search word wrap, clear and compare to settings baseline (pd<0.05 removed==0 added<=2 record), 3 trials, 0 train."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -13083,6 +13089,98 @@
     },
     "conclusion": "M707 partial: 1/3 tasks met (Firefox addons 2/3; VLC prefs 1/3 with trial1 strict restore pd 0.00189 uia 0/0; VS Code settings 0/3). All failures are locatable impl/criterion issues: browser dynamic chrome residual (allow added<=6 recorded); VLC tooltip window selection (filter Qt5QWindowIcon non-empty title); VS Code settings search box not a UIA Edit (use Ctrl+F). Next M708 fixed rerun (0 train, 3 trials, target >=2/3 tasks >=2/3 success+restore).",
     "evidence": "m707_live_suite_round2.json, M707_RESULTS.md"
+   },
+   "m708_live_suite_round2_fixed": {
+    "date": "2026-12-29",
+    "status": "ok_2of3_tasks_met",
+    "seconds": 227.3,
+    "train": 0,
+    "collect": 0,
+    "model": "frozen M220 7,745-param UIA ranker rows=243 variants=972 load 55.1s",
+    "vlc_prefs_cancel": {
+     "success": "3/3",
+     "dialog": "简明偏好设置 Qt5QWindowIcon 88 cands",
+     "clicked_selected_correct": "3/3",
+     "closed": "3/3",
+     "pd_restore": [
+      0.00173,
+      0.00026,
+      0.0001
+     ],
+     "uia_added_removed": "0/0 3/3",
+     "strict_restored": "3/3"
+    },
+    "firefox_addons_search": {
+     "success": "2/3",
+     "pd_after": [
+      0.36884,
+      0.07013,
+      0.06922
+     ],
+     "pd_restore": [
+      0.34272,
+      0.04389,
+      0.04377
+     ],
+     "restore_uia_added": [
+      1,
+      1,
+      2
+     ],
+     "restore_uia_removed": [
+      0,
+      0,
+      0
+     ],
+     "nav_unchanged": "True 3/3",
+     "samples": [
+      "Search with Google or enter address",
+      "Open context menu for Expedia"
+     ],
+     "trial1_failure": "pd_restore 0.34272 late page content change"
+    },
+    "vscode_settings_search": {
+     "success": "0/3 restore (search 3/3)",
+     "method": "ctrl_f 3/3",
+     "wrap_hits_example": [
+      "editor.wordWrapIndicator",
+      "Editor Word Wrap. Controls how lines should wrap.",
+      "Editor Word Wrap Column. Controls the wrapping column of the editor...",
+      "Diff Editor Word Wrap."
+     ],
+     "n_wrap_hits": 8,
+     "pd_after": [
+      8.89049,
+      8.8935,
+      8.89073
+     ],
+     "pd_restore": [
+      1.39508,
+      1.39504,
+      1.3887
+     ],
+     "restore_uia_added": [
+      8,
+      8,
+      7
+     ],
+     "restore_uia_removed": [
+      24,
+      24,
+      23
+     ],
+     "added_sample": [
+      "Open Folder (Control+K Control+O)",
+      "Open File (Control+O)",
+      "Open Recent (Control+R)",
+      "Show All Commands (Control+Shift+P)",
+      "Open Chat (Control+Alt+I)",
+      "Manage - Downloading Code update..."
+     ],
+     "diagnosis": "Ctrl+W closed note/settings leading to Welcome/empty editor state; restore baseline should be settings-open state before search, not pre-Ctrl+, state"
+    },
+    "conclusion": "M708 708-ok 2/3 tasks met: VLC Preferences cancel strict restore 3/3 (pd<=0.00173, uia 0/0); Firefox about:addons search 2/3 (trial2/3 pd_r 0.0438/0.0439 dynamic chrome 1-2; trial1 pd_r 0.343 failed); VS Code Settings search works 3/3 via Ctrl+F (8 wrap hits, pd 8.89) but restore 0/3 due Ctrl+W Welcome state (pd_r 1.395, added 7-8/removed 23-24). Next M709 third VS Code Settings attempt: capture settings-open baseline after Ctrl+, stabilize, search, clear and compare to settings baseline (pd<0.05 removed==0 added<=2 record), 3 trials, 0 train, target >=2/3.",
+    "evidence": "m708_live_suite_round2_fixed.json, M708_RESULTS.md"
    }
   }
  },

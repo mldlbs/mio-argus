@@ -1341,3 +1341,4 @@ M623 采集摘要（`m623_gimp_seed61_eval_collection.json`）：20/20 任务 va
 | 2026-12-29 | v3.149 | M705 live 新应用任务第 3 次 **705-ok（2/3 任务 3/3）**（Firefox prefs 搜索 3/3 视觉恢复 pd 0.0023–0.0030/动态残差 1–2；VS Code Save As 取消严格恢复 3/3 uia 0/0 pd≤0.0023 基线稳定化 8–10 轮；Impress 模板模态框边界按 §5 放弃；241.9s 0 训练/0 采集；下一步 M706 NPP Replace 可逆闭环） |
 | 2026-12-29 | v3.150 | M706 Notepad++ Replace All 可逆文件反馈闭环 **706-ok 3/3**（对话框 #32770/33 候选，M220 双向 selected_correct 3/3；磁盘 NEW=2/OLD=0、反向 equals_original 3/3；89.8s 0 训练/0 采集；下一步 M707 三应用 live 任务） |
 | 2026-12-29 | v3.151 | M707 live suite round 2 **partial 1/3**（Firefox addons 搜索 2/3；VLC Preferences 取消 1/3 严格恢复+误选 tooltip 窗；VS Code Settings 搜索框非 UIA Edit 0/3；154.6s 0 训练/0 采集；下一步 M708 修复重跑） |
+| 2026-12-29 | v3.152 | M708 live suite round2 修复重跑 **708-ok 2/3**（VLC Preferences 取消严格恢复 3/3 pd≤0.00173 uia 0/0；Firefox addons 搜索 2/3；VS Code Settings 搜索 3/3 命中 8 wrap 文本但恢复 0/3 Ctrl+W 进 Welcome；227.3s 0 训练/0 采集；下一步 M709 设置页基线恢复） |
