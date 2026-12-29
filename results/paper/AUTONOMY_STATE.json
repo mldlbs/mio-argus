@@ -1,20 +1,20 @@
 {
- "version": 990,
- "updated": "2026-12-30T03:39:52",
- "last_run": "2026-12-30T03:39:52",
+ "version": 991,
+ "updated": "2026-12-30T04:30:05",
+ "last_run": "2026-12-30T04:30:05",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M740-ensemble-m687-m698-full-suite-v6-guarded",
-  "what": "M740 2x197,360=394,720-param ensemble (M687 + M698) guarded live screenshot-only suite v6 (0 training, 1 live desktop session, 6 apps / 21 targets x3 trials = 63 trials; prereg): same target set as M739 (VLC 6, Writer 3, Calc 5, Impress 2, Draw 3 incl 图像, SumatraPDF 2 incl 打开/打印). Load both frozen checkpoints (same old vocab80 order assert), compute full-screen sliding logits heat map for each model, average logits heat maps (50/50), then apply universal client-area mask guard (GetClientRect+ClientToScreen inset 2px; never click outside client) and argmax; record raw/masked pred, guard; generic new-window/Qt popup/float32 pixel feedback + Esc/WM_CLOSE own windows; non-own visible-window snapshot guard; own processes/temp profiles/temp PDFs cleanup; output results/computer_use/m740_ensemble_full_suite_v6_guarded.json + MD scorecard; docs/state, check_status_numbers, commit/push.",
-  "moves": "General GUI screenshot-only capability: combine two 197k specialized policies (M687+M698, 394,720 params <=1e8) by mean-logit sliding heat ensemble to recover both Calc 打印预览 (M687) and Draw 图像 (M698) in one single-session 21-target guarded scorecard",
-  "expected_delta": "m740 JSON/MD: 6 apps 21 targets 63 trials; target >=20/21 targets >=2/3 strict AND guard_violations=0 AND no non-own new windows (expected 20/21 targets, strict 60/63, operational 60/63, restored 63/63; SumatraPDF 打印 0/3 boundary honestly included; ensemble regressions if any reported); 0 train; 1 live eval session ~19-21min",
-  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; clicks only inside foreground app client rect; own processes/temp profiles/PDFs only; close only own new windows via WM_CLOSE (if induced OS window appears close that single window safely and record guard violation); no explorer kill; GIMP/QGIS untouched; if ensemble regresses >1 target record partial and keep M687 M737 as primary; no 10^10 claim",
-  "why": "M737 M687 passes Calc预览 3/3 but fails Draw图像 0/3; M739 M698 fixes Draw图像 3/3 but regresses Calc预览 0/3; post-hoc mean-logit ensemble on saved bases predicts Calc预览 [230,66] in GT and Draw图像 [662,66] in GT, so 394,720-param ensemble should achieve 20/21 targets (60/63 strict) without training",
-  "cost": "~19-21min live desktop eval (63 trials, 2 models sliding inference), 0 train; today 2026-12-30 train 0/600min, collect 0",
-  "needs_desktop": true
+  "id": "M741-qwen3vl-8b-sameinput-baseline-m740-screens",
+  "what": "M741 blocking-instrument same-input local Qwen3-VL-8B-Instruct 4-bit NF4 zero-shot baseline on the 63 saved base screenshots from M740 (6 apps / 21 targets x3 trials; results/computer_use/m740_ensemble_full_suite_v6_guarded.json + artifacts/computer_use/m5v/noncanvas_m672/m740_scratch/m740_*_base.png): reuse M676 protocol (800x450 downscale, prompt click target label, parse coordinate, scale 3.2x to 2560x1440, hit if inside offline UIA GT rect from M740 row); load Qwen3-VL-8B-Instruct 4-bit NF4 from local cache offline (~27.5s load, ~1.45s/image), 63 images sequential; output results/computer_use/m741_qwen3vl8b_sameinput_m740_screens.json + MD with per-target/per-app hit counts and total hit/63, compare vs M740 small ensemble live strict 60/63 (20/21 targets); 0 training/0 collection; if load/OOM fails record partial + keep M676 0/40 baseline; docs/state, check_status_numbers, commit/push.",
+  "moves": "H' same-input comparison (required hypothesis cell): compare 394,720-param ensemble live 60/63 strict vs local Qwen3-VL-8B-Instruct 4-bit zero-shot on the exact same 63 screenshots/targets",
+  "expected_delta": "m741 JSON/MD: Qwen3-VL-8B 4-bit same-input zero-shot hits X/63 on 21 targets (expected low due 800x450 downscale+M676 0/40 prior) vs ensemble live strict 60/63; blocking-instrument evidence for H' same-input comparison; 0 train/0 collect; ~2-3min GPU",
+  "stop_rule": "offline GPU only (no desktop/live eval, no training, no collection); reuse saved screenshots only; do not modify apps/GIMP/QGIS; if local model load/OOM fails record partial and M667/M676 boundary; no 10^10 claim (only 8B local baseline; 10^10 unavailable offline boundary)",
+  "why": "H' hypothesis explicitly requires same-input/protocol comparison vs local Qwen3-VL-8B 4-bit (10^10 unavailable boundary); M740 gives 21 targets/63 saved same-input screenshots and 60/63 live strict; M676 only had 40-query 0/40 baseline; this fills the comparison cell",
+  "cost": "~2-3min offline GPU inference (Qwen3-VL-8B 4-bit, 63 images), 0 train/0 collect; today 2026-12-30 train 0/600min, collect 0",
+  "needs_desktop": false
  },
  "attempts": [
   {
@@ -4936,6 +4936,11 @@
    "date": "2026-12-30",
    "action": "M740 prep (anti-jitter 8m24s<20min): wrote prereg + 2x197k M687+M698 mean-logit ensemble suite v6 script; no live eval this run",
    "result": "prep only (no live eval/training/collection this run); M740 queued next run"
+  },
+  {
+   "date": "2026-12-30",
+   "action": "M740 M687+M698 2x197k mean-logit ensemble guarded live suite v6 (6 apps 21 targets x3=63 trials; 394,720 params; client-area guard; 0 train)",
+   "result": "740-ok 20/21 targets strict 60/63 operational 60/63 restored 63/63 guard 0 nonown 0: Calc 打印预览 3/3 recovered + Draw 图像 3/3 kept; SumatraPDF 打开 3/3 strict, 打印 0/3 sole boundary; 1162.1s 0 train 0 collect"
   }
  ],
  "blockers": [
@@ -5969,7 +5974,8 @@
   "m738_prep_prereg_script_anti_jitter": "M738 PREP ONLY (anti-jitter: run start 2026-12-30 02:08:59 vs last_run 2026-12-30T02:01:08 = 7m51s <20min -> no live eval/training/collection this run). Wrote results/paper/M738_PREREG.md + experiments/computer_use/m738_m698_boundary_guarded.py (transformed from M737 guarded suite: M698 checkpoint policy_gui_ground_m698_crop_v10.pt, 5 boundary targets VLC 帮助(H) Alt+H / Writer 直接导出为 PDF / Draw 图像 / SumatraPDF 打开+打印 x3=15 trials; universal client-area mask guard + nonown window snapshot guard; verdict 738-ok if >=2 of 3 in-domain boundaries reach >=2/3 strict AND guard_violations=0 AND nonown=0; Sumatra still M698 explicit holdout HOLDOUT_APPS). py_compile OK. Budget today unchanged 2026-12-30 train 0/600min, collect 0. M738 queued to launch next run >=20min after this last_run.",
   "m738_m698_boundary_partial_indomain_1of3_draw_fixed": "M738 M698 97-SCREEN SPECIALIZED POLICY BOUNDARY GUARDED RETEST PARTIAL (indomain_met 1/3 < 2/3; total strict 6/15, operational 9/15, restored 12/15, guard_violations 0, nonown_new 0, 0 train/0 collect, 223.1s): Draw 图像 3/3 strict (pred [662,66] in GT [646,48,33,35], raw [902,1410] masked, pd_after 4.45 file dialog, pd_restore 0.00063-0.00186) -> 97-screen data lever fixed in-domain Draw 图像; SumatraPDF 打开 3/3 strict (pred [18,38] in GT [2,26,28,26], raw [1238,1418] masked, #32770 打开, pd_restore 0.00063-0.00119); VLC 帮助 0/3 (pred [90,34] vs GT [388,23,57,22], wrong menu restored 3/3, operational 3/3 hides semantic error); Writer PDF 0/3 (pred [942,66] vs GT [144,48,33,35], pd_restore 0.148-0.150 not restored); SumatraPDF 打印 0/3 (pred [406,50] vs GT [30,26,28,26], no feedback, restored 3/3). 97-screen lever insufficient overall; M687/M737 (19/20 targets 57/60 strict guard 0) remains main leave-one-app-out evidence. Budget 2026-12-30 train 0/600min collect 0. GOAL v3.155 report v3.182 state v988 check_status_numbers OK push OK unpushed 0. Next M739 M698 full guarded suite v5: 6 apps 21 targets (M737 20 + Draw 图像) x3=63 trials single session; target >=19/21 targets >=2/3 strict AND guard=0 AND nonown=0; expected 20/21 targets (strict 60/63, operational 60/63, restored 63/63); ~18-20min live, 0 train.",
   "m739_m698_full_suite_v5_739_ok_19of21_calc_preview_regression_draw_fixed": "M739 M698 97-SCREEN FULL GUARDED SUITE V5 739-OK (19/21 targets, strict 57/63, operational 60/63, restored 63/63, pred_in_client 63/63, guard 0, nonown 0, 0 train/0 collect, 1143.7s ~19.1min): VLC6 18/18 + Writer3 9/9 + Calc 4/5 12/15 + Impress2 6/6 + Draw3 9/9 (图像 3/3 strict pred [662,66] in GT [646,48,33,35] raw [902,1410] masked) + SumatraPDF 3/6 (打开 3/3 strict raw [1238,1418]->masked [18,38] in GT [2,26,28,26]; 打印 0/3 pred [406,50] no feedback). REGRESSION: Calc 打印预览 0/3 strict (M687 M737 had 3/3): pred [1490,106] vs GT [210,48,33,35], pd_after 0.07535-0.07692, pd_restore 0.03175-0.03239, operational 3/3 wrong action. Compare M687 M737 19/20 (95%) 57/60 vs M698 M739 19/21 (90.5%) 57/63: M698 swaps Calc预览 for Draw图像. Post-hoc ensemble heat on saved bases: mean-logit M687+M698 masked preds Calc预览 [230,66] in GT and Draw图像 [662,66] in GT. Budget 2026-12-30 train 0/600min collect 0. GOAL v3.156 report v3.183 state v989 check_status_numbers OK push OK unpushed 0. Next M740 2x197k (394,720 params) mean-logit ensemble guarded suite v6: 21 targets x3=63 trials, target >=20/21 targets >=2/3 strict AND guard=0 AND nonown=0; expected 20/21, strict 60/63, operational 60/63, restored 63/63; ~19-21min live, 0 train.",
-  "m740_prep_prereg_script_anti_jitter": "M740 PREP ONLY (anti-jitter: run start 2026-12-30 03:38:58 vs last_run 2026-12-30T03:30:34 = 8m24s <20min -> no live eval/training/collection this run). Wrote results/paper/M740_PREREG.md + experiments/computer_use/m740_ensemble_full_suite_v6_guarded.py (transformed from M739 full suite: load both frozen M687 and M698 checkpoints same vocab80 assert, compute pixel-wise sliding logit heat maps per model, average heat maps, then universal client-area mask guard + argmax; 21 targets x3=63 trials; verdict 740-ok if ok_targets>=20 AND guard_violations=0 AND nonown=0). py_compile OK. Budget unchanged 2026-12-30 train 0/600min, collect 0. M740 queued to launch next run >=20min after this last_run."
+  "m740_prep_prereg_script_anti_jitter": "M740 PREP ONLY (anti-jitter: run start 2026-12-30 03:38:58 vs last_run 2026-12-30T03:30:34 = 8m24s <20min -> no live eval/training/collection this run). Wrote results/paper/M740_PREREG.md + experiments/computer_use/m740_ensemble_full_suite_v6_guarded.py (transformed from M739 full suite: load both frozen M687 and M698 checkpoints same vocab80 assert, compute pixel-wise sliding logit heat maps per model, average heat maps, then universal client-area mask guard + argmax; 21 targets x3=63 trials; verdict 740-ok if ok_targets>=20 AND guard_violations=0 AND nonown=0). py_compile OK. Budget unchanged 2026-12-30 train 0/600min, collect 0. M740 queued to launch next run >=20min after this last_run.",
+  "m740_ensemble_suite_v6_740_ok_20of21_60of63_guard0_best": "M740 M687+M698 ENSEMBLE (394,720 PARAMS) GUARDED SUITE V6 740-OK (20/21 targets, strict 60/63, operational 60/63, restored 63/63, pred_in_client 63/63, guard 0, nonown 0, 0 train/0 collect, 1162.1s ~19.4min, infer 0.76-0.98s): Calc 打印预览 recovered 3/3 strict (pred [230,66] in GT [210,48,33,35], pd_after 14.83, pd_restore <=0.00289) while Draw 图像 kept 3/3 strict (pred [662,66] in GT [646,48,33,35], raw [1390,1410] masked, pd_restore <=0.00025); VLC6 18/18 + Writer3 9/9 + Calc5 15/15 + Impress2 6/6 + Draw3 9/9 all strict; SumatraPDF 打开 3/3 strict (raw [1234,1410]->[18,38] in GT [2,26,28,26], #32770 打开, pd_restore <=0.00256); SumatraPDF 打印 0/3 sole failing target (pred [630,50] vs GT [30,26,28,26], pd_after 0.00914-0.00954 <0.01 no feedback, restored 3/3). Cross-checkpoint posthoc on saved Sumatra print base: m687/m689/m693/m698/m702 all miss GT (GT scores -4.6 to -10.4) -> OOD boundary. Best live result (vs M737 19/20 57/60, M739 19/21 57/63). Budget 2026-12-30 train 0/600min collect 0. GOAL v3.157 report v3.184 state v991 check_status_numbers OK push OK unpushed 0. Next M741 blocking-instrument same-input Qwen3-VL-8B-Instruct 4-bit zero-shot baseline on M740 63 saved base screenshots (21 targets x3; M676 800x450+3.2x protocol; 0 train/0 collect, GPU ~2-3min) vs live 60/63."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -17228,6 +17234,200 @@
     },
     "conclusion": "M739 739-ok 21-target M698 guarded suite: 19/21 targets met, strict 57/63, operational 60/63, restored 63/63, guard 0, nonown 0, 1143.7s. M698 fixed Draw 图像 3/3 and kept SumatraPDF 打开 3/3 and 17/18 other M737 targets, but regressed Calc 打印预览 0/3 (M687 3/3). Offline ensemble diagnosis supports M740 2x197k (394,720 params) mean-logit ensemble guarded suite v6: target >=20/21 targets >=2/3 strict AND guard=0 AND nonown=0; expected 20/21 targets, strict 60/63, operational 60/63, restored 63/63; ~19-21min live, 0 train.",
     "evidence": "m739_m698_full_suite_v5_guarded.json, M739_RESULTS.md"
+   },
+   "m740_ensemble_full_suite_v6_guarded": {
+    "date": "2026-12-30",
+    "status": "ok_20of21_targets_strict_60of63_operational_60of63_restored_63of63_guard_0",
+    "seconds": 1162.1,
+    "train": 0,
+    "collect": 0,
+    "model": "M687+M698 mean-logit ensemble 2x197,360=394,720 params vocab80 + universal client-area mask guard",
+    "ensemble_params": 394720,
+    "apps_summary": {
+     "vlc": {
+      "targets": "6/6",
+      "strict": "18/18",
+      "pd_restore_range": [
+       0.03306,
+       0.04176
+      ]
+     },
+     "writer": {
+      "targets": "3/3",
+      "strict": "9/9",
+      "pd_restore_range": [
+       0.00075,
+       0.00268
+      ]
+     },
+     "calc": {
+      "targets": "5/5",
+      "strict": "15/15",
+      "pd_restore_range": [
+       0.00015,
+       0.00289
+      ],
+      "打印预览": {
+       "gt": [
+        210,
+        48,
+        33,
+        35
+       ],
+       "pred": [
+        230,
+        66
+       ],
+       "strict": "3/3",
+       "pd_after": [
+        14.8326,
+        14.82983,
+        14.8305
+       ],
+       "pd_restore": [
+        0.00289,
+        0.00015,
+        0.00019
+       ],
+       "note": "recovered 3/3 vs M698 regression 0/3"
+      }
+     },
+     "impress": {
+      "targets": "2/2",
+      "strict": "6/6",
+      "pd_restore_range": [
+       0.00029,
+       0.0021
+      ]
+     },
+     "draw": {
+      "targets": "3/3",
+      "strict": "9/9",
+      "pd_restore_range": [
+       0.00013,
+       0.00285
+      ],
+      "图像": {
+       "gt": [
+        646,
+        48,
+        33,
+        35
+       ],
+       "pred": [
+        662,
+        66
+       ],
+       "raw_unmasked_xy": [
+        1390,
+        1410
+       ],
+       "strict": "3/3",
+       "pd_after": [
+        4.45161,
+        4.45211,
+        4.45215
+       ],
+       "pd_restore": [
+        0.00025,
+        0.00016,
+        0.00013
+       ]
+      }
+     },
+     "sumatrapdf": {
+      "targets": "1/2",
+      "strict": "3/6",
+      "restored": "6/6",
+      "打开": {
+       "gt": [
+        2,
+        26,
+        28,
+        26
+       ],
+       "pred": [
+        18,
+        38
+       ],
+       "raw": [
+        1234,
+        1410
+       ],
+       "strict": "3/3",
+       "pd_after": [
+        3.86613,
+        3.87096,
+        3.87137
+       ],
+       "pd_restore": [
+        0.00141,
+        0.00048,
+        0.00256
+       ]
+      },
+      "打印": {
+       "gt": [
+        30,
+        26,
+        28,
+        26
+       ],
+       "pred": [
+        630,
+        50
+       ],
+       "raw": [
+        2366,
+        1422
+       ],
+       "strict": "0/3",
+       "pd_after": [
+        0.00923,
+        0.00954,
+        0.00914
+       ],
+       "pd_restore": [
+        0.00866,
+        0.00963,
+        0.00866
+       ],
+       "diagnosis": "only failing target; no feedback; all small checkpoints OOD at GT"
+      }
+     }
+    },
+    "summary": {
+     "targets_met": "20/21",
+     "strict": "60/63",
+     "operational": "60/63",
+     "restored": "63/63",
+     "pred_in_client": "63/63",
+     "guard_violations": 0,
+     "nonown_new_windows": 0,
+     "infer_range": [
+      0.76,
+      0.98
+     ],
+     "trial_seconds_range": [
+      7.55,
+      30.52
+     ]
+    },
+    "comparison": {
+     "m687_m737": "19/20 targets, strict 57/60",
+     "m698_m739": "19/21 targets, strict 57/63",
+     "m740_ensemble": "20/21 targets, strict 60/63, operational 60/63, restored 63/63 (best)"
+    },
+    "known_boundaries_not_in_suite": {
+     "vlc_help": "0/3",
+     "writer_pdf": "0/3",
+     "impress_spelling": "0/6 side-effect"
+    },
+    "boundary_in_suite": {
+     "sumatrapdf_打印": "0/3 OOD; cross-checkpoint posthoc single models all miss GT (scores -4.6..-10.4)"
+    },
+    "conclusion": "M740 740-ok 2x197k (394,720 params) mean-logit ensemble guarded suite v6: 20/21 targets met, strict 60/63, operational 60/63, restored 63/63, guard 0, nonown 0, 1162.1s, infer 0.76-0.98s. Recovered Calc 打印预览 3/3 while keeping Draw 图像 3/3; all VLC/Writer/Calc/Impress/Draw targets 3/3; SumatraPDF 打开 3/3 strict, 打印 0/3 sole failing target. Best live screenshot-only result. Next M741 blocking-instrument same-input Qwen3-VL-8B-Instruct 4-bit zero-shot baseline on 63 saved base screenshots (21 targets x3) using M676 800x450+3.2x protocol; 0 train/0 collect, GPU ~2-3min; compare vs live 60/63; 10^10 boundary untested.",
+    "evidence": "m740_ensemble_full_suite_v6_guarded.json, M740_RESULTS.md"
    }
   }
  },
