@@ -1345,3 +1345,4 @@ M623 采集摘要（`m623_gimp_seed61_eval_collection.json`）：20/20 任务 va
 | 2026-12-29 | v3.153 | M709 VS Code Settings 搜索+恢复第 3 次 **partial 0/3 恢复**（搜索 3/3 命中 10 条 wrap 文本 pd 2.09；清除后设置列表虚拟化差异 pd_r 0.40/added 12/removed 10；第 3 次失败按 §5 放弃；172.3s 0 训练/0 采集；下一步 M710 五任务 live 套件 v1） |
 | 2026-12-29 | v3.154 | M710 非画布 live 闭环套件 v1 **710-ok 5/5 任务 14/15 trials**（NPP 3/3；VLC prefs 3/3；FF prefs 2/3；FF addons 3/3；VSC Save As 3/3；328.5s 0 训练/0 采集；下一步 M711 菜单驱动 NPP/VLC 任务） |
 | 2026-12-29 | v3.155 | M711 菜单驱动 live **partial 1/2**（NPP Search→Replace 可逆 3/3 磁盘验证+恢复；VLC 工具→偏好设置 0/3 因实际标签 `偏好设置(P) Ctrl+P` 未匹配；121.8s 0 训练/0 采集；下一步 M712 修正标签） |
+| 2026-12-29 | v3.156 | M712 VLC 菜单 工具→偏好设置→Cancel 严格恢复 **712-ok 3/3**（M220 菜单/弹出项/Cancel 均 selected 3/3；closed 3/3，pd_restore 0.0328/0.0326/0.0325，uia 0/0；67.5s 0 训练/0 采集；菜单驱动 2/2 达标；下一步 M713 七任务套件 v2） |

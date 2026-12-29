@@ -1,19 +1,19 @@
 {
- "version": 958,
- "updated": "2026-12-29T11:42:18",
- "last_run": "2026-12-29T11:42:18",
+ "version": 959,
+ "updated": "2026-12-29T12:11:00",
+ "last_run": "2026-12-29T12:11:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M712-vlc-menu-preferences-fixed-label",
-  "what": "M712 live VLC menu-driven Preferences cancel strict restore with fixed label matcher (0 training, 1 live desktop session, 3 trials, frozen M220 7.7k ranker + generic feedback; prereg): launch VLC --no-video --no-playlist-autostart, focus, capture main UIA, find Tools menu item (工具(S) Alt+S/Tools), M.click_text click, capture popup window Qt5QWindowPopup* UIA cands (dedupe), find Preferences menu item among labels/patterns 偏好设置(P) Ctrl+P/偏好设置/首选项/Preferences (MenuItem), M.click_text click, wait <=6s for dialog class Qt5QWindowIcon != main non-empty title (exclude tooltip), capture dialog UIA (~88), M.click_text 取消(C) Alt+C/取消/Cancel/关闭 (fallback direct rect), verify dialog closed + main pd<0.05 + removed==0 + added<=2 (record residual sample); cleanup own VLC process (Cancel only no config change); write JSON/MD, docs/state, check_status_numbers, commit/push.",
-  "moves": "General GUI live capability: complete menu-driven VLC Tools->Preferences->Cancel strict restore with frozen 7.7k UIA ranker + generic feedback (label matcher fix)",
-  "expected_delta": "m712 JSON/MD: VLC menu-driven Preferences cancel >=2/3 success with strict restore (closed, pd<0.05, uia removed 0 added<=2); 0 train; 1 live eval session",
-  "stop_rule": "live eval only 0 train; desktop check must pass else abort partial; own processes/temp profiles cleaned; VLC Cancel only no config change; no explorer kill; GIMP/QGIS untouched; if <2/3 record diagnosis; no 10^10 claim",
-  "why": "M711 captured VLC Tools popup 10 items incl 偏好设置(P) Ctrl+P and clicked Tools 3/3; only lookup labels missed 偏好设置; adding it should complete menu-driven VLC task",
-  "cost": "~2-3min live desktop eval (incl ~45s M220 build), 0 train; today 2026-12-29 train 7/600min 45.83min, collect 1",
+  "id": "M713-noncanvas-live-suite-v2",
+  "what": "M713 consolidated non-canvas live closed-loop task suite v2 (0 training, 1 live desktop session, 7 tasks x 3 trials, frozen M220 7.7k ranker + generic UIA/pixel/file/window feedback; prereg): reuse validated live task functions: (1) NPP Replace All reversible keyboard (m706.live_npp); (2) NPP menu Search->Replace reversible (m711.live_npp_menu); (3) VLC Preferences cancel keyboard Ctrl+P (m708.live_vlc_prefs_cancel); (4) VLC menu Tools->偏好设置 cancel (m712.live_vlc_menu_fixed); (5) Firefox about:preferences search restore (m705.live_firefox_prefs); (6) Firefox about:addons search restore (m708.live_firefox_addons); (7) VS Code Save As cancel strict restore baseline stabilized (m705.live_vscode_strict). Output unified scorecard results/computer_use/m713_noncanvas_live_suite_v2.json + MD with per-task success/3, restore verification, errors, seconds, total tasks met; cleanup own processes/temp profiles/scratch; update docs/state, check_status_numbers, commit/push.",
+  "moves": "General GUI live capability: consolidate reproducible non-canvas live closed-loop suite v2 covering keyboard + menu-driven entry paths across 4 apps/7 task families",
+  "expected_delta": "m713 JSON/MD unified scorecard: target >=6/7 tasks >=2/3 success with restore verification; 0 train; 1 live eval session",
+  "stop_rule": "live eval only 0 train; desktop check must pass else abort partial; own processes/temp profiles/scratch cleaned; VLC Cancel only no config change; no explorer kill; GIMP/QGIS untouched; if <6/7 record per-task diagnosis; no 10^10 claim",
+  "why": "M710 suite v1 5/5 tasks 14/15 + M711/M712 menu-driven 2/2 tasks 3/3 each; unified suite v2 consolidates keyboard and menu entry evidence into one reproducible scorecard",
+  "cost": "~6-8min live desktop eval (incl ~45s M220 build), 0 train; today 2026-12-29 train 7/600min 45.83min, collect 1",
   "needs_desktop": true
  },
  "attempts": [
@@ -4776,6 +4776,11 @@
    "date": "2026-12-29",
    "action": "M711 menu-driven live tasks: NPP Search->Replace reversible / VLC Tools->Preferences menu (frozen M220 + generic feedback, 0 train)",
    "result": "partial 1/2: NPP menu replace 3/3 disk verified+restored (~20.7s/trial); VLC 0/3 label mismatch 偏好设置(P) Ctrl+P not matched; 121.8s 0 train 0 collect"
+  },
+  {
+   "date": "2026-12-29",
+   "action": "M712 VLC menu-driven Tools->偏好设置->Cancel strict restore with fixed label matcher (frozen M220 + generic feedback, 0 train)",
+   "result": "712-ok 3/3: menu/popup/dialog/Cancel selected 3/3, closed 3/3, pd_restore 0.0328/0.0326/0.0325, uia 0/0; 67.5s 0 train 0 collect"
   }
  ],
  "blockers": [
@@ -5777,7 +5782,8 @@
   "m708_live_suite_round2_708_ok_2of3": "M708 LIVE SUITE ROUND2 FIXED 708-OK (2/3 tasks met, 0 train/0 collect, 227.3s): frozen M220 7,745-param ranker rows=243 variants=972 load 55.1s. VLC Preferences cancel strict restore 3/3: dialog 简明偏好设置 Qt5QWindowIcon 88 cands, Cancel 关闭 clicked/selected_correct 3/3, closed 3/3, pd_restore 0.00173/0.00026/0.0001, uia 0/0. Firefox about:addons search 2/3: pd_after 0.369/0.070/0.069; pd_restore 0.34272 failed trial1, 0.04389/0.04377 success trials2/3 (<0.05), nav unchanged, removed 0, added 1/1/2 (address bar/Expedia); trial1 late page change. VS Code Settings search 3/3 works via Ctrl+F: 8 wrap hits (Editor Word Wrap. Controls how lines should wrap., Editor Word Wrap Column..., Diff Editor Word Wrap.), pd_after 8.89; restore 0/3 after Ctrl+W went to Welcome/empty editor state (pd_r 1.395, added 7-8/removed 23-24: Open Folder/Open File/Open Recent/Show All Commands/Open Chat/Downloading Code update). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.125 report v3.152 state v955 check_status_numbers OK push OK unpushed 0. Next M709 third VS Code Settings attempt: capture settings-open baseline after Ctrl+, search word wrap, clear and compare to settings baseline (pd<0.05 removed==0 added<=2 record), 3 trials, 0 train.",
   "m709_vscode_settings_restore_partial_dropped": "M709 VS CODE SETTINGS RESTORE THIRD ATTEMPT PARTIAL (0/3 restore, 0 train/0 collect, 172.3s): frozen M220 7,745-param ranker rows=243 variants=972 load 55.9s. Ctrl+F 'word wrap' search works 3/3: 10 wrap hits, pd_after 2.090/2.093/2.090; after Ctrl+A Backspace clear compare to settings-open baseline: pd_restore 0.40064/0.40016/0.40139, added 12/removed 10 (virtualized settings list/scroll state: Exclude files matching **/.git/.DS_Store/.hg/.svn/.jj, Chat Agent Max Requests, Editor Word Wrap Language-specific..., Downloading Code update). Search works but restore fails due virtualization/scroll; 3rd failure -> abandoned per section 5. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.126 report v3.153 state v956 check_status_numbers OK push OK unpushed 0. Next M710 consolidate non-canvas live suite v1 (5 tasks x 3 trials: NPP Replace All reversible; VLC Preferences cancel strict restore; Firefox prefs search; Firefox addons search; VS Code Save As strict restore) with frozen M220 + generic feedback; target >=4/5 tasks >=2/3 success.",
   "m710_live_suite_v1_710_ok_5of5": "M710 NON-CANVAS LIVE SUITE V1 710-OK (5/5 tasks met, 14/15 trials, 0 train/0 collect, 328.5s incl model load 66.3s): frozen M220 7,745-param ranker + generic UIA/pixel/file/window feedback. NPP Replace All reversible 3/3 (disk NEW=2/OLD=0, reverse equals_original; 50.9s); VLC Preferences cancel strict restore 3/3 (pd 0.00200/0.00094/0.00071, uia 0/0; 23.4s); Firefox about:preferences search restore 2/3 (trial1/2 pd_r 0.00269/0.00281; trial3 pd_r 0.00098 but dynamic chrome added=10 Add Shortcut/Wikipedia/YouTube/Reddit/Add-ons/Expedia/Temu >2; 48.0s); Firefox about:addons search restore 3/3 (pd_r 0.04484/0.04476/0.04315, added 1/2/2, removed 0, nav unchanged; 45.0s); VS Code Save As cancel strict restore 3/3 (base stable 11/11/10 polls 75 cands, uia 0/0, pd 0.00157/0.00327/0.00312, file unchanged; 94.7s). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.127 report v3.154 state v957 check_status_numbers OK push OK unpushed 0. Next M711 menu-driven live tasks: NPP Search menu -> Replace dialog replace+disk verify+reverse; VLC Tools menu -> Preferences -> Cancel strict restore; 3 trials each, 0 train.",
-  "m711_menu_live_partial_1of2_npp_3of3": "M711 MENU-DRIVEN LIVE TASKS PARTIAL (1/2 tasks met, 0 train/0 collect, 121.8s): frozen M220 7,745-param ranker rows=243 variants=972 load 43.3s. Notepad++ menu Search->Replace reversible 3/3: main Search MenuItem -> popup Replace...\\tCtrl+H -> #32770 Replace dialog -> fill via geometry M711_OLD->M711_NEW -> Replace All -> Ctrl+S disk NEW=2/OLD=0 3/3; reverse menu path -> equals_original 3/3 (len 54); trials 20.72/20.74/20.73s. VLC menu Tools->Preferences 0/3: 工具(S) Alt+S clicked/selected_correct 3/3; popup Qt5QWindowPopupDropShadowSaveBits 10 items captured (效果及滤镜/轨道同步/媒体信息/编解码器信息/VLM 配置/节目指南/消息/插件及扩展/自定义界面/偏好设置(P) Ctrl+P); lookup only searched 首选项/Preferences -> preferences_menu_item_not_found (pure label omission). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.128 report v3.155 state v958 check_status_numbers OK push OK unpushed 0. Next M712 VLC menu task with 偏好设置 label fix, 3 trials, 0 train, target >=2/3 strict restore."
+  "m711_menu_live_partial_1of2_npp_3of3": "M711 MENU-DRIVEN LIVE TASKS PARTIAL (1/2 tasks met, 0 train/0 collect, 121.8s): frozen M220 7,745-param ranker rows=243 variants=972 load 43.3s. Notepad++ menu Search->Replace reversible 3/3: main Search MenuItem -> popup Replace...\\tCtrl+H -> #32770 Replace dialog -> fill via geometry M711_OLD->M711_NEW -> Replace All -> Ctrl+S disk NEW=2/OLD=0 3/3; reverse menu path -> equals_original 3/3 (len 54); trials 20.72/20.74/20.73s. VLC menu Tools->Preferences 0/3: 工具(S) Alt+S clicked/selected_correct 3/3; popup Qt5QWindowPopupDropShadowSaveBits 10 items captured (效果及滤镜/轨道同步/媒体信息/编解码器信息/VLM 配置/节目指南/消息/插件及扩展/自定义界面/偏好设置(P) Ctrl+P); lookup only searched 首选项/Preferences -> preferences_menu_item_not_found (pure label omission). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.128 report v3.155 state v958 check_status_numbers OK push OK unpushed 0. Next M712 VLC menu task with 偏好设置 label fix, 3 trials, 0 train, target >=2/3 strict restore.",
+  "m712_vlc_menu_preferences_712_ok_3of3": "M712 VLC MENU TOOLS->PREFERENCES->CANCEL STRICT RESTORE 712-OK (3/3, 0 train/0 collect, 67.5s): frozen M220 7,745-param ranker load 42.7s. Main 工具(S) Alt+S clicked/selected_correct 3/3 -> popup Qt5QWindowPopupDropShadowSaveBits item 偏好设置(P) Ctrl+P [284,261,250,23] clicked/selected_correct 3/3 -> dialog 简明偏好设置 Qt5QWindowIcon 88 cands -> Cancel 关闭 [1634,316,47,30] selected 3/3 -> dialog closed 3/3, pd_restore 0.03278/0.03260/0.03249 (<0.05), uia_added/removed 0/0 -> strict restore 3/3; trials 8.60/8.09/8.07s. Menu-driven tasks now 2/2 met with M711 NPP menu replace 3/3. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.129 report v3.156 state v959 check_status_numbers OK push OK unpushed 0. Next M713 non-canvas live suite v2: 7 tasks x 3 trials (v1 5 tasks + NPP menu Replace reversible + VLC menu Preferences cancel), target >=6/7 tasks >=2/3."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -13366,6 +13372,93 @@
     },
     "conclusion": "M711 partial 1/2: NPP menu-driven Search->Replace reversible 3/3 (menu popup cand Replace...\\tCtrl+H; M220 clicks/Replace All selected; disk NEW=2/OLD=0, reverse equals_original; ~20.7s/trial). VLC menu 工具 clicked 3/3 and popup 10 items captured incl 偏好设置(P) Ctrl+P but label lookup missed 偏好设置 -> 0/3. Next M712 fix label matcher (偏好设置/首选项/Preferences) and rerun VLC menu task 3 trials 0 train; target >=2/3 strict restore.",
     "evidence": "m711_menu_driven_live_tasks.json, M711_RESULTS.md"
+   },
+   "m712_vlc_menu_preferences": {
+    "date": "2026-12-29",
+    "status": "ok_3of3_menu_driven_strict_restore",
+    "seconds": 67.5,
+    "train": 0,
+    "collect": 0,
+    "model": "frozen M220 7,745-param UIA ranker load 42.7s",
+    "path": "主窗 工具(S) Alt+S -> popup 偏好设置(P) Ctrl+P [284,261,250,23] -> 对话框 简明偏好设置 Qt5QWindowIcon 88 cands -> Cancel 关闭 [1634,316,47,30]",
+    "trials": [
+     {
+      "trial": 1,
+      "seconds": 8.6,
+      "tools_selected": true,
+      "pref_selected": true,
+      "cancel_selected": true,
+      "closed": true,
+      "pd_restore": 0.03278,
+      "uia": [
+       0,
+       0
+      ],
+      "restored": true,
+      "success": true
+     },
+     {
+      "trial": 2,
+      "seconds": 8.09,
+      "tools_selected": true,
+      "pref_selected": true,
+      "cancel_selected": true,
+      "closed": true,
+      "pd_restore": 0.0326,
+      "uia": [
+       0,
+       0
+      ],
+      "restored": true,
+      "success": true
+     },
+     {
+      "trial": 3,
+      "seconds": 8.07,
+      "tools_selected": true,
+      "pref_selected": true,
+      "cancel_selected": true,
+      "closed": true,
+      "pd_restore": 0.03249,
+      "uia": [
+       0,
+       0
+      ],
+      "restored": true,
+      "success": true
+     }
+    ],
+    "summary": {
+     "n": 3,
+     "success": 3,
+     "success_rate": 1.0,
+     "pd_restore": [
+      0.03278,
+      0.0326,
+      0.03249
+     ],
+     "uia": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "errors": [
+      null,
+      null,
+      null
+     ]
+    },
+    "conclusion": "M712 712-ok 3/3: VLC menu-driven Tools->偏好设置(P) Ctrl+P->Preferences dialog->Cancel strict restore with frozen M220 7.7k ranker; menu/popped item/dialog/cancel all selected_correct 3/3; closed 3/3; pd_restore 0.03278/0.03260/0.03249 (<0.05); uia 0/0; ~8s/trial; 0 train/0 collect; Cancel only no config change. With M711 NPP menu replace 3/3, menu-driven live tasks 2/2 met. Next M713 suite v2: 7 tasks x 3 trials unified scorecard (adds menu-driven NPP and VLC tasks to suite v1), target >=6/7 tasks >=2/3 success.",
+    "evidence": "m712_vlc_menu_preferences.json, M712_RESULTS.md"
    }
   }
  },
