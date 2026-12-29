@@ -1362,3 +1362,4 @@ M623 采集摘要（`m623_gimp_seed61_eval_collection.json`）：20/20 任务 va
 | 2026-12-29 | v3.170 | M726 Writer `拼写` 恢复修正 **726-ok 3/3 严格**（pred [554,70] in GT [539,48,33,35]；SALSUBFRAME 开 3/3；Esc 未关→WM_CLOSE 3/3→pd_restore 0.00045–0.00176；infer 0.41–0.65s；76.2s 0 训练/0 采集；Writer 3/4 目标 9/9 严格；下一步 M727 Writer 三目标套件 v1） |
 | 2026-12-29 | v3.171 | M727 Writer live screenshot-only 套件 v1 **727-ok 3/3 目标 8/9 严格**（打印 3/3、拼写 3/3 WM_CLOSE 恢复、查找与替换 2/3 trial1 过渡残差；两应用 9/10 目标 26/30 严格；229.7s 0 训练/0 采集；下一步 M728 第三应用 Calc） |
 | 2026-12-29 | v3.172 | M728 LibreOffice Calc live screenshot-only 套件 **728-ok 3/3 目标 9/9 严格**（查找与替换/打印/拼写各 3/3；pd_restore ≤0.00185；三应用 12/13 应用-目标 35/39 严格；209.5s 0 训练/0 采集；下一步 M729 Calc 直接导出为 PDF/打印预览） |
+| 2026-12-29 | v3.173 | M729 Calc round2 **729-ok 2/2 目标 6/6 严格**（直接导出为 PDF 3/3 pred [162,66] pd_restore ≤0.0012；打印预览 3/3 pred [226,70] pd_after 14.83 pd_restore ≤0.0016；143.1s 0 训练/0 采集；Writer PDF 0/3 非系统性边界；三应用 14/16 应用-目标；下一步 M730 跨三应用统一套件 v2） |
