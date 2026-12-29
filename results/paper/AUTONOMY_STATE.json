@@ -1,19 +1,19 @@
 {
- "version": 983,
- "updated": "2026-12-30T00:10:09",
- "last_run": "2026-12-30T00:10:09",
+ "version": 984,
+ "updated": "2026-12-30T00:42:57",
+ "last_run": "2026-12-30T00:42:57",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M735-live-screenshot-sumatrapdf-holdout",
-  "what": "M735 sixth-app live screenshot-only closed-loop on SumatraPDF (M687 explicit holdout app: HOLDOUT_APPS includes sumatrapdf, excluded from M687 train/vocab; non-LO C++ PDF reader, toolbar offsets [2]/[30]; 0 training, 1 live desktop session, 2 targets x3 trials = 6 trials; prereg): create small temp PDF in artifacts/computer_use/m5v/noncanvas_m672/m735_scratch/tmp.pdf; launch SumatraPDF with temp PDF using M672 probe_app/main launch pattern (own process only), wait window, maximize/ensure foreground, sleep 1.5, mouse neutral (1280,720), real 2560x1440 screenshot -> offline UIA GT via capture_uia on main window: target 打开 (raw 打开 (Ctrl + O), GT [2,26,28,26] Button) and 打印 (raw 打印 (Ctrl + P), GT [30,26,28,26] Button), roles {Button,MenuItem}; frozen M687 197k full-screen sliding raw_max stride 128x96 (no UIA decision) -> click -> sleep 1.2 -> generic feedback: new visible own-pid window != main or float32 pd_after>0.01 -> Esc -> sleep 0.5 -> WM_CLOSE any remaining own Sumatrapdf new window (own pid only) -> sleep 0.8 -> mouse neutral -> sleep 0.5 -> restore screenshot -> verify no own new window + float32 pd_restore<0.05; own SumatraPDF process/temp PDF cleanup only; unified scorecard results/computer_use/m735_sumatrapdf_live_screenshot_holdout.json + MD; docs/state, check_status_numbers, commit/push.",
-  "moves": "General GUI screenshot-only capability: extend live screenshot-only closed loop to sixth app SumatraPDF, a genuine M687 holdout app and non-LO-family C++ reader with different toolbar offsets [2]/[30]",
-  "expected_delta": "m735 JSON/MD: SumatraPDF 打开 + 打印 x3 strict success (735-ok if 2/2 targets >=2/3 strict; partial with per-target diagnosis otherwise); 0 train; 1 live eval session",
-  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; own SumatraPDF process/temp PDF only; only close own new windows via WM_CLOSE; no explorer kill; GIMP/QGIS untouched; if dialog restore fails record boundary; no 10^10 claim",
-  "why": "M734 5-app suite 54/54 strict but includes only LO/VLC (Impress/Draw unseen yet LO family); SumatraPDF is explicit M687 HOLDOUT_APPS, non-LO C++ app with toolbar buttons 打开/打印 normalized vocab80 labels at x2/x30, testing true leave-one-app-out + different layout Prep completed 2026-12-30 00:xx anti-jitter window; execute next run >=20min after prep last_run.",
-  "cost": "~2-3min live desktop eval (6 trials incl SumatraPDF launch), 0 train; today 2026-12-30 train 0/600min, collect 0",
+  "id": "M736-live-screenshot-sumatrapdf-clientguard",
+  "what": "M736 SumatraPDF live screenshot-only retest with generic client-area safety guard (0 training, 1 live desktop session, 2 targets x3 trials = 6 trials; prereg): same M735 launch (temp minimal PDF, SumatraPDF, SUMATRA_PDF_FRAME, SW_MAXIMIZE+ensure_fg, mouse neutral, real 2560x1440 screenshot, offline UIA GT 打开 [2,26,28,26] / 打印 [30,26,28,26] roles {Button,MenuItem}); compute foreground window client rect via win32gui.GetClientRect(h)+ClientToScreen(h,(0,0)); compute M687 heat grid over positions and mask cells whose screen coords are outside client rect (inset 2px) before argmax; record pred_in_client; if not in client record error=out_of_client and do NOT click (safety); otherwise click -> sleep 1.2 -> generic feedback new own-pid SumatraPDF window != main or float32 pd_after>0.01 -> Esc -> sleep 0.5 -> WM_CLOSE own SumatraPDF new windows -> sleep 0.8 -> mouse neutral -> sleep 0.5 -> restore screenshot -> no new own window + float32 pd_restore<0.05; guard_violations = count of clicks outside client OR non-own new OS windows observed (check visible windows not in own pid before/after? record any Windows Security/other non-own window appearing and close only that induced window if needed); cleanup own SumatraPDF pids + temp PDF; JSON/MD, docs/state, check_status_numbers, commit/push.",
+  "moves": "General GUI screenshot-only capability + safety: add generic client-area mask guard to prevent OOD clicks on taskbar/OS chrome; retest held-out SumatraPDF 打开/打印 to test whether guard recovers 打开",
+  "expected_delta": "m736 JSON/MD: 打开 strict success >=2/3 with guard_violations=0 (post-hoc heat suggests masked top-1 [18,38] inside GT); 打印 honestly reported (expected OOD boundary 0/3); 0 train; 1 live eval session",
+  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; only clicks inside foreground app client rect (never taskbar/OS chrome); own SumatraPDF process/temp PDF only; close only own new windows via WM_CLOSE; if any non-own window appears from misclick, close that single induced window safely and record; no explorer kill; GIMP/QGIS untouched; if 打开 <2/3 confirm SumatraPDF boundary and stop route; no 10^10 claim",
+  "why": "M735 SumatraPDF 0/6 OOD with predictions bottom taskbar; post-hoc heat showed 打开 GT [18,38] rank 3 and masking taskbar y>=1380 makes top in-window [18,38] inside GT; client-area guard is generic environment geometry (no GT/UIA decision) and prevents OS-chrome misclicks like Windows Security incident",
+  "cost": "~1-2min live desktop eval (6 trials incl SumatraPDF launch), 0 train; today 2026-12-30 train 0/600min, collect 0",
   "needs_desktop": true
  },
  "attempts": [
@@ -4901,6 +4901,11 @@
    "date": "2026-12-30",
    "action": "M735 prep (anti-jitter 9m49s<20min): wrote prereg + SumatraPDF holdout live screenshot-only script; rolled budget to 2026-12-30 (0/600min, collect 0)",
    "result": "prep only (no live eval/training/collection this run); M735 queued next run"
+  },
+  {
+   "date": "2026-12-30",
+   "action": "M735 6th-app SumatraPDF (M687 explicit holdout non-LO) live screenshot-only (打开/打印 x3; frozen M687 + generic feedback; 0 train)",
+   "result": "partial 0/2 targets 0/6 strict, operational 3/6, restored 3/6: OOD predictions bottom taskbar/page; 打印 misclicks opened Windows Security x2 (cleaned WM_CLOSE, desktop verified); 52.7s 0 train 0 collect"
   }
  ],
  "blockers": [
@@ -5927,7 +5932,8 @@
   "m732_impress_spelling_restore_partial_boundary": "M732 IMPRESS 拼写 RESTORE FIX PARTIAL 0/3 (0 train/0 collect, 95.9s): pred [522,66] in GT [506,48,33,35] 3/3, pd_after 1.634, dialogs 确认->拼写检查: [无] closed 3/3 (WM_CLOSE closed 1 each, wins_close 0), but 2 extra Esc + mouse neutral still pd_restore 0.55058/0.55134/0.55054. Screenshot diagnosis: right sidebar format 16:9 屏幕 -> 用户, layout list 16 -> 17 thumbs, bbox x1139-2507 y186-1434 (13,190 px >8); base/restore UIA 111 cands, diff sample layout names due rect reorder -> persistent spellcheck side-effect, not unclosed dialog. M731+M732 0/6 -> per §5 drop Impress 拼写 boundary; retain PDF 3/3 + 打印 3/3. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.149 report v3.176 state v980 check_status_numbers OK push OK unpushed 0. Next M733 5th app LibreOffice Draw (unseen in M687 training sets): 直接导出为 PDF [177,48,33,35] + 打印 [210,48,33,35] + 图像 [646,48,33,35] x3 trials, 0 train live.",
   "m733_draw_unseen_app_partial_2of3_image_print_confusion": "M733 5TH APP LIBREOFFICE DRAW (unseen in M687 training) LIVE SCREENSHOT-ONLY PARTIAL (2/3 targets, 6/9 strict, operational/restored 9/9, 0 train/0 collect, 240.7s): no template modal 9/9. 直接导出为 PDF 3/3 strict (pred [198,66] GT [177,48,33,35], #32770 导出, Esc closed, pd_restore 0.00055/0.00189/0.00096); 打印 3/3 strict (pred [230,66] GT [210,48,33,35], SALSUBFRAME 打印, pd_restore 0.00141/0.00172/0.00062); 图像 0/3 strict (pred [230,66] vs GT [646,48,33,35], actual opened Print SALSUBFRAME, pd_after 2.190, pd_restore 0.00121/0.00135/0.00160) -> icon-only toolbar label confusion; operational 9/9 hides semantic wrong action, strict pred_in_gt catches 0/3. infer 0.38-0.58s. Five-app best evidence 18/22 app-targets (VLC 6/7, Writer 3/4, Calc 5/5, Impress 2/3, Draw 2/3). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.150 report v3.177 state v981 check_status_numbers OK push OK unpushed 0. Next M734 cross-app unified live screenshot-only suite v3: 5 apps 18 targets x3=54 trials single session (VLC6+Writer3+Calc5+Impress2+Draw2, drop boundary Impress 拼写/Draw 图像), target >=16/18 targets >=2/3 strict, 0 train live.",
   "m734_crossapp_suite_v3_734_ok_18of18_54of54": "M734 CROSS-APP LIVE SCREENSHOT-ONLY SUITE V3 734-OK (18/18 targets, 54/54 strict, operational/restored 54/54, 0 train/0 collect, 1048.3s ~17.5min): frozen M687 197k full-screen sliding, no UIA decision. 5 apps: VLC 6 targets all 3/3 (媒体/视图/工具/播放/播放列表/字幕, pd_restore 0.033-0.041), Writer 3 all 3/3 (查找与替换/打印/拼写, <=0.0033), Calc 5 all 3/3 (查找与替换/打印/拼写/直接导出为 PDF/打印预览, <=0.0033), Impress 2 all 3/3 (PDF/打印; template modal main-UIA close 6/6 still_markers False), Draw 2 all 3/3 (PDF/打印; unseen app, no template modal 6/6; pred [198,66]/[230,66] GT [177,48,33,35]/[210,48,33,35]). infer 0.38-0.59s; trial 7.15-39.97s. Known boundaries excluded: VLC 帮助 0/3, Writer PDF 0/3, Impress 拼写 side-effect 0/6, Draw 图像 print-confusion 0/3 (operational 3/3 hides wrong action). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.151 report v3.178 state v982 check_status_numbers OK push OK unpushed 0. Next M735 6th app SumatraPDF (M687 explicit HOLDOUT_APPS, non-LO C++ PDF reader, toolbar offsets [2]/[30]): 打开 [2,26,28,26] + 打印 [30,26,28,26] x3 trials, M672-style launch temp PDF, own-process cleanup, target 2/2 targets >=2/3 strict, 0 train live.",
-  "m735_prep_prereg_script_anti_jitter_budget_rollover": "M735 PREP ONLY (anti-jitter: run start 2026-12-30 00:08:53 vs last_run 2026-12-29T23:59:04 = 9m49s <20min -> no live eval/training/collection this run). Wrote results/paper/M735_PREREG.md + experiments/computer_use/m735_live_screenshot_sumatrapdf_holdout.py (SumatraPDF M687 explicit holdout app, non-LO C++ reader; targets 打开 [2,26,28,26] / 打印 [30,26,28,26] x3 trials; temp minimal PDF launch via M672 pattern, MAXIMIZE+ensure_fg, frozen M687 full-screen sliding raw_max 128x96, generic new-window/float32 pixel feedback, Esc + WM_CLOSE own SumatraPDF windows, own kill_tree and temp PDF removal). Budget rolled over to 2026-12-30: train 0/600min, collect 0 (collect_cap null). M735 queued to launch next run (>=20min after this last_run)."
+  "m735_prep_prereg_script_anti_jitter_budget_rollover": "M735 PREP ONLY (anti-jitter: run start 2026-12-30 00:08:53 vs last_run 2026-12-29T23:59:04 = 9m49s <20min -> no live eval/training/collection this run). Wrote results/paper/M735_PREREG.md + experiments/computer_use/m735_live_screenshot_sumatrapdf_holdout.py (SumatraPDF M687 explicit holdout app, non-LO C++ reader; targets 打开 [2,26,28,26] / 打印 [30,26,28,26] x3 trials; temp minimal PDF launch via M672 pattern, MAXIMIZE+ensure_fg, frozen M687 full-screen sliding raw_max 128x96, generic new-window/float32 pixel feedback, Esc + WM_CLOSE own SumatraPDF windows, own kill_tree and temp PDF removal). Budget rolled over to 2026-12-30: train 0/600min, collect 0 (collect_cap null). M735 queued to launch next run (>=20min after this last_run).",
+  "m735_sumatrapdf_holdout_ood_boundary_safety_lesson": "M735 6TH APP SUMATRAPDF (M687 explicit HOLDOUT_APPS non-LO C++) LIVE SCREENSHOT-ONLY PARTIAL 0/2 targets, 0/6 strict, operational/restored 3/6, 0 train/0 collect, 52.7s: 打开 GT [2,26,28,26] pred 3/3 bottom [1210,1410]/[1214,1414]/[1214,1414] in_gt 0/3, pd_after 0.883-0.960, no new windows, pd_restore 0.0427/0.0186/0.00915 restored 3/3 but wrong action -> strict 0/3; 打印 GT [30,26,28,26] pred [2362,1426]/[1298,1430]/[2362,1426] in_gt 0/3, pd_after 2.794/7.513/4.469, pd_restore 4.829/0.387/4.458 restored 0/3 -> strict 0/3. [2362,1426] x2 hit taskbar system tray icon and opened Windows Security window (not own app); post-run WM_CLOSE to hwnd 170002838 only, verified still visible False + desktop clean; own SumatraPDF 6 pids killed + temp PDFs removed; explorer/GIMP/QGIS untouched. Post-hoc heat: 打开 GT [18,38] rank 3 0.266; masking taskbar y>=1380 makes top in-window [18,38] inside GT; 打印 top in-window [90,34] not GT, GT score -7.610 OOD boundary. Confirms M715 Sumatra 0/6; M734 54/54 does not extrapolate to non-LO holdout. Budget today 2026-12-30 train 0/600min, collect 0. GOAL v3.152 report v3.179 state v984 check_status_numbers OK push OK unpushed 0. Next M736 generic client-area guard retest (mask heat grid to GetClientRect+ClientToScreen, never click out_of_client; 打开/打印 x3; 736-ok if 打开 >=2/3 strict AND guard_violations=0; 0 train live)."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -16404,6 +16410,126 @@
     },
     "conclusion": "M734 734-ok cross-app unified live screenshot-only suite v3: single session 54 trials across 5 apps/18 targets (VLC 6 + Writer 3 + Calc 5 + Impress 2 + Draw 2) all 3/3 strict/operational/restored (54/54), pd_restore all <0.05, infer 0.38-0.59s, trial 7.15-39.97s, 0 train/0 collect, 1048.3s. Includes unseen M687 apps Impress (template modal close 6/6) and Draw (no template modal 6/6). Strongest live screenshot-only evidence to date. Tasks remain static main-window old-vocab80 click+feedback+restore. Next M735 sixth app SumatraPDF (M687 explicit holdout app, non-LO C++ PDF reader, toolbar x offsets [2]/[30]): targets 打开/打印 x3 trials via M672-style launch, frozen M687, generic feedback, own-process cleanup; target 2/2 targets >=2/3 strict; 0 train live.",
     "evidence": "m734_crossapp_live_screenshot_suite_v3.json, M734_RESULTS.md"
+   },
+   "m735_sumatrapdf_live_screenshot_holdout": {
+    "date": "2026-12-30",
+    "status": "partial_0of2_targets_strict_0of6_operational_3of6_ood_boundary",
+    "seconds": 52.7,
+    "train": 0,
+    "collect": 0,
+    "app": "SumatraPDF 3.6.1-64 (M687 HOLDOUT_APPS explicit holdout, non-LO C++ PDF reader)",
+    "model": "frozen M687 GuiGroundV5 197,360 params vocab80 full-screen sliding raw_max stride 128x96",
+    "targets": {
+     "打开": {
+      "gt_text": "打开 (Ctrl + O)",
+      "gt": [
+       2,
+       26,
+       28,
+       26
+      ],
+      "pred_xy": [
+       [
+        1210,
+        1410
+       ],
+       [
+        1214,
+        1414
+       ],
+       [
+        1214,
+        1414
+       ]
+      ],
+      "pred_in_gt": "0/3",
+      "pd_after": [
+       0.88348,
+       0.95962,
+       0.95942
+      ],
+      "new_windows": 0,
+      "pd_restore": [
+       0.04271,
+       0.0186,
+       0.00915
+      ],
+      "restored": "3/3",
+      "strict": "0/3",
+      "infer": [
+       0.59,
+       0.4,
+       0.39
+      ],
+      "diagnosis": "OOD mislocalization to bottom (taskbar/page); pixel feedback restored <0.05 but wrong action; strict 0/3"
+     },
+     "打印": {
+      "gt_text": "打印 (Ctrl + P)",
+      "gt": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "pred_xy": [
+       [
+        2362,
+        1426
+       ],
+       [
+        1298,
+        1430
+       ],
+       [
+        2362,
+        1426
+       ]
+      ],
+      "pred_in_gt": "0/3",
+      "pd_after": [
+       2.79355,
+       7.51304,
+       4.46926
+      ],
+      "new_windows": 0,
+      "pd_restore": [
+       4.82852,
+       0.38696,
+       4.45815
+      ],
+      "restored": "0/3",
+      "strict": "0/3",
+      "infer": [
+       0.39,
+       0.39,
+       0.4
+      ],
+      "diagnosis": "OOD clicks on taskbar/system tray [2362,1426] opened Windows Security window (not own app) twice; restore logic only closes own SumatraPDF windows -> pd_restore high; window safely closed post-run"
+     }
+    },
+    "summary": {
+     "strict": "0/6",
+     "targets_met": "0/2",
+     "operational": "3/6",
+     "restored": "3/6",
+     "infer_range": [
+      0.39,
+      0.59
+     ],
+     "foreground_ok": "6/6"
+    },
+    "safety_incident": {
+     "what": "pred [2362,1426] (x2) clicked taskbar system tray icon and opened Windows Security (Windows 安全中心) window",
+     "cleanup": "enumerated visible windows, PostMessage WM_CLOSE to hwnd 170002838 only; 1.5s still visible False; desktop screenshot verified clean; own SumatraPDF pids killed; temp PDFs deleted; explorer/GIMP/QGIS untouched",
+     "lesson": "OOD global argmax can predict outside app client area onto taskbar; add generic client-area mask and never click if pred outside client rect"
+    },
+    "posthoc_heat_diagnosis": {
+     "note": "read-only post-hoc on saved base r2 screenshots; not used in M735 decisions",
+     "打开": "unrestricted top peaks bottom [1214,1414] 1.702, [1478,1414] 1.556; GT [18,38] rank 3 score 0.266; after masking taskbar y>=1380 top in-window peak [18,38] inside GT [2,26,28,26]",
+     "打印": "top in-window peak [90,34] (not GT); GT score -7.610 -> remains OOD grounding boundary"
+    },
+    "conclusion": "M735 partial 0/2 (0/6 strict, operational/restored 3/6, 52.7s, 0 train/0 collect): frozen M687 zero-shot fails on explicit holdout non-LO SumatraPDF; predictions all bottom taskbar/page region; [2362,1426] misclicks opened Windows Security (cleaned via WM_CLOSE, desktop verified). Confirms M715 M696 Sumatra full-screen 0/6. M734 5-app 54/54 (VLC+LO incl unseen Impress/Draw) does not extrapolate to non-LO holdout. Next M736 generic client-area guard retest: mask heat grid to GetClientRect+ClientToScreen, never click out_of_client; targets 打开/打印 x3; 736-ok if 打开 >=2/3 strict AND guard_violations=0; 打印 reported honestly; 0 train live.",
+    "evidence": "m735_sumatrapdf_live_screenshot_holdout.json, M735_RESULTS.md"
    }
   }
  },
