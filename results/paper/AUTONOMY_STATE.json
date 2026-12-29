@@ -1,20 +1,19 @@
 {
- "version": 959,
- "updated": "2026-12-29T12:11:00",
- "last_run": "2026-12-29T12:11:00",
+ "version": 960,
+ "updated": "2026-12-29T12:46:17",
+ "last_run": "2026-12-29T12:46:17",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M713-noncanvas-live-suite-v2",
-  "what": "M713 consolidated non-canvas live closed-loop task suite v2 (0 training, 1 live desktop session, 7 tasks x 3 trials, frozen M220 7.7k ranker + generic UIA/pixel/file/window feedback; prereg): reuse validated live task functions: (1) NPP Replace All reversible keyboard (m706.live_npp); (2) NPP menu Search->Replace reversible (m711.live_npp_menu); (3) VLC Preferences cancel keyboard Ctrl+P (m708.live_vlc_prefs_cancel); (4) VLC menu Tools->偏好设置 cancel (m712.live_vlc_menu_fixed); (5) Firefox about:preferences search restore (m705.live_firefox_prefs); (6) Firefox about:addons search restore (m708.live_firefox_addons); (7) VS Code Save As cancel strict restore baseline stabilized (m705.live_vscode_strict). Output unified scorecard results/computer_use/m713_noncanvas_live_suite_v2.json + MD with per-task success/3, restore verification, errors, seconds, total tasks met; cleanup own processes/temp profiles/scratch; update docs/state, check_status_numbers, commit/push.",
-  "moves": "General GUI live capability: consolidate reproducible non-canvas live closed-loop suite v2 covering keyboard + menu-driven entry paths across 4 apps/7 task families",
-  "expected_delta": "m713 JSON/MD unified scorecard: target >=6/7 tasks >=2/3 success with restore verification; 0 train; 1 live eval session",
-  "stop_rule": "live eval only 0 train; desktop check must pass else abort partial; own processes/temp profiles/scratch cleaned; VLC Cancel only no config change; no explorer kill; GIMP/QGIS untouched; if <6/7 record per-task diagnosis; no 10^10 claim",
-  "why": "M710 suite v1 5/5 tasks 14/15 + M711/M712 menu-driven 2/2 tasks 3/3 each; unified suite v2 consolidates keyboard and menu entry evidence into one reproducible scorecard",
-  "cost": "~6-8min live desktop eval (incl ~45s M220 build), 0 train; today 2026-12-29 train 7/600min 45.83min, collect 1",
-  "needs_desktop": true
+  "id": "M714-frozen-crop-zeroshot-m696-new-screens",
+  "what": "M714 blocking-instrument zero-shot crop grounding eval (0 train/0 collect): evaluate frozen checkpoints M687 (old80 77 screens 1876 train), M698 (97 screens 2009 train), M702 (dedup 1616 train) on M696's 20 NEW screens never seen in training, old vocab80 matched annotations = 140 (Impress 62 / Draw 57 / VLC 9 / SumatraPDF 6 / NPP 5 / Obsidian 1); generate 3 fixed crops per annotation around rect (M687.sample_crop_fixed with RandomState(714)) = 420 crops; top1-in-box overall, by app, by seen-app vs unseen-app, by unique-label vs duplicate-label annotations, by state; report chance area; write JSON/MD + compare each model's training legacy holdout metrics; update docs/state, check_status_numbers, commit/push.",
+  "moves": "General GUI benchmark: test whether frozen screenshot-only crop models generalize zero-shot to newly collected real screens/new apps/new states (informs real-data expansion value & honest boundary)",
+  "expected_delta": "m714 JSON/MD: zero-shot top1-in-box of 3 frozen crop models on 20 new screens/140 matched anns (420 crops) overall/per-app/unique-dup; docs/state; 0 train; 0 collect",
+  "stop_rule": "eval only 0 train/0 collect offline; frozen checkpoints no tuning; datasets unmodified; GIMP/QGIS untouched; if all models ~chance on new screens record boundary and next route decision; no 10^10 claim",
+  "why": "M713 completed live UIA suite v2 7/7 tasks; screenshot-only crop models M687/M698/M702 were never evaluated zero-shot on M696's 20 new screens; this measures honest generalization to new states/apps",
+  "cost": "~1-2min GPU/CPU eval, 0 train, 0 collect; today 2026-12-29 train 7/600min 45.83min, collect 1"
  },
  "attempts": [
   {
@@ -4781,6 +4780,11 @@
    "date": "2026-12-29",
    "action": "M712 VLC menu-driven Tools->偏好设置->Cancel strict restore with fixed label matcher (frozen M220 + generic feedback, 0 train)",
    "result": "712-ok 3/3: menu/popup/dialog/Cancel selected 3/3, closed 3/3, pd_restore 0.0328/0.0326/0.0325, uia 0/0; 67.5s 0 train 0 collect"
+  },
+  {
+   "date": "2026-12-29",
+   "action": "M713 consolidated non-canvas live suite v2 (7 tasks x 3 trials keyboard+menu, frozen M220 + generic feedback, 0 train)",
+   "result": "713-ok 7/7 tasks 19/21 trials: NPP kb 3/3 + menu 3/3; VLC kb 3/3 + menu 3/3; FF prefs 2/3; FF addons 3/3; VSC strict 2/3; 360.4s 0 train 0 collect"
   }
  ],
  "blockers": [
@@ -5783,7 +5787,8 @@
   "m709_vscode_settings_restore_partial_dropped": "M709 VS CODE SETTINGS RESTORE THIRD ATTEMPT PARTIAL (0/3 restore, 0 train/0 collect, 172.3s): frozen M220 7,745-param ranker rows=243 variants=972 load 55.9s. Ctrl+F 'word wrap' search works 3/3: 10 wrap hits, pd_after 2.090/2.093/2.090; after Ctrl+A Backspace clear compare to settings-open baseline: pd_restore 0.40064/0.40016/0.40139, added 12/removed 10 (virtualized settings list/scroll state: Exclude files matching **/.git/.DS_Store/.hg/.svn/.jj, Chat Agent Max Requests, Editor Word Wrap Language-specific..., Downloading Code update). Search works but restore fails due virtualization/scroll; 3rd failure -> abandoned per section 5. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.126 report v3.153 state v956 check_status_numbers OK push OK unpushed 0. Next M710 consolidate non-canvas live suite v1 (5 tasks x 3 trials: NPP Replace All reversible; VLC Preferences cancel strict restore; Firefox prefs search; Firefox addons search; VS Code Save As strict restore) with frozen M220 + generic feedback; target >=4/5 tasks >=2/3 success.",
   "m710_live_suite_v1_710_ok_5of5": "M710 NON-CANVAS LIVE SUITE V1 710-OK (5/5 tasks met, 14/15 trials, 0 train/0 collect, 328.5s incl model load 66.3s): frozen M220 7,745-param ranker + generic UIA/pixel/file/window feedback. NPP Replace All reversible 3/3 (disk NEW=2/OLD=0, reverse equals_original; 50.9s); VLC Preferences cancel strict restore 3/3 (pd 0.00200/0.00094/0.00071, uia 0/0; 23.4s); Firefox about:preferences search restore 2/3 (trial1/2 pd_r 0.00269/0.00281; trial3 pd_r 0.00098 but dynamic chrome added=10 Add Shortcut/Wikipedia/YouTube/Reddit/Add-ons/Expedia/Temu >2; 48.0s); Firefox about:addons search restore 3/3 (pd_r 0.04484/0.04476/0.04315, added 1/2/2, removed 0, nav unchanged; 45.0s); VS Code Save As cancel strict restore 3/3 (base stable 11/11/10 polls 75 cands, uia 0/0, pd 0.00157/0.00327/0.00312, file unchanged; 94.7s). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.127 report v3.154 state v957 check_status_numbers OK push OK unpushed 0. Next M711 menu-driven live tasks: NPP Search menu -> Replace dialog replace+disk verify+reverse; VLC Tools menu -> Preferences -> Cancel strict restore; 3 trials each, 0 train.",
   "m711_menu_live_partial_1of2_npp_3of3": "M711 MENU-DRIVEN LIVE TASKS PARTIAL (1/2 tasks met, 0 train/0 collect, 121.8s): frozen M220 7,745-param ranker rows=243 variants=972 load 43.3s. Notepad++ menu Search->Replace reversible 3/3: main Search MenuItem -> popup Replace...\\tCtrl+H -> #32770 Replace dialog -> fill via geometry M711_OLD->M711_NEW -> Replace All -> Ctrl+S disk NEW=2/OLD=0 3/3; reverse menu path -> equals_original 3/3 (len 54); trials 20.72/20.74/20.73s. VLC menu Tools->Preferences 0/3: 工具(S) Alt+S clicked/selected_correct 3/3; popup Qt5QWindowPopupDropShadowSaveBits 10 items captured (效果及滤镜/轨道同步/媒体信息/编解码器信息/VLM 配置/节目指南/消息/插件及扩展/自定义界面/偏好设置(P) Ctrl+P); lookup only searched 首选项/Preferences -> preferences_menu_item_not_found (pure label omission). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.128 report v3.155 state v958 check_status_numbers OK push OK unpushed 0. Next M712 VLC menu task with 偏好设置 label fix, 3 trials, 0 train, target >=2/3 strict restore.",
-  "m712_vlc_menu_preferences_712_ok_3of3": "M712 VLC MENU TOOLS->PREFERENCES->CANCEL STRICT RESTORE 712-OK (3/3, 0 train/0 collect, 67.5s): frozen M220 7,745-param ranker load 42.7s. Main 工具(S) Alt+S clicked/selected_correct 3/3 -> popup Qt5QWindowPopupDropShadowSaveBits item 偏好设置(P) Ctrl+P [284,261,250,23] clicked/selected_correct 3/3 -> dialog 简明偏好设置 Qt5QWindowIcon 88 cands -> Cancel 关闭 [1634,316,47,30] selected 3/3 -> dialog closed 3/3, pd_restore 0.03278/0.03260/0.03249 (<0.05), uia_added/removed 0/0 -> strict restore 3/3; trials 8.60/8.09/8.07s. Menu-driven tasks now 2/2 met with M711 NPP menu replace 3/3. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.129 report v3.156 state v959 check_status_numbers OK push OK unpushed 0. Next M713 non-canvas live suite v2: 7 tasks x 3 trials (v1 5 tasks + NPP menu Replace reversible + VLC menu Preferences cancel), target >=6/7 tasks >=2/3."
+  "m712_vlc_menu_preferences_712_ok_3of3": "M712 VLC MENU TOOLS->PREFERENCES->CANCEL STRICT RESTORE 712-OK (3/3, 0 train/0 collect, 67.5s): frozen M220 7,745-param ranker load 42.7s. Main 工具(S) Alt+S clicked/selected_correct 3/3 -> popup Qt5QWindowPopupDropShadowSaveBits item 偏好设置(P) Ctrl+P [284,261,250,23] clicked/selected_correct 3/3 -> dialog 简明偏好设置 Qt5QWindowIcon 88 cands -> Cancel 关闭 [1634,316,47,30] selected 3/3 -> dialog closed 3/3, pd_restore 0.03278/0.03260/0.03249 (<0.05), uia_added/removed 0/0 -> strict restore 3/3; trials 8.60/8.09/8.07s. Menu-driven tasks now 2/2 met with M711 NPP menu replace 3/3. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.129 report v3.156 state v959 check_status_numbers OK push OK unpushed 0. Next M713 non-canvas live suite v2: 7 tasks x 3 trials (v1 5 tasks + NPP menu Replace reversible + VLC menu Preferences cancel), target >=6/7 tasks >=2/3.",
+  "m713_live_suite_v2_713_ok_7of7": "M713 LIVE SUITE V2 713-OK (7/7 tasks, 19/21 trials, 0 train/0 collect, 360.4s incl model load 42.0s): frozen M220 7,745-param ranker + generic feedback. NPP keyboard replace 3/3 (disk NEW=2/OLD=0 reverse original); NPP menu replace 3/3; VLC keyboard prefs cancel 3/3 (pd 0.00193/0.00042/0.00025 uia 0/0); VLC menu prefs cancel 3/3 (pd 0.03261/0.03259/0.03246 uia 0/0); Firefox prefs search 2/3 (trial1 pd_r 0.3693 late page; trial2/3 0.00263/0.00221); Firefox addons search 3/3 (pd_r 0.04361/0.04480/0.04429, added 1/2/2); VS Code Save As strict 2/3 (trial1 base stable 6 polls 73 cands missing Remote Connections/Spaces -> residual 10/8 pd 0.01194; trial2/3 base 75 polls 10/9 uia 0/0 pd 2e-05/0.00178). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.130 report v3.157 state v960 check_status_numbers OK push OK unpushed 0. Next M714 blocking-instrument: zero-shot crop eval of frozen M687/M698/M702 on M696 20 new screens 140 old-vocab matched anns (420 crops) overall/per-app/unique-dup (0 train/0 collect)."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -13459,6 +13464,152 @@
     },
     "conclusion": "M712 712-ok 3/3: VLC menu-driven Tools->偏好设置(P) Ctrl+P->Preferences dialog->Cancel strict restore with frozen M220 7.7k ranker; menu/popped item/dialog/cancel all selected_correct 3/3; closed 3/3; pd_restore 0.03278/0.03260/0.03249 (<0.05); uia 0/0; ~8s/trial; 0 train/0 collect; Cancel only no config change. With M711 NPP menu replace 3/3, menu-driven live tasks 2/2 met. Next M713 suite v2: 7 tasks x 3 trials unified scorecard (adds menu-driven NPP and VLC tasks to suite v1), target >=6/7 tasks >=2/3 success.",
     "evidence": "m712_vlc_menu_preferences.json, M712_RESULTS.md"
+   },
+   "m713_noncanvas_live_suite_v2": {
+    "date": "2026-12-29",
+    "status": "ok_7of7_tasks_19of21_trials",
+    "seconds": 360.4,
+    "model_load_seconds": 42.0,
+    "train": 0,
+    "collect": 0,
+    "tasks": {
+     "notepadpp_replace_keyboard_reversible": {
+      "success": "3/3",
+      "seconds": 48.2,
+      "trial_seconds": [
+       16.1,
+       16.06,
+       16.01
+      ],
+      "disk": "NEW=2/OLD=0 + reverse equals_original 3/3"
+     },
+     "notepadpp_replace_menu_reversible": {
+      "success": "3/3",
+      "seconds": 62.0,
+      "trial_seconds": [
+       20.65,
+       20.7,
+       20.67
+      ],
+      "disk": "menu-driven NEW=2/OLD=0 + reverse equals_original 3/3"
+     },
+     "vlc_preferences_keyboard_cancel_strict": {
+      "success": "3/3",
+      "seconds": 20.4,
+      "trial_seconds": [
+       6.81,
+       6.77,
+       6.84
+      ],
+      "pd_restore": [
+       0.00193,
+       0.00042,
+       0.00025
+      ],
+      "uia": "0/0 3/3"
+     },
+     "vlc_preferences_menu_cancel_strict": {
+      "success": "3/3",
+      "seconds": 24.1,
+      "trial_seconds": [
+       8.03,
+       8.03,
+       8.02
+      ],
+      "pd_restore": [
+       0.03261,
+       0.03259,
+       0.03246
+      ],
+      "uia": "0/0 3/3"
+     },
+     "firefox_preferences_search_restore": {
+      "success": "2/3",
+      "seconds": 43.1,
+      "trial_seconds": [
+       14.84,
+       14.1,
+       14.16
+      ],
+      "pd_restore": [
+       0.3693,
+       0.00263,
+       0.00221
+      ],
+      "trial1_failure": "late page change pd_r 0.3693",
+      "added": [
+       1,
+       1,
+       1
+      ],
+      "nav": "True 3/3"
+     },
+     "firefox_addons_search_restore": {
+      "success": "3/3",
+      "seconds": 42.7,
+      "trial_seconds": [
+       14.17,
+       14.27,
+       14.21
+      ],
+      "pd_restore": [
+       0.04361,
+       0.0448,
+       0.04429
+      ],
+      "added": [
+       1,
+       2,
+       2
+      ],
+      "removed": 0,
+      "nav": "True 3/3"
+     },
+     "vscode_saveas_cancel_strict_restore": {
+      "success": "2/3",
+      "seconds": 77.9,
+      "trial_seconds": [
+       22.41,
+       28.27,
+       27.23
+      ],
+      "base_stable_polls": [
+       6,
+       10,
+       9
+      ],
+      "base_cands": [
+       73,
+       75,
+       75
+      ],
+      "pd_restore": [
+       0.01194,
+       2e-05,
+       0.00178
+      ],
+      "uia": [
+       [
+        10,
+        8
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "trial1_failure": "baseline stabilized too early at 6 polls (73 cands; missing Remote Connections: Off/Spaces: 4 async items) -> residual 10/8"
+     }
+    },
+    "tasks_with_at_least_2_of_3_success": 7,
+    "total_trials_success": 19,
+    "total_trials": 21,
+    "conclusion": "M713 suite v2 713-ok: 7/7 tasks >=2/3 success, 19/21 trials, 360.4s (model load 42.0s), 0 train/0 collect. Covers 4 apps, keyboard + menu-driven entry paths: NPP replace keyboard 3/3 + menu 3/3; VLC prefs cancel keyboard 3/3 + menu 3/3 strict restore; Firefox prefs search 2/3 (trial1 late page pd_r 0.3693); Firefox addons 3/3; VS Code Save As strict 2/3 (trial1 base stable at 6 polls 73 cands missing async items -> residual 10/8 pd 0.01194). Cleanup verified. Next M714 blocking-instrument: zero-shot crop eval of frozen M687/M698/M702 on M696 20 new screens 140 old-vocab matched anns (420 crops; Impress/Draw/Obsidian unseen apps + Sumatra 6 new-state + VLC/NPP new-state) report overall/per-app/unique-dup splits (0 train/0 collect).",
+    "evidence": "m713_noncanvas_live_suite_v2.json, M713_RESULTS.md"
    }
   }
  },

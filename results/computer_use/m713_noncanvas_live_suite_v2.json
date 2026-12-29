@@ -1,0 +1,1700 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M713 consolidated non-canvas live closed-loop task suite v2: 7 validated tasks x 3 trials each with frozen M220 7,745-param UIA ranker + generic UIA/pixel/file/window feedback: NPP replace keyboard + menu; VLC prefs cancel keyboard + menu; Firefox prefs search; Firefox addons search; VS Code Save As strict restore; 0 train/0 collect; desktop live; own processes/temp profiles/scratch cleaned",
+  "seconds": 360.4,
+  "state_version_before": 959,
+  "model_load_seconds": 42.0,
+  "tasks_meta": {
+   "notepadpp_replace_keyboard_reversible": {
+    "description": "NPP Ctrl+H Replace All M706_OLD->M706_NEW disk verify + reverse (keyboard path)",
+    "seconds": 48.2
+   },
+   "notepadpp_replace_menu_reversible": {
+    "description": "NPP menu Search->Replace reversible M711_OLD->M711_NEW disk verify + reverse (menu path)",
+    "seconds": 62.0
+   },
+   "vlc_preferences_keyboard_cancel_strict": {
+    "description": "VLC Ctrl+P Preferences Cancel via M220 -> strict restore (keyboard path)",
+    "seconds": 20.4
+   },
+   "vlc_preferences_menu_cancel_strict": {
+    "description": "VLC menu 工具->偏好设置(P) -> Preferences Cancel -> strict restore (menu path)",
+    "seconds": 24.1
+   },
+   "firefox_preferences_search_restore": {
+    "description": "Firefox about:preferences Edit search tracking -> clear restore",
+    "seconds": 43.1
+   },
+   "firefox_addons_search_restore": {
+    "description": "Firefox about:addons Edit search ublock -> clear restore",
+    "seconds": 42.7
+   },
+   "vscode_saveas_cancel_strict_restore": {
+    "description": "VS Code baseline-stabilized Save As Cancel -> uia 0/0 + pd<0.05",
+    "seconds": 77.9
+   }
+  },
+  "cleanup": {
+   "own_processes_only": true,
+   "temp_profiles_removed": true,
+   "explorer_touched": false,
+   "gimp_qgis_touched": false,
+   "vlc_config_modified": false
+  }
+ },
+ "results": {
+  "notepadpp_replace_keyboard_reversible": [
+   {
+    "trial": 1,
+    "task": "Notepad++ Ctrl+H Replace All M706_OLD->M706_NEW save+disk verify, reverse replace restore exact",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "forward": {
+     "dialog": {
+      "hwnd": 98699768,
+      "title": "Replace",
+      "class": "#32770"
+     },
+     "n_cands": 33,
+     "buttons": {
+      "replace_all": [
+       1419,
+       660,
+       137,
+       23
+      ],
+      "replace": [
+       1419,
+       631,
+       137,
+       23
+      ],
+      "find_next": [
+       1419,
+       602,
+       137,
+       23
+      ]
+     },
+     "edit_clicks": [
+      [
+       1189,
+       613
+      ],
+      [
+       1189,
+       642
+      ]
+     ],
+     "click": {
+      "clicked": true,
+      "selected_correct": true
+     },
+     "message_box": null
+    },
+    "disk_forward": {
+     "new_count": 2,
+     "old_count": 0,
+     "len": 54
+    },
+    "forward_ok": true,
+    "reverse": {
+     "dialog": {
+      "hwnd": 98699768,
+      "title": "Replace",
+      "class": "#32770"
+     },
+     "n_cands": 33,
+     "buttons": {
+      "replace_all": [
+       1419,
+       660,
+       137,
+       23
+      ],
+      "replace": [
+       1419,
+       631,
+       137,
+       23
+      ],
+      "find_next": [
+       1419,
+       602,
+       137,
+       23
+      ]
+     },
+     "edit_clicks": [
+      [
+       1189,
+       613
+      ],
+      [
+       1189,
+       642
+      ]
+     ],
+     "click": {
+      "clicked": true,
+      "selected_correct": true
+     },
+     "message_box": null
+    },
+    "disk_reverse": {
+     "old_count": 2,
+     "new_count": 0,
+     "len": 54,
+     "equals_original": true
+    },
+    "restore_ok": true,
+    "trial_seconds": 16.1
+   },
+   {
+    "trial": 2,
+    "task": "Notepad++ Ctrl+H Replace All M706_OLD->M706_NEW save+disk verify, reverse replace restore exact",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "forward": {
+     "dialog": {
+      "hwnd": 43585978,
+      "title": "Replace",
+      "class": "#32770"
+     },
+     "n_cands": 33,
+     "buttons": {
+      "replace_all": [
+       1419,
+       660,
+       137,
+       23
+      ],
+      "replace": [
+       1419,
+       631,
+       137,
+       23
+      ],
+      "find_next": [
+       1419,
+       602,
+       137,
+       23
+      ]
+     },
+     "edit_clicks": [
+      [
+       1189,
+       613
+      ],
+      [
+       1189,
+       642
+      ]
+     ],
+     "click": {
+      "clicked": true,
+      "selected_correct": true
+     },
+     "message_box": null
+    },
+    "disk_forward": {
+     "new_count": 2,
+     "old_count": 0,
+     "len": 54
+    },
+    "forward_ok": true,
+    "reverse": {
+     "dialog": {
+      "hwnd": 43585978,
+      "title": "Replace",
+      "class": "#32770"
+     },
+     "n_cands": 33,
+     "buttons": {
+      "replace_all": [
+       1419,
+       660,
+       137,
+       23
+      ],
+      "replace": [
+       1419,
+       631,
+       137,
+       23
+      ],
+      "find_next": [
+       1419,
+       602,
+       137,
+       23
+      ]
+     },
+     "edit_clicks": [
+      [
+       1189,
+       613
+      ],
+      [
+       1189,
+       642
+      ]
+     ],
+     "click": {
+      "clicked": true,
+      "selected_correct": true
+     },
+     "message_box": null
+    },
+    "disk_reverse": {
+     "old_count": 2,
+     "new_count": 0,
+     "len": 54,
+     "equals_original": true
+    },
+    "restore_ok": true,
+    "trial_seconds": 16.06
+   },
+   {
+    "trial": 3,
+    "task": "Notepad++ Ctrl+H Replace All M706_OLD->M706_NEW save+disk verify, reverse replace restore exact",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "forward": {
+     "dialog": {
+      "hwnd": 73732496,
+      "title": "Replace",
+      "class": "#32770"
+     },
+     "n_cands": 33,
+     "buttons": {
+      "replace_all": [
+       1419,
+       660,
+       137,
+       23
+      ],
+      "replace": [
+       1419,
+       631,
+       137,
+       23
+      ],
+      "find_next": [
+       1419,
+       602,
+       137,
+       23
+      ]
+     },
+     "edit_clicks": [
+      [
+       1189,
+       613
+      ],
+      [
+       1189,
+       642
+      ]
+     ],
+     "click": {
+      "clicked": true,
+      "selected_correct": true
+     },
+     "message_box": null
+    },
+    "disk_forward": {
+     "new_count": 2,
+     "old_count": 0,
+     "len": 54
+    },
+    "forward_ok": true,
+    "reverse": {
+     "dialog": {
+      "hwnd": 73732496,
+      "title": "Replace",
+      "class": "#32770"
+     },
+     "n_cands": 33,
+     "buttons": {
+      "replace_all": [
+       1419,
+       660,
+       137,
+       23
+      ],
+      "replace": [
+       1419,
+       631,
+       137,
+       23
+      ],
+      "find_next": [
+       1419,
+       602,
+       137,
+       23
+      ]
+     },
+     "edit_clicks": [
+      [
+       1189,
+       613
+      ],
+      [
+       1189,
+       642
+      ]
+     ],
+     "click": {
+      "clicked": true,
+      "selected_correct": true
+     },
+     "message_box": null
+    },
+    "disk_reverse": {
+     "old_count": 2,
+     "new_count": 0,
+     "len": 54,
+     "equals_original": true
+    },
+    "restore_ok": true,
+    "trial_seconds": 16.01
+   }
+  ],
+  "notepadpp_replace_menu_reversible": [
+   {
+    "trial": 1,
+    "task": "NPP menu Search->Replace reversible M711_OLD->M711_NEW disk verify + reverse",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "forward": {
+     "search_menu_cand": {
+      "text": "Search",
+      "rect": [
+       69,
+       23,
+       53,
+       19
+      ]
+     },
+     "click_search_menu": {
+      "clicked": true,
+      "selected_correct": true,
+      "cand_text": "Search",
+      "cand_rect": [
+       69,
+       23,
+       53,
+       19
+      ]
+     },
+     "menu_replace_candidates": [
+      "Replace...\tCtrl+H"
+     ],
+     "click_replace_item": {
+      "clicked": true,
+      "selected_correct": true,
+      "cand_text": "Replace...\tCtrl+H",
+      "cand_rect": [
+       72,
+       221,
+       369,
+       22
+      ]
+     },
+     "dialog": {
+      "hwnd": 30151028,
+      "title": "Replace",
+      "class": "#32770"
+     },
+     "dialog_n_cands": 33,
+     "click_replace_all": {
+      "clicked": true,
+      "selected_correct": true
+     }
+    },
+    "disk_forward": {
+     "new": 2,
+     "old": 0,
+     "len": 54
+    },
+    "forward_ok": true,
+    "reverse": {
+     "search_menu_cand": {
+      "text": "Search",
+      "rect": [
+       69,
+       23,
+       53,
+       19
+      ]
+     },
+     "click_search_menu": {
+      "clicked": true,
+      "selected_correct": true,
+      "cand_text": "Search",
+      "cand_rect": [
+       69,
+       23,
+       53,
+       19
+      ]
+     },
+     "menu_replace_candidates": [
+      "Replace...\tCtrl+H"
+     ],
+     "click_replace_item": {
+      "clicked": true,
+      "selected_correct": true,
+      "cand_text": "Replace...\tCtrl+H",
+      "cand_rect": [
+       72,
+       221,
+       369,
+       22
+      ]
+     },
+     "dialog": {
+      "hwnd": 30151028,
+      "title": "Replace",
+      "class": "#32770"
+     },
+     "dialog_n_cands": 33,
+     "click_replace_all": {
+      "clicked": true,
+      "selected_correct": true
+     }
+    },
+    "disk_reverse": {
+     "old": 2,
+     "new": 0,
+     "len": 54,
+     "equals_original": true
+    },
+    "restore_ok": true,
+    "trial_seconds": 20.65
+   },
+   {
+    "trial": 2,
+    "task": "NPP menu Search->Replace reversible M711_OLD->M711_NEW disk verify + reverse",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "forward": {
+     "search_menu_cand": {
+      "text": "Search",
+      "rect": [
+       69,
+       23,
+       53,
+       19
+      ]
+     },
+     "click_search_menu": {
+      "clicked": true,
+      "selected_correct": true,
+      "cand_text": "Search",
+      "cand_rect": [
+       69,
+       23,
+       53,
+       19
+      ]
+     },
+     "menu_replace_candidates": [
+      "Replace...\tCtrl+H"
+     ],
+     "click_replace_item": {
+      "clicked": true,
+      "selected_correct": true,
+      "cand_text": "Replace...\tCtrl+H",
+      "cand_rect": [
+       72,
+       221,
+       369,
+       22
+      ]
+     },
+     "dialog": {
+      "hwnd": 69407070,
+      "title": "Replace",
+      "class": "#32770"
+     },
+     "dialog_n_cands": 33,
+     "click_replace_all": {
+      "clicked": true,
+      "selected_correct": true
+     }
+    },
+    "disk_forward": {
+     "new": 2,
+     "old": 0,
+     "len": 54
+    },
+    "forward_ok": true,
+    "reverse": {
+     "search_menu_cand": {
+      "text": "Search",
+      "rect": [
+       69,
+       23,
+       53,
+       19
+      ]
+     },
+     "click_search_menu": {
+      "clicked": true,
+      "selected_correct": true,
+      "cand_text": "Search",
+      "cand_rect": [
+       69,
+       23,
+       53,
+       19
+      ]
+     },
+     "menu_replace_candidates": [
+      "Replace...\tCtrl+H"
+     ],
+     "click_replace_item": {
+      "clicked": true,
+      "selected_correct": true,
+      "cand_text": "Replace...\tCtrl+H",
+      "cand_rect": [
+       72,
+       221,
+       369,
+       22
+      ]
+     },
+     "dialog": {
+      "hwnd": 69407070,
+      "title": "Replace",
+      "class": "#32770"
+     },
+     "dialog_n_cands": 33,
+     "click_replace_all": {
+      "clicked": true,
+      "selected_correct": true
+     }
+    },
+    "disk_reverse": {
+     "old": 2,
+     "new": 0,
+     "len": 54,
+     "equals_original": true
+    },
+    "restore_ok": true,
+    "trial_seconds": 20.7
+   },
+   {
+    "trial": 3,
+    "task": "NPP menu Search->Replace reversible M711_OLD->M711_NEW disk verify + reverse",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "forward": {
+     "search_menu_cand": {
+      "text": "Search",
+      "rect": [
+       69,
+       23,
+       53,
+       19
+      ]
+     },
+     "click_search_menu": {
+      "clicked": true,
+      "selected_correct": true,
+      "cand_text": "Search",
+      "cand_rect": [
+       69,
+       23,
+       53,
+       19
+      ]
+     },
+     "menu_replace_candidates": [
+      "Replace...\tCtrl+H"
+     ],
+     "click_replace_item": {
+      "clicked": true,
+      "selected_correct": true,
+      "cand_text": "Replace...\tCtrl+H",
+      "cand_rect": [
+       72,
+       221,
+       369,
+       22
+      ]
+     },
+     "dialog": {
+      "hwnd": 12652868,
+      "title": "Replace",
+      "class": "#32770"
+     },
+     "dialog_n_cands": 33,
+     "click_replace_all": {
+      "clicked": true,
+      "selected_correct": true
+     }
+    },
+    "disk_forward": {
+     "new": 2,
+     "old": 0,
+     "len": 54
+    },
+    "forward_ok": true,
+    "reverse": {
+     "search_menu_cand": {
+      "text": "Search",
+      "rect": [
+       69,
+       23,
+       53,
+       19
+      ]
+     },
+     "click_search_menu": {
+      "clicked": true,
+      "selected_correct": true,
+      "cand_text": "Search",
+      "cand_rect": [
+       69,
+       23,
+       53,
+       19
+      ]
+     },
+     "menu_replace_candidates": [
+      "Replace...\tCtrl+H"
+     ],
+     "click_replace_item": {
+      "clicked": true,
+      "selected_correct": true,
+      "cand_text": "Replace...\tCtrl+H",
+      "cand_rect": [
+       72,
+       221,
+       369,
+       22
+      ]
+     },
+     "dialog": {
+      "hwnd": 12652868,
+      "title": "Replace",
+      "class": "#32770"
+     },
+     "dialog_n_cands": 33,
+     "click_replace_all": {
+      "clicked": true,
+      "selected_correct": true
+     }
+    },
+    "disk_reverse": {
+     "old": 2,
+     "new": 0,
+     "len": 54,
+     "equals_original": true
+    },
+    "restore_ok": true,
+    "trial_seconds": 20.67
+   }
+  ],
+  "vlc_preferences_keyboard_cancel_strict": [
+   {
+    "trial": 1,
+    "task": "VLC Ctrl+P Preferences dialog (Qt5QWindowIcon) -> Cancel via M220 -> strict restore",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "n_cands_base": 13,
+    "dialog": {
+     "title": "简明偏好设置",
+     "class": "Qt5QWindowIcon"
+    },
+    "dialog_n_cands": 88,
+    "cancel_cand": {
+     "text": "关闭",
+     "rect": [
+      1634,
+      316,
+      47,
+      30
+     ]
+    },
+    "step_cancel": {
+     "clicked": true,
+     "selected_correct": true
+    },
+    "dialog_closed": true,
+    "pd_restore": 0.00193,
+    "uia_added": 0,
+    "uia_removed": 0,
+    "added_sample": [],
+    "restored": true,
+    "trial_seconds": 6.81
+   },
+   {
+    "trial": 2,
+    "task": "VLC Ctrl+P Preferences dialog (Qt5QWindowIcon) -> Cancel via M220 -> strict restore",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "n_cands_base": 13,
+    "dialog": {
+     "title": "简明偏好设置",
+     "class": "Qt5QWindowIcon"
+    },
+    "dialog_n_cands": 88,
+    "cancel_cand": {
+     "text": "关闭",
+     "rect": [
+      1634,
+      316,
+      47,
+      30
+     ]
+    },
+    "step_cancel": {
+     "clicked": true,
+     "selected_correct": true
+    },
+    "dialog_closed": true,
+    "pd_restore": 0.00042,
+    "uia_added": 0,
+    "uia_removed": 0,
+    "added_sample": [],
+    "restored": true,
+    "trial_seconds": 6.77
+   },
+   {
+    "trial": 3,
+    "task": "VLC Ctrl+P Preferences dialog (Qt5QWindowIcon) -> Cancel via M220 -> strict restore",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "n_cands_base": 13,
+    "dialog": {
+     "title": "简明偏好设置",
+     "class": "Qt5QWindowIcon"
+    },
+    "dialog_n_cands": 88,
+    "cancel_cand": {
+     "text": "关闭",
+     "rect": [
+      1634,
+      316,
+      47,
+      30
+     ]
+    },
+    "step_cancel": {
+     "clicked": true,
+     "selected_correct": true
+    },
+    "dialog_closed": true,
+    "pd_restore": 0.00025,
+    "uia_added": 0,
+    "uia_removed": 0,
+    "added_sample": [],
+    "restored": true,
+    "trial_seconds": 6.84
+   }
+  ],
+  "vlc_preferences_menu_cancel_strict": [
+   {
+    "trial": 1,
+    "task": "VLC menu 工具(S)->偏好设置(P) Ctrl+P -> Preferences dialog -> Cancel via M220 -> strict restore",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "n_cands_base": 13,
+    "tools_cand": {
+     "text": "工具(S) Alt+S",
+     "rect": [
+      281,
+      23,
+      55,
+      22
+     ]
+    },
+    "click_tools": {
+     "clicked": true,
+     "selected_correct": true,
+     "cand_text": "工具(S) Alt+S",
+     "cand_rect": [
+      281,
+      23,
+      55,
+      22
+     ]
+    },
+    "popup_windows": [
+     {
+      "hwnd": 79235258,
+      "title": "vlc",
+      "class": "Qt5QWindowPopupDropShadowSaveBits",
+      "n": 10
+     }
+    ],
+    "popup_texts_sample": [
+     "效果及滤镜(E) Ctrl+E",
+     "轨道同步(T) Alt+T",
+     "媒体信息(I) Ctrl+I",
+     "编解码器信息(C) Ctrl+J",
+     "VLM 配置(V) Ctrl+Shift+W",
+     "节目指南",
+     "消息(M) Ctrl+M",
+     "插件及扩展(G) Alt+G",
+     "自定义界面(Z)... Alt+Z",
+     "偏好设置(P) Ctrl+P"
+    ],
+    "pref_cand": {
+     "text": "偏好设置(P) Ctrl+P",
+     "rect": [
+      284,
+      261,
+      250,
+      23
+     ],
+     "type": "MenuItem"
+    },
+    "click_pref": {
+     "clicked": true,
+     "selected_correct": true,
+     "cand_text": "偏好设置(P) Ctrl+P",
+     "cand_rect": [
+      284,
+      261,
+      250,
+      23
+     ]
+    },
+    "dialog": {
+     "title": "简明偏好设置",
+     "class": "Qt5QWindowIcon"
+    },
+    "dialog_n_cands": 88,
+    "cancel_cand": {
+     "text": "关闭",
+     "rect": [
+      1634,
+      316,
+      47,
+      30
+     ]
+    },
+    "click_cancel": {
+     "clicked": true,
+     "selected_correct": true,
+     "cand_text": "关闭",
+     "cand_rect": [
+      1634,
+      316,
+      47,
+      30
+     ]
+    },
+    "dialog_closed": true,
+    "pd_restore": 0.03261,
+    "uia_added": 0,
+    "uia_removed": 0,
+    "added_sample": [],
+    "restored": true,
+    "trial_seconds": 8.03
+   },
+   {
+    "trial": 2,
+    "task": "VLC menu 工具(S)->偏好设置(P) Ctrl+P -> Preferences dialog -> Cancel via M220 -> strict restore",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "n_cands_base": 13,
+    "tools_cand": {
+     "text": "工具(S) Alt+S",
+     "rect": [
+      281,
+      23,
+      55,
+      22
+     ]
+    },
+    "click_tools": {
+     "clicked": true,
+     "selected_correct": true,
+     "cand_text": "工具(S) Alt+S",
+     "cand_rect": [
+      281,
+      23,
+      55,
+      22
+     ]
+    },
+    "popup_windows": [
+     {
+      "hwnd": 36701432,
+      "title": "vlc",
+      "class": "Qt5QWindowPopupDropShadowSaveBits",
+      "n": 10
+     }
+    ],
+    "popup_texts_sample": [
+     "效果及滤镜(E) Ctrl+E",
+     "轨道同步(T) Alt+T",
+     "媒体信息(I) Ctrl+I",
+     "编解码器信息(C) Ctrl+J",
+     "VLM 配置(V) Ctrl+Shift+W",
+     "节目指南",
+     "消息(M) Ctrl+M",
+     "插件及扩展(G) Alt+G",
+     "自定义界面(Z)... Alt+Z",
+     "偏好设置(P) Ctrl+P"
+    ],
+    "pref_cand": {
+     "text": "偏好设置(P) Ctrl+P",
+     "rect": [
+      284,
+      261,
+      250,
+      23
+     ],
+     "type": "MenuItem"
+    },
+    "click_pref": {
+     "clicked": true,
+     "selected_correct": true,
+     "cand_text": "偏好设置(P) Ctrl+P",
+     "cand_rect": [
+      284,
+      261,
+      250,
+      23
+     ]
+    },
+    "dialog": {
+     "title": "简明偏好设置",
+     "class": "Qt5QWindowIcon"
+    },
+    "dialog_n_cands": 88,
+    "cancel_cand": {
+     "text": "关闭",
+     "rect": [
+      1634,
+      316,
+      47,
+      30
+     ]
+    },
+    "click_cancel": {
+     "clicked": true,
+     "selected_correct": true,
+     "cand_text": "关闭",
+     "cand_rect": [
+      1634,
+      316,
+      47,
+      30
+     ]
+    },
+    "dialog_closed": true,
+    "pd_restore": 0.03259,
+    "uia_added": 0,
+    "uia_removed": 0,
+    "added_sample": [],
+    "restored": true,
+    "trial_seconds": 8.03
+   },
+   {
+    "trial": 3,
+    "task": "VLC menu 工具(S)->偏好设置(P) Ctrl+P -> Preferences dialog -> Cancel via M220 -> strict restore",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "n_cands_base": 13,
+    "tools_cand": {
+     "text": "工具(S) Alt+S",
+     "rect": [
+      281,
+      23,
+      55,
+      22
+     ]
+    },
+    "click_tools": {
+     "clicked": true,
+     "selected_correct": true,
+     "cand_text": "工具(S) Alt+S",
+     "cand_rect": [
+      281,
+      23,
+      55,
+      22
+     ]
+    },
+    "popup_windows": [
+     {
+      "hwnd": 10225304,
+      "title": "vlc",
+      "class": "Qt5QWindowPopupDropShadowSaveBits",
+      "n": 10
+     }
+    ],
+    "popup_texts_sample": [
+     "效果及滤镜(E) Ctrl+E",
+     "轨道同步(T) Alt+T",
+     "媒体信息(I) Ctrl+I",
+     "编解码器信息(C) Ctrl+J",
+     "VLM 配置(V) Ctrl+Shift+W",
+     "节目指南",
+     "消息(M) Ctrl+M",
+     "插件及扩展(G) Alt+G",
+     "自定义界面(Z)... Alt+Z",
+     "偏好设置(P) Ctrl+P"
+    ],
+    "pref_cand": {
+     "text": "偏好设置(P) Ctrl+P",
+     "rect": [
+      284,
+      261,
+      250,
+      23
+     ],
+     "type": "MenuItem"
+    },
+    "click_pref": {
+     "clicked": true,
+     "selected_correct": true,
+     "cand_text": "偏好设置(P) Ctrl+P",
+     "cand_rect": [
+      284,
+      261,
+      250,
+      23
+     ]
+    },
+    "dialog": {
+     "title": "简明偏好设置",
+     "class": "Qt5QWindowIcon"
+    },
+    "dialog_n_cands": 88,
+    "cancel_cand": {
+     "text": "关闭",
+     "rect": [
+      1634,
+      316,
+      47,
+      30
+     ]
+    },
+    "click_cancel": {
+     "clicked": true,
+     "selected_correct": true,
+     "cand_text": "关闭",
+     "cand_rect": [
+      1634,
+      316,
+      47,
+      30
+     ]
+    },
+    "dialog_closed": true,
+    "pd_restore": 0.03246,
+    "uia_added": 0,
+    "uia_removed": 0,
+    "added_sample": [],
+    "restored": true,
+    "trial_seconds": 8.02
+   }
+  ],
+  "firefox_preferences_search_restore": [
+   {
+    "trial": 1,
+    "task": "Firefox about:preferences Edit search tracking -> hits -> clear visual restore",
+    "success": false,
+    "error": null,
+    "foreground_ok": true,
+    "n_cands_base": 60,
+    "n_edits_base": 1,
+    "edits_preview": [
+     [
+      "￼",
+      [
+       316,
+       149,
+       604,
+       32
+      ]
+     ]
+    ],
+    "search_cand": {
+     "text": "￼",
+     "rect": [
+      316,
+      149,
+      604,
+      32
+     ],
+     "type": "Edit"
+    },
+    "click_step": {
+     "clicked": true,
+     "selected_correct": true
+    },
+    "uia_added": 19,
+    "uia_removed": 6,
+    "pd_after": 4.19962,
+    "tracking_text_hits": [
+     "tracking",
+     "Enhanced Tracking Protection is on",
+     "0 trackers blocked over the last month"
+    ],
+    "pd_restore": 0.3693,
+    "restore_uia_added": 1,
+    "restore_uia_removed": 0,
+    "restore_added_sample": [
+     "Search with Google or enter address"
+    ],
+    "nav_unchanged": true,
+    "restored": false,
+    "typed_effect": true,
+    "trial_seconds": 14.84
+   },
+   {
+    "trial": 2,
+    "task": "Firefox about:preferences Edit search tracking -> hits -> clear visual restore",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "n_cands_base": 60,
+    "n_edits_base": 1,
+    "edits_preview": [
+     [
+      "￼",
+      [
+       316,
+       149,
+       604,
+       32
+      ]
+     ]
+    ],
+    "search_cand": {
+     "text": "￼",
+     "rect": [
+      316,
+      149,
+      604,
+      32
+     ],
+     "type": "Edit"
+    },
+    "click_step": {
+     "clicked": true,
+     "selected_correct": true
+    },
+    "uia_added": 19,
+    "uia_removed": 6,
+    "pd_after": 3.83094,
+    "tracking_text_hits": [
+     "tracking",
+     "Enhanced Tracking Protection is on",
+     "0 trackers blocked over the last month"
+    ],
+    "pd_restore": 0.00263,
+    "restore_uia_added": 1,
+    "restore_uia_removed": 0,
+    "restore_added_sample": [
+     "Search with Google or enter address"
+    ],
+    "nav_unchanged": true,
+    "restored": true,
+    "typed_effect": true,
+    "trial_seconds": 14.1
+   },
+   {
+    "trial": 3,
+    "task": "Firefox about:preferences Edit search tracking -> hits -> clear visual restore",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "n_cands_base": 60,
+    "n_edits_base": 1,
+    "edits_preview": [
+     [
+      "￼",
+      [
+       316,
+       149,
+       604,
+       32
+      ]
+     ]
+    ],
+    "search_cand": {
+     "text": "￼",
+     "rect": [
+      316,
+      149,
+      604,
+      32
+     ],
+     "type": "Edit"
+    },
+    "click_step": {
+     "clicked": true,
+     "selected_correct": true
+    },
+    "uia_added": 19,
+    "uia_removed": 6,
+    "pd_after": 3.83092,
+    "tracking_text_hits": [
+     "tracking",
+     "Enhanced Tracking Protection is on",
+     "0 trackers blocked over the last month"
+    ],
+    "pd_restore": 0.00221,
+    "restore_uia_added": 1,
+    "restore_uia_removed": 0,
+    "restore_added_sample": [
+     "Search with Google or enter address"
+    ],
+    "nav_unchanged": true,
+    "restored": true,
+    "typed_effect": true,
+    "trial_seconds": 14.16
+   }
+  ],
+  "firefox_addons_search_restore": [
+   {
+    "trial": 1,
+    "task": "Firefox about:addons Edit search ublock -> UI response -> clear/Esc restore (dynamic chrome added<=6)",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "n_cands_base": 55,
+    "n_edits_base": 1,
+    "search_cand": {
+     "text": "Search addons.mozilla.org",
+     "rect": [
+      631,
+      105,
+      300,
+      32
+     ]
+    },
+    "click_step": {
+     "clicked": true,
+     "selected_correct": true
+    },
+    "n_cands_after": 56,
+    "uia_added": 1,
+    "uia_removed": 0,
+    "pd_after": 0.06894,
+    "addon_text_hits": [],
+    "typed_effect": true,
+    "pd_restore": 0.04361,
+    "restore_uia_added": 1,
+    "restore_uia_removed": 0,
+    "restore_added_sample": [
+     "Search with Google or enter address"
+    ],
+    "nav_unchanged": true,
+    "restored": true,
+    "trial_seconds": 14.17
+   },
+   {
+    "trial": 2,
+    "task": "Firefox about:addons Edit search ublock -> UI response -> clear/Esc restore (dynamic chrome added<=6)",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "n_cands_base": 54,
+    "n_edits_base": 1,
+    "search_cand": {
+     "text": "Search addons.mozilla.org",
+     "rect": [
+      631,
+      105,
+      300,
+      32
+     ]
+    },
+    "click_step": {
+     "clicked": true,
+     "selected_correct": true
+    },
+    "n_cands_after": 56,
+    "uia_added": 2,
+    "uia_removed": 0,
+    "pd_after": 0.06912,
+    "addon_text_hits": [],
+    "typed_effect": true,
+    "pd_restore": 0.0448,
+    "restore_uia_added": 2,
+    "restore_uia_removed": 0,
+    "restore_added_sample": [
+     "Search with Google or enter address",
+     "Open context menu for Expedia"
+    ],
+    "nav_unchanged": true,
+    "restored": true,
+    "trial_seconds": 14.27
+   },
+   {
+    "trial": 3,
+    "task": "Firefox about:addons Edit search ublock -> UI response -> clear/Esc restore (dynamic chrome added<=6)",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "n_cands_base": 54,
+    "n_edits_base": 1,
+    "search_cand": {
+     "text": "Search addons.mozilla.org",
+     "rect": [
+      631,
+      105,
+      300,
+      32
+     ]
+    },
+    "click_step": {
+     "clicked": true,
+     "selected_correct": true
+    },
+    "n_cands_after": 56,
+    "uia_added": 2,
+    "uia_removed": 0,
+    "pd_after": 0.06954,
+    "addon_text_hits": [],
+    "typed_effect": true,
+    "pd_restore": 0.04429,
+    "restore_uia_added": 2,
+    "restore_uia_removed": 0,
+    "restore_added_sample": [
+     "Search with Google or enter address",
+     "Open context menu for Expedia"
+    ],
+    "nav_unchanged": true,
+    "restored": true,
+    "trial_seconds": 14.21
+   }
+  ],
+  "vscode_saveas_cancel_strict_restore": [
+   {
+    "trial": 1,
+    "task": "VS Code baseline UIA stabilization -> Save As Cancel -> strict restore",
+    "success": false,
+    "error": null,
+    "foreground_ok": true,
+    "focus_click": [
+     768,
+     278
+    ],
+    "base_stable_polls": 6,
+    "base_uia_stable": true,
+    "n_cands_base": 73,
+    "dialog": {
+     "title": "Save As",
+     "class": "#32770"
+    },
+    "dialog_n_cands": 62,
+    "step_cancel": {
+     "clicked": true,
+     "selected_correct": true
+    },
+    "dialog_closed": true,
+    "after_stable_polls": 3,
+    "after_uia_stable": true,
+    "after_poll_hist": [
+     [
+      10,
+      8,
+      75
+     ],
+     [
+      10,
+      8,
+      75
+     ],
+     [
+      10,
+      8,
+      75
+     ]
+    ],
+    "pd_restore": 0.01194,
+    "uia_added": 10,
+    "uia_removed": 8,
+    "uia_added_sample": [
+     "Remote Connections: Off",
+     "Choose how you want to use Copilot. Sign In",
+     "Spaces: 4",
+     "Choose how you want to use Copilot. Add Models",
+     "Plain Text",
+     "CRLF",
+     "Ln 2, Col 1",
+     "UTF-8",
+     "Add file:m705_note.txt to context",
+     "Editor Language Status: $(copilot) No inline suggestion available, Inline suggestions"
+    ],
+    "file_unchanged": true,
+    "restored": false,
+    "trial_seconds": 22.41
+   },
+   {
+    "trial": 2,
+    "task": "VS Code baseline UIA stabilization -> Save As Cancel -> strict restore",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "focus_click": [
+     768,
+     278
+    ],
+    "base_stable_polls": 10,
+    "base_uia_stable": true,
+    "n_cands_base": 75,
+    "dialog": {
+     "title": "Save As",
+     "class": "#32770"
+    },
+    "dialog_n_cands": 62,
+    "step_cancel": {
+     "clicked": true,
+     "selected_correct": true
+    },
+    "dialog_closed": true,
+    "after_stable_polls": 3,
+    "after_uia_stable": true,
+    "after_poll_hist": [
+     [
+      0,
+      0,
+      75
+     ],
+     [
+      0,
+      0,
+      75
+     ],
+     [
+      0,
+      0,
+      75
+     ]
+    ],
+    "pd_restore": 2e-05,
+    "uia_added": 0,
+    "uia_removed": 0,
+    "uia_added_sample": [],
+    "file_unchanged": true,
+    "restored": true,
+    "trial_seconds": 28.27
+   },
+   {
+    "trial": 3,
+    "task": "VS Code baseline UIA stabilization -> Save As Cancel -> strict restore",
+    "success": true,
+    "error": null,
+    "foreground_ok": true,
+    "focus_click": [
+     768,
+     278
+    ],
+    "base_stable_polls": 9,
+    "base_uia_stable": true,
+    "n_cands_base": 75,
+    "dialog": {
+     "title": "Save As",
+     "class": "#32770"
+    },
+    "dialog_n_cands": 62,
+    "step_cancel": {
+     "clicked": true,
+     "selected_correct": true
+    },
+    "dialog_closed": true,
+    "after_stable_polls": 3,
+    "after_uia_stable": true,
+    "after_poll_hist": [
+     [
+      0,
+      0,
+      75
+     ],
+     [
+      0,
+      0,
+      75
+     ],
+     [
+      0,
+      0,
+      75
+     ]
+    ],
+    "pd_restore": 0.00178,
+    "uia_added": 0,
+    "uia_removed": 0,
+    "uia_added_sample": [],
+    "file_unchanged": true,
+    "restored": true,
+    "trial_seconds": 27.23
+   }
+  ]
+ },
+ "summary": {
+  "notepadpp_replace_keyboard_reversible": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "errors": [
+    null,
+    null,
+    null
+   ],
+   "restored": [
+    null,
+    null,
+    null
+   ],
+   "trial_seconds": [
+    16.1,
+    16.06,
+    16.01
+   ]
+  },
+  "notepadpp_replace_menu_reversible": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "errors": [
+    null,
+    null,
+    null
+   ],
+   "restored": [
+    null,
+    null,
+    null
+   ],
+   "trial_seconds": [
+    20.65,
+    20.7,
+    20.67
+   ]
+  },
+  "vlc_preferences_keyboard_cancel_strict": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "errors": [
+    null,
+    null,
+    null
+   ],
+   "restored": [
+    true,
+    true,
+    true
+   ],
+   "trial_seconds": [
+    6.81,
+    6.77,
+    6.84
+   ]
+  },
+  "vlc_preferences_menu_cancel_strict": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "errors": [
+    null,
+    null,
+    null
+   ],
+   "restored": [
+    true,
+    true,
+    true
+   ],
+   "trial_seconds": [
+    8.03,
+    8.03,
+    8.02
+   ]
+  },
+  "firefox_preferences_search_restore": {
+   "n": 3,
+   "success": 2,
+   "success_rate": 0.6667,
+   "errors": [
+    null,
+    null,
+    null
+   ],
+   "restored": [
+    false,
+    true,
+    true
+   ],
+   "trial_seconds": [
+    14.84,
+    14.1,
+    14.16
+   ]
+  },
+  "firefox_addons_search_restore": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "errors": [
+    null,
+    null,
+    null
+   ],
+   "restored": [
+    true,
+    true,
+    true
+   ],
+   "trial_seconds": [
+    14.17,
+    14.27,
+    14.21
+   ]
+  },
+  "vscode_saveas_cancel_strict_restore": {
+   "n": 3,
+   "success": 2,
+   "success_rate": 0.6667,
+   "errors": [
+    null,
+    null,
+    null
+   ],
+   "restored": [
+    false,
+    true,
+    true
+   ],
+   "trial_seconds": [
+    22.41,
+    28.27,
+    27.23
+   ]
+  }
+ },
+ "tasks_with_at_least_2_of_3_success": 7,
+ "total_trials_success": 19,
+ "total_trials": 21,
+ "verdict": "713-ok"
+}

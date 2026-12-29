@@ -1346,3 +1346,4 @@ M623 采集摘要（`m623_gimp_seed61_eval_collection.json`）：20/20 任务 va
 | 2026-12-29 | v3.154 | M710 非画布 live 闭环套件 v1 **710-ok 5/5 任务 14/15 trials**（NPP 3/3；VLC prefs 3/3；FF prefs 2/3；FF addons 3/3；VSC Save As 3/3；328.5s 0 训练/0 采集；下一步 M711 菜单驱动 NPP/VLC 任务） |
 | 2026-12-29 | v3.155 | M711 菜单驱动 live **partial 1/2**（NPP Search→Replace 可逆 3/3 磁盘验证+恢复；VLC 工具→偏好设置 0/3 因实际标签 `偏好设置(P) Ctrl+P` 未匹配；121.8s 0 训练/0 采集；下一步 M712 修正标签） |
 | 2026-12-29 | v3.156 | M712 VLC 菜单 工具→偏好设置→Cancel 严格恢复 **712-ok 3/3**（M220 菜单/弹出项/Cancel 均 selected 3/3；closed 3/3，pd_restore 0.0328/0.0326/0.0325，uia 0/0；67.5s 0 训练/0 采集；菜单驱动 2/2 达标；下一步 M713 七任务套件 v2） |
+| 2026-12-29 | v3.157 | M713 非画布 live 闭环套件 v2 **713-ok 7/7 任务 19/21 trials**（NPP 键盘+菜单均 3/3；VLC 键盘+菜单均 3/3 严格恢复；FF prefs 2/3；FF addons 3/3；VSC Save As 2/3；360.4s 0 训练/0 采集；下一步 M714 冻结 crop 模型 M696 新屏零样本泛化评估） |
