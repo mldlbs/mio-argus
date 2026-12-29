@@ -1354,3 +1354,4 @@ M623 采集摘要（`m623_gimp_seed61_eval_collection.json`）：20/20 任务 va
 | 2026-12-29 | v3.162 | M718 修复后多目标 screenshot-only live **partial 0/3 严格**（pred_in_gt 6/9：媒体 3/3、视图 3/3、帮助 0/3；popup 反馈 9/9；Esc 后 pd_restore 0.186–0.274 疑 hover 残差→restored 0/9；61.8s 0 训练/0 采集；下一步 M719 移鼠标中性位置+收紧判据） |
 | 2026-12-29 | v3.163 | M719 live screenshot-only 第 3 次 **partial 0/3 严格（uint8 pixdiff 回绕 bug）**（pred_in_gt 6/9 媒体/视图 3/3 帮助 0/3；popup 9/9 popup_after_esc 0/9；后验 float mean|Δ| 0.040 <0.05 恢复实际成功；68.9s 0 训练/0 采集；下一步 M720 float32 重跑确认） |
 | 2026-12-29 | v3.164 | M720 float32 确认 live screenshot-only 闭环 **720-ok 2/3 目标达标**（媒体 3/3、视图 3/3 严格；帮助 0/3；opened 9/9 popup=1；restored 9/9 pd_restore 0.0401–0.0426 <0.05；infer 0.45–0.68s；69.4s 0 训练/0 采集；下一步 M721 新 3 目标复现） |
+| 2026-12-29 | v3.165 | M721 live screenshot-only 新 3 目标 **721-ok 2/3 严格达标**（工具 3/3、播放 3/3 严格；播放列表 GT 限 MenuItem 遗漏 Button 实际空间正确；operational 9/9，restored 9/9 pd_restore 0.033–0.041；69.8s 0 训练/0 采集；下一步 M722 角色修正+字幕） |

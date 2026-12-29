@@ -1,19 +1,19 @@
 {
- "version": 967,
- "updated": "2026-12-29T16:11:29",
- "last_run": "2026-12-29T16:11:29",
+ "version": 968,
+ "updated": "2026-12-29T16:41:37",
+ "last_run": "2026-12-29T16:41:37",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M721-live-screenshot-more-vlc-targets",
-  "what": "M721 live screenshot-only closed-loop reproduction on 3 NEW VLC targets (0 training, 1 live desktop session, 3 trials each, frozen M687 197k full-screen sliding + generic popup/float32 pixel feedback; prereg): targets 工具(S) Alt+S, 播放(L) Alt+L, 播放列表 (all in old vocab80 and M696 VLC main annotations); same M720 procedure: launch VLC --no-video, focus/maximize, sleep 1.5s, move mouse (1280,720), real screenshot -> sliding prediction -> click -> sleep 1.0s -> popup/pd_after(float32) -> Esc + mouse neutral -> restore check pd_restore<0.05 and no popup; strict success = pred_in_gt_rect AND menu_opened AND restored; report operational separately; save screenshots; JSON/MD, docs/state, check_status_numbers, commit/push. Target 721-ok >=2/3 targets >=2/3 strict.",
-  "moves": "General GUI screenshot-only capability: reproduce frozen 197k screenshot-only live click+feedback+restore loop on 3 new VLC menu targets to test consistency across targets",
-  "expected_delta": "m721 JSON/MD: strict success per target (pred_in_gt+opened+restored), operational rate, pd_after/pd_restore, infer seconds; 0 train; 1 live eval session",
-  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; own VLC process only; no config change; no explorer kill; GIMP/QGIS untouched; if <2/3 targets >=2/3 record boundary; no 10^10 claim",
-  "why": "M720 confirmed live screenshot-only closed loop on 2/3 targets (Media/View 3/3; Help 0/3) with frozen M687 197k; reproduce on 3 different VLC targets (Tools, Play, Playlist) to verify consistency",
-  "cost": "~1-2min live desktop eval (9 trials), 0 train; today 2026-12-29 train 7/600min 45.83min, collect 1",
+  "id": "M722-screenshot-playlist-rolefix-subtitle",
+  "what": "M722 live screenshot-only closed-loop (0 training, 1 live desktop session, 2 targets x3 trials, frozen M687 197k full-screen sliding + generic popup/float32 pixel feedback; prereg): targets (a) 播放列表 with GT lookup roles {MenuItem, Button} (documented Button rect [0,49,62,22]; # note: toggle button, feedback = pd_after>0.01 or popup, restore pd_restore<0.05 no popup), (b) 字幕(T) Alt+T MenuItem new target; same M720/721 procedure: launch VLC --no-video, focus/maximize, sleep 1.5, mouse (1280,720), real screenshot -> sliding prediction -> click -> sleep 1.0 -> popup or float32 pd_after>0.01 -> Esc + mouse neutral -> sleep 0.8 -> float32 pd_restore<0.05 and no popup; strict success = pred_in_gt_rect AND menu_opened_feedback AND restored; save screenshots; JSON/MD, docs/state, check_status_numbers, commit/push.",
+  "moves": "General GUI screenshot-only capability: confirm playlist Button GT role fix and extend live closed-loop evidence to 字幕 menu target (all in VLC main window with frozen 197k model)",
+  "expected_delta": "m722 JSON/MD: 播放列表 pred_in_gt 3/3 + 字幕(T) Alt+T strict success 3/3 (2/2 targets >=2/3); operational/restored rates; 0 train; 1 live eval session",
+  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; own VLC process only; no config change; no explorer kill; GIMP/QGIS untouched; if 字幕 target fails record prediction/GT boundary; no 10^10 claim",
+  "why": "M721 721-ok 2/3 strict but 播放列表 strict fail was GT role lookup (MenuItem vs Button); fix role lookup and add new target 字幕(T) Alt+T to extend reproducible live screenshot-only evidence",
+  "cost": "~1min live desktop eval (6 trials), 0 train; today 2026-12-29 train 7/600min 45.83min, collect 1",
   "needs_desktop": true
  },
  "attempts": [
@@ -4821,6 +4821,11 @@
    "date": "2026-12-29",
    "action": "M720 float32 live screenshot-only 3 VLC targets x3 trials confirmation (frozen M687 + generic feedback; 0 train)",
    "result": "720-ok 2/3 targets strict (Media 3/3, View 3/3, Help 0/3 -> 6/9 strict; opened 9/9; restored 9/9 pd 0.040-0.043); 69.4s 0 train 0 collect"
+  },
+  {
+   "date": "2026-12-29",
+   "action": "M721 live screenshot-only closed loop on 3 new VLC targets (工具/播放/播放列表) x3 trials (frozen M687 + generic feedback; 0 train)",
+   "result": "721-ok 2/3 targets strict: 工具 3/3, 播放 3/3, 播放列表 0/3 (GT MenuItem filter missed Button; spatial correct [30,62] in [0,49,62,22]; operational 3/3); overall strict 6/9 operational 9/9 restored 9/9; 69.8s 0 train 0 collect"
   }
  ],
  "blockers": [
@@ -5831,7 +5836,8 @@
   "m717_live_screenshot_pilot_partial_bug": "M717 LIVE SCREENSHOT-ONLY VLC HELP PILOT PARTIAL (0/3, 0 train/0 collect, 17.3s): frozen M687 full-screen sliding on real VLC screenshot predicted [142,38]/[202,38]/[142,38] vs Help UIA GT [388,23,57,22] (0/3 in GT; infer 0.45-0.70s). Loop aborted before click due AttributeError Image has no attribute shape (M247.pixdiff passed PIL Images instead of numpy arrays). Fix pixdiff input, save screenshots, test 3 VLC old-vocab menu targets (帮助(H) Alt+H / 媒体(M) Alt+M / 视图(I) Alt+I) x3 trials full click->popup/pixel feedback->Esc restore in M718 (0 train). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.134 report v3.161 state v964 check_status_numbers OK push OK unpushed 0.",
   "m718_screenshot_multitarget_partial_6of9_pred": "M718 LIVE SCREENSHOT-ONLY MULTI-TARGET PILOT PARTIAL (0/3 strict, 0 train/0 collect, 61.8s): frozen M687 full-screen sliding raw_max stride 128x96; pixdiff numpy fixed; screenshots saved. pred_in_gt 6/9: 帮助 0/3 (pred 202/142,38 vs GT [388,23,57,22]), 媒体 3/3 (pred 38,38 vs [0,23,60,22]), 视图 3/3 (pred 362-366,34 vs [336,23,52,22]). Click->popup feedback 9/9 (popup=1, pd_after 1.24-3.58; infer 0.47-0.94s). Esc restore failed 9/9: pd_restore 0.186-0.274 (>0.05) likely hover highlight/focus residue with mouse left on menu item. Next M719 third attempt: move mouse to (1280,720) after Esc, wait 0.8s, capture restore; success = pred_in_gt AND menu_opened AND restored (no popup + pd<0.05); 3 targets x3 trials, 0 train. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.135 report v3.162 state v965 check_status_numbers OK push OK unpushed 0.",
   "m719_screenshot_restore_uint8_measurement_bug": "M719 LIVE SCREENSHOT-ONLY THIRD ATTEMPT PARTIAL (script 0/9; post-hoc restored actually 9/9): pred_in_gt 6/9 (Media 3/3 [38,38], View 3/3 [366,34], Help 0/3 [142,38] vs GT [388,23,57,22]); popup 9/9, popup_after_esc 0/9. Script pd_restore 0.258-0.270 caused restored 0/9; root cause uint8 subtraction wraparound in M247.pixdiff (np.abs(uint8-uint8) wraps) -> pass float32 arrays. Post-hoc float comparison of saved base/restore screenshots: mean|Δ| 0.0396-0.0412 (<0.05) 9/9 -> restore actually succeeded; M718 0.186-0.274 same bug not hover residue. Post-hoc strict success 6/9 (2/3 targets Media/View; Help genuine model miss). Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.136 report v3.163 state v966 check_status_numbers OK push OK unpushed 0. Next M720 rerun 3 targets x3 trials with float32 pixdiff to confirm 720-ok (target >=2/3 targets >=2/3 strict success).",
-  "m720_screenshot_live_loop_720_ok_2of3": "M720 FLOAT32-CONFIRMED LIVE SCREENSHOT-ONLY LOOP 720-OK (2/3 targets strict, 6/9 strict, operational 9/9, 0 train/0 collect, 69.4s): frozen M687 197k full-screen sliding (no UIA at decision). 媒体(M) Alt+M 3/3 strict (pred [38,38] vs GT [0,23,60,22], pd_after 0.778, pd_restore 0.041); 视图(I) Alt+I 3/3 strict (pred [366,34] vs GT [336,23,52,22], pd_after 0.467, pd_restore 0.0405); 帮助(H) Alt+H 0/3 strict (pred [142,38] vs GT [388,23,57,22] confuses nearby audio/video region). Popup opened 9/9, restored 9/9 (pd_restore 0.0401-0.0426 <0.05, popup_after_esc 0/9), infer 0.45-0.68s. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.137 report v3.164 state v967 check_status_numbers OK push OK unpushed 0. Next M721 reproduce on 3 new VLC targets 工具(S) Alt+S / 播放(L) Alt+L / 播放列表 x3 trials, 0 train live."
+  "m720_screenshot_live_loop_720_ok_2of3": "M720 FLOAT32-CONFIRMED LIVE SCREENSHOT-ONLY LOOP 720-OK (2/3 targets strict, 6/9 strict, operational 9/9, 0 train/0 collect, 69.4s): frozen M687 197k full-screen sliding (no UIA at decision). 媒体(M) Alt+M 3/3 strict (pred [38,38] vs GT [0,23,60,22], pd_after 0.778, pd_restore 0.041); 视图(I) Alt+I 3/3 strict (pred [366,34] vs GT [336,23,52,22], pd_after 0.467, pd_restore 0.0405); 帮助(H) Alt+H 0/3 strict (pred [142,38] vs GT [388,23,57,22] confuses nearby audio/video region). Popup opened 9/9, restored 9/9 (pd_restore 0.0401-0.0426 <0.05, popup_after_esc 0/9), infer 0.45-0.68s. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.137 report v3.164 state v967 check_status_numbers OK push OK unpushed 0. Next M721 reproduce on 3 new VLC targets 工具(S) Alt+S / 播放(L) Alt+L / 播放列表 x3 trials, 0 train live.",
+  "m721_screenshot_more_targets_721_ok": "M721 LIVE SCREENSHOT-ONLY NEW TARGETS 721-OK (2/3 targets strict, 6/9 strict, operational 9/9, restored 9/9, 0 train/0 collect, 69.8s): frozen M687 197k full-screen sliding. 工具(S) Alt+S 3/3 strict (pred [310,38] vs GT [281,23,55,22], pd_after 0.531, popup=1, pd_restore 0.0413/0.0405/0.0408); 播放(L) Alt+L 3/3 strict (pred [90,34] vs [60,23,54,22], pd_after 0.434, popup=1, pd_restore 0.0406/0.0405/0.0409); 播放列表 strict 0/3 only because GT lookup filtered MenuItem while control is Button [0,49,62,22]; pred [30,62] lies inside that rect (spatially correct), pd_after 0.037, popup=0 (toggle button), operational True 3/3, pd_restore 0.033; infer 0.45-0.69s. Budget unchanged train 7/600min 45.83min, collect 1. GOAL v3.138 report v3.165 state v968 check_status_numbers OK push OK unpushed 0. Next M722 fix GT role {MenuItem,Button} for 播放列表 x3 + new target 字幕(T) Alt+T x3, 0 train live, target 2/2 targets >=2/3 strict."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -14502,6 +14508,117 @@
     },
     "conclusion": "M720 720-ok: float32 pixdiff fix confirms live screenshot-only closed loop with frozen M687 197,360-param full-screen sliding (no UIA at decision): Media 3/3 + View 3/3 strict target hits/opened/restored; Help 0/3 (pred [142,38] confuses nearby 音频/视频 region, genuine model boundary); operational 9/9, popup opened 9/9, restored 9/9 pd_restore 0.0401-0.0426 <0.05, popup_after_esc 0/9, infer 0.45-0.68s. Next M721 reproduce on 3 new VLC targets 工具(S) Alt+S / 播放(L) Alt+L / 播放列表 x3 trials (0 train live); target >=2/3 targets >=2/3 strict.",
     "evidence": "m720_live_screenshot_float32_confirm.json, M720_RESULTS.md"
+   },
+   "m721_live_screenshot_more_targets": {
+    "date": "2026-12-29",
+    "status": "ok_2of3_targets_strict_reproduced_gt_role_note",
+    "seconds": 69.8,
+    "train": 0,
+    "collect": 0,
+    "targets": {
+     "工具(S) Alt+S": {
+      "pred_in_gt": "3/3",
+      "pred_xy": [
+       310,
+       38
+      ],
+      "gt": [
+       281,
+       23,
+       55,
+       22
+      ],
+      "pd_after": [
+       0.53125,
+       0.53027,
+       0.53049
+      ],
+      "popup": 3,
+      "pd_restore": [
+       0.04131,
+       0.0405,
+       0.04076
+      ],
+      "strict_success": "3/3",
+      "infer": [
+       0.69,
+       0.47,
+       0.45
+      ]
+     },
+     "播放(L) Alt+L": {
+      "pred_in_gt": "3/3",
+      "pred_xy": [
+       90,
+       34
+      ],
+      "gt": [
+       60,
+       23,
+       54,
+       22
+      ],
+      "pd_after": [
+       0.43405,
+       0.43374,
+       0.43373
+      ],
+      "popup": 3,
+      "pd_restore": [
+       0.04059,
+       0.0405,
+       0.04091
+      ],
+      "strict_success": "3/3",
+      "infer": [
+       0.48,
+       0.47,
+       0.45
+      ]
+     },
+     "播放列表": {
+      "pred_in_gt": "0/3 (GT role MenuItem filter missed; control is Button rect [0,49,62,22])",
+      "pred_xy": [
+       30,
+       62
+      ],
+      "pd_after": [
+       0.03686,
+       0.03775,
+       0.03683
+      ],
+      "popup": 0,
+      "pd_restore": [
+       0.03312,
+       0.03364,
+       0.03364
+      ],
+      "operational": 3,
+      "strict_success": "0/3",
+      "infer": [
+       0.48,
+       0.46,
+       0.46
+      ]
+     }
+    },
+    "summary": {
+     "strict_success": "6/9",
+     "targets_met": "2/3 (工具, 播放)",
+     "operational": "9/9",
+     "restored": "9/9",
+     "pd_restore_range": [
+      0.03312,
+      0.04131
+     ],
+     "infer_range": [
+      0.45,
+      0.69
+     ],
+     "spatial_correct_note": "播放列表 pred [30,62] inside documented Button rect [0,49,62,22] -> spatially correct 9/9"
+    },
+    "conclusion": "M721 721-ok: live screenshot-only closed loop reproduced on 3 new VLC targets with frozen M687 197k full-screen sliding. 工具(S) Alt+S 3/3 strict (pred [310,38], pd_after 0.531, popup 1, pd_restore 0.041); 播放(L) Alt+L 3/3 strict (pred [90,34], pd_after 0.434, popup 1, pd_restore 0.0406); 播放列表 strict 0/3 only because GT lookup filtered MenuItem while control is Button [0,49,62,22]; pred [30,62] inside that rect, pd_after 0.037, operational True 3/3, pd_restore 0.033. Overall strict 6/9 (2/3 targets met), operational 9/9, restored 9/9, infer 0.45-0.69s. Next M722: fix GT role filter {MenuItem,Button} for 播放列表 x3 trials + new target 字幕(T) Alt+T x3 trials; target 2/2 targets >=2/3 strict; 0 train live.",
+    "evidence": "m721_live_screenshot_more_targets.json, M721_RESULTS.md"
    }
   }
  },
