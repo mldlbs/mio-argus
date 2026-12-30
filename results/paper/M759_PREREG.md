@@ -1,0 +1,19 @@
+# M759 预注册（H' capstone v3.0 最终文档收口：M758 新最佳完整结果 + M749 历史 + M755–M758 证据链 + 诚实边界；docs-only，0 训练/0 采集/0 live）
+
+> 日期：2026-12-30（M758 758-ok 新最佳后，状态 next_action = M759；**本轮运行开始 18:38:52 距 last_run 2026-12-30T18:35:44 = 3m08s <20min → 防抖动窗口，仅文档/状态整理；M759 本身 docs-only，不启动训练/采集/live**）
+> 背景：M758 23 目标 guarded live 套件 v2 达成 **758-ok 新最佳完整结果**（7 冻结 checkpoint 并集 7×197,360=1,381,520 ≤10⁸；路由仅目标词 `打印`→M756 new_alone 197,360、`打开`/`媒体(M) Alt+M`→M687+M698 394,720、其余 20→6 冻结模型 1,184,160；23/23 目标、strict/operational/restored **69/69=100%**、guard 0、nonown 0、expected_print_dialogs 3 记录/关闭/无可见残留、infer 0.38–2.50s median 2.29s、1479.2s≈24.65min；0 训练/0 采集）；M749 保留为历史 22/23 完整结果（66/69 严格、restored 69/69、guard0、infer median2.95s）；M755 36 唯一屏/792 标注/36 `打印` GT；M756 离线训练 265.2s/4.42min 新 197,360 checkpoint（SumatraPDF 显式不再 holdout）；M757 partial（23/23 目标但 guard3/nonown3 系统打印对话框误判 + trial1 restore false）→ M758 协议修正后通过。
+
+## 1. 要更新的命名文件（仅文档/状态；0 训练/0 采集/0 live；不改任何旧结果 JSON/MD 数字）
+- `results/paper/H_PRIME_CAPSTONE_20261230.md`（v3.0：确认 M758 为**新最佳完整结果**、M749 历史、M755–M758 证据链、M757 partial→M758 协议修正、Qwen 8B 公平对照、精确参数/存储/延迟诚实比例、SumatraPDF 不再 holdout 口径、旧 Sumatra 0/3 边界历史、generic feedback 语义盲区/Impress 拼写/旧 vocab80 范围、M735 安全与 M757 PrintDialog 后台无可见窗/M758 expected print dialog 处理/清理、10¹⁰ 离线未测 boundary、声明/不声明、证据索引）
+- `results/paper/M759_PREREG.md`（本预注册）
+- `results/paper/GOAL_MILESTONES.md`（追加 v3.176 M759 条）
+- `results/paper/M5_REAL_GUI_REPORT.md`（追加 v3.203 M759 条）
+- `results/paper/M486_CLAIM_GAP_ANALYSIS.md`（追加 M759 条）
+- `results/paper/AUTONOMY_STATE.json`（version 1018→1019；attempts/attention/goal_metrics/next_action；预算不变：2026-12-30 train 1 run/4.42min cap600、collect 1）
+
+## 2. 判据
+- **759-ok**：capstone v3.0 完整包含：M758 新最佳（23/23 目标、strict/op/restored 69/69、guard0/nonown0、expected_print_dialogs 3 记录/关闭、infer median2.29s、1479.2s、7 checkpoint 并集1,381,520≤10⁸、0 训练/0 采集）；M749 历史（22/23、66/69、restored69/69、guard0、median2.95s）；M755（36 唯一屏/792标注/36 打印 GT all [30,26,28,26]/vocab80匹配72，107s，cleanup/guard0）；M756（133 screens/matched2199/train2198/holdout1 obsidian；Sumatra train189；M698 recipe 35ep batch32 lr1e-3 seed0 pos20 max1400；1 train 265.2s≈4.42min；loss0.22296→0.03190；new_alone197,360；offline Sumatra6/6 primary+24/24 all top1 [46,42] rank1/margin0；baseline0/6,0/24 rank13/margin-0.36；old print12/12 each3/3；total337.5s；0 collect/0 live）；M754（24 saved bases/6 checkpoints；0/6 top1；weak signal2model rank13/margin-0.36/top20 6/6；63 subsets0/6）；M757 partial（23/23 targets strict68/69 restored68/69 guard3/nonown3 due system print dialog + trial1 restore pd_r2.33682；M749 kept）；Qwen 8B 公平对照（M741–M744 same63 screenshots/21 targets 800×450 static/live1/63 0/21；1600×900 static/live6/63 9.52% 2/21 vs M740 60/63 20/21；M758 not rerun against Qwen 如实注明；8B≠10¹⁰）；精确比例（并集1,381,520 vs 8B名义~5,790×小；7 checkpoint文件~5.57MB vs Qwen缓存17.55GB~3,150×小；M740 394,720 ~20,300×小；live延迟分支级：打印0.38–0.41s vs Qwen3.61s ~8.8–9.5×；2model open/media ~0.76–0.79s ~4.6–4.7×；M758全69 trial median2.29s ~1.58×；M749 median2.95s ~1.22×；M751 partial median0.93s ~3.9×；不宣称live GUI 1/100；M4 synthetic ~1/112独立）；边界（SumatraPDF不再显式holdout/targeted in-domain非held-out泛化；旧M687/M698/M749 Sumatra0/3历史保留；generic feedback语义盲区 strict依赖离线GT oracle；Impress拼写排除；6应用23旧vocab80静态/菜单固定非学习路由；M735安全/client-area护栏；M757 PrintDialog.exe pid35012后台无可见窗未强杀；M758 expected打印对话框记录/关闭/无可见残留；无全桌面训练采集；10¹⁰离线未测boundary；不宣称screenshot-only通用GUI已解）；GOAL/report/M486/state 同步；`check_status_numbers` 通过；所有引用文件存在；`git diff --cached --check` clean；仅 add 命名文件 commit/push unpushed0。
+- **partial/fail**：未同步、数字矛盾、引用缺失、过度声明（10¹⁰ 已测/通用 GUI 已解/live 1/100/held-out 泛化）、修改旧结果 JSON、任何训练/采集/live、check_status_numbers 失败或 push 失败 → 修复/降级并记录。
+
+## 3. 边界
+- 仅 docs/state 更新；0 训练/0 采集/0 live；不修改任何既有 result JSON/MD 数字；不触碰桌面/应用/GIMP/QGIS/explorer/用户文件/系统设置；不重复已停路线；10¹⁰ 本地不可用/离线未测 boundary 不变；M758 为 in-domain 6 应用 23 目标旧 vocab80 套件新最佳，广义 H'（10¹⁰ parity + 通用 GUI）仍未证明；后续新 lever/路线须按 §5/§9.1 新预注册。
