@@ -1,0 +1,56 @@
+{
+ "mode": "eval-instrument-smoke-zero-training",
+ "status": "instrument-smoke-ok",
+ "training_performed": false,
+ "checkpoint_written": false,
+ "collection_performed": false,
+ "live_performed": false,
+ "desktop_untouched": true,
+ "note": "M765 recipe v2 evaluate() code-path smoke test on fresh M764 subset with UNTRAINED random GuiGroundV5(12); NOT a capability result; do not interpret hits; no training/checkpoint/JSON result written",
+ "model": "untrained random GuiGroundV5(12) seed0",
+ "params": 188588,
+ "device": "cuda",
+ "screens": [
+  "m764_5_main",
+  "m764_5_replace_dialog"
+ ],
+ "pairs_total": 18,
+ "key_pairs": 12,
+ "rep_pairs": 6,
+ "ra_pairs": 1,
+ "key_hits_untrained": 0,
+ "rep_hits_untrained": 0,
+ "ra_hits_untrained": 0,
+ "failure_rows_with_confusion_field": 19,
+ "sample_metrics": {
+  "masked_top1": {
+   "xy": [
+    1834.0,
+    1378.0
+   ],
+   "logit": -0.0307,
+   "in_gt": false
+  },
+  "gt_best": {
+   "xy": [
+    10.0,
+    30.0
+   ],
+   "logit": -0.0395
+  },
+  "gt_rank_masked": 97,
+  "gt_margin_to_masked_top1": -0.0089,
+  "topk_hit_gt": {
+   "1": false,
+   "3": false,
+   "5": false,
+   "10": false,
+   "20": false,
+   "50": false
+  }
+ },
+ "eval_seconds": 7.7,
+ "total_seconds": 7.91,
+ "assertions": "all passed: 18 pairs, metrics fields, aggregation counts, confusion list on failures, params 188588, no training/ckpt",
+ "state_version_before": 1026
+}
