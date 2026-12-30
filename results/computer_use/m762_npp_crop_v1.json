@@ -1,0 +1,4927 @@
+{
+ "status": "ok",
+ "verdict": "partial",
+ "meta": {
+  "note": "M762 offline training + offline eval of independent Notepad++ expert checkpoint (0 collection, 0 live, desktop untouched): V_NPP=80 independent vocab (old Chinese vocab80/old 7 checkpoints/M758 route untouched); train M761 docs1-3 = 30 screens/1131 matched anns; held-out eval-only M761 doc04 10 screens + M696 NPP 4 screens (no eval screenshot in train asserted); GuiGroundV5(V=80)=197,360 params; M698 recipe 35ep batch32 Adam lr1e-3 seed0 pos20 max1400 mild aug BCE; NPP eval mask [2,0,2558,1390] includes native menu bar (raw sliding unchanged).",
+  "seconds": 220.1,
+  "train_seconds": 180.8,
+  "eval_seconds": 37.0,
+  "state_version_before": 1021,
+  "audit_fast_gate": "crop_fit PASS, label_health PASS (2026-12-30 20:10)",
+  "no_collection": true,
+  "no_live": true,
+  "desktop_untouched": true,
+  "training_runs": 1,
+  "collection_sessions": 0,
+  "params": 197360,
+  "vocab_size": 80,
+  "vocab_source": "results/computer_use/m761_npp_vocab.json",
+  "epochs": 35,
+  "batch": 32,
+  "lr": 0.001,
+  "seed": 0,
+  "pos_weight": 20.0,
+  "max_train_ann_per_epoch": 1400,
+  "n_train_screens": 30,
+  "n_train_ann": 1131,
+  "n_train_unique_labels": 79,
+  "train_by_state": {
+   "main": 147,
+   "menu_File": 87,
+   "menu_Edit": 90,
+   "menu_Search": 84,
+   "menu_View": 93,
+   "menu_Settings": 75,
+   "menu_Tools": 72,
+   "replace_dialog": 159,
+   "find_dialog": 144,
+   "preferences_dialog": 180
+  },
+  "eval_screens": 14,
+  "eval_sources": {
+   "m761_doc04": 10,
+   "m696_npp": 4
+  },
+  "eval_mask_rect": [
+   2,
+   0,
+   2558,
+   1390
+  ],
+  "cell": 4,
+  "crop": [
+   512,
+   288
+  ],
+  "key_menu_labels": [
+   "File",
+   "Edit",
+   "Search",
+   "View",
+   "Settings",
+   "Tools"
+  ],
+  "replace_labels": [
+   "Replace All",
+   "Find Next",
+   "Replace",
+   "Close",
+   "Find what:",
+   "Replace with:"
+  ],
+  "eval_pairs": {
+   "total": 90,
+   "key_menu": 78,
+   "replace_dialog": 12,
+   "replace_all": 2
+  },
+  "checkpoint": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_gui_ground_m762_npp_v1.pt",
+  "loss_history": [
+   {
+    "epoch": 1,
+    "bce": 0.26964
+   },
+   {
+    "epoch": 2,
+    "bce": 0.07435
+   },
+   {
+    "epoch": 3,
+    "bce": 0.06782
+   },
+   {
+    "epoch": 4,
+    "bce": 0.06498
+   },
+   {
+    "epoch": 5,
+    "bce": 0.06102
+   },
+   {
+    "epoch": 6,
+    "bce": 0.05881
+   },
+   {
+    "epoch": 7,
+    "bce": 0.05244
+   },
+   {
+    "epoch": 8,
+    "bce": 0.04762
+   },
+   {
+    "epoch": 9,
+    "bce": 0.04522
+   },
+   {
+    "epoch": 10,
+    "bce": 0.04266
+   },
+   {
+    "epoch": 11,
+    "bce": 0.04051
+   },
+   {
+    "epoch": 12,
+    "bce": 0.03794
+   },
+   {
+    "epoch": 13,
+    "bce": 0.0361
+   },
+   {
+    "epoch": 14,
+    "bce": 0.03376
+   },
+   {
+    "epoch": 15,
+    "bce": 0.03357
+   },
+   {
+    "epoch": 16,
+    "bce": 0.03725
+   },
+   {
+    "epoch": 17,
+    "bce": 0.03484
+   },
+   {
+    "epoch": 18,
+    "bce": 0.03516
+   },
+   {
+    "epoch": 19,
+    "bce": 0.03085
+   },
+   {
+    "epoch": 20,
+    "bce": 0.02944
+   },
+   {
+    "epoch": 21,
+    "bce": 0.02779
+   },
+   {
+    "epoch": 22,
+    "bce": 0.02699
+   },
+   {
+    "epoch": 23,
+    "bce": 0.02916
+   },
+   {
+    "epoch": 24,
+    "bce": 0.02747
+   },
+   {
+    "epoch": 25,
+    "bce": 0.02617
+   },
+   {
+    "epoch": 26,
+    "bce": 0.02578
+   },
+   {
+    "epoch": 27,
+    "bce": 0.02512
+   },
+   {
+    "epoch": 28,
+    "bce": 0.02387
+   },
+   {
+    "epoch": 29,
+    "bce": 0.02373
+   },
+   {
+    "epoch": 30,
+    "bce": 0.02351
+   },
+   {
+    "epoch": 31,
+    "bce": 0.03304
+   },
+   {
+    "epoch": 32,
+    "bce": 0.02598
+   },
+   {
+    "epoch": 33,
+    "bce": 0.02676
+   },
+   {
+    "epoch": 34,
+    "bce": 0.02466
+   },
+   {
+    "epoch": 35,
+    "bce": 0.0254
+   }
+  ],
+  "eval_protocol": "M749/M736/M754 exact full-screen sliding raw_max stride128x96 cell4px 512x288; NPP mask [2,0,2558,1390] includes menu bar; target label from V_NPP; union GT rects per label per screen"
+ },
+ "results": {
+  "key_menu": {
+   "n": 78,
+   "hits": 52,
+   "hit_rate": 0.6667,
+   "by_label": {
+    "Edit": {
+     "n": 13,
+     "hits": 13,
+     "hit_rate": 1.0,
+     "gt_rank_median": 1.0,
+     "gt_margin_median": 0.0
+    },
+    "File": {
+     "n": 13,
+     "hits": 3,
+     "hit_rate": 0.2308,
+     "gt_rank_median": 2.0,
+     "gt_margin_median": -0.5997
+    },
+    "Search": {
+     "n": 13,
+     "hits": 6,
+     "hit_rate": 0.4615,
+     "gt_rank_median": 2.0,
+     "gt_margin_median": -0.4045
+    },
+    "Settings": {
+     "n": 13,
+     "hits": 12,
+     "hit_rate": 0.9231,
+     "gt_rank_median": 1.0,
+     "gt_margin_median": 0.0
+    },
+    "Tools": {
+     "n": 13,
+     "hits": 11,
+     "hit_rate": 0.8462,
+     "gt_rank_median": 1.0,
+     "gt_margin_median": 0.0
+    },
+    "View": {
+     "n": 13,
+     "hits": 7,
+     "hit_rate": 0.5385,
+     "gt_rank_median": 1.0,
+     "gt_margin_median": 0.0
+    }
+   },
+   "failures": [
+    {
+     "id": "m761_doc04_main",
+     "source": "m761_doc04",
+     "state": "main",
+     "label": "File",
+     "pred_xy": [
+      394.0,
+      26.0
+     ],
+     "rects": [
+      [
+       0,
+       23,
+       33,
+       19
+      ]
+     ],
+     "rank": 2,
+     "margin": -0.0868
+    },
+    {
+     "id": "m761_doc04_main",
+     "source": "m761_doc04",
+     "state": "main",
+     "label": "Tools",
+     "pred_xy": [
+      570.0,
+      86.0
+     ],
+     "rects": [
+      [
+       362,
+       23,
+       46,
+       19
+      ]
+     ],
+     "rank": 2,
+     "margin": -0.2509
+    },
+    {
+     "id": "m761_doc04_menu_File",
+     "source": "m761_doc04",
+     "state": "menu_File",
+     "label": "File",
+     "pred_xy": [
+      138.0,
+      118.0
+     ],
+     "rects": [
+      [
+       0,
+       23,
+       33,
+       19
+      ]
+     ],
+     "rank": 3,
+     "margin": -0.8357
+    },
+    {
+     "id": "m761_doc04_menu_File",
+     "source": "m761_doc04",
+     "state": "menu_File",
+     "label": "Search",
+     "pred_xy": [
+      90.0,
+      394.0
+     ],
+     "rects": [
+      [
+       69,
+       23,
+       53,
+       19
+      ]
+     ],
+     "rank": 2,
+     "margin": -0.8143
+    },
+    {
+     "id": "m761_doc04_menu_File",
+     "source": "m761_doc04",
+     "state": "menu_File",
+     "label": "View",
+     "pred_xy": [
+      146.0,
+      126.0
+     ],
+     "rects": [
+      [
+       122,
+       23,
+       41,
+       19
+      ]
+     ],
+     "rank": 2,
+     "margin": -0.0399
+    },
+    {
+     "id": "m761_doc04_menu_Edit",
+     "source": "m761_doc04",
+     "state": "menu_Edit",
+     "label": "File",
+     "pred_xy": [
+      138.0,
+      682.0
+     ],
+     "rects": [
+      [
+       0,
+       23,
+       33,
+       19
+      ]
+     ],
+     "rank": 6,
+     "margin": -1.4932
+    },
+    {
+     "id": "m761_doc04_menu_Search",
+     "source": "m761_doc04",
+     "state": "menu_Search",
+     "label": "File",
+     "pred_xy": [
+      394.0,
+      386.0
+     ],
+     "rects": [
+      [
+       0,
+       23,
+       33,
+       19
+      ]
+     ],
+     "rank": 6,
+     "margin": -1.5384
+    },
+    {
+     "id": "m761_doc04_menu_Search",
+     "source": "m761_doc04",
+     "state": "menu_Search",
+     "label": "View",
+     "pred_xy": [
+      118.0,
+      58.0
+     ],
+     "rects": [
+      [
+       122,
+       23,
+       41,
+       19
+      ]
+     ],
+     "rank": 4,
+     "margin": -0.3252
+    },
+    {
+     "id": "m761_doc04_menu_Search",
+     "source": "m761_doc04",
+     "state": "menu_Search",
+     "label": "Tools",
+     "pred_xy": [
+      206.0,
+      298.0
+     ],
+     "rects": [
+      [
+       362,
+       23,
+       46,
+       19
+      ]
+     ],
+     "rank": 2,
+     "margin": -0.198
+    },
+    {
+     "id": "m761_doc04_menu_View",
+     "source": "m761_doc04",
+     "state": "menu_View",
+     "label": "File",
+     "pred_xy": [
+      266.0,
+      150.0
+     ],
+     "rects": [
+      [
+       0,
+       23,
+       33,
+       19
+      ]
+     ],
+     "rank": 5,
+     "margin": -2.7007
+    },
+    {
+     "id": "m761_doc04_menu_View",
+     "source": "m761_doc04",
+     "state": "menu_View",
+     "label": "Search",
+     "pred_xy": [
+      262.0,
+      78.0
+     ],
+     "rects": [
+      [
+       69,
+       23,
+       53,
+       19
+      ]
+     ],
+     "rank": 2,
+     "margin": -0.5535
+    },
+    {
+     "id": "m761_doc04_menu_View",
+     "source": "m761_doc04",
+     "state": "menu_View",
+     "label": "View",
+     "pred_xy": [
+      282.0,
+      294.0
+     ],
+     "rects": [
+      [
+       122,
+       23,
+       41,
+       19
+      ]
+     ],
+     "rank": 5,
+     "margin": -0.5611
+    },
+    {
+     "id": "m761_doc04_menu_Settings",
+     "source": "m761_doc04",
+     "state": "menu_Settings",
+     "label": "File",
+     "pred_xy": [
+      394.0,
+      26.0
+     ],
+     "rects": [
+      [
+       0,
+       23,
+       33,
+       19
+      ]
+     ],
+     "rank": 2,
+     "margin": -0.0868
+    },
+    {
+     "id": "m761_doc04_menu_Settings",
+     "source": "m761_doc04",
+     "state": "menu_Settings",
+     "label": "Search",
+     "pred_xy": [
+      442.0,
+      162.0
+     ],
+     "rects": [
+      [
+       69,
+       23,
+       53,
+       19
+      ]
+     ],
+     "rank": 2,
+     "margin": -0.4045
+    },
+    {
+     "id": "m761_doc04_replace_dialog",
+     "source": "m761_doc04",
+     "state": "replace_dialog",
+     "label": "File",
+     "pred_xy": [
+      394.0,
+      30.0
+     ],
+     "rects": [
+      [
+       0,
+       23,
+       33,
+       19
+      ]
+     ],
+     "rank": 3,
+     "margin": -0.5997
+    },
+    {
+     "id": "m761_doc04_replace_dialog",
+     "source": "m761_doc04",
+     "state": "replace_dialog",
+     "label": "Search",
+     "pred_xy": [
+      1078.0,
+      610.0
+     ],
+     "rects": [
+      [
+       69,
+       23,
+       53,
+       19
+      ]
+     ],
+     "rank": 6,
+     "margin": -1.0686
+    },
+    {
+     "id": "m761_doc04_replace_dialog",
+     "source": "m761_doc04",
+     "state": "replace_dialog",
+     "label": "View",
+     "pred_xy": [
+      18.0,
+      34.0
+     ],
+     "rects": [
+      [
+       122,
+       23,
+       41,
+       19
+      ]
+     ],
+     "rank": 5,
+     "margin": -0.9914
+    },
+    {
+     "id": "m761_doc04_find_dialog",
+     "source": "m761_doc04",
+     "state": "find_dialog",
+     "label": "File",
+     "pred_xy": [
+      394.0,
+      30.0
+     ],
+     "rects": [
+      [
+       0,
+       23,
+       33,
+       19
+      ]
+     ],
+     "rank": 3,
+     "margin": -0.5997
+    },
+    {
+     "id": "m761_doc04_find_dialog",
+     "source": "m761_doc04",
+     "state": "find_dialog",
+     "label": "Search",
+     "pred_xy": [
+      1078.0,
+      610.0
+     ],
+     "rects": [
+      [
+       69,
+       23,
+       53,
+       19
+      ]
+     ],
+     "rank": 6,
+     "margin": -1.0686
+    },
+    {
+     "id": "m761_doc04_find_dialog",
+     "source": "m761_doc04",
+     "state": "find_dialog",
+     "label": "View",
+     "pred_xy": [
+      18.0,
+      34.0
+     ],
+     "rects": [
+      [
+       122,
+       23,
+       41,
+       19
+      ]
+     ],
+     "rank": 5,
+     "margin": -0.9914
+    },
+    {
+     "id": "m761_doc04_preferences_dialog",
+     "source": "m761_doc04",
+     "state": "preferences_dialog",
+     "label": "File",
+     "pred_xy": [
+      394.0,
+      26.0
+     ],
+     "rects": [
+      [
+       0,
+       23,
+       33,
+       19
+      ]
+     ],
+     "rank": 2,
+     "margin": -0.0868
+    },
+    {
+     "id": "m696_npp_replace_dialog",
+     "source": "m696_npp",
+     "state": "replace_dialog",
+     "label": "File",
+     "pred_xy": [
+      394.0,
+      30.0
+     ],
+     "rects": [
+      [
+       0,
+       23,
+       33,
+       19
+      ]
+     ],
+     "rank": 2,
+     "margin": -0.6135
+    },
+    {
+     "id": "m696_npp_replace_dialog",
+     "source": "m696_npp",
+     "state": "replace_dialog",
+     "label": "Search",
+     "pred_xy": [
+      1078.0,
+      610.0
+     ],
+     "rects": [
+      [
+       69,
+       23,
+       53,
+       19
+      ]
+     ],
+     "rank": 7,
+     "margin": -1.0873
+    },
+    {
+     "id": "m696_npp_replace_dialog",
+     "source": "m696_npp",
+     "state": "replace_dialog",
+     "label": "View",
+     "pred_xy": [
+      18.0,
+      34.0
+     ],
+     "rects": [
+      [
+       122,
+       23,
+       41,
+       19
+      ]
+     ],
+     "rank": 5,
+     "margin": -0.9914
+    },
+    {
+     "id": "m696_npp_replace_dialog",
+     "source": "m696_npp",
+     "state": "replace_dialog",
+     "label": "Settings",
+     "pred_xy": [
+      2306.0,
+      1382.0
+     ],
+     "rects": [
+      [
+       302,
+       23,
+       60,
+       19
+      ]
+     ],
+     "rank": 2,
+     "margin": -0.2716
+    },
+    {
+     "id": "m696_npp_menu_Settings",
+     "source": "m696_npp",
+     "state": "menu_Settings",
+     "label": "Search",
+     "pred_xy": [
+      442.0,
+      162.0
+     ],
+     "rects": [
+      [
+       69,
+       23,
+       53,
+       19
+      ]
+     ],
+     "rank": 2,
+     "margin": -0.4045
+    }
+   ]
+  },
+  "replace_all": {
+   "n": 2,
+   "hits": 2,
+   "hit_rate": 1.0,
+   "by_label": {
+    "Replace All": {
+     "n": 2,
+     "hits": 2,
+     "hit_rate": 1.0,
+     "gt_rank_median": 1.0,
+     "gt_margin_median": 0.0
+    }
+   },
+   "failures": []
+  },
+  "replace_dialog": {
+   "n": 12,
+   "hits": 2,
+   "hit_rate": 0.1667,
+   "by_label": {
+    "Close": {
+     "n": 2,
+     "hits": 0,
+     "hit_rate": 0.0,
+     "gt_rank_median": 29.0,
+     "gt_margin_median": -3.7938
+    },
+    "Find Next": {
+     "n": 2,
+     "hits": 0,
+     "hit_rate": 0.0,
+     "gt_rank_median": 3.5,
+     "gt_margin_median": -0.4731
+    },
+    "Find what:": {
+     "n": 2,
+     "hits": 0,
+     "hit_rate": 0.0,
+     "gt_rank_median": 58.0,
+     "gt_margin_median": -0.529
+    },
+    "Replace": {
+     "n": 2,
+     "hits": 0,
+     "hit_rate": 0.0,
+     "gt_rank_median": 9.0,
+     "gt_margin_median": -3.6722
+    },
+    "Replace All": {
+     "n": 2,
+     "hits": 2,
+     "hit_rate": 1.0,
+     "gt_rank_median": 1.0,
+     "gt_margin_median": 0.0
+    },
+    "Replace with:": {
+     "n": 2,
+     "hits": 0,
+     "hit_rate": 0.0,
+     "gt_rank_median": 4.5,
+     "gt_margin_median": -0.4555
+    }
+   },
+   "failures": [
+    {
+     "id": "m761_doc04_replace_dialog",
+     "source": "m761_doc04",
+     "state": "replace_dialog",
+     "label": "Find Next",
+     "pred_xy": [
+      1486.0,
+      814.0
+     ],
+     "rects": [
+      [
+       1419,
+       602,
+       137,
+       23
+      ]
+     ],
+     "rank": 4,
+     "margin": -0.6152
+    },
+    {
+     "id": "m761_doc04_replace_dialog",
+     "source": "m761_doc04",
+     "state": "replace_dialog",
+     "label": "Replace",
+     "pred_xy": [
+      1574.0,
+      702.0
+     ],
+     "rects": [
+      [
+       1419,
+       631,
+       137,
+       23
+      ],
+      [
+       1016,
+       571,
+       50,
+       18
+      ]
+     ],
+     "rank": 9,
+     "margin": -3.6604
+    },
+    {
+     "id": "m761_doc04_replace_dialog",
+     "source": "m761_doc04",
+     "state": "replace_dialog",
+     "label": "Close",
+     "pred_xy": [
+      726.0,
+      50.0
+     ],
+     "rects": [
+      [
+       1419,
+       729,
+       137,
+       23
+      ]
+     ],
+     "rank": 16,
+     "margin": -2.7913
+    },
+    {
+     "id": "m761_doc04_replace_dialog",
+     "source": "m761_doc04",
+     "state": "replace_dialog",
+     "label": "Find what:",
+     "pred_xy": [
+      1114.0,
+      598.0
+     ],
+     "rects": [
+      [
+       1089,
+       605,
+       203,
+       15
+      ],
+      [
+       1086,
+       602,
+       226,
+       21
+      ]
+     ],
+     "rank": 40,
+     "margin": -0.5346
+    },
+    {
+     "id": "m761_doc04_replace_dialog",
+     "source": "m761_doc04",
+     "state": "replace_dialog",
+     "label": "Replace with:",
+     "pred_xy": [
+      1266.0,
+      662.0
+     ],
+     "rects": [
+      [
+       1089,
+       634,
+       232,
+       15
+      ],
+      [
+       1086,
+       631,
+       255,
+       21
+      ]
+     ],
+     "rank": 4,
+     "margin": -0.4564
+    },
+    {
+     "id": "m696_npp_replace_dialog",
+     "source": "m696_npp",
+     "state": "replace_dialog",
+     "label": "Find Next",
+     "pred_xy": [
+      1486.0,
+      814.0
+     ],
+     "rects": [
+      [
+       1419,
+       602,
+       137,
+       23
+      ]
+     ],
+     "rank": 3,
+     "margin": -0.331
+    },
+    {
+     "id": "m696_npp_replace_dialog",
+     "source": "m696_npp",
+     "state": "replace_dialog",
+     "label": "Replace",
+     "pred_xy": [
+      1574.0,
+      702.0
+     ],
+     "rects": [
+      [
+       1419,
+       631,
+       137,
+       23
+      ],
+      [
+       1016,
+       571,
+       50,
+       18
+      ]
+     ],
+     "rank": 9,
+     "margin": -3.6839
+    },
+    {
+     "id": "m696_npp_replace_dialog",
+     "source": "m696_npp",
+     "state": "replace_dialog",
+     "label": "Close",
+     "pred_xy": [
+      2202.0,
+      1274.0
+     ],
+     "rects": [
+      [
+       1419,
+       729,
+       137,
+       23
+      ]
+     ],
+     "rank": 42,
+     "margin": -4.7964
+    },
+    {
+     "id": "m696_npp_replace_dialog",
+     "source": "m696_npp",
+     "state": "replace_dialog",
+     "label": "Find what:",
+     "pred_xy": [
+      1114.0,
+      598.0
+     ],
+     "rects": [
+      [
+       1089,
+       605,
+       203,
+       15
+      ],
+      [
+       1086,
+       602,
+       226,
+       21
+      ]
+     ],
+     "rank": 76,
+     "margin": -0.5234
+    },
+    {
+     "id": "m696_npp_replace_dialog",
+     "source": "m696_npp",
+     "state": "replace_dialog",
+     "label": "Replace with:",
+     "pred_xy": [
+      1266.0,
+      662.0
+     ],
+     "rects": [
+      [
+       1089,
+       634,
+       232,
+       15
+      ],
+      [
+       1086,
+       631,
+       255,
+       21
+      ]
+     ],
+     "rank": 5,
+     "margin": -0.4545
+    }
+   ]
+  }
+ },
+ "per_pair": [
+  {
+   "id": "m761_doc04_main",
+   "source": "m761_doc04",
+   "state": "main",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      394.0,
+      26.0
+     ],
+     "logit": 3.9189,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      30.0
+     ],
+     "logit": 3.8322
+    },
+    "gt_rank_masked": 2,
+    "gt_margin_to_masked_top1": -0.0868,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_main",
+   "source": "m761_doc04",
+   "state": "main",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.792,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.792
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_main",
+   "source": "m761_doc04",
+   "state": "main",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 2.5124,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 2.5124
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_main",
+   "source": "m761_doc04",
+   "state": "main",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      150.0,
+      34.0
+     ],
+     "logit": 1.3362,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      150.0,
+      34.0
+     ],
+     "logit": 1.3362
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_main",
+   "source": "m761_doc04",
+   "state": "main",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 2.0369,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 2.0369
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_main",
+   "source": "m761_doc04",
+   "state": "main",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      570.0,
+      86.0
+     ],
+     "logit": 2.3779,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.127
+    },
+    "gt_rank_masked": 2,
+    "gt_margin_to_masked_top1": -0.2509,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_File",
+   "source": "m761_doc04",
+   "state": "menu_File",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      138.0,
+      118.0
+     ],
+     "logit": 4.6876,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      38.0
+     ],
+     "logit": 3.8519
+    },
+    "gt_rank_masked": 3,
+    "gt_margin_to_masked_top1": -0.8357,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_File",
+   "source": "m761_doc04",
+   "state": "menu_File",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.875,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.875
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_File",
+   "source": "m761_doc04",
+   "state": "menu_File",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      90.0,
+      394.0
+     ],
+     "logit": 3.2351,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 2.4208
+    },
+    "gt_rank_masked": 2,
+    "gt_margin_to_masked_top1": -0.8143,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_File",
+   "source": "m761_doc04",
+   "state": "menu_File",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      126.0
+     ],
+     "logit": 1.3126,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      150.0,
+      34.0
+     ],
+     "logit": 1.2727
+    },
+    "gt_rank_masked": 2,
+    "gt_margin_to_masked_top1": -0.0399,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_File",
+   "source": "m761_doc04",
+   "state": "menu_File",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 2.0056,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 2.0056
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_File",
+   "source": "m761_doc04",
+   "state": "menu_File",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.127,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.127
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Edit",
+   "source": "m761_doc04",
+   "state": "menu_Edit",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      138.0,
+      682.0
+     ],
+     "logit": 5.3253,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      30.0
+     ],
+     "logit": 3.8322
+    },
+    "gt_rank_masked": 6,
+    "gt_margin_to_masked_top1": -1.4932,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Edit",
+   "source": "m761_doc04",
+   "state": "menu_Edit",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.5242,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.5242
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Edit",
+   "source": "m761_doc04",
+   "state": "menu_Edit",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 2.4208,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 2.4208
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Edit",
+   "source": "m761_doc04",
+   "state": "menu_Edit",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      150.0,
+      34.0
+     ],
+     "logit": 1.2727,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      150.0,
+      34.0
+     ],
+     "logit": 1.2727
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Edit",
+   "source": "m761_doc04",
+   "state": "menu_Edit",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 2.018,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 2.018
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Edit",
+   "source": "m761_doc04",
+   "state": "menu_Edit",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.0681,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.0681
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Search",
+   "source": "m761_doc04",
+   "state": "menu_Search",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      394.0,
+      386.0
+     ],
+     "logit": 5.3706,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      30.0
+     ],
+     "logit": 3.8322
+    },
+    "gt_rank_masked": 6,
+    "gt_margin_to_masked_top1": -1.5384,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Search",
+   "source": "m761_doc04",
+   "state": "menu_Search",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.792,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.792
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Search",
+   "source": "m761_doc04",
+   "state": "menu_Search",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 2.2592,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 2.2592
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Search",
+   "source": "m761_doc04",
+   "state": "menu_Search",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      118.0,
+      58.0
+     ],
+     "logit": 1.5979,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      150.0,
+      34.0
+     ],
+     "logit": 1.2727
+    },
+    "gt_rank_masked": 4,
+    "gt_margin_to_masked_top1": -0.3252,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Search",
+   "source": "m761_doc04",
+   "state": "menu_Search",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 2.018,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 2.018
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Search",
+   "source": "m761_doc04",
+   "state": "menu_Search",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      206.0,
+      298.0
+     ],
+     "logit": 2.2661,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.0681
+    },
+    "gt_rank_masked": 2,
+    "gt_margin_to_masked_top1": -0.198,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_View",
+   "source": "m761_doc04",
+   "state": "menu_View",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      266.0,
+      150.0
+     ],
+     "logit": 6.5329,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      30.0
+     ],
+     "logit": 3.8322
+    },
+    "gt_rank_masked": 5,
+    "gt_margin_to_masked_top1": -2.7007,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_View",
+   "source": "m761_doc04",
+   "state": "menu_View",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.792,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.792
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_View",
+   "source": "m761_doc04",
+   "state": "menu_View",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      262.0,
+      78.0
+     ],
+     "logit": 3.0659,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 2.5124
+    },
+    "gt_rank_masked": 2,
+    "gt_margin_to_masked_top1": -0.5535,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_View",
+   "source": "m761_doc04",
+   "state": "menu_View",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      282.0,
+      294.0
+     ],
+     "logit": 1.803,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      150.0,
+      34.0
+     ],
+     "logit": 1.242
+    },
+    "gt_rank_masked": 5,
+    "gt_margin_to_masked_top1": -0.5611,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_View",
+   "source": "m761_doc04",
+   "state": "menu_View",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 2.018,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 2.018
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_View",
+   "source": "m761_doc04",
+   "state": "menu_View",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.0681,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.0681
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Settings",
+   "source": "m761_doc04",
+   "state": "menu_Settings",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      394.0,
+      26.0
+     ],
+     "logit": 3.9189,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      30.0
+     ],
+     "logit": 3.8322
+    },
+    "gt_rank_masked": 2,
+    "gt_margin_to_masked_top1": -0.0868,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Settings",
+   "source": "m761_doc04",
+   "state": "menu_Settings",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.792,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.792
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Settings",
+   "source": "m761_doc04",
+   "state": "menu_Settings",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      442.0,
+      162.0
+     ],
+     "logit": 2.9168,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 2.5124
+    },
+    "gt_rank_masked": 2,
+    "gt_margin_to_masked_top1": -0.4045,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Settings",
+   "source": "m761_doc04",
+   "state": "menu_Settings",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      150.0,
+      34.0
+     ],
+     "logit": 1.3362,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      150.0,
+      34.0
+     ],
+     "logit": 1.3362
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Settings",
+   "source": "m761_doc04",
+   "state": "menu_Settings",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 1.982,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 1.982
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Settings",
+   "source": "m761_doc04",
+   "state": "menu_Settings",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.0681,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.0681
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Tools",
+   "source": "m761_doc04",
+   "state": "menu_Tools",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      30.0
+     ],
+     "logit": 3.8322,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      30.0
+     ],
+     "logit": 3.8322
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Tools",
+   "source": "m761_doc04",
+   "state": "menu_Tools",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.792,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.792
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Tools",
+   "source": "m761_doc04",
+   "state": "menu_Tools",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 2.5124,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 2.5124
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Tools",
+   "source": "m761_doc04",
+   "state": "menu_Tools",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      150.0,
+      34.0
+     ],
+     "logit": 1.3362,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      150.0,
+      34.0
+     ],
+     "logit": 1.3362
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Tools",
+   "source": "m761_doc04",
+   "state": "menu_Tools",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 2.0369,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 2.0369
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_menu_Tools",
+   "source": "m761_doc04",
+   "state": "menu_Tools",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 1.8388,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 1.8388
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_replace_dialog",
+   "source": "m761_doc04",
+   "state": "replace_dialog",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      394.0,
+      30.0
+     ],
+     "logit": 4.5322,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      30.0
+     ],
+     "logit": 3.9326
+    },
+    "gt_rank_masked": 3,
+    "gt_margin_to_masked_top1": -0.5997,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_replace_dialog",
+   "source": "m761_doc04",
+   "state": "replace_dialog",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.227,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.227
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_replace_dialog",
+   "source": "m761_doc04",
+   "state": "replace_dialog",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1078.0,
+      610.0
+     ],
+     "logit": 2.5555,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      102.0,
+      34.0
+     ],
+     "logit": 1.4868
+    },
+    "gt_rank_masked": 6,
+    "gt_margin_to_masked_top1": -1.0686,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_replace_dialog",
+   "source": "m761_doc04",
+   "state": "replace_dialog",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 2.1214,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      142.0,
+      34.0
+     ],
+     "logit": 1.1301
+    },
+    "gt_rank_masked": 5,
+    "gt_margin_to_masked_top1": -0.9914,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_replace_dialog",
+   "source": "m761_doc04",
+   "state": "replace_dialog",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 1.3377,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 1.3377
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_replace_dialog",
+   "source": "m761_doc04",
+   "state": "replace_dialog",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.643,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.643
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_replace_dialog",
+   "source": "m761_doc04",
+   "state": "replace_dialog",
+   "label": "Replace All",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     660,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1494.0,
+      678.0
+     ],
+     "logit": 1.6144,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1494.0,
+      678.0
+     ],
+     "logit": 1.6144
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_replace_dialog",
+   "source": "m761_doc04",
+   "state": "replace_dialog",
+   "label": "Find Next",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     602,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1486.0,
+      814.0
+     ],
+     "logit": 0.9635,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      1486.0,
+      618.0
+     ],
+     "logit": 0.3483
+    },
+    "gt_rank_masked": 4,
+    "gt_margin_to_masked_top1": -0.6152,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_replace_dialog",
+   "source": "m761_doc04",
+   "state": "replace_dialog",
+   "label": "Replace",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     631,
+     137,
+     23
+    ],
+    [
+     1016,
+     571,
+     50,
+     18
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1574.0,
+      702.0
+     ],
+     "logit": 5.2462,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      1046.0,
+      582.0
+     ],
+     "logit": 1.5858
+    },
+    "gt_rank_masked": 9,
+    "gt_margin_to_masked_top1": -3.6604,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_replace_dialog",
+   "source": "m761_doc04",
+   "state": "replace_dialog",
+   "label": "Close",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     729,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      726.0,
+      50.0
+     ],
+     "logit": 3.7622,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      1490.0,
+      738.0
+     ],
+     "logit": 0.971
+    },
+    "gt_rank_masked": 16,
+    "gt_margin_to_masked_top1": -2.7913,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_replace_dialog",
+   "source": "m761_doc04",
+   "state": "replace_dialog",
+   "label": "Find what:",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1089,
+     605,
+     203,
+     15
+    ],
+    [
+     1086,
+     602,
+     226,
+     21
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1114.0,
+      598.0
+     ],
+     "logit": 0.3279,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      1102.0,
+      618.0
+     ],
+     "logit": -0.2067
+    },
+    "gt_rank_masked": 40,
+    "gt_margin_to_masked_top1": -0.5346,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_replace_dialog",
+   "source": "m761_doc04",
+   "state": "replace_dialog",
+   "label": "Replace with:",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1089,
+     634,
+     232,
+     15
+    ],
+    [
+     1086,
+     631,
+     255,
+     21
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1266.0,
+      662.0
+     ],
+     "logit": -0.3962,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      1102.0,
+      646.0
+     ],
+     "logit": -0.8526
+    },
+    "gt_rank_masked": 4,
+    "gt_margin_to_masked_top1": -0.4564,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_find_dialog",
+   "source": "m761_doc04",
+   "state": "find_dialog",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      394.0,
+      30.0
+     ],
+     "logit": 4.5322,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      30.0
+     ],
+     "logit": 3.9326
+    },
+    "gt_rank_masked": 3,
+    "gt_margin_to_masked_top1": -0.5997,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_find_dialog",
+   "source": "m761_doc04",
+   "state": "find_dialog",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.227,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.227
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_find_dialog",
+   "source": "m761_doc04",
+   "state": "find_dialog",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1078.0,
+      610.0
+     ],
+     "logit": 2.5555,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      102.0,
+      34.0
+     ],
+     "logit": 1.4868
+    },
+    "gt_rank_masked": 6,
+    "gt_margin_to_masked_top1": -1.0686,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_find_dialog",
+   "source": "m761_doc04",
+   "state": "find_dialog",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 2.1214,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      142.0,
+      34.0
+     ],
+     "logit": 1.1301
+    },
+    "gt_rank_masked": 5,
+    "gt_margin_to_masked_top1": -0.9914,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_find_dialog",
+   "source": "m761_doc04",
+   "state": "find_dialog",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 1.3377,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 1.3377
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_find_dialog",
+   "source": "m761_doc04",
+   "state": "find_dialog",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.643,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.643
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_preferences_dialog",
+   "source": "m761_doc04",
+   "state": "preferences_dialog",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      394.0,
+      26.0
+     ],
+     "logit": 3.9189,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      30.0
+     ],
+     "logit": 3.8322
+    },
+    "gt_rank_masked": 2,
+    "gt_margin_to_masked_top1": -0.0868,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_preferences_dialog",
+   "source": "m761_doc04",
+   "state": "preferences_dialog",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.792,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.792
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_preferences_dialog",
+   "source": "m761_doc04",
+   "state": "preferences_dialog",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 2.5124,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 2.5124
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_preferences_dialog",
+   "source": "m761_doc04",
+   "state": "preferences_dialog",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      150.0,
+      34.0
+     ],
+     "logit": 1.3362,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      150.0,
+      34.0
+     ],
+     "logit": 1.3362
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_preferences_dialog",
+   "source": "m761_doc04",
+   "state": "preferences_dialog",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 2.0369,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 2.0369
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m761_doc04_preferences_dialog",
+   "source": "m761_doc04",
+   "state": "preferences_dialog",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.127,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.127
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_main",
+   "source": "m696_npp",
+   "state": "main",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      26.0
+     ],
+     "logit": 3.9836,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      26.0
+     ],
+     "logit": 3.9836
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_main",
+   "source": "m696_npp",
+   "state": "main",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.792,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.792
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_main",
+   "source": "m696_npp",
+   "state": "main",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 2.5124,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 2.5124
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_main",
+   "source": "m696_npp",
+   "state": "main",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      150.0,
+      34.0
+     ],
+     "logit": 1.3362,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      150.0,
+      34.0
+     ],
+     "logit": 1.3362
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_main",
+   "source": "m696_npp",
+   "state": "main",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 2.0369,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 2.0369
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_main",
+   "source": "m696_npp",
+   "state": "main",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.127,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.127
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_replace_dialog",
+   "source": "m696_npp",
+   "state": "replace_dialog",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      394.0,
+      30.0
+     ],
+     "logit": 4.5461,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      30.0
+     ],
+     "logit": 3.9326
+    },
+    "gt_rank_masked": 2,
+    "gt_margin_to_masked_top1": -0.6135,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_replace_dialog",
+   "source": "m696_npp",
+   "state": "replace_dialog",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.227,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.227
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_replace_dialog",
+   "source": "m696_npp",
+   "state": "replace_dialog",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1078.0,
+      610.0
+     ],
+     "logit": 2.5742,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      102.0,
+      34.0
+     ],
+     "logit": 1.4868
+    },
+    "gt_rank_masked": 7,
+    "gt_margin_to_masked_top1": -1.0873,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_replace_dialog",
+   "source": "m696_npp",
+   "state": "replace_dialog",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 2.1214,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      142.0,
+      34.0
+     ],
+     "logit": 1.1301
+    },
+    "gt_rank_masked": 5,
+    "gt_margin_to_masked_top1": -0.9914,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_replace_dialog",
+   "source": "m696_npp",
+   "state": "replace_dialog",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      2306.0,
+      1382.0
+     ],
+     "logit": 1.6093,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 1.3377
+    },
+    "gt_rank_masked": 2,
+    "gt_margin_to_masked_top1": -0.2716,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_replace_dialog",
+   "source": "m696_npp",
+   "state": "replace_dialog",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.643,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.643
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_replace_dialog",
+   "source": "m696_npp",
+   "state": "replace_dialog",
+   "label": "Replace All",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     660,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1494.0,
+      678.0
+     ],
+     "logit": 1.5754,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1494.0,
+      678.0
+     ],
+     "logit": 1.5754
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_replace_dialog",
+   "source": "m696_npp",
+   "state": "replace_dialog",
+   "label": "Find Next",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     602,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1486.0,
+      814.0
+     ],
+     "logit": 0.939,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      1486.0,
+      618.0
+     ],
+     "logit": 0.608
+    },
+    "gt_rank_masked": 3,
+    "gt_margin_to_masked_top1": -0.331,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_replace_dialog",
+   "source": "m696_npp",
+   "state": "replace_dialog",
+   "label": "Replace",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     631,
+     137,
+     23
+    ],
+    [
+     1016,
+     571,
+     50,
+     18
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1574.0,
+      702.0
+     ],
+     "logit": 5.2809,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      1046.0,
+      582.0
+     ],
+     "logit": 1.597
+    },
+    "gt_rank_masked": 9,
+    "gt_margin_to_masked_top1": -3.6839,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_replace_dialog",
+   "source": "m696_npp",
+   "state": "replace_dialog",
+   "label": "Close",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     729,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      2202.0,
+      1274.0
+     ],
+     "logit": 5.5822,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      1490.0,
+      738.0
+     ],
+     "logit": 0.7857
+    },
+    "gt_rank_masked": 42,
+    "gt_margin_to_masked_top1": -4.7964,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_replace_dialog",
+   "source": "m696_npp",
+   "state": "replace_dialog",
+   "label": "Find what:",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1089,
+     605,
+     203,
+     15
+    ],
+    [
+     1086,
+     602,
+     226,
+     21
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1114.0,
+      598.0
+     ],
+     "logit": 0.3656,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      1106.0,
+      618.0
+     ],
+     "logit": -0.1578
+    },
+    "gt_rank_masked": 76,
+    "gt_margin_to_masked_top1": -0.5234,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false,
+     "50": false
+    }
+   }
+  },
+  {
+   "id": "m696_npp_replace_dialog",
+   "source": "m696_npp",
+   "state": "replace_dialog",
+   "label": "Replace with:",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1089,
+     634,
+     232,
+     15
+    ],
+    [
+     1086,
+     631,
+     255,
+     21
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1266.0,
+      662.0
+     ],
+     "logit": -0.398,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      1102.0,
+      646.0
+     ],
+     "logit": -0.8525
+    },
+    "gt_rank_masked": 5,
+    "gt_margin_to_masked_top1": -0.4545,
+    "topk_hit_gt": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_menu_Settings",
+   "source": "m696_npp",
+   "state": "menu_Settings",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      26.0
+     ],
+     "logit": 3.9836,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      26.0
+     ],
+     "logit": 3.9836
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_menu_Settings",
+   "source": "m696_npp",
+   "state": "menu_Settings",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.792,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.792
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_menu_Settings",
+   "source": "m696_npp",
+   "state": "menu_Settings",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      442.0,
+      162.0
+     ],
+     "logit": 2.9168,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 2.5124
+    },
+    "gt_rank_masked": 2,
+    "gt_margin_to_masked_top1": -0.4045,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_menu_Settings",
+   "source": "m696_npp",
+   "state": "menu_Settings",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      150.0,
+      34.0
+     ],
+     "logit": 1.3362,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      150.0,
+      34.0
+     ],
+     "logit": 1.3362
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_menu_Settings",
+   "source": "m696_npp",
+   "state": "menu_Settings",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 1.982,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 1.982
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m696_npp_menu_Settings",
+   "source": "m696_npp",
+   "state": "menu_Settings",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.0681,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      38.0
+     ],
+     "logit": 2.0681
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  }
+ ],
+ "decision": {
+  "criteria": {
+   "key_menu_overall_top1_ge_0.80": false,
+   "replace_all_top1_ge_2_of_3": true,
+   "training_le_5400s": true,
+   "params_eq_197360_le_1e8": true
+  },
+  "training_ok": true,
+  "next_if_ok": "M763 prereg Notepad++ screenshot-only guarded live suite: 5 reversible menu targets File/Edit/Search/View/Settings x3=15 trials; own NPP only; NPP mask includes menu bar; criteria draft >=4/5 targets, strict>=13/15, restored>=14/15, guard0, nonown_other0; 0 train/0 collect; then M764 7-app 28-target",
+  "next_if_partial": "record partial/negative; no live; do not repeat identical recipe blindly (route per §5: more NPP screens/augmentation/fine-tune prereg); old M758 route/primary unchanged; 10^10 offline boundary unchanged"
+ }
+}
