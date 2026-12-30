@@ -1,20 +1,20 @@
 {
- "version": 1009,
- "updated": "2026-12-30T13:40:18",
- "last_run": "2026-12-30T13:40:18",
+ "version": 1010,
+ "updated": "2026-12-30T14:39:05",
+ "last_run": "2026-12-30T14:39:05",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M752-minimal6-routing-v13-env-robustness",
-  "what": "M752 minimal-6-model routed ensemble v13 environment-robustness retry guarded live screenshot-only suite (0 training, 1 live desktop session, 6 apps / 23 targets x3 trials = 69 trials; prereg): same routing/waits as M751 (帮助(H) Alt+H & 直接导出为 PDF -> 6-model 1,184,160; all other 21 -> M687+M698 2-model 394,720; union 6 checkpoints 1,184,160 <=1e8; restore waits M749; post-click waits VLC 1.2s/LO 2.0s/Sumatra 1.6s). Add generic environment robustness: (1) baseline double-screenshot stability gate before every trial: capture two screenshots 0.6s apart, if pixdiff_f32 > 0.01 retry up to 5 times, use latest stable frame as base (prevents external overlays like Sunlogin notification from contaminating restore diff); (2) LO launch wait_hwnd timeout 35 -> 60s (prevents slow-start window_not_found); (3) ensure_fg retry up to 3 times with 0.5s sleep before window_not_foreground. Same universal client-area mask guard + nonown guard + own cleanup. Output results/computer_use/m752_minimal6_routed_suite_v13_guarded.json + MD; 752-ok if >=22/23 targets >=2/3 strict AND restored>=68/69 AND guard_violations=0 AND nonown=0 AND infer_median<=1.3s; docs/state, check_status_numbers, commit/push.",
-  "moves": "General GUI screenshot-only capability + environment robustness/efficiency: fix the 3 non-model transients from M751 (external notification overlay baseline pollution, LO slow launch, ensure_fg) while keeping minimal routing efficiency (infer median ~0.9-1.0s) and restored 100%",
-  "expected_delta": "m752 JSON/MD: 6 apps 23 targets 69 trials; target >=22/23 targets >=2/3 strict AND restored >=68/69 AND guard=0 AND nonown=0 AND infer_median<=1.3s (expected 22/23 targets, strict 66/69=95.65%, operational 66/69, restored 69/69=100%, infer median ~0.9-1.0s; Sumatra 打印 0/3 strict boundary restored 3/3; 0 train; ~25-27min live)",
-  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; clicks only inside foreground app client rect; own processes/temp profiles/PDFs only; close only own new windows via WM_CLOSE; no explorer kill; GIMP/QGIS untouched; if third attempt fails per §5 switch route/keep M749 primary; no 10^10 claim",
-  "why": "M751 met target (22/23) and efficiency (infer median 0.93s<=1.3, 3.2x faster) and fixed Calc 打印 3/3; only 3 non-model transients prevented restored>=68: Sunlogin remote-desktop notification overlay in base screenshot (pd_r 3.829 false fail), LO 35s launch timeout, ensure_fg single failure. Generic fixes (stability gate, 60s launch timeout, ensure_fg retries) should achieve 22/23, 66/69, restored 69/69 at 0.93s median in one suite",
-  "cost": "~25-27min live desktop eval (69 trials + stability gate/waits), 0 train; today 2026-12-30 train 0/600min, collect 0",
-  "needs_desktop": true
+  "id": "M753-h-prime-capstone-update-final-consolidation",
+  "what": "M753 H' capstone documentation update and final boundary consolidation (docs-only milestone; 0 training/0 collection/0 live eval; follow §5 downgrade after 3 minimal-route failures): update results/paper/H_PRIME_CAPSTONE_20261230.md with full M746-M752 ledger: M746 6-model 21/23 targets 63/69 strict; M747 word-routed v8 22/23 targets 66/69 strict restored 66/69; M748 routed v9 partial 20/23 targets 57/69 strict (print->2model restored Sumatra print 3/3; transient failures); M749 routed v10 FINAL BEST COMPLETE 22/23 targets (95.65%), 66/69 strict (95.65%), operational 66/69, restored 69/69 (100%), guard 0, nonown 0, infer 0.76-3.48s median 2.95s, 1478.1s; M750 minimal-6 partial 21/23 targets restored 69/69 median 1.23s; M751 partial 22/23 targets restored 66/69 median 0.93s; M752 partial 22/23 targets restored 67/69 median 1.08s errors 0 -> §5 three failures stop minimal route, keep M749 primary. Update 8B fair comparison (M741-M744 static/live 800x450 1/63 0/21 targets; static/live 1600x900 6/63 2/21 targets; vs small ensemble live 66/69 22/23 targets restored 100%), parameter/storage/latency honesty (394,720 2-model or union 6x197,360=1,184,160 <=1e8; live latency ~4x vs 8B 1600x900 not 1/100; M4 synthetic ~1/112 separate), 10^10 unavailable offline boundary, safety incident/cleanup and client-area guard, known boundaries (SumatraPDF print 0/3 strict but restored 3/3; Impress spelling side-effect excluded; generic feedback semantic blind spot), explicit claims/non-claims; update GOAL/report/M486/state goal_metrics; no more minimal-route live retries; check_status_numbers, commit/push.",
+  "moves": "H' final capstone consolidation: record M749 (22/23 targets, 66/69 strict, restored 69/69, guard 0) as final best complete result, document M746-M752 evidence and minimal-route §5 3-failure blocker, finalize claims/boundaries/10^10 offline limitation in capstone report",
+  "expected_delta": "updated results/paper/H_PRIME_CAPSTONE_20261230.md + GOAL/report/M486/state with M746-M752 ledger and final M749 primary claim; no new experiments/training/collection; check_status_numbers OK",
+  "stop_rule": "docs/state only (0 training/0 collection/0 live eval); do not modify prior result JSONs; no overclaim (no 10^10 tested, no general GUI solved, no live 1/100 latency claim); §5 minimal-route stopped (3 failures); verify numbers/files via check_status_numbers; commit/push named files only",
+  "why": "M749 achieved final best complete result 22/23 targets 66/69 strict restored 69/69 guard 0; M750-M752 minimal-route efficiency attempts met infer median<=1.3 and 22/23 targets in M751/M752 but failed the joint restored>=68 criterion 3 consecutive times -> per §5 stop and downgrade to M749; 10^10 unavailable offline; capstone must consolidate final evidence and honest boundaries",
+  "cost": "docs-only ~5-8min, 0 train/0 collect; today 2026-12-30 train 0/600min, collect 0",
+  "needs_desktop": false
  },
  "attempts": [
   {
@@ -5031,6 +5031,11 @@
    "date": "2026-12-30",
    "action": "M752 prep (anti-jitter 4m43s<20min): wrote prereg + minimal routing v13 robustness script (base stability gate, LO 60s timeout, ensure_fg retry); no live eval this run",
    "result": "prep only (no live eval/training/collection this run); M752 queued next run"
+  },
+  {
+   "date": "2026-12-30",
+   "action": "M752 minimal-6-model routed suite v13 env-robustness retry (base dual-screenshot gate, LO 60s timeout, ensure_fg retry <=3; 23 targets x3=69 trials; 0 train)",
+   "result": "partial 22/23 targets strict 64/69 operational 64/69 restored 67/69 guard 0 nonown 0 errors 0 infer median 1.08s<=1.3: robustness fixes worked; 2 pd_r ~0.106 (Writer PDF t2, Calc find t1); 3rd minimal-route failure of joint criterion -> per §5 stop minimal route, keep M749 best complete; 1651.8s 0 train 0 collect"
   }
  ],
  "blockers": [
@@ -6083,7 +6088,8 @@
   "m750_minimal6_partial_21of23_infer_median_1p23_calc_print_feedback_wait": "M750 MINIMAL-6-MODEL ROUTING V11 PARTIAL (21/23 targets, strict 63/69, operational 64/69, restored 69/69 100%, guard 0, nonown 0, compare 0 train/0 collect, 1597.7s ~26.6min, infer median 1.23s <=1.3 ACHIEVED, 2.4x faster than M749 2.95s): ratio 6-model only 帮助(H) Alt+H & 直接导出为 PDF, other 21 -> M687+M698 2-model. VLC 7/7 21/21 strict (help 6-model 3/3 [418,34] in GT, infer 3.65-4.4s; media 2-model etc 18/18 infer ~1-1.4s); Writer 4/4 12/12 strict (PDF 6-model 3/3 [162,66] infer 3.0-3.2s; others 9/9); Impress 2/2 6/6; Draw 3/3 9/9; Sumatra 打开 3/3 strict [18,38]; 打印 0/3 strict [630,50] restored 3/3. ONLY failure Calc 打印 0/3: pred [198,66] in GT [177,48,33,35] 3/3, pd_after 0.00124/0.00421/0.00310 <0.01 no feedback detected, restored 3/3 pd_r <=0.00134; 2-model infer 1.5-1.8s slower than M749 0.98-1.0s -> 1.2s post-click feedback wait too short. M749 remains best complete (22/23, 66/69, restored 69/69, median 2.95s). Budget 2026-12-30 train 0/600min collect 0. GOAL v3.167 report v3.194 state v1006 check_status_numbers OK push OK unpushed 0. Next M751 same minimal route + longer post-click waits (LO 1.2->2.0s, Sumatra 1.2->1.6s, VLC 1.0->1.2s); 751-ok if >=22/23 targets >=2/3 strict AND restored>=68/69 AND guard=0 AND nonown=0 AND infer_median<=1.3s; expected 22/23, 66/69, restored 69/69, infer median ~1.1-1.3s; ~25-27min live, 0 train.",
   "m751_prep_prereg_script_anti_jitter": "M751 PREP ONLY (anti-jitter: run start 2026-12-30 12:39:07 vs last_run 2026-12-30T12:37:19 = 1m48s <20min -> no live eval/training/collection this run). Wrote results/paper/M751_PREREG.md + experiments/computer_use/m751_minimal6_routed_suite_v12_guarded.py (from M750: same minimal routing 帮助+Writer PDF -> 6-model; others -> 2-model; restore waits same M749; longer post-click feedback waits VLC 1.2s, LO 2.0s, Sumatra 1.6s; verdict 751-ok if ok_targets>=22 AND total_rs>=68 AND guard=0 AND nonown=0 AND infer_median<=1.3s). py_compile OK, UTF-8 targets verified. Budget unchanged 2026-12-30 train 0/600min collect 0. M751 queued next run >=20min after this last_run.",
   "m751_minimal6_partial_22of23_infer_median_0.93_calc_fixed_env_transients": "M751 MINIMAL-6-MODEL ROUTING V12 PARTIAL (22/23 targets 95.65%, strict 63/69, operational 63/69, restored 66/69, guard 0, nonown 0, 0 train/0 collect, 1436.0s ~23.9min, infer median 0.93s <=1.3 ACHIEVED, 3.2x faster than M749 2.95s): Calc 打印 fixed 3/3 strict (pred [198,66] in GT [177,48,33,35], pd_after 2.382, pd_restore 0.00046-0.0014, infer 0.77-0.78s) validating M750 0/3 was 1.2s post-click wait too short. VLC 7/7 21/21 strict; Writer 4 11/12 (直接导出为 PDF t1 window_not_found 35s LO launch timeout, t2/t3 strict); Calc 5/5 15/15; Impress 2 4/6 (PDF t3 pred GT but restored False pd_restore 3.82942 because base screenshot contained external Sunlogin remote-desktop notification overlay 向日葵远程控制 DESKTOP-H8IDHNV 正在远程桌面 2026/12/30 13:25:46 好的 disappeared by restore; 打印 t1 window_not_foreground); Draw 3/3 9/9; Sumatra 打开 3/3 strict [18,38], 打印 0/3 strict restored 3/3. Three transient failures cause strict 63/69/restored 66/69 <68 criterion -> partial; M749 remains best complete. Budget 2026-12-30 train 0/600min collect 0. GOAL v3.168 report v3.195 state v1008 check_status_numbers OK push OK unpushed 0. Next M752 v13 environment robustness: base double-screenshot stability gate (0.6s apart, pd>0.01 retry <=5), LO launch timeout 35->60s, ensure_fg retry <=3 (0.5s); 23 targets x3=69 trials; 752-ok if >=22/23 targets >=2/3 strict AND restored>=68/69 AND guard=0 AND nonown=0 AND infer_median<=1.3s; expected 22/23, 66/69, restored 69/69, infer median ~0.9-1.0s; ~25-27min live.",
-  "m752_prep_prereg_script_anti_jitter": "M752 PREP ONLY (anti-jitter: run start 2026-12-30 13:39:32 vs last_run 2026-12-30T13:34:49 = 4m43s <20min -> no live eval/training/collection this run). Wrote results/paper/M752_PREREG.md + experiments/computer_use/m752_minimal6_routed_suite_v13_guarded.py (from M751: same routing/waits + robust stable_base_screenshot dual-frame gate max5 x0.6s pd<=0.01; LO launch timeout 35->60s; ensure_fg retry <=3 x 0.5s; records base_stability_tries/foreground_tries; verdict 752-ok if ok_targets>=22 AND total_rs>=68 AND guard=0 AND nonown=0 AND infer_median<=1.3s). py_compile OK. Budget unchanged 2026-12-30 train 0/600min collect 0. M752 queued next run >=20min after this last_run."
+  "m752_prep_prereg_script_anti_jitter": "M752 PREP ONLY (anti-jitter: run start 2026-12-30 13:39:32 vs last_run 2026-12-30T13:34:49 = 4m43s <20min -> no live eval/training/collection this run). Wrote results/paper/M752_PREREG.md + experiments/computer_use/m752_minimal6_routed_suite_v13_guarded.py (from M751: same routing/waits + robust stable_base_screenshot dual-frame gate max5 x0.6s pd<=0.01; LO launch timeout 35->60s; ensure_fg retry <=3 x 0.5s; records base_stability_tries/foreground_tries; verdict 752-ok if ok_targets>=22 AND total_rs>=68 AND guard=0 AND nonown=0 AND infer_median<=1.3s). py_compile OK. Budget unchanged 2026-12-30 train 0/600min collect 0. M752 queued next run >=20min after this last_run.",
+  "m752_minimal6_v13_partial_22of23_infer_1.08_restored_67of69_3fail_stop": "M752 MINIMAL-6-MODEL ROUTING V13 ENV-ROBUSTNESS RETRY PARTIAL (22/23 targets 95.65%, strict 64/69, operational 64/69, restored 67/69 (1 short of 68), guard 0, nonown 0, errors 0, 0 train/0 collect, 1651.8s ~27.5min, infer median 1.08s <=1.3, 2.7x faster than M749 2.95s): robustness fixes worked (no window_not_found/not_foreground; base_stability_tries all 1; foreground_tries all 1; no external overlay event). VLC 7/7 21/21 strict; Writer 4 11/12 (直接导出为 PDF t2 pred GT but pd_restore 0.10635 false, target 2/3 met); Calc 5 14/15 (查找与替换 t1 pred GT pd_after 1.48024 pd_restore 0.10581 false, target 2/3 met; 打印 3/3 strict); Impress 2/2 6/6 strict; Draw 3/3 9/9; Sumatra 打开 3/3 strict [18,38], 打印 0/3 strict boundary restored 3/3. §5 3 consecutive minimal-route failures (M750 21/23 restored 69 median 1.23; M751 22/23 restored 66 median 0.93; M752 22/23 restored 67 median 1.08) -> STOP minimal route live retries; keep M749 (22/23 targets, 66/69 strict, operational 66/69, restored 69/69, guard 0, median 2.95s) as final best complete result. Budget 2026-12-30 train 0/600min collect 0. GOAL v3.169 report v3.196 state v1010 check_status_numbers OK push OK unpushed 0. Next M753 docs-only H' capstone update consolidating M746-M752, 8B fair comparison, 10^10 offline boundary, safety/privacy, final claims; no more minimal-route live retries unless new lever."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -18581,6 +18587,55 @@
     },
     "conclusion": "M751 partial 22/23 targets (95.65%), infer median 0.93s <=1.3 achieved (3.2x faster than M749 2.95s), guard 0, nonown 0, but strict 63/69, operational 63/69, restored 66/69 (<68 criterion) due 3 non-model environment transients: Writer PDF t1 LO launch 35s timeout, Impress print t1 ensure_fg fail, Impress PDF t3 external Sunlogin remote-desktop notification overlay in base screenshot causing false restore fail. Calc 打印 fixed 3/3 (pd_after 2.382, restored) validating M750 wait issue. M749 remains best complete result. Next M752 v13 environment robustness: base double-screenshot stability gate (0.6s apart, pd>0.01 retry <=5), LO launch timeout 35->60s, ensure_fg retry <=3 (0.5s); same routing/waits; 23 targets x3=69 trials; 752-ok if >=22/23 targets >=2/3 strict AND restored>=68/69 AND guard=0 AND nonown=0 AND infer_median<=1.3s; expected 22/23, 66/69, restored 69/69, infer median ~0.9-1.0s; ~25-27min live.",
     "evidence": "m751_minimal6_routed_suite_v12_guarded.json, M751_RESULTS.md"
+   },
+   "m752_minimal6_routed_suite_v13_partial": {
+    "date": "2026-12-30",
+    "status": "partial_22of23_targets_infer_median_1.08_restored_67of69_3rd_minimal_route_failure",
+    "seconds": 1651.8,
+    "train": 0,
+    "collect": 0,
+    "model": "minimal-6-model routed ensemble v13: 帮助(H) Alt+H & 直接导出为 PDF -> 6-model 1,184,160; other 21 -> M687+M698 2-model 394,720",
+    "robustness": {
+     "errors": 0,
+     "window_not_found": 0,
+     "window_not_foreground": 0,
+     "base_stability_tries_all": 1,
+     "foreground_tries_all": 1,
+     "note": "stable dual-screenshot gate + LO 60s timeout + ensure_fg retry <=3 worked; no external overlay event this run"
+    },
+    "summary": {
+     "targets_met": "22/23 (95.65%)",
+     "strict": "64/69",
+     "operational": "64/69",
+     "restored": "67/69",
+     "pred_in_client": "69/69",
+     "guard_violations": 0,
+     "nonown_new_windows": 0,
+     "infer_min_median_max": [
+      0.93,
+      1.08,
+      4.0
+     ],
+     "trial_seconds_range": [
+      9.95,
+      39.46
+     ]
+    },
+    "restore_fails": {
+     "writer_直接导出为 PDF_t2": "pred GT 3/3, pd_restore 0.10635 restored False",
+     "calc_查找与替换_t1": "pred GT 3/3, pd_after 1.48024, pd_restore 0.10581 restored False"
+    },
+    "per_app": {
+     "vlc": "7/7 21/21 strict",
+     "writer": "4/4 11/12 strict",
+     "calc": "5/5 14/15 strict",
+     "impress": "2/2 6/6 strict",
+     "draw": "3/3 9/9 strict",
+     "sumatrapdf": "打开 3/3 strict [18,38]; 打印 0/3 strict boundary [630,50] restored 3/3"
+    },
+    "section5_decision": "Minimal-6-model efficiency route failed joint criterion (22/23 targets + restored>=68 + infer_median<=1.3) in 3 consecutive attempts: M750 (21/23, restored 69, median 1.23), M751 (22/23, restored 66, median 0.93), M752 (22/23, restored 67, median 1.08). STOP further minimal-route live retries; downgrade and keep M749 as final best complete result (22/23 targets, 66/69 strict, operational 66/69, restored 69/69, guard 0, infer median 2.95s).",
+    "conclusion": "M752 partial 22/23 targets, strict 64/69, operational 64/69, restored 67/69 (1 short of 68), guard 0, nonown 0, errors 0, infer median 1.08s <=1.3, 1651.8s. Robustness fixes eliminated launch/foreground errors; only 2 pd_restore ~0.106 (Writer PDF t2, Calc find t1) missed threshold. This is 3rd consecutive minimal-route failure of joint criterion -> per §5 stop minimal route, keep M749 (22/23, 66/69, restored 69/69, median 2.95s) as final best complete. Next M753 docs-only H' capstone update consolidating M746-M752 and final claims/boundaries; no more minimal-route live retries.",
+    "evidence": "m752_minimal6_routed_suite_v13_guarded.json, M752_RESULTS.md"
    }
   }
  },
