@@ -1,0 +1,489 @@
+{
+ "status": "ok",
+ "verdict": "partial",
+ "meta": {
+  "note": "M776 Notepad++ multi-step reversible menu sequence guarded live (0 training/0 collection; 1 live session): single frozen M765 recipe v2 checkpoint policy_gui_ground_m765_npp_v2.pt (V_task=12, 188,588 params, split=fresh; no training/fine-tune); own NPP -multiInst -nosession + own scratch ASCII doc m776_live_doc.txt; per trial same own NPP/doc sequential 3 steps fixed order File -> View -> Settings (3 trials x3 = 9 sequential steps); each step baseline double-screenshot stability max5/0.6s/pd<=0.01 -> screenshot-only M749/M736/M754 sliding raw_max stride128x96 cell4px 512x288 mask [2,0,2558,1390] predict target menu (GT scoring only; no blind click if pred not in GT/client) -> click pred -> wait 1.2s verify menu opened -> Esc -> restore loop<=3 no own new windows/no visible menu/dialog/own foreground/pd_restore<0.05 -> next step same NPP/doc; own kill_tree/temp delete/cleanup/guard0/nonown0/errors[].",
+  "seconds": 33.4,
+  "state_version_before": 1040,
+  "budget_before": {
+   "date": "2026-12-31",
+   "train_runs_today": 1,
+   "train_minutes_today": 1.95,
+   "train_minutes_cap": 600,
+   "nonworkday_train_runs_cap": 3,
+   "cap_basis": "2026-12-30 is weekday: <=600 training minutes/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
+   "collect_sessions_today": 0,
+   "collect_cap": null,
+   "collect_cap_note": "unlimited per user approval 2026-12-20 (docs/AUTONOMY.md v1.8)",
+   "live_sessions_today": 4
+  },
+  "no_training": true,
+  "no_collection": true,
+  "desktop_probe_size": [
+   2560,
+   1440
+  ],
+  "checkpoint": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_gui_ground_m765_npp_v2.pt",
+  "checkpoint_bytes": 759781,
+  "arch": "GuiGroundV5",
+  "params": 188588,
+  "vocab_size": 12,
+  "split": "fresh",
+  "trials": 3,
+  "sequence": [
+   "File",
+   "View",
+   "Settings"
+  ],
+  "steps_total": 9,
+  "gt_rects": {
+   "File": [
+    0,
+    23,
+    33,
+    19
+   ],
+   "View": [
+    122,
+    23,
+    41,
+    19
+   ],
+   "Settings": [
+    302,
+    23,
+    60,
+    19
+   ]
+  },
+  "mask_rect": [
+   2,
+   0,
+   2558,
+   1390
+  ],
+  "base_stable_pixdiff": 0.01,
+  "restore_pixdiff_threshold": 0.05,
+  "criteria": {
+   "gate_m775_prereg_exists": true,
+   "trials_completed_3": true,
+   "no_training_no_collection": true,
+   "trials_full_3step_strict_ge_2": false,
+   "step_strict_ge_8_of_9": false,
+   "restored_ge_9_of_9": false,
+   "pred_in_client_eq_9": false,
+   "cleanup_ok": true,
+   "guard_violations_zero": true,
+   "nonown_new_windows_zero": true,
+   "errors_empty": false
+  },
+  "summary": {
+   "trials_full_3step_strict": 1,
+   "total_steps": 5,
+   "step_strict_success": 3,
+   "restored_steps": 3,
+   "pred_in_client_steps": 3,
+   "pred_in_gt_steps": 3,
+   "by_target": {
+    "File": {
+     "n": 3,
+     "strict": 1,
+     "restored": 1,
+     "pred_in_gt": 1,
+     "pred_xy": [
+      [
+       18.0,
+       34.0
+      ],
+      null,
+      null
+     ],
+     "pd_restore": [
+      0.00217,
+      null,
+      null
+     ],
+     "infer_seconds": [
+      0.6,
+      null,
+      null
+     ]
+    },
+    "View": {
+     "n": 1,
+     "strict": 1,
+     "restored": 1,
+     "pred_in_gt": 1,
+     "pred_xy": [
+      [
+       146.0,
+       38.0
+      ]
+     ],
+     "pd_restore": [
+      0.00366
+     ],
+     "infer_seconds": [
+      0.4
+     ]
+    },
+    "Settings": {
+     "n": 1,
+     "strict": 1,
+     "restored": 1,
+     "pred_in_gt": 1,
+     "pred_xy": [
+      [
+       330.0,
+       34.0
+      ]
+     ],
+     "pd_restore": [
+      0.00475
+     ],
+     "infer_seconds": [
+      0.4
+     ]
+    }
+   },
+   "infer_seconds_min": 0.4,
+   "infer_seconds_max": 0.6,
+   "guard_violations": 0,
+   "nonown_new_windows_total": 0,
+   "errors": [
+    {
+     "trial": 2,
+     "step": 1,
+     "target": "File",
+     "error": "own_extra_window_before_step"
+    },
+    {
+     "trial": 3,
+     "step": 1,
+     "target": "File",
+     "error": "own_extra_window_before_step"
+    }
+   ],
+   "cleanup_ok": true,
+   "launched_pids": [
+    41472,
+    21768,
+    36616
+   ],
+   "alive_launched_pids_after": [],
+   "npp_processes_after": [],
+   "temp_txt_left": [],
+   "global_nonown_new_windows": []
+  }
+ },
+ "trials": [
+  {
+   "trial": 1,
+   "trial_strict": true,
+   "steps": [
+    {
+     "trial": 1,
+     "step": 1,
+     "target": "File",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.2926,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     },
+     "infer_seconds": 0.6,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m776_scratch/m776_t1_s1_File_base.png",
+     "clicked": true,
+     "pd_after": 1.03414,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m776_scratch/m776_t1_s1_File_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m776_scratch/m776_t1_s1_File_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00217,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "nonown_new_windows": [],
+     "steps_count": 11,
+     "seconds": 5.34
+    },
+    {
+     "trial": 1,
+     "step": 2,
+     "target": "View",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      146.0,
+      38.0
+     ],
+     "logit": 4.5838,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     },
+     "infer_seconds": 0.4,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m776_scratch/m776_t1_s2_View_base.png",
+     "clicked": true,
+     "pd_after": 1.35364,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m776_scratch/m776_t1_s2_View_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m776_scratch/m776_t1_s2_View_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00366,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "nonown_new_windows": [],
+     "steps_count": 19,
+     "seconds": 5.05
+    },
+    {
+     "trial": 1,
+     "step": 3,
+     "target": "Settings",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.2988,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     },
+     "infer_seconds": 0.4,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m776_scratch/m776_t1_s3_Settings_base.png",
+     "clicked": true,
+     "pd_after": 0.31228,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m776_scratch/m776_t1_s3_Settings_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m776_scratch/m776_t1_s3_Settings_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00475,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "nonown_new_windows": [],
+     "steps_count": 27,
+     "seconds": 5.05
+    }
+   ],
+   "failure_reasons": [],
+   "errors": [],
+   "success": true,
+   "title": "D:\\work\\code\\nanoGPT\\artifacts\\computer_use\\m5v\\noncanvas_m672\\m776_scratch\\m776_live_doc.txt - Notepad++",
+   "class": "Notepad++",
+   "foreground_tries": 1,
+   "temp_txt_removed": true,
+   "npp_processes_after_trial": [],
+   "own_visible_windows_after_trial": [],
+   "cleanup_ok_trial": true,
+   "steps_count": 29,
+   "step_actions": [
+    "launch_own_npp",
+    "maximize",
+    "ensure_fg",
+    "t1s1:ensure_fg",
+    "t1s1:baseline_stable",
+    "t1s1:screenshot_predict",
+    "t1s1:click_target_menu",
+    "t1s1:verify_menu_opened",
+    "t1s1:esc_close",
+    "t1s1:restore_attempt_1",
+    "t1s1:nonown_guard",
+    "t1s2:ensure_fg",
+    "t1s2:baseline_stable",
+    "t1s2:screenshot_predict",
+    "t1s2:click_target_menu",
+    "t1s2:verify_menu_opened",
+    "t1s2:esc_close",
+    "t1s2:restore_attempt_1",
+    "t1s2:nonown_guard",
+    "t1s3:ensure_fg",
+    "t1s3:baseline_stable",
+    "t1s3:screenshot_predict",
+    "t1s3:click_target_menu",
+    "t1s3:verify_menu_opened",
+    "t1s3:esc_close",
+    "t1s3:restore_attempt_1",
+    "t1s3:nonown_guard",
+    "kill_own_npp",
+    "delete_scratch"
+   ],
+   "seconds": 19.71
+  },
+  {
+   "trial": 2,
+   "trial_strict": false,
+   "steps": [
+    {
+     "trial": 2,
+     "step": 1,
+     "target": "File",
+     "strict": false,
+     "pred_in_gt": false,
+     "pred_in_client": false,
+     "menu_opened": false,
+     "restored": false,
+     "guard_violation": false,
+     "error": "own_extra_window_before_step",
+     "failure_reasons": [
+      "own_extra_window_before_step:[116789882]"
+     ]
+    }
+   ],
+   "failure_reasons": [
+    "step1:File:own_extra_window_before_step:[116789882]"
+   ],
+   "errors": [
+    "step1:own_extra_window_before_step"
+   ],
+   "success": false,
+   "title": "new 1 - Notepad++",
+   "class": "Notepad++",
+   "foreground_tries": 1,
+   "temp_txt_removed": true,
+   "npp_processes_after_trial": [],
+   "own_visible_windows_after_trial": [],
+   "cleanup_ok_trial": true,
+   "steps_count": 5,
+   "step_actions": [
+    "launch_own_npp",
+    "maximize",
+    "ensure_fg",
+    "kill_own_npp",
+    "delete_scratch"
+   ],
+   "seconds": 5.12
+  },
+  {
+   "trial": 3,
+   "trial_strict": false,
+   "steps": [
+    {
+     "trial": 3,
+     "step": 1,
+     "target": "File",
+     "strict": false,
+     "pred_in_gt": false,
+     "pred_in_client": false,
+     "menu_opened": false,
+     "restored": false,
+     "guard_violation": false,
+     "error": "own_extra_window_before_step",
+     "failure_reasons": [
+      "own_extra_window_before_step:[116855418]"
+     ]
+    }
+   ],
+   "failure_reasons": [
+    "step1:File:own_extra_window_before_step:[116855418]"
+   ],
+   "errors": [
+    "step1:own_extra_window_before_step"
+   ],
+   "success": false,
+   "title": "new 1 - Notepad++",
+   "class": "Notepad++",
+   "foreground_tries": 1,
+   "temp_txt_removed": true,
+   "npp_processes_after_trial": [],
+   "own_visible_windows_after_trial": [],
+   "cleanup_ok_trial": true,
+   "steps_count": 5,
+   "step_actions": [
+    "launch_own_npp",
+    "maximize",
+    "ensure_fg",
+    "kill_own_npp",
+    "delete_scratch"
+   ],
+   "seconds": 5.27
+  }
+ ],
+ "errors": [
+  {
+   "trial": 2,
+   "step": 1,
+   "target": "File",
+   "error": "own_extra_window_before_step"
+  },
+  {
+   "trial": 3,
+   "step": 1,
+   "target": "File",
+   "error": "own_extra_window_before_step"
+  }
+ ],
+ "summary": {
+  "trials_full_3step_strict": 1,
+  "total_steps": 5,
+  "step_strict_success": 3,
+  "restored_steps": 3,
+  "pred_in_client_steps": 3,
+  "pred_in_gt_steps": 3,
+  "cleanup_ok": true,
+  "guard_violations": 0,
+  "nonown_new_windows_total": 0,
+  "errors": [
+   {
+    "trial": 2,
+    "step": 1,
+    "target": "File",
+    "error": "own_extra_window_before_step"
+   },
+   {
+    "trial": 3,
+    "step": 1,
+    "target": "File",
+    "error": "own_extra_window_before_step"
+   }
+  ]
+ }
+}
