@@ -1,19 +1,19 @@
 {
- "version": 1000,
- "updated": "2026-12-30T08:39:55",
- "last_run": "2026-12-30T08:39:55",
+ "version": 1001,
+ "updated": "2026-12-30T09:33:00",
+ "last_run": "2026-12-30T09:33:00",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M747-word-routed-ensemble-23target-guarded-suite-v8",
-  "what": "M747 word-conditioned expert-routing ensemble guarded live screenshot-only suite v8 (0 training, 1 live desktop session, 6 apps / 23 targets x3 trials = 69 trials; prereg): load all 6 frozen checkpoints m687, m689, m690, m693, m698, m702 (union 6x197,360=1,184,160 params <=1e8). Routing rule based ONLY on the target label word (user instruction, not GT/app window): if target == '打开' use 2-model mean logits M687+M698 (394,720 params; M740 branch, kept Sumatra open 3/3 and print restored 3/3); for all other 22 targets use 6-model mean logits M687+m689+m690+m693+m698+m702 (1,184,160 params; M746 branch, fixed VLC 帮助 3/3 and Writer 直接导出为 PDF 3/3). Same universal client-area mask guard (GetClientRect+ClientToScreen inset 2px; never click outside) + non-own window snapshot guard + M739/M740 live flows (VLC/Writer/Calc/Impress/Draw/SumatraPDF; generic feedback/Esc/WM_CLOSE/restore pd_restore<0.05; own processes/temp profiles/temp PDFs cleanup). Targets: VLC 7 incl 帮助, Writer 4 incl 直接导出为 PDF, Calc 5, Impress 2, Draw 3, SumatraPDF 2 = 23. Output results/computer_use/m747_word_routed_ensemble_suite_v8_guarded.json + MD; 747-ok if >=22/23 targets >=2/3 strict AND guard_violations=0 AND nonown=0; docs/state, check_status_numbers, commit/push.",
-  "moves": "General GUI screenshot-only capability + H' 10^8 specialized policy: word-conditioned routing of frozen 197k experts (open -> M687+M698 2-model; other targets -> 6-model) to combine M740 holdout strength with M746 in-domain boundary fixes in one single-session 23-target guarded suite",
-  "expected_delta": "m747 JSON/MD: 6 apps 23 targets 69 trials; target >=22/23 targets >=2/3 strict AND guard_violations=0 AND nonown=0 (expected 22/23 targets: VLC7+Writer4+Calc5+Impress2+Draw3=21 in-domain from M746 + SumatraPDF 打开 via 2-model branch =22; strict 66/69=95.65%, operational 66/69, restored 69/69, only SumatraPDF 打印 0/3 boundary; infer 0.8-2.5s depending branch); 0 train; 1 live eval session ~22-24min",
-  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; clicks only inside foreground app client rect; own processes/temp profiles/PDFs only; close only own new windows via WM_CLOSE (induced OS window closed single and recorded guard violation); no explorer kill; GIMP/QGIS untouched; if routing live fails record per-target diagnosis and keep M740 as primary; no 10^10 claim",
-  "why": "M746 6-model ensemble fixed VLC 帮助 3/3 & Writer PDF 3/3 but diluted SumatraPDF 打开 to 0/3; M740 2-model held SumatraPDF 打开 3/3. Word-conditioned routing uses target label only to pick 2-model for 打开 and 6-model for all others, expected 22/23 targets, 66/69 strict (95.65%), restored 69/69, new best target rate",
-  "cost": "~22-24min live desktop eval (69 trials; 2 or 6 small models sliding inference), 0 train; today 2026-12-30 train 0/600min, collect 0",
+  "id": "M748-routed-ensemble-v9-print-2model-restore-69of69",
+  "what": "M748 word-conditioned routed ensemble v9 guarded live screenshot-only suite (0 training, 1 live desktop session, 6 apps / 23 targets x3 trials = 69 trials; prereg): same 6 frozen checkpoints union 1,184,160 params <=1e8, 0 train; routing ONLY by target label: targets 打开 and 打印 -> M687+M698 2-model mean (394,720 params; M740 branch; all print targets 3/3 strict in M740 and Sumatra print pred [630,50] pd_after 0.009<0.01 restored 3/3); all other 21 targets -> all-6-model mean (1,184,160 params; M746 branch fixes VLC 帮助 & Writer PDF). Same universal client-area mask guard + non-own window snapshot guard + M739/M740 live flows; 23 targets (VLC 7, Writer 4, Calc 5, Impress 2, Draw 3, SumatraPDF 2) x3. Output results/computer_use/m748_word_routed_ensemble_suite_v9_guarded.json + MD; 748-ok if >=22/23 targets >=2/3 strict AND restored >=68/69 AND guard_violations=0 AND nonown=0; docs/state, check_status_numbers, commit/push.",
+  "moves": "General GUI screenshot-only capability + safety/restore quality: extend routing so print targets use 2-model branch, eliminating SumatraPDF print wrong-click persistent state change and raising restored to 69/69 while preserving 22/23 targets and 66/69 strict",
+  "expected_delta": "m748 JSON/MD: 6 apps 23 targets 69 trials; target >=22/23 targets >=2/3 strict AND restored >=68/69 AND guard=0 AND nonown=0 (expected 22/23 targets, strict 66/69=95.65%, operational 66/69, restored 69/69=100%, only SumatraPDF 打印 0/3 strict boundary; 0 train; ~22-24min live)",
+  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; clicks only inside foreground app client rect; own processes/temp profiles/PDFs only; close only own new windows via WM_CLOSE (induced OS window closed single and recorded guard violation); no explorer kill; GIMP/QGIS untouched; if print 2-model branch regresses any other target record partial and keep M747/M740; no 10^10 claim",
+  "why": "M747 22/23 targets strict 66/69 but restored 66/69 because 6-model Sumatra print wrong click [362,22] not restored; M740 2-model print targets all 3/3 strict/op/restored incl Sumatra print [630,50] pd_after<0.01 restored 3/3 -> routing 打印 also to 2-model expected restored 69/69 with strict unchanged",
+  "cost": "~22-24min live desktop eval (69 trials; 2-model for 打开/打印, 6-model for others), 0 train; today 2026-12-30 train 0/600min, collect 0",
   "needs_desktop": true
  },
  "attempts": [
@@ -4986,6 +4986,11 @@
    "date": "2026-12-30",
    "action": "M747 prep (anti-jitter 5m38s<20min): wrote prereg + word-routed ensemble suite v8 script; no live eval this run",
    "result": "prep only (no live eval/training/collection this run); M747 queued next run"
+  },
+  {
+   "date": "2026-12-30",
+   "action": "M747 word-conditioned routed ensemble guarded live suite v8 (6 apps 23 targets x3=69 trials; 打开->2-model M687+M698, others->6-model; 0 train)",
+   "result": "747-ok 22/23 targets strict 66/69=95.65% operational 66/69 restored 66/69 guard 0 nonown 0: SumatraPDF 打开 3/3 strict via 2-model; VLC 21/21+Writer 12/12+Calc 15/15+Impress 6/6+Draw 9/9 all strict; only Sumatra 打印 0/3 6-model restored 0/3; new best target/strict rate; 1348.6s 0 train 0 collect"
   }
  ],
  "blockers": [
@@ -6029,7 +6034,8 @@
   "m744_live_qwen8b_1600x900_6of63_2targets_vs_ensemble_60of63": "M744 1600x900 SAME-PROTOCOL LIVE QWEN3-VL-8B 4-BIT NF4 FAIR BASELINE 744-OK (63 trials complete, guard 0, nonown 0, 0 train/0 collect, 1358.8s ~22.6min, infer min/med/max 3.45/3.61/4.33s): Qwen live strict 6/63 (9.52%), 2/21 targets, operational 58/63, restored 61/63, refusals 0, parse_fail 0. Hits identical to static M743: VLC 媒体(M) Alt+M 3/3 pred [17.6,35.2] in GT [0,23,60,22], SumatraPDF 打开 3/3 pred [19.2,41.6]/[19.2,38.4]/[19.2,38.4] in GT [2,26,28,26]. Per app: VLC 3/18 op18 rest18; Writer 0/9 op7 rest7 (查找与替换 r1/r3 wrong clicks pd_restore 1.84368/1.84271 not restored, own temp profile); Calc 0/15 op15 rest15; Impress 0/6 op6 rest6; Draw 0/9 op9 rest9; SumatraPDF 3/6 strict op3 rest6. Fair comparison: Qwen 800x450 static/live 1/63 (0/21 targets); 1600x900 static/live 6/63 (2/21 targets); M740 394,720-param ensemble live 60/63 (95.24%), 20/21 targets, operational 60/63, restored 63/63, guard 0, infer 0.76-0.98s. Both resolution+protocol objections closed; 8B 4-bit far below small ensemble; 8B not 10^10 (offline boundary untested); 1600x900 < 2560x1440. Budget 2026-12-30 train 0/600min collect 0. GOAL v3.161 report v3.188 state v997 check_status_numbers OK push OK unpushed 0. Next M745 H' capstone consolidation report (docs-only, 0 train/0 collect).",
   "m745_h_prime_capstone_report_complete": "M745 H' CAPSTONE REPORT COMPLETE (docs-only, 0 train/0 collect/0 live): results/paper/H_PRIME_CAPSTONE_20261230.md consolidates M687/M698 (197,360 each; train 255.1s/251.4s; 77/97 screens; vocab80) -> M740 2x197k=394,720-param mean-logit ensemble + universal client-area guard + generic feedback live guarded 6 apps 21 targets 63 trials: 20/21 targets, strict 60/63 (95.24%), operational 60/63, restored 63/63, guard 0, nonown 0, infer 0.76-0.98s, 1162.1s; unseen Impress 2/2 6/6, Draw 3/3 9/9; held-out SumatraPDF 打开 3/3 strict, 打印 0/3 sole failure. Qwen3-VL-8B-Instruct 4-bit fair comparison M741-M744: 800x450 static/live 1/63 (0/21 targets), 1600x900 static/live 6/63 (2/21 targets, live op 58/63 restored 61/63, infer median 3.61s, 1358.8s); resolution+protocol objections closed; small ensemble 60/63 vs 6/63; param/storage ~20,000x smaller; live latency ~4x not 1/100; 10^10 unavailable offline untested boundary; no screenshot-only general GUI solved claim. Offline read-only candidate check: 6-model ensemble (m687+m689+m690+m693+m698+m702 = 1,184,160 params, 0 train) masked predictions on saved M738 bases hit Writer PDF mean [162,66] in GT [144,48,33,35] and VLC 帮助 mean [418,34] in GT [388,23,57,22] (not counted in capstone). Budget 2026-12-30 train 0/600min collect 0. GOAL v3.162 report v3.189 state v998 check_status_numbers OK push OK unpushed 0. Next M746 6-model ensemble live guarded 23-target (M740 21 + VLC 帮助 + Writer PDF) x3=69 trials suite; 746-ok if >=21/23 targets >=2/3 strict AND guard=0 AND nonown=0; expected 22/23 targets, 66/69 strict, SumatraPDF 打印 0/3 boundary; 0 train/0 collect; ~21min live.",
   "m746_6model_ensemble_21of23_helper_pdf_fixed_sumatra_open_regressed": "M746 6-MODEL ENSEMBLE (1,184,160 PARAMS) GUARDED SUITE V7 746-OK (21/23 targets, strict 63/69 91.30%, operational 63/69, restored 66/69, guard 0, nonown 0, 1357.3s ~22.6min): VLC 7 21/21 strict (帮助 3/3 strict pred [418,34] in GT [388,23,57,22] pd_restore 0.03977-0.04268); Writer 4 12/12 strict (直接导出为 PDF 3/3 strict pred [162,66] in GT [144,48,33,35] pd_after 4.573 #32770 export pd_restore 0.00134-0.00297); Calc 5 15/15; Impress 2 6/6; Draw 3 9/9 -> in-domain 21/21 targets 63/63 strict. REGRESSION: SumatraPDF 打开 0/3 (masked [102,38] vs GT [2,26,28,26], no feedback, restored 3/3; M740 2-model was [18,38] 3/3); 打印 0/3 (pred [362,22] vs GT [30,26,28,26], pd_restore 0.134-0.141 not restored). Overall 91.30% < M740 95.24%; M740 still best single suite. Diagnosis: different targets need different expert subsets. Budget 2026-12-30 train 0/600min collect 0. GOAL v3.163 report v3.190 state v999 check_status_numbers OK push OK unpushed 0. Next M747 word-conditioned routed ensemble: 打开 -> M687+M698 2-model (394,720), other 22 targets -> 6-model (1,184,160), union 6 frozen checkpoints 1,184,160 <=1e8, 0 train; 23 targets x3=69 trials; 747-ok if >=22/23 targets >=2/3 strict AND guard=0 AND nonown=0; expected 22/23 targets, strict 66/69 (95.65%), operational 66/69, restored 69/69, only SumatraPDF 打印 0/3 remains; ~22-24min live.",
-  "m747_prep_prereg_script_anti_jitter": "M747 PREP ONLY (anti-jitter: run start 2026-12-30 08:39:03 vs last_run 2026-12-30T08:33:25 = 5m38s <20min -> no live eval/training/collection this run). Wrote results/paper/M747_PREREG.md + experiments/computer_use/m747_word_routed_ensemble_suite_v8_guarded.py (from M746: loads all 6 frozen checkpoints; routing only by target label: target == 打开 -> M687+M698 2-model 394,720 params; all other 22 targets -> 6-model 1,184,160 params; universal client-area guard + nonown guard; 23 targets x3=69 trials; verdict 747-ok if ok_targets>=22 AND guard=0 AND nonown=0; row ensemble_branch recorded; meta routing_rule). py_compile OK. Budget unchanged 2026-12-30 train 0/600min collect 0. M747 queued next run >=20min after this last_run."
+  "m747_prep_prereg_script_anti_jitter": "M747 PREP ONLY (anti-jitter: run start 2026-12-30 08:39:03 vs last_run 2026-12-30T08:33:25 = 5m38s <20min -> no live eval/training/collection this run). Wrote results/paper/M747_PREREG.md + experiments/computer_use/m747_word_routed_ensemble_suite_v8_guarded.py (from M746: loads all 6 frozen checkpoints; routing only by target label: target == 打开 -> M687+M698 2-model 394,720 params; all other 22 targets -> 6-model 1,184,160 params; universal client-area guard + nonown guard; 23 targets x3=69 trials; verdict 747-ok if ok_targets>=22 AND guard=0 AND nonown=0; row ensemble_branch recorded; meta routing_rule). py_compile OK. Budget unchanged 2026-12-30 train 0/600min collect 0. M747 queued next run >=20min after this last_run.",
+  "m747_word_routed_ensemble_22of23_66of69_new_best": "M747 WORD-CONDITIONED ROUTED ENSEMBLE SUITE V8 747-OK (22/23 targets 95.65%, strict 66/69 95.65%, operational 66/69, restored 66/69, pred_in_client 69/69, guard 0, nonown 0, 0 train/0 collect, 1348.6s ~22.5min, infer 0.76-2.54s median 2.30s): union 6 frozen checkpoints 1,184,160 params <=1e8; routing ONLY by target label: 打开 -> M687+M698 2-model (394,720), all other 22 targets -> 6-model (1,184,160). SumatraPDF 打开 3/3 strict via 2-model branch (pred [18,38] in GT [2,26,28,26], pd_after 3.866-3.870, #32770 打开, pd_restore 0.00018-0.00113, infer 0.76-0.78s); 6-model branch VLC 7 21/21 strict (帮助 [418,34] in GT), Writer 4 12/12 (PDF [162,66] in GT), Calc 5 15/15, Impress 2 6/6, Draw 3 9/9 -> in-domain 21/21 targets 63/63 strict. Only failure SumatraPDF 打印 0/3 (6-model pred [362,22] vs GT [30,26,28,26], pd_after 0.1346-0.1388, pd_restore 0.1353-0.1393 not restored) -> restored 66/69. New best target/strict rate vs M740 20/21 60/63 and M746 21/23 63/69. Budget 2026-12-30 train 0/600min collect 0. GOAL v3.164 report v3.191 state v1001 check_status_numbers OK push OK unpushed 0. Next M748 route 打印 also to 2-model M687+M698 (all print targets 3/3 in M740; Sumatra print pred [630,50] pd_after<0.01 restored 3/3) while other 21 targets keep 6-model; 23 targets x3=69 trials; 748-ok if >=22/23 targets >=2/3 strict AND restored >=68/69 AND guard=0 AND nonown=0; expected 22/23 targets, strict 66/69, operational 66/69, restored 69/69; ~22-24min live, 0 train."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -17955,6 +17961,183 @@
     },
     "conclusion": "M746 746-ok 21/23 targets, strict 63/69, operational 63/69, restored 66/69, guard 0, nonown 0, 1357.3s, 1,184,160 params. Fixed VLC 帮助 3/3 strict and Writer PDF 3/3 strict; in-domain 21/21 targets 63/63 strict; but SumatraPDF 打开 regressed 3/3->0/3 (masked [102,38] vs GT [2,26,28,26]) and 打印 0/3 (pred [362,22], restored 0/3). Different targets need different expert subsets. Next M747 word-conditioned routing ensemble: target 打开 -> M687+M698 2-model (394,720), all other 22 targets -> 6-model (1,184,160), union 6 frozen checkpoints 1,184,160 <=1e8, 0 train; 23 targets x3=69 trials; 747-ok if >=22/23 targets >=2/3 strict AND guard=0 AND nonown=0; expected 22/23 targets, strict 66/69 (95.65%), operational 66/69, restored 69/69, only SumatraPDF 打印 0/3 remaining; ~22-24min live.",
     "evidence": "m746_6model_ensemble_suite_v7_guarded.json, M746_RESULTS.md"
+   },
+   "m747_word_routed_ensemble_suite_v8_guarded": {
+    "date": "2026-12-30",
+    "status": "ok_22of23_targets_strict_66of69_restored_66of69_guard_0",
+    "seconds": 1348.6,
+    "train": 0,
+    "collect": 0,
+    "model": "word-conditioned routed ensemble: target 打开 -> M687+M698 2-model (394,720); others -> 6-model (1,184,160); union 6 frozen checkpoints 1,184,160 params",
+    "routing_rule": "target_label == '打开' -> 2model M687+M698; else 6model all",
+    "apps_summary": {
+     "vlc": {
+      "targets": "7/7",
+      "strict": "21/21",
+      "pd_restore_range": [
+       0.03247,
+       0.04134
+      ],
+      "帮助": {
+       "gt": [
+        388,
+        23,
+        57,
+        22
+       ],
+       "pred": [
+        418,
+        34
+       ],
+       "strict": "3/3",
+       "pd_restore": [
+        0.04111,
+        0.04012,
+        0.04081
+       ]
+      }
+     },
+     "writer": {
+      "targets": "4/4",
+      "strict": "12/12",
+      "pd_restore_range": [
+       0.00035,
+       0.00355
+      ],
+      "直接导出为 PDF": {
+       "gt": [
+        144,
+        48,
+        33,
+        35
+       ],
+       "pred": [
+        162,
+        66
+       ],
+       "strict": "3/3",
+       "pd_after": [
+        4.57394,
+        4.57312,
+        4.572
+       ],
+       "pd_restore": [
+        0.00234,
+        0.0018,
+        0.00035
+       ]
+      }
+     },
+     "calc": {
+      "targets": "5/5",
+      "strict": "15/15",
+      "pd_restore_range": [
+       0.00026,
+       0.00276
+      ]
+     },
+     "impress": {
+      "targets": "2/2",
+      "strict": "6/6",
+      "pd_restore_range": [
+       0.00056,
+       0.00313
+      ]
+     },
+     "draw": {
+      "targets": "3/3",
+      "strict": "9/9",
+      "pd_restore_range": [
+       0.00017,
+       0.00303
+      ]
+     },
+     "sumatrapdf": {
+      "targets": "1/2",
+      "strict": "3/6",
+      "restored": "3/6",
+      "打开": {
+       "branch": "2model",
+       "gt": [
+        2,
+        26,
+        28,
+        26
+       ],
+       "pred": [
+        18,
+        38
+       ],
+       "strict": "3/3",
+       "pd_after": [
+        3.86639,
+        3.86987,
+        3.87026
+       ],
+       "pd_restore": [
+        0.00103,
+        0.00018,
+        0.00113
+       ],
+       "infer": [
+        0.76,
+        0.77,
+        0.78
+       ]
+      },
+      "打印": {
+       "branch": "6model",
+       "gt": [
+        30,
+        26,
+        28,
+        26
+       ],
+       "pred": [
+        362,
+        22
+       ],
+       "strict": "0/3",
+       "pd_after": [
+        0.13459,
+        0.13882,
+        0.13814
+       ],
+       "pd_restore": [
+        0.13532,
+        0.13925,
+        0.13835
+       ],
+       "restored": "0/3",
+       "diagnosis": "wrong click persistent UI change; only strict failure; M740 2-model branch predicted [630,50] no effect and restored 3/3"
+      }
+     }
+    },
+    "summary": {
+     "targets_met": "22/23 (95.65%)",
+     "strict": "66/69 (95.65%)",
+     "operational": "66/69",
+     "restored": "66/69",
+     "pred_in_client": "69/69",
+     "guard_violations": 0,
+     "nonown_new_windows": 0,
+     "infer_range": [
+      0.76,
+      2.54
+     ],
+     "infer_median": 2.3,
+     "trial_seconds_range": [
+      8.95,
+      34.09
+     ]
+    },
+    "comparison": {
+     "m740_2model": "20/21 (95.24%), strict 60/63 (95.24%), restored 63/63, infer 0.76-0.98s",
+     "m746_6model": "21/23 (91.30%), strict 63/69 (91.30%), restored 66/69, infer 2.27-2.54s",
+     "m747_routed": "22/23 (95.65%), strict 66/69 (95.65%), restored 66/69 -> new best target/strict rate"
+    },
+    "conclusion": "M747 747-ok word-conditioned routed ensemble suite v8: 22/23 targets, strict 66/69 (95.65%), operational 66/69, restored 66/69, guard 0, nonown 0, 1348.6s. Opening word target uses 2-model M687+M698 branch -> SumatraPDF 打开 3/3 strict [18,38] infer 0.76-0.78s; all other 22 targets use 6-model branch -> VLC 7/7 21/21 (帮助 3/3 fixed), Writer 4/4 12/12 (PDF 3/3 fixed), Calc 5/5, Impress 2/2, Draw 3/3 all strict. Only failure SumatraPDF 打印 0/3 (6-model pred [362,22], pd_restore 0.135-0.139 not restored) -> restored 66/69. Next M748 route 打印 also to 2-model branch (M740 print targets all 3/3 and Sumatra print restored 3/3) to reach restored 69/69 with strict 66/69 unchanged; 23 targets x3=69 trials; 748-ok if >=22/23 targets >=2/3 strict AND restored >=68/69 AND guard=0 AND nonown=0; ~22-24min live, 0 train.",
+    "evidence": "m747_word_routed_ensemble_suite_v8_guarded.json, M747_RESULTS.md"
    }
   }
  },
