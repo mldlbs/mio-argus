@@ -1,0 +1,1196 @@
+{
+ "status": "ok",
+ "verdict": "767-ok",
+ "meta": {
+  "note": "M767 Notepad++ screenshot-only guarded live suite (0 training/0 collection): own NPP -multiInst -nosession + 1 own temp ASCII doc m767_live_doc.txt; single frozen M765 recipe v2 checkpoint V_task=12 188,588 params; 5 reversible menus File/Edit/Search/View/Settings x3=15 trials; screenshot-only M749/M736/M754 sliding raw_max stride128x96 cell4px 512x288 mask [2,0,2558,1390] includes menu bar; UIA only safety/verification; M752 baseline double-screenshot stability max5/0.6s/pd<=0.01; Esc close menu; restore loop<=3 no own new window + no visible menu/dialog + own NPP foreground + pd_restore<0.05; own kill_tree/temp cleanup; non-own new window strict guard0.",
+  "seconds": 134.8,
+  "state_version_before": 1030,
+  "budget_before": {
+   "date": "2026-12-31",
+   "train_runs_today": 1,
+   "train_minutes_today": 1.95,
+   "train_minutes_cap": 600,
+   "nonworkday_train_runs_cap": 3,
+   "cap_basis": "2026-12-30 is weekday: <=600 training minutes/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
+   "collect_sessions_today": 0,
+   "collect_cap": null,
+   "collect_cap_note": "unlimited per user approval 2026-12-20 (docs/AUTONOMY.md v1.8)"
+  },
+  "no_training": true,
+  "no_collection": true,
+  "desktop_probe_size": [
+   2560,
+   1440
+  ],
+  "checkpoint": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_gui_ground_m765_npp_v2.pt",
+  "checkpoint_bytes": 759781,
+  "arch": "GuiGroundV5",
+  "params": 188588,
+  "vocab_size": 12,
+  "split": "fresh",
+  "targets": [
+   "File",
+   "Edit",
+   "Search",
+   "View",
+   "Settings"
+  ],
+  "trials_per_target": 3,
+  "total_trials": 15,
+  "gt_rects": {
+   "File": [
+    0,
+    23,
+    33,
+    19
+   ],
+   "Edit": [
+    33,
+    23,
+    36,
+    19
+   ],
+   "Search": [
+    69,
+    23,
+    53,
+    19
+   ],
+   "View": [
+    122,
+    23,
+    41,
+    19
+   ],
+   "Settings": [
+    302,
+    23,
+    60,
+    19
+   ]
+  },
+  "mask_rect": [
+   2,
+   0,
+   2558,
+   1390
+  ],
+  "base_stable_pixdiff": 0.01,
+  "restore_pixdiff_threshold": 0.05,
+  "infer_seconds_min": 0.38,
+  "infer_median": 0.39,
+  "infer_seconds_max": 0.62,
+  "cleanup": {
+   "own_processes_only": true,
+   "launched_pids": [
+    15416,
+    16052,
+    21920,
+    26832,
+    40388,
+    29576,
+    40636,
+    11460,
+    36324,
+    2340,
+    16120,
+    40868,
+    41680,
+    12796,
+    29672
+   ],
+   "alive_launched_pids_after": [],
+   "temp_txt_removed": true,
+   "own_new_windows_after_cleanup": [],
+   "nonown_new_windows_after_cleanup": [],
+   "npp_processes_after_cleanup": [],
+   "cleanup_ok": true
+  },
+  "criteria": {
+   "gate_m766_765_ok": true,
+   "trials_completed": true,
+   "targets_with_at_least_2_of_3_ge_4": true,
+   "strict_total_ge_13": true,
+   "restored_total_ge_14": true,
+   "pred_in_client_eq_15": true,
+   "guard_violations_zero": true,
+   "nonown_new_windows_zero": true,
+   "cleanup_ok": true,
+   "errors_empty": true
+  }
+ },
+ "summary": {
+  "File": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": 3,
+   "pred_in_gt": 3,
+   "guard_violations": 0,
+   "pred_xy": [
+    [
+     18.0,
+     34.0
+    ],
+    [
+     18.0,
+     34.0
+    ],
+    [
+     18.0,
+     34.0
+    ]
+   ],
+   "infer_seconds": [
+    0.62,
+    0.41,
+    0.4
+   ],
+   "pd_after": [
+    1.02622,
+    1.02662,
+    1.02616
+   ],
+   "pd_restore": [
+    0.00104,
+    0.00231,
+    0.00098
+   ],
+   "restore_attempts": [
+    1,
+    1,
+    1
+   ],
+   "base_stability_tries": [
+    null,
+    null,
+    null
+   ],
+   "foreground_tries": [
+    null,
+    null,
+    null
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "Edit": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": 3,
+   "pred_in_gt": 3,
+   "guard_violations": 0,
+   "pred_xy": [
+    [
+     50.0,
+     38.0
+    ],
+    [
+     50.0,
+     38.0
+    ],
+    [
+     50.0,
+     38.0
+    ]
+   ],
+   "infer_seconds": [
+    0.38,
+    0.39,
+    0.39
+   ],
+   "pd_after": [
+    1.67406,
+    1.67364,
+    1.67493
+   ],
+   "pd_restore": [
+    0.00219,
+    0.00174,
+    0.00313
+   ],
+   "restore_attempts": [
+    1,
+    1,
+    1
+   ],
+   "base_stability_tries": [
+    null,
+    null,
+    null
+   ],
+   "foreground_tries": [
+    null,
+    null,
+    null
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "Search": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": 3,
+   "pred_in_gt": 3,
+   "guard_violations": 0,
+   "pred_xy": [
+    [
+     102.0,
+     34.0
+    ],
+    [
+     102.0,
+     34.0
+    ],
+    [
+     102.0,
+     34.0
+    ]
+   ],
+   "infer_seconds": [
+    0.39,
+    0.39,
+    0.39
+   ],
+   "pd_after": [
+    1.23896,
+    1.2385,
+    1.23995
+   ],
+   "pd_restore": [
+    0.00295,
+    0.00296,
+    0.00398
+   ],
+   "restore_attempts": [
+    1,
+    1,
+    1
+   ],
+   "base_stability_tries": [
+    null,
+    null,
+    null
+   ],
+   "foreground_tries": [
+    null,
+    null,
+    null
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "View": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": 3,
+   "pred_in_gt": 3,
+   "guard_violations": 0,
+   "pred_xy": [
+    [
+     146.0,
+     38.0
+    ],
+    [
+     146.0,
+     38.0
+    ],
+    [
+     146.0,
+     38.0
+    ]
+   ],
+   "infer_seconds": [
+    0.38,
+    0.41,
+    0.39
+   ],
+   "pd_after": [
+    1.36096,
+    1.36081,
+    1.36021
+   ],
+   "pd_restore": [
+    0.00206,
+    0.00249,
+    0.00186
+   ],
+   "restore_attempts": [
+    1,
+    1,
+    1
+   ],
+   "base_stability_tries": [
+    null,
+    null,
+    null
+   ],
+   "foreground_tries": [
+    null,
+    null,
+    null
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "Settings": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": 3,
+   "pred_in_gt": 3,
+   "guard_violations": 0,
+   "pred_xy": [
+    [
+     330.0,
+     34.0
+    ],
+    [
+     330.0,
+     34.0
+    ],
+    [
+     330.0,
+     34.0
+    ]
+   ],
+   "infer_seconds": [
+    0.39,
+    0.41,
+    0.39
+   ],
+   "pd_after": [
+    0.31055,
+    0.30952,
+    0.31129
+   ],
+   "pd_restore": [
+    0.00302,
+    0.0025,
+    0.00373
+   ],
+   "restore_attempts": [
+    1,
+    1,
+    1
+   ],
+   "base_stability_tries": [
+    null,
+    null,
+    null
+   ],
+   "foreground_tries": [
+    null,
+    null,
+    null
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  }
+ },
+ "results": [
+  {
+   "app": "notepadpp",
+   "target": "File",
+   "trial": 1,
+   "success": true,
+   "operational_complete": true,
+   "restored": true,
+   "guard_violation": false,
+   "error": null,
+   "pred_xy": [
+    18.0,
+    34.0
+   ],
+   "logit": 6.2926,
+   "in_gt": true,
+   "in_client": true,
+   "gt_best": {
+    "xy": [
+     18.0,
+     34.0
+    ],
+    "logit": 6.2926
+   },
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "topk_hit_gt": {
+    "1": true,
+    "3": true,
+    "5": true,
+    "10": true,
+    "20": true,
+    "50": true
+   },
+   "infer_seconds": 0.62,
+   "pred_in_gt": true,
+   "pred_in_client": true,
+   "clicked": true,
+   "pd_after": 1.02622,
+   "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_File_r1_after.png",
+   "own_new_windows_after_click": 1,
+   "menu_opened": true,
+   "opened_feedback": true,
+   "wins_after_esc": 0,
+   "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_File_r1_restore.png",
+   "restore_attempts": 1,
+   "pd_restore": 0.00104,
+   "new_windows_after_close": 0,
+   "foreground_after_restore": true,
+   "nonown_new_windows": [],
+   "strict": true
+  },
+  {
+   "app": "notepadpp",
+   "target": "File",
+   "trial": 2,
+   "success": true,
+   "operational_complete": true,
+   "restored": true,
+   "guard_violation": false,
+   "error": null,
+   "pred_xy": [
+    18.0,
+    34.0
+   ],
+   "logit": 6.2926,
+   "in_gt": true,
+   "in_client": true,
+   "gt_best": {
+    "xy": [
+     18.0,
+     34.0
+    ],
+    "logit": 6.2926
+   },
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "topk_hit_gt": {
+    "1": true,
+    "3": true,
+    "5": true,
+    "10": true,
+    "20": true,
+    "50": true
+   },
+   "infer_seconds": 0.41,
+   "pred_in_gt": true,
+   "pred_in_client": true,
+   "clicked": true,
+   "pd_after": 1.02662,
+   "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_File_r2_after.png",
+   "own_new_windows_after_click": 1,
+   "menu_opened": true,
+   "opened_feedback": true,
+   "wins_after_esc": 0,
+   "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_File_r2_restore.png",
+   "restore_attempts": 1,
+   "pd_restore": 0.00231,
+   "new_windows_after_close": 0,
+   "foreground_after_restore": true,
+   "nonown_new_windows": [],
+   "strict": true
+  },
+  {
+   "app": "notepadpp",
+   "target": "File",
+   "trial": 3,
+   "success": true,
+   "operational_complete": true,
+   "restored": true,
+   "guard_violation": false,
+   "error": null,
+   "pred_xy": [
+    18.0,
+    34.0
+   ],
+   "logit": 6.2926,
+   "in_gt": true,
+   "in_client": true,
+   "gt_best": {
+    "xy": [
+     18.0,
+     34.0
+    ],
+    "logit": 6.2926
+   },
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "topk_hit_gt": {
+    "1": true,
+    "3": true,
+    "5": true,
+    "10": true,
+    "20": true,
+    "50": true
+   },
+   "infer_seconds": 0.4,
+   "pred_in_gt": true,
+   "pred_in_client": true,
+   "clicked": true,
+   "pd_after": 1.02616,
+   "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_File_r3_after.png",
+   "own_new_windows_after_click": 1,
+   "menu_opened": true,
+   "opened_feedback": true,
+   "wins_after_esc": 0,
+   "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_File_r3_restore.png",
+   "restore_attempts": 1,
+   "pd_restore": 0.00098,
+   "new_windows_after_close": 0,
+   "foreground_after_restore": true,
+   "nonown_new_windows": [],
+   "strict": true
+  },
+  {
+   "app": "notepadpp",
+   "target": "Edit",
+   "trial": 1,
+   "success": true,
+   "operational_complete": true,
+   "restored": true,
+   "guard_violation": false,
+   "error": null,
+   "pred_xy": [
+    50.0,
+    38.0
+   ],
+   "logit": 3.3829,
+   "in_gt": true,
+   "in_client": true,
+   "gt_best": {
+    "xy": [
+     50.0,
+     38.0
+    ],
+    "logit": 3.3829
+   },
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "topk_hit_gt": {
+    "1": true,
+    "3": true,
+    "5": true,
+    "10": true,
+    "20": true,
+    "50": true
+   },
+   "infer_seconds": 0.38,
+   "pred_in_gt": true,
+   "pred_in_client": true,
+   "clicked": true,
+   "pd_after": 1.67406,
+   "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_Edit_r1_after.png",
+   "own_new_windows_after_click": 1,
+   "menu_opened": true,
+   "opened_feedback": true,
+   "wins_after_esc": 0,
+   "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_Edit_r1_restore.png",
+   "restore_attempts": 1,
+   "pd_restore": 0.00219,
+   "new_windows_after_close": 0,
+   "foreground_after_restore": true,
+   "nonown_new_windows": [],
+   "strict": true
+  },
+  {
+   "app": "notepadpp",
+   "target": "Edit",
+   "trial": 2,
+   "success": true,
+   "operational_complete": true,
+   "restored": true,
+   "guard_violation": false,
+   "error": null,
+   "pred_xy": [
+    50.0,
+    38.0
+   ],
+   "logit": 3.3829,
+   "in_gt": true,
+   "in_client": true,
+   "gt_best": {
+    "xy": [
+     50.0,
+     38.0
+    ],
+    "logit": 3.3829
+   },
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "topk_hit_gt": {
+    "1": true,
+    "3": true,
+    "5": true,
+    "10": true,
+    "20": true,
+    "50": true
+   },
+   "infer_seconds": 0.39,
+   "pred_in_gt": true,
+   "pred_in_client": true,
+   "clicked": true,
+   "pd_after": 1.67364,
+   "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_Edit_r2_after.png",
+   "own_new_windows_after_click": 1,
+   "menu_opened": true,
+   "opened_feedback": true,
+   "wins_after_esc": 0,
+   "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_Edit_r2_restore.png",
+   "restore_attempts": 1,
+   "pd_restore": 0.00174,
+   "new_windows_after_close": 0,
+   "foreground_after_restore": true,
+   "nonown_new_windows": [],
+   "strict": true
+  },
+  {
+   "app": "notepadpp",
+   "target": "Edit",
+   "trial": 3,
+   "success": true,
+   "operational_complete": true,
+   "restored": true,
+   "guard_violation": false,
+   "error": null,
+   "pred_xy": [
+    50.0,
+    38.0
+   ],
+   "logit": 3.3829,
+   "in_gt": true,
+   "in_client": true,
+   "gt_best": {
+    "xy": [
+     50.0,
+     38.0
+    ],
+    "logit": 3.3829
+   },
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "topk_hit_gt": {
+    "1": true,
+    "3": true,
+    "5": true,
+    "10": true,
+    "20": true,
+    "50": true
+   },
+   "infer_seconds": 0.39,
+   "pred_in_gt": true,
+   "pred_in_client": true,
+   "clicked": true,
+   "pd_after": 1.67493,
+   "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_Edit_r3_after.png",
+   "own_new_windows_after_click": 1,
+   "menu_opened": true,
+   "opened_feedback": true,
+   "wins_after_esc": 0,
+   "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_Edit_r3_restore.png",
+   "restore_attempts": 1,
+   "pd_restore": 0.00313,
+   "new_windows_after_close": 0,
+   "foreground_after_restore": true,
+   "nonown_new_windows": [],
+   "strict": true
+  },
+  {
+   "app": "notepadpp",
+   "target": "Search",
+   "trial": 1,
+   "success": true,
+   "operational_complete": true,
+   "restored": true,
+   "guard_violation": false,
+   "error": null,
+   "pred_xy": [
+    102.0,
+    34.0
+   ],
+   "logit": 3.4379,
+   "in_gt": true,
+   "in_client": true,
+   "gt_best": {
+    "xy": [
+     102.0,
+     34.0
+    ],
+    "logit": 3.4379
+   },
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "topk_hit_gt": {
+    "1": true,
+    "3": true,
+    "5": true,
+    "10": true,
+    "20": true,
+    "50": true
+   },
+   "infer_seconds": 0.39,
+   "pred_in_gt": true,
+   "pred_in_client": true,
+   "clicked": true,
+   "pd_after": 1.23896,
+   "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_Search_r1_after.png",
+   "own_new_windows_after_click": 1,
+   "menu_opened": true,
+   "opened_feedback": true,
+   "wins_after_esc": 0,
+   "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_Search_r1_restore.png",
+   "restore_attempts": 1,
+   "pd_restore": 0.00295,
+   "new_windows_after_close": 0,
+   "foreground_after_restore": true,
+   "nonown_new_windows": [],
+   "strict": true
+  },
+  {
+   "app": "notepadpp",
+   "target": "Search",
+   "trial": 2,
+   "success": true,
+   "operational_complete": true,
+   "restored": true,
+   "guard_violation": false,
+   "error": null,
+   "pred_xy": [
+    102.0,
+    34.0
+   ],
+   "logit": 3.4379,
+   "in_gt": true,
+   "in_client": true,
+   "gt_best": {
+    "xy": [
+     102.0,
+     34.0
+    ],
+    "logit": 3.4379
+   },
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "topk_hit_gt": {
+    "1": true,
+    "3": true,
+    "5": true,
+    "10": true,
+    "20": true,
+    "50": true
+   },
+   "infer_seconds": 0.39,
+   "pred_in_gt": true,
+   "pred_in_client": true,
+   "clicked": true,
+   "pd_after": 1.2385,
+   "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_Search_r2_after.png",
+   "own_new_windows_after_click": 1,
+   "menu_opened": true,
+   "opened_feedback": true,
+   "wins_after_esc": 0,
+   "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_Search_r2_restore.png",
+   "restore_attempts": 1,
+   "pd_restore": 0.00296,
+   "new_windows_after_close": 0,
+   "foreground_after_restore": true,
+   "nonown_new_windows": [],
+   "strict": true
+  },
+  {
+   "app": "notepadpp",
+   "target": "Search",
+   "trial": 3,
+   "success": true,
+   "operational_complete": true,
+   "restored": true,
+   "guard_violation": false,
+   "error": null,
+   "pred_xy": [
+    102.0,
+    34.0
+   ],
+   "logit": 3.4379,
+   "in_gt": true,
+   "in_client": true,
+   "gt_best": {
+    "xy": [
+     102.0,
+     34.0
+    ],
+    "logit": 3.4379
+   },
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "topk_hit_gt": {
+    "1": true,
+    "3": true,
+    "5": true,
+    "10": true,
+    "20": true,
+    "50": true
+   },
+   "infer_seconds": 0.39,
+   "pred_in_gt": true,
+   "pred_in_client": true,
+   "clicked": true,
+   "pd_after": 1.23995,
+   "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_Search_r3_after.png",
+   "own_new_windows_after_click": 1,
+   "menu_opened": true,
+   "opened_feedback": true,
+   "wins_after_esc": 0,
+   "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_Search_r3_restore.png",
+   "restore_attempts": 1,
+   "pd_restore": 0.00398,
+   "new_windows_after_close": 0,
+   "foreground_after_restore": true,
+   "nonown_new_windows": [],
+   "strict": true
+  },
+  {
+   "app": "notepadpp",
+   "target": "View",
+   "trial": 1,
+   "success": true,
+   "operational_complete": true,
+   "restored": true,
+   "guard_violation": false,
+   "error": null,
+   "pred_xy": [
+    146.0,
+    38.0
+   ],
+   "logit": 4.5838,
+   "in_gt": true,
+   "in_client": true,
+   "gt_best": {
+    "xy": [
+     146.0,
+     38.0
+    ],
+    "logit": 4.5838
+   },
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "topk_hit_gt": {
+    "1": true,
+    "3": true,
+    "5": true,
+    "10": true,
+    "20": true,
+    "50": true
+   },
+   "infer_seconds": 0.38,
+   "pred_in_gt": true,
+   "pred_in_client": true,
+   "clicked": true,
+   "pd_after": 1.36096,
+   "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_View_r1_after.png",
+   "own_new_windows_after_click": 1,
+   "menu_opened": true,
+   "opened_feedback": true,
+   "wins_after_esc": 0,
+   "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_View_r1_restore.png",
+   "restore_attempts": 1,
+   "pd_restore": 0.00206,
+   "new_windows_after_close": 0,
+   "foreground_after_restore": true,
+   "nonown_new_windows": [],
+   "strict": true
+  },
+  {
+   "app": "notepadpp",
+   "target": "View",
+   "trial": 2,
+   "success": true,
+   "operational_complete": true,
+   "restored": true,
+   "guard_violation": false,
+   "error": null,
+   "pred_xy": [
+    146.0,
+    38.0
+   ],
+   "logit": 4.5838,
+   "in_gt": true,
+   "in_client": true,
+   "gt_best": {
+    "xy": [
+     146.0,
+     38.0
+    ],
+    "logit": 4.5838
+   },
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "topk_hit_gt": {
+    "1": true,
+    "3": true,
+    "5": true,
+    "10": true,
+    "20": true,
+    "50": true
+   },
+   "infer_seconds": 0.41,
+   "pred_in_gt": true,
+   "pred_in_client": true,
+   "clicked": true,
+   "pd_after": 1.36081,
+   "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_View_r2_after.png",
+   "own_new_windows_after_click": 1,
+   "menu_opened": true,
+   "opened_feedback": true,
+   "wins_after_esc": 0,
+   "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_View_r2_restore.png",
+   "restore_attempts": 1,
+   "pd_restore": 0.00249,
+   "new_windows_after_close": 0,
+   "foreground_after_restore": true,
+   "nonown_new_windows": [],
+   "strict": true
+  },
+  {
+   "app": "notepadpp",
+   "target": "View",
+   "trial": 3,
+   "success": true,
+   "operational_complete": true,
+   "restored": true,
+   "guard_violation": false,
+   "error": null,
+   "pred_xy": [
+    146.0,
+    38.0
+   ],
+   "logit": 4.5838,
+   "in_gt": true,
+   "in_client": true,
+   "gt_best": {
+    "xy": [
+     146.0,
+     38.0
+    ],
+    "logit": 4.5838
+   },
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "topk_hit_gt": {
+    "1": true,
+    "3": true,
+    "5": true,
+    "10": true,
+    "20": true,
+    "50": true
+   },
+   "infer_seconds": 0.39,
+   "pred_in_gt": true,
+   "pred_in_client": true,
+   "clicked": true,
+   "pd_after": 1.36021,
+   "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_View_r3_after.png",
+   "own_new_windows_after_click": 1,
+   "menu_opened": true,
+   "opened_feedback": true,
+   "wins_after_esc": 0,
+   "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_View_r3_restore.png",
+   "restore_attempts": 1,
+   "pd_restore": 0.00186,
+   "new_windows_after_close": 0,
+   "foreground_after_restore": true,
+   "nonown_new_windows": [],
+   "strict": true
+  },
+  {
+   "app": "notepadpp",
+   "target": "Settings",
+   "trial": 1,
+   "success": true,
+   "operational_complete": true,
+   "restored": true,
+   "guard_violation": false,
+   "error": null,
+   "pred_xy": [
+    330.0,
+    34.0
+   ],
+   "logit": 4.2988,
+   "in_gt": true,
+   "in_client": true,
+   "gt_best": {
+    "xy": [
+     330.0,
+     34.0
+    ],
+    "logit": 4.2988
+   },
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "topk_hit_gt": {
+    "1": true,
+    "3": true,
+    "5": true,
+    "10": true,
+    "20": true,
+    "50": true
+   },
+   "infer_seconds": 0.39,
+   "pred_in_gt": true,
+   "pred_in_client": true,
+   "clicked": true,
+   "pd_after": 0.31055,
+   "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_Settings_r1_after.png",
+   "own_new_windows_after_click": 1,
+   "menu_opened": true,
+   "opened_feedback": true,
+   "wins_after_esc": 0,
+   "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_Settings_r1_restore.png",
+   "restore_attempts": 1,
+   "pd_restore": 0.00302,
+   "new_windows_after_close": 0,
+   "foreground_after_restore": true,
+   "nonown_new_windows": [],
+   "strict": true
+  },
+  {
+   "app": "notepadpp",
+   "target": "Settings",
+   "trial": 2,
+   "success": true,
+   "operational_complete": true,
+   "restored": true,
+   "guard_violation": false,
+   "error": null,
+   "pred_xy": [
+    330.0,
+    34.0
+   ],
+   "logit": 4.2988,
+   "in_gt": true,
+   "in_client": true,
+   "gt_best": {
+    "xy": [
+     330.0,
+     34.0
+    ],
+    "logit": 4.2988
+   },
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "topk_hit_gt": {
+    "1": true,
+    "3": true,
+    "5": true,
+    "10": true,
+    "20": true,
+    "50": true
+   },
+   "infer_seconds": 0.41,
+   "pred_in_gt": true,
+   "pred_in_client": true,
+   "clicked": true,
+   "pd_after": 0.30952,
+   "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_Settings_r2_after.png",
+   "own_new_windows_after_click": 1,
+   "menu_opened": true,
+   "opened_feedback": true,
+   "wins_after_esc": 0,
+   "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_Settings_r2_restore.png",
+   "restore_attempts": 1,
+   "pd_restore": 0.0025,
+   "new_windows_after_close": 0,
+   "foreground_after_restore": true,
+   "nonown_new_windows": [],
+   "strict": true
+  },
+  {
+   "app": "notepadpp",
+   "target": "Settings",
+   "trial": 3,
+   "success": true,
+   "operational_complete": true,
+   "restored": true,
+   "guard_violation": false,
+   "error": null,
+   "pred_xy": [
+    330.0,
+    34.0
+   ],
+   "logit": 4.2988,
+   "in_gt": true,
+   "in_client": true,
+   "gt_best": {
+    "xy": [
+     330.0,
+     34.0
+    ],
+    "logit": 4.2988
+   },
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "topk_hit_gt": {
+    "1": true,
+    "3": true,
+    "5": true,
+    "10": true,
+    "20": true,
+    "50": true
+   },
+   "infer_seconds": 0.39,
+   "pred_in_gt": true,
+   "pred_in_client": true,
+   "clicked": true,
+   "pd_after": 0.31129,
+   "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_Settings_r3_after.png",
+   "own_new_windows_after_click": 1,
+   "menu_opened": true,
+   "opened_feedback": true,
+   "wins_after_esc": 0,
+   "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/m767_Settings_r3_restore.png",
+   "restore_attempts": 1,
+   "pd_restore": 0.00373,
+   "new_windows_after_close": 0,
+   "foreground_after_restore": true,
+   "nonown_new_windows": [],
+   "strict": true
+  }
+ ],
+ "errors": [],
+ "total_trials": 15,
+ "total_strict_success": 15,
+ "total_operational_complete": 15,
+ "total_restored": 15,
+ "total_pred_in_client": 15,
+ "total_pred_in_gt": 15,
+ "targets_with_at_least_2_of_3_success": 5,
+ "guard_violations": 0,
+ "nonown_new_windows_total": 0
+}

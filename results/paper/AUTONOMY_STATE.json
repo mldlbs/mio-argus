@@ -1,19 +1,19 @@
 {
- "version": 1030,
- "updated": "2026-12-31T00:15:18",
- "last_run": "2026-12-31T00:15:18",
+ "version": 1031,
+ "updated": "2026-12-31T00:46:06",
+ "last_run": "2026-12-31T00:46:06",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M767-npp-live-suite-guarded-per-prereg",
-  "what": "M767 Notepad++ screenshot-only guarded live suite per results/paper/M767_PREREG.md (hard gate satisfied: M766 verdict 765-ok committed; checkpoint policy_gui_ground_m765_npp_v2.pt V_task=12 188,588 params; 0 training/0 collection; needs_desktop=true). FIRST write experiments/computer_use/m767_npp_live_suite_guarded.py (adapt M758 guarded protocol + m764 capture safety helpers: own Notepad++ oss_gui notepad++.exe -multiInst -nosession + 1 new own ASCII temp doc m767_live_doc.txt under artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/; abort if existing user NPP process; desktop probe `python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"` required; own foreground only; screenshot-only policy inference M749/M736/M754 exact full-screen sliding raw_max stride128x96 cell4px 512x288 with NPP mask [2,0,2558,1390] includes menu bar; UIA only GT/safety/menu-opened verification not for policy; targets 5 reversible menus File/Edit/Search/View/Settings x3=15 trials; GT menu-bar rects File[0,23,33,19]/Edit[33,23,36,19]/Search[69,23,53,19]/View[122,23,41,19]/Settings[302,23,60,19]; M752 robustness baseline double-screenshot stability max5/0.6s/pd<=0.01, ensure_fg<=3, wait 1.2s after click, Esc close menu, restore wait 0.6/1.2s, restore loop<=3 attempts requires no own new windows M724.new_windows=0 + no visible menu/dialog + own NPP foreground + pd_restore<0.05; no menu-item clicks/no settings save/no file modify; own kill_tree/temp cleanup/nonown new-window strict guard_violations=0/nonown_other=0/errors[]/cleanup_ok) and py_compile. THEN if desktop probe OK and no existing user NPP process: execute live 1 session, save results/computer_use/m767_npp_live_suite_guarded.json + results/computer_use/M767_RESULTS.md + scratch screenshots; if desktop probe fails or user NPP process exists: abort live, record prep-only partial and keep live queued, do not force. Criteria 767-ok: gate M766 765-ok committed + M767_PREREG exists + 0 train/0 collect (1 live session) + cleanup/guard0/nonown_other0/errors[]; targets with >=2/3 strict >=4/5; strict total >=13/15 (pred_in_gt + operational_complete + restored); restored total >=14/15 (pd_restore<0.05 and no own new windows/menu/dialog); pred_in_client 15/15; report per-target/per-trial pred_xy/in_gt/rank/margin/menu_opened/restored/pd_restore/infer_seconds/failure confusion; infer time report only no 1/100 latency claim. If 767-ok -> next M768 7-app 28-target merge per M768_PREREG (prereg ready; write/py_compile script then live; 0 train/0 collect); if partial/negative -> record partial, no NPP live usability claim, no 7-app merge, §5 route change/降级; old M758 primary/route unchanged; 10^10 offline boundary unchanged; update GOAL v3.188/report v3.215/M486/state v1031 and budget (live 1 session, train 0/collect 0; today 2026-12-31 train 1/1.95min collect 0 before M767); check_status_numbers + named commit/push.",
-  "moves": "H' generality/apps: execute Notepad++ screenshot-only guarded live suite on 5 reversible menus using M765 recipe v2 checkpoint (188,588 params) to validate live grounding and advance 7th open-source app route toward 7-app/28-target merge; 0 train/0 collect",
-  "expected_delta": "NPP guarded live 15 trials (5 targets File/Edit/Search/View/Settings x3): targets>=4/5, strict>=13/15, restored>=14/15, pred_in_client 15/15, guard0/nonown_other0/errors[]; results m767_npp_live_suite_guarded.json/M767_RESULTS.md; if 767-ok unlocks M768 7-app 28-target merged suite; else partial no overclaim",
-  "stop_rule": "M767_PREREG exists and M766 765-ok satisfied; must write/py_compile script first; desktop probe required; if desktop unavailable or existing user NPP process -> abort live/record prep-only partial/keep queued; own NPP/temp only; no menu-item clicks/no settings save/no file modify; no explorer/GIMP/QGIS/user files/credentials/system settings; 1 live session only; 0 train/0 collect; if targets<4/5 or strict<13/15 or restored<14/15 or pred_in_client<15/15 or guard/nonown>0 -> record partial, no NPP live claim/no 7-app merge, §5 route change/降级; old M758/10^10 offline boundary unchanged; check_status_numbers + named commit/push",
-  "why": "M766 recipe v2 achieved 765-ok (key menu 221/240=92.08% fresh M764 offline; File/Edit/Search/View/Settings 40/40 each; Replace All 4/4=100%; train 116.9s; 188,588 params; 0 collect/0 live); M767_PREREG ready; next step validates NPP screenshot-only live grounding on 5 reversible menus before 7-app merge; Tools/Find Next/Close weak offline honestly excluded from M767 live targets; NPP in-domain not held-out; M758 primary/10^10 offline boundary unchanged",
-  "cost": "1 guarded live session ~5-10min (15 trials) + script write/py_compile; 0 training/0 collection; needs_desktop=true; today budget 2026-12-31 train 1/1.95min, collect 0, live 0 before M767",
+  "id": "M768-7app-28target-merge-live-per-prereg",
+  "what": "M768 7-app 28-target guarded live merge per results/paper/M768_PREREG.md (hard gate satisfied: M767 verdict 767-ok committed; M768_PREREG ready; combined params 1,570,108 <=1e8; 0 training/0 collection; needs_desktop=true). FIRST write experiments/computer_use/m768_7app_28target_live_suite_guarded.py (combine old 6-app 23-target M758 route unchanged: 7 frozen checkpoints union 1,381,520 params, 打印->M756 new_alone 197,360, 打开/媒体(M) Alt+M->M687+M698 394,720, other 20->6 frozen-model mean 1,184,160, old vocab80; M758 protocol unchanged incl expected OS print dialogs classification/close/restore for target 打印, M752 robustness, own cleanup/guard0/nonown_other0; AND NPP 5-target M767 branch unchanged: single policy_gui_ground_m765_npp_v2.pt V_task=12 188,588 params; targets File/Edit/Search/View/Settings x3=15 trials; own NPP -multiInst -nosession + 1 new own ASCII temp doc m768_live_doc.txt; abort if existing user NPP; screenshot-only M749/M736/M754 sliding raw_mask mask [2,0,2558,1390]; M752 baseline stability/Esc/restore pd_restore<0.05; own kill_tree/temp cleanup; nonown strict guard0) and py_compile + dry-run validation. THEN desktop probe `python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"`; if desktop unavailable or existing user app process -> abort live/record prep-only partial/keep queued; else execute 1 guarded live session: old 6-app 69 trials first then NPP 15 trials (28 targets x3=84 trials; separate branches inference/guard/restore; estimate live ~30-40min); save results/computer_use/m768_7app_28target_live_suite_guarded.json + results/computer_use/M768_RESULTS.md + scratch screenshots. Criteria 768-ok: gate M767 767-ok committed + M768_PREREG exists + 0 train/0 collect (1 live session) + cleanup/guard0/nonown_other0/errors[]; total targets>=27/28 (each >=2/3 strict); strict total>=82/84; restored total>=82/84; pred_in_client 84/84; NPP branch no regression (5 targets>=4/5, strict>=13/15, restored>=14/15); old 6-app branch maintained (23 targets>=22/23, strict>=67/69, restored>=68/69); expected_print_dialogs recorded/closed/no visible residual; report per-app/per-target/per-trial pred_xy/in_gt/rank/margin/menu_opened/restored/pd_restore/infer_seconds/failure confusion/guard/print dialogs; infer time report only no 1/100 latency claim. If 768-ok -> next M769 update H_PRIME_CAPSTONE v3.1/report/GOAL with boundaries (NPP in-domain 7th app not held-out, only 5 reversible menus, 10^10 offline untested, screenshot-only general GUI unsolved, no 1/100 latency claim; old M758/M749 history retained); if partial/negative -> record partial, no 7-app merged new-best claim, retain M758 primary and M767 result, §5 route change/降级 (fix NPP branch at M767 level or old 6-app at M758 level; do not repeat identical config blindly); update GOAL v3.189/report v3.216/M486/state v1032 and budget (live 2nd session today, train 0/collect 0; today train 1/1.95min, collect 0); check_status_numbers + named commit/push.",
+  "moves": "H' generality/apps: execute 7-app 28-target guarded live merge (old 6-app 23-target M758 route unchanged + NPP 5 reversible menus M767 branch) to achieve a combined 28-target result and advance apps coverage; 0 train/0 collect",
+  "expected_delta": "7-app 28-target guarded live 84 trials: total targets>=27/28, strict>=82/84, restored>=82/84, pred_in_client 84/84, NPP branch>=4/5 targets/strict>=13/15/restored>=14/15, old 6-app>=22/23 targets/strict>=67/69/restored>=68/69, expected_print_dialogs recorded/closed, guard0/nonown_other0/errors[]; results m768 JSON/M768_RESULTS.md; if 768-ok unlocks M769 capstone v3.1; else partial no overclaim",
+  "stop_rule": "M768_PREREG exists and M767 767-ok satisfied; must write/py_compile/dry-run script first; desktop probe required; if desktop unavailable or existing user app process -> abort live/record prep-only partial/keep queued; own processes/temp only; no user files/credentials/system settings; no explorer/GIMP/QGIS; 1 live session only; 0 train/0 collect; if total targets<27/28 or strict<82/84 or restored<82/84 or pred_in_client<84/84 or NPP/old branch regression or expected print dialog unclosed/not recorded or guard/nonown>0 -> record partial, no 7-app merged new-best claim, retain M758/M767, §5 route change/降级; old M758/10^10 offline boundary unchanged; check_status_numbers + named commit/push",
+  "why": "M767 NPP guarded live achieved 767-ok (strict/restored/op/pred_in_client 15/15; targets 5/5; guard0/nonown0; infer median 0.39s; 134.8s); M768_PREREG ready; next step merges old 6-app 23-target M758 route (7 frozen checkpoints 1,381,520 params) with NPP 5-target branch (single M765 v2 188,588 params) for 7-app 28-target guarded live result; NPP in-domain not held-out; old M758 primary/10^10 offline boundary unchanged; Tools/Find Next/Close offline weak still",
+  "cost": "1 guarded live session ~30-40min (84 trials) + script write/py_compile/dry-run; 0 training/0 collection; needs_desktop=true; today budget 2026-12-31 train 1/1.95min, collect 0, live 1 before M768",
   "needs_desktop": true
  },
  "attempts": [
@@ -5136,6 +5136,11 @@
    "date": "2026-12-31",
    "action": "M766 execute M765 recipe v2 train+offline eval (1 GPU train run; new training day 2026-12-31 budget reset; audit --fast PASS; 0 collect/0 live/desktop untouched)",
    "result": "765-ok: fresh train 44 screens/288 rows; eval M764 40 fresh/264 pairs (key240/rep24/RA4); V_task=12 188,588 params; 70ep 348 crops/epoch (extra60 min15 skipped0) edge_pad 15549/24360=0.6383; BCE 0.39338->0.01295; train 116.9s (1.95min) eval 109.1s total 228.6s; checkpoint policy_gui_ground_m765_npp_v2.pt 759,781 bytes; key menu 221/240=92.08% (File/Edit/Search/View/Settings 40/40 each; Tools 21/40=52.5% weak Tools->Search 19 failures); Replace All 4/4=100%; replace_dialog 16/24 (Replace/Find what/Replace with 4/4; Find Next 0/4 background; Close 0/4->File); 0 collect/0 live/desktop untouched; audit crop_fit/label_health PASS; old 7 checkpoints/vocab80/M758 route unchanged; M758 primary/10^10 offline boundary unchanged; NPP in-domain not held-out; Tools/Find Next/Close weak honestly recorded; budget today 2026-12-31 train 1/1.95min collect 0; next M767 NPP live per M767_PREREG (write/py_compile script + desktop probe + 15 trials; 0 train/0 collect)"
+  },
+  {
+   "date": "2026-12-31",
+   "action": "M767 Notepad++ screenshot-only guarded live suite per M767_PREREG (write/py_compile/--dry-run script then 1 guarded live session; 0 train/0 collect)",
+   "result": "767-ok: strict 15/15=100%, operational 15/15, restored 15/15=100%, pred_in_client 15/15, pred_in_gt 15/15, targets>=2/3 5/5, guard 0, nonown 0, errors [], cleanup_ok; File/Edit/Search/View/Settings 3/3 each pred [18,34]/[50,38]/[102,34]/[146,38]/[330,34]; rank1 margin0; pd_restore 0.00098-0.00398 restore_attempts all 1; infer 0.38-0.62s median 0.39s; 134.8s; 15 pid killed/temp removed/no visible NPP/no process; 45 PNG scratch; base_tries/foreground_tries None serialization omission honestly recorded (not criterion) and script fixed; M758 primary/10^10 offline boundary unchanged; NPP in-domain 7th app not held-out only 5 menus, Tools/Find Next/Close offline weak; budget today train 1/1.95min collect 0 live 1; next M768 7-app 28-target merge per M768_PREREG (write/py_compile script + desktop probe + 84 trials; 0 train/0 collect)"
   }
  ],
  "blockers": [
@@ -5191,7 +5196,8 @@
   "M766 training still queued (today 2026-12-30 train_runs_today=3/10.46min cap reached -> no training today); M765 evaluate() zero-training instrument smoke passed (18 fresh M764 subset pairs, metrics/aggregation/confusion fields, no training/ckpt; evidence m766_eval_smoke.json/M766_PREFLIGHT.md); M767 conditional live prereg ready (results/paper/M767_PREREG.md; only after M766 765-ok; M767 script still to write+py_compile before live); M758 primary/10^10 offline boundary unchanged",
   "M766 training still queued (today 2026-12-30 train_runs_today=3/10.46min cap reached -> no training today); M767 and M768 conditional preregs both ready (M767 live 5 NPP menus only after M766 765-ok; M768 7-app 28-target merge only after M767 767-ok; combined 1,570,108 params <=1e8); M758 primary/10^10 offline boundary unchanged",
   "M766 readiness health check passed (all prereq files present, outputs absent, CUDA available, no related processes, check_status_numbers OK, unpushed=0; evidence M766_READINESS_CHECK.md); still waiting for new training day/budget reset because today 2026-12-30 train_runs=3/10.46min cap reached; M767/M768 conditional preregs ready; M758 primary/10^10 offline boundary unchanged",
-  "M766 recipe v2 completed 765-ok (key menu 221/240=92.08%; File/Edit/Search/View/Settings 40/40; Tools 21/40=52.5% weak Tools->Search; Replace All 4/4; Find Next/Close 0/4 weak; train 116.9s; 188,588 params; 0 collect/0 live); M765 training-cap blocker resolved on new day 2026-12-31; next M767 NPP guarded live requires desktop probe + script write/py_compile (own NPP + own temp doc; 15 trials; criteria 767-ok targets>=4/5 strict>=13/15 restored>=14/15 pred_in_client 15/15); M768 7-app/28-target merge prereg ready only after 767-ok; M758 primary/10^10 offline boundary unchanged"
+  "M766 recipe v2 completed 765-ok (key menu 221/240=92.08%; File/Edit/Search/View/Settings 40/40; Tools 21/40=52.5% weak Tools->Search; Replace All 4/4; Find Next/Close 0/4 weak; train 116.9s; 188,588 params; 0 collect/0 live); M765 training-cap blocker resolved on new day 2026-12-31; next M767 NPP guarded live requires desktop probe + script write/py_compile (own NPP + own temp doc; 15 trials; criteria 767-ok targets>=4/5 strict>=13/15 restored>=14/15 pred_in_client 15/15); M768 7-app/28-target merge prereg ready only after 767-ok; M758 primary/10^10 offline boundary unchanged",
+  "M767 NPP guarded live 767-ok (strict/op/restored/pred_in_client 15/15; targets 5/5; guard0/nonown0/errors[]; infer median 0.39s; 134.8s; 0 train/0 collect; base_tries/foreground_tries None serialization omission recorded/script fixed); next M768 7-app 28-target merge per M768_PREREG (write/py_compile script + desktop probe; old 6-app M758 route unchanged + NPP M767 branch; combined 1,570,108 params; 84 trials; criteria 768-ok; 0 train/0 collect; needs desktop); M758 primary/10^10 offline boundary unchanged"
  ],
  "budget": {
   "date": "2026-12-31",
@@ -5202,7 +5208,8 @@
   "cap_basis": "2026-12-30 is weekday: <=600 training minutes/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
   "collect_sessions_today": 0,
   "collect_cap": null,
-  "collect_cap_note": "unlimited per user approval 2026-12-20 (docs/AUTONOMY.md v1.8)"
+  "collect_cap_note": "unlimited per user approval 2026-12-20 (docs/AUTONOMY.md v1.8)",
+  "live_sessions_today": 1
  },
  "rules": {
   "no_destructive": true,
@@ -6231,7 +6238,8 @@
   "m766_eval_instrument_smoke_ok_preflight": "M766 PREFLIGHT / EVAL INSTRUMENT SMOKE (zero training; 0 collect/0 live/desktop untouched; run start 22:38:52 vs last_run 2026-12-30T22:10:49=28m03s>=20min; BUT today 2026-12-30 train_runs_today=3/10.46min reaches §7.1 cap -> NO training today, M766 kept queued; allowed zero-training eval/analysis/writing). WHY blocking-instrument: M765 --dry-check did not exercise evaluate() path (M754 sliding _heat_of_one/_metrics, cleaned GT pair eval, per-label aggregation, pred_in_other_gt confusion); M762 aggregation bug crashed after training and wasted a GPU run; M766 will immediately call same evaluate() after training. WHAT: untrained random GuiGroundV5(12) seed0 (0 optimizer/0 grad/0 checkpoint; NOT capability result; hits uninterpretable) on fresh M764 subset m764_5_main + m764_5_replace_dialog = 18 pairs (key_menu 12, replace_dialog 6, Replace All 1) via m765_npp_expert_v2.evaluate() on CUDA: 7.7s eval / 7.91s total; assertions passed: params 188,588, pairs 18, aggregation hits match per_pair, all per-pair metrics fields (masked_top1/gt_rank_masked/gt_margin_to_masked_top1/topk_hit_gt) present, 19 failure rows with pred_in_other_gt list, no exceptions; sample_metrics recorded as structure example only. NOT written: training result JSON, checkpoint, overwrite m765_npp_crop_v2.json, m765 script modification, old results/checkpoint/vocab80 change. Evidence results/computer_use/m766_eval_smoke.json + M766_PREFLIGHT.md (includes M766 new-training-day preflight checklist: budget hard gate -> nightly_audit --fast crop_fit/label_health PASS -> execute command -> criteria -> branch -> budget record). BOUNDARIES: 0 train/0 collect/0 live/desktop untouched; untrained random model not capability; NPP in-domain 7th app not held-out generalization; M758 primary/route unchanged; 10^10 offline boundary unchanged; broad H' unproven; no NPP usability/general GUI claim; today train_runs=3/10.46min cap reached no more training today, collect=4 unchanged. NEXT still M766 queued: new training day/budget reset + verify budget allows + nightly_audit --fast PASS + no other training -> python -u experiments/computer_use/m765_npp_expert_v2.py --split auto --audit-note 'crop_fit PASS, label_health PASS (<time>)' (1 GPU run <=90min; 0 collect/0 live/desktop-free) -> checkpoint policy_gui_ground_m765_npp_v2.pt, m765_npp_crop_v2.json, M765_RESULTS.md; if 765-ok -> write/py_compile m767_npp_live_suite_guarded.py and execute M767 live per M767_PREREG; if partial/negative -> no live, §5 route change/降级. GOAL v3.184/report v3.211/M486/state v1027 synced; check_status_numbers OK; commit/push named files.",
   "m768_7app_merge_prereg_prep_docs_only": "M768 7-APP 28-TARGET MERGE CONDITIONAL PREREG PREP (docs only; 0 training/0 collection/0 live; desktop untouched; run start 23:08:51 vs last_run 2026-12-30T22:41:00=27m51s>=20min; BUT today 2026-12-30 train_runs_today=3/10.46min reaches §7.1 cap -> M766 training still forbidden, kept queued; allowed writing/analysis -> wrote results/paper/M768_PREREG.md). HARD GATE: only after M767 executes and verdict == 767-ok (targets>=4/5, strict>=13/15, restored>=14/15, pred_in_client 15/15, cleanup/guard0/nonown_other0/errors[], 0 train/0 collect) and result committed; if M767 partial/negative -> M768 not executed, §5 route change/降级; if M767 not run/still capped/desktop unavailable -> keep queued, no desktop/live. CONTENT: old 6-app 23-target branch M758 route unchanged (7 frozen checkpoints union 1,381,520 params <=1e8; 打印->M756 new_alone 197,360; 打开/媒体(M) Alt+M->M687+M698 394,720; other 20->6 frozen-model mean 1,184,160; old vocab80; targets VLC7/Writer4/Calc5/Impress2/Draw3/Sumatra2; M758 protocol unchanged incl expected print dialogs classification/close/restore, M752 robustness, own cleanup/guard0/nonown_other0); Notepad++ branch M767 protocol unchanged (single policy_gui_ground_m765_npp_v2.pt V_task=12 GuiGroundV5(12)=188,588 params; targets File/Edit/Search/View/Settings x3=15 trials; own NPP -multiInst -nosession + 1 own temp doc m768_live_doc.txt; abort if existing user NPP; screenshot-only M749/M736/M754 sliding raw_max stride128x96 cell4 512x288 mask [2,0,2558,1390]; M752 robustness/Esc/restore pd_restore<0.05; own cleanup/guard0/nonown_other0); combined params 1,381,520+188,588=1,570,108 <=1e8 (0 training/no fine-tune; branches independent inference/guard/restore); 28 targets x3=84 trials (old 69 first then NPP 15; estimate live ~30-40min; desktop probe 2560x1440 required; no explorer/GIMP/QGIS/user files/credentials/system settings). CRITERIA 768-ok: M767 767-ok committed + M768_PREREG exists + 0 train/0 collect (1 live session) + cleanup/guard0/nonown_other0/errors[]; total targets >=27/28 (each >=2/3 strict); strict total >=82/84; restored total >=82/84; pred_in_client 84/84; NPP branch no regression (5 targets >=4/5, strict>=13/15, restored>=14/15); old 6-app branch maintained (23 targets >=22/23, strict>=67/69, restored>=68/69); expected_print_dialogs recorded/closed/no visible residual; report per-app/per-target/per-trial pred_xy/in_gt/rank/margin/menu_opened/restored/pd_restore/infer_seconds/failure confusion/guard/print dialogs; infer time report only no 1/100 latency claim. Partial/negative -> record partial, no 7-app merged new-best claim, retain M758 primary and M767 result if 767-ok, §5 route change/降级; if 768-ok -> M769 capstone v3.1 (boundaries: NPP in-domain 7th app not held-out generalization, only 5 reversible menus, 10^10 offline untested, screenshot-only general GUI unsolved, no 1/100 latency claim; old M758/M749 history retained). BOUNDARIES: docs-only prep 0 train/0 collect/0 live; today train_runs=3/10.46min cap reached no training today, collect=4 unchanged; next_action remains M766 queued. GOAL v3.185/report v3.212/M486/state v1028 synced; check_status_numbers OK; commit/push named files.",
   "m766_readiness_check_ok_waiting_new_day": "M766 READINESS HEALTH CHECK (read-only waiting window; 0 training/0 collection/0 live/desktop untouched; run start 23:38:50 vs last_run 2026-12-30T23:10:45=28m05s>=20min; BUT today 2026-12-30 train_runs_today=3/10.46min reaches §7.1 cap -> NO training today; M766 kept queued for new training day/budget reset). ALL READ-ONLY CHECKS PASSED: M765_PREREG.md (10,935 bytes) + m765_npp_expert_v2.py (35,885 bytes) + M767_PREREG.md (8,424 bytes) + M768_PREREG.md (8,630 bytes) + M766_PREFLIGHT.md (6,869 bytes) + m766_eval_smoke.json (1,431 bytes) exist; M766 outputs policy_gui_ground_m765_npp_v2.pt / m765_npp_crop_v2.json / M765_RESULTS.md all absent (confirm no training/no result written this run); torch.cuda.is_available()=True; GPU 947 MiB/12288 MiB; related_python_processes=[]; check_status_numbers OK (19 numbers and every cited file verified); unpushed=0. Evidence results/computer_use/M766_READINESS_CHECK.md (includes next-run new-training-day execution order). BOUNDARIES: 0 train/0 collect/0 live/desktop untouched; old results/checkpoint/vocab80 unchanged; NPP in-domain 7th app not held-out generalization; M758 primary/route unchanged; 10^10 offline boundary unchanged; broad H' unproven; today train_runs=3/10.46min cap reached no more training today, collect=4 unchanged. NEXT still M766 queued: new training day/budget reset -> verify budget allows + nightly_audit --fast crop_fit/label_health PASS + no other training -> python -u experiments/computer_use/m765_npp_expert_v2.py --split auto --audit-note 'crop_fit PASS, label_health PASS (<time>)' (1 GPU run <=90min; 0 collect/0 live/desktop-free; fresh 44 screens/288 rows; eval M764 40 screens/264 pairs; V_task=12; 188,588 params; criteria 765-ok key menu>=80% fresh 240/fallback 78 & Replace All>=2/3 fresh 4 screens>=3/4/fallback 2 screens 2/2) -> checkpoint/result JSON/M765_RESULTS.md; if 765-ok -> write/py_compile m767_npp_live_suite_guarded.py and execute M767 live per M767_PREREG; if partial/negative -> no live, §5 route change/降级. GOAL v3.186/report v3.213/M486/state v1029 synced; check_status_numbers OK; commit/push named files.",
-  "m766_npp_recipe_v2_765_ok": "M766 M765 RECIPE V2 TRAIN+EVAL = 765-ok (new best NPP offline result; 1 GPU train run; 0 collection/0 live/desktop untouched; run start 2026-12-31 00:08:57 vs last_run 2026-12-30T23:40:21=28m36s>=20min; new training day 2026-12-31 budget reset; yesterday 2026-12-30 closed at train 3/10.46min collect 4; today nightly_audit.py --fast 2026-12-31 00:09 exit 0 FAIL 0, crop_fit PASS 19 pairs, label_health PASS 19 datasets; no other related python processes). Command: python -u experiments/computer_use/m765_npp_expert_v2.py --split auto --audit-note 'crop_fit PASS, label_health PASS (2026-12-31 00:09)'. CONFIG/TRAIN: fresh split train M761 40 + M696 NPP 4 = 44 screens / 288 cleaned rows (each key 43, each replace 5; 12 labels); eval-only M764 40 fresh screens / 264 pairs (key_menu 240=each key 40; replace_dialog 24=each replace 4; Replace All 4; no path/sha leak); V_task=12; GuiGroundV5(12)=188,588 params <=1e8; EPOCHS=70, BATCH=32, Adam lr1e-3, SEED=0, POS_W=20, MAX1400, rare-label oversample >=15/epoch (348 crops/epoch, extra 60, 0 skipped), mild aug, BCEWithLogits; edge padding max_pad64 replicate; NPP eval mask [2,0,2558,1390]; M749/M736/M754 exact sliding raw_max stride128x96 cell4 512x288; cleaned GT. TRAIN RESULT: BCE 0.39338->0.01295 (epoch1->70); edge_pad_count=15,549/24,360 crops=0.6383; train_seconds=116.9 (~1.95min <=5400); eval 109.1s; total 228.6s (~3.81min); checkpoint artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_gui_ground_m765_npp_v2.pt (759,781 bytes); 0 collect/0 live/desktop untouched; old 7 checkpoints/old vocab80/M758 route/old results unchanged. OFFLINE EVAL (m765_npp_crop_v2.json): key menu overall 221/240=92.08% >=80% PASS (File 40/40, Edit 40/40, Search 40/40, View 40/40, Settings 40/40 all 100%; Tools 21/40=52.50% weak honestly recorded: 19 failures all pred [110,34] in Search GT [69,23,53,19], rank2 margin -0.0789..-0.5422; overall still >=80%); Replace All 4/4=100% >=2/3 PASS (fresh 4 screens >=3/4 PASS), pred all in GT [1419,660,137,23]; replace_dialog 16/24=66.67% (Replace 4/4, Find what 4/4, Replace with 4/4; Find Next 0/4 background pred [154,98]/[2046,1378] rank3.5 margin -0.4278; Close 0/4 pred [22,30] in File GT rank8 margin -1.2995). VERDICT 765-ok: training_ok true (116.9s<=5400; params 188,588<=1e8); key_ok true (0.9208>=0.80); ra_ok true (4/4=1.0 and fresh>=3/4); 0 collect/0 live/desktop untouched; audit PASS; evidence M765_RESULTS.md + m765_npp_crop_v2.json. BOUNDARIES: NPP 7th open-source app in-domain expert route not held-out generalization; Tools 52.5% and Find Next/Close 0/4 weak (do not claim all NPP controls usable); M767 live targets only File/Edit/Search/View/Settings (fresh offline 40/40 each); M758 6-app/23-target primary/route unchanged; 10^10 offline boundary unchanged; broad H' unproven; no general GUI/1/100 latency claim; budget today 2026-12-31 train_runs_today=1, train_minutes_today=1.95 (cap600), collect_sessions_today=0 (cap unlimited), live=0. NEXT M767: write/py_compile experiments/computer_use/m767_npp_live_suite_guarded.py; desktop probe 2560x1440; own NPP -multiInst -nosession + 1 new own ASCII temp doc m767_live_doc.txt (abort if existing user NPP process); 5 reversible menus File/Edit/Search/View/Settings x3=15 trials; single 188,588-param model; sliding mask [2,0,2558,1390]; M752 robustness/baseline double-screenshot stability/Esc close menu/restore<=3 attempts no own new windows M724.new_windows=0 + no visible menu/dialog + own NPP foreground + pd_restore<0.05; own kill_tree/temp cleanup/guard0/nonown_other0/errors[]; criteria 767-ok targets>=4/5, strict>=13/15, restored>=14/15, pred_in_client 15/15; partial no NPP live claim/no 7-app merge per §5; if pass -> M768 7-app 28-target merge (M768_PREREG ready; 0 train/0 collect). GOAL v3.187/report v3.214/M486/state v1030 synced; check_status_numbers OK; commit/push named files."
+  "m766_npp_recipe_v2_765_ok": "M766 M765 RECIPE V2 TRAIN+EVAL = 765-ok (new best NPP offline result; 1 GPU train run; 0 collection/0 live/desktop untouched; run start 2026-12-31 00:08:57 vs last_run 2026-12-30T23:40:21=28m36s>=20min; new training day 2026-12-31 budget reset; yesterday 2026-12-30 closed at train 3/10.46min collect 4; today nightly_audit.py --fast 2026-12-31 00:09 exit 0 FAIL 0, crop_fit PASS 19 pairs, label_health PASS 19 datasets; no other related python processes). Command: python -u experiments/computer_use/m765_npp_expert_v2.py --split auto --audit-note 'crop_fit PASS, label_health PASS (2026-12-31 00:09)'. CONFIG/TRAIN: fresh split train M761 40 + M696 NPP 4 = 44 screens / 288 cleaned rows (each key 43, each replace 5; 12 labels); eval-only M764 40 fresh screens / 264 pairs (key_menu 240=each key 40; replace_dialog 24=each replace 4; Replace All 4; no path/sha leak); V_task=12; GuiGroundV5(12)=188,588 params <=1e8; EPOCHS=70, BATCH=32, Adam lr1e-3, SEED=0, POS_W=20, MAX1400, rare-label oversample >=15/epoch (348 crops/epoch, extra 60, 0 skipped), mild aug, BCEWithLogits; edge padding max_pad64 replicate; NPP eval mask [2,0,2558,1390]; M749/M736/M754 exact sliding raw_max stride128x96 cell4 512x288; cleaned GT. TRAIN RESULT: BCE 0.39338->0.01295 (epoch1->70); edge_pad_count=15,549/24,360 crops=0.6383; train_seconds=116.9 (~1.95min <=5400); eval 109.1s; total 228.6s (~3.81min); checkpoint artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_gui_ground_m765_npp_v2.pt (759,781 bytes); 0 collect/0 live/desktop untouched; old 7 checkpoints/old vocab80/M758 route/old results unchanged. OFFLINE EVAL (m765_npp_crop_v2.json): key menu overall 221/240=92.08% >=80% PASS (File 40/40, Edit 40/40, Search 40/40, View 40/40, Settings 40/40 all 100%; Tools 21/40=52.50% weak honestly recorded: 19 failures all pred [110,34] in Search GT [69,23,53,19], rank2 margin -0.0789..-0.5422; overall still >=80%); Replace All 4/4=100% >=2/3 PASS (fresh 4 screens >=3/4 PASS), pred all in GT [1419,660,137,23]; replace_dialog 16/24=66.67% (Replace 4/4, Find what 4/4, Replace with 4/4; Find Next 0/4 background pred [154,98]/[2046,1378] rank3.5 margin -0.4278; Close 0/4 pred [22,30] in File GT rank8 margin -1.2995). VERDICT 765-ok: training_ok true (116.9s<=5400; params 188,588<=1e8); key_ok true (0.9208>=0.80); ra_ok true (4/4=1.0 and fresh>=3/4); 0 collect/0 live/desktop untouched; audit PASS; evidence M765_RESULTS.md + m765_npp_crop_v2.json. BOUNDARIES: NPP 7th open-source app in-domain expert route not held-out generalization; Tools 52.5% and Find Next/Close 0/4 weak (do not claim all NPP controls usable); M767 live targets only File/Edit/Search/View/Settings (fresh offline 40/40 each); M758 6-app/23-target primary/route unchanged; 10^10 offline boundary unchanged; broad H' unproven; no general GUI/1/100 latency claim; budget today 2026-12-31 train_runs_today=1, train_minutes_today=1.95 (cap600), collect_sessions_today=0 (cap unlimited), live=0. NEXT M767: write/py_compile experiments/computer_use/m767_npp_live_suite_guarded.py; desktop probe 2560x1440; own NPP -multiInst -nosession + 1 new own ASCII temp doc m767_live_doc.txt (abort if existing user NPP process); 5 reversible menus File/Edit/Search/View/Settings x3=15 trials; single 188,588-param model; sliding mask [2,0,2558,1390]; M752 robustness/baseline double-screenshot stability/Esc close menu/restore<=3 attempts no own new windows M724.new_windows=0 + no visible menu/dialog + own NPP foreground + pd_restore<0.05; own kill_tree/temp cleanup/guard0/nonown_other0/errors[]; criteria 767-ok targets>=4/5, strict>=13/15, restored>=14/15, pred_in_client 15/15; partial no NPP live claim/no 7-app merge per §5; if pass -> M768 7-app 28-target merge (M768_PREREG ready; 0 train/0 collect). GOAL v3.187/report v3.214/M486/state v1030 synced; check_status_numbers OK; commit/push named files.",
+  "m767_npp_live_767_ok": "M767 NOTEPAD++ SCREENSHOT-ONLY GUARDED LIVE = 767-ok (strict 15/15=100%; restored 15/15=100%; operational 15/15; pred_in_client 15/15; targets with >=2/3 = 5/5; guard 0; nonown_other 0; errors []; infer 0.38-0.62s median 0.39s; 134.8s ~2.25min; 0 training/0 collection; run start 2026-12-31 00:38:53 vs last_run 2026-12-31T00:15:18 =23m35s>=20min; desktop probe OK 2560x1440; no existing user NPP process; script written/py_compile/--dry-run then 1 guarded live per M767_PREREG). MODEL/PROTOCOL: single frozen M765 recipe v2 checkpoint policy_gui_ground_m765_npp_v2.pt (V_task=12, GuiGroundV5(12)=188,588 params <=1e8; split=fresh; asserts n_params/vocab/arch; 0 training/no fine-tune; old vocab80/old 7 checkpoints/M758 route untouched); own NPP oss_gui -multiInst -nosession + 1 new own ASCII temp doc m767_live_doc.txt (8 lines no user data); per-trial fresh own NPP/maximize/foreground/baseline double-screenshot stability (max5/0.6s/pd<=0.01) -> screenshot-only sliding raw_max (M749/M736/M754 stride128x96 cell4px 512x288, NPP mask [2,0,2558,1390] includes menu bar; UIA only safety/menu-opened verification not policy) -> click predicted point -> 1.2s verify menu opened -> Esc close -> restore loop<=3 (no own new windows/no visible menu/dialog/own NPP foreground/pd_restore<0.05) -> own kill_tree; targets File/Edit/Search/View/Settings x3=15 trials; GT menu-bar rects File[0,23,33,19]/Edit[33,23,36,19]/Search[69,23,53,19]/View[122,23,41,19]/Settings[302,23,60,19]; no menu-item clicks/no settings save/no file modify. RESULTS (m767_npp_live_suite_guarded.json): File 3/3 pred[18,34], Edit 3/3 pred[50,38], Search 3/3 pred[102,34], View 3/3 pred[146,38], Settings 3/3 pred[330,34]; all rank1/margin 0.0; all 15 menu_opened=True restored=True restore_attempts=1 pd_restore 0.00098-0.00398 pd_after 0.31-1.67 own_new_windows_after_click=1; strict 15/15, operational 15/15, restored 15/15, pred_in_client 15/15, pred_in_gt 15/15, targets>=2/3 5/5, guard 0, nonown 0, errors [], cleanup_ok true; infer 0.38-0.62s median 0.39s; 134.8s; 15 launched_pids all kill_tree alive=[], temp txt removed, own/nonown new windows 0, no NPP process/no visible NPP window; 45 PNG in artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/. All 767-ok criteria passed. HONEST NOTE: JSON base_stability_tries/foreground_tries are None due to run_trial() returning new dict replacing outer row (values computed/used in control flow; gates passed; not a 767-ok criterion); script fixed to preserve fields and add rank/margin to summary (py_compile PASS); live not rerun to keep 1 live session. BOUNDARIES: NPP 7th open-source app in-domain expert route not held-out generalization; only 5 reversible menu targets; offline Tools 52.5%/Find Next 0/4/Close 0/4 weak still; do not claim all NPP controls usable; M758 6-app/23-target primary/route unchanged; 10^10 offline boundary unchanged; broad H' unproven; no general GUI/1/100 latency claim; budget today 2026-12-31 train_runs_today=1, train_minutes_today=1.95 (cap600), collect_sessions_today=0 (cap unlimited), live_sessions_today=1. NEXT M768: 7-app 28-target merge per M768_PREREG (write/py_compile m768_7app_28target_live_suite_guarded.py first; old 6-app 23-target M758 route unchanged + NPP 5-target M767 branch unchanged; combined 1,570,108 params<=1e8; 28 targets x3=84 trials; estimate live ~30-40min; desktop probe 2560x1440 required; 0 train/0 collect; criteria 768-ok total targets>=27/28, strict>=82/84, restored>=82/84, pred_in_client 84/84, NPP branch no regression, old 6-app maintained, expected_print_dialogs recorded/closed/no residual, guard0/nonown_other0/errors[]; partial no 7-app merged new-best claim/retain M758/M767/§5 route; if 768-ok -> M769 capstone v3.1). GOAL v3.188/report v3.215/M486/state v1031 synced; check_status_numbers OK; commit/push named files."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -20115,6 +20123,168 @@
      "audit_fast_pass": true
     },
     "honesty": "NPP 7th open-source app in-domain expert route not held-out generalization; Tools 21/40=52.5% weak and Find Next/Close 0/4; do not interpret 765-ok as all NPP controls usable; M767 live targets only File/Edit/Search/View/Settings (fresh offline 40/40 each); M758 6-app/23-target primary/route unchanged; old 7 checkpoints/vocab80/old results unchanged; 10^10 offline boundary unchanged; broad H' unproven; no general GUI/1/100 latency claim; budget new day 2026-12-31 train 1/1.95min cap600, collect 0, live 0"
+   },
+   "m767_npp_live_suite": {
+    "date": "2026-12-31",
+    "verdict": "767-ok",
+    "status": "npp_guarded_live_ok_0train_0collect",
+    "train": 0,
+    "collect": 0,
+    "live": 1,
+    "seconds": 134.8,
+    "state_version_before": 1030,
+    "checkpoint": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_gui_ground_m765_npp_v2.pt",
+    "checkpoint_bytes": 759781,
+    "params": 188588,
+    "vocab_size": 12,
+    "split": "fresh",
+    "targets": [
+     "File",
+     "Edit",
+     "Search",
+     "View",
+     "Settings"
+    ],
+    "trials_per_target": 3,
+    "total_trials": 15,
+    "mask_rect": [
+     2,
+     0,
+     2558,
+     1390
+    ],
+    "gt_rects": {
+     "File": [
+      0,
+      23,
+      33,
+      19
+     ],
+     "Edit": [
+      33,
+      23,
+      36,
+      19
+     ],
+     "Search": [
+      69,
+      23,
+      53,
+      19
+     ],
+     "View": [
+      122,
+      23,
+      41,
+      19
+     ],
+     "Settings": [
+      302,
+      23,
+      60,
+      19
+     ]
+    },
+    "strict_total": 15,
+    "operational_total": 15,
+    "restored_total": 15,
+    "pred_in_client": 15,
+    "pred_in_gt": 15,
+    "targets_with_at_least_2_of_3": 5,
+    "guard_violations": 0,
+    "nonown_new_windows_total": 0,
+    "errors": [],
+    "cleanup_ok": true,
+    "infer_seconds_min": 0.38,
+    "infer_median": 0.39,
+    "infer_seconds_max": 0.62,
+    "by_target": {
+     "File": {
+      "success": "3/3",
+      "pred_xy": [
+       18.0,
+       34.0
+      ],
+      "pd_restore": [
+       0.00104,
+       0.00231,
+       0.00098
+      ]
+     },
+     "Edit": {
+      "success": "3/3",
+      "pred_xy": [
+       50.0,
+       38.0
+      ],
+      "pd_restore": [
+       0.00219,
+       0.00174,
+       0.00313
+      ]
+     },
+     "Search": {
+      "success": "3/3",
+      "pred_xy": [
+       102.0,
+       34.0
+      ],
+      "pd_restore": [
+       0.00295,
+       0.00296,
+       0.00398
+      ]
+     },
+     "View": {
+      "success": "3/3",
+      "pred_xy": [
+       146.0,
+       38.0
+      ],
+      "pd_restore": [
+       0.00206,
+       0.00249,
+       0.00186
+      ]
+     },
+     "Settings": {
+      "success": "3/3",
+      "pred_xy": [
+       330.0,
+       34.0
+      ],
+      "pd_restore": [
+       0.00302,
+       0.0025,
+       0.00373
+      ]
+     }
+    },
+    "cleanup": {
+     "launched_pids": 15,
+     "alive_launched_pids_after": [],
+     "temp_txt_removed": true,
+     "own_new_windows_after_cleanup": [],
+     "nonown_new_windows_after_cleanup": [],
+     "npp_processes_after_cleanup": [],
+     "cleanup_ok": true
+    },
+    "screenshots_scratch": "artifacts/computer_use/m5v/noncanvas_m672/m767_scratch/ (45 PNG: base/after/restore per trial)",
+    "metadata_omission": "JSON base_stability_tries/foreground_tries are None due to run_trial() returning new dict replacing outer row (values computed and used in control flow; gates passed; not a 767-ok criterion); script fixed to preserve fields and add rank/margin to summary (py_compile PASS); live not rerun to keep 1 live session",
+    "criteria": {
+     "gate_m766_765_ok": true,
+     "trials_completed": true,
+     "targets_with_at_least_2_of_3_ge_4": true,
+     "strict_total_ge_13": true,
+     "restored_total_ge_14": true,
+     "pred_in_client_eq_15": true,
+     "guard_violations_zero": true,
+     "nonown_new_windows_zero": true,
+     "cleanup_ok": true,
+     "errors_empty": true
+    },
+    "honesty": "NPP 7th open-source app in-domain expert route not held-out generalization; only 5 reversible menu targets; offline Tools 52.5%/Find Next 0/4/Close 0/4 weak still; do not claim all NPP controls usable; M758 6-app/23-target primary/route unchanged; old vocab80/old 7 checkpoints/old results unchanged; 10^10 offline boundary unchanged; broad H' unproven; no general GUI/1/100 latency claim; infer time report only; budget today 2026-12-31 train 1/1.95min, collect 0, live 1",
+    "evidence": "results/computer_use/m767_npp_live_suite_guarded.json, results/computer_use/M767_RESULTS.md"
    }
   }
  },
