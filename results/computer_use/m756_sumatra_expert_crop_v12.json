@@ -1,0 +1,6773 @@
+{
+ "status": "ok",
+ "verdict": "756-ok",
+ "meta": {
+  "note": "M756 offline training + offline eval of new SumatraPDF expert checkpoint (1 GPU train run, 0 collection, 0 live, desktop untouched); M698 datasets + M755 new Sumatra rows; sumatrapdf explicitly removed from holdout; eval-only saved M749/M752 + M740-M752 Sumatra 打印 base screens and M749 old 打印 base screens (not in training).",
+  "seconds": 337.5,
+  "train_seconds": 265.2,
+  "eval_seconds": 54.4,
+  "state_version_before": 1013,
+  "audit_fast_gate": "crop_fit PASS, label_health PASS (2026-12-30 16:10)",
+  "no_collection": true,
+  "no_live": true,
+  "desktop_untouched": true,
+  "training_runs": 1,
+  "collection_sessions": 0,
+  "params": 197360,
+  "vocab_size": 80,
+  "epochs": 35,
+  "batch": 32,
+  "lr": 0.001,
+  "seed": 0,
+  "pos_weight": 20.0,
+  "max_train_ann_per_epoch": 1400,
+  "n_screens": 133,
+  "n_matched": 2199,
+  "n_train_ann": 2198,
+  "n_holdout_ann": 1,
+  "train_by_app": {
+   "vlc": 227,
+   "libreoffice_writer": 1040,
+   "libreoffice_calc": 613,
+   "sumatrapdf": 189,
+   "notepadpp": 10,
+   "libreoffice_impress": 62,
+   "libreoffice_draw": 57
+  },
+  "holdout_by_app": {
+   "obsidian": 1
+  },
+  "train_label_counts": {
+   "打印": 75,
+   "打开": 97
+  },
+  "holdout_apps": [
+   "explorer",
+   "firefox",
+   "freecad",
+   "obsidian"
+  ],
+  "holdout_note": "EXPLICIT: sumatrapdf removed from holdout; now targeted augmentation/in-domain; existing M749 primary results unchanged",
+  "datasets": [
+   "results/computer_use/m679_real_dataset.json",
+   "results/computer_use/m683_real_dataset.json",
+   "results/computer_use/m685_real_dataset.json",
+   "results/computer_use/m686_real_dataset.json",
+   "results/computer_use/m696_real_dataset.json",
+   "results/computer_use/m755_sumatra_toolbar_dataset.json"
+  ],
+  "m755_screens": 36,
+  "m755_vocab80_matched": 72,
+  "checkpoint": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_gui_ground_m756_crop_v12_sumatra.pt",
+  "eval_protocol": "M749/M736 exact full-screen sliding raw_max stride128x96 cell4px 512x288 + client mask [2,-6,2558,1389], target 打印; eval-only saved base screenshots",
+  "eval_counts": {
+   "sumatra_primary": 6,
+   "sumatra_all": 24,
+   "old_print": 12
+  },
+  "candidates": {
+   "new_alone": {
+    "models": [
+     "new"
+    ],
+    "params": 197360
+   },
+   "new_plus_m687": {
+    "models": [
+     "new",
+     "m687"
+    ],
+    "params": 394720
+   },
+   "new_plus_m698": {
+    "models": [
+     "new",
+     "m698"
+    ],
+    "params": 394720
+   },
+   "new_plus_m687_m698": {
+    "models": [
+     "new",
+     "m687",
+     "m698"
+    ],
+    "params": 592080
+   },
+   "m687_plus_m698_baseline": {
+    "models": [
+     "m687",
+     "m698"
+    ],
+    "params": 394720
+   }
+  },
+  "loss_history": [
+   {
+    "epoch": 1,
+    "bce": 0.22296
+   },
+   {
+    "epoch": 2,
+    "bce": 0.07025
+   },
+   {
+    "epoch": 3,
+    "bce": 0.06454
+   },
+   {
+    "epoch": 4,
+    "bce": 0.05997
+   },
+   {
+    "epoch": 5,
+    "bce": 0.05631
+   },
+   {
+    "epoch": 6,
+    "bce": 0.05366
+   },
+   {
+    "epoch": 7,
+    "bce": 0.05131
+   },
+   {
+    "epoch": 8,
+    "bce": 0.04905
+   },
+   {
+    "epoch": 9,
+    "bce": 0.04911
+   },
+   {
+    "epoch": 10,
+    "bce": 0.0454
+   },
+   {
+    "epoch": 11,
+    "bce": 0.04493
+   },
+   {
+    "epoch": 12,
+    "bce": 0.04337
+   },
+   {
+    "epoch": 13,
+    "bce": 0.04204
+   },
+   {
+    "epoch": 14,
+    "bce": 0.04146
+   },
+   {
+    "epoch": 15,
+    "bce": 0.03992
+   },
+   {
+    "epoch": 16,
+    "bce": 0.04024
+   },
+   {
+    "epoch": 17,
+    "bce": 0.03926
+   },
+   {
+    "epoch": 18,
+    "bce": 0.03866
+   },
+   {
+    "epoch": 19,
+    "bce": 0.03841
+   },
+   {
+    "epoch": 20,
+    "bce": 0.03747
+   },
+   {
+    "epoch": 21,
+    "bce": 0.03763
+   },
+   {
+    "epoch": 22,
+    "bce": 0.0368
+   },
+   {
+    "epoch": 23,
+    "bce": 0.03682
+   },
+   {
+    "epoch": 24,
+    "bce": 0.03687
+   },
+   {
+    "epoch": 25,
+    "bce": 0.03564
+   },
+   {
+    "epoch": 26,
+    "bce": 0.0347
+   },
+   {
+    "epoch": 27,
+    "bce": 0.03511
+   },
+   {
+    "epoch": 28,
+    "bce": 0.0343
+   },
+   {
+    "epoch": 29,
+    "bce": 0.0333
+   },
+   {
+    "epoch": 30,
+    "bce": 0.03301
+   },
+   {
+    "epoch": 31,
+    "bce": 0.03254
+   },
+   {
+    "epoch": 32,
+    "bce": 0.03277
+   },
+   {
+    "epoch": 33,
+    "bce": 0.03281
+   },
+   {
+    "epoch": 34,
+    "bce": 0.03257
+   },
+   {
+    "epoch": 35,
+    "bce": 0.0319
+   }
+  ]
+ },
+ "results": {
+  "sumatra_primary": {
+   "new_alone": {
+    "n": 6,
+    "params": 197360,
+    "masked_top1_hits_gt": 6,
+    "hit_rate": 1.0,
+    "per_target": {
+     "sumatrapdf:打印": {
+      "n": 6,
+      "hits": 6
+     }
+    },
+    "gt_rank_median": 1.0,
+    "gt_margin_median": 0.0,
+    "failures": []
+   },
+   "new_plus_m687": {
+    "n": 6,
+    "params": 394720,
+    "masked_top1_hits_gt": 6,
+    "hit_rate": 1.0,
+    "per_target": {
+     "sumatrapdf:打印": {
+      "n": 6,
+      "hits": 6
+     }
+    },
+    "gt_rank_median": 1.0,
+    "gt_margin_median": 0.0,
+    "failures": []
+   },
+   "new_plus_m698": {
+    "n": 6,
+    "params": 394720,
+    "masked_top1_hits_gt": 6,
+    "hit_rate": 1.0,
+    "per_target": {
+     "sumatrapdf:打印": {
+      "n": 6,
+      "hits": 6
+     }
+    },
+    "gt_rank_median": 1.0,
+    "gt_margin_median": 0.0,
+    "failures": []
+   },
+   "new_plus_m687_m698": {
+    "n": 6,
+    "params": 592080,
+    "masked_top1_hits_gt": 6,
+    "hit_rate": 1.0,
+    "per_target": {
+     "sumatrapdf:打印": {
+      "n": 6,
+      "hits": 6
+     }
+    },
+    "gt_rank_median": 1.0,
+    "gt_margin_median": 0.0,
+    "failures": []
+   },
+   "m687_plus_m698_baseline": {
+    "n": 6,
+    "params": 394720,
+    "masked_top1_hits_gt": 0,
+    "hit_rate": 0.0,
+    "per_target": {
+     "sumatrapdf:打印": {
+      "n": 6,
+      "hits": 0
+     }
+    },
+    "gt_rank_median": 13.0,
+    "gt_margin_median": -0.3599,
+    "failures": [
+     {
+      "id": "m749_t1",
+      "pred_xy": [
+       630.0,
+       50.0
+      ],
+      "gt_rect": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "gt_best_xy": [
+       38.0,
+       50.0
+      ],
+      "rank": 14,
+      "margin": -0.3599
+     },
+     {
+      "id": "m749_t2",
+      "pred_xy": [
+       630.0,
+       50.0
+      ],
+      "gt_rect": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "gt_best_xy": [
+       38.0,
+       50.0
+      ],
+      "rank": 14,
+      "margin": -0.3599
+     },
+     {
+      "id": "m749_t3",
+      "pred_xy": [
+       630.0,
+       50.0
+      ],
+      "gt_rect": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "gt_best_xy": [
+       38.0,
+       50.0
+      ],
+      "rank": 14,
+      "margin": -0.3599
+     },
+     {
+      "id": "m752_t1",
+      "pred_xy": [
+       630.0,
+       50.0
+      ],
+      "gt_rect": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "gt_best_xy": [
+       38.0,
+       50.0
+      ],
+      "rank": 12,
+      "margin": -0.3599
+     },
+     {
+      "id": "m752_t2",
+      "pred_xy": [
+       630.0,
+       50.0
+      ],
+      "gt_rect": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "gt_best_xy": [
+       38.0,
+       50.0
+      ],
+      "rank": 12,
+      "margin": -0.3599
+     },
+     {
+      "id": "m752_t3",
+      "pred_xy": [
+       630.0,
+       50.0
+      ],
+      "gt_rect": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "gt_best_xy": [
+       38.0,
+       50.0
+      ],
+      "rank": 12,
+      "margin": -0.3599
+     }
+    ]
+   }
+  },
+  "sumatra_all": {
+   "new_alone": {
+    "n": 24,
+    "params": 197360,
+    "masked_top1_hits_gt": 24,
+    "hit_rate": 1.0,
+    "per_target": {
+     "sumatrapdf:打印": {
+      "n": 24,
+      "hits": 24
+     }
+    },
+    "gt_rank_median": 1.0,
+    "gt_margin_median": 0.0,
+    "failures": []
+   },
+   "new_plus_m687": {
+    "n": 24,
+    "params": 394720,
+    "masked_top1_hits_gt": 24,
+    "hit_rate": 1.0,
+    "per_target": {
+     "sumatrapdf:打印": {
+      "n": 24,
+      "hits": 24
+     }
+    },
+    "gt_rank_median": 1.0,
+    "gt_margin_median": 0.0,
+    "failures": []
+   },
+   "new_plus_m698": {
+    "n": 24,
+    "params": 394720,
+    "masked_top1_hits_gt": 24,
+    "hit_rate": 1.0,
+    "per_target": {
+     "sumatrapdf:打印": {
+      "n": 24,
+      "hits": 24
+     }
+    },
+    "gt_rank_median": 1.0,
+    "gt_margin_median": 0.0,
+    "failures": []
+   },
+   "new_plus_m687_m698": {
+    "n": 24,
+    "params": 592080,
+    "masked_top1_hits_gt": 24,
+    "hit_rate": 1.0,
+    "per_target": {
+     "sumatrapdf:打印": {
+      "n": 24,
+      "hits": 24
+     }
+    },
+    "gt_rank_median": 1.0,
+    "gt_margin_median": 0.0,
+    "failures": []
+   },
+   "m687_plus_m698_baseline": {
+    "n": 24,
+    "params": 394720,
+    "masked_top1_hits_gt": 0,
+    "hit_rate": 0.0,
+    "per_target": {
+     "sumatrapdf:打印": {
+      "n": 24,
+      "hits": 0
+     }
+    },
+    "gt_rank_median": 13.0,
+    "gt_margin_median": -0.3599,
+    "failures": [
+     {
+      "id": "m740_t1",
+      "pred_xy": [
+       630.0,
+       50.0
+      ],
+      "gt_rect": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "gt_best_xy": [
+       38.0,
+       50.0
+      ],
+      "rank": 13,
+      "margin": -0.3599
+     },
+     {
+      "id": "m740_t2",
+      "pred_xy": [
+       630.0,
+       50.0
+      ],
+      "gt_rect": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "gt_best_xy": [
+       38.0,
+       50.0
+      ],
+      "rank": 13,
+      "margin": -0.3599
+     },
+     {
+      "id": "m740_t3",
+      "pred_xy": [
+       630.0,
+       50.0
+      ],
+      "gt_rect": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "gt_best_xy": [
+       38.0,
+       50.0
+      ],
+      "rank": 13,
+      "margin": -0.3599
+     },
+     {
+      "id": "m746_t1",
+      "pred_xy": [
+       630.0,
+       50.0
+      ],
+      "gt_rect": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "gt_best_xy": [
+       38.0,
+       50.0
+      ],
+      "rank": 14,
+      "margin": -0.3599
+     },
+     {
+      "id": "m746_t2",
+      "pred_xy": [
+       630.0,
+       50.0
+      ],
+      "gt_rect": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "gt_best_xy": [
+       38.0,
+       50.0
+      ],
+      "rank": 14,
+      "margin": -0.3599
+     },
+     {
+      "id": "m746_t3",
+      "pred_xy": [
+       630.0,
+       50.0
+      ],
+      "gt_rect": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "gt_best_xy": [
+       38.0,
+       50.0
+      ],
+      "rank": 14,
+      "margin": -0.3599
+     },
+     {
+      "id": "m747_t1",
+      "pred_xy": [
+       630.0,
+       50.0
+      ],
+      "gt_rect": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "gt_best_xy": [
+       38.0,
+       50.0
+      ],
+      "rank": 13,
+      "margin": -0.3599
+     },
+     {
+      "id": "m747_t2",
+      "pred_xy": [
+       630.0,
+       50.0
+      ],
+      "gt_rect": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "gt_best_xy": [
+       38.0,
+       50.0
+      ],
+      "rank": 13,
+      "margin": -0.3599
+     },
+     {
+      "id": "m747_t3",
+      "pred_xy": [
+       630.0,
+       50.0
+      ],
+      "gt_rect": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "gt_best_xy": [
+       38.0,
+       50.0
+      ],
+      "rank": 13,
+      "margin": -0.3599
+     },
+     {
+      "id": "m748_t1",
+      "pred_xy": [
+       630.0,
+       50.0
+      ],
+      "gt_rect": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "gt_best_xy": [
+       38.0,
+       50.0
+      ],
+      "rank": 14,
+      "margin": -0.3599
+     },
+     {
+      "id": "m748_t2",
+      "pred_xy": [
+       630.0,
+       50.0
+      ],
+      "gt_rect": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "gt_best_xy": [
+       38.0,
+       50.0
+      ],
+      "rank": 14,
+      "margin": -0.3599
+     },
+     {
+      "id": "m748_t3",
+      "pred_xy": [
+       630.0,
+       50.0
+      ],
+      "gt_rect": [
+       30,
+       26,
+       28,
+       26
+      ],
+      "gt_best_xy": [
+       38.0,
+       50.0
+      ],
+      "rank": 14,
+      "margin": -0.3599
+     }
+    ]
+   }
+  },
+  "old_print": {
+   "new_alone": {
+    "n": 12,
+    "params": 197360,
+    "masked_top1_hits_gt": 12,
+    "hit_rate": 1.0,
+    "per_target": {
+     "writer:打印": {
+      "n": 3,
+      "hits": 3
+     },
+     "calc:打印": {
+      "n": 3,
+      "hits": 3
+     },
+     "impress:打印": {
+      "n": 3,
+      "hits": 3
+     },
+     "draw:打印": {
+      "n": 3,
+      "hits": 3
+     }
+    },
+    "gt_rank_median": 1.0,
+    "gt_margin_median": 0.0,
+    "failures": []
+   },
+   "new_plus_m687": {
+    "n": 12,
+    "params": 394720,
+    "masked_top1_hits_gt": 12,
+    "hit_rate": 1.0,
+    "per_target": {
+     "writer:打印": {
+      "n": 3,
+      "hits": 3
+     },
+     "calc:打印": {
+      "n": 3,
+      "hits": 3
+     },
+     "impress:打印": {
+      "n": 3,
+      "hits": 3
+     },
+     "draw:打印": {
+      "n": 3,
+      "hits": 3
+     }
+    },
+    "gt_rank_median": 1.0,
+    "gt_margin_median": 0.0,
+    "failures": []
+   },
+   "new_plus_m698": {
+    "n": 12,
+    "params": 394720,
+    "masked_top1_hits_gt": 12,
+    "hit_rate": 1.0,
+    "per_target": {
+     "writer:打印": {
+      "n": 3,
+      "hits": 3
+     },
+     "calc:打印": {
+      "n": 3,
+      "hits": 3
+     },
+     "impress:打印": {
+      "n": 3,
+      "hits": 3
+     },
+     "draw:打印": {
+      "n": 3,
+      "hits": 3
+     }
+    },
+    "gt_rank_median": 1.0,
+    "gt_margin_median": 0.0,
+    "failures": []
+   },
+   "new_plus_m687_m698": {
+    "n": 12,
+    "params": 592080,
+    "masked_top1_hits_gt": 12,
+    "hit_rate": 1.0,
+    "per_target": {
+     "writer:打印": {
+      "n": 3,
+      "hits": 3
+     },
+     "calc:打印": {
+      "n": 3,
+      "hits": 3
+     },
+     "impress:打印": {
+      "n": 3,
+      "hits": 3
+     },
+     "draw:打印": {
+      "n": 3,
+      "hits": 3
+     }
+    },
+    "gt_rank_median": 1.0,
+    "gt_margin_median": 0.0,
+    "failures": []
+   },
+   "m687_plus_m698_baseline": {
+    "n": 12,
+    "params": 394720,
+    "masked_top1_hits_gt": 12,
+    "hit_rate": 1.0,
+    "per_target": {
+     "writer:打印": {
+      "n": 3,
+      "hits": 3
+     },
+     "calc:打印": {
+      "n": 3,
+      "hits": 3
+     },
+     "impress:打印": {
+      "n": 3,
+      "hits": 3
+     },
+     "draw:打印": {
+      "n": 3,
+      "hits": 3
+     }
+    },
+    "gt_rank_median": 1.0,
+    "gt_margin_median": 0.0,
+    "failures": []
+   }
+  }
+ },
+ "per_image": {
+  "m740_t1": {
+   "id": "m740_t1",
+   "group": "sumatra_print",
+   "primary": false,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m740",
+   "trial": 1,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m740_scratch/m740_sumatrapdf_打印_r1_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    630.0,
+    50.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 13,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m740_t2": {
+   "id": "m740_t2",
+   "group": "sumatra_print",
+   "primary": false,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m740",
+   "trial": 2,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m740_scratch/m740_sumatrapdf_打印_r2_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    630.0,
+    50.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 13,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m740_t3": {
+   "id": "m740_t3",
+   "group": "sumatra_print",
+   "primary": false,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m740",
+   "trial": 3,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m740_scratch/m740_sumatrapdf_打印_r3_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    630.0,
+    50.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 13,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m746_t1": {
+   "id": "m746_t1",
+   "group": "sumatra_print",
+   "primary": false,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m746",
+   "trial": 1,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m746_scratch/m746_sumatrapdf_打印_r1_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    362.0,
+    22.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 14,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m746_t2": {
+   "id": "m746_t2",
+   "group": "sumatra_print",
+   "primary": false,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m746",
+   "trial": 2,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m746_scratch/m746_sumatrapdf_打印_r2_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    362.0,
+    22.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 14,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m746_t3": {
+   "id": "m746_t3",
+   "group": "sumatra_print",
+   "primary": false,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m746",
+   "trial": 3,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m746_scratch/m746_sumatrapdf_打印_r3_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    362.0,
+    22.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 14,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m747_t1": {
+   "id": "m747_t1",
+   "group": "sumatra_print",
+   "primary": false,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m747",
+   "trial": 1,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m747_scratch/m747_sumatrapdf_打印_r1_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    362.0,
+    22.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 13,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m747_t2": {
+   "id": "m747_t2",
+   "group": "sumatra_print",
+   "primary": false,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m747",
+   "trial": 2,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m747_scratch/m747_sumatrapdf_打印_r2_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    362.0,
+    22.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 13,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m747_t3": {
+   "id": "m747_t3",
+   "group": "sumatra_print",
+   "primary": false,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m747",
+   "trial": 3,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m747_scratch/m747_sumatrapdf_打印_r3_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    362.0,
+    22.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 13,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m748_t1": {
+   "id": "m748_t1",
+   "group": "sumatra_print",
+   "primary": false,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m748",
+   "trial": 1,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m748_scratch/m748_sumatrapdf_打印_r1_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    630.0,
+    50.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 14,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m748_t2": {
+   "id": "m748_t2",
+   "group": "sumatra_print",
+   "primary": false,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m748",
+   "trial": 2,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m748_scratch/m748_sumatrapdf_打印_r2_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    630.0,
+    50.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 14,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m748_t3": {
+   "id": "m748_t3",
+   "group": "sumatra_print",
+   "primary": false,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m748",
+   "trial": 3,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m748_scratch/m748_sumatrapdf_打印_r3_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    630.0,
+    50.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 14,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m749_t1": {
+   "id": "m749_t1",
+   "group": "sumatra_print",
+   "primary": true,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m749",
+   "trial": 1,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_sumatrapdf_打印_r1_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    630.0,
+    50.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 14,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m749_t2": {
+   "id": "m749_t2",
+   "group": "sumatra_print",
+   "primary": true,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m749",
+   "trial": 2,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_sumatrapdf_打印_r2_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    630.0,
+    50.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 14,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m749_t3": {
+   "id": "m749_t3",
+   "group": "sumatra_print",
+   "primary": true,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m749",
+   "trial": 3,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_sumatrapdf_打印_r3_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    630.0,
+    50.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 14,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m750_t1": {
+   "id": "m750_t1",
+   "group": "sumatra_print",
+   "primary": false,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m750",
+   "trial": 1,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m750_scratch/m750_sumatrapdf_打印_r1_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    630.0,
+    50.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 12,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m750_t2": {
+   "id": "m750_t2",
+   "group": "sumatra_print",
+   "primary": false,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m750",
+   "trial": 2,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m750_scratch/m750_sumatrapdf_打印_r2_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    630.0,
+    50.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 12,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m750_t3": {
+   "id": "m750_t3",
+   "group": "sumatra_print",
+   "primary": false,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m750",
+   "trial": 3,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m750_scratch/m750_sumatrapdf_打印_r3_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    630.0,
+    50.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 12,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m751_t1": {
+   "id": "m751_t1",
+   "group": "sumatra_print",
+   "primary": false,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m751",
+   "trial": 1,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m751_scratch/m751_sumatrapdf_打印_r1_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    630.0,
+    50.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 12,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m751_t2": {
+   "id": "m751_t2",
+   "group": "sumatra_print",
+   "primary": false,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m751",
+   "trial": 2,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m751_scratch/m751_sumatrapdf_打印_r2_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    630.0,
+    50.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 12,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m751_t3": {
+   "id": "m751_t3",
+   "group": "sumatra_print",
+   "primary": false,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m751",
+   "trial": 3,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m751_scratch/m751_sumatrapdf_打印_r3_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    630.0,
+    50.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 12,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m752_t1": {
+   "id": "m752_t1",
+   "group": "sumatra_print",
+   "primary": true,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m752",
+   "trial": 1,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m752_scratch/m752_sumatrapdf_打印_r1_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    630.0,
+    50.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 12,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m752_t2": {
+   "id": "m752_t2",
+   "group": "sumatra_print",
+   "primary": true,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m752",
+   "trial": 2,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m752_scratch/m752_sumatrapdf_打印_r2_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    630.0,
+    50.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 12,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "m752_t3": {
+   "id": "m752_t3",
+   "group": "sumatra_print",
+   "primary": true,
+   "target_key": "sumatrapdf:打印",
+   "app": "sumatrapdf",
+   "suite": "m752",
+   "trial": 3,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m752_scratch/m752_sumatrapdf_打印_r3_base.png",
+   "gt_rect": [
+    30,
+    26,
+    28,
+    26
+   ],
+   "client_rect": [
+    2,
+    -6,
+    2558,
+    1389
+   ],
+   "json_pred_xy": [
+    630.0,
+    50.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       46.0,
+       42.0
+      ],
+      "logit": 3.4958
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       42.0,
+       42.0
+      ],
+      "logit": -1.1406
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       50.0,
+       46.0
+      ],
+      "logit": -1.4744
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       54.0,
+       46.0
+      ],
+      "logit": -2.3592
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       630.0,
+       50.0
+      ],
+      "logit": -2.6717,
+      "in_gt": false
+     },
+     "gt_best": {
+      "xy": [
+       38.0,
+       50.0
+      ],
+      "logit": -3.0316
+     },
+     "gt_rank_masked": 12,
+     "gt_margin_to_masked_top1": -0.3599,
+     "topk_hit_gt": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "writer_打印_t1": {
+   "id": "writer_打印_t1",
+   "group": "old_print",
+   "primary": false,
+   "target_key": "writer:打印",
+   "app": "writer",
+   "suite": "m749",
+   "trial": 1,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_打印_r1_base.png",
+   "gt_rect": [
+    177,
+    48,
+    33,
+    35
+   ],
+   "client_rect": [
+    2,
+    25,
+    2558,
+    1390
+   ],
+   "json_pred_xy": [
+    198.0,
+    66.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       194.0,
+       70.0
+      ],
+      "logit": 5.8544,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       194.0,
+       70.0
+      ],
+      "logit": 5.8544
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       194.0,
+       66.0
+      ],
+      "logit": 4.8253,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       194.0,
+       66.0
+      ],
+      "logit": 4.8253
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       70.0
+      ],
+      "logit": 5.0409,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       70.0
+      ],
+      "logit": 5.0409
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6712,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6712
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6682,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6682
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "writer_打印_t2": {
+   "id": "writer_打印_t2",
+   "group": "old_print",
+   "primary": false,
+   "target_key": "writer:打印",
+   "app": "writer",
+   "suite": "m749",
+   "trial": 2,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_打印_r2_base.png",
+   "gt_rect": [
+    177,
+    48,
+    33,
+    35
+   ],
+   "client_rect": [
+    2,
+    25,
+    2558,
+    1390
+   ],
+   "json_pred_xy": [
+    198.0,
+    66.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       194.0,
+       70.0
+      ],
+      "logit": 5.8544,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       194.0,
+       70.0
+      ],
+      "logit": 5.8544
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       194.0,
+       66.0
+      ],
+      "logit": 4.8253,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       194.0,
+       66.0
+      ],
+      "logit": 4.8253
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       70.0
+      ],
+      "logit": 5.0409,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       70.0
+      ],
+      "logit": 5.0409
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6712,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6712
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6682,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6682
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "writer_打印_t3": {
+   "id": "writer_打印_t3",
+   "group": "old_print",
+   "primary": false,
+   "target_key": "writer:打印",
+   "app": "writer",
+   "suite": "m749",
+   "trial": 3,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_打印_r3_base.png",
+   "gt_rect": [
+    177,
+    48,
+    33,
+    35
+   ],
+   "client_rect": [
+    2,
+    25,
+    2558,
+    1390
+   ],
+   "json_pred_xy": [
+    198.0,
+    66.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       194.0,
+       70.0
+      ],
+      "logit": 5.8544,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       194.0,
+       70.0
+      ],
+      "logit": 5.8544
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       194.0,
+       66.0
+      ],
+      "logit": 4.8253,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       194.0,
+       66.0
+      ],
+      "logit": 4.8253
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       70.0
+      ],
+      "logit": 5.0409,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       70.0
+      ],
+      "logit": 5.0409
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6712,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6712
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6682,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6682
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "calc_打印_t1": {
+   "id": "calc_打印_t1",
+   "group": "old_print",
+   "primary": false,
+   "target_key": "calc:打印",
+   "app": "calc",
+   "suite": "m749",
+   "trial": 1,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_打印_r1_base.png",
+   "gt_rect": [
+    177,
+    48,
+    33,
+    35
+   ],
+   "client_rect": [
+    2,
+    25,
+    2558,
+    1390
+   ],
+   "json_pred_xy": [
+    198.0,
+    66.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       194.0,
+       70.0
+      ],
+      "logit": 5.8544,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       194.0,
+       70.0
+      ],
+      "logit": 5.8544
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       194.0,
+       66.0
+      ],
+      "logit": 4.8253,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       194.0,
+       66.0
+      ],
+      "logit": 4.8253
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       70.0
+      ],
+      "logit": 5.0409,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       70.0
+      ],
+      "logit": 5.0409
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6712,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6712
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6682,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6682
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "calc_打印_t2": {
+   "id": "calc_打印_t2",
+   "group": "old_print",
+   "primary": false,
+   "target_key": "calc:打印",
+   "app": "calc",
+   "suite": "m749",
+   "trial": 2,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_打印_r2_base.png",
+   "gt_rect": [
+    177,
+    48,
+    33,
+    35
+   ],
+   "client_rect": [
+    2,
+    25,
+    2558,
+    1390
+   ],
+   "json_pred_xy": [
+    198.0,
+    66.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       194.0,
+       70.0
+      ],
+      "logit": 5.8544,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       194.0,
+       70.0
+      ],
+      "logit": 5.8544
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       194.0,
+       66.0
+      ],
+      "logit": 4.8253,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       194.0,
+       66.0
+      ],
+      "logit": 4.8253
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       70.0
+      ],
+      "logit": 5.0409,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       70.0
+      ],
+      "logit": 5.0409
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6712,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6712
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6682,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6682
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "calc_打印_t3": {
+   "id": "calc_打印_t3",
+   "group": "old_print",
+   "primary": false,
+   "target_key": "calc:打印",
+   "app": "calc",
+   "suite": "m749",
+   "trial": 3,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_打印_r3_base.png",
+   "gt_rect": [
+    177,
+    48,
+    33,
+    35
+   ],
+   "client_rect": [
+    2,
+    25,
+    2558,
+    1390
+   ],
+   "json_pred_xy": [
+    198.0,
+    66.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       194.0,
+       70.0
+      ],
+      "logit": 5.8544,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       194.0,
+       70.0
+      ],
+      "logit": 5.8544
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       194.0,
+       66.0
+      ],
+      "logit": 4.8253,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       194.0,
+       66.0
+      ],
+      "logit": 4.8253
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       70.0
+      ],
+      "logit": 5.0409,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       70.0
+      ],
+      "logit": 5.0409
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6712,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6712
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6682,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6682
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "impress_打印_t1": {
+   "id": "impress_打印_t1",
+   "group": "old_print",
+   "primary": false,
+   "target_key": "impress:打印",
+   "app": "impress",
+   "suite": "m749",
+   "trial": 1,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_impress_打印_r1_base.png",
+   "gt_rect": [
+    177,
+    48,
+    33,
+    35
+   ],
+   "client_rect": [
+    2,
+    25,
+    2558,
+    1390
+   ],
+   "json_pred_xy": [
+    198.0,
+    66.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       194.0,
+       70.0
+      ],
+      "logit": 5.8544,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       194.0,
+       70.0
+      ],
+      "logit": 5.8544
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       194.0,
+       66.0
+      ],
+      "logit": 4.8253,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       194.0,
+       66.0
+      ],
+      "logit": 4.8253
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       70.0
+      ],
+      "logit": 5.0409,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       70.0
+      ],
+      "logit": 5.0409
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6712,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6712
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6682,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6682
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "impress_打印_t2": {
+   "id": "impress_打印_t2",
+   "group": "old_print",
+   "primary": false,
+   "target_key": "impress:打印",
+   "app": "impress",
+   "suite": "m749",
+   "trial": 2,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_impress_打印_r2_base.png",
+   "gt_rect": [
+    177,
+    48,
+    33,
+    35
+   ],
+   "client_rect": [
+    2,
+    25,
+    2558,
+    1390
+   ],
+   "json_pred_xy": [
+    198.0,
+    66.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       194.0,
+       70.0
+      ],
+      "logit": 5.8544,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       194.0,
+       70.0
+      ],
+      "logit": 5.8544
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       194.0,
+       66.0
+      ],
+      "logit": 4.8253,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       194.0,
+       66.0
+      ],
+      "logit": 4.8253
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       70.0
+      ],
+      "logit": 5.0409,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       70.0
+      ],
+      "logit": 5.0409
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6712,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6712
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6682,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6682
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "impress_打印_t3": {
+   "id": "impress_打印_t3",
+   "group": "old_print",
+   "primary": false,
+   "target_key": "impress:打印",
+   "app": "impress",
+   "suite": "m749",
+   "trial": 3,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_impress_打印_r3_base.png",
+   "gt_rect": [
+    177,
+    48,
+    33,
+    35
+   ],
+   "client_rect": [
+    2,
+    25,
+    2558,
+    1390
+   ],
+   "json_pred_xy": [
+    198.0,
+    66.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       194.0,
+       70.0
+      ],
+      "logit": 5.8544,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       194.0,
+       70.0
+      ],
+      "logit": 5.8544
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       194.0,
+       66.0
+      ],
+      "logit": 4.8253,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       194.0,
+       66.0
+      ],
+      "logit": 4.8253
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       70.0
+      ],
+      "logit": 5.0409,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       70.0
+      ],
+      "logit": 5.0409
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6712,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6712
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6682,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       198.0,
+       66.0
+      ],
+      "logit": 4.6682
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "draw_打印_t1": {
+   "id": "draw_打印_t1",
+   "group": "old_print",
+   "primary": false,
+   "target_key": "draw:打印",
+   "app": "draw",
+   "suite": "m749",
+   "trial": 1,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_打印_r1_base.png",
+   "gt_rect": [
+    210,
+    48,
+    33,
+    35
+   ],
+   "client_rect": [
+    2,
+    25,
+    2558,
+    1390
+   ],
+   "json_pred_xy": [
+    230.0,
+    66.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 5.4648,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 5.4648
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 4.4931,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 4.4931
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 4.6304,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 4.6304
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 4.2607,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 4.2607
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       230.0,
+       66.0
+      ],
+      "logit": 4.0805,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       230.0,
+       66.0
+      ],
+      "logit": 4.0805
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "draw_打印_t2": {
+   "id": "draw_打印_t2",
+   "group": "old_print",
+   "primary": false,
+   "target_key": "draw:打印",
+   "app": "draw",
+   "suite": "m749",
+   "trial": 2,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_打印_r2_base.png",
+   "gt_rect": [
+    210,
+    48,
+    33,
+    35
+   ],
+   "client_rect": [
+    2,
+    25,
+    2558,
+    1390
+   ],
+   "json_pred_xy": [
+    230.0,
+    66.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 5.4648,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 5.4648
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 4.4931,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 4.4931
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 4.6304,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 4.6304
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 4.2607,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 4.2607
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       230.0,
+       66.0
+      ],
+      "logit": 4.0805,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       230.0,
+       66.0
+      ],
+      "logit": 4.0805
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  },
+  "draw_打印_t3": {
+   "id": "draw_打印_t3",
+   "group": "old_print",
+   "primary": false,
+   "target_key": "draw:打印",
+   "app": "draw",
+   "suite": "m749",
+   "trial": 3,
+   "path": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_打印_r3_base.png",
+   "gt_rect": [
+    210,
+    48,
+    33,
+    35
+   ],
+   "client_rect": [
+    2,
+    25,
+    2558,
+    1390
+   ],
+   "json_pred_xy": [
+    230.0,
+    66.0
+   ],
+   "candidates": {
+    "new_alone": {
+     "masked_top1": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 5.4648,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 5.4648
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687": {
+     "masked_top1": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 4.4931,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 4.4931
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m698": {
+     "masked_top1": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 4.6304,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 4.6304
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "new_plus_m687_m698": {
+     "masked_top1": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 4.2607,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       226.0,
+       66.0
+      ],
+      "logit": 4.2607
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    },
+    "m687_plus_m698_baseline": {
+     "masked_top1": {
+      "xy": [
+       230.0,
+       66.0
+      ],
+      "logit": 4.0805,
+      "in_gt": true
+     },
+     "gt_best": {
+      "xy": [
+       230.0,
+       66.0
+      ],
+      "logit": 4.0805
+     },
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "topk_hit_gt": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true,
+      "50": true
+     }
+    }
+   }
+  }
+ },
+ "decision": {
+  "criteria": {
+   "sumatra": "primary top1 >=5/6 AND all history top1 >=20/24",
+   "old_print": "old print 12 screens top1 >=11/12 AND each old print target >=2/3",
+   "selection": "lowest params, then primary hits desc, old hits desc, lower primary median rank"
+  },
+  "passing_candidates": [
+   "new_alone",
+   "new_plus_m687",
+   "new_plus_m698",
+   "new_plus_m687_m698"
+  ],
+  "selected_candidate": "new_alone",
+  "selected_params": 197360,
+  "training_ok": true,
+  "next_if_ok": "M757 prereg 23-target guarded live suite: 打印 -> selected candidate; 打开/媒体(M) Alt+M -> M687+M698 2-model; other 20 -> 6-model; union 6 frozen + new = 7x197,360=1,381,520 <=1e8; 0 train/0 collect; 69 trials; live criteria TBD in M757 prereg",
+  "next_if_partial": "record partial/negative; no live; do not repeat identical recipe blindly (per §5 route: e.g. oversample 打印, more diverse Sumatra states/data, or fine-tune recipe with new prereg); M749 primary unchanged"
+ }
+}
