@@ -1,6 +1,6 @@
 # H' Capstone — 小参数 screenshot-only grounded policy + 通用环境反馈（6 应用 23 目标最终证据与边界，M745 v1 → M753 v2）
 
-> 日期：2026-12-30（M745 v1.0 初版；M753 v2.0 最终 consolidation；docs-only 里程碑 consolidation，0 训练/0 采集/0 live eval）
+> 日期：2026-12-30（M745 v1.0 初版；M753 v2.0 最终 consolidation；M754 离线阻塞仪诊断补充边界精确指标；docs-only 里程碑 consolidation + offline diagnosis，0 训练/0 采集/0 live eval）
 > 范围：非画布通用 GUI（VLC、LibreOffice Writer/Calc/Impress/Draw、SumatraPDF）；离线 RTX 3060 12GB + 34GB RAM；所有 live 结果来自真实桌面截图与真实应用进程，临时 profile/scratch 隔离、仅清理自己进程/temp 文件；GIMP/QGIS 等用户应用未触碰。
 
 ## 0. 一句话结论（claim）
@@ -98,7 +98,7 @@
 ## 5. 已知边界（不含糊）
 | 边界 | 结果 | 诊断/证据 |
 |---|---|---|
-| SumatraPDF `打印` | **0/3 严格（23 目标套件唯一严格失败）；2 模型分支 restored 3/3** | GT [30,26,28,26]；M687 [90,34]、M689 [358,22]、M693 [38,14]、M698 [406,50]、M702 [38,14]、M740 [630,50]、M749/M752 2 模型 [630,50] 均不在 GT；保存 base 图 cross-checkpoint GT logits -4.6 至 -10.4，OOD 边界。M749 2 模型 pd_after 0.00805–0.00987 <0.01 无副作用、pd_restore 0.00802–0.00889 → restored 3/3；M752 2 模型 pd_after 0.00795–0.00983、pd_restore 0.00847–0.00988 → restored 3/3；M747 6 模型 [362,22] pd_restore 0.135–0.139 restored 0/3（错点击持久改变）；M746 6 模型 [362,22] pd_after 0.13414–0.14000、pd_restore 0.13445–0.14114 restored 0/3。 |
+| SumatraPDF `打印` | **0/3 严格（23 目标套件唯一严格失败）；2 模型分支 restored 3/3** | GT [30,26,28,26]；M687 [90,34]、M689 [358,22]、M693 [38,14]、M698 [406,50]、M702 [38,14]、M740 [630,50]、M749/M752 2 模型 [630,50] 均不在 GT。**M754 离线精确重放（24 张已有 base + 6 冻结 checkpoint，0 训练/0 采集/0 live，99.3s）**：6 个单 checkpoint 与全部 63 个均匀子集在主集 0/6（全 24 张 0/24）masked top1 命中 GT；按本轮可复现口径 GT 最佳格 logit 范围 -2.523（m698）至 -4.6284（m689），2 模型均值 GT 最佳 [38,50]（in GT）logit -3.0316、排名 12–14（median 13/230,400）、margin -0.3599、top-20 6/6 但 top1 [630,50]；6 模型均值 logit -3.8074、排名 38–41（median 39.5）、margin -0.7551、top-50 6/6 但 top1 [362,22]；弱 GT 信号但冻结内无 top1 修复信号（决策 PARTIAL weak/inconclusive，非 GO 非 NO_GO；旧 -4.6 至 -10.4 为不同口径，以 M754 精确重放为准）。M749 2 模型 pd_after 0.00805–0.00987 <0.01 无副作用、pd_restore 0.00802–0.00889 → restored 3/3；M752 2 模型 pd_after 0.00795–0.00983、pd_restore 0.00847–0.00988 → restored 3/3；M747 6 模型 [362,22] pd_restore 0.135–0.139 restored 0/3（错点击持久改变）；M746 6 模型 [362,22] pd_after 0.13414–0.14000、pd_restore 0.13445–0.14114 restored 0/3。 |
 | VLC `帮助(H) Alt+H` | 已修复：M746–M752 6 模型 3/3 严格 | M687 [142,38]/M698 [90,34] vs GT [388,23,57,22]（2 模型错菜单但 restored 3/3，operational 掩盖语义错）；M746/M747/M749/M750/M751/M752 6 模型分支 pred [418,34] in GT，3/3 严格；是 6 模型分支存在的关键理由。 |
 | Writer `直接导出为 PDF` | 已修复：M746/M747/M749/M750/M751 6 模型 3/3 严格；M752 pred GT 3/3 但 t2 恢复阈值微超（strict 2/3，目标 2/3 仍达标） | M687 [946,66]、M698 [942,66] vs GT [144,48,33,35]；6 模型 [162,66] in GT，pd_after 4.572–4.574（#32770 导出窗），pd_r 0.0–0.00334；M752 t2 pd_r 0.10635 restored False（pred_in_gt 3/3，t1/t3 严格）。 |
 | Impress `拼写` | 0/6 严格 | 拼写流程持久改变右侧格式/布局属性（16:9屏幕→用户、布局+1行，pd_restore 0.551–0.552），Esc×2/WM_CLOSE 无法还原；已按 §5 放弃，未纳入 23 目标套件。 |
@@ -138,6 +138,7 @@
   - `experiments/computer_use/m751_minimal6_routed_suite_v12_guarded.py` → `results/computer_use/m751_minimal6_routed_suite_v12_guarded.json` / `M751_RESULTS.md`（`M751_PREREG.md`）
   - `experiments/computer_use/m752_minimal6_routed_suite_v13_guarded.py` → `results/computer_use/m752_minimal6_routed_suite_v13_guarded.json` / `M752_RESULTS.md`（`M752_PREREG.md`）
 - **本 capstone 更新（M753）**：`results/paper/H_PRIME_CAPSTONE_20261230.md`（v2.0）、`results/paper/M753_PREREG.md`。
+- **M754 后续离线阻塞仪诊断**：`experiments/computer_use/m754_sumatra_print_ood_offline_diagnosis.py` → `results/computer_use/m754_sumatra_print_ood_offline_diagnosis.json` / `M754_RESULTS.md`（预注册 `M754_PREREG.md`；0 训练/0 采集/0 live/桌面未触碰）；边界精确指标见 §5，主结果 M749 不变，下一步 M755 定向 SumatraPDF `打印` 新数据采集（新路线预注册，显式放弃 Sumatra holdout 口径）。
 - **冻结 checkpoint（各 197,360 params，旧中文 vocab80）**：`artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_gui_ground_m687_crop_v5.pt`、`policy_gui_ground_m689_crop_v5_seed1.pt`、`policy_gui_ground_m690_crop_v7.pt`、`policy_gui_ground_m693_crop_v8.pt`、`policy_gui_ground_m698_crop_v10.pt`、`policy_gui_ground_m702_crop_v11_dedup.pt`。
-- **链式事件**：`GOAL_MILESTONES.md` v3.108–v3.170；`M5_REAL_GUI_REPORT.md` v3.126–v3.197；`M486_CLAIM_GAP_ANALYSIS.md` 2026-12-29/30 各条；`AUTONOMY_STATE.json` goal_metrics.general_gui_benchmark m717–m753。
+- **链式事件**：`GOAL_MILESTONES.md` v3.108–v3.171；`M5_REAL_GUI_REPORT.md` v3.126–v3.198；`M486_CLAIM_GAP_ANALYSIS.md` 2026-12-29/30 各条；`AUTONOMY_STATE.json` goal_metrics.general_gui_benchmark m717–m754。
 - **安全清理记录**：M735（`M735_RESULTS.md` §1）；M752 robustness 记录见 `M752_RESULTS.md`；所有 live 脚本仅 `kill_tree` 自己启动进程、删除自己的 temp profile/PDF、不触碰 explorer/GIMP/QGIS；capture_uia 只读取 GT 与 Impress 模板关闭；截图/scratch 仅存 `artifacts/computer_use/m5v/`，不采集/训练全桌面截图。

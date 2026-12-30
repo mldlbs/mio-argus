@@ -1,20 +1,20 @@
 {
- "version": 1011,
- "updated": "2026-12-30T14:44:52",
- "last_run": "2026-12-30T14:44:52",
+ "version": 1012,
+ "updated": "2026-12-30T15:16:56",
+ "last_run": "2026-12-30T15:16:56",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M754-sumatra-print-ood-offline-diagnosis-and-next-route-prereg",
-  "what": "M754 blocking-instrument offline diagnosis (0 training/0 collection/0 live eval/desktop-free): using the saved M749/M752 base screenshots and frozen 6 checkpoints only, quantify why SumatraPDF 打印 is 0/3 strict (GT [30,26,28,26]): full-screen sliding GT logit/rank and margin per checkpoint, masked top-k/candidate hit positions, whether any offline-only guard/route/calibration has GT signal, and whether a new targeted data/feedback route is required; write results/paper/M754_PREREG.md for the next route (e.g., targeted SumatraPDF toolbar capture or new general feedback/semantic verifier) or record a blocker if frozen checkpoints have no GT signal. Do not run another minimal-6-model live retry; do not modify prior result JSONs.",
-  "moves": "blocking-instrument for H' strict grounding / apps: resolve or bound the sole remaining strict boundary SumatraPDF 打印 (0/3) before any new data/compute route; no new live metric claimed in this step",
-  "expected_delta": "offline diagnosis report quantifying per-checkpoint GT logit/rank/margin and candidate hits for SumatraPDF 打印, plus explicit go/no-go prereg for the next route or blocker record; 0 train/0 collect/0 live; M749 primary metrics unchanged",
-  "stop_rule": "offline saved-data/frozen-checkpoint analysis only; no training/collection/live/desktop; do not change prior results; if frozen checkpoints have no GT signal and no feasible new route, record blocker and do not repeat SumatraPDF 打印 trials; check_status_numbers + named commit/push",
-  "why": "M753 capstone v2.0 frozen; M749 is final best complete (22/23 targets, 66/69 strict, restored 69/69, infer median 2.95s); M750-M752 minimal-6-model efficiency route stopped per §5 after 3 joint-criterion failures; SumatraPDF 打印 is the sole remaining strict boundary 0/3; an offline blocking-instrument diagnosis is needed before any new route/data/prereg",
-  "cost": "offline analysis ~5-10min, 0 train/0 collect/0 live; today 2026-12-30 train 0/600min, collect 0",
-  "needs_desktop": false
+  "id": "M755-sumatra-print-targeted-data-collection",
+  "what": "M755 next-route prereg + targeted SumatraPDF `打印` toolbar data collection (collection-only; write results/paper/M755_PREREG.md BEFORE executing; 0 training/0 live; desktop probe first; if desktop unavailable abort and retain M754 blocker): launch own maximized SumatraPDF window with own minimal temporary PDF and collect new screenshots + UIA GT annotations across varied UI states (main toolbar, menu/hamburger, different PDF/document states; no printing/saving side effects/with existing user docs; own temp profile/PDF only, kill own process only). Target >=12 distinct 2560x1440 screens, >=200 annotation rows, >=12 `打印` GT boxes (GT [30,26,28,26] style) plus toolbar controls; save screenshots under artifacts/computer_use/m5v/noncanvas_m672/m755_capture/ (or M755 scratch) and annotations to results/computer_use/m755_sumatra_toolbar_dataset.json. Explicitly record that training on SumatraPDF means SumatraPDF is no longer an explicit holdout (targeted augmentation/in-domain); M749 primary result stays unchanged. Do NOT train a model or run live 23-target eval in M755; next M756 prereg trains a new 197,360-param GuiGroundV5 checkpoint from combined existing+new data and validates offline on saved M749/M752 base screenshots before any live prereg.",
+  "moves": "H' apps / strict grounding (new data lever): close the sole strict boundary SumatraPDF `打印` 0/3 (M754 weak frozen signal, no top1 recovery across 63 uniform subsets) by collecting targeted new annotated training screens; no new live metric in M755; enables M756 offline training/eval",
+  "expected_delta": "new targeted dataset >=12 distinct 2560x1440 SumatraPDF screens, >=200 UIA GT annotation rows, including >=12 `打印` GT boxes and toolbar controls; 0 training/0 live; M749 primary metrics unchanged (22/23 targets, 66/69 strict, restored 69/69, infer median 2.95s); next M756 offline train/eval prereg",
+  "stop_rule": "collection-only, prereg M755_PREREG.md first, desktop probe required; if desktop unavailable -> abort and keep M754 blocker; if <12 distinct valid screens or <12 valid 打印 GT boxes / annotation schema invalid -> record partial and do NOT train; only own SumatraPDF process/temp PDF/profile, kill own pids, no explorer/GIMP/QGIS/user docs/credentials; no training/live/other collection; save only under named scratch/artifacts; check_status_numbers + named commit/push",
+  "why": "M754 offline diagnosis found weak GT region signal but zero top1 recovery under all single checkpoints/63 uniform subsets (decision PARTIAL weak/inconclusive; GO=false, NO_GO=false); per prereg need explicit next-route prereg before any collection/training/live, and do not repeat frozen Sumatra 打印 live trials; targeted new data is the concrete lever to fix the sole strict boundary (explicitly dropping Sumatra holdout status); 10^10 offline boundary unchanged",
+  "cost": "live data collection ~5-10min, 0 training, 1 collection session (today 2026-12-30 collect 0; collect_cap unlimited); needs desktop=True",
+  "needs_desktop": true
  },
  "attempts": [
   {
@@ -5041,6 +5041,11 @@
    "date": "2026-12-30",
    "action": "M753 H' capstone v2.0 docs-only final consolidation (no new experiment/live/training/collection): updated capstone with M749 final best complete, M740 baseline, M746-M752 ledger + minimal-route §5 stop, Qwen 8B fair comparison, exact honesty ratios/boundaries; synced GOAL/report/M486/state; wrote M753_PREREG",
    "result": "docs-only success: M749 final best complete (22/23 targets 66/69 strict 69/69 restored guard 0 infer median 2.95s); minimal-6 route stopped per §5 after M750/M751/M752 3 joint-criterion failures (infer median 1.23/0.93/1.08s<=1.3 but restored 69/66/67); M740 baseline 20/21 60/63 restored 63/63; Qwen 8B best 6/63 2/21; 10^10 offline boundary untested; 0 train/0 collect/0 live; next M754 offline blocking-instrument diagnosis; commit/push named docs+state"
+  },
+  {
+   "date": "2026-12-30",
+   "action": "M754 offline blocking-instrument diagnosis of SumatraPDF 打印 OOD boundary (existing saved base screenshots 24 total/6 primary + 6 frozen checkpoints; 0 train/0 collect/0 live/desktop untouched; exact M749 sliding/client mask replication; per-checkpoint GT logit/rank/margin/top-k, 2/6 ensembles, 63 uniform subset scan)",
+   "result": "754-ok instrumentation; decision PARTIAL weak/inconclusive frozen signal: 0/6 (0/24 all) top1 GT hits for all 6 checkpoints and 63 subsets; 2model GT best [38,50] in GT logit -3.0316 rank 12-14 median13 margin -0.3599 top20 6/6; 6model rank 38-41 median39.5 margin -0.7551 top50 6/6; offline 2model [630,50] matches live 6/6; GO=false NO_GO=false; frozen-only recovery insufficient; M749 primary unchanged; capstone boundary exact metrics updated; next M755 targeted SumatraPDF 打印 data collection prereg+collection (Sumatra no longer holdout)"
   }
  ],
  "blockers": [
@@ -5079,7 +5084,8 @@
   "H' final: SumatraPDF 打印 remains 0/3 strict across frozen 6 checkpoints (GT [30,26,28,26] OOD, GT logits -4.6 to -10.4); 2-model branch restored 3/3 with pd_after<0.01 no side effect; sole strict boundary in 23-target suite",
   "H' final: generic environment feedback semantic blind spot (operational/reversible != semantic strict success; offline GT/task oracle required for strict evaluation)",
   "H' final: minimal-6-model efficiency route stopped per §5 after 3 consecutive joint-criterion failures (M750/M751/M752; infer median 1.23/0.93/1.08s<=1.3 but restored 69/66/67); M749 retained as final best complete (22/23 targets, 66/69 strict, restored 69/69, infer median 2.95s)",
-  "H' final: Impress 拼写 side-effect boundary excluded per §5 (persistent sidebar format/layout change, pd_restore ~0.55); screenshot-only general GUI NOT solved (old vocab80 static/menu 6 apps/23 targets, fixed non-learned routing)"
+  "H' final: Impress 拼写 side-effect boundary excluded per §5 (persistent sidebar format/layout change, pd_restore ~0.55); screenshot-only general GUI NOT solved (old vocab80 static/menu 6 apps/23 targets, fixed non-learned routing)",
+  "M754 frozen-only SumatraPDF 打印 recovery diagnosis partial: weak GT region signal (2model GT best [38,50] in GT logit -3.0316 rank 12-14 median 13/230,400 margin -0.3599 top20 6/6; 6model rank 38-41 median 39.5 margin -0.7551 top50 6/6) but 0/6 primary (0/24 all) top1 hits for all 6 checkpoints and 63 uniform subsets -> GO=false NO_GO=false; do not repeat frozen Sumatra 打印 live trials; M755 targeted new data collection prereg/enable new 197k checkpoint training"
  ],
  "budget": {
   "date": "2026-12-30",
@@ -6100,7 +6106,8 @@
   "m751_minimal6_partial_22of23_infer_median_0.93_calc_fixed_env_transients": "M751 MINIMAL-6-MODEL ROUTING V12 PARTIAL (22/23 targets 95.65%, strict 63/69, operational 63/69, restored 66/69, guard 0, nonown 0, 0 train/0 collect, 1436.0s ~23.9min, infer median 0.93s <=1.3 ACHIEVED, 3.2x faster than M749 2.95s): Calc 打印 fixed 3/3 strict (pred [198,66] in GT [177,48,33,35], pd_after 2.382, pd_restore 0.00046-0.0014, infer 0.77-0.78s) validating M750 0/3 was 1.2s post-click wait too short. VLC 7/7 21/21 strict; Writer 4 11/12 (直接导出为 PDF t1 window_not_found 35s LO launch timeout, t2/t3 strict); Calc 5/5 15/15; Impress 2 4/6 (PDF t3 pred GT but restored False pd_restore 3.82942 because base screenshot contained external Sunlogin remote-desktop notification overlay 向日葵远程控制 DESKTOP-H8IDHNV 正在远程桌面 2026/12/30 13:25:46 好的 disappeared by restore; 打印 t1 window_not_foreground); Draw 3/3 9/9; Sumatra 打开 3/3 strict [18,38], 打印 0/3 strict restored 3/3. Three transient failures cause strict 63/69/restored 66/69 <68 criterion -> partial; M749 remains best complete. Budget 2026-12-30 train 0/600min collect 0. GOAL v3.168 report v3.195 state v1008 check_status_numbers OK push OK unpushed 0. Next M752 v13 environment robustness: base double-screenshot stability gate (0.6s apart, pd>0.01 retry <=5), LO launch timeout 35->60s, ensure_fg retry <=3 (0.5s); 23 targets x3=69 trials; 752-ok if >=22/23 targets >=2/3 strict AND restored>=68/69 AND guard=0 AND nonown=0 AND infer_median<=1.3s; expected 22/23, 66/69, restored 69/69, infer median ~0.9-1.0s; ~25-27min live.",
   "m752_prep_prereg_script_anti_jitter": "M752 PREP ONLY (anti-jitter: run start 2026-12-30 13:39:32 vs last_run 2026-12-30T13:34:49 = 4m43s <20min -> no live eval/training/collection this run). Wrote results/paper/M752_PREREG.md + experiments/computer_use/m752_minimal6_routed_suite_v13_guarded.py (from M751: same routing/waits + robust stable_base_screenshot dual-frame gate max5 x0.6s pd<=0.01; LO launch timeout 35->60s; ensure_fg retry <=3 x 0.5s; records base_stability_tries/foreground_tries; verdict 752-ok if ok_targets>=22 AND total_rs>=68 AND guard=0 AND nonown=0 AND infer_median<=1.3s). py_compile OK. Budget unchanged 2026-12-30 train 0/600min collect 0. M752 queued next run >=20min after this last_run.",
   "m752_minimal6_v13_partial_22of23_infer_1.08_restored_67of69_3fail_stop": "M752 MINIMAL-6-MODEL ROUTING V13 ENV-ROBUSTNESS RETRY PARTIAL (22/23 targets 95.65%, strict 64/69, operational 64/69, restored 67/69 (1 short of 68), guard 0, nonown 0, errors 0, 0 train/0 collect, 1651.8s ~27.5min, infer median 1.08s <=1.3, 2.7x faster than M749 2.95s): robustness fixes worked (no window_not_found/not_foreground; base_stability_tries all 1; foreground_tries all 1; no external overlay event). VLC 7/7 21/21 strict; Writer 4 11/12 (直接导出为 PDF t2 pred GT but pd_restore 0.10635 false, target 2/3 met); Calc 5 14/15 (查找与替换 t1 pred GT pd_after 1.48024 pd_restore 0.10581 false, target 2/3 met; 打印 3/3 strict); Impress 2/2 6/6 strict; Draw 3/3 9/9; Sumatra 打开 3/3 strict [18,38], 打印 0/3 strict boundary restored 3/3. §5 3 consecutive minimal-route failures (M750 21/23 restored 69 median 1.23; M751 22/23 restored 66 median 0.93; M752 22/23 restored 67 median 1.08) -> STOP minimal route live retries; keep M749 (22/23 targets, 66/69 strict, operational 66/69, restored 69/69, guard 0, median 2.95s) as final best complete result. Budget 2026-12-30 train 0/600min collect 0. GOAL v3.169 report v3.196 state v1010 check_status_numbers OK push OK unpushed 0. Next M753 docs-only H' capstone update consolidating M746-M752, 8B fair comparison, 10^10 offline boundary, safety/privacy, final claims; no more minimal-route live retries unless new lever.",
-  "m753_h_prime_capstone_v2_final_consolidation_docs_only": "M753 DOCS-ONLY H' CAPSTONE v2.0 FINAL CONSOLIDATION (0 training/0 collection/0 live eval; anti-jitter window run start ~2026-12-30 14:40 vs last_run 2026-12-30T14:39:05 <20min allowed docs only): updated results/paper/H_PRIME_CAPSTONE_20261230.md v1.0->v2.0 confirming M749 as FINAL BEST COMPLETE live result (6 frozen checkpoints union 1,184,160 <=1e8; fixed target-word routing 打开/打印/媒体->2-model M687+M698 394,720, other 20->6-model; 6 apps/23 targets x3=69 trials: 22/23 targets (95.65%), 66/69 strict (95.65%), 66/69 op, 69/69 restored (100%), guard 0, nonown 0, infer 0.97-3.48s median 2.95s, 1478.1s; sole strict boundary SumatraPDF 打印 0/3 restored 3/3). Recorded full M740 2-model baseline (20/21 targets 60/63 strict restored 63/63 infer 0.76-0.98s) and M746-M752 ledger: M746 6-model 21/23 63/69 strict restored 66/69; M747 v8 22/23 66/69 strict restored 66/69; M748 v9 partial 20/23 57/69 strict restored 60/69; M750 minimal-6 partial 21/23 63/69 strict 64/69 op restored 69/69 median 1.23s; M751 v12 partial 22/23 63/69 strict restored 66/69 median 0.93s (Calc 打印 3/3 fixed; 3 env transients); M752 v13 partial 22/23 64/69 strict 64/69 op restored 67/69 errors [] median 1.08s (Writer PDF t2 pd_r 0.10635 + Calc find t1 pd_r 0.10581) -> per §5 3 consecutive minimal-route joint-criterion failures STOP minimal-route live retries; M749 remains primary, M750-M752 partial/blocker. Updated Qwen3-VL-8B 4-bit fair comparison (M741-M744 same 63 screenshots/21 targets: 800x450 static/live 1/63 0/21 targets; 1600x900 static/live 6/63 9.52% 2/21 targets vs M740 60/63 20/21), exact param/storage/latency honesty (union ~6,750x params vs 8B / 2-model ~20,300x; files ~4.78MB vs 17.55GB cache ~3,670x; live latency ~1.2-4x branch-dependent, NOT 1/100; M4 synthetic ~1/112 separate), 10^10 offline-unavailable untested boundary, M735 security incident/cleanup + client-area guard, all boundaries and claims/non-claims. Created results/paper/M753_PREREG.md; synced GOAL v3.170, report v3.197, M486 bullet, state v1011; budget unchanged 2026-12-30 train 0/600min collect 0. Next M754 queued: offline blocking-instrument diagnosis of SumatraPDF 打印 OOD boundary using saved screenshots/frozen checkpoints + next-route prereg; no more minimal-route live retries; 0 train/0 collect/0 live."
+  "m753_h_prime_capstone_v2_final_consolidation_docs_only": "M753 DOCS-ONLY H' CAPSTONE v2.0 FINAL CONSOLIDATION (0 training/0 collection/0 live eval; anti-jitter window run start ~2026-12-30 14:40 vs last_run 2026-12-30T14:39:05 <20min allowed docs only): updated results/paper/H_PRIME_CAPSTONE_20261230.md v1.0->v2.0 confirming M749 as FINAL BEST COMPLETE live result (6 frozen checkpoints union 1,184,160 <=1e8; fixed target-word routing 打开/打印/媒体->2-model M687+M698 394,720, other 20->6-model; 6 apps/23 targets x3=69 trials: 22/23 targets (95.65%), 66/69 strict (95.65%), 66/69 op, 69/69 restored (100%), guard 0, nonown 0, infer 0.97-3.48s median 2.95s, 1478.1s; sole strict boundary SumatraPDF 打印 0/3 restored 3/3). Recorded full M740 2-model baseline (20/21 targets 60/63 strict restored 63/63 infer 0.76-0.98s) and M746-M752 ledger: M746 6-model 21/23 63/69 strict restored 66/69; M747 v8 22/23 66/69 strict restored 66/69; M748 v9 partial 20/23 57/69 strict restored 60/69; M750 minimal-6 partial 21/23 63/69 strict 64/69 op restored 69/69 median 1.23s; M751 v12 partial 22/23 63/69 strict restored 66/69 median 0.93s (Calc 打印 3/3 fixed; 3 env transients); M752 v13 partial 22/23 64/69 strict 64/69 op restored 67/69 errors [] median 1.08s (Writer PDF t2 pd_r 0.10635 + Calc find t1 pd_r 0.10581) -> per §5 3 consecutive minimal-route joint-criterion failures STOP minimal-route live retries; M749 remains primary, M750-M752 partial/blocker. Updated Qwen3-VL-8B 4-bit fair comparison (M741-M744 same 63 screenshots/21 targets: 800x450 static/live 1/63 0/21 targets; 1600x900 static/live 6/63 9.52% 2/21 targets vs M740 60/63 20/21), exact param/storage/latency honesty (union ~6,750x params vs 8B / 2-model ~20,300x; files ~4.78MB vs 17.55GB cache ~3,670x; live latency ~1.2-4x branch-dependent, NOT 1/100; M4 synthetic ~1/112 separate), 10^10 offline-unavailable untested boundary, M735 security incident/cleanup + client-area guard, all boundaries and claims/non-claims. Created results/paper/M753_PREREG.md; synced GOAL v3.170, report v3.197, M486 bullet, state v1011; budget unchanged 2026-12-30 train 0/600min collect 0. Next M754 queued: offline blocking-instrument diagnosis of SumatraPDF 打印 OOD boundary using saved screenshots/frozen checkpoints + next-route prereg; no more minimal-route live retries; 0 train/0 collect/0 live.",
+  "m754_sumatra_print_ood_offline_diagnosis_partial_weak_signal": "M754 OFFLINE BLOCKING-INSTRUMENT DIAGNOSIS (0 train/0 collect/0 live/desktop untouched; 99.3s GPU offline) for SumatraPDF 打印 OOD boundary: read 24 existing saved base screenshots (M740-M752; primary M749/M752 6) and 6 frozen checkpoints (union 1,184,160 <=1e8; target 打印 idx12; exact M749/M736 sliding raw_max stride 128x96 cell4px 512x288 + client mask [2,-6,2558,1389]). Exact replication: offline 2model mean masked top1 [630,50] matches M749/M752 live pred_xy 6/6; 6model [362,22] matches M746/M747; 24 images all 2560x1440 and near-identical (mean abs diff <=0.0212/255, norm <=8.3e-5 vs m749_t1). Results: all 6 single checkpoints and all 63 uniform nonempty subsets have 0/6 primary (0/24 all) masked top1 GT hits. Weak GT signal exists: 2model M687+M698 GT best [38,50] (in GT [30,26,28,26]) logit -3.0316, masked rank 12-14 (median 13/230,400), margin -0.3599 vs top1 [630,50] (-2.6717), top20 hit 6/6 (top10 0/6); 6model GT best [38,50] logit -3.8074, rank 38-41 (median 39.5), margin -0.7551, top50 6/6 (top20 0/6); m698 top1 [406,50] rank14-16 margin -0.7248 top20 6/6; others m687 rank33/-1.02, m689 rank90/-1.70, m690 rank327/-4.14, m693 rank372.5/-4.39, m702 rank106/-2.62; subsets best still 2model rank13/-0.36, 3model m687+m689+m698 rank17/-0.71; no subset top1 hit. Prereg decision: GO requires max primary top1 hits>=5 or best median rank<=3+margin>=-0.5 (actual 0 hits, rank13) -> GO=false; NO_GO requires best rank>20 or best margin<-2.0 (actual rank13, margin -0.36) -> NO_GO=false => PARTIAL weak/inconclusive frozen signal. Frozen-only recovery insufficient; do NOT repeat frozen Sumatra 打印 live trials; M749 final best complete unchanged (22/23 targets, 66/69 strict, 69/69 restored, guard0, infer median 2.95s); Sumatra 打印 still 0/3 strict restored 3/3. Capstone boundary row updated with exact replay metrics (old -4.6 to -10.4 was different lens; new per-checkpoint GT best logit -2.523 to -4.6284, 2model -3.0316, 6model -3.8074). Next M755: explicit prereg + targeted SumatraPDF 打印 toolbar new data collection (collection-only 0 train/0 live; >=12 distinct 2560x1440 screens, >=200 UIA GT annotations, >=12 打印 GT boxes; explicitly Sumatra no longer held-out -> targeted augmentation/in-domain; desktop probe first; own temp PDF/profile/process only; no explorer/GIMP/QGIS; then M756 prereg train new 197k checkpoint + offline validation before any live). Budget today 2026-12-30 unchanged train 0/600min collect 0. GOAL v3.171 report v3.198 state v1012 check_status_numbers OK commit/push named files."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -18680,6 +18687,106 @@
     },
     "capstone": "results/paper/H_PRIME_CAPSTONE_20261230.md v2.0",
     "evidence": "H_PRIME_CAPSTONE_20261230.md, M753_PREREG.md, M749_RESULTS.md, M752_RESULTS.md"
+   },
+   "m754_sumatra_print_ood_offline_diagnosis": {
+    "date": "2026-12-30",
+    "status": "754-ok_instrumentation_decision_partial_weak_inconclusive_frozen_signal",
+    "verdict_instrument": "754-ok",
+    "decision": "PARTIAL_weak_or_inconclusive_frozen_signal (GO=false, NO_GO=false)",
+    "seconds": 99.3,
+    "train": 0,
+    "collect": 0,
+    "live": 0,
+    "desktop_untouched": true,
+    "images_total": 24,
+    "images_primary": 6,
+    "primary_suites": [
+     "m749",
+     "m752"
+    ],
+    "checkpoints": 6,
+    "union_params": 1184160,
+    "vocab80": true,
+    "replication": "offline 2-model mean masked top1 [630,50] matches M749/M752 live pred_xy 6/6; 6-model mean [362,22] matches M746/M747; images 2560x1440 nearly identical (mean abs diff <=0.0212/255, norm <=8.3e-5 vs m749_t1)",
+    "primary_metrics": {
+     "2model_m687_m698": {
+      "top1_xy": [
+       630,
+       50
+      ],
+      "top1_logit": -2.6717,
+      "top1_hits_gt": "0/6",
+      "gt_best_xy": [
+       38,
+       50
+      ],
+      "gt_best_logit": -3.0316,
+      "gt_rank_median": 13,
+      "gt_rank_range": [
+       12,
+       14
+      ],
+      "gt_margin": -0.3599,
+      "top20_hits": "6/6",
+      "top50_hits": "6/6",
+      "top10_hits": "0/6"
+     },
+     "6model_all": {
+      "top1_xy": [
+       362,
+       22
+      ],
+      "top1_logit": -3.0522,
+      "top1_hits_gt": "0/6",
+      "gt_best_xy": [
+       38,
+       50
+      ],
+      "gt_best_logit": -3.8074,
+      "gt_rank_median": 39.5,
+      "gt_rank_range": [
+       38,
+       41
+      ],
+      "gt_margin": -0.7551,
+      "top20_hits": "0/6",
+      "top50_hits": "6/6"
+     },
+     "m698_crop_v10": {
+      "top1_xy": [
+       406,
+       50
+      ],
+      "top1_logit": -1.7981,
+      "top1_hits_gt": "0/6",
+      "gt_best_logit": -2.523,
+      "gt_rank_median": 14,
+      "gt_rank_range": [
+       14,
+       16
+      ],
+      "gt_margin": -0.7248,
+      "top20_hits": "6/6"
+     },
+     "other_checkpoints": {
+      "m687_crop_v5": "top1 [90,34] rank33 margin -1.0177",
+      "m689_seed1": "top1 [358,22] rank90 margin -1.7027",
+      "m690_crop_v7": "top1 [38,14]/[1054,206] rank327 margin -4.1397",
+      "m693_crop_v8": "top1 [38,14]/[1054,206] rank372.5 margin -4.3851",
+      "m702_dedup": "top1 [38,14] rank106 margin -2.6226"
+     },
+     "subsets_63_uniform": {
+      "primary_top1_hits": "0/6 for all 63 subsets",
+      "all_top1_hits": "0/24 for all 63 subsets",
+      "best_subset": "m687_crop_v5+m698_crop_v10 rank median 13 margin -0.3599; next m698 rank14 -0.7248; 3model m687+m689+m698 rank17 -0.7122"
+     }
+    },
+    "all_24_check": "same as primary: 2model 0/24 top1 hits rank median13 margin -0.3599 top20 24/24; 6model 0/24 top1 hits rank median40 margin -0.7551 top50 24/24; single checkpoints 0/24 top1 hits",
+    "interpretation": "weak GT region signal only (2model GT best in GT at [38,50], rank 12-14/230,400, margin -0.36, top20 6/6; m698 top20 6/6) but zero top1 recovery under all single checkpoints and all 63 uniform subsets -> frozen-only recovery insufficient; PARTIAL weak/inconclusive; do not repeat frozen Sumatra print live trials",
+    "primary_result_unchanged": "M749 final best complete: 22/23 targets, 66/69 strict, 69/69 restored, guard 0, nonown 0, infer median 2.95s, 1478.1s",
+    "capstone_update": "H_PRIME_CAPSTONE_20261230.md boundary row updated with M754 exact replay metrics (old -4.6 to -10.4 different lens; new per-checkpoint -2.523 to -4.6284, 2model -3.0316, 6model -3.8074); primary unchanged",
+    "next": "M755 prereg + targeted SumatraPDF 打印 toolbar new data collection (collection-only 0 train/0 live; >=12 distinct 2560x1440 screens, >=200 annotations, >=12 打印 GT; explicit Sumatra no longer held-out; desktop probe/safety; own temp files/process only)",
+    "evidence": "m754_sumatra_print_ood_offline_diagnosis.json, M754_RESULTS.md, M754_PREREG.md"
    }
   }
  },
