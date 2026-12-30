@@ -1,0 +1,412 @@
+{
+ "status": "ok",
+ "verdict": "partial",
+ "meta": {
+  "note": "M779 NPP combined chain (0 training/0 collection; 1 live session): single frozen M765 recipe v2 checkpoint policy_gui_ground_m765_npp_v2.pt (V_task=12, 188,588 params, split=fresh; no training); own NPP -multiInst -nosession + own scratch ASCII doc m779_live_doc.txt (2x M770_OLD, CRLF, len47, sha 7f39230c...; recreated per trial/deleted); per trial same own NPP/doc: Part1 3-step reversible menu sequence File->View->Settings (M776 protocol pure screenshot-only sliding mask [2,0,2558,1390], baseline stability, menu opened verify, Esc, restore loop<=3 pd_restore<0.05); Part2 Replace All reversible multi-step disk closed loop (M773 protocol: Ctrl+H own Replace dialog, screenshot-only ground Find what:/Replace with:/Replace All; input A UIA Edit set_edit_text+readback==token; B clipboard save/restore fallback only text/empty never log immediate restore; C no readback -> no Replace All click; forward exact expected_forward NEW=2/OLD=0; reverse exact original bytes/sha256; own kill_tree after-kill exact original; temp delete; cleanup/guard0/nonown0/errors[]).",
+  "seconds": 27.5,
+  "state_version_before": 1043,
+  "budget_before": {
+   "date": "2026-12-31",
+   "train_runs_today": 1,
+   "train_minutes_today": 1.95,
+   "train_minutes_cap": 600,
+   "nonworkday_train_runs_cap": 3,
+   "cap_basis": "2026-12-30 is weekday: <=600 training minutes/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
+   "collect_sessions_today": 0,
+   "collect_cap": null,
+   "collect_cap_note": "unlimited per user approval 2026-12-20 (docs/AUTONOMY.md v1.8)",
+   "live_sessions_today": 6
+  },
+  "no_training": true,
+  "no_collection": true,
+  "desktop_probe_size": [
+   2560,
+   1440
+  ],
+  "checkpoint": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_gui_ground_m765_npp_v2.pt",
+  "checkpoint_bytes": 759781,
+  "arch": "GuiGroundV5",
+  "params": 188588,
+  "vocab_size": 12,
+  "split": "fresh",
+  "trials": 3,
+  "menu_sequence": [
+   "File",
+   "View",
+   "Settings"
+  ],
+  "menu_steps_total": 9,
+  "replace_phases_total": 6,
+  "tokens": {
+   "old": "M770_OLD",
+   "new": "M770_NEW"
+  },
+  "original_sha256": "7f39230cb07aeee571bf0722b10640836fd80130526c63ebbea73dfc0afa57b1",
+  "original_len": 47,
+  "menu_gt": {
+   "File": [
+    0,
+    23,
+    33,
+    19
+   ],
+   "View": [
+    122,
+    23,
+    41,
+    19
+   ],
+   "Settings": [
+    302,
+    23,
+    60,
+    19
+   ]
+  },
+  "control_gt": {
+   "Find what:": [
+    1086,
+    602,
+    226,
+    21
+   ],
+   "Replace with:": [
+    1086,
+    631,
+    255,
+    21
+   ],
+   "Replace All": [
+    1419,
+    660,
+    137,
+    23
+   ]
+  },
+  "mask_rect": [
+   2,
+   0,
+   2558,
+   1390
+  ],
+  "criteria": {
+   "gate_m778_prereg_exists": true,
+   "trials_completed_3": true,
+   "no_training_no_collection": true,
+   "combined_chain_trials_ge_2": false,
+   "menu_step_strict_ge_8_of_9": false,
+   "menu_restored_eq_9": false,
+   "menu_pred_in_client_eq_9": false,
+   "replace_all_predictions_eq_6": false,
+   "replace_all_in_gt_ge_5": false,
+   "input_readback_all_ok": true,
+   "clipboard_ok": true,
+   "cleanup_ok": false,
+   "guard_violations_zero": true,
+   "nonown_new_windows_zero": true,
+   "errors_empty": false
+  },
+  "clipboard": {
+   "used_any": false,
+   "all_restored": true,
+   "left_own_token_any": false,
+   "content_never_logged": true
+  },
+  "readback_checked": [],
+  "summary": {
+   "combined_chain_trials": 0,
+   "menu_strict_trials": 0,
+   "forward_disk_ok": 0,
+   "reverse_disk_ok": 0,
+   "after_kill_ok": 0,
+   "menu_total_steps": 3,
+   "menu_step_strict": 3,
+   "menu_restored": 3,
+   "menu_pred_in_client": 3,
+   "menu_pred_in_gt": 3,
+   "replace_all_in_gt": [
+    0,
+    0
+   ],
+   "replace_all_by_label": {
+    "Find what:": [
+     0,
+     0
+    ],
+    "Replace with:": [
+     0,
+     0
+    ],
+    "Replace All": [
+     0,
+     0
+    ]
+   },
+   "input_readback_all_ok": true,
+   "guard_violations": 0,
+   "nonown_new_windows_total": 0,
+   "errors": [
+    {
+     "trial": 1,
+     "error": "NameError(\"name 'where_ok' is not defined\")"
+    },
+    {
+     "trial": 2,
+     "error": "NameError(\"name 'where_ok' is not defined\")"
+    },
+    {
+     "trial": 3,
+     "error": "NameError(\"name 'where_ok' is not defined\")"
+    }
+   ],
+   "cleanup_ok": false,
+   "launched_pids": [
+    38344,
+    16428,
+    37744
+   ],
+   "alive_launched_pids_after": [],
+   "npp_processes_after": [],
+   "temp_txt_left": [],
+   "global_nonown_new_windows": []
+  }
+ },
+ "trials": [
+  {
+   "trial": 1,
+   "success": false,
+   "menu_strict_all": false,
+   "menu_steps": [
+    {
+     "step": 1,
+     "target": "File",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.2926,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.59,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m779_scratch/m779_t1_s1_File_base.png",
+     "clicked": true,
+     "pd_after": 0.8413,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m779_scratch/m779_t1_s1_File_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m779_scratch/m779_t1_s1_File_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00243,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 5.28
+    }
+   ],
+   "forward_ok": false,
+   "reverse_ok": false,
+   "after_kill_ok": false,
+   "menu_commands": [],
+   "failure_reasons": [],
+   "errors": [],
+   "nonown_new_windows": [],
+   "original_sha256": "7f39230cb07aeee571bf0722b10640836fd80130526c63ebbea73dfc0afa57b1",
+   "original_len": 47,
+   "title": "D:\\work\\code\\nanoGPT\\artifacts\\computer_use\\m5v\\noncanvas_m672\\m779_scratch\\m779_live_doc.txt - Notepad++",
+   "class": "Notepad++",
+   "foreground_tries": 1,
+   "error": "NameError(\"name 'where_ok' is not defined\")",
+   "seconds": 8.21,
+   "steps_count": 11
+  },
+  {
+   "trial": 2,
+   "success": false,
+   "menu_strict_all": false,
+   "menu_steps": [
+    {
+     "step": 1,
+     "target": "File",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.2926,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.39,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m779_scratch/m779_t2_s1_File_base.png",
+     "clicked": true,
+     "pd_after": 0.84156,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m779_scratch/m779_t2_s1_File_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m779_scratch/m779_t2_s1_File_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00249,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 5.05
+    }
+   ],
+   "forward_ok": false,
+   "reverse_ok": false,
+   "after_kill_ok": false,
+   "menu_commands": [],
+   "failure_reasons": [],
+   "errors": [],
+   "nonown_new_windows": [],
+   "original_sha256": "7f39230cb07aeee571bf0722b10640836fd80130526c63ebbea73dfc0afa57b1",
+   "original_len": 47,
+   "title": "D:\\work\\code\\nanoGPT\\artifacts\\computer_use\\m5v\\noncanvas_m672\\m779_scratch\\m779_live_doc.txt - Notepad++",
+   "class": "Notepad++",
+   "foreground_tries": 1,
+   "error": "NameError(\"name 'where_ok' is not defined\")",
+   "seconds": 7.99,
+   "steps_count": 11
+  },
+  {
+   "trial": 3,
+   "success": false,
+   "menu_strict_all": false,
+   "menu_steps": [
+    {
+     "step": 1,
+     "target": "File",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.2926,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.39,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m779_scratch/m779_t3_s1_File_base.png",
+     "clicked": true,
+     "pd_after": 0.84251,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m779_scratch/m779_t3_s1_File_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m779_scratch/m779_t3_s1_File_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00358,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 5.03
+    }
+   ],
+   "forward_ok": false,
+   "reverse_ok": false,
+   "after_kill_ok": false,
+   "menu_commands": [],
+   "failure_reasons": [],
+   "errors": [],
+   "nonown_new_windows": [],
+   "original_sha256": "7f39230cb07aeee571bf0722b10640836fd80130526c63ebbea73dfc0afa57b1",
+   "original_len": 47,
+   "title": "D:\\work\\code\\nanoGPT\\artifacts\\computer_use\\m5v\\noncanvas_m672\\m779_scratch\\m779_live_doc.txt - Notepad++",
+   "class": "Notepad++",
+   "foreground_tries": 1,
+   "error": "NameError(\"name 'where_ok' is not defined\")",
+   "seconds": 7.95,
+   "steps_count": 11
+  }
+ ],
+ "replace_predictions_by_label": {
+  "Find what:": {
+   "n": 0,
+   "in_gt": 0,
+   "in_client": 0,
+   "preds": []
+  },
+  "Replace with:": {
+   "n": 0,
+   "in_gt": 0,
+   "in_client": 0,
+   "preds": []
+  },
+  "Replace All": {
+   "n": 0,
+   "in_gt": 0,
+   "in_client": 0,
+   "preds": []
+  }
+ },
+ "errors": [
+  {
+   "trial": 1,
+   "error": "NameError(\"name 'where_ok' is not defined\")"
+  },
+  {
+   "trial": 2,
+   "error": "NameError(\"name 'where_ok' is not defined\")"
+  },
+  {
+   "trial": 3,
+   "error": "NameError(\"name 'where_ok' is not defined\")"
+  }
+ ],
+ "summary": {
+  "combined_chain_trials": 0,
+  "menu_strict_trials": 0,
+  "menu_step_strict": 3,
+  "menu_total_steps": 3,
+  "menu_restored": 3,
+  "menu_pred_in_client": 3,
+  "replace_all_in_gt": 0,
+  "replace_all_n": 0,
+  "forward_disk_ok": 0,
+  "reverse_disk_ok": 0,
+  "after_kill_ok": 0,
+  "input_readback_all_ok": true,
+  "clipboard_used_any": false,
+  "clipboard_all_restored": true,
+  "clipboard_left_own_token_any": false,
+  "cleanup_ok": false,
+  "guard_violations": 0,
+  "nonown_new_windows_total": 0,
+  "errors": [
+   {
+    "trial": 1,
+    "error": "NameError(\"name 'where_ok' is not defined\")"
+   },
+   {
+    "trial": 2,
+    "error": "NameError(\"name 'where_ok' is not defined\")"
+   },
+   {
+    "trial": 3,
+    "error": "NameError(\"name 'where_ok' is not defined\")"
+   }
+  ]
+ }
+}
