@@ -1,22 +1,20 @@
 {
- "version": 1032,
- "updated": "2026-12-31T01:11:11",
- "last_run": "2026-12-31T01:11:11",
+ "version": 1033,
+ "updated": "2026-12-31T01:39:27",
+ "last_run": "2026-12-31T01:39:27",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M768-7app-28target-merge-live-per-prereg",
-  "what": "M768 7-app 28-target guarded live merge per results/paper/M768_PREREG.md (hard gate satisfied: M767 verdict 767-ok committed; M768_PREREG ready; combined params 1,570,108 <=1e8; 0 training/0 collection; needs_desktop=true). FIRST write experiments/computer_use/m768_7app_28target_live_suite_guarded.py (combine old 6-app 23-target M758 route unchanged: 7 frozen checkpoints union 1,381,520 params, 打印->M756 new_alone 197,360, 打开/媒体(M) Alt+M->M687+M698 394,720, other 20->6 frozen-model mean 1,184,160, old vocab80; M758 protocol unchanged incl expected OS print dialogs classification/close/restore for target 打印, M752 robustness, own cleanup/guard0/nonown_other0; AND NPP 5-target M767 branch unchanged: single policy_gui_ground_m765_npp_v2.pt V_task=12 188,588 params; targets File/Edit/Search/View/Settings x3=15 trials; own NPP -multiInst -nosession + 1 new own ASCII temp doc m768_live_doc.txt; abort if existing user NPP; screenshot-only M749/M736/M754 sliding raw_mask mask [2,0,2558,1390]; M752 baseline stability/Esc/restore pd_restore<0.05; own kill_tree/temp cleanup; nonown strict guard0) and py_compile + dry-run validation. THEN desktop probe `python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"`; if desktop unavailable or existing user app process -> abort live/record prep-only partial/keep queued; else execute 1 guarded live session: old 6-app 69 trials first then NPP 15 trials (28 targets x3=84 trials; separate branches inference/guard/restore; estimate live ~30-40min); save results/computer_use/m768_7app_28target_live_suite_guarded.json + results/computer_use/M768_RESULTS.md + scratch screenshots. Criteria 768-ok: gate M767 767-ok committed + M768_PREREG exists + 0 train/0 collect (1 live session) + cleanup/guard0/nonown_other0/errors[]; total targets>=27/28 (each >=2/3 strict); strict total>=82/84; restored total>=82/84; pred_in_client 84/84; NPP branch no regression (5 targets>=4/5, strict>=13/15, restored>=14/15); old 6-app branch maintained (23 targets>=22/23, strict>=67/69, restored>=68/69); expected_print_dialogs recorded/closed/no visible residual; report per-app/per-target/per-trial pred_xy/in_gt/rank/margin/menu_opened/restored/pd_restore/infer_seconds/failure confusion/guard/print dialogs; infer time report only no 1/100 latency claim. If 768-ok -> next M769 update H_PRIME_CAPSTONE v3.1/report/GOAL with boundaries (NPP in-domain 7th app not held-out, only 5 reversible menus, 10^10 offline untested, screenshot-only general GUI unsolved, no 1/100 latency claim; old M758/M749 history retained); if partial/negative -> record partial, no 7-app merged new-best claim, retain M758 primary and M767 result, §5 route change/降级 (fix NPP branch at M767 level or old 6-app at M758 level; do not repeat identical config blindly); update GOAL v3.189/report v3.216/M486/state v1032 and budget (live 2nd session today, train 0/collect 0; today train 1/1.95min, collect 0); check_status_numbers + named commit/push.",
-  "moves": "H' generality/apps: execute 7-app 28-target guarded live merge (old 6-app 23-target M758 route unchanged + NPP 5 reversible menus M767 branch) to achieve a combined 28-target result and advance apps coverage; 0 train/0 collect",
-  "expected_delta": "7-app 28-target guarded live 84 trials: total targets>=27/28, strict>=82/84, restored>=82/84, pred_in_client 84/84, NPP branch>=4/5 targets/strict>=13/15/restored>=14/15, old 6-app>=22/23 targets/strict>=67/69/restored>=68/69, expected_print_dialogs recorded/closed, guard0/nonown_other0/errors[]; results m768 JSON/M768_RESULTS.md; if 768-ok unlocks M769 capstone v3.1; else partial no overclaim",
-  "stop_rule": "M768_PREREG exists and M767 767-ok satisfied; must write/py_compile/dry-run script first; desktop probe required; if desktop unavailable or existing user app process -> abort live/record prep-only partial/keep queued; own processes/temp only; no user files/credentials/system settings; no explorer/GIMP/QGIS; 1 live session only; 0 train/0 collect; if total targets<27/28 or strict<82/84 or restored<82/84 or pred_in_client<84/84 or NPP/old branch regression or expected print dialog unclosed/not recorded or guard/nonown>0 -> record partial, no 7-app merged new-best claim, retain M758/M767, §5 route change/降级; old M758/10^10 offline boundary unchanged; check_status_numbers + named commit/push",
-  "why": "M767 NPP guarded live achieved 767-ok (strict/restored/op/pred_in_client 15/15; targets 5/5; guard0/nonown0; infer median 0.39s; 134.8s); M768_PREREG ready; next step merges old 6-app 23-target M758 route (7 frozen checkpoints 1,381,520 params) with NPP 5-target branch (single M765 v2 188,588 params) for 7-app 28-target guarded live result; NPP in-domain not held-out; old M758 primary/10^10 offline boundary unchanged; Tools/Find Next/Close offline weak still",
-  "cost": "1 guarded live session ~30-40min (84 trials) + script write/py_compile/dry-run; 0 training/0 collection; needs_desktop=true; today budget 2026-12-31 train 1/1.95min, collect 0, live 1 before M768",
-  "needs_desktop": true,
-  "live_running_pid": 41764,
-  "live_running_note": "M768 live background PID 41764 running; if process still alive only health-check, do not relaunch; if output JSON exists and process exited finalize M768 docs/state/commit"
+  "id": "M769-capstone-v3-1-docs",
+  "what": "M769 capstone v3.1 docs update (docs/offline only; 0 training/0 collection/0 live; needs_desktop=false): update results/paper/H_PRIME_CAPSTONE_20261230.md (or add v3.1 addendum) to record M768 7-app 28-target guarded live merge 768-ok: 7 apps / 28 targets / 84 trials; strict 84/84=100%, operational 84/84, restored 84/84=100%, pred_in_client 84/84, pred_in_gt 84/84, guard0, nonown_other0, errors[], expected_print_dialogs 3 recorded/closed/visible_after 0; old 6-app branch M758 route unchanged reproduced 758-ok 23/23 69/69 69/69 (7 frozen ckpts union 1,381,520 params; 1485.4s; infer median 2.3s); NPP branch M767 route unchanged 767-ok 5/5 15/15 15/15 (single M765 recipe v2 188,588 params; 134.0s; infer median 0.39s); combined 8 frozen checkpoints union 1,570,108 params <=1e8; 1 live session 1620.1s ~27.0min; 0 train/0 collect; budget today 2026-12-31 train 1/1.95min, collect 0, live 2. Also update GOAL v3.190/report v3.217/M486/state v1034 with concise pointer/evidence; preserve honesty boundaries: NPP 7th open-source app in-domain expert route not held-out generalization, only 5 reversible menus, offline Tools 52.5%/Find Next 0/4/Close 0/4 weak not all-NPP-controls claim; M758 6-app/23-target original result/route retained, M749 history retained; 10^10 local weights unavailable/offline parity untested boundary unchanged; broad H' unproven; screenshot-only general GUI unsolved; infer time report only (old median 2.3s, NPP median 0.39s) no 1/100 latency claim; no new training/collection/live in M769; do not modify old results JSONs/checkpoints/vocab80/M758/M767/M768 result files; check_status_numbers + named commit/push.",
+  "moves": "H' capstone/accounting: consolidate 7-app 28-target 768-ok merge result (apps 6->7, 28 targets, 8 frozen checkpoints 1,570,108 params <=1e8, 84/84 strict/restored, guard0) into capstone v3.1 with honest boundaries; docs only (0 train/0 collect/0 live)",
+  "expected_delta": "H_PRIME_CAPSTONE v3.1 updated with M768 768-ok evidence and exact numbers; GOAL/report/M486/state synced; 0 train/0 collect/0 live; no overclaim; next route decided after capstone per §9.1 (remaining: 10^10 parity untestable offline, broad general GUI/H' unproven, NPP only 5 reversible menus)",
+  "stop_rule": "docs/offline only; 0 train/0 collect/0 live/desktop untouched; do NOT modify old result JSONs/checkpoints/vocab80 or M758/M767/M768 results; preserve boundaries (NPP in-domain not held-out, only 5 menus, Tools/Find Next/Close weak, 10^10 offline untested, broad H' unproven, no general GUI/1/100 latency claim); no new claims beyond 768-ok evidence; check_status_numbers + named commit/push",
+  "why": "M768 7-app 28-target guarded live merge achieved 768-ok (28/28 targets, 84/84 strict/op/restored/pred_in_client, guard0/nonown0, 1,570,108 params, 0 train/0 collect, 27.0min) combining old 6-app M758 route + NPP 5-target M767 branch; per M768_PREREG next step M769 is capstone v3.1 consolidation; remaining goal gap (10^10 parity untestable offline, broad general GUI/H' unproven, NPP only 5 reversible menus) must stay honest; today budget train 1/1.95min collect 0 live 2",
+  "cost": "docs/offline ~5-8min; 0 train/0 collect/0 live; needs_desktop=false; today budget unchanged after docs (train 1/1.95min, collect 0, live 2)",
+  "needs_desktop": false
  },
  "attempts": [
   {
@@ -5143,6 +5141,11 @@
    "date": "2026-12-31",
    "action": "M767 Notepad++ screenshot-only guarded live suite per M767_PREREG (write/py_compile/--dry-run script then 1 guarded live session; 0 train/0 collect)",
    "result": "767-ok: strict 15/15=100%, operational 15/15, restored 15/15=100%, pred_in_client 15/15, pred_in_gt 15/15, targets>=2/3 5/5, guard 0, nonown 0, errors [], cleanup_ok; File/Edit/Search/View/Settings 3/3 each pred [18,34]/[50,38]/[102,34]/[146,38]/[330,34]; rank1 margin0; pd_restore 0.00098-0.00398 restore_attempts all 1; infer 0.38-0.62s median 0.39s; 134.8s; 15 pid killed/temp removed/no visible NPP/no process; 45 PNG scratch; base_tries/foreground_tries None serialization omission honestly recorded (not criterion) and script fixed; M758 primary/10^10 offline boundary unchanged; NPP in-domain 7th app not held-out only 5 menus, Tools/Find Next/Close offline weak; budget today train 1/1.95min collect 0 live 1; next M768 7-app 28-target merge per M768_PREREG (write/py_compile script + desktop probe + 84 trials; 0 train/0 collect)"
+  },
+  {
+   "date": "2026-12-31",
+   "action": "M768 7-app 28-target guarded live merge per M768_PREREG (wrapper script py_compile/--dry-run then 1 background live session: old 6-app M758 route 69 trials + NPP M767 branch 15 trials = 84 trials; 0 train/0 collect)",
+   "result": "768-ok: 28/28 targets>=2/3, strict/op/restored/pred_in_client/pred_in_gt 84/84=100%, guard0/nonown0/errors[], expected_print_dialogs 3 visible_after0, cleanup_ok; old branch 758-ok 23/23 69/69 69/69 1485.4s print3 infer_median2.3s; NPP branch 767-ok 5/5 15/15 15/15 134.0s infer_median0.39s; combined params 1,570,108 <=1e8; 1 live 1620.1s~27.0min; 185 scratch files; no app processes/visible windows; M758/M749 history retained; NPP in-domain not held-out only 5 menus, Tools/Find Next/Close weak; 10^10 offline boundary unchanged; no general GUI/1/100 latency claim; budget today train 1/1.95min collect 0 live 2; next M769 capstone v3.1 docs update (0 train/0 collect/0 live)"
   }
  ],
  "blockers": [
@@ -5200,7 +5203,8 @@
   "M766 readiness health check passed (all prereq files present, outputs absent, CUDA available, no related processes, check_status_numbers OK, unpushed=0; evidence M766_READINESS_CHECK.md); still waiting for new training day/budget reset because today 2026-12-30 train_runs=3/10.46min cap reached; M767/M768 conditional preregs ready; M758 primary/10^10 offline boundary unchanged",
   "M766 recipe v2 completed 765-ok (key menu 221/240=92.08%; File/Edit/Search/View/Settings 40/40; Tools 21/40=52.5% weak Tools->Search; Replace All 4/4; Find Next/Close 0/4 weak; train 116.9s; 188,588 params; 0 collect/0 live); M765 training-cap blocker resolved on new day 2026-12-31; next M767 NPP guarded live requires desktop probe + script write/py_compile (own NPP + own temp doc; 15 trials; criteria 767-ok targets>=4/5 strict>=13/15 restored>=14/15 pred_in_client 15/15); M768 7-app/28-target merge prereg ready only after 767-ok; M758 primary/10^10 offline boundary unchanged",
   "M767 NPP guarded live 767-ok (strict/op/restored/pred_in_client 15/15; targets 5/5; guard0/nonown0/errors[]; infer median 0.39s; 134.8s; 0 train/0 collect; base_tries/foreground_tries None serialization omission recorded/script fixed); next M768 7-app 28-target merge per M768_PREREG (write/py_compile script + desktop probe; old 6-app M758 route unchanged + NPP M767 branch; combined 1,570,108 params; 84 trials; criteria 768-ok; 0 train/0 collect; needs desktop); M758 primary/10^10 offline boundary unchanged",
-  "M768 live running PID 41764 started 2026-12-31T01:11:11 (old 6-app 69 trials + NPP 15 trials; do not duplicate; health check only until done; output results/computer_use/m768_7app_28target_live_suite_guarded.json)"
+  "M768 live running PID 41764 started 2026-12-31T01:11:11 (old 6-app 69 trials + NPP 15 trials; do not duplicate; health check only until done; output results/computer_use/m768_7app_28target_live_suite_guarded.json)",
+  "M768 7-app 28-target guarded live merge completed 768-ok (28/28 targets; strict/op/restored/pred_in_client 84/84; guard0/nonown0/errors[]; print dialogs 3 visible_after0; combined 1,570,108 params; old branch 758-ok 69/69; NPP branch 767-ok 15/15; 0 train/0 collect; 1 live 1620.1s; cleanup_ok); lock cleared; next M769 capstone v3.1 docs update (0 train/0 collect/0 live); boundaries retained (NPP in-domain not held-out only 5 menus, Tools/Find Next/Close weak, 10^10 offline untested, broad H' unproven, no general GUI/1/100 latency claim); M758/M749 history retained"
  ],
  "budget": {
   "date": "2026-12-31",
@@ -5212,7 +5216,7 @@
   "collect_sessions_today": 0,
   "collect_cap": null,
   "collect_cap_note": "unlimited per user approval 2026-12-20 (docs/AUTONOMY.md v1.8)",
-  "live_sessions_today": 1
+  "live_sessions_today": 2
  },
  "rules": {
   "no_destructive": true,
@@ -6249,8 +6253,11 @@
    "script": "experiments/computer_use/m768_7app_28target_live_suite_guarded.py",
    "log": "C:/Users/gf191/AppData/Local/Temp/opencode/m768_live.log",
    "output": "results/computer_use/m768_7app_28target_live_suite_guarded.json",
-   "note": "M768 7-app 28-target guarded live (old 69 trials + NPP 15 trials) launched in background; DO NOT duplicate if still running; only health-check; finalize docs/state/commit when result JSON written/process exits"
-  }
+   "note": "M768 7-app 28-target guarded live (old 69 trials + NPP 15 trials) launched in background; DO NOT duplicate if still running; only health-check; finalize docs/state/commit when result JSON written/process exits",
+   "completed": "2026-12-31T01:39:27",
+   "verdict": "768-ok"
+  },
+  "m768_7app_28target_768_ok": "M768 7-APP 28-TARGET GUARDED LIVE MERGE = 768-ok (28/28 targets >=2/3; strict 84/84=100%; operational 84/84; restored 84/84=100%; pred_in_client 84/84; pred_in_gt 84/84; guard 0; nonown_other 0; errors []; expected_print_dialogs 3 recorded/closed/visible_after 0; combined 1,570,108 params <=1e8; 0 training/0 collection; 1 live session 1620.1s ~27.0min; run started 2026-12-31T01:11:11 after lock; background PID 41764 exit 0; desktop probe OK 2560x1440; no existing user app process; script py_compile/--dry-run passed; per M768_PREREG). OLD 6-APP BRANCH: M758 route unchanged (7 frozen ckpts union 1,381,520 params; 打印->M756 new_alone 197,360; 打开/媒体(M) Alt+M->M687+M698 394,720; other 20->6 model mean 1,184,160; old vocab80); verdict 758-ok: 23/23 targets, strict 69/69, operational 69/69, restored 69/69, guard0, nonown0, expected_print_dialogs 3 visible_after 0, 1485.4s, infer median 2.3s. NPP BRANCH: M767 protocol unchanged (single policy_gui_ground_m765_npp_v2.pt V_task=12 188,588 params; File/Edit/Search/View/Settings x3=15 trials; own NPP/temp doc; screenshot-only sliding mask [2,0,2558,1390]; M752 robustness/Esc/restore pd_restore<0.05); verdict 767-ok: 5/5 targets, strict 15/15, op 15/15, restored 15/15, pred_in_client 15/15, guard0/nonown0, 134.0s, infer median 0.39s; preds File[18,34]/Edit[50,38]/Search[102,34]/View[146,38]/Settings[330,34]. COMBINED: targets 28/28, strict/operational/restored/pred_in_client/pred_in_gt 84/84; guard0/nonown0/errors[]; cleanup_ok; wrapper leftover_app_processes=[]; nonown_new_windows_after_both=[]; no visible app windows/no relevant app processes; NPP 15 pid killed/temp removed; old branch profiles/temp PDF cleaned; 185 scratch files; total 1620.1s ~27.0min. All 768-ok criteria passed. BOUNDARIES: NPP 7th open-source app in-domain expert route not held-out generalization; only 5 reversible menus; offline Tools 52.5%/Find Next 0/4/Close 0/4 weak still, no all-NPP-controls claim; M758 6-app/23-target original result/route retained (old branch reproduced 758-ok); M749 history retained; 10^10 offline boundary unchanged; broad H' unproven; screenshot-only general GUI unsolved; infer time report only (old median 2.3s, NPP median 0.39s) no 1/100 latency claim; budget today 2026-12-31 train_runs_today=1, train_minutes_today=1.95 (cap600), collect_sessions_today=0 (cap unlimited), live_sessions_today=2. NEXT M769: capstone v3.1 docs update (H_PRIME_CAPSTONE_20261230.md/addendum + GOAL/report/M486/state; include 7-app 28-target 768-ok merge and boundaries; 0 train/0 collect/0 live). GOAL v3.189/report v3.216/M486/state v1033 synced; check_status_numbers OK; commit/push named files."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -20296,6 +20303,97 @@
     },
     "honesty": "NPP 7th open-source app in-domain expert route not held-out generalization; only 5 reversible menu targets; offline Tools 52.5%/Find Next 0/4/Close 0/4 weak still; do not claim all NPP controls usable; M758 6-app/23-target primary/route unchanged; old vocab80/old 7 checkpoints/old results unchanged; 10^10 offline boundary unchanged; broad H' unproven; no general GUI/1/100 latency claim; infer time report only; budget today 2026-12-31 train 1/1.95min, collect 0, live 1",
     "evidence": "results/computer_use/m767_npp_live_suite_guarded.json, results/computer_use/M767_RESULTS.md"
+   },
+   "m768_7app_28target_merge": {
+    "date": "2026-12-31",
+    "verdict": "768-ok",
+    "status": "7app_28target_guarded_live_merge_ok_0train_0collect",
+    "train": 0,
+    "collect": 0,
+    "live": 1,
+    "seconds": 1620.1,
+    "state_version_before": 1031,
+    "combined_params": 1570108,
+    "combined_params_le_1e8": true,
+    "old_6app_params": 1381520,
+    "npp_params": 188588,
+    "apps": 7,
+    "targets_total": 28,
+    "trials_total": 84,
+    "targets_with_at_least_2_of_3_success": 28,
+    "strict_total": 84,
+    "operational_total": 84,
+    "restored_total": 84,
+    "pred_in_client": 84,
+    "pred_in_gt": 84,
+    "guard_violations": 0,
+    "nonown_new_windows_total": 0,
+    "errors": [],
+    "expected_print_dialogs_total": 3,
+    "expected_print_dialogs_visible_after": 0,
+    "cleanup_ok": true,
+    "by_app": {
+     "vlc": "7/7 targets, 21/21 strict/op/restored",
+     "writer": "4/4 targets, 12/12",
+     "calc": "5/5 targets, 15/15",
+     "impress": "2/2 targets, 6/6",
+     "draw": "3/3 targets, 9/9",
+     "sumatrapdf": "2/2 targets, 6/6 (打开 [18,38]; 打印 [46,42]; print dialogs 3 recorded/closed/visible_after 0)",
+     "notepadpp": "5/5 targets, 15/15 (File[18,34]/Edit[50,38]/Search[102,34]/View[146,38]/Settings[330,34])"
+    },
+    "old_6app_branch": {
+     "verdict": "758-ok",
+     "targets_ge2": 23,
+     "strict": 69,
+     "operational": 69,
+     "restored": 69,
+     "trials": 69,
+     "seconds": 1485.4,
+     "infer_median": 2.3,
+     "expected_print_dialogs_total": 3,
+     "visible_after": 0,
+     "route": "M758 route unchanged: 7 frozen ckpts union 1,381,520; 打印->M756 new_alone 197,360; 打开/媒体->M687+M698 394,720; other 20->6 model mean 1,184,160"
+    },
+    "npp_branch": {
+     "verdict": "767-ok",
+     "targets_ge2": 5,
+     "strict": 15,
+     "operational": 15,
+     "restored": 15,
+     "pred_in_client": 15,
+     "trials": 15,
+     "seconds": 134.0,
+     "infer_median": 0.39,
+     "cleanup_ok": true,
+     "route": "M767 branch unchanged: single policy_gui_ground_m765_npp_v2.pt V_task=12 188,588 params; 5 reversible menus"
+    },
+    "wrapper_cleanup": {
+     "leftover_app_processes": [],
+     "nonown_new_windows_after_both": [],
+     "wrapper_cleanup_ok": true,
+     "visible_app_windows": [],
+     "scratch_files": 185
+    },
+    "criteria": {
+     "gate_m767_767_ok": true,
+     "m768_prereg_exists": true,
+     "one_live_session": true,
+     "no_training_no_collection": true,
+     "trials_completed_84": true,
+     "total_targets_ge_27_of_28": true,
+     "strict_total_ge_82_of_84": true,
+     "restored_total_ge_82_of_84": true,
+     "pred_in_client_eq_84": true,
+     "npp_branch_no_regression": true,
+     "old_6app_branch_maintained": true,
+     "expected_print_dialogs_no_visible_residual": true,
+     "guard_violations_zero": true,
+     "nonown_new_windows_zero": true,
+     "cleanup_ok": true,
+     "errors_empty": true
+    },
+    "honesty": "NPP 7th open-source app in-domain expert route not held-out generalization; only 5 reversible menus; offline Tools 52.5%/Find Next 0/4/Close 0/4 weak still, no all-NPP-controls claim; M758 6-app/23-target original result/route retained (old branch reproduced 758-ok); M749 history retained; 10^10 offline boundary unchanged; broad H' unproven; screenshot-only general GUI unsolved; infer time report only (old median 2.3s, NPP median 0.39s) no 1/100 latency claim; budget today 2026-12-31 train 1/1.95min, collect 0, live 2",
+    "evidence": "results/computer_use/m768_7app_28target_live_suite_guarded.json, results/computer_use/M768_RESULTS.md"
    }
   }
  },
