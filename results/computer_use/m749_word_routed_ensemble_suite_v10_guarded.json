@@ -1,0 +1,4315 @@
+{
+ "status": "ok",
+ "meta": {
+  "note": "M749 word-conditioned routed ensemble guarded live screenshot-only suite v10 robustness retry (0 train/0 collect): 6 apps / 23 targets x3 trials = 69 trials; 6 frozen checkpoints m687_crop_v5 + m689_seed1 + m690_crop_v7 + m693_crop_v8 + m698_crop_v10 + m702_dedup (union 6x197,360=1,184,160 params <=1e8; same vocab80 assert); routing based ONLY on target label word: target in ('打开','打印','媒体(M) Alt+M') -> M687+M698 2-model mean (394,720 params; M740 branch); all other 20 targets -> all-6-model mean (1,184,160; M746 branch); per-model sliding logit heat maps raw_max stride 128x96 then universal client-area mask guard (GetClientRect+ClientToScreen inset 2px); longer restore waits: VLC Esc 0.6s/neutral 1.2s; LO Esc 0.8s/after WM_CLOSE 1.2s/neutral 0.8s; SumatraPDF Esc 0.8s/after WM_CLOSE 1.2s/neutral 0.8s; generic new-window/Qt popup/float32 pixel feedback + Esc/WM_CLOSE own windows; non-own visible-window snapshot guard; own processes/temp profiles/temp PDFs cleaned; screenshots saved",
+  "ensemble_params": 1184160,
+  "ensemble_params_open_print_media_branch": 394720,
+  "ensemble_params_other_branch": 1184160,
+  "ensemble_models": 6,
+  "routing_rule": "target_label in ('打开','打印','媒体(M) Alt+M') -> M687+M698 2-model; else 6-model (m687,m689,m690,m693,m698,m702)",
+  "restore_waits": {
+   "vlc": {
+    "esc": 0.6,
+    "neutral": 1.2
+   },
+   "lo": {
+    "esc": 0.8,
+    "after_close": 1.2,
+    "neutral": 0.8
+   },
+   "sumatra": {
+    "esc": 0.8,
+    "after_close": 1.2,
+    "neutral": 0.8
+   }
+  },
+  "seconds": 1478.1,
+  "state_version_before": 1003,
+  "n_targets": 23,
+  "n_trials": 69,
+  "cleanup": {
+   "own_processes_only": true,
+   "temp_profiles_removed": true,
+   "explorer_touched": false,
+   "gimp_qgis_touched": false
+  }
+ },
+ "results": {
+  "vlc:帮助(H) Alt+H": [
+   {
+    "app": "vlc",
+    "target": "帮助(H) Alt+H",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_帮助_r1_base.png",
+    "uia_gt_rect": [
+     388,
+     23,
+     57,
+     22
+    ],
+    "uia_gt_role": "MenuItem",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     418.0,
+     34.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     418.0,
+     34.0
+    ],
+    "infer_seconds": 3.48,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.16215,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_帮助_r1_restore.png",
+    "pd_restore": 0.0398,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 13.28
+   },
+   {
+    "app": "vlc",
+    "target": "帮助(H) Alt+H",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_帮助_r2_base.png",
+    "uia_gt_rect": [
+     388,
+     23,
+     57,
+     22
+    ],
+    "uia_gt_role": "MenuItem",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     418.0,
+     34.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     418.0,
+     34.0
+    ],
+    "infer_seconds": 3.0,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.16239,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_帮助_r2_restore.png",
+    "pd_restore": 0.04102,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 11.09
+   },
+   {
+    "app": "vlc",
+    "target": "帮助(H) Alt+H",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_帮助_r3_base.png",
+    "uia_gt_rect": [
+     388,
+     23,
+     57,
+     22
+    ],
+    "uia_gt_role": "MenuItem",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     418.0,
+     34.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     418.0,
+     34.0
+    ],
+    "infer_seconds": 3.08,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.16205,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_帮助_r3_restore.png",
+    "pd_restore": 0.04004,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 11.11
+   }
+  ],
+  "vlc:媒体(M) Alt+M": [
+   {
+    "app": "vlc",
+    "target": "媒体(M) Alt+M",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_媒体_r1_base.png",
+    "uia_gt_rect": [
+     0,
+     23,
+     60,
+     22
+    ],
+    "uia_gt_role": "MenuItem",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     30.0,
+     38.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     30.0,
+     38.0
+    ],
+    "infer_seconds": 1.06,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.77913,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_媒体_r1_restore.png",
+    "pd_restore": 0.04152,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 9.12
+   },
+   {
+    "app": "vlc",
+    "target": "媒体(M) Alt+M",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_媒体_r2_base.png",
+    "uia_gt_rect": [
+     0,
+     23,
+     60,
+     22
+    ],
+    "uia_gt_role": "MenuItem",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     30.0,
+     38.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     30.0,
+     38.0
+    ],
+    "infer_seconds": 1.01,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.77884,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_媒体_r2_restore.png",
+    "pd_restore": 0.04102,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 9.02
+   },
+   {
+    "app": "vlc",
+    "target": "媒体(M) Alt+M",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_媒体_r3_base.png",
+    "uia_gt_rect": [
+     0,
+     23,
+     60,
+     22
+    ],
+    "uia_gt_role": "MenuItem",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     30.0,
+     38.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     30.0,
+     38.0
+    ],
+    "infer_seconds": 1.02,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.7785,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_媒体_r3_restore.png",
+    "pd_restore": 0.041,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 9.06
+   }
+  ],
+  "vlc:视图(I) Alt+I": [
+   {
+    "app": "vlc",
+    "target": "视图(I) Alt+I",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_视图_r1_base.png",
+    "uia_gt_rect": [
+     336,
+     23,
+     52,
+     22
+    ],
+    "uia_gt_role": "MenuItem",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     366.0,
+     34.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     366.0,
+     34.0
+    ],
+    "infer_seconds": 2.96,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.46772,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_视图_r1_restore.png",
+    "pd_restore": 0.04139,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 10.92
+   },
+   {
+    "app": "vlc",
+    "target": "视图(I) Alt+I",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_视图_r2_base.png",
+    "uia_gt_rect": [
+     336,
+     23,
+     52,
+     22
+    ],
+    "uia_gt_role": "MenuItem",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     366.0,
+     34.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     366.0,
+     34.0
+    ],
+    "infer_seconds": 2.96,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.4672,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_视图_r2_restore.png",
+    "pd_restore": 0.0405,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 10.95
+   },
+   {
+    "app": "vlc",
+    "target": "视图(I) Alt+I",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_视图_r3_base.png",
+    "uia_gt_rect": [
+     336,
+     23,
+     52,
+     22
+    ],
+    "uia_gt_role": "MenuItem",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     366.0,
+     34.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     366.0,
+     34.0
+    ],
+    "infer_seconds": 2.98,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.46752,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_视图_r3_restore.png",
+    "pd_restore": 0.04073,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 10.95
+   }
+  ],
+  "vlc:工具(S) Alt+S": [
+   {
+    "app": "vlc",
+    "target": "工具(S) Alt+S",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_工具_r1_base.png",
+    "uia_gt_rect": [
+     281,
+     23,
+     55,
+     22
+    ],
+    "uia_gt_role": "MenuItem",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     310.0,
+     38.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     310.0,
+     38.0
+    ],
+    "infer_seconds": 2.96,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.53121,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_工具_r1_restore.png",
+    "pd_restore": 0.04103,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 10.93
+   },
+   {
+    "app": "vlc",
+    "target": "工具(S) Alt+S",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_工具_r2_base.png",
+    "uia_gt_rect": [
+     281,
+     23,
+     55,
+     22
+    ],
+    "uia_gt_role": "MenuItem",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     310.0,
+     38.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     310.0,
+     38.0
+    ],
+    "infer_seconds": 2.95,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.53168,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_工具_r2_restore.png",
+    "pd_restore": 0.04151,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 10.89
+   },
+   {
+    "app": "vlc",
+    "target": "工具(S) Alt+S",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_工具_r3_base.png",
+    "uia_gt_rect": [
+     281,
+     23,
+     55,
+     22
+    ],
+    "uia_gt_role": "MenuItem",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     310.0,
+     38.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     310.0,
+     38.0
+    ],
+    "infer_seconds": 2.96,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.53036,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_工具_r3_restore.png",
+    "pd_restore": 0.04118,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 10.88
+   }
+  ],
+  "vlc:播放(L) Alt+L": [
+   {
+    "app": "vlc",
+    "target": "播放(L) Alt+L",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_播放_r1_base.png",
+    "uia_gt_rect": [
+     60,
+     23,
+     54,
+     22
+    ],
+    "uia_gt_role": "MenuItem",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     90.0,
+     34.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     90.0,
+     34.0
+    ],
+    "infer_seconds": 2.97,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.43353,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_播放_r1_restore.png",
+    "pd_restore": 0.04076,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 10.92
+   },
+   {
+    "app": "vlc",
+    "target": "播放(L) Alt+L",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_播放_r2_base.png",
+    "uia_gt_rect": [
+     60,
+     23,
+     54,
+     22
+    ],
+    "uia_gt_role": "MenuItem",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     90.0,
+     34.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     90.0,
+     34.0
+    ],
+    "infer_seconds": 2.98,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.43488,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_播放_r2_restore.png",
+    "pd_restore": 0.04009,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 10.93
+   },
+   {
+    "app": "vlc",
+    "target": "播放(L) Alt+L",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_播放_r3_base.png",
+    "uia_gt_rect": [
+     60,
+     23,
+     54,
+     22
+    ],
+    "uia_gt_role": "MenuItem",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     90.0,
+     34.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     90.0,
+     34.0
+    ],
+    "infer_seconds": 3.0,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.43481,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_播放_r3_restore.png",
+    "pd_restore": 0.04059,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 10.95
+   }
+  ],
+  "vlc:播放列表": [
+   {
+    "app": "vlc",
+    "target": "播放列表",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t4_播放列表_r1_base.png",
+    "uia_gt_rect": [
+     0,
+     49,
+     62,
+     22
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     30.0,
+     62.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     30.0,
+     62.0
+    ],
+    "infer_seconds": 2.98,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.03846,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t4_播放列表_r1_restore.png",
+    "pd_restore": 0.03314,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 10.96
+   },
+   {
+    "app": "vlc",
+    "target": "播放列表",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t4_播放列表_r2_base.png",
+    "uia_gt_rect": [
+     0,
+     49,
+     62,
+     22
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     30.0,
+     62.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     30.0,
+     62.0
+    ],
+    "infer_seconds": 2.94,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.03882,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t4_播放列表_r2_restore.png",
+    "pd_restore": 0.03468,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 10.9
+   },
+   {
+    "app": "vlc",
+    "target": "播放列表",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t4_播放列表_r3_base.png",
+    "uia_gt_rect": [
+     0,
+     49,
+     62,
+     22
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     30.0,
+     62.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     30.0,
+     62.0
+    ],
+    "infer_seconds": 2.99,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.03919,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t4_播放列表_r3_restore.png",
+    "pd_restore": 0.03342,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 10.94
+   }
+  ],
+  "vlc:字幕(T) Alt+T": [
+   {
+    "app": "vlc",
+    "target": "字幕(T) Alt+T",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_字幕_r1_base.png",
+    "uia_gt_rect": [
+     226,
+     23,
+     55,
+     22
+    ],
+    "uia_gt_role": "MenuItem",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     258.0,
+     38.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     258.0,
+     38.0
+    ],
+    "infer_seconds": 2.98,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.09828,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_字幕_r1_restore.png",
+    "pd_restore": 0.04045,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 10.9
+   },
+   {
+    "app": "vlc",
+    "target": "字幕(T) Alt+T",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_字幕_r2_base.png",
+    "uia_gt_rect": [
+     226,
+     23,
+     55,
+     22
+    ],
+    "uia_gt_role": "MenuItem",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     258.0,
+     38.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     258.0,
+     38.0
+    ],
+    "infer_seconds": 2.99,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.09948,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_字幕_r2_restore.png",
+    "pd_restore": 0.04132,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 10.96
+   },
+   {
+    "app": "vlc",
+    "target": "字幕(T) Alt+T",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_字幕_r3_base.png",
+    "uia_gt_rect": [
+     226,
+     23,
+     55,
+     22
+    ],
+    "uia_gt_role": "MenuItem",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     258.0,
+     38.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     258.0,
+     38.0
+    ],
+    "infer_seconds": 3.02,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.09797,
+    "opened_feedback": true,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_vlc_t11_字幕_r3_restore.png",
+    "pd_restore": 0.04063,
+    "wins_after_esc": 0,
+    "nonown_new_windows": [],
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 11.0
+   }
+  ],
+  "writer:直接导出为 PDF": [
+   {
+    "app": "writer",
+    "target": "直接导出为 PDF",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_直接导出为_PDF_r1_base.png",
+    "uia_gt_rect": [
+     144,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     162.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     162.0,
+     66.0
+    ],
+    "infer_seconds": 2.98,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 4.57388,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_直接导出为_PDF_r1_restore.png",
+    "pd_restore": 0.00182,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 34.75
+   },
+   {
+    "app": "writer",
+    "target": "直接导出为 PDF",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_直接导出为_PDF_r2_base.png",
+    "uia_gt_rect": [
+     144,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     162.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     162.0,
+     66.0
+    ],
+    "infer_seconds": 2.9,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 4.57203,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_直接导出为_PDF_r2_restore.png",
+    "pd_restore": 0.0,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.32
+   },
+   {
+    "app": "writer",
+    "target": "直接导出为 PDF",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_直接导出为_PDF_r3_base.png",
+    "uia_gt_rect": [
+     144,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     162.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     162.0,
+     66.0
+    ],
+    "infer_seconds": 2.79,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 4.57302,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_直接导出为_PDF_r3_restore.png",
+    "pd_restore": 0.00013,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.68
+   }
+  ],
+  "writer:查找与替换": [
+   {
+    "app": "writer",
+    "target": "查找与替换",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_查找与替换_r1_base.png",
+    "uia_gt_rect": [
+     506,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     522.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     522.0,
+     66.0
+    ],
+    "infer_seconds": 2.99,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 1.44187,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_查找与替换_r1_restore.png",
+    "pd_restore": 0.00165,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.36
+   },
+   {
+    "app": "writer",
+    "target": "查找与替换",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_查找与替换_r2_base.png",
+    "uia_gt_rect": [
+     506,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     522.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     522.0,
+     66.0
+    ],
+    "infer_seconds": 3.03,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 1.44234,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_查找与替换_r2_restore.png",
+    "pd_restore": 0.00186,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.35
+   },
+   {
+    "app": "writer",
+    "target": "查找与替换",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_查找与替换_r3_base.png",
+    "uia_gt_rect": [
+     506,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     522.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     522.0,
+     66.0
+    ],
+    "infer_seconds": 2.95,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 1.44162,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_查找与替换_r3_restore.png",
+    "pd_restore": 0.00118,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.31
+   }
+  ],
+  "writer:打印": [
+   {
+    "app": "writer",
+    "target": "打印",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_打印_r1_base.png",
+    "uia_gt_rect": [
+     177,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     198.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     198.0,
+     66.0
+    ],
+    "infer_seconds": 0.99,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 2.17797,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_打印_r1_restore.png",
+    "pd_restore": 0.00158,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 25.33
+   },
+   {
+    "app": "writer",
+    "target": "打印",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_打印_r2_base.png",
+    "uia_gt_rect": [
+     177,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     198.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     198.0,
+     66.0
+    ],
+    "infer_seconds": 0.99,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 2.17942,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_打印_r2_restore.png",
+    "pd_restore": 0.00041,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 25.33
+   },
+   {
+    "app": "writer",
+    "target": "打印",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_打印_r3_base.png",
+    "uia_gt_rect": [
+     177,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     198.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     198.0,
+     66.0
+    ],
+    "infer_seconds": 0.99,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 2.17755,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_打印_r3_restore.png",
+    "pd_restore": 0.00132,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 25.37
+   }
+  ],
+  "writer:拼写": [
+   {
+    "app": "writer",
+    "target": "拼写",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_拼写_r1_base.png",
+    "uia_gt_rect": [
+     539,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     558.0,
+     70.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     558.0,
+     70.0
+    ],
+    "infer_seconds": 2.97,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.39322,
+    "opened_feedback": true,
+    "wins_after_esc": 1,
+    "closed_windows": 1,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_拼写_r1_restore.png",
+    "pd_restore": 0.00156,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.32
+   },
+   {
+    "app": "writer",
+    "target": "拼写",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_拼写_r2_base.png",
+    "uia_gt_rect": [
+     539,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     558.0,
+     70.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     558.0,
+     70.0
+    ],
+    "infer_seconds": 2.94,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.39317,
+    "opened_feedback": true,
+    "wins_after_esc": 1,
+    "closed_windows": 1,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_拼写_r2_restore.png",
+    "pd_restore": 0.00165,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.38
+   },
+   {
+    "app": "writer",
+    "target": "拼写",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_拼写_r3_base.png",
+    "uia_gt_rect": [
+     539,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     558.0,
+     70.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     558.0,
+     70.0
+    ],
+    "infer_seconds": 2.98,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.39243,
+    "opened_feedback": true,
+    "wins_after_esc": 1,
+    "closed_windows": 1,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_writer_拼写_r3_restore.png",
+    "pd_restore": 0.00118,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.34
+   }
+  ],
+  "calc:查找与替换": [
+   {
+    "app": "calc",
+    "target": "查找与替换",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_查找与替换_r1_base.png",
+    "uia_gt_rect": [
+     539,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     558.0,
+     70.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     558.0,
+     70.0
+    ],
+    "infer_seconds": 2.98,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 1.57101,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_查找与替换_r1_restore.png",
+    "pd_restore": 0.00192,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.49
+   },
+   {
+    "app": "calc",
+    "target": "查找与替换",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_查找与替换_r2_base.png",
+    "uia_gt_rect": [
+     539,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     558.0,
+     70.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     558.0,
+     70.0
+    ],
+    "infer_seconds": 2.95,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 1.56997,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_查找与替换_r2_restore.png",
+    "pd_restore": 0.00042,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.41
+   },
+   {
+    "app": "calc",
+    "target": "查找与替换",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_查找与替换_r3_base.png",
+    "uia_gt_rect": [
+     539,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     558.0,
+     70.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     558.0,
+     70.0
+    ],
+    "infer_seconds": 2.89,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 1.56939,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_查找与替换_r3_restore.png",
+    "pd_restore": 0.00015,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.41
+   }
+  ],
+  "calc:打印": [
+   {
+    "app": "calc",
+    "target": "打印",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_打印_r1_base.png",
+    "uia_gt_rect": [
+     177,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     198.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     198.0,
+     66.0
+    ],
+    "infer_seconds": 1.0,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 1.17646,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_打印_r1_restore.png",
+    "pd_restore": 0.00046,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 25.51
+   },
+   {
+    "app": "calc",
+    "target": "打印",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_打印_r2_base.png",
+    "uia_gt_rect": [
+     177,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     198.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     198.0,
+     66.0
+    ],
+    "infer_seconds": 0.98,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 1.15606,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_打印_r2_restore.png",
+    "pd_restore": 0.00124,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 25.47
+   },
+   {
+    "app": "calc",
+    "target": "打印",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_打印_r3_base.png",
+    "uia_gt_rect": [
+     177,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     198.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     198.0,
+     66.0
+    ],
+    "infer_seconds": 0.98,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 1.17655,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_打印_r3_restore.png",
+    "pd_restore": 0.00138,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 25.54
+   }
+  ],
+  "calc:拼写": [
+   {
+    "app": "calc",
+    "target": "拼写",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_拼写_r1_base.png",
+    "uia_gt_rect": [
+     572,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     590.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     590.0,
+     66.0
+    ],
+    "infer_seconds": 2.95,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.52407,
+    "opened_feedback": true,
+    "wins_after_esc": 1,
+    "closed_windows": 1,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_拼写_r1_restore.png",
+    "pd_restore": 0.00021,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.4
+   },
+   {
+    "app": "calc",
+    "target": "拼写",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_拼写_r2_base.png",
+    "uia_gt_rect": [
+     572,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     590.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     590.0,
+     66.0
+    ],
+    "infer_seconds": 2.99,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.52572,
+    "opened_feedback": true,
+    "wins_after_esc": 1,
+    "closed_windows": 1,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_拼写_r2_restore.png",
+    "pd_restore": 0.00052,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.48
+   },
+   {
+    "app": "calc",
+    "target": "拼写",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_拼写_r3_base.png",
+    "uia_gt_rect": [
+     572,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     590.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     590.0,
+     66.0
+    ],
+    "infer_seconds": 2.94,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 0.524,
+    "opened_feedback": true,
+    "wins_after_esc": 1,
+    "closed_windows": 1,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_拼写_r3_restore.png",
+    "pd_restore": 0.00073,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.46
+   }
+  ],
+  "calc:直接导出为 PDF": [
+   {
+    "app": "calc",
+    "target": "直接导出为 PDF",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_直接导出为_PDF_r1_base.png",
+    "uia_gt_rect": [
+     144,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     162.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     162.0,
+     66.0
+    ],
+    "infer_seconds": 2.97,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 4.38619,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_直接导出为_PDF_r1_restore.png",
+    "pd_restore": 0.00107,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.43
+   },
+   {
+    "app": "calc",
+    "target": "直接导出为 PDF",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_直接导出为_PDF_r2_base.png",
+    "uia_gt_rect": [
+     144,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     162.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     162.0,
+     66.0
+    ],
+    "infer_seconds": 2.95,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 4.38433,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_直接导出为_PDF_r2_restore.png",
+    "pd_restore": 0.00011,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.5
+   },
+   {
+    "app": "calc",
+    "target": "直接导出为 PDF",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_直接导出为_PDF_r3_base.png",
+    "uia_gt_rect": [
+     144,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     162.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     162.0,
+     66.0
+    ],
+    "infer_seconds": 2.95,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 4.38653,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_直接导出为_PDF_r3_restore.png",
+    "pd_restore": 0.00072,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.4
+   }
+  ],
+  "calc:打印预览": [
+   {
+    "app": "calc",
+    "target": "打印预览",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_打印预览_r1_base.png",
+    "uia_gt_rect": [
+     210,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     226.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     226.0,
+     66.0
+    ],
+    "infer_seconds": 2.95,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 14.82983,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_打印预览_r1_restore.png",
+    "pd_restore": 0.00046,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.46
+   },
+   {
+    "app": "calc",
+    "target": "打印预览",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_打印预览_r2_base.png",
+    "uia_gt_rect": [
+     210,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     226.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     226.0,
+     66.0
+    ],
+    "infer_seconds": 2.95,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 14.83008,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_打印预览_r2_restore.png",
+    "pd_restore": 0.00042,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.44
+   },
+   {
+    "app": "calc",
+    "target": "打印预览",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_打印预览_r3_base.png",
+    "uia_gt_rect": [
+     210,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     226.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     226.0,
+     66.0
+    ],
+    "infer_seconds": 2.95,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 14.83178,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_calc_打印预览_r3_restore.png",
+    "pd_restore": 0.00142,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 27.43
+   }
+  ],
+  "impress:直接导出为 PDF": [
+   {
+    "app": "impress",
+    "target": "直接导出为 PDF",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": {
+     "detected": true,
+     "close_button": "关闭",
+     "rect": [
+      1664,
+      373,
+      34,
+      30
+     ],
+     "still_markers": false
+    },
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_impress_直接导出为_PDF_r1_base.png",
+    "uia_gt_rect": [
+     144,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     162.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     162.0,
+     66.0
+    ],
+    "infer_seconds": 2.97,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 4.29378,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_impress_直接导出为_PDF_r1_restore.png",
+    "pd_restore": 0.00046,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 32.51
+   },
+   {
+    "app": "impress",
+    "target": "直接导出为 PDF",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": {
+     "detected": true,
+     "close_button": "关闭",
+     "rect": [
+      1664,
+      373,
+      34,
+      30
+     ],
+     "still_markers": false
+    },
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_impress_直接导出为_PDF_r2_base.png",
+    "uia_gt_rect": [
+     144,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     162.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     162.0,
+     66.0
+    ],
+    "infer_seconds": 2.95,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 4.29475,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_impress_直接导出为_PDF_r2_restore.png",
+    "pd_restore": 0.00138,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 32.41
+   },
+   {
+    "app": "impress",
+    "target": "直接导出为 PDF",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": {
+     "detected": true,
+     "close_button": "关闭",
+     "rect": [
+      1664,
+      373,
+      34,
+      30
+     ],
+     "still_markers": false
+    },
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_impress_直接导出为_PDF_r3_base.png",
+    "uia_gt_rect": [
+     144,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     162.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     162.0,
+     66.0
+    ],
+    "infer_seconds": 2.98,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 4.29553,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_impress_直接导出为_PDF_r3_restore.png",
+    "pd_restore": 0.00092,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 32.86
+   }
+  ],
+  "impress:打印": [
+   {
+    "app": "impress",
+    "target": "打印",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": {
+     "detected": true,
+     "close_button": "关闭",
+     "rect": [
+      1664,
+      373,
+      34,
+      30
+     ],
+     "still_markers": false
+    },
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_impress_打印_r1_base.png",
+    "uia_gt_rect": [
+     177,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     198.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     198.0,
+     66.0
+    ],
+    "infer_seconds": 0.99,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 2.86608,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_impress_打印_r1_restore.png",
+    "pd_restore": 0.00022,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 30.46
+   },
+   {
+    "app": "impress",
+    "target": "打印",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": {
+     "detected": true,
+     "close_button": "关闭",
+     "rect": [
+      1664,
+      373,
+      34,
+      30
+     ],
+     "still_markers": false
+    },
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_impress_打印_r2_base.png",
+    "uia_gt_rect": [
+     177,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     198.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     198.0,
+     66.0
+    ],
+    "infer_seconds": 0.97,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 2.86781,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_impress_打印_r2_restore.png",
+    "pd_restore": 0.0014,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 30.46
+   },
+   {
+    "app": "impress",
+    "target": "打印",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": {
+     "detected": true,
+     "close_button": "关闭",
+     "rect": [
+      1664,
+      373,
+      34,
+      30
+     ],
+     "still_markers": false
+    },
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_impress_打印_r3_base.png",
+    "uia_gt_rect": [
+     177,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     198.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     198.0,
+     66.0
+    ],
+    "infer_seconds": 0.99,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 2.90037,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_impress_打印_r3_restore.png",
+    "pd_restore": 0.00217,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 30.87
+   }
+  ],
+  "draw:直接导出为 PDF": [
+   {
+    "app": "draw",
+    "target": "直接导出为 PDF",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_直接导出为_PDF_r1_base.png",
+    "uia_gt_rect": [
+     177,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     194.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     194.0,
+     66.0
+    ],
+    "infer_seconds": 2.96,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 4.463,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_直接导出为_PDF_r1_restore.png",
+    "pd_restore": 0.00028,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 29.78
+   },
+   {
+    "app": "draw",
+    "target": "直接导出为 PDF",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_直接导出为_PDF_r2_base.png",
+    "uia_gt_rect": [
+     177,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     194.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     194.0,
+     66.0
+    ],
+    "infer_seconds": 2.94,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 4.46234,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_直接导出为_PDF_r2_restore.png",
+    "pd_restore": 5e-05,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 29.75
+   },
+   {
+    "app": "draw",
+    "target": "直接导出为 PDF",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_直接导出为_PDF_r3_base.png",
+    "uia_gt_rect": [
+     177,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     194.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     194.0,
+     66.0
+    ],
+    "infer_seconds": 2.97,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 4.46321,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_直接导出为_PDF_r3_restore.png",
+    "pd_restore": 0.00057,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 29.83
+   }
+  ],
+  "draw:打印": [
+   {
+    "app": "draw",
+    "target": "打印",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_打印_r1_base.png",
+    "uia_gt_rect": [
+     210,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     230.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     230.0,
+     66.0
+    ],
+    "infer_seconds": 0.99,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 2.19093,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_打印_r1_restore.png",
+    "pd_restore": 0.00068,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 27.8
+   },
+   {
+    "app": "draw",
+    "target": "打印",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_打印_r2_base.png",
+    "uia_gt_rect": [
+     210,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     230.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     230.0,
+     66.0
+    ],
+    "infer_seconds": 1.0,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 2.19028,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_打印_r2_restore.png",
+    "pd_restore": 0.00044,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 27.85
+   },
+   {
+    "app": "draw",
+    "target": "打印",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_打印_r3_base.png",
+    "uia_gt_rect": [
+     210,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     230.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     230.0,
+     66.0
+    ],
+    "infer_seconds": 0.98,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 2.18914,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_打印_r3_restore.png",
+    "pd_restore": 0.00015,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 27.79
+   }
+  ],
+  "draw:图像": [
+   {
+    "app": "draw",
+    "target": "图像",
+    "trial": 1,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_图像_r1_base.png",
+    "uia_gt_rect": [
+     646,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     666.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     666.0,
+     66.0
+    ],
+    "infer_seconds": 2.94,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 4.45248,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_图像_r1_restore.png",
+    "pd_restore": 9e-05,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 29.85
+   },
+   {
+    "app": "draw",
+    "target": "图像",
+    "trial": 2,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_图像_r2_base.png",
+    "uia_gt_rect": [
+     646,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     666.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     666.0,
+     66.0
+    ],
+    "infer_seconds": 2.93,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 4.45432,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_图像_r2_restore.png",
+    "pd_restore": 0.00111,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 29.82
+   },
+   {
+    "app": "draw",
+    "target": "图像",
+    "trial": 3,
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "template_dialog": null,
+    "foreground_ok": true,
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_图像_r3_base.png",
+    "uia_gt_rect": [
+     646,
+     48,
+     33,
+     35
+    ],
+    "uia_gt_role": "Button",
+    "client_rect": [
+     2,
+     25,
+     2558,
+     1390
+    ],
+    "pred_xy": [
+     666.0,
+     66.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     666.0,
+     66.0
+    ],
+    "infer_seconds": 2.98,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 4.4536,
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": 0,
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_draw_图像_r3_restore.png",
+    "pd_restore": 0.00022,
+    "nonown_new_windows": [],
+    "new_windows_after_close": 0,
+    "restored": true,
+    "ensemble_branch": "6model_all",
+    "trial_seconds": 29.83
+   }
+  ],
+  "sumatrapdf:打开": [
+   {
+    "app": "sumatrapdf",
+    "target": "打开",
+    "trial": 1,
+    "task": "SumatraPDF live screenshot-only guarded: masked M687 sliding -> click inside client -> generic feedback -> Esc/WM_CLOSE restore",
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "window_title": "SumatraPDF",
+    "window_class": "SUMATRA_PDF_FRAME",
+    "foreground_ok": true,
+    "client_rect": [
+     2,
+     -6,
+     2558,
+     1389
+    ],
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_sumatrapdf_打开_r1_base.png",
+    "uia_gt_rect": [
+     2,
+     26,
+     28,
+     26
+    ],
+    "uia_gt_role": "Button",
+    "uia_gt_text": "打开 (Ctrl + O)",
+    "pred_xy": [
+     18.0,
+     38.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     1234.0,
+     1410.0
+    ],
+    "infer_seconds": 0.98,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 3.86694,
+    "new_windows": [
+     {
+      "hwnd": 73536788,
+      "title": "打开",
+      "class": "#32770"
+     }
+    ],
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": [],
+    "nonown_new_windows": [],
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_sumatrapdf_打开_r1_restore.png",
+    "pd_restore": 0.0002,
+    "new_windows_after_close": 0,
+    "restored": true,
+    "killed_pids": [
+     16120
+    ],
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 11.46
+   },
+   {
+    "app": "sumatrapdf",
+    "target": "打开",
+    "trial": 2,
+    "task": "SumatraPDF live screenshot-only guarded: masked M687 sliding -> click inside client -> generic feedback -> Esc/WM_CLOSE restore",
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "window_title": "m696_2page.pdf - SumatraPDF",
+    "window_class": "SUMATRA_PDF_FRAME",
+    "foreground_ok": true,
+    "client_rect": [
+     2,
+     -6,
+     2558,
+     1389
+    ],
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_sumatrapdf_打开_r2_base.png",
+    "uia_gt_rect": [
+     2,
+     26,
+     28,
+     26
+    ],
+    "uia_gt_role": "Button",
+    "uia_gt_text": "打开 (Ctrl + O)",
+    "pred_xy": [
+     18.0,
+     38.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     1234.0,
+     1410.0
+    ],
+    "infer_seconds": 0.97,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 3.87087,
+    "new_windows": [
+     {
+      "hwnd": 330634004,
+      "title": "打开",
+      "class": "#32770"
+     }
+    ],
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": [],
+    "nonown_new_windows": [],
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_sumatrapdf_打开_r2_restore.png",
+    "pd_restore": 9e-05,
+    "new_windows_after_close": 0,
+    "restored": true,
+    "killed_pids": [
+     37628
+    ],
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 10.29
+   },
+   {
+    "app": "sumatrapdf",
+    "target": "打开",
+    "trial": 3,
+    "task": "SumatraPDF live screenshot-only guarded: masked M687 sliding -> click inside client -> generic feedback -> Esc/WM_CLOSE restore",
+    "success": true,
+    "operational_complete": true,
+    "guard_violation": false,
+    "error": null,
+    "window_title": "m696_2page.pdf - SumatraPDF",
+    "window_class": "SUMATRA_PDF_FRAME",
+    "foreground_ok": true,
+    "client_rect": [
+     2,
+     -6,
+     2558,
+     1389
+    ],
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_sumatrapdf_打开_r3_base.png",
+    "uia_gt_rect": [
+     2,
+     26,
+     28,
+     26
+    ],
+    "uia_gt_role": "Button",
+    "uia_gt_text": "打开 (Ctrl + O)",
+    "pred_xy": [
+     18.0,
+     38.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     1234.0,
+     1410.0
+    ],
+    "infer_seconds": 0.98,
+    "n_windows": 221,
+    "pred_in_gt_rect": true,
+    "pd_after": 3.87012,
+    "new_windows": [
+     {
+      "hwnd": 110104856,
+      "title": "打开",
+      "class": "#32770"
+     }
+    ],
+    "opened_feedback": true,
+    "wins_after_esc": 0,
+    "closed_windows": [],
+    "nonown_new_windows": [],
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_sumatrapdf_打开_r3_restore.png",
+    "pd_restore": 4e-05,
+    "new_windows_after_close": 0,
+    "restored": true,
+    "killed_pids": [
+     21920
+    ],
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 10.34
+   }
+  ],
+  "sumatrapdf:打印": [
+   {
+    "app": "sumatrapdf",
+    "target": "打印",
+    "trial": 1,
+    "task": "SumatraPDF live screenshot-only guarded: masked M687 sliding -> click inside client -> generic feedback -> Esc/WM_CLOSE restore",
+    "success": false,
+    "operational_complete": false,
+    "guard_violation": false,
+    "error": null,
+    "window_title": "m696_2page.pdf - SumatraPDF",
+    "window_class": "SUMATRA_PDF_FRAME",
+    "foreground_ok": true,
+    "client_rect": [
+     2,
+     -6,
+     2558,
+     1389
+    ],
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_sumatrapdf_打印_r1_base.png",
+    "uia_gt_rect": [
+     30,
+     26,
+     28,
+     26
+    ],
+    "uia_gt_role": "Button",
+    "uia_gt_text": "打印 (Ctrl + P)",
+    "pred_xy": [
+     630.0,
+     50.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     2366.0,
+     1418.0
+    ],
+    "infer_seconds": 1.01,
+    "n_windows": 221,
+    "pred_in_gt_rect": false,
+    "pd_after": 0.00836,
+    "new_windows": [],
+    "opened_feedback": false,
+    "wins_after_esc": 0,
+    "closed_windows": [],
+    "nonown_new_windows": [],
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_sumatrapdf_打印_r1_restore.png",
+    "pd_restore": 0.00822,
+    "new_windows_after_close": 0,
+    "restored": true,
+    "killed_pids": [
+     19820
+    ],
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 10.44
+   },
+   {
+    "app": "sumatrapdf",
+    "target": "打印",
+    "trial": 2,
+    "task": "SumatraPDF live screenshot-only guarded: masked M687 sliding -> click inside client -> generic feedback -> Esc/WM_CLOSE restore",
+    "success": false,
+    "operational_complete": false,
+    "guard_violation": false,
+    "error": null,
+    "window_title": "SumatraPDF",
+    "window_class": "SUMATRA_PDF_FRAME",
+    "foreground_ok": true,
+    "client_rect": [
+     2,
+     -6,
+     2558,
+     1389
+    ],
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_sumatrapdf_打印_r2_base.png",
+    "uia_gt_rect": [
+     30,
+     26,
+     28,
+     26
+    ],
+    "uia_gt_role": "Button",
+    "uia_gt_text": "打印 (Ctrl + P)",
+    "pred_xy": [
+     630.0,
+     50.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     2366.0,
+     1418.0
+    ],
+    "infer_seconds": 1.05,
+    "n_windows": 221,
+    "pred_in_gt_rect": false,
+    "pd_after": 0.00805,
+    "new_windows": [],
+    "opened_feedback": false,
+    "wins_after_esc": 0,
+    "closed_windows": [],
+    "nonown_new_windows": [],
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_sumatrapdf_打印_r2_restore.png",
+    "pd_restore": 0.00889,
+    "new_windows_after_close": 0,
+    "restored": true,
+    "killed_pids": [
+     34504
+    ],
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 10.79
+   },
+   {
+    "app": "sumatrapdf",
+    "target": "打印",
+    "trial": 3,
+    "task": "SumatraPDF live screenshot-only guarded: masked M687 sliding -> click inside client -> generic feedback -> Esc/WM_CLOSE restore",
+    "success": false,
+    "operational_complete": false,
+    "guard_violation": false,
+    "error": null,
+    "window_title": "m696_2page.pdf - SumatraPDF",
+    "window_class": "SUMATRA_PDF_FRAME",
+    "foreground_ok": true,
+    "client_rect": [
+     2,
+     -6,
+     2558,
+     1389
+    ],
+    "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_sumatrapdf_打印_r3_base.png",
+    "uia_gt_rect": [
+     30,
+     26,
+     28,
+     26
+    ],
+    "uia_gt_role": "Button",
+    "uia_gt_text": "打印 (Ctrl + P)",
+    "pred_xy": [
+     630.0,
+     50.0
+    ],
+    "pred_in_client": true,
+    "raw_unmasked_xy": [
+     2366.0,
+     1418.0
+    ],
+    "infer_seconds": 0.97,
+    "n_windows": 221,
+    "pred_in_gt_rect": false,
+    "pd_after": 0.00987,
+    "new_windows": [],
+    "opened_feedback": false,
+    "wins_after_esc": 0,
+    "closed_windows": [],
+    "nonown_new_windows": [],
+    "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m749_scratch/m749_sumatrapdf_打印_r3_restore.png",
+    "pd_restore": 0.00802,
+    "new_windows_after_close": 0,
+    "restored": true,
+    "killed_pids": [
+     24868
+    ],
+    "ensemble_branch": "2model_open_print_media_m687_m698",
+    "trial_seconds": 10.32
+   }
+  ]
+ },
+ "summary": {
+  "vlc:帮助(H) Alt+H": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.0398,
+    0.04102,
+    0.04004
+   ],
+   "infer_seconds": [
+    3.48,
+    3.0,
+    3.08
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "vlc:媒体(M) Alt+M": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.04152,
+    0.04102,
+    0.041
+   ],
+   "infer_seconds": [
+    1.06,
+    1.01,
+    1.02
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "vlc:视图(I) Alt+I": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.04139,
+    0.0405,
+    0.04073
+   ],
+   "infer_seconds": [
+    2.96,
+    2.96,
+    2.98
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "vlc:工具(S) Alt+S": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.04103,
+    0.04151,
+    0.04118
+   ],
+   "infer_seconds": [
+    2.96,
+    2.95,
+    2.96
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "vlc:播放(L) Alt+L": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.04076,
+    0.04009,
+    0.04059
+   ],
+   "infer_seconds": [
+    2.97,
+    2.98,
+    3.0
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "vlc:播放列表": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.03314,
+    0.03468,
+    0.03342
+   ],
+   "infer_seconds": [
+    2.98,
+    2.94,
+    2.99
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "vlc:字幕(T) Alt+T": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.04045,
+    0.04132,
+    0.04063
+   ],
+   "infer_seconds": [
+    2.98,
+    2.99,
+    3.02
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "writer:直接导出为 PDF": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.00182,
+    0.0,
+    0.00013
+   ],
+   "infer_seconds": [
+    2.98,
+    2.9,
+    2.79
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "writer:查找与替换": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.00165,
+    0.00186,
+    0.00118
+   ],
+   "infer_seconds": [
+    2.99,
+    3.03,
+    2.95
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "writer:打印": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.00158,
+    0.00041,
+    0.00132
+   ],
+   "infer_seconds": [
+    0.99,
+    0.99,
+    0.99
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "writer:拼写": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.00156,
+    0.00165,
+    0.00118
+   ],
+   "infer_seconds": [
+    2.97,
+    2.94,
+    2.98
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "calc:查找与替换": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.00192,
+    0.00042,
+    0.00015
+   ],
+   "infer_seconds": [
+    2.98,
+    2.95,
+    2.89
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "calc:打印": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.00046,
+    0.00124,
+    0.00138
+   ],
+   "infer_seconds": [
+    1.0,
+    0.98,
+    0.98
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "calc:拼写": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.00021,
+    0.00052,
+    0.00073
+   ],
+   "infer_seconds": [
+    2.95,
+    2.99,
+    2.94
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "calc:直接导出为 PDF": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.00107,
+    0.00011,
+    0.00072
+   ],
+   "infer_seconds": [
+    2.97,
+    2.95,
+    2.95
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "calc:打印预览": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.00046,
+    0.00042,
+    0.00142
+   ],
+   "infer_seconds": [
+    2.95,
+    2.95,
+    2.95
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "impress:直接导出为 PDF": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.00046,
+    0.00138,
+    0.00092
+   ],
+   "infer_seconds": [
+    2.97,
+    2.95,
+    2.98
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "impress:打印": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.00022,
+    0.0014,
+    0.00217
+   ],
+   "infer_seconds": [
+    0.99,
+    0.97,
+    0.99
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "draw:直接导出为 PDF": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.00028,
+    5e-05,
+    0.00057
+   ],
+   "infer_seconds": [
+    2.96,
+    2.94,
+    2.97
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "draw:打印": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.00068,
+    0.00044,
+    0.00015
+   ],
+   "infer_seconds": [
+    0.99,
+    1.0,
+    0.98
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "draw:图像": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    9e-05,
+    0.00111,
+    0.00022
+   ],
+   "infer_seconds": [
+    2.94,
+    2.93,
+    2.98
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "sumatrapdf:打开": {
+   "n": 3,
+   "success": 3,
+   "success_rate": 1.0,
+   "operational_complete": 3,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    true,
+    true,
+    true
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.0002,
+    9e-05,
+    4e-05
+   ],
+   "infer_seconds": [
+    0.98,
+    0.97,
+    0.98
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  },
+  "sumatrapdf:打印": {
+   "n": 3,
+   "success": 0,
+   "success_rate": 0.0,
+   "operational_complete": 0,
+   "restored": 3,
+   "pred_in_client": [
+    true,
+    true,
+    true
+   ],
+   "pred_in_gt": [
+    false,
+    false,
+    false
+   ],
+   "guard_violations": [
+    false,
+    false,
+    false
+   ],
+   "pd_restore": [
+    0.00822,
+    0.00889,
+    0.00802
+   ],
+   "infer_seconds": [
+    1.01,
+    1.05,
+    0.97
+   ],
+   "errors": [
+    null,
+    null,
+    null
+   ]
+  }
+ },
+ "total_trials_success": 66,
+ "total_operational_complete": 66,
+ "total_restored": 69,
+ "total_trials": 69,
+ "guard_violations": 0,
+ "nonown_new_windows_total": 0,
+ "targets_with_at_least_2_of_3_success": 22,
+ "verdict": "749-ok"
+}
