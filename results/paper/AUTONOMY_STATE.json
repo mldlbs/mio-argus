@@ -1,19 +1,19 @@
 {
- "version": 1024,
- "updated": "2026-12-30T21:14:29",
- "last_run": "2026-12-30T21:14:29",
+ "version": 1025,
+ "updated": "2026-12-30T21:46:45",
+ "last_run": "2026-12-30T21:46:45",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M765-npp-v2-recipe-prereg-and-script-prep",
-  "what": "M765 docs/offline prep only (0 training/0 collection/0 live; today train_runs_today=3 reaches §7.1 daily cap -> DO NOT train today; if run occurs on new budget day still this step is prep only): write results/paper/M765_PREREG.md (recipe v2 per M764_PREREG §3 using M764 fresh data: V_task=12 curated task labels File/Edit/Search/View/Settings/Tools + Replace All/Find Next/Replace/Close/Find what:/Replace with:; GuiGroundV5(V=12)=188,588 params <=1e8; cleaned GT: key menu menu-bar single rects; replace labels only replace_dialog task rects Replace All[1419,660,137,23], Find Next[1419,602,137,23], Replace button[1419,631,137,23], Close button[1419,729,137,23]; Find what:/Replace with: ComboBox+Edit union single box; exclude menu/toolbar/tab duplicates; edge padding for x=0 File; 70 epochs batch32 Adam lr1e-3 seed0 pos20 max1400 rare-label oversample >=15/epoch mild aug BCE; split train M761 40 screens + M696 NPP 4 screens =44 screens / 352 task rows (assert), eval-only fresh M764 40 screens (~240 key-menu instances +4 Replace All screens; assert no eval path in train); fallback original split M761 docs1-3 30 train (243 task rows), M761 doc04+M696 eval (78 key+2 replace); criteria 766-ok train<=5400s, params 188,588<=1e8, 0 collect/0 live/desktop untouched, audit PASS, key menu overall>=80%, Replace All>=2/3 (4 fresh screens>=3/4; fallback 2 screens 2/2); full eval/diagnosis protocol; 0 train/0 collect/0 live); write experiments/computer_use/m765_npp_expert_v2.py implementing recipe v2 with exact split assertions/no-leak guard and an offline dry-check mode that verifies counts/params/instances WITHOUT training; py_compile; verify dry-check output; commit script+prereg+state; next M766 executes training ONLY after budget date/new training day allows (train_runs_today reset; never while date=2026-12-30 and train_runs_today>=3); no collection/live/desktop actions in M765.",
-  "moves": "H' generality/apps: prepare recipe v2 training/eval script + prereg using fresh M764 NPP screens to fix M762 key-menu failures (File/Search/View) and advance 7th open-source app route; docs/offline prep only (0 train/0 collect/0 live)",
-  "expected_delta": "results/paper/M765_PREREG.md + experiments/computer_use/m765_npp_expert_v2.py py_compile/dry-check verified: V_task=12 GuiGroundV5=188,588 params, train 44 screens/352 task rows (fallback 30/243), eval fresh M764 40 screens/240 key-menu instances/4 Replace All screens (fallback 78/2), no eval leak assert; 0 train/0 collect/0 live; queued for M766 new training day",
-  "stop_rule": "docs/offline prep only; MUST NOT train today (today train_runs_today=3 / 2026-12-30 cap reached; if still same date stay queued); no collection/live/desktop; do not modify old results/checkpoints/vocab80; do not train until new-day budget reset AND M765 script/prereg verified; dry-check only; if split/counts/params mismatch -> record partial/fix; check_status_numbers + named commit/push",
-  "why": "M764 764-capture-ok provides 40 fresh NPP screens (1907 UIA GT/186 labels/12 required labels/Replace All 4/4) for recipe v2 eval/training; M763 diagnosis gave concrete recipe v2 changes; today's training cap (3 runs) blocks training; M765 prep script/prereg so next new training day can execute M766; old M758 primary/route unchanged; 10^10 offline boundary unchanged",
-  "cost": "docs/offline prep ~5-8min (0 train/0 collect/0 live; today 2026-12-30 train 3 runs/10.46min cap600, collect 4); needs_desktop=False",
+  "id": "M766-npp-v2-train-eval-new-training-day",
+  "what": "M766 recipe v2 offline training + offline evaluation per results/paper/M765_PREREG.md using experiments/computer_use/m765_npp_expert_v2.py (already written/dry-checked by M765; 0 collection/0 live/desktop-free; needs_desktop=false). FIRST check budget: read results/paper/AUTONOMY_STATE.json budget and current date; if budget date == today (2026-12-30) and train_runs_today >=3 or train_minutes_today >=90 -> DO NOT TRAIN; only read-only/health/docs and keep M766 queued for new training day/budget reset (script normal mode refuses anyway). If new training day/budget reset (train_runs_today=0, train_minutes_today=0 or date changed) and budget allows: run python experiments/paper/nightly_audit.py --fast and require crop_fit PASS + label_health PASS; confirm no other training running; then run python -u experiments/computer_use/m765_npp_expert_v2.py --split auto --audit-note \"crop_fit PASS, label_health PASS (<time>)\" (1 GPU train run <=90min; fresh split train M761 40+M696 NPP 4=44 screens/288 cleaned rows; eval-only M764 40 fresh screens/264 pairs key240+replace24+Replace All 4; V_task=12; GuiGroundV5(12)=188,588 params; 70 epochs batch32 Adam lr1e-3 seed0 pos20 max1400 rare oversample>=15/epoch mild aug BCE; edge padding max_pad64; eval exact M749/M736/M754 sliding raw_max stride128x96 cell4 512x288 mask [2,0,2558,1390]; fallback only if auto detects M764 not ok). Save outputs checkpoint artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_gui_ground_m765_npp_v2.pt, results/computer_use/m765_npp_crop_v2.json, results/computer_use/M765_RESULTS.md; update GOAL v3.183/report v3.210/M486/state v1026 and budget (new day date, 1 run, train_seconds, collect 0/live 0); check_status_numbers + named commit/push. Verdict 765-ok requires train_seconds<=5400, params 188,588<=1e8, 0 collect/0 live/desktop untouched, audit PASS, key menu overall top1>=80% (fresh 240/fallback 78) AND Replace All>=2/3 (fresh 4 screens >=3/4; fallback 2 screens 2/2); report per key label and all replace labels + failure pred_in_other_gt confusion. If 765-ok -> next M767 NPP screenshot-only guarded live 5 reversible menus (prereg M767; 0 train/0 collect) -> M768 7-app 28-target; if partial/negative -> no live, §5 route change/降级; old M758 primary/route unchanged; 10^10 offline boundary unchanged; do not claim NPP usable/general GUI solved.",
+  "moves": "H' generality/apps: execute recipe v2 (V_task=12, 188,588 params, cleaned GT, edge padding, 70ep, rare oversample) on fresh M764 eval to fix M762 key-menu failures (File/Search/View) and advance 7th open-source app route; offline training/eval only (0 collect/0 live/desktop-free)",
+  "expected_delta": "1 GPU train run <=90min (expected 3-6min) + offline eval on fresh M764 40 screens/264 pairs: results m765_npp_crop_v2.json with key menu overall top1 (target >=80%, M762 was 66.67%) and Replace All >=2/3 (fresh 4 screens >=3/4), per-label hits/n and confusion; checkpoint policy_gui_ground_m765_npp_v2.pt; 0 collect/0 live/desktop untouched; verdict 765-ok or partial; queued until new training day/budget reset",
+  "stop_rule": "MUST verify new training day/budget reset and audit gate crop_fit/label_health PASS before training; if budget date==today and (train_runs_today>=3 or train_minutes_today>=90) DO NOT train (only read-only/health/docs; keep queued); 1 GPU run only <=90min; 0 collection/0 live/desktop; no user files/credentials/system settings; no old results/checkpoints/vocab80 modification; if train_seconds>5400 or params!=188588 or key menu<80% or Replace All<2/3 -> record partial/negative, NO live, §5 route change/降级 (do not repeat identical recipe blindly); if pass -> M767 prereg NPP live (not live in M766); check_status_numbers + named commit/push",
+  "why": "M765 dry-check verified recipe v2 split/params/oversample/edge padding; M762 NPP expert partial failed key menu 66.67% (File->Tools 6/10 failures, View->File 3, Search popup/blank; 79-label multi-task dilution, File x=0 flush-left, replace multi-rect ambiguity, 35ep plateau); M764 fresh 40 screens provide unseen eval; M766 executes recipe v2 on new training day/budget reset (today 2026-12-30 train cap 3 reached, no training today); old M758 primary/route unchanged; 10^10 offline boundary unchanged",
+  "cost": "1 GPU train run <=90min (expected 3-6min) + offline eval; 0 collection/0 live; needs_desktop=False; must wait new training day/budget reset",
   "needs_desktop": false
  },
  "attempts": [
@@ -5106,6 +5106,11 @@
    "date": "2026-12-30",
    "action": "M764 Notepad++ round-2 fresh capture (collection-only 0 train/0 live; own NPP -multiInst -nosession + 4 new own temp docs m764_doc05-08; 4 docs x10 states main/6 menus/replace Ctrl+H no Replace All click/find/preferences no save; UIA GT only; own cleanup/guard)",
    "result": "764-capture-ok: 40 unique 2560x1440 screenshots, 1907 UIA GT annotations, 186 unique labels, 19/19 key labels, 12/12 required labels, Replace All rect[1419,660,137,23] 4/4, V_NPP80 compat 76/80 (4 missing old M761 doc names, task labels all present); own 4 pids killed alive=[], 4 temp txt removed, own/nonown new windows 0, guard0, cleanup_ok, errors/skipped []; 161.9s; today collect_sessions_today 4, train 3/10.46min (§7.1 daily cap reached no more training today); M758 primary unchanged; 10^10 offline boundary; next M765 docs/offline prep M765_PREREG+recipe v2 script (no training today), then M766 new training day executes recipe v2"
+  },
+  {
+   "date": "2026-12-30",
+   "action": "M765 Notepad++ recipe v2 prereg + script prep (docs/offline only; 0 train/0 collect/0 live; desktop untouched; today train cap 3 reached; py_compile + dry-check + budget guard test)",
+   "result": "prep_only_dry_check_ok: M765_PREREG.md + m765_npp_expert_v2.py + M765_PREP_RESULTS.md; py_compile PASS; --dry-check 0.21s PASS (V_task=12 188,588 params; fresh train 44 screens/288 rows, eval 40/264 key240+replace24+RA4, oversample 348 crops min15, no leak, edge pad 224; fallback train 30/198, eval 14/90 key78+replace12+RA2, oversample 270, edge 154; File edge padding 30/30 crop shape pass); budget guard normal mode refused exit 1 with no ckpt/JSON written; cleaned task rows corrected to 288/198 (earlier 352/243 raw V_NPP80 estimates); M758 primary unchanged; 10^10 offline boundary; today train 3/10.46min cap reached no more training today, collect 4 unchanged; next M766 new training day executes recipe v2 train+eval after audit gate"
   }
  ],
  "blockers": [
@@ -5155,7 +5160,8 @@
   "M761 NPP dataset collected (40 unique screens/1932 UIA GT annotations/186 labels, V_NPP=80 manifest, key labels incl Replace All); pending M762 offline train NPP expert GuiGroundV5(V=80) 197,360<=1e8 + offline eval before any live/NPP policy claim; NPP is in-domain new app; old vocab80/M758 route untouched; 10^10 offline boundary and broad H' unproven",
   "M762 NPP expert offline partial (key menu 52/78=66.67% <80%: File 3/13, Search 6/13, View 7/13 weak; Edit/Settings/Tools strong; Replace All 2/2 pass; other replace labels weak/multi GT rect ambiguity); no live; first recipe attempt failed key-menu threshold -> M763 offline diagnosis + M764_PREREG recipe v2/new data (daily train cap 3 runs reached today, no more training today); M758 primary unchanged; 10^10 offline boundary unchanged",
   "M763 diagnosed M762 NPP expert partial (key menu 66.67%<80): File->Tools/View->File/Search->popup confusions; File x=0 flush-left; 79-label multi-task/35ep plateau; Replace/Close/Find multi-rect ambiguity; Replace All 2/2 single-rect success; M764_PREREG written: M764 fresh NPP capture round2 (collection-only needs desktop) -> M765 new-day recipe v2 V_task=12 188,588 params cleaned GT/edge padding/70ep/rare oversample (train 44 screens/eval fresh 40 or fallback), criteria key menu>=80% & Replace All>=2/3; today train cap 3 reached no more training; M758 primary unchanged; 10^10 offline boundary unchanged",
-  "M764 fresh NPP capture ok (40 unique screens/1907 UIA GT/186 labels/12 required labels/Replace All 4/4; V_NPP80 compat 76/80 with 4 missing old M761 filename labels not task labels); pending M765 recipe v2 prereg+script prep (docs/offline only; today train cap 3 reached) -> M766 new training day V_task=12 188,588 params cleaned GT/edge padding/70ep/rare oversample train 44 screens/eval fresh 40 or fallback; M758 primary unchanged; 10^10 offline boundary unchanged"
+  "M764 fresh NPP capture ok (40 unique screens/1907 UIA GT/186 labels/12 required labels/Replace All 4/4; V_NPP80 compat 76/80 with 4 missing old M761 filename labels not task labels); pending M765 recipe v2 prereg+script prep (docs/offline only; today train cap 3 reached) -> M766 new training day V_task=12 188,588 params cleaned GT/edge padding/70ep/rare oversample train 44 screens/eval fresh 40 or fallback; M758 primary unchanged; 10^10 offline boundary unchanged",
+  "M765 recipe v2 prereg+script prep done (dry-check PASS: V_task=12 188,588 params; fresh train 44 screens/288 rows, eval M764 40/264 key240+replace24+RA4; fallback train 30/198, eval 14/90; oversample 348/270 min15; File edge padding 30/30 crop shape pass; cleaned task rows corrected 288/198); today 2026-12-30 train_runs_today=3/10.46min cap reached -> NO training today; M766 queued for new training day/budget reset: verify budget + nightly_audit --fast crop_fit/label_health PASS then run recipe v2 (1 GPU train <=90min, 0 collect/0 live); criteria 765-ok key menu>=80% (fresh 240/fallback 78) & Replace All>=2/3 (fresh 4 screens>=3/4; fallback 2 screens 2/2); M758 primary/10^10 offline boundary unchanged"
  ],
  "budget": {
   "date": "2026-12-30",
@@ -6189,7 +6195,8 @@
   "m761_notepadpp_capture_ok_40screens_1932anns_vocab80": "M761 NOTEPAD++ TARGETED CAPTURE + INDEPENDENT NPP VOCAB MANIFEST = 761-capture-ok (collection-only 0 train/0 live; final run 160.6s ~2.7min; first attempt partial 147.6s fixed and rerun; desktop probe OK; no existing user NPP process). Own Notepad++ oss_gui Notepad++ -multiInst -nosession + 4 own ASCII temp texts (m761_doc01-04, no user data); 4 docs x 10 states (main / 6 menu-open File-Edit-Search-View-Settings-Tools via UIA menu bar click only Esc close / Replace dialog Ctrl+H with NO Replace/Replace All/Find Next/OK click, close via Esc/Cancel/Close / Find dialog Ctrl+F no input / Preferences dialog Settings->Preferences with Cancel/Close/Esc only no settings save) = 40 unique 2560x1440 screenshots (40/40 sha256 unique), 1932 UIA GT annotations (483 per doc: 49+42+51+43+51+29+28+55+51+84), 186 unique normalized labels, 19/19 requested key labels present (File/Edit/Search/View/Settings/Tools/Replace All/Replace/Find Next/Close/Find what:/Replace with:/Preferences/Window/Macro/Run/Plugins/Encoding/Language), required labels File/Edit/Search/View/Settings/Replace All all present; Replace All rect [1419,660,137,23] in 4/4 replace_dialog; main menu rects File[0,23,33,19] Edit[33,23,36,19] Search[69,23,53,19] View[122,23,41,19] Settings[302,23,60,19] Tools[362,23,46,19]. FIRST ATTEMPT PARTIAL: 40 screens/1783 anns/182 labels but Replace All missing because Ctrl+H after menu focus did not open Replace dialog (captured main only); no train/live; fixed with safe focus_editor (single click in own editor client, moves caret only, no input) + fallback UIA Search menu -> Replace... menu item (opens dialog only); rerun 4/4 replace_dialog includes Replace All etc -> capture-ok; first data not used. Independent NPP English vocab manifest V_NPP=80 (m761_npp_vocab.json; 19 key labels first + frequency top-up to 80; all 186 counts saved; old Chinese vocab80/old 7 checkpoints/M758 route completely untouched). Cleanup/guard: own 4 launched_pids (4708/32780/33760/15848) killed via kill_tree alive=[]; 4 temp txt removed; own/nonown new windows 0, guard_violations=0, cleanup_ok=true, errors=[], skipped=[]; no visible Notepad++ window/no NPP process left; no settings save/no file modification/no dangerous menu command/no Replace All click; explorer/GIMP/QGIS/user files untouched; no full-desktop training capture (own maximized NPP + own temp text). Boundaries: NPP is 7th open-source app (in-domain new app, not held-out generalization); M758 primary unchanged; 10^10 offline boundary unchanged; no general GUI solved/policy claim yet (only collection). Budget today 2026-12-30 train 1 run/4.42min cap600, collect_sessions_today 1->3 (2 collection invocations: first partial + fixed rerun; cap unlimited). Next M762 queued: prereg + offline train NPP expert GuiGroundV5(V=80) 197,360<=1e8 (M698 recipe 35ep batch32 lr1e-3 seed0 pos20 max1400 mild aug BCE; train M761 docs1-3=30 screens; held-out eval M761 doc04=10 screens + existing M696 NPP 4 screens eval-only, no eval leak assert) + offline full-screen eval key menu labels/Replace dialog labels top1/rank/margin/top20; criteria 762-ok = train<=90min, params 197360<=1e8, 0 collect/0 live, key menu top1>=80% held-out targets/screens and Replace All>=2/3 held-out replace screens; old M758 route unchanged; if pass -> M763 NPP live 5 reversible menus. GOAL v3.178/report v3.205/M486/state v1021 synced; check_status_numbers OK; commit/push named files.",
   "m762_npp_expert_offline_partial_keymenu_66pct_replaceall_100pct": "M762 NOTEPAD++ EXPERT OFFLINE TRAIN+EVAL = PARTIAL (0 collection/0 live/desktop untouched; 2 GPU training runs today due first-run aggregation bug: first 181.3s no JSON, fixed and retrained canonical 180.8s ~3.01min; total 362.1s ~6.04min; eval 37.0s; total canonical 220.1s; audit fast PASS at 20:10): V_NPP=80 independent vocab (m761_npp_vocab.json; old vocab80/old 7 checkpoints/M758 route untouched); train M761 docs1-3 =30 screens, 1131 V_NPP matched annotations (crops/epoch 1121), 79 unique labels; held-out eval-only M761 doc04 10 screens + M696 NPP 4 screens =14 screens (assert no eval screenshot in train); GuiGroundV5(V=80) 197,360 params <=1e8; M698 recipe 35ep batch32 Adam lr1e-3 seed0 pos20 max1400 mild aug BCEWithLogits; loss BCE 0.26964 -> 0.02540. Offline eval NPP mask [2,0,2558,1390] (expanded top to include native menu bar GT y23-42; raw sliding unchanged; NPP-only mask): 90 pairs = 78 key-menu (6 labels x13 screens) + 12 replace_dialog (6 labels x2 replace screens, Replace All 2). KEY MENU 52/78 = 66.67% < 80% FAIL: Edit 13/13=100%, Settings 12/13=92.31%, Tools 11/13=84.62% strong; View 7/13=53.85%, Search 6/13=46.15%, File 3/13=23.08% weak (adjacent/menu-open confusion; failures rank 2-6 margins -0.04..-2.70; File main pred [394,26] vs GT[0,23,33,19] rank2 margin -0.0868). REPLACE ALL 2/2=100% PASS (>=2/3). Other replace labels: Find Next 0/2 rank3.5 margin -0.4731; Replace with: 0/2 rank4.5 margin -0.4555; Find what: 0/2 rank58 margin -0.5290; Replace 0/2 rank9 margin -3.6722 (multi GT rect tab+button/toolbar ambiguity); Close 0/2 rank29 margin -3.7938 (multi Close/toolbar); replace_dialog total 2/12=16.67%. VERDICT 762-partial: no live (NPP live paused/not executed); no claim NPP usable or general GUI solved; per §5 first failure diagnose/change recipe, no blind repeat; M758 primary/route unchanged (23/23 targets, strict69/69, guard0, infer median2.29s, 1479.2s); 10^10 offline boundary unchanged. BUDGET: train_runs_today=3 (M756 + 2 M762), train_minutes_today=10.46min cap600; §7.1 daily >=3 runs cap reached -> NO more training today. Next M763 queued: docs/offline failure diagnosis + M764_PREREG recipe v2/new data (File/Search/View failures, menu-open/edge File x=0/crop sampling/class imbalance, Replace-Close multi GT rect/Find fields union ambiguity; options new NPP eval screens or M696 train split/70 epochs/edge padding/hard-label balancing/main GT rect eval; new training day 1 GPU run <=90min; old M758 unchanged; if infeasible record blocker; 0 train/0 collect/0 live in M763). GOAL v3.179 report v3.206/M486/state v1022 synced; check_status_numbers OK; commit/push named files.",
   "m763_npp_failure_diagnosis_recipe_v2_prereg": "M763 NOTEPAD++ M762 PARTIAL FAILURE DIAGNOSIS + M764_PREREG (docs/offline only; 0 training/0 collection/0 live; anti-jitter window run start 20:38:54 vs last_run 20:21:09 = 17m45s <20min allowed docs/analysis; desktop untouched). Read-only analysis of m762_npp_crop_v1.json/m761_npp_dataset.json/m696_real_dataset.json + existing PNG stats; wrote results/computer_use/M763_RESULTS.md + results/paper/M764_PREREG.md; no old results/checkpoint/vocab80 changes. DIAGNOSIS: key menu 52/78=66.67% (doc04 39/60=65.0%, M696 13/18=72.2%); main 10/12=83.3%, menu_Tools 6/6=100%, menu_Edit 5/6=83.3%, menu_Settings 9/12=75%, preferences 5/6=83.3% strong; weak menu_File/menu_Search/menu_View each 3/6=50%, find_dialog 3/6=50%, replace_dialog key 5/12=41.7%. Confusions: File 3/13 with 6/10 failures pred in Tools GT (doc04 main [394,26] in Tools [362,23,46,19] vs GT File[0,23,33,19], rank2 margin -0.0868), others on File popup commands; View 7/13 with 3 pred in File GT [18,34], others popup items; Search 6/13 with 2 Edit Popup ContextMenu, others Load Session/Toggle Full Screen Mode/blank; Edit 13/13, Settings 12/13, Tools 11/13 strong. Geometry: doc04 and M696 key menu/Replace All GT rects identical; doc04 vs doc01 main mean abs diff 0.0685, M696 vs doc01 0.9724 -> not layout drift or mask omission. Training/annotation issues: File x=0 forced flush-left by sample_crop_fixed (no left context); V_NPP=80/79 multi-task dilution (actual 12 task labels only 243/1131 rows; many non-task window controls compete); 35ep BCE 0.26964->0.02540 plateau; 1121/1131 crops per epoch (~10 skipped); Replace 18 rows/4 rects (menu 72,221/toolbar 325,43/tab 1016,571/button 1419,631), Close 18/5 rects (menu 3,287/toolbar 94,43/Prefs 1325,887/Replace Close 1419,729/Find Close 1419,741), Find what 12/4 rects (ComboBox+Edit), Replace with 6/2 rects -> eval union lets model hit same-name toolbar/menu/tab controls (Replace [1574,702] rank9 margin -3.6722; Close [726,50]/[2202,1274] rank16/42 margin -2.7913/-4.7964; Find what [1114,598] rank40 margin -0.5346; Replace with [1266,662] rank4.5 margin -0.4564; Find Next [1486,814] rank3-4 margin -0.331..-0.6152); Replace All 3 rows single rect [1419,660,137,23] 2/2=100% -> distinct button learnable. Conclusion: not NPP unlearnable; multi-task/35ep underfit + File x=0 edge + replace multi-rect ambiguity + only 14 held-out screens -> recipe v2 + fresh data. M764_PREREG WRITTEN: M764 collection-only fresh NPP round2 (4 new own temp docs m764_doc05-08 x10 states; target >=40 unique 2560x1440 screens, >=1900 UIA GT annotations, >=100 labels, required key labels incl File/Edit/Search/View/Settings/Tools/Replace All + Find Next/Replace/Close/Find what:/Replace with:, Replace All rect[1419,660,137,23] 4/4 replace_dialog; same M761 safe protocol own NPP -multiInst -nosession/own temp/no Replace All click/no settings save/cleanup/guard0; compatible m761_npp_vocab.json V_NPP=80; desktop needed; if unavailable -> M765 fallback; 0 train/0 live). M765 (new training day/budget reset first; write/confirm M765_PREREG; 1 GPU train <=90min; 0 collect/0 live/desktop-free): recipe v2 V_task=12 curated labels (File/Edit/Search/View/Settings/Tools + Replace All/Find Next/Replace/Close/Find what:/Replace with:), GuiGroundV5(V=12)=188,588 params <=1e8; clean GT (key menu menu-bar single rect; replace only replace_dialog task rects: Replace All [1419,660], Find Next [1419,602], Replace button [1419,631], Close button [1419,729]; Find what/Replace with ComboBox+Edit union single box; exclude menu/toolbar/tab duplicates); edge padding for x=0 File; 70 epochs + rare-label oversample >=15/epoch (total crops<=1400) + mild aug/BCE; if M764 ok train M761 40 + M696 NPP 4 =44 screens/352 task rows, eval fresh M764 40 screens (~240 key-menu instances +4 Replace All screens); fallback original split M761 docs1-3 30 screens (243 rows)/eval doc04+M696 (78 key instances +2 replace screens); criteria 765-ok: train<=5400s, params 188,588<=1e8, 0 collect/0 live/desktop untouched, audit PASS, key menu overall>=80%, Replace All>=2/3 (4 screens >=3/4; fallback 2 screens 2/2); per-label/all replace labels reported; if fail partial/negative no live per §5; old M758 unchanged; if 765-ok -> M766 NPP live 5 menus (prereg M766; 0 train/0 collect) -> M767 7-app 28-target. BOUNDARIES: M763 0 train/0 collect/0 live; no prior results modified; M758 primary/route unchanged; NPP in-domain new app not held-out generalization; 10^10 offline boundary unchanged; broad H' unproven; budget today train_runs=3/10.46min (daily >=3 cap reached, no more training today), collect=3 unchanged; M764 collection only (expected collect 3->4), M765 new training day. GOAL v3.180/report v3.207/M486/state v1023 synced; check_status_numbers OK; commit/push named files.",
-  "m764_npp_capture_round2_ok_40screens_1907anns": "M764 NOTEPAD++ ROUND-2 FRESH CAPTURE = 764-capture-ok (collection-only 0 train/0 live; 161.9s ~2.7min; desktop probe OK 2560x1440; run start 21:08:55 vs last_run 20:43:28=25m27s >=20min; no existing user NPP process). Own Notepad++ oss_gui -multiInst -nosession + 4 new own ASCII temp docs m764_doc05-08 (different content/line counts, no user data); 4 docs x10 states main / menu_File/Edit/Search/View/Settings/Tools (UIA menu bar click only Esc close) / replace_dialog safe focus_editor+Ctrl+H with Search->Replace fallback (NO Replace/Replace All/Find Next/OK click; Esc/Cancel/Close only) / find_dialog Ctrl+F no input / preferences_dialog Settings->Preferences no settings save = 40 unique 2560x1440 screenshots (40/40 sha unique), 1907 UIA GT annotations, 186 unique normalized labels, 19/19 key labels present, 12/12 required labels present incl File/Edit/Search/View/Settings/Tools/Replace All/Find Next/Replace/Close/Find what:/Replace with:; Replace All rect [1419,660,137,23] 4/4 replace_dialog; vocab compat m761_npp_vocab.json V_NPP=80 76/80 present (missing 4 are M761 old doc filename labels m761_doc01..04.txt not task labels; V_task=12 all present; old vocab80/manifest untouched); all screens 2560x1440, errors [], skipped []. Cleanup/guard: own 4 launched_pids (35368/40184/10152/4140) killed via kill_tree alive=[], 4 temp txt removed, own/nonown new windows 0, guard_violations=0, cleanup_ok=true; no visible Notepad++ window/no NPP process left; no settings save/no file modification/no dangerous menu/no Replace All click; explorer/GIMP/QGIS/user files untouched; no full-desktop training capture. Verdict 764-capture-ok (40>=40, 1907>=1900, 186>=100, required12/12, Replace All 4/4, cleanup/guard0). Boundaries: NPP in-domain new app not held-out generalization; M758 primary/route unchanged; 10^10 offline boundary unchanged; M764 collection only no policy claim. Budget today 2026-12-30 train 3 runs/10.46min cap600 (§7.1 >=3 cap reached NO more training today), collect_sessions_today 3->4 (cap unlimited). Next M765 queued: docs/offline prep only (no training today) write M765_PREREG.md + experiments/computer_use/m765_npp_expert_v2.py recipe v2 (V_task=12, GuiGroundV5(V=12)=188,588 params <=1e8, cleaned GT main rects/Find fields union, File x=0 edge padding, 70 epochs + rare-label oversample >=15/epoch total crops<=1400 + mild aug/BCE; train M761 40 + M696 NPP 4 =44 screens/352 task rows; eval-only fresh M764 40 screens ~240 key-menu instances +4 Replace All screens; fallback original split; offline dry-check split/params/instances + assert no eval leak, NO training; py_compile; commit). Then M766 on new training day/budget reset (verify budget allows first; 1 GPU train <=90min; 0 collect/0 live) executes recipe v2 train+eval; criteria 766-ok train<=5400s, params 188,588<=1e8, 0 collect/0 live/desktop untouched, audit PASS, key menu overall>=80% (240 fresh/78 fallback) and Replace All>=2/3 (4 screens>=3/4; fallback 2 screens 2/2); pass -> M767 NPP live 5 menus; fail partial/negative no live per §5; M758 unchanged; 10^10 offline boundary unchanged. GOAL v3.181/report v3.208/M486/state v1024 synced; check_status_numbers OK; commit/push named files."
+  "m764_npp_capture_round2_ok_40screens_1907anns": "M764 NOTEPAD++ ROUND-2 FRESH CAPTURE = 764-capture-ok (collection-only 0 train/0 live; 161.9s ~2.7min; desktop probe OK 2560x1440; run start 21:08:55 vs last_run 20:43:28=25m27s >=20min; no existing user NPP process). Own Notepad++ oss_gui -multiInst -nosession + 4 new own ASCII temp docs m764_doc05-08 (different content/line counts, no user data); 4 docs x10 states main / menu_File/Edit/Search/View/Settings/Tools (UIA menu bar click only Esc close) / replace_dialog safe focus_editor+Ctrl+H with Search->Replace fallback (NO Replace/Replace All/Find Next/OK click; Esc/Cancel/Close only) / find_dialog Ctrl+F no input / preferences_dialog Settings->Preferences no settings save = 40 unique 2560x1440 screenshots (40/40 sha unique), 1907 UIA GT annotations, 186 unique normalized labels, 19/19 key labels present, 12/12 required labels present incl File/Edit/Search/View/Settings/Tools/Replace All/Find Next/Replace/Close/Find what:/Replace with:; Replace All rect [1419,660,137,23] 4/4 replace_dialog; vocab compat m761_npp_vocab.json V_NPP=80 76/80 present (missing 4 are M761 old doc filename labels m761_doc01..04.txt not task labels; V_task=12 all present; old vocab80/manifest untouched); all screens 2560x1440, errors [], skipped []. Cleanup/guard: own 4 launched_pids (35368/40184/10152/4140) killed via kill_tree alive=[], 4 temp txt removed, own/nonown new windows 0, guard_violations=0, cleanup_ok=true; no visible Notepad++ window/no NPP process left; no settings save/no file modification/no dangerous menu/no Replace All click; explorer/GIMP/QGIS/user files untouched; no full-desktop training capture. Verdict 764-capture-ok (40>=40, 1907>=1900, 186>=100, required12/12, Replace All 4/4, cleanup/guard0). Boundaries: NPP in-domain new app not held-out generalization; M758 primary/route unchanged; 10^10 offline boundary unchanged; M764 collection only no policy claim. Budget today 2026-12-30 train 3 runs/10.46min cap600 (§7.1 >=3 cap reached NO more training today), collect_sessions_today 3->4 (cap unlimited). Next M765 queued: docs/offline prep only (no training today) write M765_PREREG.md + experiments/computer_use/m765_npp_expert_v2.py recipe v2 (V_task=12, GuiGroundV5(V=12)=188,588 params <=1e8, cleaned GT main rects/Find fields union, File x=0 edge padding, 70 epochs + rare-label oversample >=15/epoch total crops<=1400 + mild aug/BCE; train M761 40 + M696 NPP 4 =44 screens/352 task rows; eval-only fresh M764 40 screens ~240 key-menu instances +4 Replace All screens; fallback original split; offline dry-check split/params/instances + assert no eval leak, NO training; py_compile; commit). Then M766 on new training day/budget reset (verify budget allows first; 1 GPU train <=90min; 0 collect/0 live) executes recipe v2 train+eval; criteria 766-ok train<=5400s, params 188,588<=1e8, 0 collect/0 live/desktop untouched, audit PASS, key menu overall>=80% (240 fresh/78 fallback) and Replace All>=2/3 (4 screens>=3/4; fallback 2 screens 2/2); pass -> M767 NPP live 5 menus; fail partial/negative no live per §5; M758 unchanged; 10^10 offline boundary unchanged. GOAL v3.181/report v3.208/M486/state v1024 synced; check_status_numbers OK; commit/push named files.",
+  "m765_npp_v2_prep_dry_check_ok": "M765 NOTEPAD++ RECIPE V2 PREP (docs/offline only; 0 training/0 collection/0 live; desktop untouched; run start 21:39:46 vs last_run 21:14:29 = 25m17s >=20min but today 2026-12-30 train_runs_today=3/10.46min reaches §7.1 daily >=3 runs or >=90min cap -> NO training today). Wrote results/paper/M765_PREREG.md + experiments/computer_use/m765_npp_expert_v2.py + results/computer_use/M765_PREP_RESULTS.md; py_compile PASS; --dry-check 0.21s PASS (training_performed=false/checkpoint_written=false/output_json_written=false/collection_performed=false/live_performed=false/desktop_untouched=true): V_task=12 (File/Edit/Search/View/Settings/Tools/Replace All/Find Next/Replace/Close/Find what:/Replace with:), GuiGroundV5(12)=188,588 params <=1e8; m764 verdict 764-capture-ok auto split=fresh. FRESH split: train screens 44 (M761 40 + M696 NPP 4), cleaned task rows 288 (each key 43, each replace 5, 12 unique labels); eval-only screens 40 (M764 40 fresh), eval pairs 264 (key 240 = each key 40; replace 24 = each replace 4; Replace All 4); no_path_overlap/no_sha_overlap=true; per-epoch oversample crops 348 (extra 60; each label >=15 min=15; skipped=0; boxes_ok=true; simulated edge_pad_count=224). FALLBACK split: train screens 30 (M761 docs1-3), cleaned rows 198 (each key 30, each replace 3); eval screens 14 (M761 doc04 10 + M696 NPP 4), pairs 90 (key 78 = each key 13; replace 12 = each replace 2; Replace All 2); per-epoch crops 270 (extra 72; min=15; skipped=0; boxes_ok=true; simulated edge_pad_count=154). EDGE PADDING: File rect [0,23,33,19] 30/30 samples were out-of-bounds edge crops; crop_padded replicate padding produced (3,rh,rw) uint8 and resized (3,288,512); box in crop; padded_crop_shape_ok/box_in_crop_ok=true max_pad=64; Replace All rect [1419,660,137,23] crop shape passed. CLEANED GT: key menu exact menu-bar single rects (File[0,23,33,19]/Edit[33,23,36,19]/Search[69,23,53,19]/View[122,23,41,19]/Settings[302,23,60,19]/Tools[362,23,46,19]); replace only replace_dialog task rects: Replace All[1419,660,137,23]/Find Next[1419,602,137,23]/Replace button[1419,631,137,23]/Close button[1419,729,137,23]; Find what: ComboBox+Edit union [1086,602,226,21] (corrected from early approx 229); Replace with: union [1086,631,255,21]; verified identical across M761/M696/M764; shared cleaner with asserts. COUNT CORRECTION: earlier draft 352/243 rows were raw V_NPP80 matched-label estimates; cleaned 12 task labels exact rows fresh 288 / fallback 198, eval instances fresh 264 / fallback 90. RECIPE v2: EPOCHS=70, BATCH=32, Adam lr1e-3, SEED=0, POS_W=20, MAX_TRAIN_ANN_PER_EP=1400, rare-label oversample >=15/epoch, mild aug, BCEWithLogits; M766 must run nightly_audit.py --fast crop_fit/label_health PASS and confirm new training day/budget reset; 1 GPU train <=90min; 0 collect/0 live/desktop-free. BUDGET GUARD TEST: normal mode refused exit 1 with message today 2026-12-30 train_runs_today=3 train_minutes_today=10.46 cap reached, only --dry-check allowed; no policy_gui_ground_m765_npp_v2.pt and no m765_npp_crop_v2.json written. CRITERIA 765-ok: train<=5400s, params 188,588<=1e8, 0 collect/0 live/desktop untouched, audit PASS, key menu overall >=80% (fresh 240/fallback 78) and Replace All >=2/3 (fresh 4 screens >=3/4; fallback 2 screens 2/2); per key label and all replace labels reported; failures include pred_in_other_gt confusion. BOUNDARIES: NPP 7th open-source app in-domain not held-out generalization; M758 primary/route unchanged; 10^10 offline boundary unchanged; no NPP usability/general GUI claim; today train_runs=3/10.46min cap reached no more training today, collect=4 unchanged. NEXT M766 on new training day/budget reset: verify budget allows (if still 2026-12-30 with runs>=3 or minutes>=90 do NOT train; only read-only/health/docs and keep queued), run nightly_audit --fast PASS, then python -u experiments/computer_use/m765_npp_expert_v2.py --split auto --audit-note '...' (1 GPU run <=90min; 0 collect/0 live/desktop-free) -> checkpoint policy_gui_ground_m765_npp_v2.pt, m765_npp_crop_v2.json, M765_RESULTS.md; if 765-ok -> M767 NPP live 5 menus -> M768 7-app 28-target; if partial/negative -> no live per §5. GOAL v3.182/report v3.209/M486/state v1025 synced; check_status_numbers OK; commit/push named files."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -19594,6 +19601,227 @@
     "honesty": "NPP in-domain new app not held-out generalization; M764 collection-only no policy claim; M758 primary/route unchanged; 10^10 offline boundary unchanged; no visible NPP/no process/no settings save/no Replace All click",
     "next": "M765 docs/offline prep only (today train cap 3 reached; no training): M765_PREREG + m765_npp_expert_v2.py recipe v2 (V_task=12 188,588 params, cleaned GT, edge padding, 70ep, rare oversample; train M761 40+M696 4=44 screens/352 task rows; eval fresh M764 40 screens ~240 key instances +4 Replace All screens; fallback original split; dry check only); then M766 new training day executes train+eval criteria key menu>=80% & Replace All>=2/3",
     "evidence": "m764_npp_dataset.json, M764_RESULTS.md, M764_PREREG.md, m764_npp_capture_round2.py"
+   },
+   "m765_npp_v2_prep_dry_check": {
+    "date": "2026-12-30",
+    "status": "prep_only_dry_check_ok_0train_0collect_0live",
+    "seconds": 0.21,
+    "train": 0,
+    "collect": 0,
+    "live": 0,
+    "desktop_untouched": true,
+    "py_compile": "PASS",
+    "dry_check": "PASS",
+    "budget_guard_test": "REFUSED exit 1 (today 2026-12-30 train_runs_today=3 train_minutes_today=10.46; no ckpt/JSON written)",
+    "vocab_size": 12,
+    "vocab": [
+     "File",
+     "Edit",
+     "Search",
+     "View",
+     "Settings",
+     "Tools",
+     "Replace All",
+     "Find Next",
+     "Replace",
+     "Close",
+     "Find what:",
+     "Replace with:"
+    ],
+    "params": 188588,
+    "params_le_1e8": true,
+    "m764_verdict": "764-capture-ok",
+    "auto_split": "fresh",
+    "fresh": {
+     "train_screens": 44,
+     "train_sources": {
+      "m761": 40,
+      "m696": 4
+     },
+     "train_rows": 288,
+     "train_label_counts": {
+      "key_each": 43,
+      "replace_each": 5
+     },
+     "eval_screens": 40,
+     "eval_sources": {
+      "m764": 40
+     },
+     "eval_pairs": 264,
+     "key_pairs": 240,
+     "rep_pairs": 24,
+     "ra_pairs": 4,
+     "eval_label_counts": {
+      "key_each": 40,
+      "replace_each": 4
+     },
+     "no_path_overlap": true,
+     "no_sha_overlap": true,
+     "epoch_crops": 348,
+     "oversample_extra": 60,
+     "min_label_count": 15,
+     "skipped": 0,
+     "boxes_ok": true,
+     "sim_edge_pad_count": 224
+    },
+    "fallback": {
+     "train_screens": 30,
+     "train_sources": {
+      "m761": 30
+     },
+     "train_rows": 198,
+     "train_label_counts": {
+      "key_each": 30,
+      "replace_each": 3
+     },
+     "eval_screens": 14,
+     "eval_sources": {
+      "m761": 10,
+      "m696": 4
+     },
+     "eval_pairs": 90,
+     "key_pairs": 78,
+     "rep_pairs": 12,
+     "ra_pairs": 2,
+     "eval_label_counts": {
+      "key_each": 13,
+      "replace_each": 2
+     },
+     "no_path_overlap": true,
+     "no_sha_overlap": true,
+     "epoch_crops": 270,
+     "oversample_extra": 72,
+     "min_label_count": 15,
+     "skipped": 0,
+     "boxes_ok": true,
+     "sim_edge_pad_count": 154
+    },
+    "edge_padding_test": {
+     "file_rect": [
+      0,
+      23,
+      33,
+      19
+     ],
+     "file_rect_tests": 30,
+     "file_rect_edge_pad_tests": 30,
+     "replace_all_rect": [
+      1419,
+      660,
+      137,
+      23
+     ],
+     "padded_crop_shape_ok": true,
+     "box_in_crop_ok": true,
+     "max_pad": 64
+    },
+    "cleaned_gt": {
+     "key_menu_rects": {
+      "File": [
+       0,
+       23,
+       33,
+       19
+      ],
+      "Edit": [
+       33,
+       23,
+       36,
+       19
+      ],
+      "Search": [
+       69,
+       23,
+       53,
+       19
+      ],
+      "View": [
+       122,
+       23,
+       41,
+       19
+      ],
+      "Settings": [
+       302,
+       23,
+       60,
+       19
+      ],
+      "Tools": [
+       362,
+       23,
+       46,
+       19
+      ]
+     },
+     "replace_primary_rects": {
+      "Replace All": [
+       1419,
+       660,
+       137,
+       23
+      ],
+      "Find Next": [
+       1419,
+       602,
+       137,
+       23
+      ],
+      "Replace": [
+       1419,
+       631,
+       137,
+       23
+      ],
+      "Close": [
+       1419,
+       729,
+       137,
+       23
+      ]
+     },
+     "replace_field_union_rects": {
+      "Find what:": [
+       1086,
+       602,
+       226,
+       21
+      ],
+      "Replace with:": [
+       1086,
+       631,
+       255,
+       21
+      ]
+     }
+    },
+    "recipe_v2": {
+     "epochs": 70,
+     "batch": 32,
+     "lr": 0.001,
+     "seed": 0,
+     "pos_weight": 20.0,
+     "max_train_ann_per_epoch": 1400,
+     "min_per_label_per_epoch": 15,
+     "max_pad": 64,
+     "mild_aug": "M687 aug_batch",
+     "loss": "BCEWithLogits"
+    },
+    "criteria_765_ok": {
+     "train_seconds_le": 5400,
+     "params": 188588,
+     "key_menu_overall_top1_ge": 0.8,
+     "key_menu_instances_fresh": 240,
+     "key_menu_instances_fallback": 78,
+     "replace_all_ge": "2/3 (fresh 4 screens need >=3/4; fallback 2 screens need 2/2)",
+     "audit_gate": "nightly_audit.py --fast crop_fit PASS + label_health PASS before M766"
+    },
+    "files": {
+     "prereg": "results/paper/M765_PREREG.md",
+     "script": "experiments/computer_use/m765_npp_expert_v2.py",
+     "prep_results": "results/computer_use/M765_PREP_RESULTS.md"
+    },
+    "honesty": "M765 prep only (docs/offline 0 train/0 collect/0 live); dry-check verified split/params/oversample/edge padding; no checkpoint/result JSON written; cleaned task row counts corrected to 288 fresh / 198 fallback (earlier 352/243 were raw V_NPP80 matched-label estimates); NPP in-domain 7th app not held-out generalization; M758 primary/route unchanged; 10^10 offline boundary unchanged; no policy claim; today 2026-12-30 train cap 3 reached no more training today; collect=4 unchanged"
    }
   }
  },
