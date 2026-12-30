@@ -38,4 +38,4 @@
 ## 5. 变更记录
 | 日期 | 版本 | 变更 |
 |---|---|---|
-| 2026-12-30 | v1.0 | M756 新 SumatraPDF 专家 checkpoint 离线训练+评估 **756-ok（选中 new_alone 197,360 params ≤10⁸；1 GPU train 265.2s≈4.42min；0 采集/0 live/桌面未触碰；总 337.5s）**：133 screens（M698 97 + M755 36），matched 2199（train 2198，holdout 1 obsidian），SumatraPDF 显式移除 holdout（train Sumatra 189，含 M755 72 = 打印36+打开36；train label 打印75/打开97）；M698 精确配方 35ep/batch32/lr1e-3/seed0/pos20/max1400；loss 0.22296→0.03190；离线新 checkpoint `new_alone` Sumatra 主集 6/6、全 24/24 top1 GT 命中 [46,42]（基线 0/6、0/24），旧打印 12/12（各目标 3/3），全部候选通过但按最低 params 选 new_alone；M749 主结果暂不变，等 M757 live 预注册验证 | 
+| 2026-12-30 | v1.0 | M756 新 SumatraPDF 专家 checkpoint 离线训练+评估 **756-ok（选中 new_alone 197,360 params ≤10⁸；1 GPU train 265.2s≈4.42min；0 采集/0 live/桌面未触碰；总 337.5s）**：133 screens（M698 97 + M755 36），matched 2199（train 2198，holdout 1 obsidian），SumatraPDF 显式移除 holdout（train Sumatra 189，含 M755 72 = 打印36+打开36；train label 打印75/打开97）；M698 精确配方 35ep/batch32/lr1e-3/seed0/pos20/max1400；loss 0.22296→0.03190；离线新 checkpoint `new_alone` Sumatra 主集 6/6、全 24/24 top1 GT 命中 [46,42]（基线 0/6、0/24），旧打印 12/12（各目标 3/3），全部候选通过但按最低 params 选 new_alone；M749 主结果暂不变，等 M757 live 预注册验证 |
