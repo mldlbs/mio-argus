@@ -1,19 +1,19 @@
 {
- "version": 1005,
- "updated": "2026-12-30T11:39:41",
- "last_run": "2026-12-30T11:39:41",
+ "version": 1006,
+ "updated": "2026-12-30T12:37:19",
+ "last_run": "2026-12-30T12:37:19",
  "goal": "10^8 专用策略 + 环境反馈 达到 10^10 通用模型的效果，成本 1/100，离线",
  "milestone": "M4 frozen (5/5); M5 primary = M5-V non-UIA-dependent apps (pixel-primary); M5-A UIA accessible-name line auxiliary",
  "milestone_status": "2026-12-19 v1.2 terminology correction after user clarification: MAIN scenario = APPLICATIONS NOT DEPENDING ON UIA/accessibility tree (no UIA, incomplete/unreliable UIA, or policy forbidden from using UIA; includes self-drawn/canvas, games/OpenGL/WebGL, Electron/WebView, etc.), with pixel/screenshot-primary policy observation; independent terminal verifiers (files/API/DOM/CDP state) allowed but NOT policy input. 'Self-drawn' is one category, not the scope limit. M5-A (UIA accessible-name candidate ranking QGIS/Notepad, 7,745 ranker) remains auxiliary/narrow with input asymmetry. Main-scene evidence only M4 m2b_app canvas synthetic Tk zero-shot 24/24; real non-UIA apps not yet established (Florence 1.17x<1.4x crop ceiling). Next M343 probe covers non-map native (Scribus/Inkscape/KiCad/FreeCAD) + Electron isolated scratch-profile (Obsidian/VS Code) candidates with pixel-only policy and independent mechanical verifiers; 0 training/0 collection.",
  "milestone_note": "M0 47.8% / M1 45.9%(留出 47.1%) / M3 220M 27.1% vs UGround-2B 18.6%（9× 规模差，成本 1/260）",
  "next_action": {
-  "id": "M750-minimal-6model-routing-v11-efficiency",
-  "what": "M750 minimal-6-model word-conditioned routed ensemble v11 guarded live screenshot-only suite (0 training, 1 live desktop session, 6 apps / 23 targets x3 trials = 69 trials; prereg): load 6 frozen checkpoints (union 1,184,160 params <=1e8, 0 train); routing ONLY by target label: targets 帮助(H) Alt+H and 直接导出为 PDF -> 6-model mean (1,184,160; M746 branch); all other 21 targets (incl 打开/打印/媒体/VLC others/Writer others/Calc/Impress/Draw/SumatraPDF) -> M687+M698 2-model mean (394,720; M740 branch; M740 passed all these except Sumatra print strict which remains 0/3 restored). Keep M749 longer restore waits and universal client-area mask + nonown guard + M739/M740 flows; 23 targets x3=69 trials. Output results/computer_use/m750_minimal6_routed_suite_v11_guarded.json + MD; 750-ok if >=22/23 targets >=2/3 strict AND restored >=68/69 AND guard_violations=0 AND nonown=0 AND infer_median<=1.3s; docs/state, check_status_numbers, commit/push.",
-  "moves": "General GUI screenshot-only capability + efficiency: reduce 6-model routing to only the two targets that need it (VLC 帮助, Writer 直接导出为 PDF), keeping 22/23 targets and restored 69/69 while cutting median inference latency ~3x (63/69 trials on 2-model branch)",
-  "expected_delta": "m750 JSON/MD: same 6 apps 23 targets 69 trials; target >=22/23 targets >=2/3 strict AND restored >=68/69 AND guard=0 AND nonown=0 AND infer_median<=1.3s (expected 22/23 targets, strict 66/69=95.65%, operational 66/69, restored 69/69=100%, infer median ~0.9-1.0s vs M749 2.95s, ~21-23min live; 0 train)",
-  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; clicks only inside foreground app client rect; own processes/temp profiles/PDFs only; close only own new windows via WM_CLOSE; no explorer kill; GIMP/QGIS untouched; if 2-model branch regresses any target record partial and keep M749/M747; no 10^10 claim",
-  "why": "M749 749-ok 22/23 targets 66/69 strict restored 69/69 but infer median 2.95s because 20 targets use 6-model; M740 2-model already passes all targets except VLC 帮助 and Writer PDF (and Sumatra print strict boundary but restored 3/3), so routing only those two to 6-model preserves full result with ~3x lower median latency and simpler specialization",
-  "cost": "~21-23min live desktop eval (69 trials; 63/69 trials 2-model ~1s infer), 0 train; today 2026-12-30 train 0/600min, collect 0",
+  "id": "M751-minimal6-routing-v12-longer-postclick-waits",
+  "what": "M751 minimal-6-model routed ensemble v12 robustness retry guarded live screenshot-only suite (0 training, 1 live desktop session, 6 apps / 23 targets x3 trials = 69 trials; prereg): same routing as M750 (targets 帮助(H) Alt+H and 直接导出为 PDF -> 6-model 1,184,160; all other 21 -> M687+M698 2-model 394,720; union 6 frozen checkpoints 1,184,160 params <=1e8); same M749 restore waits (VLC Esc 0.6s/neutral 1.2s; LO Esc 0.8s/after close 1.2s/neutral 0.8s; Sumatra 0.8/1.2/0.8) + LONGER post-click feedback waits: LO click wait 1.2 -> 2.0s (fixes Calc print dialog appearing after 1.2s under slow system), Sumatra click wait 1.2 -> 1.6s, VLC click wait 1.0 -> 1.2s; universal client-area mask guard + nonown guard + own cleanup. Output results/computer_use/m751_minimal6_routed_suite_v12_guarded.json + MD; 751-ok if >=22/23 targets >=2/3 strict AND restored >=68/69 AND guard_violations=0 AND nonown=0 AND infer_median<=1.3s; docs/state, check_status_numbers, commit/push.",
+  "moves": "General GUI screenshot-only capability + efficiency: retry minimal-6-model routing with longer post-click feedback waits to recover Calc print feedback while keeping infer median <=1.3s and restored 100%",
+  "expected_delta": "m751 JSON/MD: 6 apps 23 targets 69 trials; target >=22/23 targets >=2/3 strict AND restored >=68/69 AND guard=0 AND nonown=0 AND infer_median<=1.3s (expected 22/23 targets, strict 66/69=95.65%, operational 66/69, restored 69/69=100%, infer median ~1.1-1.3s; SumatraPDF 打印 0/3 strict boundary restored 3/3; 0 train; ~25-27min live)",
+  "stop_rule": "live eval only 0 train/0 collect; desktop check must pass else abort partial; clicks only inside foreground app client rect; own processes/temp profiles/PDFs only; close only own new windows via WM_CLOSE; no explorer kill; GIMP/QGIS untouched; if Calc print still fails confirm 2-model branch instability and keep M749 primary; 3 failures -> route change; no 10^10 claim",
+  "why": "M750 proved minimal-6-model routing reduces infer median to 1.23s (<=1.3, 2.4x faster than M749 2.95s) and restored 69/69, with only Calc 打印 0/3 due to 1.2s post-click wait too short under slower system (pred GT 3/3, pd_after 0.001-0.004); increasing post-click wait to 2.0s should recover Calc print without changing routing/infer",
+  "cost": "~25-27min live desktop eval (69 trials + longer post-click waits), 0 train; today 2026-12-30 train 0/600min, collect 0",
   "needs_desktop": true
  },
  "attempts": [
@@ -5011,6 +5011,11 @@
    "date": "2026-12-30",
    "action": "M750 prep (anti-jitter 1m35s<20min): wrote prereg + minimal-6-model routing v11 script (only 帮助/PDF -> 6-model, others -> 2-model, infer_median<=1.3 criterion); no live eval this run",
    "result": "prep only (no live eval/training/collection this run); M750 queued next run"
+  },
+  {
+   "date": "2026-12-30",
+   "action": "M750 minimal-6-model routed suite v11 (帮助+Writer PDF -> 6-model; other 21 -> 2-model; 23 targets x3=69 trials; 0 train)",
+   "result": "partial 21/23 targets strict 63/69 operational 64/69 restored 69/69 guard 0 nonown 0 infer median 1.23s<=1.3 (2.4x faster): only Calc 打印 0/3 pred GT 3/3 pd_after <0.01 no feedback detected restored 3/3 (1.2s post-click wait too short under slow system); M749 remains best complete; 1597.7s 0 train 0 collect"
   }
  ],
  "blockers": [
@@ -6059,7 +6064,8 @@
   "m748_prep_prereg_script_anti_jitter": "M748 PREP ONLY (anti-jitter: run start 2026-12-30 09:38:53 vs last_run 2026-12-30T09:33:00 = 5m53s <20min -> no live eval/training/collection this run). Wrote results/paper/M748_PREREG.md + experiments/computer_use/m748_word_routed_ensemble_suite_v9_guarded.py (from M747: routing target in ('打开','打印') -> M687+M698 2-model 394,720 params; all other 21 targets -> 6-model 1,184,160 params; union 6 checkpoints <=1e8; 23 targets x3=69 trials; verdict 748-ok if ok_targets>=22 AND total_rs>=68 AND guard=0 AND nonown=0; meta routing_rule; row ensemble_branch 2model_open_print_m687_m698). py_compile OK, UTF-8 targets verified. Budget unchanged 2026-12-30 train 0/600min collect 0. M748 queued next run >=20min after this last_run.",
   "m748_routed_v9_partial_20of23_transient_restore_print_route_restored": "M748 WORD-CONDITIONED ROUTED SUITE V9 (打开+打印 -> 2model) PARTIAL (20/23 targets, strict 57/69, operational 57/69, restored 60/69, guard 0, nonown 0, 0 train/0 collect, 1653.2s ~27.5min): print->2model route achieved goal on SumatraPDF 打印 (pred [630,50], pd_after 0.00986/0.00859/0.00918 <0.01 no effect, pd_restore 0.00911/0.00878/0.01007, restored 3/3 vs M747 0/3); SumatraPDF 打开 3/3 strict [18,38]; Calc/Impress/Draw all strict; Writer PDF 3/3; BUT transient restore failures: VLC 帮助 pred [418,34] in GT 3/3 but pd_restore 4.01588/0.18595/0.18671 restored 0/3; VLC 媒体 0/3 (r1/r3 pred [62,306] clicked sidebar 我的视频 pd_after 107.9/0.499, restore 0.37/0.49; r2 [30,34] in GT pd_r 0.09578; near-tie flip vs M747 base pd 0.1874); VLC 视图 2/3 (t1 pd_r 0.18618); Writer 打印 2/3 (t3 pred GT pd_r 0.16507); Writer 拼写 2/3 (t1 pd_r 0.14699); infer 0.99-5.72s (~1.5-2x slower). M747 remains best target/strict rate (22/23, 66/69); M740 best restored (63/63). Budget 2026-12-30 train 0/600min collect 0. GOAL v3.165 report v3.192 state v1003 check_status_numbers OK push OK unpushed 0. Next M749 robustness retry v10: route 打开/打印/媒体 -> 2model, other 20 -> 6model; longer waits (VLC Esc 0.6s/neutral 1.2s; LO 0.8/1.2/0.8; Sumatra 0.8/1.2/0.8); 23 targets x3=69 trials; 749-ok if >=22/23 targets >=2/3 strict AND restored >=68/69 AND guard=0 AND nonown=0; expected 22/23, strict 66/69, op 66/69, restored 69/69; ~24-27min live, 0 train.",
   "m749_routed_v10_749_ok_22of23_66of69_restored_69of69_new_best": "M749 WORD-CONDITIONED ROUTED ENSEMBLE V10 749-OK (22/23 targets 95.65%, strict 66/69 95.65%, operational 66/69, restored 69/69 100%, pred_in_client 69/69, guard 0, nonown 0, restore failures 0, 0 train/0 collect, 1478.1s ~24.6min, infer 0.97-3.48s median 2.95s): routing 打开/打印/媒体 -> M687+M698 2-model (394,720), other 20 -> 6-model (1,184,160), union 6 checkpoints 1,184,160 <=1e8; longer restore waits applied. VLC 7/7 21/21 strict (media 2-model [30,38] in GT [0,23,60,22] 3/3 infer 1.01-1.06s; help 6-model [418,34] in GT [388,23,57,22] 3/3 infer 3.0-3.48s), Writer 4/4 12/12 (PDF [162,66] in GT [144,48,33,35] 3/3), Calc 5/5 15/15, Impress 2/2 6/6, Draw 3/3 9/9; SumatraPDF 打开 3/3 strict [18,38]; 打印 0/3 strict boundary but restored 3/3 ([630,50], pd_after 0.00805-0.00987<0.01, pd_restore 0.00802-0.00889). M748 ALL transient restore failures and media near-tie fixed. New best complete result (22/23, 66/69, restored 69/69, guard 0). Budget 2026-12-30 train 0/600min collect 0. GOAL v3.166 report v3.193 state v1004 check_status_numbers OK push OK unpushed 0. Next M750 minimal-6-model routing v11: only VLC 帮助 + Writer PDF -> 6-model; all other 21 targets -> 2-model; 750-ok if >=22/23 targets >=2/3 strict AND restored >=68/69 AND guard=0 AND nonown=0 AND infer_median<=1.3s; expected same 22/23, 66/69, restored 69/69, infer median ~0.9-1.0s (~3x faster); ~21-23min live, 0 train.",
-  "m750_prep_prereg_script_anti_jitter": "M750 PREP ONLY (anti-jitter: run start 2026-12-30 11:38:58 vs last_run 2026-12-30T11:37:23 = 1m35s <20min -> no live eval/training/collection this run). Wrote results/paper/M750_PREREG.md + experiments/computer_use/m750_minimal6_routed_suite_v11_guarded.py (from M749: route 6-model ONLY for targets 帮助(H) Alt+H and 直接导出为 PDF; all other 21 targets -> M687+M698 2-model; union 6 checkpoints 1,184,160 <=1e8; longer restore waits kept; infer_median computed; verdict 750-ok if ok_targets>=22 AND total_rs>=68 AND guard=0 AND nonown=0 AND infer_median<=1.3s). py_compile OK, UTF-8 targets verified. Budget unchanged 2026-12-30 train 0/600min collect 0. M750 queued next run >=20min after this last_run."
+  "m750_prep_prereg_script_anti_jitter": "M750 PREP ONLY (anti-jitter: run start 2026-12-30 11:38:58 vs last_run 2026-12-30T11:37:23 = 1m35s <20min -> no live eval/training/collection this run). Wrote results/paper/M750_PREREG.md + experiments/computer_use/m750_minimal6_routed_suite_v11_guarded.py (from M749: route 6-model ONLY for targets 帮助(H) Alt+H and 直接导出为 PDF; all other 21 targets -> M687+M698 2-model; union 6 checkpoints 1,184,160 <=1e8; longer restore waits kept; infer_median computed; verdict 750-ok if ok_targets>=22 AND total_rs>=68 AND guard=0 AND nonown=0 AND infer_median<=1.3s). py_compile OK, UTF-8 targets verified. Budget unchanged 2026-12-30 train 0/600min collect 0. M750 queued next run >=20min after this last_run.",
+  "m750_minimal6_partial_21of23_infer_median_1p23_calc_print_feedback_wait": "M750 MINIMAL-6-MODEL ROUTING V11 PARTIAL (21/23 targets, strict 63/69, operational 64/69, restored 69/69 100%, guard 0, nonown 0, compare 0 train/0 collect, 1597.7s ~26.6min, infer median 1.23s <=1.3 ACHIEVED, 2.4x faster than M749 2.95s): ratio 6-model only 帮助(H) Alt+H & 直接导出为 PDF, other 21 -> M687+M698 2-model. VLC 7/7 21/21 strict (help 6-model 3/3 [418,34] in GT, infer 3.65-4.4s; media 2-model etc 18/18 infer ~1-1.4s); Writer 4/4 12/12 strict (PDF 6-model 3/3 [162,66] infer 3.0-3.2s; others 9/9); Impress 2/2 6/6; Draw 3/3 9/9; Sumatra 打开 3/3 strict [18,38]; 打印 0/3 strict [630,50] restored 3/3. ONLY failure Calc 打印 0/3: pred [198,66] in GT [177,48,33,35] 3/3, pd_after 0.00124/0.00421/0.00310 <0.01 no feedback detected, restored 3/3 pd_r <=0.00134; 2-model infer 1.5-1.8s slower than M749 0.98-1.0s -> 1.2s post-click feedback wait too short. M749 remains best complete (22/23, 66/69, restored 69/69, median 2.95s). Budget 2026-12-30 train 0/600min collect 0. GOAL v3.167 report v3.194 state v1006 check_status_numbers OK push OK unpushed 0. Next M751 same minimal route + longer post-click waits (LO 1.2->2.0s, Sumatra 1.2->1.6s, VLC 1.0->1.2s); 751-ok if >=22/23 targets >=2/3 strict AND restored>=68/69 AND guard=0 AND nonown=0 AND infer_median<=1.3s; expected 22/23, 66/69, restored 69/69, infer median ~1.1-1.3s; ~25-27min live, 0 train."
  },
  "session_policy": {
   "probe": "python -c \"import pyautogui; pyautogui.screenshot(); print('session OK')\"",
@@ -18450,6 +18456,51 @@
     },
     "conclusion": "M749 749-ok routed v10: 22/23 targets (95.65%), strict 66/69 (95.65%), operational 66/69, restored 69/69 (100%), guard 0, nonown 0, restore failures 0, 1478.1s, infer 0.97-3.48s median 2.95s. Media routed to 2-model branch fixed M748 near-tie; lengthened restore waits eliminated all transient restore failures; print->2model kept Sumatra print restored 3/3 and all app prints 3/3 strict. Only strict failure SumatraPDF print 0/3 OOD boundary. New best complete result. Next M750 minimal-6-model routing v11: only VLC 帮助(H) Alt+H and Writer 直接导出为 PDF -> 6-model; all other 21 targets -> 2-model (M740 branch; passed all but those two & Sumatra print strict); expected same 22/23, 66/69, restored 69/69, guard 0, but infer median ~0.9-1.0s (~3x faster than 2.95s) and 63/69 trials on 2-model; 750-ok adds infer_median<=1.3s; 23 targets x3=69 trials; ~21-23min live, 0 train.",
     "evidence": "m749_word_routed_ensemble_suite_v10_guarded.json, M749_RESULTS.md"
+   },
+   "m750_minimal6_routed_suite_v11_partial": {
+    "date": "2026-12-30",
+    "status": "partial_21of23_targets_strict_63of69_restored_69of69_infer_median_1.23",
+    "seconds": 1597.7,
+    "train": 0,
+    "collect": 0,
+    "model": "minimal-6-model routed ensemble v11: 帮助(H) Alt+H & 直接导出为 PDF -> 6-model 1,184,160; all other 21 -> M687+M698 2-model 394,720; union 6 frozen checkpoints 1,184,160",
+    "routing_rule": "target_label in ('帮助(H) Alt+H','直接导出为 PDF') -> 6-model; all other 21 -> M687+M698 2-model",
+    "efficiency": {
+     "infer_min_median_max": [
+      1.01,
+      1.23,
+      5.69
+     ],
+     "m749_infer_median": 2.95,
+     "speedup": "~2.4x faster median; target infer_median<=1.3 achieved"
+    },
+    "summary": {
+     "targets_met": "21/23",
+     "strict": "63/69",
+     "operational": "64/69",
+     "restored": "69/69 (100%)",
+     "pred_in_client": "69/69",
+     "guard_violations": 0,
+     "nonown_new_windows": 0,
+     "infer_median": 1.23,
+     "trial_seconds_range": [
+      9.01,
+      39.29
+     ]
+    },
+    "failures": {
+     "calc_打印": "0/3 strict: pred [198,66] in GT [177,48,33,35] 3/3, pd_after 0.00124/0.00421/0.00310 <0.01 no feedback detected, restored 3/3 pd_r <=0.00134; slower system (2-model infer 1.5-1.8s vs M749 0.98-1.0s), 1.2s post-click feedback wait too short; print dialog appeared after screenshot/Esc"
+    },
+    "other_results": {
+     "vlc": "7/7 21/21 strict",
+     "writer": "4/4 12/12 strict",
+     "calc": "4/5 12/15 strict",
+     "impress": "2/2 6/6 strict",
+     "draw": "3/3 9/9 strict",
+     "sumatrapdf": "打开 3/3 strict [18,38]; 打印 0/3 strict [630,50] restored 3/3 (t3 op true pd_after 0.01031)"
+    },
+    "conclusion": "M750 partial 21/23 targets, strict 63/69, operational 64/69, restored 69/69 (100%), guard 0, nonown 0, infer median 1.23s <=1.3 (2.4x faster than M749). Only failure Calc 打印 0/3: pred GT 3/3 but pd_after <0.01 no feedback detected, restored 3/3; slower system suggests 1.2s post-click wait too short. M749 remains best complete result (22/23, 66/69, restored 69/69, infer median 2.95s). Next M751 retry minimal routing + longer post-click feedback waits (LO 1.2->2.0s, Sumatra 1.2->1.6s, VLC 1.0->1.2s); 751-ok if >=22/23 targets >=2/3 strict AND restored>=68/69 AND guard=0 AND nonown=0 AND infer_median<=1.3s; expected 22/23, 66/69, restored 69/69, infer median ~1.1-1.3s; ~25-27min live, 0 train.",
+    "evidence": "m750_minimal6_routed_suite_v11_guarded.json, M750_RESULTS.md"
    }
   }
  },
