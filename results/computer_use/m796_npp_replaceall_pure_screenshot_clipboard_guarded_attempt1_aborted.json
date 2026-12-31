@@ -1,0 +1,18 @@
+{
+ "status": "aborted_after_trials",
+ "verdict": "partial",
+ "meta": {
+  "note": "M796 attempt1 aborted before writing result JSON: probe block was mistakenly inserted into dry_run instead of main -> clipboard_probe_meta undefined NameError at result assembly after 3 trials. Observed from stdout: trial1 fwd=True rev=False (reverse Find what: clipboard memory readback failed; 11/12 field readbacks ok), trial2 full success, trial3 full success; 2/3 trials full success. No result JSON written. Per-trial cleanup killed own NPP; no NPP processes/visible windows; clipboard restored to 4 original formats and is not own token (verified); no user clipboard content logged. Counted as 1 live session (11th today). Fix: moved clipboard probe to main before launch; added up to 2 attempts per field for clipboard paste/readback timing robustness (no task/GT/model/claim change); rerun attempt2 canonical (12th live).",
+  "observed_trials": [
+   {"trial": 1, "forward_ok": true, "reverse_ok": false, "after_kill_ok": false, "success": false, "input_readback_ok_fields": 3, "total_fields": 4, "reverse_find_readback_ok": false, "reverse_replace_readback_ok": true, "seconds": 22.81},
+   {"trial": 2, "forward_ok": true, "reverse_ok": true, "after_kill_ok": true, "success": true, "input_readback_ok_fields": 4, "total_fields": 4, "seconds": 24.59},
+   {"trial": 3, "forward_ok": true, "reverse_ok": true, "after_kill_ok": true, "success": true, "input_readback_ok_fields": 4, "total_fields": 4, "seconds": 24.6}
+  ],
+  "implementation_bug": "clipboard probe block placed in dry_run() due marker match; main() lacked clipboard_probe_meta",
+  "training_performed": false,
+  "collection_performed": false,
+  "live_performed": true,
+  "live_sessions_counted": 1
+ },
+ "errors": [{"stage": "result_assembly", "error": "NameError: name 'clipboard_probe_meta' is not defined"}]
+}
