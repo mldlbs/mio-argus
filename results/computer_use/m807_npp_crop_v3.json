@@ -1,0 +1,12268 @@
+{
+ "status": "ok",
+ "verdict": "partial",
+ "meta": {
+  "note": "M807 capability-targeted NPP v3 offline training + fresh M764 offline eval (0 collection, 0 live, desktop untouched): V_task=12 same labels/GT/data as M765 (old vocab80/old checkpoints/M758/M805 untouched); fresh split train M761 40 + M696 NPP 4 = 44 screens/288 rows, eval-only M764 40 fresh screens/264 pairs (240 key + 24 replace: Tools 40, Replace All 4, Find Next 4, Close 4); GuiGroundV5(12)=188,588 params; fixed targeted config epochs 100 (was 70), batch32, Adam lr1e-3, seed0, mild aug/edge pad<=64, rare-label oversampling >=40 rows/label/epoch for Tools/Find Next/Close (others >=15), per-sample pos_weight 25 for Find Next/Close else 20, max_train_ann_per_ep 2000, single fresh eval after 100 epochs no eval selection; new checkpoint policy_gui_ground_m807_npp_v3.pt (never overwrite m765 v2); NPP eval mask [2,0,2558,1390] includes native menu bar.",
+  "seconds": 340.4,
+  "train_seconds": 220.5,
+  "eval_seconds": 116.0,
+  "state_version_before": 1073,
+  "budget_before": {
+   "state_version": 1073,
+   "today": "2026-12-31",
+   "budget_date": "2026-12-31",
+   "train_runs_today": 4,
+   "train_minutes_today": 11.17,
+   "collect_sessions_today": 4
+  },
+  "audit_fast_gate": "M807 prereg fixed targeted config (epochs100 Tools/FindNext/Close oversample>=40 pos25 FindNext/Close max2000)",
+  "no_collection": true,
+  "no_live": true,
+  "desktop_untouched": true,
+  "training_runs": 1,
+  "collection_sessions": 0,
+  "params": 188588,
+  "vocab_size": 12,
+  "vocab": [
+   "File",
+   "Edit",
+   "Search",
+   "View",
+   "Settings",
+   "Tools",
+   "Replace All",
+   "Find Next",
+   "Replace",
+   "Close",
+   "Find what:",
+   "Replace with:"
+  ],
+  "vocab_source": "curated V_task=12 (results/paper/M806_PREREG.md; data/GT same as M765)",
+  "epochs": 100,
+  "batch": 32,
+  "lr": 0.001,
+  "seed": 0,
+  "pos_weight": 20.0,
+  "rare_pos_labels": [
+   "Find Next",
+   "Close"
+  ],
+  "rare_pos_weight": 25.0,
+  "max_train_ann_per_epoch": 2000,
+  "min_per_label_per_epoch": 15,
+  "rare_min_per_label_per_epoch": 40,
+  "rare_oversample_labels": [
+   "Tools",
+   "Find Next",
+   "Close"
+  ],
+  "max_pad": 64,
+  "edge_pad_count": 22287,
+  "edge_pad_fraction": 0.56,
+  "total_crops": 39800,
+  "skipped_crops": 0,
+  "split": "fresh",
+  "n_train_screens": 44,
+  "n_train_rows": 288,
+  "train_sources": {
+   "m761": 40,
+   "m696": 4
+  },
+  "train_by_state": {
+   "main": 5,
+   "menu_File": 4,
+   "menu_Edit": 4,
+   "menu_Search": 4,
+   "menu_View": 4,
+   "menu_Settings": 5,
+   "menu_Tools": 4,
+   "replace_dialog": 5,
+   "find_dialog": 4,
+   "preferences_dialog": 5
+  },
+  "train_label_counts": {
+   "File": 43,
+   "Edit": 43,
+   "Search": 43,
+   "View": 43,
+   "Settings": 43,
+   "Tools": 43,
+   "Replace All": 5,
+   "Find Next": 5,
+   "Replace": 5,
+   "Close": 5,
+   "Find what:": 5,
+   "Replace with:": 5
+  },
+  "n_train_unique_labels": 12,
+  "eval_screens": 40,
+  "eval_sources": {
+   "m764": 40
+  },
+  "eval_by_state": {
+   "main": 4,
+   "menu_File": 4,
+   "menu_Edit": 4,
+   "menu_Search": 4,
+   "menu_View": 4,
+   "menu_Settings": 4,
+   "menu_Tools": 4,
+   "replace_dialog": 4,
+   "find_dialog": 4,
+   "preferences_dialog": 4
+  },
+  "eval_mask_rect": [
+   2,
+   0,
+   2558,
+   1390
+  ],
+  "cell": 4,
+  "crop": [
+   512,
+   288
+  ],
+  "key_menu_labels": [
+   "File",
+   "Edit",
+   "Search",
+   "View",
+   "Settings",
+   "Tools"
+  ],
+  "replace_labels": [
+   "Replace All",
+   "Find Next",
+   "Replace",
+   "Close",
+   "Find what:",
+   "Replace with:"
+  ],
+  "cleaned_gt": {
+   "key_menu_rects": {
+    "File": [
+     0,
+     23,
+     33,
+     19
+    ],
+    "Edit": [
+     33,
+     23,
+     36,
+     19
+    ],
+    "Search": [
+     69,
+     23,
+     53,
+     19
+    ],
+    "View": [
+     122,
+     23,
+     41,
+     19
+    ],
+    "Settings": [
+     302,
+     23,
+     60,
+     19
+    ],
+    "Tools": [
+     362,
+     23,
+     46,
+     19
+    ]
+   },
+   "replace_primary_rects": {
+    "Replace All": [
+     1419,
+     660,
+     137,
+     23
+    ],
+    "Find Next": [
+     1419,
+     602,
+     137,
+     23
+    ],
+    "Replace": [
+     1419,
+     631,
+     137,
+     23
+    ],
+    "Close": [
+     1419,
+     729,
+     137,
+     23
+    ]
+   },
+   "replace_field_union_rects": {
+    "Find what:": [
+     1086,
+     602,
+     226,
+     21
+    ],
+    "Replace with:": [
+     1086,
+     631,
+     255,
+     21
+    ]
+   }
+  },
+  "eval_pairs": {
+   "total": 264,
+   "key_menu": 240,
+   "replace_dialog": 24,
+   "replace_all": 4
+  },
+  "eval_label_counts": {
+   "File": 40,
+   "Edit": 40,
+   "Search": 40,
+   "View": 40,
+   "Settings": 40,
+   "Tools": 40,
+   "Replace All": 4,
+   "Find Next": 4,
+   "Replace": 4,
+   "Close": 4,
+   "Find what:": 4,
+   "Replace with:": 4
+  },
+  "checkpoint": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_gui_ground_m807_npp_v3.pt",
+  "checkpoint_bytes": 759973,
+  "checkpoint_sha256": "59a7d9817a82ce3c189fcff9946d7aa29d4227f4caedb49f78cdd8b536ea3f90",
+  "prereg": "results/paper/M806_PREREG.md",
+  "loss_history": [
+   {
+    "epoch": 1,
+    "bce": 0.36949,
+    "crops": 398,
+    "edge_pads": 212
+   },
+   {
+    "epoch": 2,
+    "bce": 0.11148,
+    "crops": 398,
+    "edge_pads": 228
+   },
+   {
+    "epoch": 3,
+    "bce": 0.07908,
+    "crops": 398,
+    "edge_pads": 227
+   },
+   {
+    "epoch": 4,
+    "bce": 0.07237,
+    "crops": 398,
+    "edge_pads": 225
+   },
+   {
+    "epoch": 5,
+    "bce": 0.068,
+    "crops": 398,
+    "edge_pads": 223
+   },
+   {
+    "epoch": 6,
+    "bce": 0.0626,
+    "crops": 398,
+    "edge_pads": 218
+   },
+   {
+    "epoch": 7,
+    "bce": 0.06037,
+    "crops": 398,
+    "edge_pads": 220
+   },
+   {
+    "epoch": 8,
+    "bce": 0.05728,
+    "crops": 398,
+    "edge_pads": 222
+   },
+   {
+    "epoch": 9,
+    "bce": 0.05345,
+    "crops": 398,
+    "edge_pads": 224
+   },
+   {
+    "epoch": 10,
+    "bce": 0.0514,
+    "crops": 398,
+    "edge_pads": 221
+   },
+   {
+    "epoch": 11,
+    "bce": 0.04712,
+    "crops": 398,
+    "edge_pads": 227
+   },
+   {
+    "epoch": 12,
+    "bce": 0.04413,
+    "crops": 398,
+    "edge_pads": 221
+   },
+   {
+    "epoch": 13,
+    "bce": 0.04174,
+    "crops": 398,
+    "edge_pads": 217
+   },
+   {
+    "epoch": 14,
+    "bce": 0.03872,
+    "crops": 398,
+    "edge_pads": 222
+   },
+   {
+    "epoch": 15,
+    "bce": 0.03582,
+    "crops": 398,
+    "edge_pads": 232
+   },
+   {
+    "epoch": 16,
+    "bce": 0.03589,
+    "crops": 398,
+    "edge_pads": 221
+   },
+   {
+    "epoch": 17,
+    "bce": 0.03257,
+    "crops": 398,
+    "edge_pads": 218
+   },
+   {
+    "epoch": 18,
+    "bce": 0.03068,
+    "crops": 398,
+    "edge_pads": 220
+   },
+   {
+    "epoch": 19,
+    "bce": 0.02966,
+    "crops": 398,
+    "edge_pads": 225
+   },
+   {
+    "epoch": 20,
+    "bce": 0.02732,
+    "crops": 398,
+    "edge_pads": 223
+   },
+   {
+    "epoch": 21,
+    "bce": 0.02585,
+    "crops": 398,
+    "edge_pads": 229
+   },
+   {
+    "epoch": 22,
+    "bce": 0.02409,
+    "crops": 398,
+    "edge_pads": 222
+   },
+   {
+    "epoch": 23,
+    "bce": 0.02325,
+    "crops": 398,
+    "edge_pads": 225
+   },
+   {
+    "epoch": 24,
+    "bce": 0.02467,
+    "crops": 398,
+    "edge_pads": 226
+   },
+   {
+    "epoch": 25,
+    "bce": 0.02128,
+    "crops": 398,
+    "edge_pads": 220
+   },
+   {
+    "epoch": 26,
+    "bce": 0.02053,
+    "crops": 398,
+    "edge_pads": 221
+   },
+   {
+    "epoch": 27,
+    "bce": 0.02023,
+    "crops": 398,
+    "edge_pads": 220
+   },
+   {
+    "epoch": 28,
+    "bce": 0.0197,
+    "crops": 398,
+    "edge_pads": 219
+   },
+   {
+    "epoch": 29,
+    "bce": 0.01925,
+    "crops": 398,
+    "edge_pads": 221
+   },
+   {
+    "epoch": 30,
+    "bce": 0.01849,
+    "crops": 398,
+    "edge_pads": 226
+   },
+   {
+    "epoch": 31,
+    "bce": 0.01763,
+    "crops": 398,
+    "edge_pads": 228
+   },
+   {
+    "epoch": 32,
+    "bce": 0.01973,
+    "crops": 398,
+    "edge_pads": 222
+   },
+   {
+    "epoch": 33,
+    "bce": 0.01868,
+    "crops": 398,
+    "edge_pads": 228
+   },
+   {
+    "epoch": 34,
+    "bce": 0.02019,
+    "crops": 398,
+    "edge_pads": 223
+   },
+   {
+    "epoch": 35,
+    "bce": 0.01817,
+    "crops": 398,
+    "edge_pads": 222
+   },
+   {
+    "epoch": 36,
+    "bce": 0.01625,
+    "crops": 398,
+    "edge_pads": 231
+   },
+   {
+    "epoch": 37,
+    "bce": 0.01594,
+    "crops": 398,
+    "edge_pads": 222
+   },
+   {
+    "epoch": 38,
+    "bce": 0.01562,
+    "crops": 398,
+    "edge_pads": 215
+   },
+   {
+    "epoch": 39,
+    "bce": 0.01524,
+    "crops": 398,
+    "edge_pads": 227
+   },
+   {
+    "epoch": 40,
+    "bce": 0.01493,
+    "crops": 398,
+    "edge_pads": 222
+   },
+   {
+    "epoch": 41,
+    "bce": 0.01498,
+    "crops": 398,
+    "edge_pads": 225
+   },
+   {
+    "epoch": 42,
+    "bce": 0.01468,
+    "crops": 398,
+    "edge_pads": 222
+   },
+   {
+    "epoch": 43,
+    "bce": 0.01538,
+    "crops": 398,
+    "edge_pads": 224
+   },
+   {
+    "epoch": 44,
+    "bce": 0.01467,
+    "crops": 398,
+    "edge_pads": 226
+   },
+   {
+    "epoch": 45,
+    "bce": 0.01433,
+    "crops": 398,
+    "edge_pads": 227
+   },
+   {
+    "epoch": 46,
+    "bce": 0.0143,
+    "crops": 398,
+    "edge_pads": 230
+   },
+   {
+    "epoch": 47,
+    "bce": 0.01424,
+    "crops": 398,
+    "edge_pads": 222
+   },
+   {
+    "epoch": 48,
+    "bce": 0.0135,
+    "crops": 398,
+    "edge_pads": 225
+   },
+   {
+    "epoch": 49,
+    "bce": 0.01444,
+    "crops": 398,
+    "edge_pads": 224
+   },
+   {
+    "epoch": 50,
+    "bce": 0.0155,
+    "crops": 398,
+    "edge_pads": 221
+   },
+   {
+    "epoch": 51,
+    "bce": 0.01339,
+    "crops": 398,
+    "edge_pads": 222
+   },
+   {
+    "epoch": 52,
+    "bce": 0.01341,
+    "crops": 398,
+    "edge_pads": 209
+   },
+   {
+    "epoch": 53,
+    "bce": 0.01326,
+    "crops": 398,
+    "edge_pads": 214
+   },
+   {
+    "epoch": 54,
+    "bce": 0.0126,
+    "crops": 398,
+    "edge_pads": 215
+   },
+   {
+    "epoch": 55,
+    "bce": 0.01242,
+    "crops": 398,
+    "edge_pads": 215
+   },
+   {
+    "epoch": 56,
+    "bce": 0.01247,
+    "crops": 398,
+    "edge_pads": 222
+   },
+   {
+    "epoch": 57,
+    "bce": 0.01327,
+    "crops": 398,
+    "edge_pads": 215
+   },
+   {
+    "epoch": 58,
+    "bce": 0.01318,
+    "crops": 398,
+    "edge_pads": 228
+   },
+   {
+    "epoch": 59,
+    "bce": 0.01249,
+    "crops": 398,
+    "edge_pads": 221
+   },
+   {
+    "epoch": 60,
+    "bce": 0.01227,
+    "crops": 398,
+    "edge_pads": 228
+   },
+   {
+    "epoch": 61,
+    "bce": 0.01195,
+    "crops": 398,
+    "edge_pads": 220
+   },
+   {
+    "epoch": 62,
+    "bce": 0.01315,
+    "crops": 398,
+    "edge_pads": 224
+   },
+   {
+    "epoch": 63,
+    "bce": 0.0117,
+    "crops": 398,
+    "edge_pads": 219
+   },
+   {
+    "epoch": 64,
+    "bce": 0.01159,
+    "crops": 398,
+    "edge_pads": 214
+   },
+   {
+    "epoch": 65,
+    "bce": 0.01188,
+    "crops": 398,
+    "edge_pads": 227
+   },
+   {
+    "epoch": 66,
+    "bce": 0.01165,
+    "crops": 398,
+    "edge_pads": 218
+   },
+   {
+    "epoch": 67,
+    "bce": 0.01195,
+    "crops": 398,
+    "edge_pads": 210
+   },
+   {
+    "epoch": 68,
+    "bce": 0.01214,
+    "crops": 398,
+    "edge_pads": 226
+   },
+   {
+    "epoch": 69,
+    "bce": 0.01185,
+    "crops": 398,
+    "edge_pads": 223
+   },
+   {
+    "epoch": 70,
+    "bce": 0.01151,
+    "crops": 398,
+    "edge_pads": 223
+   },
+   {
+    "epoch": 71,
+    "bce": 0.0113,
+    "crops": 398,
+    "edge_pads": 222
+   },
+   {
+    "epoch": 72,
+    "bce": 0.01132,
+    "crops": 398,
+    "edge_pads": 229
+   },
+   {
+    "epoch": 73,
+    "bce": 0.01124,
+    "crops": 398,
+    "edge_pads": 225
+   },
+   {
+    "epoch": 74,
+    "bce": 0.01116,
+    "crops": 398,
+    "edge_pads": 232
+   },
+   {
+    "epoch": 75,
+    "bce": 0.01087,
+    "crops": 398,
+    "edge_pads": 220
+   },
+   {
+    "epoch": 76,
+    "bce": 0.01141,
+    "crops": 398,
+    "edge_pads": 223
+   },
+   {
+    "epoch": 77,
+    "bce": 0.01169,
+    "crops": 398,
+    "edge_pads": 226
+   },
+   {
+    "epoch": 78,
+    "bce": 0.01154,
+    "crops": 398,
+    "edge_pads": 229
+   },
+   {
+    "epoch": 79,
+    "bce": 0.01171,
+    "crops": 398,
+    "edge_pads": 219
+   },
+   {
+    "epoch": 80,
+    "bce": 0.01127,
+    "crops": 398,
+    "edge_pads": 219
+   },
+   {
+    "epoch": 81,
+    "bce": 0.01075,
+    "crops": 398,
+    "edge_pads": 222
+   },
+   {
+    "epoch": 82,
+    "bce": 0.0104,
+    "crops": 398,
+    "edge_pads": 218
+   },
+   {
+    "epoch": 83,
+    "bce": 0.01056,
+    "crops": 398,
+    "edge_pads": 226
+   },
+   {
+    "epoch": 84,
+    "bce": 0.01055,
+    "crops": 398,
+    "edge_pads": 229
+   },
+   {
+    "epoch": 85,
+    "bce": 0.01065,
+    "crops": 398,
+    "edge_pads": 226
+   },
+   {
+    "epoch": 86,
+    "bce": 0.0105,
+    "crops": 398,
+    "edge_pads": 220
+   },
+   {
+    "epoch": 87,
+    "bce": 0.01049,
+    "crops": 398,
+    "edge_pads": 218
+   },
+   {
+    "epoch": 88,
+    "bce": 0.01004,
+    "crops": 398,
+    "edge_pads": 232
+   },
+   {
+    "epoch": 89,
+    "bce": 0.01035,
+    "crops": 398,
+    "edge_pads": 228
+   },
+   {
+    "epoch": 90,
+    "bce": 0.01093,
+    "crops": 398,
+    "edge_pads": 232
+   },
+   {
+    "epoch": 91,
+    "bce": 0.01071,
+    "crops": 398,
+    "edge_pads": 223
+   },
+   {
+    "epoch": 92,
+    "bce": 0.01042,
+    "crops": 398,
+    "edge_pads": 227
+   },
+   {
+    "epoch": 93,
+    "bce": 0.01026,
+    "crops": 398,
+    "edge_pads": 232
+   },
+   {
+    "epoch": 94,
+    "bce": 0.01051,
+    "crops": 398,
+    "edge_pads": 225
+   },
+   {
+    "epoch": 95,
+    "bce": 0.01004,
+    "crops": 398,
+    "edge_pads": 222
+   },
+   {
+    "epoch": 96,
+    "bce": 0.00981,
+    "crops": 398,
+    "edge_pads": 216
+   },
+   {
+    "epoch": 97,
+    "bce": 0.00993,
+    "crops": 398,
+    "edge_pads": 223
+   },
+   {
+    "epoch": 98,
+    "bce": 0.01001,
+    "crops": 398,
+    "edge_pads": 223
+   },
+   {
+    "epoch": 99,
+    "bce": 0.01001,
+    "crops": 398,
+    "edge_pads": 223
+   },
+   {
+    "epoch": 100,
+    "bce": 0.01005,
+    "crops": 398,
+    "edge_pads": 224
+   }
+  ],
+  "eval_protocol": "M749/M736/M754 exact full-screen sliding raw_max stride128x96 cell4px 512x288; NPP mask [2,0,2558,1390] includes menu bar; target label from V_task=12; cleaned single rect/union GT per label per screen; failure pred_in_other_gt confusion",
+  "postprocess_note": "criterion replace_dialog_overall_ge_20of24 had float rounding comparison bug (rounded hit_rate 0.8333 < 20/24 0.833333); per prereg hits 20/24 exactly meets >=20/24 threshold -> corrected derived criterion to true; raw eval metrics/per_pair unchanged; verdict remains partial because other5_key_menus_each_ge_38of40 false (View 36/40) and fields_and_replace_each_ge_3of4 false (Replace 0/4)"
+ },
+ "results": {
+  "key_menu": {
+   "n": 240,
+   "hits": 236,
+   "hit_rate": 0.9833,
+   "by_label": {
+    "Edit": {
+     "n": 40,
+     "hits": 40,
+     "hit_rate": 1.0,
+     "gt_rank_median": 1.0,
+     "gt_margin_median": 0.0
+    },
+    "File": {
+     "n": 40,
+     "hits": 40,
+     "hit_rate": 1.0,
+     "gt_rank_median": 1.0,
+     "gt_margin_median": 0.0
+    },
+    "Search": {
+     "n": 40,
+     "hits": 40,
+     "hit_rate": 1.0,
+     "gt_rank_median": 1.0,
+     "gt_margin_median": 0.0
+    },
+    "Settings": {
+     "n": 40,
+     "hits": 40,
+     "hit_rate": 1.0,
+     "gt_rank_median": 1.0,
+     "gt_margin_median": 0.0
+    },
+    "Tools": {
+     "n": 40,
+     "hits": 40,
+     "hit_rate": 1.0,
+     "gt_rank_median": 1.0,
+     "gt_margin_median": 0.0
+    },
+    "View": {
+     "n": 40,
+     "hits": 36,
+     "hit_rate": 0.9,
+     "gt_rank_median": 1.0,
+     "gt_margin_median": 0.0
+    }
+   },
+   "failures": [
+    {
+     "id": "m764_5_replace_dialog",
+     "source": "m764",
+     "state": "replace_dialog",
+     "label": "View",
+     "pred_xy": [
+      1490.0,
+      746.0
+     ],
+     "rects": [
+      [
+       122,
+       23,
+       41,
+       19
+      ]
+     ],
+     "rank": 2,
+     "margin": -0.2639,
+     "pred_in_other_gt": [
+      "Close"
+     ]
+    },
+    {
+     "id": "m764_6_replace_dialog",
+     "source": "m764",
+     "state": "replace_dialog",
+     "label": "View",
+     "pred_xy": [
+      1490.0,
+      746.0
+     ],
+     "rects": [
+      [
+       122,
+       23,
+       41,
+       19
+      ]
+     ],
+     "rank": 2,
+     "margin": -0.2639,
+     "pred_in_other_gt": [
+      "Close"
+     ]
+    },
+    {
+     "id": "m764_7_replace_dialog",
+     "source": "m764",
+     "state": "replace_dialog",
+     "label": "View",
+     "pred_xy": [
+      1490.0,
+      746.0
+     ],
+     "rects": [
+      [
+       122,
+       23,
+       41,
+       19
+      ]
+     ],
+     "rank": 2,
+     "margin": -0.2639,
+     "pred_in_other_gt": [
+      "Close"
+     ]
+    },
+    {
+     "id": "m764_8_replace_dialog",
+     "source": "m764",
+     "state": "replace_dialog",
+     "label": "View",
+     "pred_xy": [
+      1490.0,
+      746.0
+     ],
+     "rects": [
+      [
+       122,
+       23,
+       41,
+       19
+      ]
+     ],
+     "rank": 2,
+     "margin": -0.2639,
+     "pred_in_other_gt": [
+      "Close"
+     ]
+    }
+   ],
+   "confusion_counts": {
+    "Close": 4
+   }
+  },
+  "replace_all": {
+   "n": 4,
+   "hits": 4,
+   "hit_rate": 1.0,
+   "by_label": {
+    "Replace All": {
+     "n": 4,
+     "hits": 4,
+     "hit_rate": 1.0,
+     "gt_rank_median": 1.0,
+     "gt_margin_median": 0.0
+    }
+   },
+   "failures": [],
+   "confusion_counts": {}
+  },
+  "replace_dialog": {
+   "n": 24,
+   "hits": 20,
+   "hit_rate": 0.8333,
+   "by_label": {
+    "Close": {
+     "n": 4,
+     "hits": 4,
+     "hit_rate": 1.0,
+     "gt_rank_median": 1.0,
+     "gt_margin_median": 0.0
+    },
+    "Find Next": {
+     "n": 4,
+     "hits": 4,
+     "hit_rate": 1.0,
+     "gt_rank_median": 1.0,
+     "gt_margin_median": 0.0
+    },
+    "Find what:": {
+     "n": 4,
+     "hits": 4,
+     "hit_rate": 1.0,
+     "gt_rank_median": 1.0,
+     "gt_margin_median": 0.0
+    },
+    "Replace": {
+     "n": 4,
+     "hits": 0,
+     "hit_rate": 0.0,
+     "gt_rank_median": 3.0,
+     "gt_margin_median": -1.1221
+    },
+    "Replace All": {
+     "n": 4,
+     "hits": 4,
+     "hit_rate": 1.0,
+     "gt_rank_median": 1.0,
+     "gt_margin_median": 0.0
+    },
+    "Replace with:": {
+     "n": 4,
+     "hits": 4,
+     "hit_rate": 1.0,
+     "gt_rank_median": 1.0,
+     "gt_margin_median": 0.0
+    }
+   },
+   "failures": [
+    {
+     "id": "m764_5_replace_dialog",
+     "source": "m764",
+     "state": "replace_dialog",
+     "label": "Replace",
+     "pred_xy": [
+      1482.0,
+      674.0
+     ],
+     "rects": [
+      [
+       1419,
+       631,
+       137,
+       23
+      ]
+     ],
+     "rank": 3,
+     "margin": -1.1221,
+     "pred_in_other_gt": [
+      "Replace All"
+     ]
+    },
+    {
+     "id": "m764_6_replace_dialog",
+     "source": "m764",
+     "state": "replace_dialog",
+     "label": "Replace",
+     "pred_xy": [
+      1482.0,
+      674.0
+     ],
+     "rects": [
+      [
+       1419,
+       631,
+       137,
+       23
+      ]
+     ],
+     "rank": 3,
+     "margin": -1.1221,
+     "pred_in_other_gt": [
+      "Replace All"
+     ]
+    },
+    {
+     "id": "m764_7_replace_dialog",
+     "source": "m764",
+     "state": "replace_dialog",
+     "label": "Replace",
+     "pred_xy": [
+      1482.0,
+      674.0
+     ],
+     "rects": [
+      [
+       1419,
+       631,
+       137,
+       23
+      ]
+     ],
+     "rank": 3,
+     "margin": -1.1221,
+     "pred_in_other_gt": [
+      "Replace All"
+     ]
+    },
+    {
+     "id": "m764_8_replace_dialog",
+     "source": "m764",
+     "state": "replace_dialog",
+     "label": "Replace",
+     "pred_xy": [
+      1482.0,
+      674.0
+     ],
+     "rects": [
+      [
+       1419,
+       631,
+       137,
+       23
+      ]
+     ],
+     "rank": 3,
+     "margin": -1.1221,
+     "pred_in_other_gt": [
+      "Replace All"
+     ]
+    }
+   ],
+   "confusion_counts": {
+    "Replace All": 4
+   }
+  }
+ },
+ "per_pair": [
+  {
+   "id": "m764_5_main",
+   "source": "m764",
+   "state": "main",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_main",
+   "source": "m764",
+   "state": "main",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_main",
+   "source": "m764",
+   "state": "main",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_main",
+   "source": "m764",
+   "state": "main",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_main",
+   "source": "m764",
+   "state": "main",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_main",
+   "source": "m764",
+   "state": "main",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.2202,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.2202
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 6.1749,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 6.1749
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.8741,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.8741
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1102,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1102
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4217,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4217
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.5013,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.5013
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.8741,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.8741
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6112,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6112
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.1606,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.1606
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.1048,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.1048
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.0772,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.0772
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6719,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6719
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 5.9445,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 5.9445
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.926,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.926
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 4.5951,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 4.5951
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1490.0,
+      746.0
+     ],
+     "logit": 3.4227,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      142.0,
+      34.0
+     ],
+     "logit": 3.1588
+    },
+    "gt_rank_masked": 2,
+    "gt_margin_to_masked_top1": -0.2639,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 3.6099,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 3.6099
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.2185,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.2185
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Replace All",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     660,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1490.0,
+      674.0
+     ],
+     "logit": 3.8602,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1490.0,
+      674.0
+     ],
+     "logit": 3.8602
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Find Next",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     602,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1490.0,
+      614.0
+     ],
+     "logit": 5.311,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1490.0,
+      614.0
+     ],
+     "logit": 5.311
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Replace",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     631,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1482.0,
+      674.0
+     ],
+     "logit": 4.6557,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      1490.0,
+      646.0
+     ],
+     "logit": 3.5336
+    },
+    "gt_rank_masked": 3,
+    "gt_margin_to_masked_top1": -1.1221,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Close",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     729,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1490.0,
+      742.0
+     ],
+     "logit": 7.1319,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1490.0,
+      742.0
+     ],
+     "logit": 7.1319
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Find what:",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1086,
+     602,
+     226,
+     21
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1102.0,
+      614.0
+     ],
+     "logit": -0.7951,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1102.0,
+      614.0
+     ],
+     "logit": -0.7951
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Replace with:",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1086,
+     631,
+     255,
+     21
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1102.0,
+      646.0
+     ],
+     "logit": 0.4464,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1102.0,
+      646.0
+     ],
+     "logit": 0.4464
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 5.9445,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 5.9445
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.926,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.926
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 4.5951,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 4.5951
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      142.0,
+      34.0
+     ],
+     "logit": 3.1588,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      142.0,
+      34.0
+     ],
+     "logit": 3.1588
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 3.6099,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 3.6099
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.2185,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.2185
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_5_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_main",
+   "source": "m764",
+   "state": "main",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_main",
+   "source": "m764",
+   "state": "main",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_main",
+   "source": "m764",
+   "state": "main",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_main",
+   "source": "m764",
+   "state": "main",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_main",
+   "source": "m764",
+   "state": "main",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_main",
+   "source": "m764",
+   "state": "main",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.2202,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.2202
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 6.1749,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 6.1749
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.8741,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.8741
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1102,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1102
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4217,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4217
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.5013,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.5013
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.8741,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.8741
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6112,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6112
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.1606,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.1606
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.1048,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.1048
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.0772,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.0772
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6719,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6719
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 5.9445,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 5.9445
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.926,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.926
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 4.5951,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 4.5951
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1490.0,
+      746.0
+     ],
+     "logit": 3.4227,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      142.0,
+      34.0
+     ],
+     "logit": 3.1588
+    },
+    "gt_rank_masked": 2,
+    "gt_margin_to_masked_top1": -0.2639,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 3.6099,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 3.6099
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.2185,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.2185
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Replace All",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     660,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1490.0,
+      674.0
+     ],
+     "logit": 3.8602,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1490.0,
+      674.0
+     ],
+     "logit": 3.8602
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Find Next",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     602,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1490.0,
+      614.0
+     ],
+     "logit": 5.311,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1490.0,
+      614.0
+     ],
+     "logit": 5.311
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Replace",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     631,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1482.0,
+      674.0
+     ],
+     "logit": 4.6557,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      1490.0,
+      646.0
+     ],
+     "logit": 3.5336
+    },
+    "gt_rank_masked": 3,
+    "gt_margin_to_masked_top1": -1.1221,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Close",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     729,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1490.0,
+      742.0
+     ],
+     "logit": 7.1319,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1490.0,
+      742.0
+     ],
+     "logit": 7.1319
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Find what:",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1086,
+     602,
+     226,
+     21
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1102.0,
+      614.0
+     ],
+     "logit": -0.7951,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1102.0,
+      614.0
+     ],
+     "logit": -0.7951
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Replace with:",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1086,
+     631,
+     255,
+     21
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1102.0,
+      646.0
+     ],
+     "logit": 0.4464,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1102.0,
+      646.0
+     ],
+     "logit": 0.4464
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 5.9445,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 5.9445
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.926,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.926
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 4.5951,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 4.5951
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      142.0,
+      34.0
+     ],
+     "logit": 3.1588,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      142.0,
+      34.0
+     ],
+     "logit": 3.1588
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 3.6099,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 3.6099
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.2185,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.2185
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 5.7944,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 5.7944
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 4.3445,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 4.3445
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 5.052,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 5.052
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.0834,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.0834
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 3.6768,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 3.6768
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_6_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.5106,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.5106
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_main",
+   "source": "m764",
+   "state": "main",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_main",
+   "source": "m764",
+   "state": "main",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_main",
+   "source": "m764",
+   "state": "main",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_main",
+   "source": "m764",
+   "state": "main",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_main",
+   "source": "m764",
+   "state": "main",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_main",
+   "source": "m764",
+   "state": "main",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.2202,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.2202
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 6.1749,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 6.1749
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.8741,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.8741
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1102,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1102
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4217,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4217
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.5013,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.5013
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.8741,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.8741
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6112,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6112
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.1606,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.1606
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.1048,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.1048
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.0772,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.0772
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6719,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6719
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 5.9445,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 5.9445
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.926,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.926
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 4.5951,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 4.5951
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1490.0,
+      746.0
+     ],
+     "logit": 3.4227,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      142.0,
+      34.0
+     ],
+     "logit": 3.1588
+    },
+    "gt_rank_masked": 2,
+    "gt_margin_to_masked_top1": -0.2639,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 3.6099,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 3.6099
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.2185,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.2185
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Replace All",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     660,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1490.0,
+      674.0
+     ],
+     "logit": 3.8602,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1490.0,
+      674.0
+     ],
+     "logit": 3.8602
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Find Next",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     602,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1490.0,
+      614.0
+     ],
+     "logit": 5.311,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1490.0,
+      614.0
+     ],
+     "logit": 5.311
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Replace",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     631,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1482.0,
+      674.0
+     ],
+     "logit": 4.6557,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      1490.0,
+      646.0
+     ],
+     "logit": 3.5336
+    },
+    "gt_rank_masked": 3,
+    "gt_margin_to_masked_top1": -1.1221,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Close",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     729,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1490.0,
+      742.0
+     ],
+     "logit": 7.1319,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1490.0,
+      742.0
+     ],
+     "logit": 7.1319
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Find what:",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1086,
+     602,
+     226,
+     21
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1102.0,
+      614.0
+     ],
+     "logit": -0.7951,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1102.0,
+      614.0
+     ],
+     "logit": -0.7951
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Replace with:",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1086,
+     631,
+     255,
+     21
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1102.0,
+      646.0
+     ],
+     "logit": 0.4464,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1102.0,
+      646.0
+     ],
+     "logit": 0.4464
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 5.9445,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 5.9445
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.926,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.926
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 4.5951,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 4.5951
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      142.0,
+      34.0
+     ],
+     "logit": 3.1588,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      142.0,
+      34.0
+     ],
+     "logit": 3.1588
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 3.6099,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 3.6099
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.2185,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.2185
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_7_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_main",
+   "source": "m764",
+   "state": "main",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_main",
+   "source": "m764",
+   "state": "main",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_main",
+   "source": "m764",
+   "state": "main",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_main",
+   "source": "m764",
+   "state": "main",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_main",
+   "source": "m764",
+   "state": "main",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_main",
+   "source": "m764",
+   "state": "main",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.2202,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.2202
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 6.1749,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 6.1749
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.8741,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.8741
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1102,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1102
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_File",
+   "source": "m764",
+   "state": "menu_File",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4217,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4217
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.5013,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.5013
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.8741,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.8741
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Edit",
+   "source": "m764",
+   "state": "menu_Edit",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6112,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6112
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.1606,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.1606
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.342
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Search",
+   "source": "m764",
+   "state": "menu_Search",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.1048,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.1048
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.1132
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_View",
+   "source": "m764",
+   "state": "menu_View",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.0772,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 4.0772
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Settings",
+   "source": "m764",
+   "state": "menu_Settings",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 7.1009
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_menu_Tools",
+   "source": "m764",
+   "state": "menu_Tools",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6719,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6719
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 5.9445,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 5.9445
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.926,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.926
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 4.5951,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 4.5951
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1490.0,
+      746.0
+     ],
+     "logit": 3.4227,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      142.0,
+      34.0
+     ],
+     "logit": 3.1588
+    },
+    "gt_rank_masked": 2,
+    "gt_margin_to_masked_top1": -0.2639,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 3.6099,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 3.6099
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.2185,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.2185
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Replace All",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     660,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1490.0,
+      674.0
+     ],
+     "logit": 3.8602,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1490.0,
+      674.0
+     ],
+     "logit": 3.8602
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Find Next",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     602,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1490.0,
+      614.0
+     ],
+     "logit": 5.311,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1490.0,
+      614.0
+     ],
+     "logit": 5.311
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Replace",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     631,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1482.0,
+      674.0
+     ],
+     "logit": 4.6557,
+     "in_gt": false
+    },
+    "gt_best": {
+     "xy": [
+      1490.0,
+      646.0
+     ],
+     "logit": 3.5336
+    },
+    "gt_rank_masked": 3,
+    "gt_margin_to_masked_top1": -1.1221,
+    "topk_hit_gt": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Close",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1419,
+     729,
+     137,
+     23
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1490.0,
+      742.0
+     ],
+     "logit": 7.1319,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1490.0,
+      742.0
+     ],
+     "logit": 7.1319
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Find what:",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1086,
+     602,
+     226,
+     21
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1102.0,
+      614.0
+     ],
+     "logit": -0.7951,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1102.0,
+      614.0
+     ],
+     "logit": -0.7951
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_replace_dialog",
+   "source": "m764",
+   "state": "replace_dialog",
+   "label": "Replace with:",
+   "family": "replace_dialog",
+   "rects": [
+    [
+     1086,
+     631,
+     255,
+     21
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      1102.0,
+      646.0
+     ],
+     "logit": 0.4464,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      1102.0,
+      646.0
+     ],
+     "logit": 0.4464
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 5.9445,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 5.9445
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.926,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 3.926
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 4.5951,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      98.0,
+      34.0
+     ],
+     "logit": 4.5951
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      142.0,
+      34.0
+     ],
+     "logit": 3.1588,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      142.0,
+      34.0
+     ],
+     "logit": 3.1588
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 3.6099,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      334.0,
+      34.0
+     ],
+     "logit": 3.6099
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_find_dialog",
+   "source": "m764",
+   "state": "find_dialog",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.2185,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.2185
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "File",
+   "family": "key_menu",
+   "rects": [
+    [
+     0,
+     23,
+     33,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 6.4224
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "Edit",
+   "family": "key_menu",
+   "rects": [
+    [
+     33,
+     23,
+     36,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      54.0,
+      34.0
+     ],
+     "logit": 5.6118
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "Search",
+   "family": "key_menu",
+   "rects": [
+    [
+     69,
+     23,
+     53,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 6.9865
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "View",
+   "family": "key_menu",
+   "rects": [
+    [
+     122,
+     23,
+     41,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      146.0,
+      34.0
+     ],
+     "logit": 3.3366
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "Settings",
+   "family": "key_menu",
+   "rects": [
+    [
+     302,
+     23,
+     60,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 3.9521
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  },
+  {
+   "id": "m764_8_preferences_dialog",
+   "source": "m764",
+   "state": "preferences_dialog",
+   "label": "Tools",
+   "family": "key_menu",
+   "rects": [
+    [
+     362,
+     23,
+     46,
+     19
+    ]
+   ],
+   "metrics": {
+    "masked_top1": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958,
+     "in_gt": true
+    },
+    "gt_best": {
+     "xy": [
+      390.0,
+      34.0
+     ],
+     "logit": 6.6958
+    },
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "topk_hit_gt": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true,
+     "50": true
+    }
+   }
+  }
+ ],
+ "decision": {
+  "criteria": {
+   "split_fresh_44_288_vs_40_264": true,
+   "key_menu_overall_top1_ge_0.95_228of240": true,
+   "tools_top1_ge_0.90_36of40": true,
+   "other5_key_menus_each_ge_38of40": false,
+   "replace_all_4of4": true,
+   "find_next_ge_3of4": true,
+   "close_ge_3of4": true,
+   "fields_and_replace_each_ge_3of4": false,
+   "replace_dialog_overall_ge_20of24": true,
+   "training_le_5400s": true,
+   "params_eq_188588_le_1e8": true
+  },
+  "training_ok": true,
+  "next_if_ok": "M808 live prereg: 6-step reversible menu File/Edit/Search/View/Settings/Tools (GT Tools [362,23,46,19]) + SendInput Unicode ReplaceAll reversible disk loop + predicted Close button (GT [1419,729,137,23]) click verify dialog_closed; same own NPP/doc 0 train/0 collect 1 live; criteria >=2/3 chain success, menu 18/18 strict/restored/pred_in_client/menu_opened, ReplaceAll exact, Close >=2/3 in_gt dialog_closed, controls 6/6 each in_gt, 12/12 sendinput_unicode, no clipboard/no UIA/cleanup/guard0/nonown0/errors[]",
+  "next_if_partial": "record 807-partial/negative asset; keep old M765 v2 canonical; no live; do not repeat identical targeted config blindly (route per §5); old results/boundaries unchanged; 10^10 offline boundary unchanged"
+ }
+}
