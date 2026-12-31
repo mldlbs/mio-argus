@@ -1,0 +1,24 @@
+{
+ "status": "aborted_assert",
+ "verdict": "partial",
+ "meta": {
+  "note": "M786 attempt1 aborted after 60 epochs: boxes_bad=2 due float box-bound epsilon (edge_pad_count=0, skipped=0); assertion before checkpoint/result write; fixed eps clamp in sample_crop_aug_v2 and rerun attempt2; no checkpoint/result JSON written; this run counted as 1 GPU train run 204.6s.",
+  "train_seconds": 204.6,
+  "epochs": 60,
+  "total_crops": 40080,
+  "edge_pad_count": 0,
+  "boxes_bad": 2,
+  "skipped_crops": 0,
+  "loss_bce_first": 0.28124,
+  "loss_bce_last": 0.01227,
+  "checkpoint_written": false,
+  "result_json_written": false,
+  "error": "AssertionError: (0, 2, 0) at boxes_bad assert before torch.save"
+ },
+ "errors": [
+  {
+   "stage": "boxes_bad_assert",
+   "error": "AssertionError (0,2,0)"
+  }
+ ]
+}
