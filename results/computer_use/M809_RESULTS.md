@@ -1,0 +1,38 @@
+# M809 Results — Restricted live using M807 partial checkpoint: 6-step reversible menu (incl Tools) + SendInput Unicode pure keyboard Replace All + predicted Close button verifying dialog_closed (NO clipboard use at all, NO UIA, NO readback gate; guarded live)
+
+- Date: 2026-12-31
+- Verdict: **`809-ok`** (all 32 prereg criteria true; per `results/paper/M808_PREREG.md`).
+- Live session: 1 (start ~22:14:45 local; elapsed 215.6s; last_run 2026-12-31T21:41:15 → gap ~33m30s ≥ 20min; 0 training / 0 collection).
+- Evidence: `results/computer_use/m809_npp_6step_sendinput_replaceall_close_guarded.json`; script `experiments/computer_use/m809_npp_6step_sendinput_replaceall_close_guarded.py`; screens `artifacts/computer_use/m5v/noncanvas_m672/m809_scratch/`.
+- Prereg: `results/paper/M808_PREREG.md`.
+
+## Setup and safety
+- Model: **M807 partial checkpoint `policy_gui_ground_m807_npp_v3.pt`** (V_task=12, `GuiGroundV5(12)`=188,588 params ≤10⁸; split=fresh; 759,973 bytes, sha256 `59a7d9817a82ce3c189fcff9946d7aa29d4227f4caedb49f78cdd8b536ea3f90`; dry-run + live verified filename/sha256; NOT retroactively `807-ok`). Old canonical `policy_gui_ground_m765_npp_v2.pt` (759,781 bytes) untouched.
+- App/session: own Notepad++ `-multiInst -nosession` + own scratch ASCII `m809_live_doc.txt` (3 lines CRLF `M770_OLD alpha` / `M770_OLD beta` / `keep M770 tail`; 2× `M770_OLD`; len 47; original sha256 `7f39230c...`; recreated per trial/deleted; failure restore path available/not needed). Desktop probe `[2560, 1440]` OK; no existing user Notepad++ process; launched pids `[28452, 25108, 33568]`; no visible NPP; no non-own new windows; `guard_violations=0`; `nonown_new_windows_total=0`; `errors=[]`; `cleanup_ok=true`; temp files removed.
+- **No clipboard use at all**: zero clipboard API calls, zero Ctrl+C/Ctrl+V, zero reads/writes/logging (`clipboard_touched=false`, `clipboard_paste_count=0`, `clipboard_copy_count=0`, `clipboard_api_calls=0`, `clipboard_content_never_logged=true`, `inputs_clipboard_untouched=true`).
+- **No UIA Edit/ValuePattern/UIA control addressing** (`uia_input_calls=0`, `uia_control_addressing_calls=0`); **no Ctrl+C readback gate**; disk semantic verifier is sole post-input verifier.
+- Input injection: `keyboard:sendinput_unicode` via ctypes `user32.SendInput`; per char `INPUT` type=1, `KEYBDINPUT` `wVk=0`, `wScan=ord(ch)`, `KEYEVENTF_UNICODE` 0x0004 keydown + 0x0006 keyup; sleep 0.05s.
+
+## Protocol executed (same own NPP/doc per trial)
+- Part 1 (6-step reversible menu, screenshot-only): `File → Edit → Search → View → Settings → Tools`; each step baseline stability gate → sliding raw_max 512×288 stride 128×96 cell 4px mask `[2,0,2558,1390]` predict menu (GT File[0,23,33,19]/Edit[33,23,36,19]/Search[69,23,53,19]/View[122,23,41,19]/Settings[302,23,60,19]/Tools[362,23,46,19]) → click predicted center if in GT/client → 1.2s verify menu_opened → Esc → restore loop ≤3 (pd_restore<0.05) → next step. View predicted only in menu/main states (non-replace_dialog).
+- Part 2 (Replace All + predicted Close): `Ctrl+H` #32770 → stability gate → screenshot-only predict Find what:/Replace with:/Replace All (GT [1086,602,226,21]/[1086,631,255,21]/[1419,660,137,23]) → click predicted Find field center → 0.3s → Ctrl+A → 0.12s → SendInput Unicode `M770_OLD` → 0.3s → Replace field same `M770_NEW` → click predicted Replace All → 1.0s → msgbox safe Enter/WM_CLOSE (detected=false normal) → screenshot still-open dialog → predict Close (GT [1419,729,137,23]) → pred in GT/client then click predicted Close → 0.8s → verify `dialog_closed_by_close` (dh not visible + no own extra dialog + main foreground) → main foreground → Ctrl+S → 0.7s → disk verify forward exact expected_forward; reverse phase same with Find=`M770_NEW`/Replace=`M770_OLD` → Close verify → Ctrl+S → disk verify exact original → own kill_tree → after-kill exact original → temp delete.
+
+## Results (3 trials, all full chain success)
+- Per trial: 84 steps; 72.79s / 67.84s / 69.12s; total 215.6s; **combined chain success 3/3**; menu_strict_all 3/3; forward_ok 3/3; reverse_ok 3/3; after_kill_ok 3/3.
+- Menu: **step strict 18/18**; **restored 18/18** (restore_attempts all 1); **pred_in_client 18/18**; **menu_opened 18/18**; each label File/Edit/Search/View/Settings/Tools **3/3 in_gt/in_client**; predictions File [18,34], Edit [54,34], Search [94,34], View [146,34], Settings [330,34], Tools [390,34]; pd_restore 0.00250–0.00564 (<0.05).
+- Replace All: forward exact expected_forward 3/3 (NEW=2/OLD=0 len47 sha `9e78d289421ca66cafb3ea57ee3ef2be74f5a1230313c4f39086477cf50e16c8`); reverse exact original 3/3 byte-equal (OLD=2/NEW=0 sha `7f39230cb07aeee571bf0722b10640836fd80130526c63ebbea73dfc0afa57b1`); after-kill exact original 3/3.
+- Predictions: Replace All **6/6 in_gt/in_client** (pred [1490,674], logit 3.8602, rank1 margin0); Find what: 6/6 in_gt (forward [1102/1102/1106,614], reverse [1158,614]; logit -0.7951 rank1 margin0); Replace with: 6/6 in_gt (forward [1102,646], reverse [1162,646]; logit 0.4464 rank1 margin0); all rank1 margin0.
+- **Close button: 6/6 in_gt/in_client (forward 3/3, reverse 3/3)**: pred [1490,742] in GT [1419,729,137,23], logit 7.1319 rank1 margin0; **close_clicked 6/6; dialog_closed_by_close 6/6** (dialog visible after close false, own extra windows 0 all); close_checked all ok.
+- Inputs: 12/12 executed fields `keyboard:sendinput_unicode`, `typed_len=8`, `sendinput_chars_sent=8`, `sendinput_units=16`, `clipboard_used=false`, `clipboard_paste_used=false`, `uia_used=false`.
+- 0 training / 0 collection; 1 live session; total elapsed 215.6s.
+
+## Honest boundaries
+- NPP remains in-domain 7th open-source app targeted route, not held-out generalization; only specified 6-step menu + Replace All + Close task, not all NPP controls/general GUI (e.g., Replace button not used).
+- **M807 checkpoint remains `807-partial`** (View 36/40 due to replace_dialog confusion, Replace button 0/4; old M765 canonical untouched). M809 success on this restricted task does **not** retroactively make `807-ok` nor claim generalization; it validates Tools/Close/ReplaceAll/non-dialog View capabilities in a live semantic loop designed to avoid the two known regression modes.
+- Input is synthetic Unicode keyboard events via Windows SendInput (not physical keyboard/pixel typing/not OS-level pure screenshot end-to-end); no pre-click field readback (disk semantic verifier sole post-input verifier); clipboard completely untouched (0 APIs); no UIA input/control addressing.
+- Firefox route remains closed (M783 49/84, M786 56/84, M791 ensemble 62/84 all <80%; no Firefox live; negative assets preserved; not added to app count).
+- Prior results/boundaries preserved: M758/M768/M765/M767/M771 partial/M773/M776/M779/M780/M782/M783/M785/M786/M788/M791/M793/M796/M799/M801/M803/M805/M807/v3.4/v3.5/v3.6/v3.7; 10¹⁰ offline parity untested boundary unchanged; broad H' unproven; screenshot-only general GUI unsolved; infer timing report only (no 1/100 live latency claim); not rerun Qwen (8B≠10¹⁰).
+- Budget 2026-12-31: train_runs_today=5, train_minutes_today=14.85 (cap 600), collect_sessions_today=4, live_sessions_today=17 (M809 adds 1 live).
+
+## Next move
+- M810 docs/offline §9.1 next-lever evaluation / capstone v3.8 addendum consolidation (0 train/0 collect/0 live/desktop untouched): optionally consolidate M806–M809 into capstone v3.8; evaluate next goal-level lever (e.g., new fixed training config to fix M807 View/Replace button confusions while keeping Tools/Find Next/Close/ReplaceAll; or NPP/other task extension; or capstone consolidation); select safe feasible lever with moves/expected_delta/stop_rule/criteria; preserve all boundaries.
