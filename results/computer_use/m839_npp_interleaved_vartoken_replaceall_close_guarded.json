@@ -1,0 +1,3482 @@
+{
+ "status": "ok",
+ "verdict": "839-ok",
+ "meta": {
+  "note": "M839 restricted live (M838_PREREG) using M811 partial checkpoint policy_gui_ground_m811_npp_v4.pt (759,973 bytes sha256 319f24fe...; V_task=12, 188,588 params, split=fresh; no training; NOT retroactively 811-ok/807-ok): canonical M832 INTERLEAVED chain + M826 variable-length token pair M826_OLD_TOKEN(14)/M826_NEW(8) : File->Edit->Search -> forward ReplaceAll+Close -> View->Settings->Tools -> reverse ReplaceAll+Close + no Find Next + SendInput Unicode pure keyboard Replace All reversible disk closed loop + predicted Close button click verify dialog_closed + Ctrl+S disk semantic verify (NO clipboard use at all; NO UIA; NO readback gate; 0 training/0 collection; 1 live session); own NPP -multiInst -nosession + own scratch ASCII doc m839_live_doc.txt (2x M826_OLD_TOKEN, CRLF, len59, sha d20e88bb...; expected_forward 2x M826_NEW len47 sha 75d20ef1...; recreated per trial/deleted; failure restore original bytes); per trial same own NPP/doc: Part1 6-step menu sequence screenshot-only sliding mask [2,0,2558,1390], baseline stability, menu opened verify, Esc, restore loop<=3 pd_restore<0.05 (View only in menu/main states non-replace_dialog; Tools GT [362,23,46,19]); Part2 Replace All + predicted Close button (Ctrl+H own Replace dialog, screenshot-only ground Find what:/Replace with:/Replace All GT [1086,602,226,21]/[1086,631,255,21]/[1419,660,137,23]; input keyboard:sendinput_unicode via ctypes user32.SendInput KEYEVENTF_UNICODE per char keydown 0x0004 + keyup 0x0006 wVk=0 wScan=ord(ch) sleep 0.05s; after Replace All screenshot still-open dialog predict Close GT [1419,729,137,23]; pred in GT/client then click and verify dialog_closed_by_close; no blind click; forward exact expected_forward NEW=2/OLD=0; reverse exact original bytes/sha256; if forward fails skip reverse; own kill_tree after-kill exact original; temp delete; cleanup/guard0/nonown0/errors[]; clipboard_touched=false paste=0 copy=0 api_calls=0).",
+  "seconds": 170.5,
+  "state_version_before": 1106,
+  "budget_before": {
+   "date": "2027-01-01",
+   "train_runs_today": 0,
+   "train_minutes_today": 0.0,
+   "train_minutes_cap": 600,
+   "nonworkday_train_runs_cap": 3,
+   "cap_basis": "2026-12-30 is weekday: <=600 training minutes/day, single run <=90min; gate = crop_fit + label_health PASS + prereg + no concurrent run",
+   "collect_sessions_today": 0,
+   "collect_cap": null,
+   "collect_cap_note": "unlimited per user approval 2026-12-20 (docs/AUTONOMY.md v1.8)",
+   "live_sessions_today": 13
+  },
+  "no_training": true,
+  "no_collection": true,
+  "desktop_probe_size": [
+   2560,
+   1440
+  ],
+  "checkpoint": "artifacts/computer_use/m5v/phase1_screenshot_target_v1/policy_gui_ground_m811_npp_v4.pt",
+  "checkpoint_bytes": 759973,
+  "checkpoint_sha256": "319f24fee2facf170c6dcb6af06bdd7911b4d42655bf77865fe93c4664bb5616",
+  "checkpoint_expected_sha256": "319f24fee2facf170c6dcb6af06bdd7911b4d42655bf77865fe93c4664bb5616",
+  "model_version": "m811_npp_crop_v4",
+  "arch": "GuiGroundV5",
+  "params": 188588,
+  "vocab_size": 12,
+  "split": "fresh",
+  "trials": 3,
+  "menu_sequence": [
+   "File",
+   "Edit",
+   "Search",
+   "View",
+   "Settings",
+   "Tools"
+  ],
+  "menu_first_half": [
+   "File",
+   "Edit",
+   "Search"
+  ],
+  "menu_second_half": [
+   "View",
+   "Settings",
+   "Tools"
+  ],
+  "interleaved_order": "File->Edit->Search -> forward ReplaceAll+Close -> View->Settings->Tools -> reverse ReplaceAll+Close",
+  "interleaved_chain_test": true,
+  "menu_steps_total": 18,
+  "replace_phases_total": 6,
+  "tokens": {
+   "old": "M826_OLD_TOKEN",
+   "new": "M826_NEW"
+  },
+  "token_lengths": {
+   "old": 14,
+   "new": 8
+  },
+  "original_sha256": "d20e88bbd9d999f4346883e49e28aa52d515a48f573e915d3a182fe7e7d3b50d",
+  "original_len": 59,
+  "original_old_count": 2,
+  "expected_forward_sha256": "75d20ef14e8760c4a387ccb659f6fb4a2899dd3414c857aec675890be96d31e2",
+  "expected_forward_len": 47,
+  "expected_forward_new_count": 2,
+  "menu_gt": {
+   "File": [
+    0,
+    23,
+    33,
+    19
+   ],
+   "Edit": [
+    33,
+    23,
+    36,
+    19
+   ],
+   "Search": [
+    69,
+    23,
+    53,
+    19
+   ],
+   "View": [
+    122,
+    23,
+    41,
+    19
+   ],
+   "Settings": [
+    302,
+    23,
+    60,
+    19
+   ],
+   "Tools": [
+    362,
+    23,
+    46,
+    19
+   ]
+  },
+  "control_gt": {
+   "Find what:": [
+    1086,
+    602,
+    226,
+    21
+   ],
+   "Replace with:": [
+    1086,
+    631,
+    255,
+    21
+   ],
+   "Replace All": [
+    1419,
+    660,
+    137,
+    23
+   ]
+  },
+  "close_gt": [
+   1419,
+   729,
+   137,
+   23
+  ],
+  "mask_rect": [
+   2,
+   0,
+   2558,
+   1390
+  ],
+  "close_checked": [
+   {
+    "trial": 1,
+    "phase": "forward",
+    "pred_xy": [
+     1486.0,
+     742.0
+    ],
+    "in_gt": true,
+    "in_client": true,
+    "logit": 5.8576,
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "infer_seconds": 0.35,
+    "close_clicked": true,
+    "dialog_closed_by_close": true,
+    "dialog_visible_after_close": false,
+    "own_extra_windows_after_close": 0,
+    "failure_reason": null,
+    "ok": true
+   },
+   {
+    "trial": 1,
+    "phase": "reverse",
+    "pred_xy": [
+     1486.0,
+     742.0
+    ],
+    "in_gt": true,
+    "in_client": true,
+    "logit": 5.8576,
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "infer_seconds": 0.35,
+    "close_clicked": true,
+    "dialog_closed_by_close": true,
+    "dialog_visible_after_close": false,
+    "own_extra_windows_after_close": 0,
+    "failure_reason": null,
+    "ok": true
+   },
+   {
+    "trial": 2,
+    "phase": "forward",
+    "pred_xy": [
+     1486.0,
+     742.0
+    ],
+    "in_gt": true,
+    "in_client": true,
+    "logit": 5.8576,
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "infer_seconds": 0.41,
+    "close_clicked": true,
+    "dialog_closed_by_close": true,
+    "dialog_visible_after_close": false,
+    "own_extra_windows_after_close": 0,
+    "failure_reason": null,
+    "ok": true
+   },
+   {
+    "trial": 2,
+    "phase": "reverse",
+    "pred_xy": [
+     1486.0,
+     742.0
+    ],
+    "in_gt": true,
+    "in_client": true,
+    "logit": 5.8576,
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "infer_seconds": 0.35,
+    "close_clicked": true,
+    "dialog_closed_by_close": true,
+    "dialog_visible_after_close": false,
+    "own_extra_windows_after_close": 0,
+    "failure_reason": null,
+    "ok": true
+   },
+   {
+    "trial": 3,
+    "phase": "forward",
+    "pred_xy": [
+     1486.0,
+     742.0
+    ],
+    "in_gt": true,
+    "in_client": true,
+    "logit": 5.8576,
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "infer_seconds": 0.36,
+    "close_clicked": true,
+    "dialog_closed_by_close": true,
+    "dialog_visible_after_close": false,
+    "own_extra_windows_after_close": 0,
+    "failure_reason": null,
+    "ok": true
+   },
+   {
+    "trial": 3,
+    "phase": "reverse",
+    "pred_xy": [
+     1486.0,
+     742.0
+    ],
+    "in_gt": true,
+    "in_client": true,
+    "logit": 5.8576,
+    "gt_rank_masked": 1,
+    "gt_margin_to_masked_top1": 0.0,
+    "infer_seconds": 0.34,
+    "close_clicked": true,
+    "dialog_closed_by_close": true,
+    "dialog_visible_after_close": false,
+    "own_extra_windows_after_close": 0,
+    "failure_reason": null,
+    "ok": true
+   }
+  ],
+  "clipboard_touched": false,
+  "clipboard_paste_count": 0,
+  "clipboard_copy_count": 0,
+  "clipboard_api_calls": 0,
+  "clipboard_content_never_logged": true,
+  "uia_input_calls": 0,
+  "uia_control_addressing_calls": 0,
+  "injection_mechanism": "keyboard:sendinput_unicode (ctypes user32.SendInput KEYEVENTF_UNICODE per char; no clipboard/no UIA)",
+  "criteria": {
+   "gate_m838_prereg_exists": true,
+   "trials_completed_3": true,
+   "variable_token_lengths_14_8": true,
+   "original_len_59_expected_forward_len_47": true,
+   "no_training_no_collection": true,
+   "interleaved_menu_halves_File_Edit_Search_then_View_Settings_Tools": true,
+   "no_find_next_predictions_or_clicks": true,
+   "no_clearing_or_focus_restore": true,
+   "close_prediction_timing_after_replace_all_still_open_dialog": true,
+   "combined_chain_trials_ge_2": true,
+   "forward_disk_ok_ge_2": true,
+   "reverse_disk_ok_ge_2": true,
+   "after_kill_ok_ge_2": true,
+   "menu_step_strict_eq_18": true,
+   "menu_restored_eq_18": true,
+   "menu_pred_in_client_eq_18": true,
+   "menu_opened_eq_18": true,
+   "menu_labels_each_3_in_gt": true,
+   "all_executed_predictions_in_gt": true,
+   "forward_replace_controls_each_3_in_gt": true,
+   "reverse_replace_all_controls_in_gt": true,
+   "forward_close_all_3_ok": true,
+   "reverse_close_executed_ge_2_all_ok": true,
+   "replace_all_predictions_eq_6": true,
+   "replace_all_in_gt_eq_6": true,
+   "input_method_all_sendinput_unicode": true,
+   "clipboard_touched_false": true,
+   "clipboard_paste_count_zero": true,
+   "clipboard_copy_count_zero": true,
+   "clipboard_api_calls_zero": true,
+   "clipboard_content_never_logged": true,
+   "inputs_clipboard_untouched": true,
+   "no_uia_input_calls": true,
+   "uia_input_calls_zero": true,
+   "cleanup_ok": true,
+   "guard_violations_zero": true,
+   "nonown_new_windows_zero": true,
+   "errors_empty": true
+  },
+  "inputs_checked": [
+   {
+    "trial": 1,
+    "phase": "forward",
+    "label": "Find what:",
+    "input_method": "keyboard:sendinput_unicode",
+    "typed_len": 14,
+    "sendinput_chars_sent": 14,
+    "sendinput_units": 28,
+    "clipboard_used": false,
+    "clipboard_paste_used": false,
+    "uia_used": false,
+    "ok": true
+   },
+   {
+    "trial": 1,
+    "phase": "forward",
+    "label": "Replace with:",
+    "input_method": "keyboard:sendinput_unicode",
+    "typed_len": 8,
+    "sendinput_chars_sent": 8,
+    "sendinput_units": 16,
+    "clipboard_used": false,
+    "clipboard_paste_used": false,
+    "uia_used": false,
+    "ok": true
+   },
+   {
+    "trial": 1,
+    "phase": "reverse",
+    "label": "Find what:",
+    "input_method": "keyboard:sendinput_unicode",
+    "typed_len": 8,
+    "sendinput_chars_sent": 8,
+    "sendinput_units": 16,
+    "clipboard_used": false,
+    "clipboard_paste_used": false,
+    "uia_used": false,
+    "ok": true
+   },
+   {
+    "trial": 1,
+    "phase": "reverse",
+    "label": "Replace with:",
+    "input_method": "keyboard:sendinput_unicode",
+    "typed_len": 14,
+    "sendinput_chars_sent": 14,
+    "sendinput_units": 28,
+    "clipboard_used": false,
+    "clipboard_paste_used": false,
+    "uia_used": false,
+    "ok": true
+   },
+   {
+    "trial": 2,
+    "phase": "forward",
+    "label": "Find what:",
+    "input_method": "keyboard:sendinput_unicode",
+    "typed_len": 14,
+    "sendinput_chars_sent": 14,
+    "sendinput_units": 28,
+    "clipboard_used": false,
+    "clipboard_paste_used": false,
+    "uia_used": false,
+    "ok": true
+   },
+   {
+    "trial": 2,
+    "phase": "forward",
+    "label": "Replace with:",
+    "input_method": "keyboard:sendinput_unicode",
+    "typed_len": 8,
+    "sendinput_chars_sent": 8,
+    "sendinput_units": 16,
+    "clipboard_used": false,
+    "clipboard_paste_used": false,
+    "uia_used": false,
+    "ok": true
+   },
+   {
+    "trial": 2,
+    "phase": "reverse",
+    "label": "Find what:",
+    "input_method": "keyboard:sendinput_unicode",
+    "typed_len": 8,
+    "sendinput_chars_sent": 8,
+    "sendinput_units": 16,
+    "clipboard_used": false,
+    "clipboard_paste_used": false,
+    "uia_used": false,
+    "ok": true
+   },
+   {
+    "trial": 2,
+    "phase": "reverse",
+    "label": "Replace with:",
+    "input_method": "keyboard:sendinput_unicode",
+    "typed_len": 14,
+    "sendinput_chars_sent": 14,
+    "sendinput_units": 28,
+    "clipboard_used": false,
+    "clipboard_paste_used": false,
+    "uia_used": false,
+    "ok": true
+   },
+   {
+    "trial": 3,
+    "phase": "forward",
+    "label": "Find what:",
+    "input_method": "keyboard:sendinput_unicode",
+    "typed_len": 14,
+    "sendinput_chars_sent": 14,
+    "sendinput_units": 28,
+    "clipboard_used": false,
+    "clipboard_paste_used": false,
+    "uia_used": false,
+    "ok": true
+   },
+   {
+    "trial": 3,
+    "phase": "forward",
+    "label": "Replace with:",
+    "input_method": "keyboard:sendinput_unicode",
+    "typed_len": 8,
+    "sendinput_chars_sent": 8,
+    "sendinput_units": 16,
+    "clipboard_used": false,
+    "clipboard_paste_used": false,
+    "uia_used": false,
+    "ok": true
+   },
+   {
+    "trial": 3,
+    "phase": "reverse",
+    "label": "Find what:",
+    "input_method": "keyboard:sendinput_unicode",
+    "typed_len": 8,
+    "sendinput_chars_sent": 8,
+    "sendinput_units": 16,
+    "clipboard_used": false,
+    "clipboard_paste_used": false,
+    "uia_used": false,
+    "ok": true
+   },
+   {
+    "trial": 3,
+    "phase": "reverse",
+    "label": "Replace with:",
+    "input_method": "keyboard:sendinput_unicode",
+    "typed_len": 14,
+    "sendinput_chars_sent": 14,
+    "sendinput_units": 28,
+    "clipboard_used": false,
+    "clipboard_paste_used": false,
+    "uia_used": false,
+    "ok": true
+   }
+  ],
+  "summary": {
+   "combined_chain_trials": 3,
+   "menu_strict_trials": 3,
+   "forward_disk_ok": 3,
+   "reverse_disk_ok": 3,
+   "after_kill_ok": 3,
+   "menu_total_steps": 18,
+   "menu_step_strict": 18,
+   "menu_restored": 18,
+   "menu_pred_in_client": 18,
+   "menu_pred_in_gt": 18,
+   "menu_opened": 18,
+   "menu_by_label": {
+    "File": {
+     "n": 3,
+     "in_gt": 3,
+     "in_client": 3,
+     "menu_opened": 3,
+     "restored": 3,
+     "strict": 3
+    },
+    "Edit": {
+     "n": 3,
+     "in_gt": 3,
+     "in_client": 3,
+     "menu_opened": 3,
+     "restored": 3,
+     "strict": 3
+    },
+    "Search": {
+     "n": 3,
+     "in_gt": 3,
+     "in_client": 3,
+     "menu_opened": 3,
+     "restored": 3,
+     "strict": 3
+    },
+    "View": {
+     "n": 3,
+     "in_gt": 3,
+     "in_client": 3,
+     "menu_opened": 3,
+     "restored": 3,
+     "strict": 3
+    },
+    "Settings": {
+     "n": 3,
+     "in_gt": 3,
+     "in_client": 3,
+     "menu_opened": 3,
+     "restored": 3,
+     "strict": 3
+    },
+    "Tools": {
+     "n": 3,
+     "in_gt": 3,
+     "in_client": 3,
+     "menu_opened": 3,
+     "restored": 3,
+     "strict": 3
+    }
+   },
+   "replace_all_in_gt": [
+    6,
+    6
+   ],
+   "replace_all_by_label": {
+    "Find what:": [
+     6,
+     6
+    ],
+    "Replace with:": [
+     6,
+     6
+    ],
+    "Replace All": [
+     6,
+     6
+    ]
+   },
+   "close_ok": [
+    6,
+    6
+   ],
+   "close_forward_ok": [
+    3,
+    3
+   ],
+   "close_reverse_ok": [
+    3,
+    3
+   ],
+   "reverse_exec_count": 3,
+   "input_method_all_sendinput_unicode": true,
+   "inputs_clipboard_untouched": true,
+   "guard_violations": 0,
+   "nonown_new_windows_total": 0,
+   "errors": [],
+   "cleanup_ok": true,
+   "launched_pids": [
+    12196,
+    25452,
+    25920
+   ],
+   "alive_launched_pids_after": [],
+   "npp_processes_after": [],
+   "temp_txt_left": [],
+   "global_nonown_new_windows": []
+  }
+ },
+ "trials": [
+  {
+   "trial": 1,
+   "success": true,
+   "menu_strict_all": true,
+   "menu_steps": [
+    {
+     "step": 1,
+     "target": "File",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 7.2414,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.58,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_s1_File_base.png",
+     "clicked": true,
+     "pd_after": 0.85571,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_s1_File_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_s1_File_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00153,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 5.23
+    },
+    {
+     "step": 2,
+     "target": "Edit",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.3325,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.37,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_s2_Edit_base.png",
+     "clicked": true,
+     "pd_after": 1.3772,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_s2_Edit_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_s2_Edit_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00403,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 5.01
+    },
+    {
+     "step": 3,
+     "target": "Search",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 5.1973,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.43,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_s3_Search_base.png",
+     "clicked": true,
+     "pd_after": 0.99617,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_s3_Search_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_s3_Search_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00336,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 5.12
+    },
+    {
+     "step": 4,
+     "target": "View",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      142.0,
+      34.0
+     ],
+     "logit": 4.9192,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.35,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_s4_View_base.png",
+     "clicked": true,
+     "pd_after": 1.0828,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_s4_View_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_s4_View_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00216,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 4.95
+    },
+    {
+     "step": 5,
+     "target": "Settings",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 5.6305,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.34,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_s5_Settings_base.png",
+     "clicked": true,
+     "pd_after": 0.21039,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_s5_Settings_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_s5_Settings_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00524,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 4.93
+    },
+    {
+     "step": 6,
+     "target": "Tools",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.6638,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.38,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_s6_Tools_base.png",
+     "clicked": true,
+     "pd_after": 0.093,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_s6_Tools_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_s6_Tools_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00413,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 4.96
+    }
+   ],
+   "forward_ok": true,
+   "reverse_ok": true,
+   "reverse_attempted": true,
+   "reverse_skipped": false,
+   "after_kill_ok": true,
+   "menu_commands": [],
+   "failure_reasons": [],
+   "errors": [],
+   "nonown_new_windows": [],
+   "original_sha256": "d20e88bbd9d999f4346883e49e28aa52d515a48f573e915d3a182fe7e7d3b50d",
+   "original_len": 59,
+   "title": "D:\\work\\code\\nanoGPT\\artifacts\\computer_use\\m5v\\noncanvas_m672\\m839_scratch\\m839_live_doc.txt - Notepad++",
+   "class": "Notepad++",
+   "foreground_tries": 1,
+   "menu_first_half_ok": true,
+   "forward": {
+    "phase": "forward",
+    "ok": true,
+    "find_txt": "M826_OLD_TOKEN",
+    "rep_txt": "M826_NEW",
+    "predictions": {
+     "Find what:": {
+      "pred_xy": [
+       1102.0,
+       614.0
+      ],
+      "logit": -0.1053,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1102.0,
+        614.0
+       ],
+       "logit": -0.1053
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.41
+     },
+     "Replace with:": {
+      "pred_xy": [
+       1102.0,
+       642.0
+      ],
+      "logit": 0.0595,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1102.0,
+        642.0
+       ],
+       "logit": 0.0595
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.41
+     },
+     "Replace All": {
+      "pred_xy": [
+       1490.0,
+       674.0
+      ],
+      "logit": 2.9125,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1490.0,
+        674.0
+       ],
+       "logit": 2.9125
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.38
+     }
+    },
+    "controls_ok": {
+     "Find what:": true,
+     "Replace with:": true,
+     "Replace All": true
+    },
+    "clicks": {
+     "replace_all": [
+      1490.0,
+      674.0
+     ]
+    },
+    "inputs": {
+     "Find what:": {
+      "label": "Find what:",
+      "token": "M826_OLD_TOKEN",
+      "token_len": 14,
+      "input_method": "keyboard:sendinput_unicode",
+      "typed_len": 14,
+      "sendinput_chars_sent": 14,
+      "sendinput_units": 28,
+      "clipboard_used": false,
+      "clipboard_paste_used": false,
+      "uia_used": false,
+      "ok": true,
+      "failure_reason": null,
+      "errors": [],
+      "pred_xy": [
+       1102.0,
+       614.0
+      ],
+      "in_gt": true,
+      "in_client": true
+     },
+     "Replace with:": {
+      "label": "Replace with:",
+      "token": "M826_NEW",
+      "token_len": 8,
+      "input_method": "keyboard:sendinput_unicode",
+      "typed_len": 8,
+      "sendinput_chars_sent": 8,
+      "sendinput_units": 16,
+      "clipboard_used": false,
+      "clipboard_paste_used": false,
+      "uia_used": false,
+      "ok": true,
+      "failure_reason": null,
+      "errors": [],
+      "pred_xy": [
+       1102.0,
+       642.0
+      ],
+      "in_gt": true,
+      "in_client": true
+     }
+    },
+    "replace_all_clicked": true,
+    "message_box": {
+     "detected": false,
+     "title": null,
+     "class": null,
+     "texts": [],
+     "closed": true,
+     "method": null
+    },
+    "dialog": {
+     "hwnd": 1378004,
+     "title": "Replace",
+     "class": "#32770"
+    },
+    "dialog_closed": true,
+    "save_ok": true,
+    "disk": {
+     "path": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_live_doc.txt",
+     "bytes_len": 47,
+     "sha256": "75d20ef14e8760c4a387ccb659f6fb4a2899dd3414c857aec675890be96d31e2",
+     "old_count": 0,
+     "new_count": 2,
+     "text_preview": "M826_NEW alpha\r\nM826_NEW beta\r\nkeep M826 tail\r\n",
+     "expected_new_count": 2,
+     "equals_expected_forward": true
+    },
+    "close": {
+     "gt": [
+      1419,
+      729,
+      137,
+      23
+     ],
+     "pred": {
+      "pred_xy": [
+       1486.0,
+       742.0
+      ],
+      "logit": 5.8576,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1486.0,
+        742.0
+       ],
+       "logit": 5.8576
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.35
+     },
+     "pred_xy": [
+      1486.0,
+      742.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": 5.8576,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.35,
+     "close_clicked": true,
+     "dialog_closed_by_close": true,
+     "dialog_visible_after_close": false,
+     "own_extra_windows_after_close": 0,
+     "failure_reason": null,
+     "stability_tries": 1,
+     "screenshot_before_close": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_forward_dialog_before_close.png",
+     "click_xy": [
+      1486.0,
+      742.0
+     ]
+    },
+    "keyboard_strategy": "keyboard:sendinput_unicode",
+    "keyboard_method": "keyboard:sendinput_unicode",
+    "errors": [],
+    "failure_reasons": [],
+    "nonown_new_windows": [],
+    "dialog_stability_tries": 1,
+    "screenshot_dialog": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_forward_dialog.png",
+    "disk_ok": true,
+    "close_ok": true
+   },
+   "menu_second_half_ok": true,
+   "reverse": {
+    "phase": "reverse",
+    "ok": true,
+    "find_txt": "M826_NEW",
+    "rep_txt": "M826_OLD_TOKEN",
+    "predictions": {
+     "Find what:": {
+      "pred_xy": [
+       1198.0,
+       614.0
+      ],
+      "logit": -0.1053,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1198.0,
+        614.0
+       ],
+       "logit": -0.1053
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.34
+     },
+     "Replace with:": {
+      "pred_xy": [
+       1162.0,
+       642.0
+      ],
+      "logit": 0.0595,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1162.0,
+        642.0
+       ],
+       "logit": 0.0595
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.34
+     },
+     "Replace All": {
+      "pred_xy": [
+       1490.0,
+       674.0
+      ],
+      "logit": 2.9125,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1490.0,
+        674.0
+       ],
+       "logit": 2.9125
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.34
+     }
+    },
+    "controls_ok": {
+     "Find what:": true,
+     "Replace with:": true,
+     "Replace All": true
+    },
+    "clicks": {
+     "replace_all": [
+      1490.0,
+      674.0
+     ]
+    },
+    "inputs": {
+     "Find what:": {
+      "label": "Find what:",
+      "token": "M826_NEW",
+      "token_len": 8,
+      "input_method": "keyboard:sendinput_unicode",
+      "typed_len": 8,
+      "sendinput_chars_sent": 8,
+      "sendinput_units": 16,
+      "clipboard_used": false,
+      "clipboard_paste_used": false,
+      "uia_used": false,
+      "ok": true,
+      "failure_reason": null,
+      "errors": [],
+      "pred_xy": [
+       1198.0,
+       614.0
+      ],
+      "in_gt": true,
+      "in_client": true
+     },
+     "Replace with:": {
+      "label": "Replace with:",
+      "token": "M826_OLD_TOKEN",
+      "token_len": 14,
+      "input_method": "keyboard:sendinput_unicode",
+      "typed_len": 14,
+      "sendinput_chars_sent": 14,
+      "sendinput_units": 28,
+      "clipboard_used": false,
+      "clipboard_paste_used": false,
+      "uia_used": false,
+      "ok": true,
+      "failure_reason": null,
+      "errors": [],
+      "pred_xy": [
+       1162.0,
+       642.0
+      ],
+      "in_gt": true,
+      "in_client": true
+     }
+    },
+    "replace_all_clicked": true,
+    "message_box": {
+     "detected": false,
+     "title": null,
+     "class": null,
+     "texts": [],
+     "closed": true,
+     "method": null
+    },
+    "dialog": {
+     "hwnd": 1378004,
+     "title": "Replace",
+     "class": "#32770"
+    },
+    "dialog_closed": true,
+    "save_ok": true,
+    "disk": {
+     "path": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_live_doc.txt",
+     "bytes_len": 59,
+     "sha256": "d20e88bbd9d999f4346883e49e28aa52d515a48f573e915d3a182fe7e7d3b50d",
+     "old_count": 2,
+     "new_count": 0,
+     "text_preview": "M826_OLD_TOKEN alpha\r\nM826_OLD_TOKEN beta\r\nkeep M826 tail\r\n",
+     "equals_original": true,
+     "orig_sha256": "d20e88bbd9d999f4346883e49e28aa52d515a48f573e915d3a182fe7e7d3b50d"
+    },
+    "close": {
+     "gt": [
+      1419,
+      729,
+      137,
+      23
+     ],
+     "pred": {
+      "pred_xy": [
+       1486.0,
+       742.0
+      ],
+      "logit": 5.8576,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1486.0,
+        742.0
+       ],
+       "logit": 5.8576
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.35
+     },
+     "pred_xy": [
+      1486.0,
+      742.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": 5.8576,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.35,
+     "close_clicked": true,
+     "dialog_closed_by_close": true,
+     "dialog_visible_after_close": false,
+     "own_extra_windows_after_close": 0,
+     "failure_reason": null,
+     "stability_tries": 1,
+     "screenshot_before_close": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_reverse_dialog_before_close.png",
+     "click_xy": [
+      1486.0,
+      742.0
+     ]
+    },
+    "keyboard_strategy": "keyboard:sendinput_unicode",
+    "keyboard_method": "keyboard:sendinput_unicode",
+    "errors": [],
+    "failure_reasons": [],
+    "nonown_new_windows": [],
+    "dialog_stability_tries": 1,
+    "screenshot_dialog": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t1_reverse_dialog.png",
+    "disk_ok": true,
+    "close_ok": true
+   },
+   "disk_before_cleanup_sha256": "d20e88bbd9d999f4346883e49e28aa52d515a48f573e915d3a182fe7e7d3b50d",
+   "disk_before_cleanup_equals_original": true,
+   "restored_from_memory_after_failure": false,
+   "after_kill": {
+    "bytes_len": 59,
+    "sha256": "d20e88bbd9d999f4346883e49e28aa52d515a48f573e915d3a182fe7e7d3b50d",
+    "equals_original": true,
+    "old_count": 2,
+    "new_count": 0
+   },
+   "guard_violation": false,
+   "temp_txt_removed": true,
+   "npp_processes_after_trial": [],
+   "own_visible_windows_after_trial": [],
+   "cleanup_ok_trial": true,
+   "trial_chain_success": true,
+   "steps_count": 84,
+   "step_actions": [
+    "launch_own_npp",
+    "maximize",
+    "ensure_fg",
+    "menu_t1s1:ensure_fg",
+    "menu_t1s1:baseline_stable",
+    "menu_t1s1:screenshot_predict",
+    "menu_t1s1:click_target_menu",
+    "menu_t1s1:verify_menu_opened",
+    "menu_t1s1:esc_close",
+    "menu_t1s1:restore_attempt_1",
+    "menu_t1s1:nonown_guard",
+    "menu_t1s2:ensure_fg",
+    "menu_t1s2:baseline_stable",
+    "menu_t1s2:screenshot_predict",
+    "menu_t1s2:click_target_menu",
+    "menu_t1s2:verify_menu_opened",
+    "menu_t1s2:esc_close",
+    "menu_t1s2:restore_attempt_1",
+    "menu_t1s2:nonown_guard",
+    "menu_t1s3:ensure_fg",
+    "menu_t1s3:baseline_stable",
+    "menu_t1s3:screenshot_predict",
+    "menu_t1s3:click_target_menu",
+    "menu_t1s3:verify_menu_opened",
+    "menu_t1s3:esc_close",
+    "menu_t1s3:restore_attempt_1",
+    "menu_t1s3:nonown_guard",
+    "replace_forward:ensure_fg",
+    "replace_forward:focus_editor",
+    "replace_forward:ctrl_h",
+    "replace_forward:dialog_found",
+    "replace_forward:predict_3_controls",
+    "input_Find what::keyboard:sendinput_unicode_no_clipboard",
+    "input_Replace with::keyboard:sendinput_unicode_no_clipboard",
+    "replace_forward:inputs_typed_ok",
+    "replace_forward:click_replace_all",
+    "replace_forward:handle_message_box",
+    "replace_forward:predict_close_button",
+    "replace_forward:click_predicted_close",
+    "replace_forward:dialog_closed_by_predicted_close",
+    "replace_forward:ctrl_s",
+    "replace_forward:disk_verify",
+    "menu_t1s4:ensure_fg",
+    "menu_t1s4:baseline_stable",
+    "menu_t1s4:screenshot_predict",
+    "menu_t1s4:click_target_menu",
+    "menu_t1s4:verify_menu_opened",
+    "menu_t1s4:esc_close",
+    "menu_t1s4:restore_attempt_1",
+    "menu_t1s4:nonown_guard",
+    "menu_t1s5:ensure_fg",
+    "menu_t1s5:baseline_stable",
+    "menu_t1s5:screenshot_predict",
+    "menu_t1s5:click_target_menu",
+    "menu_t1s5:verify_menu_opened",
+    "menu_t1s5:esc_close",
+    "menu_t1s5:restore_attempt_1",
+    "menu_t1s5:nonown_guard",
+    "menu_t1s6:ensure_fg",
+    "menu_t1s6:baseline_stable",
+    "menu_t1s6:screenshot_predict",
+    "menu_t1s6:click_target_menu",
+    "menu_t1s6:verify_menu_opened",
+    "menu_t1s6:esc_close",
+    "menu_t1s6:restore_attempt_1",
+    "menu_t1s6:nonown_guard",
+    "replace_reverse:ensure_fg",
+    "replace_reverse:focus_editor",
+    "replace_reverse:ctrl_h",
+    "replace_reverse:dialog_found",
+    "replace_reverse:predict_3_controls",
+    "input_Find what::keyboard:sendinput_unicode_no_clipboard",
+    "input_Replace with::keyboard:sendinput_unicode_no_clipboard",
+    "replace_reverse:inputs_typed_ok",
+    "replace_reverse:click_replace_all",
+    "replace_reverse:handle_message_box",
+    "replace_reverse:predict_close_button",
+    "replace_reverse:click_predicted_close",
+    "replace_reverse:dialog_closed_by_predicted_close",
+    "replace_reverse:ctrl_s",
+    "replace_reverse:disk_verify",
+    "kill_own_npp",
+    "after_kill_disk_verify",
+    "delete_scratch"
+   ],
+   "seconds": 56.12
+  },
+  {
+   "trial": 2,
+   "success": true,
+   "menu_strict_all": true,
+   "menu_steps": [
+    {
+     "step": 1,
+     "target": "File",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 7.2414,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.34,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_s1_File_base.png",
+     "clicked": true,
+     "pd_after": 0.85651,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_s1_File_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_s1_File_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00263,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 4.92
+    },
+    {
+     "step": 2,
+     "target": "Edit",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.3325,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.36,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_s2_Edit_base.png",
+     "clicked": true,
+     "pd_after": 1.37506,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_s2_Edit_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_s2_Edit_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00274,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 4.94
+    },
+    {
+     "step": 3,
+     "target": "Search",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 5.1973,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.35,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_s3_Search_base.png",
+     "clicked": true,
+     "pd_after": 0.9969,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_s3_Search_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_s3_Search_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00387,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 4.92
+    },
+    {
+     "step": 4,
+     "target": "View",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      142.0,
+      34.0
+     ],
+     "logit": 4.9192,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.35,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_s4_View_base.png",
+     "clicked": true,
+     "pd_after": 1.08379,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_s4_View_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_s4_View_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00323,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 4.94
+    },
+    {
+     "step": 5,
+     "target": "Settings",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 5.6305,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.35,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_s5_Settings_base.png",
+     "clicked": true,
+     "pd_after": 0.2089,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_s5_Settings_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_s5_Settings_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00406,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 4.93
+    },
+    {
+     "step": 6,
+     "target": "Tools",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.6638,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.35,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_s6_Tools_base.png",
+     "clicked": true,
+     "pd_after": 0.09443,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_s6_Tools_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_s6_Tools_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00508,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 4.92
+    }
+   ],
+   "forward_ok": true,
+   "reverse_ok": true,
+   "reverse_attempted": true,
+   "reverse_skipped": false,
+   "after_kill_ok": true,
+   "menu_commands": [],
+   "failure_reasons": [],
+   "errors": [],
+   "nonown_new_windows": [],
+   "original_sha256": "d20e88bbd9d999f4346883e49e28aa52d515a48f573e915d3a182fe7e7d3b50d",
+   "original_len": 59,
+   "title": "D:\\work\\code\\nanoGPT\\artifacts\\computer_use\\m5v\\noncanvas_m672\\m839_scratch\\m839_live_doc.txt - Notepad++",
+   "class": "Notepad++",
+   "foreground_tries": 1,
+   "menu_first_half_ok": true,
+   "forward": {
+    "phase": "forward",
+    "ok": true,
+    "find_txt": "M826_OLD_TOKEN",
+    "rep_txt": "M826_NEW",
+    "predictions": {
+     "Find what:": {
+      "pred_xy": [
+       1102.0,
+       614.0
+      ],
+      "logit": -0.1053,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1102.0,
+        614.0
+       ],
+       "logit": -0.1053
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.36
+     },
+     "Replace with:": {
+      "pred_xy": [
+       1102.0,
+       642.0
+      ],
+      "logit": 0.0595,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1102.0,
+        642.0
+       ],
+       "logit": 0.0595
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.36
+     },
+     "Replace All": {
+      "pred_xy": [
+       1490.0,
+       674.0
+      ],
+      "logit": 2.9125,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1490.0,
+        674.0
+       ],
+       "logit": 2.9125
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.36
+     }
+    },
+    "controls_ok": {
+     "Find what:": true,
+     "Replace with:": true,
+     "Replace All": true
+    },
+    "clicks": {
+     "replace_all": [
+      1490.0,
+      674.0
+     ]
+    },
+    "inputs": {
+     "Find what:": {
+      "label": "Find what:",
+      "token": "M826_OLD_TOKEN",
+      "token_len": 14,
+      "input_method": "keyboard:sendinput_unicode",
+      "typed_len": 14,
+      "sendinput_chars_sent": 14,
+      "sendinput_units": 28,
+      "clipboard_used": false,
+      "clipboard_paste_used": false,
+      "uia_used": false,
+      "ok": true,
+      "failure_reason": null,
+      "errors": [],
+      "pred_xy": [
+       1102.0,
+       614.0
+      ],
+      "in_gt": true,
+      "in_client": true
+     },
+     "Replace with:": {
+      "label": "Replace with:",
+      "token": "M826_NEW",
+      "token_len": 8,
+      "input_method": "keyboard:sendinput_unicode",
+      "typed_len": 8,
+      "sendinput_chars_sent": 8,
+      "sendinput_units": 16,
+      "clipboard_used": false,
+      "clipboard_paste_used": false,
+      "uia_used": false,
+      "ok": true,
+      "failure_reason": null,
+      "errors": [],
+      "pred_xy": [
+       1102.0,
+       642.0
+      ],
+      "in_gt": true,
+      "in_client": true
+     }
+    },
+    "replace_all_clicked": true,
+    "message_box": {
+     "detected": false,
+     "title": null,
+     "class": null,
+     "texts": [],
+     "closed": true,
+     "method": null
+    },
+    "dialog": {
+     "hwnd": 1705674,
+     "title": "Replace",
+     "class": "#32770"
+    },
+    "dialog_closed": true,
+    "save_ok": true,
+    "disk": {
+     "path": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_live_doc.txt",
+     "bytes_len": 47,
+     "sha256": "75d20ef14e8760c4a387ccb659f6fb4a2899dd3414c857aec675890be96d31e2",
+     "old_count": 0,
+     "new_count": 2,
+     "text_preview": "M826_NEW alpha\r\nM826_NEW beta\r\nkeep M826 tail\r\n",
+     "expected_new_count": 2,
+     "equals_expected_forward": true
+    },
+    "close": {
+     "gt": [
+      1419,
+      729,
+      137,
+      23
+     ],
+     "pred": {
+      "pred_xy": [
+       1486.0,
+       742.0
+      ],
+      "logit": 5.8576,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1486.0,
+        742.0
+       ],
+       "logit": 5.8576
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.41
+     },
+     "pred_xy": [
+      1486.0,
+      742.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": 5.8576,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.41,
+     "close_clicked": true,
+     "dialog_closed_by_close": true,
+     "dialog_visible_after_close": false,
+     "own_extra_windows_after_close": 0,
+     "failure_reason": null,
+     "stability_tries": 1,
+     "screenshot_before_close": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_forward_dialog_before_close.png",
+     "click_xy": [
+      1486.0,
+      742.0
+     ]
+    },
+    "keyboard_strategy": "keyboard:sendinput_unicode",
+    "keyboard_method": "keyboard:sendinput_unicode",
+    "errors": [],
+    "failure_reasons": [],
+    "nonown_new_windows": [],
+    "dialog_stability_tries": 1,
+    "screenshot_dialog": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_forward_dialog.png",
+    "disk_ok": true,
+    "close_ok": true
+   },
+   "menu_second_half_ok": true,
+   "reverse": {
+    "phase": "reverse",
+    "ok": true,
+    "find_txt": "M826_NEW",
+    "rep_txt": "M826_OLD_TOKEN",
+    "predictions": {
+     "Find what:": {
+      "pred_xy": [
+       1198.0,
+       614.0
+      ],
+      "logit": -0.1053,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1198.0,
+        614.0
+       ],
+       "logit": -0.1053
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.35
+     },
+     "Replace with:": {
+      "pred_xy": [
+       1162.0,
+       642.0
+      ],
+      "logit": 0.0595,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1162.0,
+        642.0
+       ],
+       "logit": 0.0595
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.34
+     },
+     "Replace All": {
+      "pred_xy": [
+       1490.0,
+       674.0
+      ],
+      "logit": 2.9125,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1490.0,
+        674.0
+       ],
+       "logit": 2.9125
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.35
+     }
+    },
+    "controls_ok": {
+     "Find what:": true,
+     "Replace with:": true,
+     "Replace All": true
+    },
+    "clicks": {
+     "replace_all": [
+      1490.0,
+      674.0
+     ]
+    },
+    "inputs": {
+     "Find what:": {
+      "label": "Find what:",
+      "token": "M826_NEW",
+      "token_len": 8,
+      "input_method": "keyboard:sendinput_unicode",
+      "typed_len": 8,
+      "sendinput_chars_sent": 8,
+      "sendinput_units": 16,
+      "clipboard_used": false,
+      "clipboard_paste_used": false,
+      "uia_used": false,
+      "ok": true,
+      "failure_reason": null,
+      "errors": [],
+      "pred_xy": [
+       1198.0,
+       614.0
+      ],
+      "in_gt": true,
+      "in_client": true
+     },
+     "Replace with:": {
+      "label": "Replace with:",
+      "token": "M826_OLD_TOKEN",
+      "token_len": 14,
+      "input_method": "keyboard:sendinput_unicode",
+      "typed_len": 14,
+      "sendinput_chars_sent": 14,
+      "sendinput_units": 28,
+      "clipboard_used": false,
+      "clipboard_paste_used": false,
+      "uia_used": false,
+      "ok": true,
+      "failure_reason": null,
+      "errors": [],
+      "pred_xy": [
+       1162.0,
+       642.0
+      ],
+      "in_gt": true,
+      "in_client": true
+     }
+    },
+    "replace_all_clicked": true,
+    "message_box": {
+     "detected": false,
+     "title": null,
+     "class": null,
+     "texts": [],
+     "closed": true,
+     "method": null
+    },
+    "dialog": {
+     "hwnd": 1705674,
+     "title": "Replace",
+     "class": "#32770"
+    },
+    "dialog_closed": true,
+    "save_ok": true,
+    "disk": {
+     "path": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_live_doc.txt",
+     "bytes_len": 59,
+     "sha256": "d20e88bbd9d999f4346883e49e28aa52d515a48f573e915d3a182fe7e7d3b50d",
+     "old_count": 2,
+     "new_count": 0,
+     "text_preview": "M826_OLD_TOKEN alpha\r\nM826_OLD_TOKEN beta\r\nkeep M826 tail\r\n",
+     "equals_original": true,
+     "orig_sha256": "d20e88bbd9d999f4346883e49e28aa52d515a48f573e915d3a182fe7e7d3b50d"
+    },
+    "close": {
+     "gt": [
+      1419,
+      729,
+      137,
+      23
+     ],
+     "pred": {
+      "pred_xy": [
+       1486.0,
+       742.0
+      ],
+      "logit": 5.8576,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1486.0,
+        742.0
+       ],
+       "logit": 5.8576
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.35
+     },
+     "pred_xy": [
+      1486.0,
+      742.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": 5.8576,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.35,
+     "close_clicked": true,
+     "dialog_closed_by_close": true,
+     "dialog_visible_after_close": false,
+     "own_extra_windows_after_close": 0,
+     "failure_reason": null,
+     "stability_tries": 1,
+     "screenshot_before_close": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_reverse_dialog_before_close.png",
+     "click_xy": [
+      1486.0,
+      742.0
+     ]
+    },
+    "keyboard_strategy": "keyboard:sendinput_unicode",
+    "keyboard_method": "keyboard:sendinput_unicode",
+    "errors": [],
+    "failure_reasons": [],
+    "nonown_new_windows": [],
+    "dialog_stability_tries": 1,
+    "screenshot_dialog": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t2_reverse_dialog.png",
+    "disk_ok": true,
+    "close_ok": true
+   },
+   "disk_before_cleanup_sha256": "d20e88bbd9d999f4346883e49e28aa52d515a48f573e915d3a182fe7e7d3b50d",
+   "disk_before_cleanup_equals_original": true,
+   "restored_from_memory_after_failure": false,
+   "after_kill": {
+    "bytes_len": 59,
+    "sha256": "d20e88bbd9d999f4346883e49e28aa52d515a48f573e915d3a182fe7e7d3b50d",
+    "equals_original": true,
+    "old_count": 2,
+    "new_count": 0
+   },
+   "guard_violation": false,
+   "temp_txt_removed": true,
+   "npp_processes_after_trial": [],
+   "own_visible_windows_after_trial": [],
+   "cleanup_ok_trial": true,
+   "trial_chain_success": true,
+   "steps_count": 84,
+   "step_actions": [
+    "launch_own_npp",
+    "maximize",
+    "ensure_fg",
+    "menu_t2s1:ensure_fg",
+    "menu_t2s1:baseline_stable",
+    "menu_t2s1:screenshot_predict",
+    "menu_t2s1:click_target_menu",
+    "menu_t2s1:verify_menu_opened",
+    "menu_t2s1:esc_close",
+    "menu_t2s1:restore_attempt_1",
+    "menu_t2s1:nonown_guard",
+    "menu_t2s2:ensure_fg",
+    "menu_t2s2:baseline_stable",
+    "menu_t2s2:screenshot_predict",
+    "menu_t2s2:click_target_menu",
+    "menu_t2s2:verify_menu_opened",
+    "menu_t2s2:esc_close",
+    "menu_t2s2:restore_attempt_1",
+    "menu_t2s2:nonown_guard",
+    "menu_t2s3:ensure_fg",
+    "menu_t2s3:baseline_stable",
+    "menu_t2s3:screenshot_predict",
+    "menu_t2s3:click_target_menu",
+    "menu_t2s3:verify_menu_opened",
+    "menu_t2s3:esc_close",
+    "menu_t2s3:restore_attempt_1",
+    "menu_t2s3:nonown_guard",
+    "replace_forward:ensure_fg",
+    "replace_forward:focus_editor",
+    "replace_forward:ctrl_h",
+    "replace_forward:dialog_found",
+    "replace_forward:predict_3_controls",
+    "input_Find what::keyboard:sendinput_unicode_no_clipboard",
+    "input_Replace with::keyboard:sendinput_unicode_no_clipboard",
+    "replace_forward:inputs_typed_ok",
+    "replace_forward:click_replace_all",
+    "replace_forward:handle_message_box",
+    "replace_forward:predict_close_button",
+    "replace_forward:click_predicted_close",
+    "replace_forward:dialog_closed_by_predicted_close",
+    "replace_forward:ctrl_s",
+    "replace_forward:disk_verify",
+    "menu_t2s4:ensure_fg",
+    "menu_t2s4:baseline_stable",
+    "menu_t2s4:screenshot_predict",
+    "menu_t2s4:click_target_menu",
+    "menu_t2s4:verify_menu_opened",
+    "menu_t2s4:esc_close",
+    "menu_t2s4:restore_attempt_1",
+    "menu_t2s4:nonown_guard",
+    "menu_t2s5:ensure_fg",
+    "menu_t2s5:baseline_stable",
+    "menu_t2s5:screenshot_predict",
+    "menu_t2s5:click_target_menu",
+    "menu_t2s5:verify_menu_opened",
+    "menu_t2s5:esc_close",
+    "menu_t2s5:restore_attempt_1",
+    "menu_t2s5:nonown_guard",
+    "menu_t2s6:ensure_fg",
+    "menu_t2s6:baseline_stable",
+    "menu_t2s6:screenshot_predict",
+    "menu_t2s6:click_target_menu",
+    "menu_t2s6:verify_menu_opened",
+    "menu_t2s6:esc_close",
+    "menu_t2s6:restore_attempt_1",
+    "menu_t2s6:nonown_guard",
+    "replace_reverse:ensure_fg",
+    "replace_reverse:focus_editor",
+    "replace_reverse:ctrl_h",
+    "replace_reverse:dialog_found",
+    "replace_reverse:predict_3_controls",
+    "input_Find what::keyboard:sendinput_unicode_no_clipboard",
+    "input_Replace with::keyboard:sendinput_unicode_no_clipboard",
+    "replace_reverse:inputs_typed_ok",
+    "replace_reverse:click_replace_all",
+    "replace_reverse:handle_message_box",
+    "replace_reverse:predict_close_button",
+    "replace_reverse:click_predicted_close",
+    "replace_reverse:dialog_closed_by_predicted_close",
+    "replace_reverse:ctrl_s",
+    "replace_reverse:disk_verify",
+    "kill_own_npp",
+    "after_kill_disk_verify",
+    "delete_scratch"
+   ],
+   "seconds": 55.39
+  },
+  {
+   "trial": 3,
+   "success": true,
+   "menu_strict_all": true,
+   "menu_steps": [
+    {
+     "step": 1,
+     "target": "File",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      18.0,
+      34.0
+     ],
+     "logit": 7.2414,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.35,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_s1_File_base.png",
+     "clicked": true,
+     "pd_after": 0.85796,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_s1_File_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_s1_File_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00389,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 4.95
+    },
+    {
+     "step": 2,
+     "target": "Edit",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      50.0,
+      34.0
+     ],
+     "logit": 5.3325,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.43,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_s2_Edit_base.png",
+     "clicked": true,
+     "pd_after": 1.37524,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_s2_Edit_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_s2_Edit_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00284,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 5.08
+    },
+    {
+     "step": 3,
+     "target": "Search",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      94.0,
+      34.0
+     ],
+     "logit": 5.1973,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.36,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_s3_Search_base.png",
+     "clicked": true,
+     "pd_after": 0.99835,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_s3_Search_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_s3_Search_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00505,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 5.01
+    },
+    {
+     "step": 4,
+     "target": "View",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      142.0,
+      34.0
+     ],
+     "logit": 4.9192,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.34,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_s4_View_base.png",
+     "clicked": true,
+     "pd_after": 1.08388,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_s4_View_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_s4_View_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00315,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 4.92
+    },
+    {
+     "step": 5,
+     "target": "Settings",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      330.0,
+      34.0
+     ],
+     "logit": 5.6305,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.36,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_s5_Settings_base.png",
+     "clicked": true,
+     "pd_after": 0.2084,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_s5_Settings_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_s5_Settings_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.00336,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 4.93
+    },
+    {
+     "step": 6,
+     "target": "Tools",
+     "strict": true,
+     "pred_in_gt": true,
+     "pred_in_client": true,
+     "menu_opened": true,
+     "restored": true,
+     "guard_violation": false,
+     "error": null,
+     "failure_reasons": [],
+     "nonown_new_windows": [],
+     "base_stability_tries": 1,
+     "pred_xy": [
+      386.0,
+      34.0
+     ],
+     "logit": 5.6638,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.35,
+     "screenshot_base": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_s6_Tools_base.png",
+     "clicked": true,
+     "pd_after": 0.0938,
+     "screenshot_after": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_s6_Tools_after.png",
+     "own_new_windows_after_click": 1,
+     "wins_after_esc": 0,
+     "screenshot_restore": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_s6_Tools_restore.png",
+     "restore_attempts": 1,
+     "pd_restore": 0.0044,
+     "new_windows_after_close": 0,
+     "foreground_after_restore": true,
+     "seconds": 4.92
+    }
+   ],
+   "forward_ok": true,
+   "reverse_ok": true,
+   "reverse_attempted": true,
+   "reverse_skipped": false,
+   "after_kill_ok": true,
+   "menu_commands": [],
+   "failure_reasons": [],
+   "errors": [],
+   "nonown_new_windows": [],
+   "original_sha256": "d20e88bbd9d999f4346883e49e28aa52d515a48f573e915d3a182fe7e7d3b50d",
+   "original_len": 59,
+   "title": "D:\\work\\code\\nanoGPT\\artifacts\\computer_use\\m5v\\noncanvas_m672\\m839_scratch\\m839_live_doc.txt - Notepad++",
+   "class": "Notepad++",
+   "foreground_tries": 1,
+   "menu_first_half_ok": true,
+   "forward": {
+    "phase": "forward",
+    "ok": true,
+    "find_txt": "M826_OLD_TOKEN",
+    "rep_txt": "M826_NEW",
+    "predictions": {
+     "Find what:": {
+      "pred_xy": [
+       1102.0,
+       614.0
+      ],
+      "logit": -0.1053,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1102.0,
+        614.0
+       ],
+       "logit": -0.1053
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.35
+     },
+     "Replace with:": {
+      "pred_xy": [
+       1102.0,
+       642.0
+      ],
+      "logit": 0.0595,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1102.0,
+        642.0
+       ],
+       "logit": 0.0595
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.39
+     },
+     "Replace All": {
+      "pred_xy": [
+       1490.0,
+       674.0
+      ],
+      "logit": 2.9125,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1490.0,
+        674.0
+       ],
+       "logit": 2.9125
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.36
+     }
+    },
+    "controls_ok": {
+     "Find what:": true,
+     "Replace with:": true,
+     "Replace All": true
+    },
+    "clicks": {
+     "replace_all": [
+      1490.0,
+      674.0
+     ]
+    },
+    "inputs": {
+     "Find what:": {
+      "label": "Find what:",
+      "token": "M826_OLD_TOKEN",
+      "token_len": 14,
+      "input_method": "keyboard:sendinput_unicode",
+      "typed_len": 14,
+      "sendinput_chars_sent": 14,
+      "sendinput_units": 28,
+      "clipboard_used": false,
+      "clipboard_paste_used": false,
+      "uia_used": false,
+      "ok": true,
+      "failure_reason": null,
+      "errors": [],
+      "pred_xy": [
+       1102.0,
+       614.0
+      ],
+      "in_gt": true,
+      "in_client": true
+     },
+     "Replace with:": {
+      "label": "Replace with:",
+      "token": "M826_NEW",
+      "token_len": 8,
+      "input_method": "keyboard:sendinput_unicode",
+      "typed_len": 8,
+      "sendinput_chars_sent": 8,
+      "sendinput_units": 16,
+      "clipboard_used": false,
+      "clipboard_paste_used": false,
+      "uia_used": false,
+      "ok": true,
+      "failure_reason": null,
+      "errors": [],
+      "pred_xy": [
+       1102.0,
+       642.0
+      ],
+      "in_gt": true,
+      "in_client": true
+     }
+    },
+    "replace_all_clicked": true,
+    "message_box": {
+     "detected": false,
+     "title": null,
+     "class": null,
+     "texts": [],
+     "closed": true,
+     "method": null
+    },
+    "dialog": {
+     "hwnd": 2623088,
+     "title": "Replace",
+     "class": "#32770"
+    },
+    "dialog_closed": true,
+    "save_ok": true,
+    "disk": {
+     "path": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_live_doc.txt",
+     "bytes_len": 47,
+     "sha256": "75d20ef14e8760c4a387ccb659f6fb4a2899dd3414c857aec675890be96d31e2",
+     "old_count": 0,
+     "new_count": 2,
+     "text_preview": "M826_NEW alpha\r\nM826_NEW beta\r\nkeep M826 tail\r\n",
+     "expected_new_count": 2,
+     "equals_expected_forward": true
+    },
+    "close": {
+     "gt": [
+      1419,
+      729,
+      137,
+      23
+     ],
+     "pred": {
+      "pred_xy": [
+       1486.0,
+       742.0
+      ],
+      "logit": 5.8576,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1486.0,
+        742.0
+       ],
+       "logit": 5.8576
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.36
+     },
+     "pred_xy": [
+      1486.0,
+      742.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": 5.8576,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.36,
+     "close_clicked": true,
+     "dialog_closed_by_close": true,
+     "dialog_visible_after_close": false,
+     "own_extra_windows_after_close": 0,
+     "failure_reason": null,
+     "stability_tries": 1,
+     "screenshot_before_close": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_forward_dialog_before_close.png",
+     "click_xy": [
+      1486.0,
+      742.0
+     ]
+    },
+    "keyboard_strategy": "keyboard:sendinput_unicode",
+    "keyboard_method": "keyboard:sendinput_unicode",
+    "errors": [],
+    "failure_reasons": [],
+    "nonown_new_windows": [],
+    "dialog_stability_tries": 1,
+    "screenshot_dialog": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_forward_dialog.png",
+    "disk_ok": true,
+    "close_ok": true
+   },
+   "menu_second_half_ok": true,
+   "reverse": {
+    "phase": "reverse",
+    "ok": true,
+    "find_txt": "M826_NEW",
+    "rep_txt": "M826_OLD_TOKEN",
+    "predictions": {
+     "Find what:": {
+      "pred_xy": [
+       1198.0,
+       614.0
+      ],
+      "logit": -0.1053,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1198.0,
+        614.0
+       ],
+       "logit": -0.1053
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.38
+     },
+     "Replace with:": {
+      "pred_xy": [
+       1162.0,
+       642.0
+      ],
+      "logit": 0.0595,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1162.0,
+        642.0
+       ],
+       "logit": 0.0595
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.34
+     },
+     "Replace All": {
+      "pred_xy": [
+       1490.0,
+       674.0
+      ],
+      "logit": 2.9125,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1490.0,
+        674.0
+       ],
+       "logit": 2.9125
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.35
+     }
+    },
+    "controls_ok": {
+     "Find what:": true,
+     "Replace with:": true,
+     "Replace All": true
+    },
+    "clicks": {
+     "replace_all": [
+      1490.0,
+      674.0
+     ]
+    },
+    "inputs": {
+     "Find what:": {
+      "label": "Find what:",
+      "token": "M826_NEW",
+      "token_len": 8,
+      "input_method": "keyboard:sendinput_unicode",
+      "typed_len": 8,
+      "sendinput_chars_sent": 8,
+      "sendinput_units": 16,
+      "clipboard_used": false,
+      "clipboard_paste_used": false,
+      "uia_used": false,
+      "ok": true,
+      "failure_reason": null,
+      "errors": [],
+      "pred_xy": [
+       1198.0,
+       614.0
+      ],
+      "in_gt": true,
+      "in_client": true
+     },
+     "Replace with:": {
+      "label": "Replace with:",
+      "token": "M826_OLD_TOKEN",
+      "token_len": 14,
+      "input_method": "keyboard:sendinput_unicode",
+      "typed_len": 14,
+      "sendinput_chars_sent": 14,
+      "sendinput_units": 28,
+      "clipboard_used": false,
+      "clipboard_paste_used": false,
+      "uia_used": false,
+      "ok": true,
+      "failure_reason": null,
+      "errors": [],
+      "pred_xy": [
+       1162.0,
+       642.0
+      ],
+      "in_gt": true,
+      "in_client": true
+     }
+    },
+    "replace_all_clicked": true,
+    "message_box": {
+     "detected": false,
+     "title": null,
+     "class": null,
+     "texts": [],
+     "closed": true,
+     "method": null
+    },
+    "dialog": {
+     "hwnd": 2623088,
+     "title": "Replace",
+     "class": "#32770"
+    },
+    "dialog_closed": true,
+    "save_ok": true,
+    "disk": {
+     "path": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_live_doc.txt",
+     "bytes_len": 59,
+     "sha256": "d20e88bbd9d999f4346883e49e28aa52d515a48f573e915d3a182fe7e7d3b50d",
+     "old_count": 2,
+     "new_count": 0,
+     "text_preview": "M826_OLD_TOKEN alpha\r\nM826_OLD_TOKEN beta\r\nkeep M826 tail\r\n",
+     "equals_original": true,
+     "orig_sha256": "d20e88bbd9d999f4346883e49e28aa52d515a48f573e915d3a182fe7e7d3b50d"
+    },
+    "close": {
+     "gt": [
+      1419,
+      729,
+      137,
+      23
+     ],
+     "pred": {
+      "pred_xy": [
+       1486.0,
+       742.0
+      ],
+      "logit": 5.8576,
+      "in_gt": true,
+      "in_client": true,
+      "gt_best": {
+       "xy": [
+        1486.0,
+        742.0
+       ],
+       "logit": 5.8576
+      },
+      "gt_rank_masked": 1,
+      "gt_margin_to_masked_top1": 0.0,
+      "topk_hit_gt": {
+       "1": true,
+       "3": true,
+       "5": true,
+       "10": true,
+       "20": true,
+       "50": true
+      },
+      "infer_seconds": 0.34
+     },
+     "pred_xy": [
+      1486.0,
+      742.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": 5.8576,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.34,
+     "close_clicked": true,
+     "dialog_closed_by_close": true,
+     "dialog_visible_after_close": false,
+     "own_extra_windows_after_close": 0,
+     "failure_reason": null,
+     "stability_tries": 1,
+     "screenshot_before_close": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_reverse_dialog_before_close.png",
+     "click_xy": [
+      1486.0,
+      742.0
+     ]
+    },
+    "keyboard_strategy": "keyboard:sendinput_unicode",
+    "keyboard_method": "keyboard:sendinput_unicode",
+    "errors": [],
+    "failure_reasons": [],
+    "nonown_new_windows": [],
+    "dialog_stability_tries": 1,
+    "screenshot_dialog": "artifacts/computer_use/m5v/noncanvas_m672/m839_scratch/m839_t3_reverse_dialog.png",
+    "disk_ok": true,
+    "close_ok": true
+   },
+   "disk_before_cleanup_sha256": "d20e88bbd9d999f4346883e49e28aa52d515a48f573e915d3a182fe7e7d3b50d",
+   "disk_before_cleanup_equals_original": true,
+   "restored_from_memory_after_failure": false,
+   "after_kill": {
+    "bytes_len": 59,
+    "sha256": "d20e88bbd9d999f4346883e49e28aa52d515a48f573e915d3a182fe7e7d3b50d",
+    "equals_original": true,
+    "old_count": 2,
+    "new_count": 0
+   },
+   "guard_violation": false,
+   "temp_txt_removed": true,
+   "npp_processes_after_trial": [],
+   "own_visible_windows_after_trial": [],
+   "cleanup_ok_trial": true,
+   "trial_chain_success": true,
+   "steps_count": 84,
+   "step_actions": [
+    "launch_own_npp",
+    "maximize",
+    "ensure_fg",
+    "menu_t3s1:ensure_fg",
+    "menu_t3s1:baseline_stable",
+    "menu_t3s1:screenshot_predict",
+    "menu_t3s1:click_target_menu",
+    "menu_t3s1:verify_menu_opened",
+    "menu_t3s1:esc_close",
+    "menu_t3s1:restore_attempt_1",
+    "menu_t3s1:nonown_guard",
+    "menu_t3s2:ensure_fg",
+    "menu_t3s2:baseline_stable",
+    "menu_t3s2:screenshot_predict",
+    "menu_t3s2:click_target_menu",
+    "menu_t3s2:verify_menu_opened",
+    "menu_t3s2:esc_close",
+    "menu_t3s2:restore_attempt_1",
+    "menu_t3s2:nonown_guard",
+    "menu_t3s3:ensure_fg",
+    "menu_t3s3:baseline_stable",
+    "menu_t3s3:screenshot_predict",
+    "menu_t3s3:click_target_menu",
+    "menu_t3s3:verify_menu_opened",
+    "menu_t3s3:esc_close",
+    "menu_t3s3:restore_attempt_1",
+    "menu_t3s3:nonown_guard",
+    "replace_forward:ensure_fg",
+    "replace_forward:focus_editor",
+    "replace_forward:ctrl_h",
+    "replace_forward:dialog_found",
+    "replace_forward:predict_3_controls",
+    "input_Find what::keyboard:sendinput_unicode_no_clipboard",
+    "input_Replace with::keyboard:sendinput_unicode_no_clipboard",
+    "replace_forward:inputs_typed_ok",
+    "replace_forward:click_replace_all",
+    "replace_forward:handle_message_box",
+    "replace_forward:predict_close_button",
+    "replace_forward:click_predicted_close",
+    "replace_forward:dialog_closed_by_predicted_close",
+    "replace_forward:ctrl_s",
+    "replace_forward:disk_verify",
+    "menu_t3s4:ensure_fg",
+    "menu_t3s4:baseline_stable",
+    "menu_t3s4:screenshot_predict",
+    "menu_t3s4:click_target_menu",
+    "menu_t3s4:verify_menu_opened",
+    "menu_t3s4:esc_close",
+    "menu_t3s4:restore_attempt_1",
+    "menu_t3s4:nonown_guard",
+    "menu_t3s5:ensure_fg",
+    "menu_t3s5:baseline_stable",
+    "menu_t3s5:screenshot_predict",
+    "menu_t3s5:click_target_menu",
+    "menu_t3s5:verify_menu_opened",
+    "menu_t3s5:esc_close",
+    "menu_t3s5:restore_attempt_1",
+    "menu_t3s5:nonown_guard",
+    "menu_t3s6:ensure_fg",
+    "menu_t3s6:baseline_stable",
+    "menu_t3s6:screenshot_predict",
+    "menu_t3s6:click_target_menu",
+    "menu_t3s6:verify_menu_opened",
+    "menu_t3s6:esc_close",
+    "menu_t3s6:restore_attempt_1",
+    "menu_t3s6:nonown_guard",
+    "replace_reverse:ensure_fg",
+    "replace_reverse:focus_editor",
+    "replace_reverse:ctrl_h",
+    "replace_reverse:dialog_found",
+    "replace_reverse:predict_3_controls",
+    "input_Find what::keyboard:sendinput_unicode_no_clipboard",
+    "input_Replace with::keyboard:sendinput_unicode_no_clipboard",
+    "replace_reverse:inputs_typed_ok",
+    "replace_reverse:click_replace_all",
+    "replace_reverse:handle_message_box",
+    "replace_reverse:predict_close_button",
+    "replace_reverse:click_predicted_close",
+    "replace_reverse:dialog_closed_by_predicted_close",
+    "replace_reverse:ctrl_s",
+    "replace_reverse:disk_verify",
+    "kill_own_npp",
+    "after_kill_disk_verify",
+    "delete_scratch"
+   ],
+   "seconds": 55.74
+  }
+ ],
+ "replace_predictions_by_label": {
+  "Find what:": {
+   "n": 6,
+   "in_gt": 6,
+   "in_client": 6,
+   "preds": [
+    {
+     "trial": 1,
+     "phase": "forward",
+     "label": "Find what:",
+     "pred_xy": [
+      1102.0,
+      614.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": -0.1053,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.41
+    },
+    {
+     "trial": 1,
+     "phase": "reverse",
+     "label": "Find what:",
+     "pred_xy": [
+      1198.0,
+      614.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": -0.1053,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.34
+    },
+    {
+     "trial": 2,
+     "phase": "forward",
+     "label": "Find what:",
+     "pred_xy": [
+      1102.0,
+      614.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": -0.1053,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.36
+    },
+    {
+     "trial": 2,
+     "phase": "reverse",
+     "label": "Find what:",
+     "pred_xy": [
+      1198.0,
+      614.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": -0.1053,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.35
+    },
+    {
+     "trial": 3,
+     "phase": "forward",
+     "label": "Find what:",
+     "pred_xy": [
+      1102.0,
+      614.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": -0.1053,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.35
+    },
+    {
+     "trial": 3,
+     "phase": "reverse",
+     "label": "Find what:",
+     "pred_xy": [
+      1198.0,
+      614.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": -0.1053,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.38
+    }
+   ]
+  },
+  "Replace with:": {
+   "n": 6,
+   "in_gt": 6,
+   "in_client": 6,
+   "preds": [
+    {
+     "trial": 1,
+     "phase": "forward",
+     "label": "Replace with:",
+     "pred_xy": [
+      1102.0,
+      642.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": 0.0595,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.41
+    },
+    {
+     "trial": 1,
+     "phase": "reverse",
+     "label": "Replace with:",
+     "pred_xy": [
+      1162.0,
+      642.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": 0.0595,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.34
+    },
+    {
+     "trial": 2,
+     "phase": "forward",
+     "label": "Replace with:",
+     "pred_xy": [
+      1102.0,
+      642.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": 0.0595,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.36
+    },
+    {
+     "trial": 2,
+     "phase": "reverse",
+     "label": "Replace with:",
+     "pred_xy": [
+      1162.0,
+      642.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": 0.0595,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.34
+    },
+    {
+     "trial": 3,
+     "phase": "forward",
+     "label": "Replace with:",
+     "pred_xy": [
+      1102.0,
+      642.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": 0.0595,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.39
+    },
+    {
+     "trial": 3,
+     "phase": "reverse",
+     "label": "Replace with:",
+     "pred_xy": [
+      1162.0,
+      642.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": 0.0595,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.34
+    }
+   ]
+  },
+  "Replace All": {
+   "n": 6,
+   "in_gt": 6,
+   "in_client": 6,
+   "preds": [
+    {
+     "trial": 1,
+     "phase": "forward",
+     "label": "Replace All",
+     "pred_xy": [
+      1490.0,
+      674.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": 2.9125,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.38
+    },
+    {
+     "trial": 1,
+     "phase": "reverse",
+     "label": "Replace All",
+     "pred_xy": [
+      1490.0,
+      674.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": 2.9125,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.34
+    },
+    {
+     "trial": 2,
+     "phase": "forward",
+     "label": "Replace All",
+     "pred_xy": [
+      1490.0,
+      674.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": 2.9125,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.36
+    },
+    {
+     "trial": 2,
+     "phase": "reverse",
+     "label": "Replace All",
+     "pred_xy": [
+      1490.0,
+      674.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": 2.9125,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.35
+    },
+    {
+     "trial": 3,
+     "phase": "forward",
+     "label": "Replace All",
+     "pred_xy": [
+      1490.0,
+      674.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": 2.9125,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.36
+    },
+    {
+     "trial": 3,
+     "phase": "reverse",
+     "label": "Replace All",
+     "pred_xy": [
+      1490.0,
+      674.0
+     ],
+     "in_gt": true,
+     "in_client": true,
+     "logit": 2.9125,
+     "gt_rank_masked": 1,
+     "gt_margin_to_masked_top1": 0.0,
+     "infer_seconds": 0.35
+    }
+   ]
+  }
+ },
+ "menu_by_label": {
+  "File": {
+   "n": 3,
+   "in_gt": 3,
+   "in_client": 3,
+   "menu_opened": 3,
+   "restored": 3,
+   "strict": 3
+  },
+  "Edit": {
+   "n": 3,
+   "in_gt": 3,
+   "in_client": 3,
+   "menu_opened": 3,
+   "restored": 3,
+   "strict": 3
+  },
+  "Search": {
+   "n": 3,
+   "in_gt": 3,
+   "in_client": 3,
+   "menu_opened": 3,
+   "restored": 3,
+   "strict": 3
+  },
+  "View": {
+   "n": 3,
+   "in_gt": 3,
+   "in_client": 3,
+   "menu_opened": 3,
+   "restored": 3,
+   "strict": 3
+  },
+  "Settings": {
+   "n": 3,
+   "in_gt": 3,
+   "in_client": 3,
+   "menu_opened": 3,
+   "restored": 3,
+   "strict": 3
+  },
+  "Tools": {
+   "n": 3,
+   "in_gt": 3,
+   "in_client": 3,
+   "menu_opened": 3,
+   "restored": 3,
+   "strict": 3
+  }
+ },
+ "close_checked": [
+  {
+   "trial": 1,
+   "phase": "forward",
+   "pred_xy": [
+    1486.0,
+    742.0
+   ],
+   "in_gt": true,
+   "in_client": true,
+   "logit": 5.8576,
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "infer_seconds": 0.35,
+   "close_clicked": true,
+   "dialog_closed_by_close": true,
+   "dialog_visible_after_close": false,
+   "own_extra_windows_after_close": 0,
+   "failure_reason": null,
+   "ok": true
+  },
+  {
+   "trial": 1,
+   "phase": "reverse",
+   "pred_xy": [
+    1486.0,
+    742.0
+   ],
+   "in_gt": true,
+   "in_client": true,
+   "logit": 5.8576,
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "infer_seconds": 0.35,
+   "close_clicked": true,
+   "dialog_closed_by_close": true,
+   "dialog_visible_after_close": false,
+   "own_extra_windows_after_close": 0,
+   "failure_reason": null,
+   "ok": true
+  },
+  {
+   "trial": 2,
+   "phase": "forward",
+   "pred_xy": [
+    1486.0,
+    742.0
+   ],
+   "in_gt": true,
+   "in_client": true,
+   "logit": 5.8576,
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "infer_seconds": 0.41,
+   "close_clicked": true,
+   "dialog_closed_by_close": true,
+   "dialog_visible_after_close": false,
+   "own_extra_windows_after_close": 0,
+   "failure_reason": null,
+   "ok": true
+  },
+  {
+   "trial": 2,
+   "phase": "reverse",
+   "pred_xy": [
+    1486.0,
+    742.0
+   ],
+   "in_gt": true,
+   "in_client": true,
+   "logit": 5.8576,
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "infer_seconds": 0.35,
+   "close_clicked": true,
+   "dialog_closed_by_close": true,
+   "dialog_visible_after_close": false,
+   "own_extra_windows_after_close": 0,
+   "failure_reason": null,
+   "ok": true
+  },
+  {
+   "trial": 3,
+   "phase": "forward",
+   "pred_xy": [
+    1486.0,
+    742.0
+   ],
+   "in_gt": true,
+   "in_client": true,
+   "logit": 5.8576,
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "infer_seconds": 0.36,
+   "close_clicked": true,
+   "dialog_closed_by_close": true,
+   "dialog_visible_after_close": false,
+   "own_extra_windows_after_close": 0,
+   "failure_reason": null,
+   "ok": true
+  },
+  {
+   "trial": 3,
+   "phase": "reverse",
+   "pred_xy": [
+    1486.0,
+    742.0
+   ],
+   "in_gt": true,
+   "in_client": true,
+   "logit": 5.8576,
+   "gt_rank_masked": 1,
+   "gt_margin_to_masked_top1": 0.0,
+   "infer_seconds": 0.34,
+   "close_clicked": true,
+   "dialog_closed_by_close": true,
+   "dialog_visible_after_close": false,
+   "own_extra_windows_after_close": 0,
+   "failure_reason": null,
+   "ok": true
+  }
+ ],
+ "errors": [],
+ "summary": {
+  "combined_chain_trials": 3,
+  "menu_strict_trials": 3,
+  "menu_step_strict": 18,
+  "menu_total_steps": 18,
+  "menu_restored": 18,
+  "menu_pred_in_client": 18,
+  "menu_opened": 18,
+  "replace_all_in_gt": 6,
+  "replace_all_n": 6,
+  "close_ok": 6,
+  "close_n": 6,
+  "close_forward_ok": 3,
+  "close_reverse_ok": 3,
+  "reverse_exec_count": 3,
+  "forward_disk_ok": 3,
+  "reverse_disk_ok": 3,
+  "after_kill_ok": 3,
+  "input_method_all_sendinput_unicode": true,
+  "inputs_clipboard_untouched": true,
+  "clipboard_touched": false,
+  "clipboard_paste_count": 0,
+  "clipboard_copy_count": 0,
+  "clipboard_api_calls": 0,
+  "clipboard_content_never_logged": true,
+  "uia_input_calls": 0,
+  "cleanup_ok": true,
+  "guard_violations": 0,
+  "nonown_new_windows_total": 0,
+  "errors": []
+ }
+}
