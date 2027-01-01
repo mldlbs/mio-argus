@@ -242,18 +242,18 @@
 
 <div class="wrap">
   <header class="hero">
-    <div class="kicker">MioArgus · 2026-11-19 → 2026-12-28</div>
-    <h1>项目<em>路线图</em><br/>39 天，57 个里程碑</h1>
+    <div class="kicker">MioArgus · 2026-11-19 → 2027-01-02</div>
+    <h1>项目<em>路线图</em><br/>44 天，64 个里程碑</h1>
     <p class="lede">
-      验证专用像素策略 + 环境反馈能否在真实 GUI 任务上匹配通用大模型。新主线 H′（纯截图 + 通用反馈 + 留出整个应用）：
-      68.5M 学习视觉 + 在线 LS 闭环，GIMP 留出 live 59/60 ≤1 键（98.3%），审计 ≤1px 58/60；10¹⁰ 未测。
+      验证专用像素策略 + 环境反馈能否在真实 GUI 任务上匹配通用大模型。H′ 画布线：68.5M 学习视觉 + 在线 LS，GIMP 留出 59/60；
+      非画布线：7 个开源应用 28 目标 84/84 严格（并集 1.57M 参数），同输入 Qwen3-VL-8B 零样本 6/63。
     </p>
     <div class="chips">
-      <div class="chip"><b>39</b> 天</div>
-      <div class="chip"><b>57</b> 个里程碑</div>
-      <div class="chip"><b>13</b> 个押注（7 弃 / 6 通）</div>
+      <div class="chip"><b>44</b> 天</div>
+      <div class="chip"><b>64</b> 个里程碑</div>
+      <div class="chip"><b>15</b> 个押注（8 弃 / 7 通）</div>
       <div class="chip ok">合成记分板 <b>5 / 5</b></div>
-      <div class="chip ok">像素 live <b>120 / 120</b></div>
+      <div class="chip ok">非画布 <b>84 / 84</b></div>
       <div class="chip ok">H′ live <b>59 / 60</b></div>
     </div>
     <p class="xlink"><a href="/argus/">← 项目介绍：一次训练到底跑了什么</a> · <a href="/argus/#usage">使用教程</a></p>
@@ -283,27 +283,31 @@
           <p>
             先在最干净的受控界面上证明 10⁸ 能学会「读字 → 点对」；再用裁剪 + 抖动解决长任务；然后把方法搬到真实 GUI——
             像素路线被分辨率卡住，于是改用<b style="color:#e6f2ff">环境反馈候选</b>与<b style="color:#e6f2ff">像素策略</b>。
-            最后把目标形式化为 <b style="color:#e6f2ff">H′</b>（纯截图 + 通用反馈 + 留出整个应用）：手工伺服先证明任务可解（18/20），
-            再用 68.5M 学习视觉 + 在线 LS 闭环做到 <b style="color:#7fe0b0">59/60</b>。
+            随后把目标形式化为 <b style="color:#e6f2ff">H′</b>（纯截图 + 通用反馈 + 留出整个应用）：手工伺服先证明任务可解（18/20），
+            再用 68.5M 学习视觉 + 在线 LS 闭环做到 <b style="color:#7fe0b0">59/60</b>；
+            并把战线扩到<b style="color:#e6f2ff">非画布</b>的真实开源应用——截图定位小模型 + 通用反馈护栏，
+            7 个应用 28 目标 <b style="color:#7fe0b0">84/84</b> 严格通过。
           </p>
         </div>
 
         <div class="panel">
-          <h4>方法（四条方法线）</h4>
+          <h4>方法（五条方法线）</h4>
           <p>
             ① <b style="color:#e6f2ff">Florence-232M 微调</b> + 裁剪 + 抖动（合成 Tk）<br>
             ② <b style="color:#e6f2ff">候选排序</b>（UIA 环境反馈，7,745 参数，辅助线）<br>
             ③ <b style="color:#e6f2ff">像素策略</b>（四类非地图应用，127,009 参数）<br>
-            ④ <b style="color:#e6f2ff">视觉对准 + 反馈闭环</b>（H′ 主线：68.5M 集成 + 在线 LS）
+            ④ <b style="color:#e6f2ff">视觉对准 + 反馈闭环</b>（H′ 画布主线：68.5M 集成 + 在线 LS）<br>
+            ⑤ <b style="color:#e6f2ff">非画布 GUI</b>（截图定位 + 通用反馈，7 应用 28 目标，并集 1.57M 参数）
           </p>
         </div>
 
         <div class="panel">
           <h4>现在</h4>
           <p>
-            H′ 主线 C1 达成：GIMP 留出 live <b style="color:var(--ok)">59/60 = 98.3%</b>（≤1 键，审计 ≤1px 58/60），
-            三套独立规格 <b style="color:var(--ok)">20/20 · 20/20 · 19/20</b>；参数 68.5M（&lt;10⁸）。
-            边界：控制器是<b>解析</b>在线 LS（非学习）；单应用单任务族；<b>10¹⁰ 未测</b>；不宣称 1/100。
+            画布 H′：GIMP 留出 live <b style="color:var(--ok)">59/60 = 98.3%</b>（≤1 键，审计 ≤1px 58/60），参数 68.5M；<br>
+            非画布：7 应用 28 目标 <b style="color:var(--ok)">84/84</b> 严格、恢复 84/84（并集 1.57M 参数 ≤10⁸，0 训练 0 采集），
+            同输入 Qwen3-VL-8B 零样本 6/63。<br>
+            边界：固定 28 目标词 + 非学习路由；通用 GUI 未解；<b>10¹⁰ 未测</b>；延迟 1.58–9.5× 非 1/100。
           </p>
         </div>
       </div>
@@ -415,10 +419,40 @@
             <p class="a">三套独立规格 20/20 · 20/20 · 19/20，991 键；超过手工伺服 18/20 与非学习 19/20。10¹⁰ 未测、控制器为解析 LS、单应用单任务族。</p>
           </div>
         </div>
+        <div class="step">
+          <div class="num">16</div>
+          <div>
+            <p class="q">扩到非画布真实 GUI：7 个开源应用；screenshot-only 定位只有 12.6%（crop holdout，随机 1.97%）</p>
+            <p class="a">Notepad++ / VS Code / VLC / LibreOffice（Writer·Calc）/ SumatraPDF / Firefox / Explorer；
+              Qwen3-VL-8B 零样本定位 0/40；全屏滑窗 1.8%、OCR 4.5%、GT 去重后 10.2% —— 纯定位路线远未可用。</p>
+          </div>
+        </div>
+        <div class="step good">
+          <div class="num">17</div>
+          <div>
+            <p class="q">6 应用 23 目标：guarded live 69/69 严格、恢复 69/69；同输入 Qwen3-VL-8B 零样本 6/63</p>
+            <p class="a">冻结小模型 + 固定目标词路由 + 通用反馈/护栏/恢复；2 模型基线 60/63（95.2%）vs 8B 6/63（9.5%）。</p>
+          </div>
+        </div>
+        <div class="step good">
+          <div class="num">18</div>
+          <div>
+            <p class="q">7 应用 28 目标：84/84 严格、恢复 84/84；8 个 checkpoint 并集 1,570,108 参数 <10⁸</p>
+            <p class="a">第 7 应用 Notepad++（12 词表、188,588 参数）并入；guard 0、nonown 0、27.0 min；参数约为 8B 的 1/5,790，文件 5.57MB vs 17.55GB。</p>
+          </div>
+        </div>
+        <div class="step turn">
+          <div class="num">19</div>
+          <div>
+            <p class="q">NPP 多步可逆链：6 步菜单 + ReplaceAll 双向 + SendInput Unicode 零剪贴板</p>
+            <p class="a">规范交错链 3/3 trials、菜单 18/18、12/12 字段，磁盘正向/反向逐字节校验；变长/标点/空格 token、2× 可逆循环均通过；
+              边界：固定目标词 + 非学习路由、语义盲区、10¹⁰ 未测、Firefox 第 8 应用试点关闭。</p>
+          </div>
+        </div>
       </div>
 
-      <div class="sec-head"><h2>四条方法线</h2><span class="rule"></span><span class="range">输入 → 输出 → 数字 → 边界</span></div>
-      <div class="grid2">
+      <div class="sec-head"><h2>五条方法线</h2><span class="rule"></span><span class="range">输入 → 输出 → 数字 → 边界</span></div>
+      <div class="grid3">
         <div class="panel">
           <h4 class="mh">① Florence-232M 微调（合成 Tk）</h4>
           <p style="font-size:13.4px;line-height:1.7;color:#a9bdd4">
@@ -446,7 +480,7 @@
           <p style="margin-top:8px;font-size:12.5px;color:#7f95ae">边界：输入不对称；依赖 UIA；不算主结果</p>
         </div>
         <div class="panel">
-          <h4 class="mh">③ 像素策略（四类应用）</h4>
+          <h4 class="mh">③ 像素策略（四类画布应用）</h4>
           <p style="font-size:13.4px;line-height:1.7;color:#a9bdd4">
             <b style="color:#dceafa">输入</b> 392×248 像素 + 数值目标<br>
             <b style="color:#dceafa">输出</b> 数值 + 外部校验（SVG / SLA / .blend / XCF）
@@ -459,7 +493,7 @@
           <p style="margin-top:8px;font-size:12.5px;color:#7f95ae">边界：单任务模板；~10⁵ 非 10⁸；端到端 1.03–3.35×；跨类零样本 0.196</p>
         </div>
         <div class="panel">
-          <h4 class="mh">④ 视觉对准 + 反馈闭环（H′ 主线）</h4>
+          <h4 class="mh">④ 视觉对准 + 反馈闭环（H′ 画布主线）</h4>
           <p style="font-size:13.4px;line-height:1.7;color:#a9bdd4">
             <b style="color:#dceafa">输入</b> 当前截图 + 目标模板（392×248）<br>
             <b style="color:#dceafa">输出</b> 位移 → 按键数；在线 LS 增益辨识，最多 3 轮
@@ -471,9 +505,22 @@
           </div>
           <p style="margin-top:8px;font-size:12.5px;color:#7f95ae">边界：学习=视觉预测器，控制器=解析 LS；GIMP 单留出；单任务族；10¹⁰ 未测</p>
         </div>
+        <div class="panel">
+          <h4 class="mh">⑤ 非画布 GUI：截图定位 + 通用反馈</h4>
+          <p style="font-size:13.4px;line-height:1.7;color:#a9bdd4">
+            <b style="color:#dceafa">输入</b> 截图（2560×1440）+ 目标词<br>
+            <b style="color:#dceafa">输出</b> 坐标 → 点击 → 状态 / 磁盘验证
+          </p>
+          <div class="kv" style="margin-top:10px">
+            <span>并集参数 <b>1,570,108</b></span>
+            <span>live <b>84/84</b></span>
+            <span>8B 同输入 <b>6/63</b></span>
+          </div>
+          <p style="margin-top:8px;font-size:12.5px;color:#7f95ae">边界：固定 28 目标词；路由非学习；语义盲区（严格靠离线 GT）；10¹⁰ 未测</p>
+        </div>
       </div>
 
-      <div class="sec-head"><h2>过程</h2><span class="rule"></span><span class="range">57 个里程碑 / 11 幕 · 每张卡是一条证据 · 左侧虚线是当时押的注，可点开</span></div>
+      <div class="sec-head"><h2>过程</h2><span class="rule"></span><span class="range">64 个里程碑 / 12 幕 · 每张卡是一条证据 · 左侧虚线是当时押的注，可点开</span></div>
     </div>
   </section>
 
@@ -511,6 +558,9 @@
 
     <div class="sec-head"><h2>十一 · 新主线 H′</h2><span class="rule"></span><span class="range">12-24 → 12-28 · 形式化、Phase-1/2、学习集成、C1 达成</span></div>
     <div id="g11"></div>
+
+    <div class="sec-head"><h2>十二 · 非画布真实 GUI</h2><span class="rule"></span><span class="range">12-28 → 01-02 · 7 个开源应用、截图定位、6 步可逆链</span></div>
+    <div id="g12"></div>
   </section>
 
   <div class="sec-head"><h2>执行规则</h2><span class="rule"></span><span class="range">怎么做事：三条纪律</span></div>
@@ -542,7 +592,7 @@
   </ol>
 
   <footer>
-    数据源：results/paper/ROADMAP.md · M4_ACHIEVED_1216.md · M5_REAL_GUI_REPORT.md · M486_CLAIM_GAP_ANALYSIS.md · H_PRIME_DEEP_REVIEW.md · GOAL_MILESTONES.md
+    数据源：results/paper/ROADMAP.md · M4_ACHIEVED_1216.md · M5_REAL_GUI_REPORT.md · H_PRIME_CAPSTONE_20261230.md · H_PRIME_DEEP_REVIEW.md · GOAL_MILESTONES.md
   </footer>
 </div>
 
@@ -783,7 +833,36 @@
 
     {g:11,id:"P56",t:"诚实边界",s:"能说什么、不能说什么。",
      note:"学习成分是视觉预测器（68.5M），闭环控制器是解析在线 LS；GIMP 是唯一留出应用、单任务族（水平位移）；10¹⁰ 未测（无权重）；不宣称 1/100 或打平 10¹⁰。",
-     kv:[["10¹⁰ 对比","未测"],["留出应用","1 个"]],tag:"warn",ev:"M671 · §6.3.37"}
+     kv:[["10¹⁰ 对比","未测"],["留出应用","1 个"]],tag:"warn",ev:"M671 · §6.3.37"},
+
+    // ---------------------------------------------------------------- 幕十二 非画布真实 GUI
+    {g:12,id:"P57",t:"非画布真实 GUI：7 个开源应用",s:"用户纠正 canvas ≠ 通用 GUI；便携应用 + 通用 UIA/文件反馈。",
+     note:"Notepad++、VS Code、VLC、LibreOffice Writer/Calc、SumatraPDF、Firefox、Explorer：冻结 7,745 参数排序器 live（M672–M675、M705、M708）。",
+     kv:[["非画布应用","7"],["排序器","7,745 参数"]],tag:"ok",ev:"M672–M675 · M705 / M708"},
+
+    {g:12,id:"P58",t:"screenshot-only 非画布定位：12.6%",s:"GuiGround 系列（53k → 197k 参数）；8B 零样本 0/40。",
+     note:"crop 逐轮扩容 5.1% → 6.6% → 12.6%（M687，随机 1.97%）；全屏滑窗 1.8%；OCR 4.5%；GT 去重后 10.2%。纯定位路线远未可用。",
+     kv:[["crop holdout","12.6%"],["8B 零样本","0/40"]],tag:"warn",ev:"M676–M702"},
+
+    {g:12,id:"P59",t:"Notepad++ Replace All 可逆闭环",s:"Replace 对话框输入 + 双向替换，磁盘逐字节验证。",
+     note:"M706 3/3：正向 M706_NEW=2 / OLD=0，反向还原 54B 逐字节一致；同期 Firefox 设置搜索 3/3、VS Code Save As 取消 3/3。",
+     kv:[["可逆闭环","3/3"],["磁盘","逐字节还原"]],tag:"ok",ev:"M705–M708"},
+
+    {g:12,id:"P60",t:"6 应用 23 目标：69/69 严格",s:"冻结 checkpoint + 固定目标词路由 + 通用护栏/反馈/恢复。",
+     note:"M758：23/23 目标、69/69 严格、restored 69/69、guard 0；同 63 截图 / 21 目标上 Qwen3-VL-8B 4-bit 零样本 6/63（9.5%），2 模型基线 60/63（95.2%）。",
+     kv:[["严格","69/69"],["8B 同输入","6/63"]],tag:"ok",ev:"M740–M758 · CAPSTONE §0.1"},
+
+    {g:12,id:"P61",t:"7 应用 28 目标：84/84 严格",s:"第 7 应用 Notepad++（12 词表、188,588 参数）并入。",
+     note:"M768：28/28 目标 ≥2/3、84/84 严格、restored 84/84、guard 0、nonown 0、27.0 min；8 个 checkpoint 并集 1,570,108 参数 ≤10⁸；0 训练 0 采集。",
+     kv:[["严格","84/84"],["并集参数","1.57M"]],tag:"ok",ev:"M760–M768 · CAPSTONE §0.0"},
+
+    {g:12,id:"P62",t:"NPP 多步可逆链：6 步菜单 + ReplaceAll",s:"M811 partial checkpoint：纯截图定位 + SendInput Unicode 零剪贴板 + 磁盘双向校验。",
+     note:"交错链 File→Edit→Search → ReplaceAll+Close → View→Settings→Tools → 反向：3/3 trials、菜单 18/18、字段 12/12；变长/标点/空格 token、2× 可逆循环均通过；M847/M849 因系统窗口 partial，增量链暂停。",
+     kv:[["6 步链","3/3"],["菜单","18/18"]],tag:"ok",ev:"M811–M849 · CAPSTONE v3.9"},
+
+    {g:12,id:"P63",t:"诚实边界",s:"非画布能说什么、不能说什么。",
+     note:"固定 28 目标词 + 非学习路由；通用 GUI 未解；通用反馈有语义盲区（严格评估依赖离线 GT）；10¹⁰ 未测；延迟 1.58–9.5× 非 1/100；NPP 为 in-domain 第 7 应用；Firefox 第 8 应用试点关闭。",
+     kv:[["10¹⁰","未测"],["1/100","不宣称"]],tag:"warn",ev:"CAPSTONE §6/§7 · M851_AUDIT"}
   ];
 
   // 支路：从主轨分出去、然后熄掉的路线（dead）与仍然通着的支路（live）
@@ -877,7 +956,21 @@
      verdict:"成立：59/60 vs 手工 18/20",
      kv:[["学习视觉","68.5M"],["live","59/60 = 98.3%"]],
      why:"手工伺服是 18/20；5×13.7M 集成 + 翻转 TTA 的纯学习只有 37/60；再加上通用在线 LS 增益辨识闭环，三套独立规格 59/60。",
-     ev:"M669–M671_RESULTS"}
+     ev:"M669–M671_RESULTS"},
+
+    {from:58, dx:-176, dy:-42, label:"押注 · 像素定位打非画布", short:"12.6%", tone:"dead",
+     title:"押注：screenshot-only 定位直接打非画布 GUI",
+     verdict:"未成立：crop holdout 12.6%",
+     kv:[["crop holdout","12.6%"],["随机","1.97%"]],
+     why:"GuiGround 五轮扩容/增强/TTA 后只到 12.6%（随机 1.97%）；全屏滑窗 1.8%、OCR 4.5%、GT 去重 10.2%；8B 零样本 0/40。",
+     ev:"M676–M702"},
+
+    {from:61, dx:-172, dy: 48, label:"押注 · 非画布 7 应用全过", short:"84/84", tone:"live",
+     title:"押注：小模型 + 通用反馈能过 7 个开源应用",
+     verdict:"成立：84/84 严格",
+     kv:[["应用 / 目标","7 / 28"],["strict","84/84"]],
+     why:"冻结 checkpoint 并集 1,570,108 参数 ≤10⁸ + 固定目标词路由 + 通用反馈/护栏/恢复：28/28 目标、严格 84/84、恢复 84/84、guard 0。",
+     ev:"M758 / M768 · CAPSTONE §0.0"}
   ];
 
   var BR_GEO = [];
