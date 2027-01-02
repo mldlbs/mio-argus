@@ -121,6 +121,16 @@
 
 
 
+### 7.3 桌面操作晚间集中批次（2027-01-02 用户指令）
+
+用户指令（2027-01-02）：**所有需要桌面的操作都放到晚上集中执行**（“集中一点”）。
+
+- **白天（默认 00:00–20:00）**：只做 docs/offline/只读/维护/整理类工作；不启动任何需要桌面的动作（不跑在线 GUI 评测、不采集、不触屏点击、不启动 live 会话、不跑需要桌面的训练/脚本）。若 `next_action` 需要桌面（`needs_desktop: true`），白天跳过桌面部分、只做 docs/offline 部分，把桌面动作留在队列里。
+- **晚上集中批次（默认本地 20:00–23:30，且桌面可用）**：把所有排队中需要桌面的动作打包成一次集中会话执行。执行前仍须按 §7.2 探测会话（`pyautogui.screenshot()`）；探测失败或桌面锁定/息屏，则退回 docs/offline，不硬跑。
+- **不豁免任何预算/闸门**：晚间批次仍受 §4 预算、§7.1 防抖动（`last_run` <20 分钟只读）、§9.1 `moves`/`expected_delta`/`stop_rule`、预注册与严格 guard（如 strict nonown0/guard0）约束；非自有窗口噪声未清时不得放宽 guard。
+- **当前 live NPP 路线**：仍处于暂停（系统/Edge pid9720 非自有窗口触发 strict nonown0/guard0 partial，无干净环境/新安全 lever/新预注册）；晚间批次不会自动解冻，恢复需新证据 + 新 prereg + 干净环境。
+- 记录在 `AUTONOMY_STATE.json` 的 `desktop_schedule_policy` 与 `attention`。
+
 ## 8. 中止条件（唯一允许主动停下的情形）
 
 1. 终极目标达成（M4 全绿）；
@@ -182,3 +192,4 @@ python experiments/paper/check_deliverable.py      # 期望 "DELIVERABLE: OK"（
 | 2026-12-12 | v1.6 | 新增 §9.1 目标闸门：next_action 必须带 moves/expected_delta/stop_rule；纯测量默认禁止；每轮先读记分板；3 天不动则换目标级路线 |
 | 2026-12-12 | v1.7 | 节奏 1 小时 → **30 分钟**（`goal-driver-30m`）；防抖动阈值 40 → **20 分钟**（阈值必须小于节奏）；执行体提示词加 §9.1 闸门 |
 | 2026-12-20 | v1.8 | 用户批准放开 §4 新采集会话每日上限（≤2 次/天 → 不限，`collect_cap=null`）；其余预算/闸门/防抖动不变 |
+| 2027-01-02 | v1.9 | 用户指令：所有需要桌面的操作集中到晚上批次（§7.3）；白天仅 docs/offline/只读；晚间批次仍受预算、防抖动、目标闸门、预注册与 strict guard 约束；live NPP 路线保持暂停 |
